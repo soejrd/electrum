@@ -1,18 +1,24 @@
 # MD Controller
 
-A compact, standalone electronic music hardware project inspired by the Elektron Machinedrum and similar instruments.
+A compact, standalone electronic music instrument inspired by the Elektron Machinedrum.
 
-The plan is to run audio on a Raspberry Pi and use a separate microcontroller for the physical controls, RGB LEDs, and possibly the display. The controls will live on a custom PCB with a purpose-built enclosure and front panel.
+A Raspberry Pi 4 Model B runs audio and the main application. One custom control PCB carries a Pico 2, 35 tactile buttons, nine encoders, 28 RGB indicators, a small OLED, and supporting circuitry. The project includes a custom enclosure and front panel.
 
-## Planned hardware
+Planned connections include stereo headphones, a second stereo socket, left/right line outputs, a mono line input, TRS MIDI input/output, and future USB audio/MIDI. USB-C power and portable operation are being explored.
 
-- Raspberry Pi for audio and the main application; model and audio interface TBD.
-- Microcontroller for scanning controls and driving feedback; Waveshare Core2350B or STM32 under consideration.
-- 35 tactile buttons: 32 with round caps and 3 with rectangular caps.
-- 9 rotary encoders.
-- Yellow SSD1309 OLED, intended to use I²C.
-- 28 RGB indicators, potentially using SMD LEDs beneath printed light guides.
+## Status
 
-This project is in the hardware exploration stage. Parts, mechanics, and the connection between the Pi and MCU are still being decided.
+Hardware design and prototyping. The Pi 4B, Pico 2, RGB LED type, and Waveshare DA7212 audio board are selected; panel audio circuitry, power, and the final GPIO allocation are still being worked out.
 
-See [hardware.md](hardware.md) for component candidates, wiring notes, and the LED recommendation.
+## Documentation
+
+- [Instrument requirements and interview notes](docs/instrument.md)
+- [Signal path](docs/signal-path.md)
+- [Software foundations and initial research](software.md)
+- [Hardware overview and topic index](hardware.md)
+- [EasyEDA schematic and PCB workflow](docs/easyeda.md)
+
+## Reference manuals
+
+- [Elektron Machinedrum SPS-1UW MKII manual](reference/ELEKTRON_SPS1UWMKII_ENG.pdf)
+- [Elektron Digitone II manual](reference/Digitone-2-User-Manual_ENG_OS1.12_261008.pdf)
