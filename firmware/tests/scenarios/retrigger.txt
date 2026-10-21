@@ -1,0 +1,8 @@
+trigger 0
+trigger 64
+trigger 128
+trigger 200
+trigger 512
+trigger 700
+trigger 1024
+trigger 1200

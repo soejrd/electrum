@@ -26,9 +26,9 @@ The **470 µF / 10 V capacitor belongs only on the downstream 5 V rail**. Capaci
 
 ## Battery and rear power control
 
-For the first portable prototype, a complete USB PD power bank can feed the same POWER input if it offers the required 15 V/3 A profile. Capacity in mAh alone does not establish power capability. Do not assume pass-through charging, uninterrupted switchover, or simultaneous charge/discharge; verify those capabilities on the exact bank. An internally mounted bank needs an accessible charging arrangement. A final integrated battery/UPS design is a separate power-path choice, not just a parallel connection to the brick.
+**Confirmed:** battery provision is only enclosure space for a complete USB-C PD power bank, whose output connects to the regular USB-C POWER input. No onboard battery charger, UPS, power mux, or seamless source switchover is required. Select a bank with the power profile required by the final input design and allow access for charging/cabling.
 
-Use the rear control as a **shutdown request to a soft-power circuit**: request Linux shutdown, wait for a confirmed safe state, then disable Pi/LED/audio power. Turning on must be supported by the power circuit independently of a running Pi. The always-on/startup/latch behavior and selected controller remain to be designed; a hard switch alone does not provide orderly shutdown.
+**Confirmed:** rear power control is a maintained rocker. The proposed implementation uses it as a soft-power request: retain power while Linux shuts down, then disconnect the main loads. The supervisor/latch circuit remains unselected. See [the rocker proposal](proposals.md#2-rear-rocker-and-shutdown). Do not substitute a hard cut or an incompatible momentary-toggle module without revisiting that behavior.
 
 ## Earlier Pi 3B baseline
 

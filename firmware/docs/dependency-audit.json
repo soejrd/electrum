@@ -1,0 +1,367 @@
+{
+  "compile_with_out": {
+    "machines/efm/bd/md_efm_bd.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/efm/cb/md_efm_cb.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/efm/cp/md_efm_cp.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/efm/cy/md_efm_cy.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/efm/hh/md_efm_hh.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/efm/rs/md_efm_rs.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/efm/sd/md_efm_sd.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/efm/xt/md_efm_xt.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/pi/bd/md_pi_bd.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/pi/cc/md_pi_cc.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/pi/hh/md_pi_hh.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/pi/ma/md_pi_ma.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/pi/ml/md_pi_ml.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/pi/mt/md_pi_mt.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/pi/rc/md_pi_rc.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/pi/rs/md_pi_rs.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/pi/sd/md_pi_sd.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/trx/b2/md_trx_b2.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/trx/bd/md_trx_bd.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/trx/cb/md_trx_cb.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/trx/ch/md_trx_ch.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/trx/cl/md_trx_cl.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/trx/cp/md_trx_cp.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/trx/cy/md_trx_cy.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/trx/ma/md_trx_ma.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/trx/oh/md_trx_oh.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/trx/rs/md_trx_rs.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/trx/sd/md_trx_sd.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/trx/xc/md_trx_xc.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/trx/xt/md_trx_xt.c": {
+      "diagnostic": "",
+      "ok": true
+    }
+  },
+  "compile_without_out": {
+    "machines/efm/bd/md_efm_bd.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/efm/cb/md_efm_cb.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/efm/cp/md_efm_cp.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/efm/cy/md_efm_cy.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/efm/hh/md_efm_hh.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/efm/rs/md_efm_rs.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/efm/sd/md_efm_sd.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/efm/xt/md_efm_xt.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/pi/bd/md_pi_bd.c": {
+      "diagnostic": "In file included from /var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/pi/bd/md_pi_bd.c:4:",
+      "ok": false
+    },
+    "machines/pi/cc/md_pi_cc.c": {
+      "diagnostic": "In file included from /var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/pi/cc/md_pi_cc.c:5:",
+      "ok": false
+    },
+    "machines/pi/hh/md_pi_hh.c": {
+      "diagnostic": "In file included from /var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/pi/hh/md_pi_hh.c:5:",
+      "ok": false
+    },
+    "machines/pi/ma/md_pi_ma.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/pi/ml/md_pi_ml.c": {
+      "diagnostic": "In file included from /var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/pi/ml/md_pi_ml.c:4:",
+      "ok": false
+    },
+    "machines/pi/mt/md_pi_mt.c": {
+      "diagnostic": "In file included from /var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/pi/mt/md_pi_mt.c:3:",
+      "ok": false
+    },
+    "machines/pi/rc/md_pi_rc.c": {
+      "diagnostic": "In file included from /var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/pi/rc/md_pi_rc.c:5:",
+      "ok": false
+    },
+    "machines/pi/rs/md_pi_rs.c": {
+      "diagnostic": "In file included from /var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/pi/rs/md_pi_rs.c:3:",
+      "ok": false
+    },
+    "machines/pi/sd/md_pi_sd.c": {
+      "diagnostic": "In file included from /var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/pi/sd/md_pi_sd.c:3:",
+      "ok": false
+    },
+    "machines/trx/b2/md_trx_b2.c": {
+      "diagnostic": "/var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/trx/b2/md_trx_b2.c:9:10: fatal error: '../../../out/trx-b2-sine.h' file not found",
+      "ok": false
+    },
+    "machines/trx/bd/md_trx_bd.c": {
+      "diagnostic": "/var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/trx/bd/md_trx_bd.c:20:10: fatal error: '../../../out/trx-b2-sine.h' file not found",
+      "ok": false
+    },
+    "machines/trx/cb/md_trx_cb.c": {
+      "diagnostic": "In file included from /var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/trx/cb/md_trx_cb.c:3:",
+      "ok": false
+    },
+    "machines/trx/ch/md_trx_ch.c": {
+      "diagnostic": "In file included from /var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/trx/ch/md_trx_ch.c:3:",
+      "ok": false
+    },
+    "machines/trx/cl/md_trx_cl.c": {
+      "diagnostic": "/var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/trx/cl/md_trx_cl.c:5:10: fatal error: '../../../out/trx-b2-sine.h' file not found",
+      "ok": false
+    },
+    "machines/trx/cp/md_trx_cp.c": {
+      "diagnostic": "In file included from /var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/trx/cp/md_trx_cp.c:3:",
+      "ok": false
+    },
+    "machines/trx/cy/md_trx_cy.c": {
+      "diagnostic": "In file included from /var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/trx/cy/md_trx_cy.c:3:",
+      "ok": false
+    },
+    "machines/trx/ma/md_trx_ma.c": {
+      "diagnostic": "In file included from /var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/trx/ma/md_trx_ma.c:3:",
+      "ok": false
+    },
+    "machines/trx/oh/md_trx_oh.c": {
+      "diagnostic": "",
+      "ok": true
+    },
+    "machines/trx/rs/md_trx_rs.c": {
+      "diagnostic": "/var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/trx/rs/md_trx_rs.c:5:10: fatal error: '../../../out/trx-b2-sine.h' file not found",
+      "ok": false
+    },
+    "machines/trx/sd/md_trx_sd.c": {
+      "diagnostic": "/var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/trx/sd/md_trx_sd.c:7:10: fatal error: '../../../out/trx-b2-sine.h' file not found",
+      "ok": false
+    },
+    "machines/trx/xc/md_trx_xc.c": {
+      "diagnostic": "/var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/trx/xc/md_trx_xc.c:20:10: fatal error: '../../../out/trx-b2-sine.h' file not found",
+      "ok": false
+    },
+    "machines/trx/xt/md_trx_xt.c": {
+      "diagnostic": "/var/folders/sh/wh9z3wfd5252dz5rp1t57yy40000gn/T/md-audit-czri02d7/reference/machines/trx/xt/md_trx_xt.c:27:10: fatal error: '../../../out/trx-b2-sine.h' file not found",
+      "ok": false
+    }
+  },
+  "missing_includes": {},
+  "out_table_direct": {
+    "reference/machines/trx/b2/md_trx_b2.c": [
+      "trx-b2-sine.h"
+    ],
+    "reference/machines/trx/bd/md_trx_bd.c": [
+      "trx-b2-sine.h",
+      "trx-remaining-data.h"
+    ],
+    "reference/machines/trx/cb/md_trx_cb.c": [
+      "trx-b2-sine.h"
+    ],
+    "reference/machines/trx/cl/md_trx_cl.c": [
+      "trx-b2-sine.h",
+      "trx-remaining-data.h"
+    ],
+    "reference/machines/trx/cp/md_trx_cp.c": [
+      "trx-cp-raw.h"
+    ],
+    "reference/machines/trx/rs/md_trx_rs.c": [
+      "trx-b2-sine.h",
+      "trx-remaining-data.h"
+    ],
+    "reference/machines/trx/sd/md_trx_sd.c": [
+      "trx-b2-sine.h",
+      "trx-sd-data.h"
+    ],
+    "reference/machines/trx/xc/md_trx_xc.c": [
+      "trx-b2-sine.h"
+    ],
+    "reference/machines/trx/xt/md_trx_xt.c": [
+      "trx-b2-sine.h"
+    ]
+  },
+  "out_table_transitive": {
+    "reference/machines/pi/bd/md_pi_bd.c": [
+      "pi-parent-boot.h",
+      "pi-parent-data.h"
+    ],
+    "reference/machines/pi/cc/md_pi_cc.c": [
+      "pi-metal-data.h"
+    ],
+    "reference/machines/pi/hh/md_pi_hh.c": [
+      "pi-metal-data.h"
+    ],
+    "reference/machines/pi/ml/md_pi_ml.c": [
+      "pi-parent-boot.h",
+      "pi-parent-data.h"
+    ],
+    "reference/machines/pi/mt/md_pi_mt.c": [
+      "pi-parent-boot.h",
+      "pi-parent-data.h"
+    ],
+    "reference/machines/pi/rc/md_pi_rc.c": [
+      "pi-metal-data.h"
+    ],
+    "reference/machines/pi/rs/md_pi_rs.c": [
+      "pi-parent-boot.h",
+      "pi-parent-data.h"
+    ],
+    "reference/machines/pi/sd/md_pi_sd.c": [
+      "pi-parent-boot.h",
+      "pi-parent-data.h"
+    ],
+    "reference/machines/trx/b2/md_trx_b2.c": [
+      "trx-b2-sine.h"
+    ],
+    "reference/machines/trx/bd/md_trx_bd.c": [
+      "trx-b2-sine.h",
+      "trx-remaining-data.h"
+    ],
+    "reference/machines/trx/cb/md_trx_cb.c": [
+      "trx-b2-sine.h",
+      "trx-metal-data.h"
+    ],
+    "reference/machines/trx/ch/md_trx_ch.c": [
+      "trx-metal-data.h"
+    ],
+    "reference/machines/trx/cl/md_trx_cl.c": [
+      "trx-b2-sine.h",
+      "trx-remaining-data.h"
+    ],
+    "reference/machines/trx/cp/md_trx_cp.c": [
+      "trx-cp-filter.h",
+      "trx-cp-raw.h"
+    ],
+    "reference/machines/trx/cy/md_trx_cy.c": [
+      "trx-metal-data.h"
+    ],
+    "reference/machines/trx/ma/md_trx_ma.c": [
+      "trx-cp-filter.h"
+    ],
+    "reference/machines/trx/rs/md_trx_rs.c": [
+      "trx-b2-sine.h",
+      "trx-remaining-data.h"
+    ],
+    "reference/machines/trx/sd/md_trx_sd.c": [
+      "trx-b2-sine.h",
+      "trx-sd-data.h"
+    ],
+    "reference/machines/trx/xc/md_trx_xc.c": [
+      "trx-b2-sine.h"
+    ],
+    "reference/machines/trx/xt/md_trx_xt.c": [
+      "trx-b2-sine.h"
+    ]
+  },
+  "search_path": [
+    "reference/machines/common",
+    "reference/machines/efm",
+    "reference/machines/efm/bd",
+    "reference/machines/pi",
+    "reference/machines/pi/rc",
+    "reference/machines/pi/bd",
+    "reference/machines/trx",
+    "reference/machines/trx/b2",
+    "reference/machines/trx/ch",
+    "reference/machines/trx/cp",
+    "reference/machines/trx/oh",
+    "reference/machines/trx/sd"
+  ]
+}

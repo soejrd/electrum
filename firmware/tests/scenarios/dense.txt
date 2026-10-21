@@ -1,0 +1,8 @@
+trigger 0
+set 1 100 512
+set 1 64 1024
+trigger 2048
+set 3 20 3000
+trigger 4096
+reset 5000
+trigger 5001

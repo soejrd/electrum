@@ -21,8 +21,18 @@ The MCU scans controls and drives visual feedback. A 3.3 V UART connection to th
 
 Recommendations and capacity budgets are provisional until bench-tested. Selected parts do not imply that a complete schematic or PCB has been validated.
 
+## Confirmed refinements
+
+- Rear maintained rocker switch.
+- Separate master-volume potentiometer; all physical outputs follow it. Optional rear headphone trim remains undecided.
+- Battery provision is enclosure space for a complete power bank plugged into the normal USB-C POWER input; no onboard charging or UPS.
+- Mechanical parts and PCB construction are managed in the owner's EasyEDA project.
+
+See [hardware proposals for review](docs/hardware/proposals.md) for suggested implementations, cooling, and OS. Proposals are not confirmed selections.
+
 ## Documentation
 
+- [Proposals for review](docs/hardware/proposals.md): remaining decisions and suggested implementations.
 - [Controller and GPIO](docs/hardware/controller.md): Pico 2, expander, pin budget, and Pi UART.
 - [Switches, encoders, and panel](docs/hardware/controls.md): quantities, matrix, caps, and mechanical fit.
 - [Display](docs/hardware/display.md): OLED wiring, connector, and software notes.
