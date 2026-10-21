@@ -20,7 +20,8 @@ Code:
 | `firmware/scripts/md_sequence_stop.sh` | stops them |
 | `firmware/tests/sequencer_test.scd` | deterministic model checks |
 | `firmware/tests/sequencer_live_test.scd` | live transport/resource checks |
-| `firmware/tests/sequencer_audio_check.py` | what a locked vs base hit receives |
+| `firmware/tests/md_lock_test.c` | exact per-hit latch/restore engine-state checks |
+| `firmware/tests/sequencer_latch_check.py` | native vs scsynth latch path, pitch and decay |
 
 ## Layers
 
@@ -58,60 +59,79 @@ behavior is not settled (see [instrument requirements](../../docs/instrument.md)
 This slice does not implement lock-only steps, tails across pattern changes, or
 per-hit lock scoping; it only makes the boundary behavior explicit.
 
-## Lock dispatch and audible settling
+## Lock dispatch: per-hit latch
 
-A lock is a control *target* change, and the reference voices smooth it:
-`raw <- (3*raw + target)/4` once per 12 DSP blocks (384 samples), with the
-converted coefficient used from the following block. A target sent at the
-triggering sample therefore does **not** reach the hit it is attached to; it
-reaches a later hit.
+A lock belongs to the triggered hit on its own step and to nothing else. That
+is implemented as an explicit latch path, separate from ordinary knob
+smoothing:
 
-`MDSequencer` resolves effective values exactly and then targets them
-`leadSteps` ahead of the hit:
+- The sequencer sends each track's **base** values through the ordinary
+  control inputs, and only the current step's locks through extra
+  `lock<control>` inputs.
+- At the trigger sample the UGen calls
+  `md_voice_instance_latch_controls(state, mask, values, base)`, which writes
+  the locked controls straight into the voice's own `md_control_clock`
+  (`target`, `raw`, `current`, `pending`), so that hit reads them exactly with
+  no glide and no lead time.
+- The adapter remembers which controls the previous hit latched. Controls
+  latched by that hit but not by this one are restored to **base** at the
+  trigger, so an unlocked hit after a locked one uses base settings exactly.
+- Every other control is untouched, so ordinary knob moves keep the measured
+  smooth/latch clock (`raw <- (3*raw+target)/4` per 384 samples). Smoothing is
+  not disabled globally.
+- There is still one voice per track; hit timing never moves.
 
-- `leadSteps = 1` (default): the control target is sent one step (5512 samples
-  at 120 BPM) before the hit it belongs to, so that hit sees the settled value.
-- `leadSteps = 0`: the target is sent at the hit boundary, which shows the
-  limitation — the hit receives the pre-change value.
+What that gives, per requirement:
 
-Hit times never move; only the control-target time moves. Nothing overlaps
-voices and nothing changes the reference DSP.
+| Requirement | Behavior |
+| --- | --- |
+| lock belongs to its hit | latched at that hit's trigger, delivered on the same sample |
+| does not alter the preceding hit | base stays in the ordinary path; a later lock cannot reach an earlier hit |
+| preserves base values | locks never write the base inputs or the track's stored base |
+| following unlocked hit uses base | exact restore at the trigger, not a 384-sample glide |
+| consecutive locks | each hit latches its own values; no stale carry-over |
+| first hit and loop wrap | same path; no special case |
 
-### Measured settling
+The latch is reachable from SuperCollider as the generated classes' `lock*`
+keyword inputs (`-1` = no latch), and natively as `--latch INDEX:VALUE@FRAME`
+in `md_render` plus `md_voice_instance_latch_controls()`.
 
-Measured with `firmware/tests/sequencer_audio_check.py`, which drives both
-`md_render` and `scsynth`. Decay energy is monotone in DEC for both machines, so
-the reported fraction is `(E_hit - E_base) / (E_lock - E_base)`: 0 means the hit
-received the pre-change value, 1 means the settled locked value.
+### Tail behavior (provisional)
 
-| Voice | DEC | lead 0 | 1 step (5512) |
-| --- | --- | --- | --- |
-| EFM-BD | 92 → 30 | 0.59 (native) / 0.42 (scsynth) | 0.99 / 0.99 |
-| TRX-SD | 64 → 30 | 0.32 (native) / 0.31 (scsynth) | 1.00 / 1.00 |
+A latch updates the voice's control **target** as well, so a ring after a
+locked hit continues from the locked value until the next hit restores base.
+That is a deliberate consequence of "the lock belongs to its hit", but the
+final rule for tails, lock-only steps and overlapping decay is still
+unresolved in [instrument requirements](../../docs/instrument.md). This slice
+does not implement lock-only steps.
 
-The native sweep also shows the settling curve: EFM-BD reaches 0.85 at 1536
-samples and 0.96 at 3072; TRX-SD reaches 0.79 at 1536 and 0.94 at 3072. One
-step is comfortably enough at 120 BPM; a faster tempo or a shorter step would
-need a smaller lead or an explicit per-hit voice-control API.
+### Evidence
 
-PTCH is not measured by that feature: EFM-BD's oscillator is chaotic across
-control histories and TRX-SD's PTCH barely moves energy, so raw-sample or energy
-comparison there is not a reliable identifier. The DEC measurement establishes
-the settling behavior; the same clock governs every control.
+No claim here is inferred from pattern data alone.
 
-**Limitation and recommendation.** A one-step lead is not a full parameter-lock
-model. It means a lock takes effect one step early for anything that reads the
-target on a ringing tail, and a lock cannot distinguish "apply to this hit" from
-"retune now". Truly per-hit lock accuracy needs either a voice-control API that
-latches a target at the trigger boundary, or a product decision that controls
-settle over a step and locks are pre-armed. Until then, the sequencer documents
-the lead, keeps it configurable, and the DSP is untouched.
+- `firmware/tests/md_lock_test.c` reads the voice's own control clock at every
+  trigger sample. It covers pitch and decay, both voices, alternating
+  locked/unlocked hits, consecutive locks, the first hit, loop wrap across two
+  cycles, and step lengths for 120/90/160 BPM: **97 checks, all pass**.
+- `firmware/tests/sequencer_latch_check.py` drives the same sequences through
+  `scsynth` (UGen `lock*` inputs -> adapter -> voice clock) and through
+  `md_render` (same adapter API). All 12 voice/control/tempo combinations are
+  **sample-identical (max error 0)**, and every locked hit differs audibly
+  from the same hit without its lock.
+- `firmware/tests/sequencer_test.scd` (44 checks) covers the model side: which
+  lock each event carries, bypass, track isolation, wraparound, stop/restart.
+
+On the server the control-rate `/n_set` applies on a 64-sample block, so the
+audible lock lands on the block boundary containing the trigger. The native
+path is sample-exact at the trigger frame. That one-block quantisation is the
+normal scsynth control-rate limit, not a lock-specific workaround.
 
 ## Scheduling lookahead
 
 `MDSequencerDriver` uses `TempoClock.schedAbs` and returns the step interval as
 the reschedule delta, so each boundary is scheduled one step ahead of itself
-(about 5512 samples at 120 BPM) — a bounded one-step lookahead. Edits made
+(about 5512 samples at 120 BPM) — a bounded one-step lookahead. The sequencer
+no longer dispatches controls early: the latch applies at the boundary. Edits made
 through the command surface are effective at the next boundary; they do not
 rewrite an already-scheduled boundary. Tempo changes apply from the next
 boundary because beats are musical and the delta follows `beatsPerStep`.
@@ -132,8 +152,9 @@ Filters, drive, sends and master effects are out of scope for this slice.
 one master Synth at the tail, then starts the driver. `stop` stops the driver,
 frees the owned Synths and the bus, nils the handles, and leaves nothing that
 can fire later. `MDSequencerDriver.stop` clears its scheduled routine.
-`MDSynthSink` gates on the server (`Changed` + `Trig1`), so no per-hit language
-timer can outlive a stop. Nothing touches other servers or Synths.
+`MDSynthSink` gates on the server (`Changed` + `Trig1`) and sends lock values
+only on triggering steps, so no per-hit language timer can outlive a stop.
+Nothing touches other servers or Synths.
 
 ## Run
 

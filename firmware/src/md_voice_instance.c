@@ -10,6 +10,7 @@ typedef struct md_voice_instance_hdr {
     void *                aligned;   /* 64-byte aligned voice state */
     unsigned char         last[MD_VOICE_MAX_CONTROLS];
     unsigned              primed;    /* last[] holds a value already sent */
+    unsigned              latch_prev;/* controls latched by the previous hit */
 } md_voice_instance_hdr;
 
 static void *align_up(void *p, size_t alignment)
@@ -44,6 +45,7 @@ int md_voice_instance_init(void *memory, const md_voice_entry *entry)
     entry->voice->init(h->aligned);
 
     h->primed = 0;
+    h->latch_prev = 0;
     memset(h->last, 0, sizeof h->last);
     return 0;
 }
@@ -93,6 +95,68 @@ void md_voice_instance_trigger(void *memory)
     h->entry->voice->trigger(h->aligned);
 }
 
+/* Every wrapped voice embeds md_control_clock as its first control state; the
+ * generated registry records the exact offset per voice (offsetof), so this
+ * never guesses at the layout. */
+static md_control_clock *clock_of(md_voice_instance_hdr *h)
+{
+    if (!h || !h->entry || !h->entry->voice) return 0;
+    if (h->entry->clock_offset + sizeof(md_control_clock)
+        > h->entry->voice->state_bytes) return 0;
+    return (md_control_clock *)((unsigned char *)h->aligned
+                                + h->entry->clock_offset);
+}
+
+int md_voice_instance_can_latch(const void *memory)
+{
+    return clock_of((md_voice_instance_hdr *)memory) != 0;
+}
+
+static void latch_one(md_voice_instance_hdr *h, md_control_clock *c,
+                      unsigned i, unsigned v)
+{
+    const float f = (float)(v > 127u ? 127u : v);
+    /* Every field, because voices differ in what they read at the trigger:
+     * EFM-BD reads current[], while TRX-SD republishes current[] from raw[]
+     * when it applies a queued trigger. Writing all four makes the latch exact
+     * for both and leaves the clock with no residual glide. */
+    c->target[i] = f;
+    c->raw[i] = f;
+    c->current[i] = f;
+    c->pending[i] = f;
+    h->last[i] = (unsigned char)f;
+    h->primed = 1;
+}
+
+int md_voice_instance_latch_controls(void *memory, unsigned mask,
+                                     const unsigned char *values,
+                                     const unsigned char *base)
+{
+    md_voice_instance_hdr *h = hdr_of(memory);
+    md_control_clock *c = clock_of(h);
+    if (!c) return -1;
+    if (mask >> c->count) mask &= (1u << c->count) - 1u;   /* ignore extras */
+    unsigned restore = h->latch_prev & ~mask;
+    for (unsigned i = 0; i < c->count; ++i) {
+        if (mask & (1u << i)) {
+            if (values) latch_one(h, c, i, values[i]);
+        } else if (restore & (1u << i)) {
+            if (base) latch_one(h, c, i, base[i]);
+        }
+    }
+    /* A pending publish would otherwise overwrite current[] at the next
+     * boundary with a pre-latch smoothed value. */
+    if (mask || (restore && base)) c->pending_valid = 0;
+    h->latch_prev = mask;
+    return 0;
+}
+
+void md_voice_instance_latch_reset(void *memory)
+{
+    md_voice_instance_hdr *h = hdr_of(memory);
+    if (h) h->latch_prev = 0;
+}
+
 void md_voice_instance_render(void *memory, float *out, unsigned frames)
 {
     md_voice_instance_hdr *h = hdr_of(memory);
@@ -108,5 +172,6 @@ void md_voice_instance_reset(void *memory)
     memset(h->aligned, 0, v->state_bytes);
     v->init(h->aligned);
     h->primed = 0;
+    h->latch_prev = 0;
     memset(h->last, 0, sizeof h->last);
 }

@@ -15,6 +15,7 @@ typedef struct md_voice_entry {
     const char *    display;     /* human-readable machine name */
     unsigned        machine_id;  /* stock machine number */
     const md_voice *voice;       /* C ABI descriptor */
+    size_t          clock_offset;/* md_control_clock inside the voice state */
 } md_voice_entry;
 
 const md_voice_entry *md_voice_registry(unsigned *count);

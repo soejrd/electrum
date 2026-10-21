@@ -15,15 +15,20 @@
  * One mono audio-rate UGen. `trig` fires the voice on a non-positive to
  * positive crossing (see MDTrigger). Controls are plain UGen inputs in stock
  * knob order; leave them at 64 for the stock centred sound.
+ *
+ * The optional lock inputs (same order, prefixed `lock`) are per-hit values:
+ * 0..127 is latched at the trigger edge and applied to that hit without the
+ * ordinary knob smoothing; -1 (the default) means "no latch", which keeps
+ * ordinary smoothed behavior. A sequencer parameter lock passes values here.
  */
 MD_EFM_BD : UGen {
     *controls { ^[\PTCH, \DEC, \RAMP, \RDEC, \MOD, \MFRQ, \MDEC, \MFB] }
     *defaults { ^[64, 64, 64, 64, 64, 64, 64, 64] }
-    *ar { arg trig = 0, ptch = 64, dec = 64, ramp = 64, rdec = 64, mod = 64, mfrq = 64, mdec = 64, mfb = 64;
-        ^this.multiNew('audio', trig, ptch, dec, ramp, rdec, mod, mfrq, mdec, mfb)
+    *ar { arg trig = 0, ptch = 64, dec = 64, ramp = 64, rdec = 64, mod = 64, mfrq = 64, mdec = 64, mfb = 64, lockptch = -1, lockdec = -1, lockramp = -1, lockrdec = -1, lockmod = -1, lockmfrq = -1, lockmdec = -1, lockmfb = -1;
+        ^this.multiNew('audio', trig, ptch, dec, ramp, rdec, mod, mfrq, mdec, mfb, lockptch, lockdec, lockramp, lockrdec, lockmod, lockmfrq, lockmdec, lockmfb)
     }
-    *new { arg trig = 0, ptch = 64, dec = 64, ramp = 64, rdec = 64, mod = 64, mfrq = 64, mdec = 64, mfb = 64;
-        ^this.multiNew('audio', trig, ptch, dec, ramp, rdec, mod, mfrq, mdec, mfb)
+    *new { arg trig = 0, ptch = 64, dec = 64, ramp = 64, rdec = 64, mod = 64, mfrq = 64, mdec = 64, mfb = 64, lockptch = -1, lockdec = -1, lockramp = -1, lockrdec = -1, lockmod = -1, lockmfrq = -1, lockmdec = -1, lockmfb = -1;
+        ^this.multiNew('audio', trig, ptch, dec, ramp, rdec, mod, mfrq, mdec, mfb, lockptch, lockdec, lockramp, lockrdec, lockmod, lockmfrq, lockmdec, lockmfb)
     }
 }
 
@@ -34,15 +39,20 @@ MD_EFM_BD : UGen {
  * One mono audio-rate UGen. `trig` fires the voice on a non-positive to
  * positive crossing (see MDTrigger). Controls are plain UGen inputs in stock
  * knob order; leave them at 64 for the stock centred sound.
+ *
+ * The optional lock inputs (same order, prefixed `lock`) are per-hit values:
+ * 0..127 is latched at the trigger edge and applied to that hit without the
+ * ordinary knob smoothing; -1 (the default) means "no latch", which keeps
+ * ordinary smoothed behavior. A sequencer parameter lock passes values here.
  */
 MD_EFM_CB : UGen {
     *controls { ^[\PTCH, \DEC, \SNAP, \FB, \MOD, \MFRQ, \MDEC] }
     *defaults { ^[64, 64, 64, 64, 64, 64, 64] }
-    *ar { arg trig = 0, ptch = 64, dec = 64, snap = 64, fb = 64, mod = 64, mfrq = 64, mdec = 64;
-        ^this.multiNew('audio', trig, ptch, dec, snap, fb, mod, mfrq, mdec)
+    *ar { arg trig = 0, ptch = 64, dec = 64, snap = 64, fb = 64, mod = 64, mfrq = 64, mdec = 64, lockptch = -1, lockdec = -1, locksnap = -1, lockfb = -1, lockmod = -1, lockmfrq = -1, lockmdec = -1;
+        ^this.multiNew('audio', trig, ptch, dec, snap, fb, mod, mfrq, mdec, lockptch, lockdec, locksnap, lockfb, lockmod, lockmfrq, lockmdec)
     }
-    *new { arg trig = 0, ptch = 64, dec = 64, snap = 64, fb = 64, mod = 64, mfrq = 64, mdec = 64;
-        ^this.multiNew('audio', trig, ptch, dec, snap, fb, mod, mfrq, mdec)
+    *new { arg trig = 0, ptch = 64, dec = 64, snap = 64, fb = 64, mod = 64, mfrq = 64, mdec = 64, lockptch = -1, lockdec = -1, locksnap = -1, lockfb = -1, lockmod = -1, lockmfrq = -1, lockmdec = -1;
+        ^this.multiNew('audio', trig, ptch, dec, snap, fb, mod, mfrq, mdec, lockptch, lockdec, locksnap, lockfb, lockmod, lockmfrq, lockmdec)
     }
 }
 
@@ -53,15 +63,20 @@ MD_EFM_CB : UGen {
  * One mono audio-rate UGen. `trig` fires the voice on a non-positive to
  * positive crossing (see MDTrigger). Controls are plain UGen inputs in stock
  * knob order; leave them at 64 for the stock centred sound.
+ *
+ * The optional lock inputs (same order, prefixed `lock`) are per-hit values:
+ * 0..127 is latched at the trigger edge and applied to that hit without the
+ * ordinary knob smoothing; -1 (the default) means "no latch", which keeps
+ * ordinary smoothed behavior. A sequencer parameter lock passes values here.
  */
 MD_EFM_CP : UGen {
     *controls { ^[\PTCH, \DEC, \CLPS, \CDEC, \MOD, \MFRQ, \MDEC, \HPF] }
     *defaults { ^[64, 64, 64, 64, 64, 64, 64, 64] }
-    *ar { arg trig = 0, ptch = 64, dec = 64, clps = 64, cdec = 64, mod = 64, mfrq = 64, mdec = 64, hpf = 64;
-        ^this.multiNew('audio', trig, ptch, dec, clps, cdec, mod, mfrq, mdec, hpf)
+    *ar { arg trig = 0, ptch = 64, dec = 64, clps = 64, cdec = 64, mod = 64, mfrq = 64, mdec = 64, hpf = 64, lockptch = -1, lockdec = -1, lockclps = -1, lockcdec = -1, lockmod = -1, lockmfrq = -1, lockmdec = -1, lockhpf = -1;
+        ^this.multiNew('audio', trig, ptch, dec, clps, cdec, mod, mfrq, mdec, hpf, lockptch, lockdec, lockclps, lockcdec, lockmod, lockmfrq, lockmdec, lockhpf)
     }
-    *new { arg trig = 0, ptch = 64, dec = 64, clps = 64, cdec = 64, mod = 64, mfrq = 64, mdec = 64, hpf = 64;
-        ^this.multiNew('audio', trig, ptch, dec, clps, cdec, mod, mfrq, mdec, hpf)
+    *new { arg trig = 0, ptch = 64, dec = 64, clps = 64, cdec = 64, mod = 64, mfrq = 64, mdec = 64, hpf = 64, lockptch = -1, lockdec = -1, lockclps = -1, lockcdec = -1, lockmod = -1, lockmfrq = -1, lockmdec = -1, lockhpf = -1;
+        ^this.multiNew('audio', trig, ptch, dec, clps, cdec, mod, mfrq, mdec, hpf, lockptch, lockdec, lockclps, lockcdec, lockmod, lockmfrq, lockmdec, lockhpf)
     }
 }
 
@@ -72,15 +87,20 @@ MD_EFM_CP : UGen {
  * One mono audio-rate UGen. `trig` fires the voice on a non-positive to
  * positive crossing (see MDTrigger). Controls are plain UGen inputs in stock
  * knob order; leave them at 64 for the stock centred sound.
+ *
+ * The optional lock inputs (same order, prefixed `lock`) are per-hit values:
+ * 0..127 is latched at the trigger edge and applied to that hit without the
+ * ordinary knob smoothing; -1 (the default) means "no latch", which keeps
+ * ordinary smoothed behavior. A sequencer parameter lock passes values here.
  */
 MD_EFM_CY : UGen {
     *controls { ^[\PTCH, \DEC, \FB, \HPF, \MOD, \MFRQ, \MDEC] }
     *defaults { ^[64, 64, 64, 64, 64, 64, 64] }
-    *ar { arg trig = 0, ptch = 64, dec = 64, fb = 64, hpf = 64, mod = 64, mfrq = 64, mdec = 64;
-        ^this.multiNew('audio', trig, ptch, dec, fb, hpf, mod, mfrq, mdec)
+    *ar { arg trig = 0, ptch = 64, dec = 64, fb = 64, hpf = 64, mod = 64, mfrq = 64, mdec = 64, lockptch = -1, lockdec = -1, lockfb = -1, lockhpf = -1, lockmod = -1, lockmfrq = -1, lockmdec = -1;
+        ^this.multiNew('audio', trig, ptch, dec, fb, hpf, mod, mfrq, mdec, lockptch, lockdec, lockfb, lockhpf, lockmod, lockmfrq, lockmdec)
     }
-    *new { arg trig = 0, ptch = 64, dec = 64, fb = 64, hpf = 64, mod = 64, mfrq = 64, mdec = 64;
-        ^this.multiNew('audio', trig, ptch, dec, fb, hpf, mod, mfrq, mdec)
+    *new { arg trig = 0, ptch = 64, dec = 64, fb = 64, hpf = 64, mod = 64, mfrq = 64, mdec = 64, lockptch = -1, lockdec = -1, lockfb = -1, lockhpf = -1, lockmod = -1, lockmfrq = -1, lockmdec = -1;
+        ^this.multiNew('audio', trig, ptch, dec, fb, hpf, mod, mfrq, mdec, lockptch, lockdec, lockfb, lockhpf, lockmod, lockmfrq, lockmdec)
     }
 }
 
@@ -91,15 +111,20 @@ MD_EFM_CY : UGen {
  * One mono audio-rate UGen. `trig` fires the voice on a non-positive to
  * positive crossing (see MDTrigger). Controls are plain UGen inputs in stock
  * knob order; leave them at 64 for the stock centred sound.
+ *
+ * The optional lock inputs (same order, prefixed `lock`) are per-hit values:
+ * 0..127 is latched at the trigger edge and applied to that hit without the
+ * ordinary knob smoothing; -1 (the default) means "no latch", which keeps
+ * ordinary smoothed behavior. A sequencer parameter lock passes values here.
  */
 MD_EFM_HH : UGen {
     *controls { ^[\PTCH, \DEC, \TREM, \TFRQ, \MOD, \MFRQ, \MDEC, \FB] }
     *defaults { ^[64, 64, 64, 64, 64, 64, 64, 64] }
-    *ar { arg trig = 0, ptch = 64, dec = 64, trem = 64, tfrq = 64, mod = 64, mfrq = 64, mdec = 64, fb = 64;
-        ^this.multiNew('audio', trig, ptch, dec, trem, tfrq, mod, mfrq, mdec, fb)
+    *ar { arg trig = 0, ptch = 64, dec = 64, trem = 64, tfrq = 64, mod = 64, mfrq = 64, mdec = 64, fb = 64, lockptch = -1, lockdec = -1, locktrem = -1, locktfrq = -1, lockmod = -1, lockmfrq = -1, lockmdec = -1, lockfb = -1;
+        ^this.multiNew('audio', trig, ptch, dec, trem, tfrq, mod, mfrq, mdec, fb, lockptch, lockdec, locktrem, locktfrq, lockmod, lockmfrq, lockmdec, lockfb)
     }
-    *new { arg trig = 0, ptch = 64, dec = 64, trem = 64, tfrq = 64, mod = 64, mfrq = 64, mdec = 64, fb = 64;
-        ^this.multiNew('audio', trig, ptch, dec, trem, tfrq, mod, mfrq, mdec, fb)
+    *new { arg trig = 0, ptch = 64, dec = 64, trem = 64, tfrq = 64, mod = 64, mfrq = 64, mdec = 64, fb = 64, lockptch = -1, lockdec = -1, locktrem = -1, locktfrq = -1, lockmod = -1, lockmfrq = -1, lockmdec = -1, lockfb = -1;
+        ^this.multiNew('audio', trig, ptch, dec, trem, tfrq, mod, mfrq, mdec, fb, lockptch, lockdec, locktrem, locktfrq, lockmod, lockmfrq, lockmdec, lockfb)
     }
 }
 
@@ -110,15 +135,20 @@ MD_EFM_HH : UGen {
  * One mono audio-rate UGen. `trig` fires the voice on a non-positive to
  * positive crossing (see MDTrigger). Controls are plain UGen inputs in stock
  * knob order; leave them at 64 for the stock centred sound.
+ *
+ * The optional lock inputs (same order, prefixed `lock`) are per-hit values:
+ * 0..127 is latched at the trigger edge and applied to that hit without the
+ * ordinary knob smoothing; -1 (the default) means "no latch", which keeps
+ * ordinary smoothed behavior. A sequencer parameter lock passes values here.
  */
 MD_EFM_RS : UGen {
     *controls { ^[\PTCH, \DEC, \MOD, \HPF, \SNAR, \SPTC, \SDEC, \SMOD] }
     *defaults { ^[64, 64, 64, 64, 64, 64, 64, 64] }
-    *ar { arg trig = 0, ptch = 64, dec = 64, mod = 64, hpf = 64, snar = 64, sptc = 64, sdec = 64, smod = 64;
-        ^this.multiNew('audio', trig, ptch, dec, mod, hpf, snar, sptc, sdec, smod)
+    *ar { arg trig = 0, ptch = 64, dec = 64, mod = 64, hpf = 64, snar = 64, sptc = 64, sdec = 64, smod = 64, lockptch = -1, lockdec = -1, lockmod = -1, lockhpf = -1, locksnar = -1, locksptc = -1, locksdec = -1, locksmod = -1;
+        ^this.multiNew('audio', trig, ptch, dec, mod, hpf, snar, sptc, sdec, smod, lockptch, lockdec, lockmod, lockhpf, locksnar, locksptc, locksdec, locksmod)
     }
-    *new { arg trig = 0, ptch = 64, dec = 64, mod = 64, hpf = 64, snar = 64, sptc = 64, sdec = 64, smod = 64;
-        ^this.multiNew('audio', trig, ptch, dec, mod, hpf, snar, sptc, sdec, smod)
+    *new { arg trig = 0, ptch = 64, dec = 64, mod = 64, hpf = 64, snar = 64, sptc = 64, sdec = 64, smod = 64, lockptch = -1, lockdec = -1, lockmod = -1, lockhpf = -1, locksnar = -1, locksptc = -1, locksdec = -1, locksmod = -1;
+        ^this.multiNew('audio', trig, ptch, dec, mod, hpf, snar, sptc, sdec, smod, lockptch, lockdec, lockmod, lockhpf, locksnar, locksptc, locksdec, locksmod)
     }
 }
 
@@ -129,15 +159,20 @@ MD_EFM_RS : UGen {
  * One mono audio-rate UGen. `trig` fires the voice on a non-positive to
  * positive crossing (see MDTrigger). Controls are plain UGen inputs in stock
  * knob order; leave them at 64 for the stock centred sound.
+ *
+ * The optional lock inputs (same order, prefixed `lock`) are per-hit values:
+ * 0..127 is latched at the trigger edge and applied to that hit without the
+ * ordinary knob smoothing; -1 (the default) means "no latch", which keeps
+ * ordinary smoothed behavior. A sequencer parameter lock passes values here.
  */
 MD_EFM_SD : UGen {
     *controls { ^[\PTCH, \DEC, \NOIS, \NDEC, \MOD, \MFRQ, \MDEC, \HPF] }
     *defaults { ^[64, 64, 64, 64, 64, 64, 64, 64] }
-    *ar { arg trig = 0, ptch = 64, dec = 64, nois = 64, ndec = 64, mod = 64, mfrq = 64, mdec = 64, hpf = 64;
-        ^this.multiNew('audio', trig, ptch, dec, nois, ndec, mod, mfrq, mdec, hpf)
+    *ar { arg trig = 0, ptch = 64, dec = 64, nois = 64, ndec = 64, mod = 64, mfrq = 64, mdec = 64, hpf = 64, lockptch = -1, lockdec = -1, locknois = -1, lockndec = -1, lockmod = -1, lockmfrq = -1, lockmdec = -1, lockhpf = -1;
+        ^this.multiNew('audio', trig, ptch, dec, nois, ndec, mod, mfrq, mdec, hpf, lockptch, lockdec, locknois, lockndec, lockmod, lockmfrq, lockmdec, lockhpf)
     }
-    *new { arg trig = 0, ptch = 64, dec = 64, nois = 64, ndec = 64, mod = 64, mfrq = 64, mdec = 64, hpf = 64;
-        ^this.multiNew('audio', trig, ptch, dec, nois, ndec, mod, mfrq, mdec, hpf)
+    *new { arg trig = 0, ptch = 64, dec = 64, nois = 64, ndec = 64, mod = 64, mfrq = 64, mdec = 64, hpf = 64, lockptch = -1, lockdec = -1, locknois = -1, lockndec = -1, lockmod = -1, lockmfrq = -1, lockmdec = -1, lockhpf = -1;
+        ^this.multiNew('audio', trig, ptch, dec, nois, ndec, mod, mfrq, mdec, hpf, lockptch, lockdec, locknois, lockndec, lockmod, lockmfrq, lockmdec, lockhpf)
     }
 }
 
@@ -148,15 +183,20 @@ MD_EFM_SD : UGen {
  * One mono audio-rate UGen. `trig` fires the voice on a non-positive to
  * positive crossing (see MDTrigger). Controls are plain UGen inputs in stock
  * knob order; leave them at 64 for the stock centred sound.
+ *
+ * The optional lock inputs (same order, prefixed `lock`) are per-hit values:
+ * 0..127 is latched at the trigger edge and applied to that hit without the
+ * ordinary knob smoothing; -1 (the default) means "no latch", which keeps
+ * ordinary smoothed behavior. A sequencer parameter lock passes values here.
  */
 MD_EFM_XT : UGen {
     *controls { ^[\PTCH, \DEC, \RAMP, \RDEC, \MOD, \MFRQ, \MDEC, \CLIC] }
     *defaults { ^[64, 64, 64, 64, 64, 64, 64, 64] }
-    *ar { arg trig = 0, ptch = 64, dec = 64, ramp = 64, rdec = 64, mod = 64, mfrq = 64, mdec = 64, clic = 64;
-        ^this.multiNew('audio', trig, ptch, dec, ramp, rdec, mod, mfrq, mdec, clic)
+    *ar { arg trig = 0, ptch = 64, dec = 64, ramp = 64, rdec = 64, mod = 64, mfrq = 64, mdec = 64, clic = 64, lockptch = -1, lockdec = -1, lockramp = -1, lockrdec = -1, lockmod = -1, lockmfrq = -1, lockmdec = -1, lockclic = -1;
+        ^this.multiNew('audio', trig, ptch, dec, ramp, rdec, mod, mfrq, mdec, clic, lockptch, lockdec, lockramp, lockrdec, lockmod, lockmfrq, lockmdec, lockclic)
     }
-    *new { arg trig = 0, ptch = 64, dec = 64, ramp = 64, rdec = 64, mod = 64, mfrq = 64, mdec = 64, clic = 64;
-        ^this.multiNew('audio', trig, ptch, dec, ramp, rdec, mod, mfrq, mdec, clic)
+    *new { arg trig = 0, ptch = 64, dec = 64, ramp = 64, rdec = 64, mod = 64, mfrq = 64, mdec = 64, clic = 64, lockptch = -1, lockdec = -1, lockramp = -1, lockrdec = -1, lockmod = -1, lockmfrq = -1, lockmdec = -1, lockclic = -1;
+        ^this.multiNew('audio', trig, ptch, dec, ramp, rdec, mod, mfrq, mdec, clic, lockptch, lockdec, lockramp, lockrdec, lockmod, lockmfrq, lockmdec, lockclic)
     }
 }
 
@@ -167,15 +207,20 @@ MD_EFM_XT : UGen {
  * One mono audio-rate UGen. `trig` fires the voice on a non-positive to
  * positive crossing (see MDTrigger). Controls are plain UGen inputs in stock
  * knob order; leave them at 64 for the stock centred sound.
+ *
+ * The optional lock inputs (same order, prefixed `lock`) are per-hit values:
+ * 0..127 is latched at the trigger edge and applied to that hit without the
+ * ordinary knob smoothing; -1 (the default) means "no latch", which keeps
+ * ordinary smoothed behavior. A sequencer parameter lock passes values here.
  */
 MD_PI_MA : UGen {
     *controls { ^[\GRNS, \DEC, \GLEN, \SIZE, \HARD] }
     *defaults { ^[64, 64, 64, 64, 64] }
-    *ar { arg trig = 0, grns = 64, dec = 64, glen = 64, size = 64, hard = 64;
-        ^this.multiNew('audio', trig, grns, dec, glen, size, hard)
+    *ar { arg trig = 0, grns = 64, dec = 64, glen = 64, size = 64, hard = 64, lockgrns = -1, lockdec = -1, lockglen = -1, locksize = -1, lockhard = -1;
+        ^this.multiNew('audio', trig, grns, dec, glen, size, hard, lockgrns, lockdec, lockglen, locksize, lockhard)
     }
-    *new { arg trig = 0, grns = 64, dec = 64, glen = 64, size = 64, hard = 64;
-        ^this.multiNew('audio', trig, grns, dec, glen, size, hard)
+    *new { arg trig = 0, grns = 64, dec = 64, glen = 64, size = 64, hard = 64, lockgrns = -1, lockdec = -1, lockglen = -1, locksize = -1, lockhard = -1;
+        ^this.multiNew('audio', trig, grns, dec, glen, size, hard, lockgrns, lockdec, lockglen, locksize, lockhard)
     }
 }
 
@@ -186,15 +231,20 @@ MD_PI_MA : UGen {
  * One mono audio-rate UGen. `trig` fires the voice on a non-positive to
  * positive crossing (see MDTrigger). Controls are plain UGen inputs in stock
  * knob order; leave them at 64 for the stock centred sound.
+ *
+ * The optional lock inputs (same order, prefixed `lock`) are per-hit values:
+ * 0..127 is latched at the trigger edge and applied to that hit without the
+ * ordinary knob smoothing; -1 (the default) means "no latch", which keeps
+ * ordinary smoothed behavior. A sequencer parameter lock passes values here.
  */
 MD_TRX_OH : UGen {
     *controls { ^[\GAP, \DEC, \HPF, \LPF, \MTAL] }
     *defaults { ^[64, 64, 64, 64, 64] }
-    *ar { arg trig = 0, gap = 64, dec = 64, hpf = 64, lpf = 64, mtal = 64;
-        ^this.multiNew('audio', trig, gap, dec, hpf, lpf, mtal)
+    *ar { arg trig = 0, gap = 64, dec = 64, hpf = 64, lpf = 64, mtal = 64, lockgap = -1, lockdec = -1, lockhpf = -1, locklpf = -1, lockmtal = -1;
+        ^this.multiNew('audio', trig, gap, dec, hpf, lpf, mtal, lockgap, lockdec, lockhpf, locklpf, lockmtal)
     }
-    *new { arg trig = 0, gap = 64, dec = 64, hpf = 64, lpf = 64, mtal = 64;
-        ^this.multiNew('audio', trig, gap, dec, hpf, lpf, mtal)
+    *new { arg trig = 0, gap = 64, dec = 64, hpf = 64, lpf = 64, mtal = 64, lockgap = -1, lockdec = -1, lockhpf = -1, locklpf = -1, lockmtal = -1;
+        ^this.multiNew('audio', trig, gap, dec, hpf, lpf, mtal, lockgap, lockdec, lockhpf, locklpf, lockmtal)
     }
 }
 
@@ -205,14 +255,19 @@ MD_TRX_OH : UGen {
  * One mono audio-rate UGen. `trig` fires the voice on a non-positive to
  * positive crossing (see MDTrigger). Controls are plain UGen inputs in stock
  * knob order; leave them at 64 for the stock centred sound.
+ *
+ * The optional lock inputs (same order, prefixed `lock`) are per-hit values:
+ * 0..127 is latched at the trigger edge and applied to that hit without the
+ * ordinary knob smoothing; -1 (the default) means "no latch", which keeps
+ * ordinary smoothed behavior. A sequencer parameter lock passes values here.
  */
 MD_TRX_SD : UGen {
     *controls { ^[\PTCH, \DEC, \BUMP, \BENV, \SNAP, \TONE, \TUNE, \CLIP] }
     *defaults { ^[64, 64, 64, 64, 64, 64, 64, 64] }
-    *ar { arg trig = 0, ptch = 64, dec = 64, bump = 64, benv = 64, snap = 64, tone = 64, tune = 64, clip = 64;
-        ^this.multiNew('audio', trig, ptch, dec, bump, benv, snap, tone, tune, clip)
+    *ar { arg trig = 0, ptch = 64, dec = 64, bump = 64, benv = 64, snap = 64, tone = 64, tune = 64, clip = 64, lockptch = -1, lockdec = -1, lockbump = -1, lockbenv = -1, locksnap = -1, locktone = -1, locktune = -1, lockclip = -1;
+        ^this.multiNew('audio', trig, ptch, dec, bump, benv, snap, tone, tune, clip, lockptch, lockdec, lockbump, lockbenv, locksnap, locktone, locktune, lockclip)
     }
-    *new { arg trig = 0, ptch = 64, dec = 64, bump = 64, benv = 64, snap = 64, tone = 64, tune = 64, clip = 64;
-        ^this.multiNew('audio', trig, ptch, dec, bump, benv, snap, tone, tune, clip)
+    *new { arg trig = 0, ptch = 64, dec = 64, bump = 64, benv = 64, snap = 64, tone = 64, tune = 64, clip = 64, lockptch = -1, lockdec = -1, lockbump = -1, lockbenv = -1, locksnap = -1, locktone = -1, locktune = -1, lockclip = -1;
+        ^this.multiNew('audio', trig, ptch, dec, bump, benv, snap, tone, tune, clip, lockptch, lockdec, lockbump, lockbenv, locksnap, locktone, locktune, lockclip)
     }
 }

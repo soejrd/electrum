@@ -97,39 +97,74 @@ var mkPattern = {
     check.("track1 step0 base", seq.effectiveValues(1, 0)[0] == 100);
 }.value;
 
-/* ---- lead dispatch: target one step ahead, hit sees settled ----------- */
-"--- lead dispatch ---".postln;
+/* ---- per-hit latch dispatch ------------------------------------------- */
+"--- per-hit latch dispatch ---".postln;
 {
     var pat = mkPattern.value;
     var sink = MDRecordingSink.new;
-    var seq = MDSequencer.new(pat, sink, 1);
+    var seq = MDSequencer.new(pat, sink);
+    var latchStep1, latchStep2;
     seq.setBase(0, 0, 64);
     seq.setLock(0, 1, 0, 100);      /* step 1 locks PTCH=100 */
+    seq.setTrig(0, 0, true);
+    seq.setTrig(0, 1, true);
+    seq.setTrig(0, 2, true);
     seq.start(0);
-    seq.advanceStep(100);           /* boundary 0: fire step 0 */
-    check.("boundary0 hit sees base 64", ev.(sink, 0, 0)[\sounding][0] == 64);
-    check.("boundary0 targets step1 lock", ev.(sink, 0, 0)[\target][0] == 100);
-    check.("boundary0 trig is step0", ev.(sink, 0, 0)[\trig] == false);
-    seq.advanceStep(200);           /* boundary 1: fire step 1 */
-    check.("boundary1 hit sees lock 100", ev.(sink, 1, 0)[\sounding][0] == 100);
-    check.("boundary1 targets step2 base", ev.(sink, 1, 0)[\target][0] == 64);
-    check.("boundary1 step index", ev.(sink, 1, 0)[\step] == 1);
+    seq.advanceStep(100);           /* boundary 0 */
+    seq.advanceStep(200);           /* boundary 1 */
+    seq.advanceStep(300);           /* boundary 2 */
+    latchStep1 = ev.(sink, 1, 0)[\latch];
+    latchStep2 = ev.(sink, 2, 0)[\latch];
+    check.("step0 hit has no latch", ev.(sink, 0, 0)[\latch][0].isNil);
+    check.("step1 hit latches the lock",
+        latchStep1[0] == 100 && ev.(sink, 1, 0)[\visible][0] == 100);
+    check.("step1 hit base stays base", ev.(sink, 1, 0)[\base][0] == 64);
+    /* Unlocked steps carry no lock of their own; the voice adapter restores
+     * the previous hit's latched controls to base (verified in md_lock_test). */
+    check.("step2 unlocked hit carries no lock", latchStep2[0].isNil);
+    check.("step2 unlocked visible is base", ev.(sink, 2, 0)[\visible][0] == 64);
+    check.("non-locked control keeps ordinary path (nil latch)",
+        latchStep1[1].isNil && latchStep2[1].isNil);
 }.value;
 
-/* leadSteps = 0: target at the boundary -> hit sees the pre-change value */
-"--- lead dispatch, leadSteps 0 (limitation made visible) ---".postln;
+/* consecutive locks: each hit carries its own value, no stale carry-over */
+"--- consecutive locks ---".postln;
 {
     var pat = mkPattern.value;
     var sink = MDRecordingSink.new;
-    var seq = MDSequencer.new(pat, sink, 0);
+    var seq = MDSequencer.new(pat, sink);
     seq.setBase(0, 0, 64);
-    seq.setLock(0, 1, 0, 100);
+    seq.setLock(0, 2, 0, 90);
+    seq.setLock(0, 3, 0, 110);
+    (2..4).do { |i| seq.setTrig(0, i, true) };
     seq.start(0);
-    seq.advanceStep(100);           /* boundary0: fire step0, target step0=base */
-    seq.advanceStep(200);           /* boundary1: fire step1 (sees base: stale) */
-    seq.advanceStep(300);           /* boundary2: fire step2 (sees step1's 100) */
-    check.("lead0 step1 hit sees base (stale)", ev.(sink, 1, 0)[\sounding][0] == 64);
-    check.("lead0 step2 hit sees lock", ev.(sink, 2, 0)[\sounding][0] == 100);
+    5.do { |i| seq.advanceStep(i * 100) };
+    check.("step2 latches 90", ev.(sink, 2, 0)[\latch][0] == 90);
+    check.("step3 latches 110", ev.(sink, 3, 0)[\latch][0] == 110);
+    check.("step4 unlocked carries no lock", ev.(sink, 4, 0)[\latch][0].isNil);
+    check.("step4 visible base", ev.(sink, 4, 0)[\visible][0] == 64);
+}.value;
+
+/* bypass: no latch from locks, but a previous lock still restores */
+"--- bypass with latch ---".postln;
+{
+    var pat = mkPattern.value;
+    var sink = MDRecordingSink.new;
+    var seq = MDSequencer.new(pat, sink);
+    seq.setBase(0, 1, 70);
+    seq.setLock(0, 1, 1, 20);
+    seq.setTrig(0, 1, true);
+    seq.setTrig(0, 2, true);
+    seq.start(0);
+    seq.advanceStep(0);
+    seq.advanceStep(100);
+    seq.setLockEnabled(false);
+    seq.advanceStep(200);
+    check.("lock active on step1", ev.(sink, 1, 0)[\latch][1] == 20);
+    check.("bypass step2 carries no lock", ev.(sink, 2, 0)[\latch][1].isNil);
+    check.("bypass step2 visible base", ev.(sink, 2, 0)[\visible][1] == 70);
+    seq.setLockEnabled(true);
+    check.("stored lock still there", seq.pattern.tracks[0].steps[1].lockAt(1) == 20);
 }.value;
 
 /* ---- wraparound ------------------------------------------------------- */
@@ -139,16 +174,18 @@ var mkPattern = {
     var sink = MDRecordingSink.new;
     var seq = MDSequencer.new(pat, sink, 1);
     seq.setLock(0, 0, 0, 111);
+    seq.setTrig(0, 0, true);
+    seq.setTrig(0, 15, true);
     seq.start(0);
     /* 16 boundaries: fire steps 0..15, ending back on step 0. */
     16.do { |i| seq.advanceStep(i * 100) };
     check.("wrapped to step 0", seq.currentStep == 0);
-    /* boundary 15 fires step 15 and targets the wrapped step 0 lock. */
-    check.("step15 boundary targets wrapped step0 lock",
-        ev.(sink, 15, 0)[\target][0] == 111);
-    /* boundary 16 fires the wrapped step 0 and sees its lock. */
+    /* step 15 is unlocked but follows step 0's lock, so it latches the base
+     * restore; the wrapped step 0 then latches its own lock. */
+    check.("step15 hit carries no lock", ev.(sink, 15, 0)[\latch][0].isNil);
+    /* boundary 16 fires the wrapped step 0 and latches its lock. */
     seq.advanceStep(1600);
-    check.("step0 after wrap sees its lock", ev.(sink, 16, 0)[\sounding][0] == 111);
+    check.("step0 after wrap latches its lock", ev.(sink, 16, 0)[\latch][0] == 111);
 }.value;
 
 /* ---- trig toggle ------------------------------------------------------ */
@@ -172,6 +209,7 @@ var mkPattern = {
     var seq = MDSequencer.new(pat, sink, 1);
     var before, blockCount;
     seq.setLock(0, 0, 0, 120);
+    seq.setTrig(0, 0, true);
     seq.start(0);
     seq.advanceStep(100);
     seq.advanceStep(200);
@@ -189,7 +227,10 @@ var mkPattern = {
     seq.start(400);
     /* The restart emits a fresh prime block at index `before`. */
     check.("restart re-primes step0", sink.blocks[before][1][0][\step] == 0);
-    check.("restart primes step0 lock", sink.blocks[before][1][0][\sounding][0] == 120);
+    check.("restart primes base not lock", sink.blocks[before][1][0][\base][0] == 64);
+    seq.advanceStep(0);
+    check.("first hit after restart latches its lock",
+        ev.(sink, 0, 0)[\latch][0] == 120);
 }.value;
 
 /* ---- snapshot shape --------------------------------------------------- */

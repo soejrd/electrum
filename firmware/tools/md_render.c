@@ -7,7 +7,13 @@
  *
  * Usage:
  *   md_render --voice EFM_BD --frames 4096 --chunk 512 \
- *             --trigger 0,1024 [--set 3:96@512] [--script FILE] [--raw FILE]
+ *             --trigger 0,1024 [--set 3:96@512]
+ *             [--latch 3:96@1024] [--script FILE] [--raw FILE]
+ *
+ * --set changes an ordinary (smoothed) knob target. --latch applies a per-hit
+ * value through md_voice_instance_latch_controls at that frame, which is what
+ * the UGen does at a trigger edge; place it on the trigger frame to model a
+ * parameter lock.
  *
  * --script takes a small line-oriented scenario file, which is how the
  * validation tests express dense parameter updates and repeat replacement:
@@ -24,7 +30,7 @@
 #include "md_voice_registry.h"
 
 typedef struct event {
-    enum { EV_TRIGGER, EV_SET, EV_RESET } kind;
+    enum { EV_TRIGGER, EV_SET, EV_LATCH, EV_RESET } kind;
     int index;
     int value;
     long frame;
@@ -70,7 +76,29 @@ static int parse_script(const char *path, event *ev, int *count)
 static int cmp_event(const void *a, const void *b)
 {
     const event *x = a, *y = b;
-    return (x->frame > y->frame) - (x->frame < y->frame);
+    if (x->frame != y->frame) return (x->frame > y->frame) - (x->frame < y->frame);
+    /* At one frame: ordinary sets, then latches, then reset, then the trigger,
+     * so a lock is in place for the hit it belongs to. Indexed by EV_* order:
+     * TRIGGER, SET, LATCH, RESET. */
+    static const int order[] = { 3 /* trigger */, 0 /* set */, 1 /* latch */,
+                                 2 /* reset */ };
+    return order[x->kind] - order[y->kind];
+}
+
+/* Apply the current latch values; set_control marks "latched" per event. */
+static unsigned char latchValues[MD_VOICE_MAX_CONTROLS];
+static unsigned char latchBase[MD_VOICE_MAX_CONTROLS];
+/* `--latch 3:96@F` names a control locked for the hit at F. Latches are applied
+ * at the trigger, exactly as the UGen does (including the base restore for
+ * controls the previous hit locked), so a latch without a trigger has no
+ * effect. `--set` supplies the ordinary base used for that restore. */
+static unsigned latchMask;
+
+static void note_latch(const event *e)
+{
+    if ((unsigned)e->index >= MD_VOICE_MAX_CONTROLS) return;
+    latchValues[e->index] = (unsigned char)(e->value > 127 ? 127 : e->value);
+    latchMask |= 1u << (unsigned)e->index;
 }
 
 int main(int argc, char **argv)
@@ -96,6 +124,12 @@ int main(int argc, char **argv)
                 fprintf(stderr, "bad --set (want INDEX:VALUE@FRAME)\n"); return 2;
             }
             ev[nev++] = (event){ EV_SET, index, value, frame };
+        } else if (!strcmp(argv[i], "--latch") && i + 1 < argc) {
+            int index, value; long frame;
+            if (sscanf(argv[++i], "%d:%d@%ld", &index, &value, &frame) != 3) {
+                fprintf(stderr, "bad --latch (want INDEX:VALUE@FRAME)\n"); return 2;
+            }
+            ev[nev++] = (event){ EV_LATCH, index, value, frame };
         } else if (!strcmp(argv[i], "--script") && i + 1 < argc) script = argv[++i];
         else if (!strcmp(argv[i], "--raw") && i + 1 < argc) raw = argv[++i];
         else if (!strcmp(argv[i], "--list")) {
@@ -137,9 +171,22 @@ int main(int argc, char **argv)
     while (pos < frames) {
         while (next_event < nev && ev[next_event].frame == pos) {
             const event *e = &ev[next_event++];
-            if (e->kind == EV_TRIGGER) md_voice_instance_trigger(memory);
-            else if (e->kind == EV_SET) md_voice_instance_set_control(memory, (unsigned)e->index, (unsigned)e->value);
-            else md_voice_instance_reset(memory);
+            if (e->kind == EV_TRIGGER) {
+                /* Same order as mdVoiceLatch + trigger in the UGen. */
+                md_voice_instance_latch_controls(memory, latchMask, latchValues,
+                                                 latchBase);
+                md_voice_instance_trigger(memory);
+                latchMask = 0;                 /* latch belongs to one hit */
+            } else if (e->kind == EV_SET) {
+                md_voice_instance_set_control(memory, (unsigned)e->index,
+                                              (unsigned)e->value);
+                if ((unsigned)e->index < MD_VOICE_MAX_CONTROLS)
+                    latchBase[e->index] = (unsigned char)e->value;
+            } else if (e->kind == EV_LATCH) {
+                note_latch(e);
+            }
+            else { md_voice_instance_reset(memory);
+                   memset(latchValues, 0, sizeof latchValues); }
         }
         /* Do not run past the next scheduled event: it must land on its frame. */
         long limit = frames - pos;

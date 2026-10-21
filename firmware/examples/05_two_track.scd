@@ -25,8 +25,9 @@
  *   ~mdSeq.setLockEnabled(false)           bypass locks; stored locks kept
  *   ~mdSeq.snapshot                        transport/step/base/lock state
  *
- * Locks are dispatched one step ahead (leadSteps = 1) because the reference
- * voices smooth control targets; see docs/sequencer.md.
+ * A lock is latched at its own hit's trigger, so it does not affect the
+ * preceding hit and the following unlocked hit returns to base. See
+ * docs/sequencer.md.
  */
 (
 var syntaxOnly = ("MD_SYNTAX_ONLY".getenv ?? "0").asInteger != 0;

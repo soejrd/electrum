@@ -68,33 +68,37 @@ instance isolation, unsupported-rate behavior and arbitrary within-block timing.
 ## Sequencer (two-track slice)
 
 The sequencer has its own checks, in order of cost. See
-[../docs/sequencer.md](../docs/sequencer.md) for the design and the measured
-lock-settling behaviour.
+[../docs/sequencer.md](../docs/sequencer.md) for the design.
 
 ```
 # 1. deterministic model checks: merge, restoration, removal, bypass,
-#    track isolation, wraparound, stop/restart, lead dispatch. No server.
+#    track isolation, wraparound, stop/restart, which lock each event carries.
 sclang -l <config> firmware/tests/sequencer_test.scd
 
-# 2. live transport on a private 44.1 kHz server: real clock, live tempo/trig/
+# 2. exact per-hit latch checks on the voice engine (no server): pitch and
+#    decay, both voices, alternating/consecutive locks, first hit, loop wrap,
+#    120/90/160 BPM. Reads each voice's own control clock at every trigger.
+./firmware/build/md_lock_test
+
+# 3. live transport on a private 44.1 kHz server: real clock, live tempo/trig/
 #    lock edits, repeated start/stop, no stray nodes or routines.
 sclang -l <config> firmware/tests/sequencer_live_test.scd
 
-# 3. what a locked hit actually receives (native + scsynth settling).
-python3 firmware/tests/sequencer_audio_check.py \
+# 4. latch path on the real server vs the native engine, sample for sample.
+python3 firmware/tests/sequencer_latch_check.py \
     --scsynth /path/to/scsynth --plugins /path/to/stock/plugins
 ```
 
 `gen_gate_probes.scd` regenerates the server-gated probe SynthDefs used by the
-audio check.
+latch check.
 
 Results on 21 October 2026, this Mac:
 
-- `sequencer_test.scd`: 37/37 pass.
+- `sequencer_test.scd`: 44/44 pass.
+- `md_lock_test`: 97/97 pass.
 - `sequencer_live_test.scd`: 23/23 pass.
-- `sequencer_audio_check.py`: pass. With the sequencer default (one-step lead)
-  both voices deliver the locked decay; with lead 0 the hit receives the
-  pre-change value.
+- `sequencer_latch_check.py`: pass; all 12 combinations sample-identical
+  between scsynth and `md_render` (max error 0), every locked hit audible.
 - The existing plugin comparison still passes 99/99 (11 voices).
 
 These are Mac observations, not Pi measurements.

@@ -101,7 +101,8 @@ srv.waitForBoot {
 
     /* Restart lands on step 0 again. */
     app.start(pat);
-    srv.sync;
+    /* `start` resets transport synchronously; check before the clock's first
+     * tick advances it, so this is not a timing race. */
     check.("restart from step 0", app.sequencer.currentStep == 0);
     app.stop;
     srv.sync;

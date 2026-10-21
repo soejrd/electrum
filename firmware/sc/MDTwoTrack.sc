@@ -83,10 +83,16 @@ MDTwoTrack {
             var name = ("md_tt_" ++ suffix).asSymbol;
             SynthDef(name, { |out = 0, trig = 0, amp = 0.5|
                 var gate = Trig1.kr(Changed.kr(trig), 0.002);
-                var sig = cls.new1('audio', gate,
-                    *cls.controls.collect { |c|
-                        NamedControl.kr(c.asString.toLower.asSymbol, 64)
-                    });
+                var base = cls.controls.collect { |c|
+                    NamedControl.kr(c.asString.toLower.asSymbol, 64)
+                };
+                /* Per-hit lock values; -1 means "no latch, use the smoothed
+                 * base value above". The sequencer sets these on trigger. */
+                var locks = cls.controls.collect { |c|
+                    NamedControl.kr(("lock" ++ c.asString.toLower).asSymbol, -1)
+                };
+                var args = [gate] ++ base ++ locks;
+                var sig = cls.performArgs('new1', ['audio'] ++ args);
                 var env = EnvGen.kr(Env([1, 1, 0], [dur, 0.02]), gate);
                 Out.ar(out, (sig * env * amp).dup);
             }).add;
@@ -127,8 +133,8 @@ MDTwoTrack {
         sequencer = MDSequencer.new(pat, sink, 1);
         sequencer.driver = MDSequencerDriver.new(sequencer, pat.tempo);
         sequencer.driver.start;
-        ("MDTwoTrack: playing 2 tracks at % BPM; leadSteps %"
-            .format(pat.tempo, sequencer.leadSteps)).postln;
+        ("MDTwoTrack: playing 2 tracks at % BPM; per-hit lock latch"
+            .format(pat.tempo)).postln;
         ^this
     }
 

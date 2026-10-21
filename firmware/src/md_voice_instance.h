@@ -59,6 +59,35 @@ void md_voice_instance_set_control_f(void *memory, unsigned index, float value);
  * the voice does not apply it immediately. */
 void md_voice_instance_trigger(void *memory);
 
+/* Per-hit control latch (parameter lock).
+ *
+ * Ordinary knob changes glide (md_control_clock_target) and that stays the
+ * default. A lock instead belongs to one hit, so it is applied like this:
+ *
+ *   - controls in `mask` are written into the voice's control clock as target,
+ *     smoothed and published value, so the hit reads them exactly at its own
+ *     sample with no glide and no lead time;
+ *   - controls latched by the *previous* hit but not by this one are restored to
+ *     the ordinary value in `base` (the knob input at this trigger), so the
+ *     following unlocked hit uses base settings and no lock leaks forward;
+ *   - all other controls are untouched and keep their ordinary smoothed path,
+ *     so default DSP behavior is preserved for ordinary knob moves.
+ *
+ * `base` may be NULL, in which case controls being restored keep their current
+ * value instead (useful for a one-shot latch with no ordinary input).
+ *
+ * Call it immediately before md_voice_instance_trigger for the same hit.
+ * Returns 0 on success, -1 if the voice does not expose a control clock. */
+int md_voice_instance_latch_controls(void *memory, unsigned mask,
+                                     const unsigned char *values,
+                                     const unsigned char *base);
+
+/* Forget which controls the previous hit latched (e.g. after reset/seek). */
+void md_voice_instance_latch_reset(void *memory);
+
+/* True when the voice exposes the shared md_control_clock for latching. */
+int md_voice_instance_can_latch(const void *memory);
+
 /* Render `frames` mono samples into `out`. `frames` may be any positive count. */
 void md_voice_instance_render(void *memory, float *out, unsigned frames);
 

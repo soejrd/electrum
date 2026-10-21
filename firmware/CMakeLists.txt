@@ -153,6 +153,23 @@ if(UNIX AND NOT APPLE)
     target_link_libraries(md_bench PRIVATE m)
 endif()
 
+# ---------------------------------------------------------------------------
+# Per-hit lock/latch checks (no SuperCollider runtime required).
+# ---------------------------------------------------------------------------
+add_executable(md_lock_test
+    tests/md_lock_test.c
+    src/md_voice_registry.c
+    src/md_voice_instance.c
+    ${MD_VOICE_SOURCES}
+)
+target_include_directories(md_lock_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/src"
+    ${MD_VOICE_INCLUDES}
+)
+if(UNIX AND NOT APPLE)
+    target_link_libraries(md_lock_test PRIVATE m)
+endif()
+
 if(NOT MD_PLUGIN_INSTALL_DIR)
     set(MD_PLUGIN_INSTALL_DIR "~/.local/share/SuperCollider/Extensions" CACHE PATH
         "Where `make install` copies MDVoices.scx")

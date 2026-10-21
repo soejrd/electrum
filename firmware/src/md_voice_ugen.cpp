@@ -18,6 +18,13 @@
  *               trigger input and delivered at that sample. Voices that act
  *               immediately (EFM-*) start there; voices that queue until their
  *               next boundary (TRX-*, PI-*) keep that behaviour.
+ *   Locks       the optional inputs after the ordinary controls carry per-hit
+ *               lock values: inputs N..2N-1 are latched for the 8-control
+ *               voices (N = control count), sampled at the trigger edge and
+ *               written straight into the voice's control clock. A latch is a
+ *               separate path from ordinary knob smoothing: it applies only to
+ *               the hit that raised it, and base values stay in the clock
+ *               target so the following ordinary change glides from there.
  *   Memory      instance state comes from RTAlloc in the constructor and is
  *               returned in the destructor. The render path allocates nothing,
  *               does no file or lock I/O, and is safe to call on the audio
@@ -44,8 +51,10 @@ namespace {
 struct MDVoiceUGen : public Unit {
     void *   state;                                /* md_voice_instance block */
     int      ctlCount;
+    int      latchFirst;                           /* first latch input, 0 = none */
     float    ctlLast[MD_VOICE_MAX_CONTROLS];       /* memoised knob targets  */
     int      ctlPrimed[MD_VOICE_MAX_CONTROLS];
+    unsigned lockFirst[MD_VOICE_MAX_CONTROLS];     /* latch input index        */
     float    prevTrig;
     int      toBoundary;                           /* samples to next tick   */
     int      rateOk;
@@ -78,6 +87,29 @@ void mdVoiceReadControls(MDVoiceUGen *unit, int sample)
     }
 }
 
+/* Latch the per-hit lock inputs for one trigger edge, at its exact sample.
+ * A negative lock input means "no latch" (the sentinel default, which keeps the
+ * ordinary smoothed path); 0..127 is latched immediately. */
+void mdVoiceLatch(MDVoiceUGen *unit, int sample)
+{
+    unsigned mask = 0;
+    unsigned char values[MD_VOICE_MAX_CONTROLS];
+    unsigned char base[MD_VOICE_MAX_CONTROLS];
+    if (!unit->latchFirst) { md_voice_instance_latch_reset(unit->state); return; }
+    for (int i = 0; i < unit->ctlCount; ++i) {
+        float b = inputAt(unit, i + 1, sample);
+        base[i] = (unsigned char)(b < 0.0f ? 0.0f : (b > 127.0f ? 127.0f : b));
+        float v = inputAt(unit, (int)unit->lockFirst[i], sample);
+        if (!(v == v)) continue;                    /* NaN: leave alone */
+        if (v < 0.0f) continue;                     /* sentinel: no latch */
+        if (v > 127.0f) v = 127.0f;
+        values[i] = (unsigned char)(unsigned)v;
+        mask |= 1u << i;
+    }
+    /* Always call: it also restores controls latched by the previous hit. */
+    md_voice_instance_latch_controls(unit->state, mask, values, base);
+}
+
 void mdVoiceBadRate(MDVoiceUGen *unit, int inNumSamples)
 {
     (void)unit;
@@ -98,12 +130,14 @@ void mdVoiceConstruct(Unit *unitPtr, const char *name,
     SETCALC(mdVoiceBadRate);
     unit->state = 0;
     unit->ctlCount = 0;
+    unit->latchFirst = 0;
     unit->prevTrig = 0.0f;
     unit->toBoundary = 0;
     unit->rateOk = 0;
     for (unsigned i = 0; i < MD_VOICE_MAX_CONTROLS; ++i) {
         unit->ctlPrimed[i] = 0;
         unit->ctlLast[i] = 0.0f;
+        unit->lockFirst[i] = 0;
     }
 
     unit->state = (void *)RTAlloc(unit->mWorld,
@@ -120,6 +154,15 @@ void mdVoiceConstruct(Unit *unitPtr, const char *name,
     }
 
     unit->ctlCount = (int)md_voice_instance_control_count(unit->state);
+
+    /* Optional per-hit latch inputs directly after the ordinary controls.
+     * Absent inputs leave the voice on its ordinary smoothed path. */
+    if (md_voice_instance_can_latch(unit->state)
+        && unit->mNumInputs >= 1 + 2 * unit->ctlCount) {
+        unit->latchFirst = 1 + unit->ctlCount;
+        for (int i = 0; i < unit->ctlCount; ++i)
+            unit->lockFirst[i] = (unsigned)(unit->latchFirst + i);
+    }
 
     /* Requirement: never silently change pitch or timing. The voice ABI is
      * 44.1 kHz; anything else is a hard, visible failure at construction. */
@@ -177,6 +220,7 @@ void mdVoiceRender(MDVoiceUGen *unit, float *out, const float *trig,
         if (run == 0) {
             /* The sample at `pos` starts a trigger. Raise it, then render at
              * least one frame so the loop always progresses. */
+            mdVoiceLatch(unit, pos);
             md_voice_instance_trigger(state);
             unit->prevTrig = inputAt(unit, 0, pos);
             run = 1;

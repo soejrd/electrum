@@ -16,8 +16,21 @@ translated, reordered or optimised.
 ```
 in 0            = trigger gate (fires on a non-positive to positive crossing)
 in 1..N         = controls, stock knob order, 0..127, centre 64
+in N+1..2N      = optional per-hit lock values (0..127, -1 = no latch)
 out 0           = mono audio at 44.1 kHz
 ```
+
+## Per-hit locks versus ordinary controls
+
+Inputs 1..N are ordinary knobs: they go through the voice's measured
+smooth/latch clock and are unchanged. The optional inputs after them are
+per-hit lock values. They are read at the trigger edge and written straight
+into the voice's control clock for that hit
+(`md_voice_instance_latch_controls`), so a lock is exact on its own sample and
+never arrives early for a neighbouring hit. Controls the previous hit latched
+but the current one does not are restored to the ordinary value at the
+trigger. Voices without those inputs, or with `-1` in them, behave exactly as
+before.
 
 ## Instance state
 

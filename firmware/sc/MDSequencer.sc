@@ -17,17 +17,22 @@
  *
  * Parameter-lock dispatch
  * -----------------------
- * A lock is a control *target* change, and the reference voices smooth/latch
- * control targets on their own clock (raw <- (3*raw+target)/4 once per 12
- * DSP blocks = 384 samples). A target set at the triggering sample therefore
- * does not reach the hit it is placed on; it reaches a later hit. `MDSequencer`
- * resolves a step's effective values (base + that step's locks) exactly and
- * unconditionally restores the base for controls a step does not lock, but the
- * sink may target those values one step *ahead* of the hit (leadSteps = 1, the
- * default) so the hit the lock belongs to sees the settled value. Hit times
- * never move; only the control-target time does. leadSteps = 0 targets at the
- * boundary itself, which is what makes the limitation visible. See
- * docs/sequencer.md and tests/README.md for the measurement and recommendation.
+ * A lock belongs to the hit on its own step. Ordinary knob changes keep the
+ * reference voices' smoothed/latched clock (raw <- (3*raw+target)/4 per 384
+ * samples); a lock does not use that path. Each event carries the track base
+ * as the ordinary target and the step's effective values (base + locks) as a
+ * per-hit latch. The sink sends the latch through the UGen's lock inputs, which
+ * the adapter writes straight into the voice's control clock at the trigger
+ * sample. So:
+ *
+ *   - the preceding hit is not retuned early (base stayed in the ordinary path);
+ *   - the locked hit receives the lock immediately, at its own sample;
+ *   - the following unlocked step sends base again, so it uses base settings;
+ *   - an adjacent locked step latches its own values, with no stale carry-over.
+ *
+ * The latch also updates the voice's control target, so the ring after a lock
+ * continues from the locked value until the next event resets it to base. That
+ * ring/tail rule is provisional; see docs/sequencer.md.
  */
 MDPatternStep {
     var <>trig;                 /* Boolean: does this step fire the voice */
@@ -147,41 +152,37 @@ MDPattern {
 MDSequencer {
     var <>pattern;
     var <>sink;
-    var <>leadSteps;            /* 0 = target at the boundary, 1 = one step early */
     var <>state;                /* \stopped or \playing */
     var <>currentStep;
     var <>selectedTrack;
     var <>driver;               /* optional MDSequencerDriver that owns it */
-    var sounding;               /* per track: the values the next hit will see */
 
-    *new { |pattern, sink = nil, leadSteps = 1|
-        ^super.new.init(pattern, sink, leadSteps)
+    *new { |pattern, sink = nil|
+        ^super.new.init(pattern, sink)
     }
-    init { |p, s, lead|
+    init { |p, s|
         pattern = p;
         sink = s ?? { MDNullSink.new };
-        leadSteps = lead.asInteger.clip(0, 1);
         state = \stopped;
         currentStep = 0;
         selectedTrack = 0;
-        sounding = Array.fill(pattern.trackCount, { Array.new });
     }
     tracks { ^pattern.tracks }
     trackCount { ^pattern.trackCount }
     stepCount { ^pattern.length }
     isPlaying { ^state == \playing }
 
-    /* Prime: target step 0's effective values without firing. The first
-     * boundary arrives one lead later, so step 0's hit sees them settled. */
+    /* Set the ordinary (smoothed) control path to each track's base values
+     * without firing. Base stays the smoothed knob value; a lock is applied
+     * separately, per hit. */
     prime { |time = 0|
         var block = List.new;
         pattern.tracks.do { |trk, i|
-            var values = trk.effective(0, pattern.lockEnabled);
-            sounding[i] = values.copy;
             block.add((
                 track: i, step: 0, trig: false,
-                sounding: values.copy, target: values.copy,
-                lockEnabled: pattern.lockEnabled
+                base: trk.base.copy,
+                visible: trk.base.copy,
+                values: trk.base.copy
             ));
         };
         sink.emitBlock(time, block);
@@ -196,26 +197,36 @@ MDSequencer {
     stop { |time = 0|
         state = \stopped;
         currentStep = 0;
-        sounding = Array.fill(pattern.trackCount, { Array.new });
     }
-    /* One boundary: fire the current step, and target the values for
-     * `leadSteps` ahead. Returns the emitted block. */
+    /* One boundary. The event carries:
+     *   base     ordinary smoothed control values (always the track base)
+     *   visible  effective values shown/recorded for this step (base + locks)
+     *   latch    per-control latch value for this hit, or nil for "leave the
+     *            ordinary smoothed value alone"
+     *
+     * Only controls this step locks are latched, so ordinary knob smoothing is
+     * untouched everywhere else. The voice adapter remembers which controls the
+     * previous hit latched and restores those to base on this hit, so an
+     * unlocked step after a locked one is exact, not a glide back. */
     advanceStep { |time = 0|
         var block = List.new;
         var step = currentStep;
         if(state != \playing) { ^block };
         pattern.tracks.do { |trk, i|
             var trkStep = trk.steps.wrapAt(step);
-            var nextStep = (step + leadSteps).wrap(0, pattern.length - 1);
-            var target = trk.effective(nextStep, pattern.lockEnabled);
+            var values = trk.effective(step, pattern.lockEnabled);
+            var latch = Array.fill(trk.controlCount, { nil });
+            if(trkStep.trig && pattern.lockEnabled) {
+                trkStep.locks.keysValuesDo { |ci, lv| latch[ci] = lv };
+            };
             block.add((
                 track: i, step: step,
                 trig: trkStep.trig,
-                sounding: (sounding[i] ?? []).copy,
-                target: target.copy,
-                lockEnabled: pattern.lockEnabled
+                base: trk.base.copy,
+                visible: values,
+                values: values,
+                latch: latch
             ));
-            sounding[i] = target.copy;
         };
         sink.emitBlock(time, block);
         currentStep = (step + 1) % pattern.length;
@@ -249,7 +260,7 @@ MDSequencer {
     selectTrack { |i|
         selectedTrack = i.asInteger.clip(0, pattern.trackCount - 1);
     }
-    /* The values a given track/step resolve to right now (provisional). */
+    /* The values a given track/step resolve to right now. */
     effectiveValues { |trackIndex, stepIndex|
         ^pattern.tracks[trackIndex.asInteger].effective(stepIndex, pattern.lockEnabled);
     }
@@ -258,7 +269,6 @@ MDSequencer {
             transport: state,
             step: currentStep,
             selectedTrack: selectedTrack,
-            leadSteps: leadSteps,
             lockEnabled: pattern.lockEnabled,
             tempo: pattern.tempo,
             length: pattern.length,
@@ -293,10 +303,13 @@ MDRecordingSink {
  * name symbols; a target array is sent as control-rate /n_set, and a trig
  * raises the voice's `trig` input for one server-side gate.
  *
- * Each track SynthDef must build its own gate from the `trig` control:
+ * Each track SynthDef must build its own gate from the `trig` control and pass
+ * the lock inputs through to the voice UGen:
  *
  *     var gate = Trig1.kr(Changed.kr(trig), 0.002);
- *     Out.ar(out, MD_EFM_BD.ar(gate, ptch: ptch, dec: dec));
+ *     Out.ar(out, MD_EFM_BD.ar(gate,
+ *         ptch: ptch, dec: dec,
+ *         lockptch: lockptch, lockdec: lockdec));
  *
  * `Changed` turns every distinct control value into a fresh rising edge, and
  * Trig1 holds it open for 2 ms. Firing is then `trig = 1, 0`; anything other
@@ -322,9 +335,23 @@ MDSynthSink {
             var synth = synths[track];
             if(synth.notNil) {
                 var names = controls[track];
-                var target = e[\target];
-                target.do { |v, i|
+                var base = e[\base];
+                var latch = e[\latch];
+                /* Ordinary path: always the track base, so it never carries a
+                 * lock into a neighbouring hit. */
+                base.do { |v, i|
                     if(i < names.size) { synth.set(names[i].asString.toLower.asSymbol, v) };
+                };
+                /* Per-hit latch, only for a triggering step. A nil entry sends
+                 * -1, the UGen's "no latch" sentinel, so controls this hit does
+                 * not lock keep their ordinary smoothed value. */
+                if(e[\trig] == true) {
+                    latch.do { |v, i|
+                        if(i < names.size) {
+                            synth.set(("lock" ++ names[i].asString.toLower).asSymbol,
+                                      v ?? { -1 })
+                        };
+                    };
                 };
                 if(e[\trig] == true) { this.fire(track) };
             };
@@ -369,8 +396,8 @@ MDSequencerDriver {
         this.stop;
         clock = TempoClock.new(tempo / 60);
         seq.start(0);
-        scheduled = clock.schedAbs(
-            clock.beats + (seq.leadSteps * beatsPerStep), { |beats|
+        /* One boundary per step; each is scheduled one step ahead of itself. */
+        scheduled = clock.schedAbs(clock.beats, { |beats|
             seq.advanceStep(beats);
             beatsPerStep;
         });

@@ -36,6 +36,7 @@ typedef struct md_voice_entry {
     const char *    display;     /* human-readable machine name */
     unsigned        machine_id;  /* stock machine number */
     const md_voice *voice;       /* C ABI descriptor */
+    size_t          clock_offset;/* md_control_clock inside the voice state */
 } md_voice_entry;
 
 const md_voice_entry *md_voice_registry(unsigned *count);
@@ -53,9 +54,15 @@ const md_voice_entry *md_voice_entry_at(unsigned index);
 def gen_registry_c(voices: list[dict]) -> str:
     inc = "\n".join(
         f'#include "md_{v["c_symbol"][len("md_voice_"):]}.h"' for v in voices)
+    # c_symbol is md_voice_<name>; the matching state struct is md_<name>.
+    def state_type(v: dict) -> str:
+        return "md_" + v["c_symbol"][len("md_voice_"):]
+
     rows = "\n".join(
         f'    {{ "{v["sc_suffix"]}", "{v["display"]}", {v["machine_id"]}u, '
-        f'&{v["c_symbol"]} }},' for v in voices)
+        f'&{v["c_symbol"]}, '
+        f'offsetof({state_type(v)}, clock) }},'
+        for v in voices)
     return HEADER + f"""\
 /* Buildable voices only: every TU here compiles against the checked-in
  * reference tree without reference/out. See firmware/voices.json. */
@@ -63,6 +70,7 @@ def gen_registry_c(voices: list[dict]) -> str:
 
 {inc}
 
+#include <stddef.h>
 #include <string.h>
 
 static const md_voice_entry g_entries[] = {{
@@ -139,15 +147,20 @@ CLASS_TEMPLATE = """\
  * One mono audio-rate UGen. `trig` fires the voice on a non-positive to
  * positive crossing (see MDTrigger). Controls are plain UGen inputs in stock
  * knob order; leave them at 64 for the stock centred sound.
+ *
+ * The optional lock inputs (same order, prefixed `lock`) are per-hit values:
+ * 0..127 is latched at the trigger edge and applied to that hit without the
+ * ordinary knob smoothing; -1 (the default) means "no latch", which keeps
+ * ordinary smoothed behavior. A sequencer parameter lock passes values here.
  */
 {cls} : UGen {{
     *controls {{ ^[{controls}] }}
     *defaults {{ ^{defaults} }}
-    *ar {{ arg trig = 0{args};
-        ^this.multiNew({newargs})
+    *ar {{ arg trig = 0{args}{lockargs};
+        ^this.multiNew({newargs}{locknew})
     }}
-    *new {{ arg trig = 0{args};
-        ^this.multiNew({newargs})
+    *new {{ arg trig = 0{args}{lockargs};
+        ^this.multiNew({newargs}{locknew})
     }}
 }}
 """
@@ -164,10 +177,15 @@ def gen_sc(voices: list[dict]) -> str:
         args = "".join(", {} = 64".format(c.lower()) for c in v["controls"])
         newargs = ", ".join(["'audio'", "trig"] +
                             [c.lower() for c in v["controls"]])
+        # -1 is the "no latch" sentinel, so plain use keeps ordinary smoothing.
+        lockargs = "".join(", lock{} = -1".format(c.lower())
+                           for c in v["controls"])
+        locknew = "".join(", lock{}".format(c.lower()) for c in v["controls"])
         out.append(CLASS_TEMPLATE.format(
             cls="MD_" + v["sc_suffix"], display=v["display"], role=v["role"],
             machine_id=v["machine_id"], n=len(v["controls"]),
             controls=ctl, args=args, newargs=newargs,
+            lockargs=lockargs, locknew=locknew,
             defaults="[{}]".format(", ".join("64" for _ in v["controls"]))))
     return "\n".join(out)
 

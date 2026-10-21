@@ -17,20 +17,21 @@
 #include "md_trx_oh.h"
 #include "md_trx_sd.h"
 
+#include <stddef.h>
 #include <string.h>
 
 static const md_voice_entry g_entries[] = {
-    { "EFM_BD", "EFM-BD", 32u, &md_voice_efm_bd },
-    { "EFM_CB", "EFM-CB", 37u, &md_voice_efm_cb },
-    { "EFM_CP", "EFM-CP", 35u, &md_voice_efm_cp },
-    { "EFM_CY", "EFM-CY", 39u, &md_voice_efm_cy },
-    { "EFM_HH", "EFM-HH", 38u, &md_voice_efm_hh },
-    { "EFM_RS", "EFM-RS", 36u, &md_voice_efm_rs },
-    { "EFM_SD", "EFM-SD", 33u, &md_voice_efm_sd },
-    { "EFM_XT", "EFM-XT", 34u, &md_voice_efm_xt },
-    { "PI_MA", "PI-MA", 68u, &md_voice_pi_ma },
-    { "TRX_OH", "TRX-OH", 23u, &md_voice_trx_oh },
-    { "TRX_SD", "TRX-SD", 17u, &md_voice_trx_sd },
+    { "EFM_BD", "EFM-BD", 32u, &md_voice_efm_bd, offsetof(md_efm_bd, clock) },
+    { "EFM_CB", "EFM-CB", 37u, &md_voice_efm_cb, offsetof(md_efm_cb, clock) },
+    { "EFM_CP", "EFM-CP", 35u, &md_voice_efm_cp, offsetof(md_efm_cp, clock) },
+    { "EFM_CY", "EFM-CY", 39u, &md_voice_efm_cy, offsetof(md_efm_cy, clock) },
+    { "EFM_HH", "EFM-HH", 38u, &md_voice_efm_hh, offsetof(md_efm_hh, clock) },
+    { "EFM_RS", "EFM-RS", 36u, &md_voice_efm_rs, offsetof(md_efm_rs, clock) },
+    { "EFM_SD", "EFM-SD", 33u, &md_voice_efm_sd, offsetof(md_efm_sd, clock) },
+    { "EFM_XT", "EFM-XT", 34u, &md_voice_efm_xt, offsetof(md_efm_xt, clock) },
+    { "PI_MA", "PI-MA", 68u, &md_voice_pi_ma, offsetof(md_pi_ma, clock) },
+    { "TRX_OH", "TRX-OH", 23u, &md_voice_trx_oh, offsetof(md_trx_oh, clock) },
+    { "TRX_SD", "TRX-SD", 17u, &md_voice_trx_sd, offsetof(md_trx_sd, clock) },
 };
 
 const md_voice_entry *md_voice_registry(unsigned *count)
