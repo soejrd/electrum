@@ -2,23 +2,25 @@
 
 A compact, standalone electronic music instrument inspired by the Elektron Machinedrum.
 
-A Raspberry Pi 4 Model B runs audio and the main application. One custom control PCB carries a Pico 2, 35 tactile buttons, nine encoders, 28 RGB indicators, a small OLED, and supporting circuitry. The project includes a custom enclosure and front panel.
+The selected hardware architecture uses an STM32H743IIT6 audio/sequencer MCU and an STM32G0B1RCT6 panel MCU, with Daisy Seed and Teensy 4.1 as owned test platforms. One custom control PCB carries 35 tactile buttons, nine encoders, 28 RGB indicators, a small OLED, and supporting circuitry. The project includes a custom enclosure and front panel.
 
-Planned connections include stereo headphones, a second stereo socket, left/right line outputs, a mono line input, TRS MIDI input/output, and future USB audio/MIDI. USB-C power and portable operation are being explored.
+Planned connections include one stereo headphone socket, left/right line outputs, a mono line input, TRS MIDI input/output, and future USB audio/MIDI. One shared USB-C power/data port targets a suitable 5 V / 3 A source; a powerbank supports standalone operation.
 
 ## Status
 
-Hardware design and prototyping. The Pi 4B, Pico 2, RGB LED type, and Waveshare DA7212 audio board are selected; panel audio circuitry, power, and the final GPIO allocation are still being worked out.
+Hardware design and prototyping. The [26 October MCU decision](docs/hardware/mcu-direction.md) replaces Pi 4B/Pico 2 with H743IIT6 + G0B1RCT6, a USB3300 HS PHY and a 32 MiB SDRAM + 32 MiB NOR capacity baseline. USB recording targets 16 mono channels. The selected audio codec is TLV320AIC3204IRHBR (C24109). External memory parts are [selected](docs/hardware/memory.md); analogue support circuits, power passives and pin/clock allocation remain schematic work; full DSP/USB operation needs validation before PCB manufacture.
 
-Software: the first audio layer exists as a standalone SuperCollider UGen plugin under
-[`firmware/`](firmware/). It wraps ten of the supplied C drum voices without changing
-their DSP, builds a `.scx` plugin plus two SuperCollider-free helper binaries, and
-enforces 44.1 kHz. Twenty further voices remain outside the plugin inventory; their
-`reference/out/` dependencies are present locally (not stubbed). Nothing has been measured on a Pi
-yet. The wrapped-versus-native offline audio comparison now runs successfully. See the plugin
-[README](firmware/README.md) and the [software direction](software.md#next-step).
+Software: a standalone SuperCollider plugin wraps eleven C drum voices at
+44.1 kHz. A two-track sequencer, per-hit parameter locks, browser panel and shared
+SOURCE renderer are implemented. Initial Pi 4 correctness and short live load
+tests pass; sustained testing and real panel integration remain.
+This remains the working desktop/Pi reference; the selected MCU runtime has not been implemented or benchmarked. C voice wrappers and the shared C display renderer provide reuse boundaries; the SuperCollider sequencer/application needs a firmware port.
+See the [task board](TASKS.md) for ready work and dependencies, and the
+[Pi bring-up report](firmware/results/pi-bringup/README.md) for measured results.
 
 ## Documentation
+
+- [Task board: ready tasks, blockers and agent handoffs](TASKS.md)
 
 - [Instrument requirements and interview notes](docs/instrument.md)
 - [Signal path](docs/signal-path.md)

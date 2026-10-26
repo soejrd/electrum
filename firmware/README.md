@@ -1,5 +1,7 @@
 # MD voice UGens (SuperCollider plugin)
 
+> **26 October 2026:** Current production target is H743IIT6 + G0B1RCT6; see [software direction](../software.md). This directory currently implements the desktop/Pi SuperCollider reference and portable C voices, not a complete STM32 firmware build. Keep these build/run instructions for that working reference.
+
 Wraps the supplied C drum voices from [`../reference/machines/`](../reference/machines/)
 as a compiled SuperCollider UGen plugin. The DSP is used as-is: no translation
 to Faust/Rust, no re-derivation, no optimisation. The reference tree is left

@@ -2,20 +2,20 @@
 
 [Hardware overview](../../hardware.md)
 
-**Selected: 28× Worldsemi WS2812B-2020-V6 addressable RGB LEDs, C52917434.** The existing 3 mm LEDs are mechanical placeholders. Hand soldering is the intended assembly option; the light guides still need testing.
+**Selected: 28× Worldsemi WS2812B-2020-V6 addressable RGB LEDs, C52917434.** The existing 3 mm LEDs are mechanical placeholders. Use SMD PCB assembly; the light guides still need testing.
 
 ## Selected package
 
 **WS2812B-2020-V6** is a top-emitting 2×2 mm RGB LED with its own controller: **C52917434** at [JLCPCB](https://jlcpcb.com/partdetail/Worldsemi-LED/C52917434) and [LCSC](https://www.lcsc.com/product-detail/C52917434.html). Worldsemi documents the V6 transition in its [product upgrade notice](https://www.world-semi.com/web/index.php?classid=19&id=587&lanstr=en&topclassid=19). **No separate LED driver IC is needed:** each LED already controls its three color channels.
 
-The small four-pad package is acceptable for this project's hand assembly. Keep access around the pads for a fine iron tip or hot-air rework. If ordering assembly instead, JLC currently lists this part as Standard PCBA only; check eligibility and stock when ordering.
+Check the exact LED’s eligibility and stock in the intended JLCPCB assembly service before ordering; do not infer assembly availability from its LCSC listing. Reserve light-guide and rework clearance.
 
 Use exact part numbers when buying. WS2812/SK6812 family names cover different footprints, currents, timing, and mounting directions. Listings establish sourcing candidates, not guaranteed future stock. On AliExpress, search the exact part number and check the supplied datasheet and samples before treating parts as interchangeable.
 
 ## Control and wiring
 
 ```text
-Pico GP27 (physical pin 32) → 5 V logic buffer → 330 Ω resistor → LED 1 DI (pin 3)
+G0B1 timer/DMA output (pin pending) → 5 V logic buffer → 330 Ω resistor → LED 1 DI (pin 3)
 LED 1 DOUT → LED 2 DIN → … → LED 28 DIN
 5 V and GND → every LED in parallel; common ground with MCU
 ```
@@ -23,19 +23,19 @@ LED 1 DOUT → LED 2 DIN → … → LED 28 DIN
 - Fit the 5 V **SN74AHCT1G125** buffer and input pull-down from the circuit table below. Direct 3.3 V drive is possible with the exact V6 under suitable output/rail conditions, but the starting design uses the buffer for margin.
 - Start with a 330 Ω series data resistor near the buffer output; confirm signal quality on the actual PCB. Keep the first data connection short. This is a signal-damping resistor, not an LED current-setting resistor.
 - Distribute LED power through suitably sized copper, with board-level bypass and bulk capacitance near the LED supply entry. Do not power the LEDs from an MCU GPIO or its 3.3 V regulator.
-- Drive the chain from the MCU. On RP2350, PIO plus DMA is a suitable implementation approach so LED transmission does not block control scanning; the official [Pico WS2812 examples](https://github.com/raspberrypi/pico-examples/tree/master/pio/ws2812) are a starting point.
+- Drive the chain from G0B1 using a timer/DMA waveform so transmission does not block input scanning. Verify the chosen timer channel, DMA request and GPIO together; no RP2350 PIO dependency remains.
 
 The [WS2812B-2020-V6 datasheet, revision V1.4](https://datasheet.lcsc.com/datasheet/pdf/a29e59ba4bc7e47e236b4d50b6c26345.pdf?productCode=C52917434) specifies 24-bit GRB data, up to 800 kbit/s, a reset low interval of at least 280 µs, and a minimum input-high level of 0.55×VDD (2.75 V at 5 V). For 28 LEDs, transmission takes about 0.84 ms plus reset. Fit **100 nF from VDD to GND beside each LED**, following its current application circuit; older documentation saying capacitors are unnecessary should not override this revision. Use its exact footprint and pin numbering rather than the MINI's.
 
-### Pico and buffer pins
+### MCU and buffer pins
 
-GP27 (Pico physical pin 32) goes to buffer **A, pin 2**. Keep the 100 kΩ pull-down from that input to GND. Buffer **Y, pin 4** goes through 330 Ω to LED1 **DI, pin 3**. Buffer **/OE, pin 1**, and **GND, pin 3**, go to GND; **VCC, pin 5**, goes to 5 V. Fit the buffer's 100 nF bypass between VCC/GND. See the [UMW SOT-23-5 datasheet](https://www.umw-ic.com/static/pdf/d2cc65b4dc1001140c00abb9b5f58b33.pdf).
+The assigned G0B1 LED output goes to buffer **A, pin 2**. Keep the 100 kΩ pull-down from that input to GND. Buffer **Y, pin 4** goes through 330 Ω to LED1 **DI, pin 3**. Buffer **/OE, pin 1**, and **GND, pin 3**, go to GND; **VCC, pin 5**, goes to 5 V. Fit the buffer's 100 nF bypass between VCC/GND. See the [TI SOT-23-5 datasheet](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf).
 
 Every LED has VDD pin 4 to 5 V and GND pin 2 to common ground, with its own 100 nF bypass capacitor. Chain LED DO pin 1 to the next LED DI pin 3; leave the last DO unused. Only one buffer and first-data series resistor are required for this chain. Firmware can map physical chain order to panel positions; the chain does not need to follow musical numbering.
 
 ## Power and brightness
 
-For the V6, 12 mA per color gives an **estimate** of about 1.01 A for 28 full-white LEDs, roughly 5 W at 5 V. This is not a guaranteed maximum supply-current specification. Provision roughly **2 A for the LED branch** during prototyping, then measure the actual parts and set the final budget. Add the Pi, display, and other electronics separately. Different WS2812 revisions may consume substantially different currents.
+For the V6, 12 mA per color gives an **estimate** of about 1.01 A for 28 full-white LEDs, roughly 5 W at 5 V. This is not a guaranteed maximum supply-current specification. The current single-port power budget allocates **1.10 A to the LED/buffer branch**. Measure the exact parts and enforce a brightness ceiling within that allocation; full white is not yet a validated worst case. Add both MCUs, memory, codec, USB PHY and display separately. Different WS2812 revisions may consume substantially different currents.
 
 Panel indicators will probably need only a fraction of maximum brightness. Add a global brightness limit and perceptual/gamma correction in firmware, then tune by eye through the finished panel. Size the power path for the chosen hardware's credible worst case even if normal operation is dimmer. Keep pulsed LED supply currents away from sensitive audio paths and test for audible interference.
 
@@ -46,12 +46,12 @@ Panel indicators will probably need only a fraction of maximum brightness. Add a
 | 28 | WS2812B-2020-V6, C52917434 | VDD to 5 V, GND to common ground |
 | 28 | 100 nF ceramic, X7R, ≥10 V, 0603 imperial | One across each LED's VDD/GND, close to the pads |
 | 1 | 470 µF electrolytic, 10 V | Across 5 V/GND near the LED power distribution; positive to 5 V |
-| 1 | SN74AHCT1G125DBVR (UMW), SOT-23-5 | VCC to 5 V, GND and active-low OE to GND |
+| 1 | TI SN74AHCT1G125DBVR, **C7484**, SOT-23-5 | VCC to 5 V, GND and active-low OE to GND |
 | 1 | 100 nF ceramic, ≥10 V | Beside buffer VCC/GND |
 | 1 | 330 Ω resistor, 0603 imperial | Buffer Y output to first LED DI |
 | 1 | 100 kΩ resistor, 0603 imperial | Buffer A input to GND; MCU GPIO also connects to A |
 
-Fit the buffer in the starting PCB, rather than leaving this as an optional choice. It drives the chain at 5 V and its input pull-down holds data low during MCU startup. Use the [TI datasheet](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf) for the chosen package's pin numbers. There are no external current-setting resistors per RGB channel.
+Standardize on TI C7484 for this buffer and a second, separate MIDI OUT buffer; see [I/O sourcing](io.md#selected-interface-parts). Fit the buffer in the starting PCB, rather than leaving this as an optional choice. It drives the chain at 5 V and its input pull-down holds data low during MCU startup. Use the [TI datasheet](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf) for the chosen package's pin numbers. There are no external current-setting resistors per RGB channel.
 
 The 470 µF is a definite prototype value, not a claim that every supply/layout requires exactly that capacitance. Check adapter startup/inrush compatibility and measure rail dips during bring-up. Its 10 V rating is a maximum working-voltage rating, not the intended supply voltage. The 100 nF capacitors handle local switching; the bulk capacitor cannot replace them.
 

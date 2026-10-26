@@ -1,3 +1,5 @@
+> **Production target:** H743 owns musical state/audio; G0B1 owns the real panel. This simulator still runs its existing SuperCollider/browser reference. No STM32 hardware adapter is implemented by these launch instructions.
+
 # S2 — local playable SOURCE slice
 
 S1 artwork, 960 px panel limit, hidden region labels, keyboard controls and direction IDs are preserved. All adapter/frontend work lives under `simulator/`. Original artwork, sequencer classes, per-hit latch/DSP and Pico code are unchanged.

@@ -2,7 +2,7 @@
 
 [Hardware overview](../../hardware.md)
 
-**2.42-inch, 128×64 SSD1309 OLED module, four-pin I²C version.** The supplied listing describes white pixels and a 2.4–3.6 V supply; the original yellow preference is not yet reconciled with the actual module. Use **3.3 V power and 3.3 V I²C logic**. No level converter is required with the selected Pico 2. MCU owns display rendering.
+**2.42-inch, 128×64 SSD1309 OLED module, four-pin I²C version.** The supplied listing describes white pixels and a 2.4–3.6 V supply; the original yellow preference is not yet reconciled with the actual module. Use **3.3 V power and 3.3 V I²C logic**. G0B1RCT6 owns display rendering at 3.3 V logic.
 
 Represent the purchased module with a four-pin connector in EasyEDA, rather than placing the bare SSD1309 controller. Assign connector pin numbers to match the labels on the actual module; listings mentioning both seven-pin SPI and four-pin I²C variants do not establish the physical pin order.
 
@@ -10,10 +10,10 @@ Represent the purchased module with a four-pin connector in EasyEDA, rather than
 | --- | --- |
 | VCC / VDD | 3.3 V rail, never the 5 V LED rail |
 | GND | Common ground |
-| SDA | Pico display-bus SDA; proposed GP4 (physical pin 6) |
-| SCL / SCK | Pico display-bus SCL; proposed GP5 (physical pin 7) |
+| SDA | G0B1 I²C SDA; exact pin pending |
+| SCL / SCK | G0B1 I²C SCL; exact pin pending |
 
-GP4/GP5 use I²C0. Share this bus with the matrix expander to accommodate TRS MIDI; see the [current GPIO allocation](controller.md#gpio-allocation). Power the module from the 3.3 V supply rail, not a GPIO output. Check its actual maximum current against the selected regulator's remaining capacity.
+Use a G0B1 hardware I²C bus; the removed matrix expander no longer occupies it. Power the module from the 3.3 V rail, not a GPIO, and include its measured current in the regulator budget. Reuse the shared C renderer with a 1,024-byte framebuffer. Schedule transfers asynchronously; at 400 kHz a full frame needs at least 23 ms, so bound refresh/dirty-page work independently of scanning.
 
 Measure header pitch, PCB outline, mounting-hole positions, and screen height before assigning the final footprint or panel cutout. Use a matching connector footprint plus mechanical outlines/holes if the exact display module is absent from EasyEDA. Do not assume a generic OLED footprint shares its dimensions.
 

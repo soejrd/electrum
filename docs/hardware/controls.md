@@ -15,11 +15,11 @@ Candidate: [Multicomp Pro MCDTS2-4N at Farnell](https://nl.farnell.com/multicomp
 
 ### Matrix
 
-Use a **5×9 diode matrix** with one diode per switch to support simultaneous presses without ghosting. A 1N4148/1N4148W is a candidate; choose the package for the assembly method.
+Use a **5×9 diode matrix** with one diode per switch to support simultaneous presses without ghosting. Select **ST (Semtech) 1N4148W, C81598, SOD-123**: 43 populated matrix positions. [JLCPCB](https://jlcpcb.com/partdetail/C81598) showed SMT assembly, Economic and Standard, with 4,057,297 stock / 3,666,495 available order quantity on 26 October 2026; recheck at ordering. This manufacturer is distinct from STMicroelectronics.
 
-The matrix holds 45 switches: 35 panel buttons plus 8 encoder push switches uses 43 positions, leaving two spare. The ninth encoder push switch is wired directly to Pico GP28 (physical pin 34). Keep encoder A/B contacts outside the button matrix. Scan one matrix line at a time, leave inactive driven lines high-impedance, and debounce in firmware. Set diode direction to match the chosen scan polarity.
+The matrix holds 45 switches: 35 panel buttons plus 8 encoder push switches uses 43 positions, leaving two spare. The ninth encoder push switch is wired directly to a dedicated G0B1 input; exact pin remains to assign. Keep encoder A/B contacts outside the button matrix. Scan one matrix line at a time, leave inactive driven lines high-impedance, and debounce in firmware. Set diode direction to match the chosen scan polarity.
 
-See [MCP23017 wiring and scan polarity](controller.md#mcp23017-eso-wiring-to-pico-2) for the row/column pin assignment, Pico connection, and support components.
+See [direct MCU scanning](controller.md#matrix-scanning) for scan polarity. Exact G0B1 row/column pins remain schematic work; no expander is used.
 
 ### Caps and panel
 
@@ -33,36 +33,23 @@ Use two MCU inputs per encoder for quadrature decoding, with pull-ups and suitab
 
 ## Encoder rotation wiring
 
-Encoder 1–8 push contacts are in the matrix. Encoder 9 push is standalone: one contact to GP28 (physical pin 34), the other to GND, with a 10 kΩ pull-up from GP28 to 3.3 V. The rotation contacts are separate **A, B, and C/common** terminals; use the [Bourns PEC16 drawing](https://www.bourns.com/docs/product-datasheets/pec16.pdf) to identify them. Do not assume that the middle physical leg is common or that EasyEDA's numeric pads use the same ordering as another encoder family.
+Encoder 1–8 push contacts are in the matrix. Encoder 9 push is standalone: one contact to the dedicated G0B1 input, the other to GND, with a 10 kΩ pull-up from that input to 3.3 V. The rotation contacts are separate **A, B, and C/common** terminals; use the [Bourns PEC16 drawing](https://www.bourns.com/docs/product-datasheets/pec16.pdf) to identify them. Do not assume that the middle physical leg is common or that EasyEDA's numeric pads use the same ordering as another encoder family.
 
 For every encoder:
 
 - C/common → GND.
-- A → its assigned Pico input and one 10 kΩ resistor to 3.3 V.
-- B → its assigned Pico input and another 10 kΩ resistor to 3.3 V.
-- Push contacts → existing matrix for encoders 1–8; encoder 9 push → GP28/GND as described above. Do not ground a matrix-connected push contact separately.
+- A → its assigned G0B1 input and one 10 kΩ resistor to 3.3 V.
+- B → its assigned G0B1 input and another 10 kΩ resistor to 3.3 V.
+- Push contacts → existing matrix for encoders 1–8; encoder 9 push → dedicated G0B1 input/GND as described above. Do not ground a matrix-connected push contact separately.
 
 ```text
 3.3 V ── 10 kΩ ──┬── encoder A
-                  └── Pico input A
+                  └── G0B1 input A
 3.3 V ── 10 kΩ ──┬── encoder B
-                  └── Pico input B
+                  └── G0B1 input B
 GND ───────────────── encoder C/common
 ```
 
 Use 18× 10 kΩ, 0603 resistors for the nine encoders’ A/B inputs, plus one 10 kΩ resistor for encoder 9 push. These are signal pull-ups, not series resistors; they connect to the same 3.3 V rail, not 5 V. No matrix diodes are needed on A/B. Start without extra debounce capacitors and use a proper quadrature state decoder that rejects invalid transitions; do not apply a long button-style lockout after every edge. Verify fast turns and LED/display activity on the assembled panel. If rotation direction is reversed, swap A/B assignment in firmware.
 
-| Encoder | A → Pico GPIO (physical pin) | B → Pico GPIO (physical pin) |
-| --- | --- | --- |
-| 1 | GP2 (4) | GP3 (5) |
-| 2 | GP6 (9) | GP7 (10) |
-| 3 | GP10 (14) | GP11 (15) |
-| 4 | GP12 (16) | GP13 (17) |
-| 5 | GP14 (19) | GP15 (20) |
-| 6 | GP16 (21) | GP17 (22) |
-| 7 | GP18 (24) | GP19 (25) |
-| 8 | GP20 (26) | GP21 (27) |
-| 9 | GP22 (29) | GP26 (31) |
-
-
-[Full Pico GPIO allocation](controller.md#gpio-allocation).
+Use logical encoder IDs 1–9 until the complete STM32 pin map is validated. [Controller signal budget](controller.md#gpio-allocation).

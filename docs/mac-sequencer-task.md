@@ -1,5 +1,7 @@
 # Mac sequencer: focused agent handoffs
 
+> **26 October 2026:** Historical handoffs for the existing Mac/SuperCollider prototype. Preserve implemented behavior as a porting reference; current assignments and prerequisites live in [TASKS.md](../TASKS.md).
+
 21 October 2026. The owner has listened to the Mac stress demo and reports that audio sounds fine. Pi capacity validation can proceed independently. Develop the sequencer natively on Mac against the existing SuperCollider plugin at 44.1 kHz.
 
 Run **one task below per handoff**, then return to the owner. These are not instructions to execute the whole roadmap in one session. The controller simulator has a [separate plan](controller-simulator-plan.md).

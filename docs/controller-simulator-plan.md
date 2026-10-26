@@ -1,5 +1,7 @@
 # Lightweight controller simulator
 
+> **26 October 2026:** Original simulator plan; S1–S3 now exist. Current hardware is H743/G0B1. The desktop SC/browser simulator remains a development reference; port production behavior to H743 and local rendering/scanning to G0B1. See [TASKS.md](../TASKS.md).
+
 21 October 2026. Requested development tool for the custom instrument while PCBs are being ordered. This is a plan, not an implemented simulator or a final choice of application language.
 
 ## Purpose
@@ -18,7 +20,7 @@ The artwork shows A–H parameter encoders, LEVEL / DATA, MASTER, transport, six
 | Local bridge | Translate browser messages to the application's commands and return authoritative state; localhost only initially |
 | Instrument application | Gesture interpretation, selected page/track, pattern data, parameter edits, sequencer and audio scheduling |
 | SuperCollider server | Existing native voice plugin and audio processing |
-| Future Pico adapter | Convert scanned hardware controls into equivalent input events, and apply display/LED output |
+| Future G0B1 adapter | Convert scanned hardware controls into equivalent input events, and apply display/LED output |
 
 Recommendation: start with plain browser HTML/CSS/JavaScript and the SVG rather than a large UI framework. The bridge implementation should follow the sequencer's actual command boundary; do not choose an additional application runtime just to draw buttons. A WebSocket bridge is a proposed browser connection, not a requirement to rewrite the sequencer in JavaScript.
 

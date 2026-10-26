@@ -1,70 +1,66 @@
-# Audio interface
+# Audio hardware
 
-[Hardware overview](../../hardware.md)
+[Hardware overview](../../hardware.md) · Selected 26 October 2026.
 
-## Requirements
+## Selected design
 
-The main computer is **Raspberry Pi 4 Model B**. All analogue outputs carry the same stereo mix; an independent cue mix is not required for this revision.
+**TI TLV320AIC3204IRHBR — C24109**, QFN-32-EP, 5 × 5 mm, assembled by the PCB assembly service. This stereo ADC/DAC codec includes separate line and headphone output drivers and replaces the Waveshare DA7212 board.
 
-| Socket | Signal |
+- **44.1 kHz, 24-bit**, simultaneous playback and capture.
+- **STM32H743IIT6** runs synthesis, sequencing, mixing and effects; connects through SAI/I²S with DMA. H743 supplies MCLK/BCLK/LRCLK; I²C configures the codec, with reset access reserved.
+- Codec, analogue support components and jacks live together on the **separate audio I/O PCB**. Its interconnect carries digital audio, control, power and ground; connector/pin assignment remains schematic work.
+
+References: [TI datasheet](https://www.ti.com/lit/ds/symlink/tlv320aic3204.pdf), [JLCPCB C24109](https://jlcpcb.com/partdetail/TexasInstruments-TLV320AIC3204IRHBR/C24109). Listed for SMT assembly; recheck stock when ordering.
+
+## Connections and signal path
+
+| Panel connection | Signal |
 | --- | --- |
-| HEADPHONE, 3.5 mm TRS | Stereo headphone output |
-| STEREO, 6.35 mm TRS | Duplicate stereo headphone/mixer connection |
-| LEFT, 6.35 mm | Left line output |
-| RIGHT, 6.35 mm | Right line output |
-| INPUT, 6.35 mm | One mono line-level input for instruments/mixers |
-
-A stereo TRS output carries left/right/ground; a balanced mono TRS connection uses the same connector differently. The STEREO jack needs a stereo input or suitable breakout cable when connecting to a mixer. Balanced versus unbalanced LEFT/RIGHT outputs remains a circuit decision. Input is line level, not a direct microphone or high-impedance guitar input; Eurorack-level signals may require attenuation.
-
-## Master volume
-
-A **separate potentiometer** is confirmed as the master knob; headphones and all main physical outputs follow it. Encoder 9 remains an encoder. A rear headphone-only trim potentiometer is optional and unselected. The proposed implementation reads the master pot using an ADS1115 control ADC and applies smooth output gain in software; this is not yet approved. See [master-volume proposal](proposals.md#3-master-volume-potentiometer).
-
-## Selected audio board
-
-**Waveshare DA7212 Audio Board (A), SKU 34213**, used with the Raspberry Pi 4 Model B. Use the complete board rather than separate ADC/DAC breakouts. It packages the codec and supporting circuitry and has a documented Raspberry Pi setup, reducing the clocking and software-integration work for the first build. The custom control PCB still carries the Pico 2, controls, LEDs, and panel connectors.
-
-The board provides stereo ADC/DAC, 3.5 mm AUX input, headphone output, I²S audio, and I²C control. Its documented capability is up to 24-bit/96 kHz; target this project at **44.1 kHz**, matching the current DSP/engine contract in [software.md](../../software.md). See [Waveshare documentation](https://docs.waveshare.com/DA7212-Audio-Board-A), [product page](https://www.waveshare.com/product/raspberry-pi/hats/ad-da-audio-sensors/da7212-audio-board-a.htm), and [Renesas DA7212 information](https://www.renesas.com/en/products/da7212).
-
-### Mechanical and Pi integration
-
-Allow space for the Pi, audio board, header/stack height, jack plugs, and cable bends before fixing the enclosure size. Mount on the Pi header or use a suitably short, verified interconnect. Keep the Pico-to-Pi UART and other connections on pins not occupied by the audio board; verify the board schematic before assigning the final connector.
-
-The board's fixed 3.5 mm sockets can be used with internal cables to the custom panel circuitry. This avoids immediately modifying or desoldering the purchased board. Check the actual dimensions and schematic before placing a carrier footprint in EasyEDA; the separate audio board does not need to be recreated component by component on the control PCB.
-
-### Input and output connections
+| INPUT — 6.35 mm TS | Mono line input; protection, attenuation/filtering and AC coupling into one ADC channel |
+| LEFT / RIGHT — two 6.35 mm TS | Unbalanced stereo line outputs from LOL/LOR through coupling and output-protection components |
+| HEADPHONES — 6.35 mm TRS | Stereo from HPL/HPR through coupling capacitors; tip L, ring R, sleeve GND |
 
 ```text
-6.35 mm mono LINE INPUT
-    → input protection/level conditioning
-    → one channel of board AUX input
-    → Pi audio capture
-
-Pi stereo playback → DA7212 board headphone output
-    ├→ L/R line-output network → 6.35 mm LEFT and RIGHT
-    ├→ 3.5 mm HEADPHONE
-    └→ additional headphone-driver branch as needed → 6.35 mm STEREO
+INPUT → input circuit → codec ADC → H743
+                                     ↓
+                         synthesis / FX / stereo mix
+                                     ↓
+                              master-volume gain
+                                     ↓
+                                codec DAC
+                              ↙           ↘
+                      line drivers    headphone drivers
+                         LEFT/RIGHT      HEADPHONES
 ```
 
-This is the signal plan, not the final analogue schematic. All outputs carry the same programme mix. Use ground-referenced headphone L/R as the source for the custom output distribution; **speaker terminals are not line outputs**. Waveshare documents that speaker outputs mute when a headphone plug is inserted, so the speaker connectors cannot be used as simultaneous main line outputs.
+All physical outputs carry the **same stereo mix** and follow the master knob. Line-out and headphones can operate together using their own drivers. The codec has two DAC channels: no independent cue mix, additional DAC or headphone-only trim is included. Input is line-level, not a direct microphone/guitar input.
 
-The board already includes a headphone driver; an extra one is only required if the combined external headphone load or desired output control exceeds what that stage can drive. Two arbitrary headphones must not simply be paralleled: two 32 Ω pairs present 16 Ω, while two 16 Ω pairs present 8 Ω. Design and test the distribution circuit for the intended simultaneous loads, line level, protection, output impedance, and volume behavior before routing the panel PCB. A separate driver for the second headphone socket remains the proposed robust approach.
+## Analogue circuit and power
 
-Use one AUX channel for mono line input and handle the unused channel according to the board circuit. Disable onboard microphone/bypass paths that are not needed. Confirm acceptable line-input headroom; do not treat this as a direct microphone or guitar input.
+- Use the codec's single-ended output configuration and **AC-couple line and headphone outputs**. Size headphone capacitors for low bass cutoff with the Moondrop CHU II load (approximately 15–18 Ω); also verify the owner's 80 Ω headphones. Do not copy the former DA7212 capless-output wiring.
+- Target line loads of **10 kΩ or higher**. Final input headroom, output levels, coupling values and protection parts remain schematic decisions. Use the integrated headphone amplifier; verify loaded volume, distortion and noise before connecting headphones.
+- Use the filtered main 3.3 V branch and the codec’s internal analogue/digital LDOs as the initial supply configuration; validate noise before adding another regulator. Follow TI’s decoupling, reference-capacitor and sequencing requirements. Confirm 3.3 V MCU logic compatibility with the selected IOVDD configuration; codec supply pins are not all interchangeable 3.3 V inputs.
 
-### Bring-up
+## Master-volume control
 
-1. Verify recognition on the chosen Pi OS image and simultaneous playback/capture at 44.1 kHz using the board's own sockets.
-2. Test a mono line source and confirm channel selection, gain, clipping level, and monitoring behavior.
-3. Test the external socket distribution and headphone loads, including noise during LED activity.
-4. Check power-up/shutdown pops and mute behavior before fixing the analogue output circuit and enclosure dimensions.
+Keep the **single-gang 10 kΩ linear pot** on the control board: 3.3 V/GND endpoints, filtered wiper into the **G0B1RCT6 internal ADC**. Send its position to H743; no ADS1115 is required in this baseline.
 
-## Alternatives retained
+Calibrate endpoints, filter jitter and apply a perceptual curve with smooth gain changes. Minimum means mute. Gain affects physical stereo playback **after USB stem taps**, leaving recording levels independent of knob position. Invalid startup readings must leave playback silent.
 
-Separate [PCM5102A DAC](https://www.ti.com/product/PCM5102A) and [PCM1808 ADC](https://www.ti.com/product/PCM1808) breakouts remain an option for a later smaller custom design, but are not the selected route. They require a shared clock plan, a verified full-duplex Pi configuration, and headphone amplification. A [published implementation](https://github.com/nodemand/PCM1808-with-PCM5102) provides a starting reference. Higher-cost Pisound/HiFiBerry boards are not needed for the chosen revision.
+## Muting and power sequencing
+
+Start with zero playback gain and codec outputs muted. Configure clocks, codec routing and a valid master setting; follow TI's output-startup sequence before ramping up. On orderly power-off, ramp down and mute before rails fall. No relay mute bank is included. Verify boot, shutdown, hard unplug and jack-insertion transients on hardware.
+
+## EasyEDA placement order
+
+1. Fix jack locations; place codec, coupling capacitors and input/output components beside them.
+2. Keep analogue input routes away from headphone returns, LED currents, USB and switching-power circuitry. Use a continuous ground reference and short local decoupling paths.
+3. Assign the digital/power interconnect, exposed-pad footprint and assembly requirements; add supply, audio and ground test points. Complete ERC/DRC and footprint review before ordering.
 
 ## Future USB multitrack recording
 
-USB audio is implemented on the Pi independently of the physical codec. A stereo ADC/DAC does not prevent the engine from sending separate internal drum tracks to the computer before the stereo mixdown. Sixteen stereo tracks mean **32 USB capture channels**. At 44.1 kHz/24-bit this is 4.2336 MB/s of raw audio, excluding USB overhead; bandwidth arithmetic alone does not prove a working implementation.
+**Sixteen mono track channels at 44.1 kHz/24-bit**, through H743 + USB3300 High Speed PHY. The codec only handles physical I/O. Stem tap points and shared-FX recording policy remain to define. Validate sustained capture, clock synchronization and host/Reaper compatibility; channel-count support is not yet measured.
 
-Linux provides [USB Audio Class gadget support](https://www.kernel.org/doc/html/latest/usb/gadget-testing.html), but descriptor/channel-count limits, host drivers, USB scheduling, Pi CPU load, clock drift, and routing to the physical codec must be tested. Start with a stereo USB stream, then try main plus a second stereo bus, then increase the count toward 32. Reaper compatibility and sustained capture are acceptance tests, not established capabilities of this hardware selection. An independent physical cue bus would require extra DAC channels; it is not part of the current requirement.
+## Remaining checks
+
+Finish power rails, clock/pin assignment, gain/headroom and analogue component values. Bench-test full-duplex audio, simultaneous line/headphone loading, bass response, noise with LEDs/USB active, volume control and power transients. Daisy remains the engine prototype; its audio results do not validate this codec PCB.

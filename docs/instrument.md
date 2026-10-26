@@ -1,6 +1,6 @@
 # Instrument requirements
 
-Working interview notes, started 20 October 2026. This document describes the desired instrument; software foundations remain undecided. Requested features below are captured from the owner, with exact behavior still to be defined. Recommendations and unanswered questions are not decisions.
+Working interview notes, started 20 October 2026. This document describes the desired instrument; the selected H743/G0B1 implementation is documented in [software.md](../software.md). Requested features below are captured from the owner, with exact behavior still to be defined. Recommendations and unanswered questions are not decisions.
 
 ## Intended experience
 
@@ -46,7 +46,7 @@ Confirmed audio model:
 
 ## Deferred behavior and next decisions
 
-The first interview pass is sufficient to describe the instrument's direction, not a complete implementation specification. No software foundation is approved yet.
+The first interview pass is sufficient to describe the instrument's direction, not a complete implementation specification. The MCU architecture is selected; the musical questions below remain open.
 
 - **Manual review later:** use Machinedrum for swing/slide/accent, and Digitone for referenced sequencing, conditions, retriggers, master-cycle and page-locking behavior. Confirm which Digitone generation/manual applies before treating details as requirements. References are intentions, not verified feature equivalence.
 - **Explicitly unresolved:** lock-bypass treatment of trigger parameters; behavior of locks on already-ringing voices; tails across pattern changes; custom fill algorithm; FX sequence trigger/timing model; master effect order; mixer/send behavior pending Digitone manual review.

@@ -1,67 +1,59 @@
-# Power, battery, and shutdown
+# Power and shutdown
 
-[Hardware overview](../../hardware.md)
+[Hardware overview](../../hardware.md) · Direction selected 26 October 2026.
 
-Current USB-C PD proposal; adapter, converter, and soft-power circuitry remain to be selected. See [audio, MIDI, and USB](io.md) for the Pi/USB constraints.
+## One USB-C port
 
-## USB-C power proposal
+Use **one USB-C receptacle for 5 V power and USB audio/MIDI**. The instrument is a power sink and USB device. A suitable computer/hub supplies power and data; a charger/powerbank supplies standalone power. No onboard battery charging or UPS.
 
-```text
-45 W or higher USB PD brick / PD power bank (must offer 15 V at 3 A)
-    → USB-C PD sink configured for 15 V
-    → protected 15 V input
-    → suitably rated 5 V buck regulator (6 A continuous design target)
-    → protected power distribution on the one custom PCB
-        → Pi
-        → LEDs and AHCT buffer
-        → Pico 2 and compatible display supply
-        → audio circuit supply/filtering
-```
+Design around **5 V / 3 A available from the source** (15 W input capacity, not measured consumption). USB-C advertises 3 A through CC without USB PD; the source must actually advertise it. A high charger wattage or USB-C connector alone does not establish this capability. Baseline policy: reject default-current/1.5 A sources with a **rear red insufficient-power LED**, keeping the main instrument off. A lower-current mode can be added only after a measured budget justifies it.
 
-The PD sink negotiates voltage; the buck converts it. Ordinary USB-C 5 V current advertisement does not provide the previous 5 V/6 A allocation. Require the selected 15 V contract before enabling the full load; handle unsupported sources instead of assuming a successful negotiation. A 45 W input provides headroom for a 30 W 5 V output plus conversion losses, subject to the actual converter's efficiency and thermal limits. This is a capacity target, not measured consumption. With Pi 4, reserve 3 A for the Pi, 2 A for LEDs, and 1 A for controls/audio/headroom, then verify all loads.
+The owner accepts requiring a suitable source. A powered hub/dock is useful only if its downstream device port supplies the required current; laptop charging wattage does not prove this. With one port, an internal powerbank and computer cannot be attached directly at the same time. Connecting a computer replaces the bank connection; use an appropriate powered hub for data plus external power.
 
-Use header-mounted PD and buck modules for the first prototype rather than adding fine-pitch power ICs immediately. An [Adafruit HUSB238 breakout](https://learn.adafruit.com/adafruit-usb-type-c-power-delivery-switchable-breakout?view=all) demonstrates selectable 15 V operation; final module selection must meet negotiated current and protection requirements. A regulator candidate is the [Pololu D24V90F5](https://www.pololu.com/product/2866), with output capability checked at the selected input voltage and enclosure temperature. Do not substitute a nominal "3 A" LM2596 module for a 6 A continuous design.
-
-The **470 µF / 10 V capacitor belongs only on the downstream 5 V rail**. Capacitors and protection on the 15 V side need appropriate voltage ratings (25 V or higher is a starting point). Keep LED/buck switching currents away from audio supply and signal returns while maintaining a sound common-ground layout.
-
-## Battery and rear power control
-
-**Confirmed:** battery provision is only enclosure space for a complete USB-C PD power bank, whose output connects to the regular USB-C POWER input. No onboard battery charger, UPS, power mux, or seamless source switchover is required. Select a bank with the power profile required by the final input design and allow access for charging/cabling.
-
-**Confirmed:** rear power control is a maintained rocker. The proposed implementation uses it as a soft-power request: retain power while Linux shuts down, then disconnect the main loads. The supervisor/latch circuit remains unselected. See [the rocker proposal](proposals.md#2-rear-rocker-and-shutdown). Do not substitute a hard cut or an incompatible momentary-toggle module without revisiting that behavior.
-
-## Earlier Pi 3B baseline
-
-This earlier direct-5-V arrangement is retained as an alternative for a Pi 3B prototype. It does not meet the proposed USB-C PD/audio design on its own.
-
-For the Pi 3B design, use **one external regulated 5 V DC supply rated for at least 6 A (30 W)**, distributed to separate Pi and control/LED branches. This is the design target, not a selected adapter part number. No 5 V conversion circuit is needed on the controller PCB when the input is already regulated 5 V. The same PCB needs a 3.3 V supply for the MCU: use the selected Pico/module's onboard regulator if mounting a module, or design the required regulator and support circuitry if placing a bare MCU. With the selected Pico 2, use its onboard regulator; do not connect 5 V to a 3.3 V pin.
-
-| Allocation | Supply capacity reserved |
-| --- | ---: |
-| Pi 3B, including its attached USB loads | 2.5 A |
-| 28 LEDs | 2 A |
-| MCU and display | 0.5 A provisional |
-| Spare capacity | 1 A |
-| Supply target | 6 A at 5 V |
-
-These are capacity allocations, not expected continuous consumption. The display/module choice must be checked against the provisional control budget. The Pi's 2.5 A allocation already includes USB peripherals; do not count them twice. Raspberry Pi lists a 2.5 A supply recommendation and a **1.2 A aggregate USB peripheral limit** for Pi 3B in its [power documentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html). A bigger external supply does not raise that USB limit; use a separately powered interface/hub if needed.
+## Circuit topology
 
 ```text
-External regulated 5 V / 6 A supply
-           |
-ONE CUSTOM CONTROL PCB
-           |
-     DC input/protection and 5 V distribution
-           +---- 28 RGB LEDs + AHCT buffer (5 V)
-           +---- 3.3 V regulator/module ---- MCU + compatible display
-           +---- Pi power output ---- Pi 3B micro-USB input
+USB-C VBUS → input protection → +5V_IN
+                                 ├─ TLV70433 standby LDO → G0B1 + CC detection
+                                 │                            + rear red LED
+                                 └─ TPS259470A eFuse → +5V_MAIN
+                                      ├─ LED branch + AHCT buffer
+                                      ├─ AP63203 3.3 V buck → H743 / memory / USB PHY
+                                      └─ filtered buck branch → AIC3204 internal LDOs
 
-MCU UART TX/RX + common GND -------- Pi GPIO header
-Buttons and encoder contacts ------- MCU (all on the control PCB)
+USB-C CC1/CC2 → sink CC controller → source-current status → G0B1
+USB-C D+/D−  → low-capacitance ESD → USB3300 → ULPI → H743
 ```
 
-"Branches" are copper paths/nets on this one PCB, not separate LED and MCU boards. Buttons and encoder contacts are scanned inputs with pull-ups; they do not need separate power adapters. Display voltage must match the selected module.
+## Power parts and budget
 
-Use a DC inlet, wiring, and any main power switch rated for at least the full 6 A DC path; many small barrel jacks are not rated that high. Match the inlet and polarity to the selected adapter. Keep LED current out of the Pi's USB power path. Use separate supply/return branches for Pi and LEDs at the distribution point without splitting the PCB ground plane. Verify the voltage at the Pi and farthest LED under load; cable/connector loss matters with a 5 V system. Input protection and fuse values must be coordinated with the actual adapter and wiring before the final PCB.
+Use **four power/control ICs** as the schematic baseline:
 
-Power the Pi from the custom PCB through a short micro-USB lead for the prototype. UART uses the GPIO header independently of that power cable. Do not also feed the Pi GPIO 5 V pins when using micro-USB power. A later single header/harness carrying both power and data is possible, but feeding power through the 5 V header bypasses the micro-USB input protection path; the custom PCB must provide appropriate protection and current-rated power contacts. Do not treat ordinary signal GPIOs as power inputs. Shut the Pi down before switching off main power.
+| Part | Function |
+| --- | --- |
+| TUSB320LAIRWBR — C132554 | CC source-current detection; sink/UFP only, internal Rd |
+| TPS259470ARPWR — C3662799 | Main enable, protection, reverse-current blocking and controlled inrush in one eFuse |
+| AP63203WU-7 — C780769 | Fixed 3.3 V / 2 A main buck |
+| TI TLV70433DBVR — C94917 | Small 3.3 V / 150 mA standby supply |
+
+All four have JLCPCB assembly stock at the dated check; CC controller requires Standard PCBA. See [power budget and sources](power-budget.md) for inventory, primary evidence and electrical caveats. Part selection does not freeze peripheral component values or establish a validated schematic.
+
+Provisional allocation: **1.30 A main 3.3 V**, **1.10 A LEDs**, **80 mA standby input** and **50 mA extra input allowance**. At 85% assumed buck efficiency and 4.35 V at the buck input, this is about **2.4 A USB input**, leaving margin under 3 A. These are design allocations, not measured peaks. Enforce/test LED brightness limits; the old 2 A LED reservation is replaced by this combined budget.
+
+The TLV704 sits upstream of the main eFuse and tolerates a wider input than low-voltage-only LDOs. Keep its input protection and total directly attached USB capacitance within the port design requirements. Put the 470 µF LED reservoir and main capacitors **behind** controlled startup. Select eFuse threshold/timing components so worst-case current plus standby stays below the source limit, and verify dropout at low input. Keep startup/default/suspend current within the applicable USB limits; OLED/RGB stay off for rejected sources.
+
+For a lean first build, feed AIC3204 through a separately routed/filtered 3.3 V branch and use its internal analogue/digital LDOs; USB3300 also has its own internal 1.8 V regulation. No separate external 1.8 V rail, audio LDO, relay bank, supervisor MCU, PD controller or second power switch is selected. Validate audio noise/headphone loading; add an external quiet supply only if needed. [Codec supply guidance](https://www.ti.com/lit/ds/symlink/tlv320aic3204.pdf), [USB3300](https://www.microchip.com/en-us/product/USB3300).
+
+## Rocker and startup/shutdown
+
+G0B1 remains on a small standby rail while a source is attached. Main switch enable defaults **off** through hardware biasing. Rocker ON plus an attached 3 A source allows controlled main startup. Hold codec muted and outputs silent until rails, clocks and master-pot state are valid.
+
+Rocker OFF requests H743 to finish/abort storage safely and ramp/mute audio, then acknowledge readiness; G0B1 disables main power. Timeout/forced-off policy and power sequencing remain to define. Firmware acknowledgement must mean I/O has completed, not merely that a command was received. No Linux safe-to-cut signal is involved.
+
+Monitor detach/current-advertisement changes and power faults during use, not only at boot. Hardware protection and power-loss-safe storage must handle abrupt loss; no guaranteed orderly save is possible after unplugging without hold-up energy. Prevent panel UART/debug/control signals from backfeeding the unpowered main domain. Red indicates insufficient source while ON is requested; an adequately powered OFF state stays dark.
+
+## Before ordering
+
+Refine the allocations with the selected memory and actual display load; calculate eFuse thresholds/timing, buck inductor/capacitors, LDO dropout/thermal limits, current-status interface and interconnect. Test both cable orientations, 3 A / 1.5 A / default sources, weak cables, standby/suspend current, inrush, rapid switching, rail noise, powerbank auto-off, hard unplug and simultaneous audio/USB/LED load.
+
+References: [TI USB-C power overview](https://www.ti.com/lit/SLYY228), [USB interface](io.md), [audio](audio.md). This is a circuit architecture, not a finished schematic or a verified 3 A operating result.
