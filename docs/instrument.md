@@ -1,6 +1,8 @@
 # Instrument requirements
 
-Working interview notes, started 20 October 2026. This document describes the desired instrument; the selected H743/G0B1 implementation is documented in [software.md](../software.md). Requested features below are captured from the owner, with exact behavior still to be defined. Recommendations and unanswered questions are not decisions.
+**USB requirement update, 30 October 2026:** stereo USB audio/MIDI is sufficient, replacing the previous sixteen-channel USB recording target. The sixteen internal instrument tracks remain. USB records the stereo mix; USB recording level remains independent of the physical master-volume knob. Exact USB format/rate and playback routing remain implementation work.
+
+Working interview notes, started 20 October 2026. This document describes the desired instrument; the selected Seed Rev5/G0B1 implementation is documented in [software.md](../software.md). Requested features below are captured from the owner, with exact behavior still to be defined. Recommendations and unanswered questions are not decisions.
 
 ## Intended experience
 

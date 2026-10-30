@@ -2,7 +2,7 @@
 
 # Hardware proposals for review
 
-> **Architecture review — 26 October 2026:** the working direction is now an MCU-based instrument; see [MCU architecture review](../../../../hardware/mcu-direction.md). The Pi/Pico-specific wiring, selected boards and power/shutdown proposals below describe the previous prototype and require replacement before an MCU PCB is built. Physical panel and audio requirements remain unless explicitly revised.
+> **Architecture review — 26 October 2026:** the working direction is now an MCU-based instrument; see [MCU architecture review](../../../discrete-stm32/docs/hardware/mcu-direction.md). The Pi/Pico-specific wiring, selected boards and power/shutdown proposals below describe the previous prototype and require replacement before an MCU PCB is built. Physical panel and audio requirements remain unless explicitly revised.
 
 [Hardware overview](../../../../../hardware.md)
 

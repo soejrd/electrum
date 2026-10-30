@@ -2,13 +2,13 @@
 
 # Controller and GPIO
 
-> **Architecture review — 26 October 2026:** the working direction is now an MCU-based instrument; see [MCU architecture review](../../../../hardware/mcu-direction.md). The Pi/Pico-specific wiring, selected boards and power/shutdown proposals below describe the previous prototype and require replacement before an MCU PCB is built. Physical panel and audio requirements remain unless explicitly revised.
+> **Architecture review — 26 October 2026:** the working direction is now an MCU-based instrument; see [MCU architecture review](../../../discrete-stm32/docs/hardware/mcu-direction.md). The Pi/Pico-specific wiring, selected boards and power/shutdown proposals below describe the previous prototype and require replacement before an MCU PCB is built. Physical panel and audio requirements remain unless explicitly revised.
 
 [Hardware overview](../../../../../hardware.md)
 
 ## Selected controller — 26 October 2026
 
-**STM32G0B1RCT6, LQFP64** replaces the Pico 2. Its 256 KB flash and 144 KB RAM provide the requested UI firmware margin over C071. H743IIT6 owns sequencing/audio and computer USB; G0B1 scans controls, drives LEDs, reads the volume pot and renders the OLED. Keep the 5×9 diode matrix; direct MCU scanning removes the MCP23017 from the new baseline. The complete simultaneous GPIO/alternate-function map remains schematic work; the Pico mapping below is retained solely as a historical wiring reference. See the [signal budget and architecture decision](../../../../hardware/mcu-direction.md#panel-mcu-pin-budget-and-display).
+**STM32G0B1RCT6, LQFP64** replaces the Pico 2. Its 256 KB flash and 144 KB RAM provide the requested UI firmware margin over C071. H743IIT6 owns sequencing/audio and computer USB; G0B1 scans controls, drives LEDs, reads the volume pot and renders the OLED. Keep the 5×9 diode matrix; direct MCU scanning removes the MCP23017 from the new baseline. The complete simultaneous GPIO/alternate-function map remains schematic work; the Pico mapping below is retained solely as a historical wiring reference. See the [signal budget and architecture decision](../../../discrete-stm32/docs/hardware/mcu-direction.md#panel-mcu-pin-budget-and-display).
 
 ## Previous Pico prototype
 

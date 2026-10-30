@@ -1,59 +1,78 @@
-# Power and shutdown
+# Power
 
-[Hardware overview](../../hardware.md) · Direction selected 26 October 2026.
+30 October 2026 · [Hardware overview](../../hardware.md)
 
-## One USB-C port
+## Supply and switching
 
-Use **one USB-C receptacle for 5 V power and USB audio/MIDI**. The instrument is a power sink and USB device. A suitable computer/hub supplies power and data; a charger/powerbank supplies standalone power. No onboard battery charging or UPS.
+- **Input:** one USB-C port for 5 V power and USB data. Require a source advertising **3 A**; no USB-PD voltage negotiation.
+- **Switch:** rear mechanical switch cuts VBUS to all instrument circuitry. Use ≥3 A DC-rated switch, connector, wiring and PCB paths.
+- **Saving:** explicit save before switching off. No standby rail, automatic shutdown save, battery, relay or hold-up supply.
+- **Compatibility:** default-current and 1.5 A sources are refused. Computer connection requires a data-capable USB-C source or powered hub advertising 5 V / 3 A.
 
-Design around **5 V / 3 A available from the source** (15 W input capacity, not measured consumption). USB-C advertises 3 A through CC without USB PD; the source must actually advertise it. A high charger wattage or USB-C connector alone does not establish this capability. Baseline policy: reject default-current/1.5 A sources with a **rear red insufficient-power LED**, keeping the main instrument off. A lower-current mode can be added only after a measured budget justifies it.
-
-The owner accepts requiring a suitable source. A powered hub/dock is useful only if its downstream device port supplies the required current; laptop charging wattage does not prove this. With one port, an internal powerbank and computer cannot be attached directly at the same time. Connecting a computer replaces the bank connection; use an appropriate powered hub for data plus external power.
-
-## Circuit topology
+## Rails and selected parts
 
 ```text
-USB-C VBUS → input protection → +5V_IN
-                                 ├─ TLV70433 standby LDO → G0B1 + CC detection
-                                 │                            + rear red LED
-                                 └─ TPS259470A eFuse → +5V_MAIN
-                                      ├─ LED branch + AHCT buffer
-                                      ├─ AP63203 3.3 V buck → H743 / memory / USB PHY
-                                      └─ filtered buck branch → AIC3204 internal LDOs
-
-USB-C CC1/CC2 → sink CC controller → source-current status → G0B1
-USB-C D+/D−  → low-capacitance ESD → USB3300 → ULPI → H743
+USB-C -> input protection -> rear switch
+                               |-> TLV70433 -> 3V3_PANEL: G0, OLED, CC, controls/interfaces
+                               |-> TPS259470A -> 5V_MAIN: Seed micro-USB VBUS, LEDs/buffer, PAM8908
+CC1/CC2 -> TUSB320LAI -> G0
 ```
 
-## Power parts and budget
+| Part | LCSC code | Purpose |
+| --- | --- | --- |
+| TUSB320LAIRWBR | C132554 | Detect USB-C attachment and advertised current |
+| TPS259470ARPWR | C3662799 | Main-load protection, reverse-current blocking and controlled startup |
+| TLV70433DBVR | C94917 | 3.3 V panel supply, rated 150 mA |
 
-Use **four power/control ICs** as the schematic baseline:
+Seed uses its onboard regulation. Common ground connects all branches; do not join Seed's 3.3 V outputs to 3V3_PANEL. The previous carrier buck and inductor are removed. Refresh assembly stock/prices before BOM release.
 
-| Part | Function |
+## Current budget
+
+These are **design allocations at the 5 V input**, not measured or guaranteed maximum currents.
+
+| Load | Allocation |
+| --- | ---: |
+| Seed, including onboard codec, memory and regulation | 500 mA |
+| 28 WS2812B-2020-V6 LEDs and buffer | 1,200 mA |
+| PAM8908 headphone amplifier | 150 mA |
+| Panel regulator input: G0 30 mA, OLED 50 mA, CC/interfaces 20 mA | 100 mA |
+| Operating margin | 150 mA |
+| **Total** | **2,100 mA / 10.5 W** |
+
+LED estimate: `28 × 3 × 12 mA ≈ 1,008 mA`, plus allowance. Headphone allocation includes output-drive and charge-pump losses; typical idle current is 4 mA. Confirm actual Seed and panel loads during bring-up.
+
+At the panel's 100 mA allocation, regulator dissipation is **0.22 W at 5.5 V input**. Provide suitable copper and check temperature. If the panel exceeds its allocation, revise the regulator/budget.
+
+## Startup behavior
+
+1. Rear switch powers G0 and CC detection; main eFuse defaults OFF. Keep startup load below 50 mA, OLED asleep and LEDs unpowered.
+2. G0 accepts an ordinary attachment advertising 3 A and input voltage within 4.80–5.15 V, then enables main power. Otherwise show the existing red indicator.
+3. Start LEDs/OLED after ramp; enable headphones after codec output settles.
+4. Disable main on lost current permission, panel reset, or input below 4.70 V / above 5.20 V. Account for ADC error. Rear switch always removes power directly.
+
+This startup sequence runs only while the switch is ON; it is not a standby or shutdown system.
+
+Pin-by-pin wiring and voltage-sense circuits: [Power connections](power-connections.md).
+
+## Circuit baseline
+
+| Circuit | Starting values / connections |
 | --- | --- |
-| TUSB320LAIRWBR — C132554 | CC source-current detection; sink/UFP only, internal Rd |
-| TPS259470ARPWR — C3662799 | Main enable, protection, reverse-current blocking and controlled inrush in one eFuse |
-| AP63203WU-7 — C780769 | Fixed 3.3 V / 2 A main buck |
-| TI TLV70433DBVR — C94917 | Small 3.3 V / 150 mA standby supply |
+| TUSB320LAI | Sink-only PORT low; ADDR low, I²C 0x47; EN_N low. Internal Rd: no extra CC pull-down pair. VBUS_DET through 900 kΩ; 4.7 kΩ I²C and 10 kΩ interrupt pull-ups to 3V3_PANEL; 100 nF bypass. Read **detected current** status. |
+| TLV70433 | IN from switched input; OUT to 3V3_PANEL. 100 nF input, 2.2 µF output with ≥1 µF effective capacitance. |
+| eFuse enable | G0 PB12 through 1 kΩ; 100 kΩ EN pull-down. FLT to G0 with 10 kΩ pull-up to 3V3_PANEL. AUXOFF unused; ITIMER open. |
+| eFuse current limit | ILM **1.40 kΩ, 1%**: nominal 2.381 A; calculated tolerance range **2.122–2.646 A**. Upper limit + 100 mA panel + 50 mA reserve ≈2.796 A, below 3 A. Downstream operating allocation is 2.0 A. Short-circuit transients can exceed the steady limit. |
+| eFuse ramp | dVdt **10 nF**: typical 25 ms to 5 V. Start with ≤1,000 µF equivalent downstream input capacitance, approximately 200 mA charging current. LED 470 µF reservoir goes downstream. |
+| eFuse overvoltage | OVLO divider **34.0 kΩ / 10.0 kΩ, 0.1%**: nominal 5.28 V rising; calculated 5.194–5.393 V. Intentionally narrower than the full USB-C voltage range. Disconnects rather than clamps; check overshoot. |
+| Connector protection | SMF6.0A VBUS TVS, TPD1E05U06 on each CC line, USBLC6-2SC6 on data; confirm ratings and placement in schematic review. Keep direct-port capacitance within USB limits; bulk belongs after the eFuse. |
 
-All four have JLCPCB assembly stock at the dated check; CC controller requires Standard PCBA. See [power budget and sources](power-budget.md) for inventory, primary evidence and electrical caveats. Part selection does not freeze peripheral component values or establish a validated schematic.
+Use the exact variants and manufacturer pinouts: [TUSB320LAI](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf), [TPS25947](https://www.ti.com/lit/ds/symlink/tps25947.pdf), [TLV704](https://www.ti.com/lit/ds/symlink/tlv704.pdf), [PAM8908](https://www.diodes.com/datasheet/download/PAM8908.pdf). Firmware voltage checks do not provide a precision hardware undervoltage cutoff.
 
-Provisional allocation: **1.30 A main 3.3 V**, **1.10 A LEDs**, **80 mA standby input** and **50 mA extra input allowance**. At 85% assumed buck efficiency and 4.35 V at the buck input, this is about **2.4 A USB input**, leaving margin under 3 A. These are design allocations, not measured peaks. Enforce/test LED brightness limits; the old 2 A LED reservation is replaced by this combined budget.
+## Schematic and bring-up checks
 
-The TLV704 sits upstream of the main eFuse and tolerates a wider input than low-voltage-only LDOs. Keep its input protection and total directly attached USB capacitance within the port design requirements. Put the 470 µF LED reservoir and main capacitors **behind** controlled startup. Select eFuse threshold/timing components so worst-case current plus standby stays below the source limit, and verify dropout at low input. Keep startup/default/suspend current within the applicable USB limits; OLED/RGB stay off for rejected sources.
+- Complete pin-to-pin schematic, protection ratings, capacitor derating and BOM stock checks.
+- Feed Seed through micro-USB VBUS from 5V_MAIN; leave header VIN pin 39 NC. The [USB interconnect](io.md) must not bypass the switch/eFuse; disconnect separate service cables during normal operation.
+- Use 3V3_PANEL for control/pot pull-ups; prevent panel-to-Seed signal injection while main power is disabled.
+- Measure load, voltage drop, ramp/inrush, regulator temperature, fault response and switch-off audio transients.
 
-For a lean first build, feed AIC3204 through a separately routed/filtered 3.3 V branch and use its internal analogue/digital LDOs; USB3300 also has its own internal 1.8 V regulation. No separate external 1.8 V rail, audio LDO, relay bank, supervisor MCU, PD controller or second power switch is selected. Validate audio noise/headphone loading; add an external quiet supply only if needed. [Codec supply guidance](https://www.ti.com/lit/ds/symlink/tlv320aic3204.pdf), [USB3300](https://www.microchip.com/en-us/product/USB3300).
-
-## Rocker and startup/shutdown
-
-G0B1 remains on a small standby rail while a source is attached. Main switch enable defaults **off** through hardware biasing. Rocker ON plus an attached 3 A source allows controlled main startup. Hold codec muted and outputs silent until rails, clocks and master-pot state are valid.
-
-Rocker OFF requests H743 to finish/abort storage safely and ramp/mute audio, then acknowledge readiness; G0B1 disables main power. Timeout/forced-off policy and power sequencing remain to define. Firmware acknowledgement must mean I/O has completed, not merely that a command was received. No Linux safe-to-cut signal is involved.
-
-Monitor detach/current-advertisement changes and power faults during use, not only at boot. Hardware protection and power-loss-safe storage must handle abrupt loss; no guaranteed orderly save is possible after unplugging without hold-up energy. Prevent panel UART/debug/control signals from backfeeding the unpowered main domain. Red indicates insufficient source while ON is requested; an adequately powered OFF state stays dark.
-
-## Before ordering
-
-Refine the allocations with the selected memory and actual display load; calculate eFuse thresholds/timing, buck inductor/capacitors, LDO dropout/thermal limits, current-status interface and interconnect. Test both cable orientations, 3 A / 1.5 A / default sources, weak cables, standby/suspend current, inrush, rapid switching, rail noise, powerbank auto-off, hard unplug and simultaneous audio/USB/LED load.
-
-References: [TI USB-C power overview](https://www.ti.com/lit/SLYY228), [USB interface](io.md), [audio](audio.md). This is a circuit architecture, not a finished schematic or a verified 3 A operating result.
+**Status:** architecture and calculation baseline selected; schematic entry and physical validation remain.

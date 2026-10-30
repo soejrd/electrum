@@ -1,12 +1,27 @@
 # Controller and GPIO
 
-[Hardware overview](../../hardware.md) · Selected 26 October 2026.
+[Hardware overview](../../hardware.md) · 30 October 2026.
 
-**STM32G0B1RCT6 — C3034735**, LQFP64, 64 MHz, 256 KB flash / 144 KB RAM, SMD assembly. The panel MCU owns scanning, debounce, encoders, OLED rendering, LEDs and master-pot readings. **STM32H743IIT6** owns musical state, sequencing, synthesis, effects, storage, codec and computer USB.
+**Selected part: STM32G0B1RCT6 — C3034735**, LQFP64, 64 MHz, 256 KB flash / 144 KB RAM, SMD assembly. The panel MCU owns scanning, debounce, encoders, OLED rendering, LEDs and master-pot readings. **Daisy Seed Rev5 / STM32H750** owns musical state, sequencing, synthesis, effects, storage, onboard codec and computer USB. The [carrier plan](../../hardware.md) records the architecture; the rear switch directly cuts power to both MCUs.
+
+## MCU support circuit
+
+| G0B1 LQFP64 pad | Connection |
+| --- | --- |
+| 8 VDD/VDDA | 3V3_PANEL; 100 nF + 4.7 µF local bypass |
+| 9 VSS/VSSA | Ground |
+| 7 VREF+ | 3V3_PANEL; 100 nF + 1 µF; disable internal VREFBUF |
+| 6 VBAT | 3V3_PANEL; 100 nF; no backup battery |
+| 12 PF2/NRST | 10 kΩ to 3V3_PANEL, 100 nF to ground; reset test pad |
+| 45 PA13 / 46 PA14 | SWDIO / SWCLK; accessible debug pads plus GND and target-voltage reference |
+
+Use internal oscillator; no carrier crystal. Configure BOOT0/SWCLK option bytes to preserve debug recovery. Debug target voltage is a reference, not a supply input. Check symbol against [ST package pinout](https://www.st.com/resource/en/datasheet/stm32g0b1rc.pdf).
+
+Panel PA2 TX is open-drain with **4.7 kΩ to Seed digital 3.3 V, physical pin 38**; keep high-impedance until main power is valid. Seed TX to panel RX has no panel-side pull-up. This prevents panel pull-ups driving an unpowered Seed. Verify rise time at the selected baud rate.
 
 ## GPIO allocation
 
-This is a signal budget, **not a validated STM32 pin map**. Assign exact pins and alternate functions in the schematic before routing.
+The draft [pin plan](pin-clock-plan.md) includes Seed header reservations; the [pad/AF CSV](pin-map.csv) contains G0B1 only. The table below is the signal budget; cross-check the allocation in CubeMX and the schematic before routing.
 
 | Function | Signals |
 | --- | ---: |
@@ -15,12 +30,12 @@ This is a signal budget, **not a validated STM32 pin map**. Assign exact pins an
 | Encoder-9 push | 1 |
 | SSD1309 I²C | 2 |
 | Timer/DMA LED data | 1 |
-| H743 UART TX/RX | 2 |
+| Seed UART TX/RX | 2 |
 | Master pot ADC | 1 |
 | SWD | 2 |
 | Subtotal | **41** |
 
-Additionally reserve one rear red power-status LED output, rocker input, main-switch enable, and the CC-controller status interface (I²C or GPIO, not assigned yet). G0B1 stays on the small standby rail; OLED/RGB remain off when the source is rejected. Reserve reset/boot and clock access separately. TRS MIDI belongs to H743; panel USB is not a required second computer interface. Confirm the matrix and encoder layout against actual PCB/artwork: existing notes say 35 buttons, while simulator artwork has a count discrepancy.
+Direct cutoff is selected: no rocker GPIO, shutdown hold handshake or always-on standby role is required. PB12 enables the main eFuse after USB-C source acceptance; see [power](power.md). Reserve reset/boot and clock access separately. TRS MIDI belongs to Seed; panel USB is not a required second computer interface. Use the fixed 35-button requirement and matrix CSV; report artwork discrepancies without changing the panel.
 
 ## Matrix scanning
 
@@ -32,20 +47,18 @@ Encoder A/B inputs use 3.3 V pull-ups and a quadrature state decoder; common goe
 
 ## Main-MCU link
 
-Use a **3.3 V crossed UART**, TX→RX and common ground. Baud rate, framing, CRC/versioning, event ordering, reconnect and held-button release behavior remain protocol work. Send logical control events toward H743; return semantic display/LED state. G0B1 renders locally using the shared C renderer. Musical timing and lock resolution stay on H743.
+Use a **3.3 V crossed UART**, TX→RX and common ground. Start at **230,400 baud, 8-N-1**; framing, CRC/versioning, event ordering, batching, reconnect and held-button release behavior remain protocol work. Qualify the open-drain TX rise time before increasing speed. Send logical control events toward Seed; return semantic display/LED state. G0B1 renders locally using the shared C renderer. Musical timing and lock resolution stay on Seed.
 
-Connector type, pin order and any power contacts remain to choose; the old three-pin Pi harness is not a new STM32 wiring specification. Account for signals entering an unpowered board in the eventual power design.
+Seed USART1 uses D13/PB6 TX (physical 14) to G0 PA3 RX, and D14/PB7 RX (physical 15) from G0 PA2 TX. Use direct PCB traces on the carrier; no UART harness is required. Supply-domain and startup connections follow power-connections.md.
 
 ## Display, LEDs and volume
 
 - [OLED](display.md): local 1 KB framebuffer; asynchronous transfers must not stall scanning.
 - [LEDs](leds.md): timer/DMA waveform through the selected 5 V AHCT buffer; no RP2350 PIO dependency.
-- [Master volume](audio.md#master-volume-control): internal ADC reads the filtered 10 kΩ pot; **ADS1115 is removed**.
+- [Master volume](audio.md#master-control-and-startup): internal ADC reads the filtered 10 kΩ pot; **ADS1115 is removed**.
 
 ## Programming and bring-up
 
-Provide SWD, GND, target-voltage reference and reset access for each MCU. The shared USB3300 port needs a custom H743 USB/ULPI bootloader; ST ROM USB DFU does not use that PHY. Panel updates through the inter-MCU link also require an implemented bootloader. SWD remains the initial programming/recovery path for both.
+Provide SWD, GND, target-voltage reference and reset access for each MCU. The selected PCB USB-C/internal micro-USB connection preserves Seed ROM DFU. Panel updates through the inter-MCU link also require an implemented bootloader. Keep G0 SWD and Seed micro-USB/SWD recovery accessible.
 
-First verify rails/reset/SWD, then one input, matrix combinations, encoders, OLED orientation and LED order. Finally measure input responsiveness with display/LED traffic and reconnect tests. No STM32 panel firmware or physical pin mapping is validated yet.
-
-[Previous Pico wiring snapshot](../archive/pi-prototype/docs/hardware/controller.md).
+First verify rails/reset/SWD, then one input, matrix combinations, encoders, OLED orientation and LED order. Finally measure input responsiveness with display/LED traffic and reconnect tests. No STM32 panel firmware or physical board is validated yet; the pin allocation has only passed static package/AF checks.

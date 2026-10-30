@@ -1,6 +1,6 @@
 # Software reuse map
 
-> **26 October 2026:** Historical source audit for the earlier runtime investigation. Production now targets H743/G0B1; use [software.md](../software.md) and [TASKS.md](../TASKS.md) for current work. The upstream inspection/evidence below is preserved, not a current Linux runtime recommendation.
+> **26 October 2026:** Historical source audit for the earlier runtime investigation. Production engine now targets Seed Rev5, with the retained G0B1 panel MCU; use [software.md](../software.md) and [TASKS.md](../TASKS.md) for current work. The upstream inspection/evidence below is preserved, not a current Linux runtime recommendation.
 
 Source audit, 20 October 2026. Read alongside the [software direction](../software.md), [instrument requirements](instrument.md) and [signal path](signal-path.md).
 

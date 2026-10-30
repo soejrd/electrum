@@ -2,7 +2,7 @@
 
 # Software
 
-> **26 October 2026 target review:** [MCU architecture review](../../hardware/mcu-direction.md) selects an H743IIT6 firmware runtime with a G0B1RCT6 panel MCU. The SuperCollider/Pi implementation below remains the desktop/prototype reference; its sequencer/application must be ported, while the C voices and shared C display renderer are reuse candidates. No MCU capacity result exists yet.
+> **26 October 2026 target review:** [MCU architecture review](../discrete-stm32/docs/hardware/mcu-direction.md) selects an H743IIT6 firmware runtime with a G0B1RCT6 panel MCU. The SuperCollider/Pi implementation below remains the desktop/prototype reference; its sequencer/application must be ported, while the C voices and shared C display renderer are reuse candidates. No MCU capacity result exists yet.
 
 Working direction, 20 October 2026: build our own instrument software, reusing useful components and ideas from existing projects. A source-level audit is recorded in the [reuse map](../../software-reuse.md).
 

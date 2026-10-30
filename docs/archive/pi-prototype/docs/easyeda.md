@@ -2,7 +2,7 @@
 
 # EasyEDA schematic and PCB workflow
 
-> **26 October 2026 target review:** [MCU architecture review](../../../hardware/mcu-direction.md) proposes soldered audio/panel MCUs. Pi/Pico/module-specific instructions below describe the previous prototype; do not use them as the new MCU schematic or footprint/pin allocation.
+> **26 October 2026 target review:** [MCU architecture review](../../discrete-stm32/docs/hardware/mcu-direction.md) proposes soldered audio/panel MCUs. Pi/Pico/module-specific instructions below describe the previous prototype; do not use them as the new MCU schematic or footprint/pin allocation.
 
 [Hardware overview](../../../../hardware.md)
 
@@ -10,7 +10,7 @@ Component wiring lives in the relevant [hardware notes](../../../../hardware.md#
 
 ## Assembly baseline — 26 October 2026
 
-Use **SMD PCB assembly**, as requested by the owner. Select exact assembly-library parts and record manufacturer order code, C-number, package, footprint and current service stock. LCSC retail stock alone does not confirm JLCPCB assembly stock. The panel MCU is **STM32G0B1RCT6, C3034735**, listed as SMT Assembly for Economic and Standard service; see the [dated sourcing check](../../../hardware/mcu-direction.md#assembly-and-sourcing-refinement--26-october-2026). Review the complete BOM and placement file against the actual assembly quote before manufacture. No assembly order or parts purchase has been placed.
+Use **SMD PCB assembly**, as requested by the owner. Select exact assembly-library parts and record manufacturer order code, C-number, package, footprint and current service stock. LCSC retail stock alone does not confirm JLCPCB assembly stock. The panel MCU is **STM32G0B1RCT6, C3034735**, listed as SMT Assembly for Economic and Standard service; see the [dated sourcing check](../../discrete-stm32/docs/hardware/mcu-direction.md#assembly-and-sourcing-refinement--26-october-2026). Review the complete BOM and placement file against the actual assembly quote before manufacture. No assembly order or parts purchase has been placed.
 
 The Pi/Pico and hand-assembly preferences retained in historical sections below are superseded by this assembly baseline and the MCU decision.
 

@@ -1,41 +1,49 @@
-# MIDI and USB
+# USB and MIDI
 
-[Hardware overview](../../hardware.md) · Updated 26 October 2026.
+30 October 2026 · [Hardware review](../../hardware.md) · [Source evidence](daisy-seed-source-check.md)
 
-## Computer USB
+## USB-C
 
-**STM32H743IIT6 USB HS controller + USB3300 ULPI PHY**. Target sixteen mono capture channels at 44.1 kHz/24-bit plus MIDI; physical audio remains stereo. Raw capture alone is 16.9344 Mbit/s, so keep High Speed hardware. See [audio](audio.md#future-usb-multitrack-recording).
+Keep one external USB-C port, operating as power sink and USB device. Accepted scope is **stereo USB audio/MIDI**. Seed Full Speed USB is the hardware baseline; no extra USB audio processor, hub or High Speed PHY is selected. USB firmware and host compatibility are unvalidated.
 
-Provide the PHY's clock, reset, supply/decoupling and complete ULPI pin allocation. Composite audio/MIDI firmware, feedback/clock synchronization, host compatibility and sustained capture remain implementation work.
+**Selected route: PCB-mounted USB-C receptacle → short internal micro-USB pigtail → Seed onboard USB.** This preserves the normal Seed USB controller and ROM DFU recovery. Seed remains mounted on headers. No enclosure-mounted USB extension or alternate header-USB bootloader is required.
 
-Use **one USB-C port for both 5 V power and computer audio/MIDI**. Configure the port as sink/UFP; no host/OTG sourcing or PD higher-voltage negotiation is required in the baseline. A sink CC controller detects source-current capability; G0B1 gates main startup and the rear red insufficient-power LED. Current baseline requires an advertised 3 A source. See [power](power.md).
+| Connection | Wiring |
+| --- | --- |
+| USB-C D+ | Join A6/B6 locally; route through USB data ESD protection to micro-USB pin 3 D+ |
+| USB-C D− | Join A7/B7 locally; route through USB data ESD protection to micro-USB pin 2 D− |
+| Micro-USB pin 1 VBUS | **5V_MAIN after switch/eFuse**, never raw connector VBUS |
+| Micro-USB pin 5 GND | Common ground |
+| Micro-USB pin 4 ID | NC, device only |
+| Seed physical pin 39 VIN | **NC in this selected route**; module receives protected power through micro-USB |
+| Seed physical pins 36/37 | NC; separate USB controller, never parallel with the onboard USB pair |
+| USB-C VBUS / GND / CC | Power circuit in [power.md](power.md); CC1/CC2 to TUSB320LAI |
+| USB-C SBU1/SBU2 | NC |
 
-Connect A6/B6 together as D+ and A7/B7 together as D− close to the receptacle, then route one short 90 Ω differential pair through **USBLC6-2SC6 (C7519)** low-capacitance ESD protection to USB3300. USB 2.0 does not need an orientation mux; a power-only USB-C receptacle/cable cannot provide audio/MIDI. Leave unused SuperSpeed/SBU contacts unconnected as appropriate to the chosen connector. [TI connector guidance](https://www.ti.com/document-viewer/lit/html/SSZTC87/GUID-E5AE2236-6116-4C43-8618-4F4AF8947651).
+Use a USB 2.0 receptacle rated for ≥3 A, with all required VBUS/GND contacts connected. Keep D+/D− together over continuous ground; target 90 Ω differential on PCB and use a short shielded USB pigtail with strain relief. Terminate it to PCB pads or a secured connector; do not add a breakout module. Check the pigtail plug's contact numbering, continuity and color coding before assembly.
 
-VBUS sensing and any resistor networks must follow USB3300/H743/CC-controller input limits; do not connect 5 V to arbitrary MCU GPIO. Keep ESD and USB routing at the connector/PHY and define the shield connection. No USB hub IC is needed inside the instrument. While the main domain is off, the device must not falsely attach or backfeed through D+/D− or ULPI. G0B1 controls power/status; USB3300/H743 carries the audio/MIDI data.
+USBLC6-2SC6 sits next to USB-C, pinout per manufacturer: pins 1/6 one data line, 3/4 the other, pin 2 GND and pin 5 connector VBUS. Verify symbol/footprint orientation. Connect shield tabs to a shield net with 1 nF / 1 kV and 1 MΩ to ground, plus an unpopulated 0 Ω bonding option; final chassis bonding follows enclosure construction.
 
-## TRS MIDI
+Do not connect raw USB-C VBUS directly to the pigtail: that would bypass the rear switch and protection. Any separate service cable must be disconnected during normal operation; it can independently power Seed. Firmware still needs stereo audio/MIDI descriptors, routing and host validation; the physical interface is specified here.
 
-Keep MIDI IN and OUT with **3.5 mm TRS Type A** sockets. Assign a dedicated H743 UART at **31,250 baud** so timing stays with the musical engine; exact pins remain open.
+## TRS MIDI circuit
 
-Select **Broadcom HCPL-0601-500E (C45303)** for isolated MIDI IN: 5 V receiver supply, open-collector output pulled up to main 3.3 V for H743. Select a dedicated **TI SN74AHCT1G125DBVR (C7484)** at 5 V for MIDI OUT, separate from the LED buffer. Complete the standards-compliant current-loop resistors, input protection, optocoupler enable wiring and shield treatment before routing; test idle/startup and receiver compatibility. Preserve input isolation when routing ground and enclosure connections.
+3.5 mm **Type A**: tip=current return (DIN 5), ring=current source (DIN 4), sleeve=shield (DIN 2). Use sockets with isolated bodies for MIDI IN. Assign symbol pads from the actual jack drawing, not a generic numeric convention.
 
-References: [MIDI TRS specification](https://midi.org/specification-for-trs-adapters-adopted-and-released), [MIDI electrical specification](https://www.midi.org/wp-content/uploads/wpforo/default_attachments/1709416667-ca33-MIDI-10-Electrical-Specification-Update.pdf).
+| Circuit | Parts and wiring |
+| --- | --- |
+| IN loop | Ring → 220 Ω, 1%, 0.25 W → H11L1 pin 1 anode; pin 2 cathode → tip. **1N4148W / C81598** antiparallel across LED: cathode to opto pin 1, anode to pin 2. |
+| IN optocoupler | **Everlight H11L1S(TA) / C78589**, SMD-6. Pin 6=5V_MAIN, pin 5=GND, 100 nF between them; pin 4=Seed UART4 RX PA1, physical pin 31, with 1 kΩ pull-up to Seed digital 3.3 V pin 38. Pin 3 NC. |
+| IN isolation | Sleeve and metallic shell have no DC connection to board ground. Keep cable-side loop traces isolated from local copper. |
+| OUT source | 3V3_PANEL → 33 Ω, 1%, ≥0.5 W → ring. |
+| OUT sink | **AO3400A / C20917**, SOT-23: pin 2 source=GND; pin 3 drain → 10 Ω, 1%, ≥0.25 W → tip. Pin 1 gate from Seed UART4 TX PA0, physical pin 32, through 220 Ω; 100 kΩ gate-to-source pull-down. Sleeve=GND. |
 
-## Internal link and programming
+UART: **31,250 baud, 8-N-1, TXINV=1, RXINV=0, DATAINV=0**. The MOSFET inverts TX; idle gate must be low so the loop is off. Configure inversion before enabling the UART. Keep these pins off the panel UART. Musical MIDI timing stays on Seed.
 
-H743↔G0B1 uses a 3.3 V UART for panel events and feedback; see [controller](controller.md#main-mcu-link). Keep SWD/reset access to both MCUs. ST ROM USB DFU uses PA11/PA12/internal FS rather than USB3300/ULPI. Shared-port updates require a custom H743 bootloader; G0B1 updates need their own programming path. SWD is the initial programming and recovery baseline. [ST bootloader interface table](https://www.st.com/resource/en/application_note/an4936-migrating-applications-from-stm32f7-to-stm32h743h753-mcus-stmicroelectronics.pdf).
+The 3.3 V output uses the standard 33 Ω/10 Ω arrangement; resistor ratings allow contact shorts. Check loop operation across minimum current and rail/temperature corners during bring-up. H11L1 threshold/delay specifications do not establish a tested receiver across every supply corner.
 
-## Selected interface parts
+Sources: [Everlight H11LX](https://en.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/H11LX.pdf), [AO3400A](https://www.aosmd.com/res/data_sheets/AO3400A.pdf), [MIDI low-voltage electrical specification](https://www.midi.org/wp-content/uploads/wpforo/default_attachments/1709416667-ca33-MIDI-10-Electrical-Specification-Update.pdf), [Type A TRS mapping](https://midi.org/specification-for-trs-adapters-adopted-and-released).
 
-| Part | JLCPCB | Stock / available order quantity |
-| --- | --- | --- |
-| STMicroelectronics USBLC6-2SC6 | [C7519](https://jlcpcb.com/partdetail/C7519) | 38,394 / 36,421 |
-| Broadcom HCPL-0601-500E | [C45303](https://jlcpcb.com/partdetail/Broadcom_HCPL0601500E/C45303) | 46,462 / 46,297 |
-| TI SN74AHCT1G125DBVR | [C7484](https://jlcpcb.com/partdetail/C7484) | 45,904 / 31,311 |
+## Programming
 
-Live check 26 October 2026: all list SMT assembly, Economic and Standard; stock is not reserved. USBLC6 protects the USB 2.0 data pair; CC/VBUS protection is a separate power-circuit check. Follow connector-side placement and return-path guidance. Two AHCT instances share a BOM SKU, not an output signal.
-
-Primary sources: [ST USBLC6-2, USB 2.0 HS protection](https://www.st.com/resource/en/datasheet/usblc6-2.pdf), [Broadcom HCPL-0601](https://www.broadcom.com/products/optocouplers/industrial-plastic/digital-optocouplers/10mbd/hcpl-0601), [TI AHCT buffer](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf).
-
-[Previous Pi I/O snapshot](../archive/pi-prototype/docs/hardware/io.md).
+Provide access to Seed BOOT/RESET and micro-USB/SWD recovery. Provide panel SWD. A panel update protocol/bootloader is later firmware work, not an extra external connector requirement.

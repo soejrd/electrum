@@ -15,7 +15,7 @@ Use exact part numbers when buying. WS2812/SK6812 family names cover different f
 ## Control and wiring
 
 ```text
-G0B1 timer/DMA output (pin pending) → 5 V logic buffer → 330 Ω resistor → LED 1 DI (pin 3)
+G0B1 PA8 / TIM1_CH1 → 5 V logic buffer → 330 Ω resistor → LED 1 DI (pin 3)
 LED 1 DOUT → LED 2 DIN → … → LED 28 DIN
 5 V and GND → every LED in parallel; common ground with MCU
 ```
@@ -35,7 +35,7 @@ Every LED has VDD pin 4 to 5 V and GND pin 2 to common ground, with its own 100 
 
 ## Power and brightness
 
-For the V6, 12 mA per color gives an **estimate** of about 1.01 A for 28 full-white LEDs, roughly 5 W at 5 V. This is not a guaranteed maximum supply-current specification. The current single-port power budget allocates **1.10 A to the LED/buffer branch**. Measure the exact parts and enforce a brightness ceiling within that allocation; full white is not yet a validated worst case. Add both MCUs, memory, codec, USB PHY and display separately. Different WS2812 revisions may consume substantially different currents.
+For the V6, 12 mA per color gives an **estimate** of about 1.01 A for 28 full-white LEDs, roughly 5 W at 5 V. This is not a guaranteed maximum supply-current specification. The selected power budget reserves **1.20 A for LEDs/buffer**, including allowance above this estimate. Measure the exact parts; full white is not a guaranteed worst-case current specification. The total budget includes Seed input, panel MCU, display, headphone amp and interfaces; do not count Seed’s onboard components a second time. Different WS2812 revisions may consume substantially different currents.
 
 Panel indicators will probably need only a fraction of maximum brightness. Add a global brightness limit and perceptual/gamma correction in firmware, then tune by eye through the finished panel. Size the power path for the chosen hardware's credible worst case even if normal operation is dimmer. Keep pulsed LED supply currents away from sensitive audio paths and test for audible interference.
 
@@ -51,7 +51,7 @@ Panel indicators will probably need only a fraction of maximum brightness. Add a
 | 1 | 330 Ω resistor, 0603 imperial | Buffer Y output to first LED DI |
 | 1 | 100 kΩ resistor, 0603 imperial | Buffer A input to GND; MCU GPIO also connects to A |
 
-Standardize on TI C7484 for this buffer and a second, separate MIDI OUT buffer; see [I/O sourcing](io.md#selected-interface-parts). Fit the buffer in the starting PCB, rather than leaving this as an optional choice. It drives the chain at 5 V and its input pull-down holds data low during MCU startup. Use the [TI datasheet](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf) for the chosen package's pin numbers. There are no external current-setting resistors per RGB channel.
+Use TI C7484 for this LED buffer. The MIDI OUT driver is reviewed separately; see [I/O](io.md#trs-midi-circuit). Fit the buffer in the starting PCB, rather than leaving this as an optional choice. It drives the chain at 5 V and its input pull-down holds data low during MCU startup. Use the [TI datasheet](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf) for the chosen package's pin numbers. There are no external current-setting resistors per RGB channel.
 
 The 470 µF is a definite prototype value, not a claim that every supply/layout requires exactly that capacitance. Check adapter startup/inrush compatibility and measure rail dips during bring-up. Its 10 V rating is a maximum working-voltage rating, not the intended supply voltage. The 100 nF capacitors handle local switching; the bulk capacitor cannot replace them.
 

@@ -1,5 +1,7 @@
 # MCU package and memory source check
 
+> **Superseded architecture — 30 October 2026.** These H743 package checks remain historical references. The current main engine is a header-mounted Seed Rev5; use its header reservation/source checks instead of these package-pin conclusions. See [Seed carrier plan](../../../../../hardware.md) and [source checks](../../../../hardware/daisy-seed-source-check.md).
+
 Checked 26 October 2026. Primary-source evidence for the hardware architecture review; this note does not freeze the PCB or pin assignment.
 
 ## STM32H743 package choice

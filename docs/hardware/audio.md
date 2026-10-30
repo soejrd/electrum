@@ -1,66 +1,63 @@
-# Audio hardware
+# Audio circuit
 
-[Hardware overview](../../hardware.md) · Selected 26 October 2026.
+30 October 2026 · [Hardware overview](../../hardware.md)
 
-## Selected design
+**Selected:** Seed Rev5 WM8731 codec + PAM8908JER / C33233 headphone amplifier. Mono line input, two mono line outputs and stereo headphones; one shared master control. No extra codec, line amplifier or negative supply.
 
-**TI TLV320AIC3204IRHBR — C24109**, QFN-32-EP, 5 × 5 mm, assembled by the PCB assembly service. This stereo ADC/DAC codec includes separate line and headphone output drivers and replaces the Waveshare DA7212 board.
+## Seed connections
 
-- **44.1 kHz, 24-bit**, simultaneous playback and capture.
-- **STM32H743IIT6** runs synthesis, sequencing, mixing and effects; connects through SAI/I²S with DMA. H743 supplies MCLK/BCLK/LRCLK; I²C configures the codec, with reset access reserved.
-- Codec, analogue support components and jacks live together on the **separate audio I/O PCB**. Its interconnect carries digital audio, control, power and ground; connector/pin assignment remains schematic work.
+Physical Seed header numbers, not MCU package pads.
 
-References: [TI datasheet](https://www.ti.com/lit/ds/symlink/tlv320aic3204.pdf), [JLCPCB C24109](https://jlcpcb.com/partdetail/TexasInstruments-TLV320AIC3204IRHBR/C24109). Listed for SMT assembly; recheck stock when ordering.
-
-## Connections and signal path
-
-| Panel connection | Signal |
+| Connection | Wiring / support parts |
 | --- | --- |
-| INPUT — 6.35 mm TS | Mono line input; protection, attenuation/filtering and AC coupling into one ADC channel |
-| LEFT / RIGHT — two 6.35 mm TS | Unbalanced stereo line outputs from LOL/LOR through coupling and output-protection components |
-| HEADPHONES — 6.35 mm TRS | Stereo from HPL/HPR through coupling capacitors; tip L, ring R, sleeve GND |
+| Mono input TS tip | 10 kΩ series → node → Seed pin 16 IN L; node has 10 kΩ to AGND and 220 pF C0G to AGND |
+| Input TS sleeve | AGND |
+| Unused IN R, pin 17 | AGND; the onboard capacitor isolates codec DC bias |
+| LEFT output TS tip | Seed pin 18 OUT L; also feeds headphone input circuit below |
+| RIGHT output TS tip | Seed pin 19 OUT R; also feeds headphone input circuit below |
+| Output sleeves | AGND |
+| Seed AGND pin 20 / DGND pin 40 | Common ground plane, short audio returns; keep LED/headphone power return paths away from input |
 
-```text
-INPUT → input circuit → codec ADC → H743
-                                     ↓
-                         synthesis / FX / stereo mix
-                                     ↓
-                              master-volume gain
-                                     ↓
-                                codec DAC
-                              ↙           ↘
-                      line drivers    headphone drivers
-                         LEFT/RIGHT      HEADPHONES
-```
+Use 1% resistors. Input baseline is **up to 2 Vrms unbalanced line audio**, not microphone, passive guitar or unrestricted studio +24 dBu. The divider gives at most 1 Vrms before codec loading; actual attenuation is greater. Disable unused input in processing.
 
-All physical outputs carry the **same stereo mix** and follow the master knob. Line-out and headphones can operate together using their own drivers. The codec has two DAC channels: no independent cue mix, additional DAC or headphone-only trim is included. Input is line-level, not a direct microphone/guitar input.
+Rev5 already includes **2.2 µF input coupling**, and **2.2 µF output coupling + 47 kΩ bleed + 100 Ω series per output**. Do not duplicate these parts on the carrier. Line outputs expect ≥10 kΩ loads. At unity gain the PAM8908 input is 19.8 kΩ; in parallel with a 10 kΩ interface, external load is ≈6.64 kΩ. Including the onboard bleed/series network, the coupling corner is approximately 12 Hz. This is the selected simultaneous line/headphone connection; no extra buffer is selected.
 
-## Analogue circuit and power
+Provide one **PESD5V0S1BA bidirectional ESD diode** from each external audio signal to ground, close to its jack (five signals: input, L/R line, L/R headphones). These provide ESD protection, not protection against arbitrary sustained external voltages. Check exact vendor footprint/capacitance at BOM entry. Use insulated jack bodies where possible; sleeve contacts connect as above. Unused switching contacts remain NC.
 
-- Use the codec's single-ended output configuration and **AC-couple line and headphone outputs**. Size headphone capacitors for low bass cutoff with the Moondrop CHU II load (approximately 15–18 Ω); also verify the owner's 80 Ω headphones. Do not copy the former DA7212 capless-output wiring.
-- Target line loads of **10 kΩ or higher**. Final input headroom, output levels, coupling values and protection parts remain schematic decisions. Use the integrated headphone amplifier; verify loaded volume, distortion and noise before connecting headphones.
-- Use the filtered main 3.3 V branch and the codec’s internal analogue/digital LDOs as the initial supply configuration; validate noise before adding another regulator. Follow TI’s decoupling, reference-capacitor and sequencing requirements. Confirm 3.3 V MCU logic compatibility with the selected IOVDD configuration; codec supply pins are not all interchangeable 3.3 V inputs.
+## PAM8908JER pin connections
 
-## Master-volume control
+U-QFN3030-16, manufacturer land pattern; do not substitute a generic QFN footprint.
 
-Keep the **single-gang 10 kΩ linear pot** on the control board: 3.3 V/GND endpoints, filtered wiper into the **G0B1RCT6 internal ADC**. Send its position to H743; no ADS1115 is required in this baseline.
+| Pin | Connection |
+| --- | --- |
+| 1 INL− | 1 µF non-polar capacitor to audio ground |
+| 2 INL+ | Seed OUT L through 1 µF non-polar capacitor |
+| 3 INR+ | Seed OUT R through 1 µF non-polar capacitor |
+| 4 INR− | 1 µF non-polar capacitor to audio ground |
+| 5 OUTR | Headphone TRS ring |
+| 6 G0 / 7 G1 | G0 to 5V_MAIN; G1 to ground: **0 dB gain** |
+| 8 HPVSS | 2.2 µF ceramic to PGND; internal pump output, no external supply |
+| 9 CAP− / 11 CAP+ | 2.2 µF flying capacitor between these pins |
+| 10 PGND | Ground plane; local supply/charge-pump capacitor returns |
+| 12 HPVDD | 2.2 µF ceramic to PGND; internal pump output, no external supply |
+| 13 EN | Seed pin 8 D7 through 1 kΩ; 100 kΩ to ground, default OFF |
+| 14 PVDD | 5V_MAIN; 2.2 µF + 100 nF local bypass to PGND |
+| 15 SGND | Kelvin trace to headphone sleeve ground, per datasheet |
+| 16 OUTL | Headphone TRS tip |
+| Exposed pad | Solder to manufacturer landing pad, connected to PGND |
 
-Calibrate endpoints, filter jitter and apply a perceptual curve with smooth gain changes. Minimum means mute. Gain affects physical stereo playback **after USB stem taps**, leaving recording levels independent of knob position. Invalid startup readings must leave playback silent.
+Headphone sleeve goes to ground. No large output capacitors or series output resistors. Use ≥10 V X5R/X7R pump/supply capacitors, allowing for DC bias; output reservoirs must have effective capacitance ≥flying capacitor. Place capacitors immediately beside their pins and keep the pump loop short. Input capacitors are 1 µF ≥10 V X7R; four required, including the AC-grounded inputs.
 
-## Muting and power sequencing
+Selected for DT 770 Pro 80 Ω and CHU II; output capability accepted by the owner.
 
-Start with zero playback gain and codec outputs muted. Configure clocks, codec routing and a valid master setting; follow TI's output-startup sequence before ramping up. On orderly power-off, ramp down and mute before rails fall. No relay mute bank is included. Verify boot, shutdown, hard unplug and jack-insertion transients on hardware.
+## Master control and startup
 
-## EasyEDA placement order
+**9 mm single-gang B10K linear pot** endpoints → 3V3_PANEL/GND; wiper → 1 kΩ → G0 PA0, with 100 nF from PA0 to ground. Seed applies smoothed gain to physical outputs after the USB recording tap; minimum mutes. USB recording level stays independent.
 
-1. Fix jack locations; place codec, coupling capacitors and input/output components beside them.
-2. Keep analogue input routes away from headphone returns, LED currents, USB and switching-power circuitry. Use a continuous ground reference and short local decoupling paths.
-3. Assign the digital/power interconnect, exposed-pad footprint and assembly requirements; add supply, audio and ground test points. Complete ERC/DRC and footprint review before ordering.
+Start silent with PAM8908 EN low. Enable after main supply, codec and pot state settle, then ramp audio. Direct power cutoff remains selected; no relay or delayed shutdown. Check insertion and power-removal transients during normal board bring-up.
 
-## Future USB multitrack recording
+## Evidence and status
 
-**Sixteen mono track channels at 44.1 kHz/24-bit**, through H743 + USB3300 High Speed PHY. The codec only handles physical I/O. Stem tap points and shared-FX recording policy remain to define. Validate sustained capture, clock synchronization and host/Reaper compatibility; channel-count support is not yet measured.
+Checked against the manufacturer-authored [Rev5 datasheet, schematic 4/4, PDF page 18](../../reference/Daisy_Seed_datasheet_v1.0.5_Rev5.pdf) and [PAM8908 datasheet, single-ended application and pin table](https://www.diodes.com/datasheet/download/PAM8908.pdf).
 
-## Remaining checks
-
-Finish power rails, clock/pin assignment, gain/headroom and analogue component values. Bench-test full-duplex audio, simultaneous line/headphone loading, bass response, noise with LEDs/USB active, volume control and power transients. Daisy remains the engine prototype; its audio results do not validate this codec PCB.
+**Electrical connection baseline specified.** Exact jack/ESD procurement footprints and assembled-board checks remain. Production audio rate and USB routing are software/interface work, not additional analogue hardware.

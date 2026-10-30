@@ -17,9 +17,11 @@ Candidate: [Multicomp Pro MCDTS2-4N at Farnell](https://nl.farnell.com/multicomp
 
 Use a **5×9 diode matrix** with one diode per switch to support simultaneous presses without ghosting. Select **ST (Semtech) 1N4148W, C81598, SOD-123**: 43 populated matrix positions. [JLCPCB](https://jlcpcb.com/partdetail/C81598) showed SMT assembly, Economic and Standard, with 4,057,297 stock / 3,666,495 available order quantity on 26 October 2026; recheck at ordering. This manufacturer is distinct from STMicroelectronics.
 
-The matrix holds 45 switches: 35 panel buttons plus 8 encoder push switches uses 43 positions, leaving two spare. The ninth encoder push switch is wired directly to a dedicated G0B1 input; exact pin remains to assign. Keep encoder A/B contacts outside the button matrix. Scan one matrix line at a time, leave inactive driven lines high-impedance, and debounce in firmware. Set diode direction to match the chosen scan polarity.
+The matrix holds 45 switches: 35 panel buttons plus 8 encoder push switches uses 43 positions, leaving two spare. The ninth encoder push switch is wired directly to a dedicated G0B1 input; G0 PC8. Keep encoder A/B contacts outside the button matrix. Scan one matrix line at a time, leave inactive driven lines high-impedance, and debounce in firmware. Diode anode faces the pulled-up column; cathode faces the row driven low.
 
-See [direct MCU scanning](controller.md#matrix-scanning) for scan polarity. Exact G0B1 row/column pins remain schematic work; no expander is used.
+The [matrix connection CSV](matrix-map.csv) assigns all 45 intersections: 35 buttons, eight encoder pushes and two unpopulated positions. BUTTON_01–35 are stable electrical IDs; map musical labels in firmware without changing panel positions. Fit one 10 kΩ pull-up to 3V3_PANEL on each of the nine column inputs. Each occupied position connects column → switch → diode anode → diode cathode/bar → row. Encoder 9 push remains direct on PC8.
+
+See [direct MCU scanning](controller.md#matrix-scanning) for scan polarity. The [pin/clock plan](pin-clock-plan.md) assigns G0B1 row/column pins; verify those nets in the schematic. No expander is used.
 
 ### Caps and panel
 

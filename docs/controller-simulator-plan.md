@@ -1,6 +1,6 @@
 # Lightweight controller simulator
 
-> **26 October 2026:** Original simulator plan; S1–S3 now exist. Current hardware is H743/G0B1. The desktop SC/browser simulator remains a development reference; port production behavior to H743 and local rendering/scanning to G0B1. See [TASKS.md](../TASKS.md).
+> **26 October 2026:** Original simulator plan; S1–S3 now exist. Current engine hardware is Seed Rev5, with the retained G0B1 panel MCU. The desktop SC/browser simulator remains a development reference; port production behavior to Seed and panel rendering/scanning to G0B1. See [TASKS.md](../TASKS.md).
 
 21 October 2026. Requested development tool for the custom instrument while PCBs are being ordered. This is a plan, not an implemented simulator or a final choice of application language.
 

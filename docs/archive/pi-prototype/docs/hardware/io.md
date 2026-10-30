@@ -2,13 +2,13 @@
 
 # Audio, MIDI, and USB
 
-> **Architecture review — 26 October 2026:** the working direction is now an MCU-based instrument; see [MCU architecture review](../../../../hardware/mcu-direction.md). The Pi/Pico-specific wiring, selected boards and power/shutdown proposals below describe the previous prototype and require replacement before an MCU PCB is built. Physical panel and audio requirements remain unless explicitly revised.
+> **Architecture review — 26 October 2026:** the working direction is now an MCU-based instrument; see [MCU architecture review](../../../discrete-stm32/docs/hardware/mcu-direction.md). The Pi/Pico-specific wiring, selected boards and power/shutdown proposals below describe the previous prototype and require replacement before an MCU PCB is built. Physical panel and audio requirements remain unless explicitly revised.
 
 [Hardware overview](../../../../../hardware.md)
 
 ## Selected computer interface — 26 October 2026
 
-**STM32H743IIT6 USB HS controller + Microchip USB3300 ULPI PHY**, targeting sixteen mono capture channels at 44.1 kHz/24-bit plus MIDI. Physical outputs remain stereo. The panel uses STM32G0B1RCT6; the main computer audio connection belongs to H743. POWER and COMPUTER USB-C remain separate port proposals; CC, VBUS sensing/backfeed protection, ESD, PHY clock/reset/supply and differential routing are still schematic work. See the [MCU decision](../../../../hardware/mcu-direction.md#codec-usb-power-and-programming-consequences).
+**STM32H743IIT6 USB HS controller + Microchip USB3300 ULPI PHY**, targeting sixteen mono capture channels at 44.1 kHz/24-bit plus MIDI. Physical outputs remain stereo. The panel uses STM32G0B1RCT6; the main computer audio connection belongs to H743. POWER and COMPUTER USB-C remain separate port proposals; CC, VBUS sensing/backfeed protection, ESD, PHY clock/reset/supply and differential routing are still schematic work. See the [MCU decision](../../../discrete-stm32/docs/hardware/mcu-direction.md#codec-usb-power-and-programming-consequences).
 
 ## Previous Pi prototype
 

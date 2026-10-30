@@ -2,7 +2,7 @@
 
 # MD Controller task board
 
-> **26 October 2026 hardware dependency:** the [MCU architecture review](../../hardware/mcu-direction.md) selects H743IIT6 + G0B1RCT6 and USB3300 in place of Pi/Pico. Use the selected hardware baseline for power/audio schematic work and complete the Daisy workload/USB experiment before PCB manufacture. Pi deployment, Pico GPIO and DA7212-board tasks below belong to the previous prototype. Existing software tasks and results remain reference work.
+> **26 October 2026 hardware dependency:** the [MCU architecture review](../discrete-stm32/docs/hardware/mcu-direction.md) selects H743IIT6 + G0B1RCT6 and USB3300 in place of Pi/Pico. Use the selected hardware baseline for power/audio schematic work and complete the Daisy workload/USB experiment before PCB manufacture. Pi deployment, Pico GPIO and DA7212-board tasks below belong to the previous prototype. Existing software tasks and results remain reference work.
 
 Updated 21 October 2026. This file is the task-status source of truth. Existing
 requirements and design docs remain authoritative for instrument behavior.

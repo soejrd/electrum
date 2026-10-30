@@ -1,6 +1,8 @@
 # MCU architecture review — 26 October 2026
 
-[Hardware overview](../../hardware.md)
+> **Superseded architecture — 30 October 2026.** The owner now selects **Daisy Seed revision 5 on carrier headers** for the main engine. Retain G0B1 for panel/power management. The earlier H743/AIC3204/USB3300 architecture below is historical. The owner accepts stereo USB audio/MIDI over Seed Full Speed USB, retiring sixteen-channel USB recording. See [Seed carrier plan](../../../../../hardware.md) and [source checks](../../../../hardware/daisy-seed-source-check.md).
+
+[Hardware overview](../../../../../hardware.md)
 
 ## Selected architecture — owner follow-up, 26 October 2026
 
@@ -11,7 +13,7 @@ The owner requests a firm component choice with useful engineering headroom rath
 | Audio/sequencer MCU | **STM32H743IIT6**, 480 MHz Cortex-M7, 2 MB flash, about 1 MB internal RAM, LQFP176 | Double-precision FPU, DSP support and external-memory interface. Choose the larger package for pin margin with SDRAM, ULPI USB, codec and storage; it is not faster than the smaller H743 packages. Require revision V for 480 MHz operation. |
 | Panel MCU | **STM32G0B1RCT6**, 64 MHz Cortex-M0+, 256 KB flash, 144 KB RAM, LQFP64 | More firmware/RAM headroom than C071 while retaining a practical soldered package and enough room for the planned panel signals. |
 | Computer USB PHY | **Microchip USB3300**, external ULPI High Speed PHY | Provision 480 Mbit/s USB hardware for multitrack capture; specify its clock, power, reset and routing in the schematic. QFN32 package requires a suitable assembly process. |
-| External memory capacity | **32 MiB SDRAM + 32 MiB QSPI NOR** design baseline | Separate DSP/sample working memory from persistent storage. Use W9825G6KH-6I x16 SDRAM and MX25L25645GMI-08G NOR; see [memory](memory.md) for order codes and integration. |
+| External memory capacity | **32 MiB SDRAM + 32 MiB QSPI NOR** design baseline | Separate DSP/sample working memory from persistent storage. Use W9825G6KH-6 x16 SDRAM and MX25L25645GMI-08G NOR; see [memory](memory.md) for order codes and integration. |
 | USB recording | **16 mono track channels**, intended 44.1 kHz/24-bit | Supersedes the earlier 16-stereo-track/32-channel requirement. Physical master/headphone output remains stereo. |
 
 Sources: [ST H743II](https://www.st.com/en/microcontrollers-microprocessors/stm32h743ii.html), [H743 datasheet](https://www.st.com/resource/en/datasheet/stm32h743vi.pdf), [ST G0B1RCT6](https://www.st.com/resource/en/datasheet/stm32g0b1rc.pdf), [Microchip USB3300](https://www.microchip.com/en-us/product/USB3300).
@@ -54,7 +56,7 @@ Treat these as separate budgets:
 - **Internal flash:** executable firmware, constants and small fixed resources. Measure the cross-linked binary and table sizes before deciding 2 MB is insufficient.
 - **External QSPI NOR:** the selected **32 MiB / 256 Mbit** capacity baseline for assets, samples and persistent data. This does not supply writable delay/reverb working memory. NOR writes/erases need scheduling and power-loss-safe saves. Selected MX25L25645GMI-08G runs at 3.3 V; validate four-byte addressing, endurance budget and throughput; see [memory](memory.md).
 - **RAM:** voice state, DSP buffers, pattern state, queues, stacks and streaming buffers. A 1 MB headline is not one freely interchangeable block.
-- **External SDRAM:** the selected **32 MiB** capacity baseline for effects and future sampling; use W9825G6KH-6I x16 at 3.3 V; bus allocation/timing remain schematic work. Daisy capacity must not mask a custom board with less RAM.
+- **External SDRAM:** the selected **32 MiB** capacity baseline for effects and future sampling; use W9825G6KH-6 x16 at 3.3 V; bus allocation/timing remain schematic work. Daisy capacity must not mask a custom board with less RAM.
 - **microSD:** consider for user sample libraries and projects beyond fixed NOR capacity. It adds pins and software; concurrent sample streams require prefetch buffers and latency tests.
 
 Derived sizes at the current **44.1 kHz** contract: one second of stereo float32 delay uses `44,100 × 2 × 4 = 352,800 bytes` (about 345 KiB), before reverb, voices and application state. One second of mono 16-bit PCM uses 88,200 bytes; 32 MiB stores about 380 seconds of that format before filesystem/metadata overhead (about 190 seconds stereo). These are capacity examples, not agreed delay lengths or sample-library requirements.
