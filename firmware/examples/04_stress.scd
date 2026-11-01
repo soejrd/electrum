@@ -31,12 +31,13 @@ var nTracks      = ("MD_TRACKS".getenv ?? "16").asInteger.clip(1, 20);
 var doRecord     = ("MD_RECORD".getenv ?? "0").asInteger != 0;
 var syntaxOnly   = ("MD_SYNTAX_ONLY".getenv ?? "0").asInteger != 0;
 var doReport     = ("MD_REPORT".getenv ?? "1").asInteger != 0;
+var runSecs      = ("MD_RUN_SECONDS".getenv ?? "0").asFloat.max(0);
 var recSecs      = ("MD_RECORD_SECONDS".getenv ?? "20").asFloat.max(1);
 var port         = ("MD_PORT".getenv ?? "57130").asInteger;
 var voices       = MDVoices.buildable;
 var scriptDir    = thisProcess.nowExecutingPath.standardizePath.dirname;
 var buildDir     = scriptDir.dirname +/+ "build";
-var pluginDirs   = [Platform.resourceDir +/+ "plugins", buildDir];
+var pluginDirs   = [("MD_SC_PLUGINS".getenv ?? (Platform.resourceDir +/+ "plugins")), buildDir];
 /* Conservative levels. The graph is stereo throughout. */
 var trackAmp      = 0.16;   /* per-track level before the shared sums     */
 var drivePerVoice = 1.3;    /* per-voice pre-gain into tanh               */
@@ -65,7 +66,7 @@ if(syntaxOnly) {
  * silences itself at any other rate rather than detuning. */
 opts = ServerOptions.new;
 opts.sampleRate           = 44100;
-opts.blockSize            = 64;
+opts.blockSize            = ("MD_BLOCK".getenv ?? "64").asInteger;
 opts.numOutputBusChannels = 2;
 opts.numInputBusChannels  = 0;
 opts.memSize              = 131072;
@@ -75,11 +76,7 @@ opts.numWireBufs          = 128;
 opts.zeroConf             = false;
 /* Keep the stock plugin directory first so standard UGens still resolve, then
  * the project build directory when the plugin was not installed globally. */
-opts.ugenPluginsPath = if(File.exists(buildDir +/+ "libMDVoices.scx")) {
-    pluginDirs
-} {
-    [Platform.resourceDir +/+ "plugins"]
-};
+opts.ugenPluginsPath = pluginDirs;
 
 srv = Server(\mdStress, NetAddr("127.0.0.1", port), opts);
 /* Synth/Bus/record default to Server.default, so route them at this instance.
@@ -248,6 +245,13 @@ srv.waitForBoot {
         ~mdHalt.value;
         srv.quit;
         0.exit;
+    } {
+        if(runSecs > 0) {
+            runSecs.wait;
+            ~mdHalt.value;
+            srv.quit;
+            0.exit;
+        };
     };
 };
 )

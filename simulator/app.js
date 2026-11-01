@@ -1,3 +1,4 @@
+import {renderDisplay} from './display/browser.js';
 import {connectPanel} from './connection.js';
 import {controls,leds,geometry} from './manifest.js';
 const $=s=>document.querySelector(s),panel=$('#panel');
@@ -14,7 +15,7 @@ for(const c of controls){const el=document.createElement('button');el.className=
  el.addEventListener('pointerdown',e=>{if(e.button!==0)return;el.focus({preventScroll:true});if(c.kind==='analog')return;el.setPointerCapture(e.pointerId);button(id,`pointer:${e.pointerId}`,true);});
  el.addEventListener('pointerup',e=>button(id,`pointer:${e.pointerId}`,false));
  for(const type of ['pointercancel','lostpointercapture'])el.addEventListener(type,e=>{if(held.get(id)?.has(`pointer:${e.pointerId}`))releaseAll();});
- if(c.kind!=='button'){el.addEventListener('wheel',e=>{e.preventDefault();if(e.deltaY)turn(c,e.deltaY<0?1:-1);},{passive:false});}
+ if(c.kind!=='button'){el.addEventListener('wheel',e=>{e.preventDefault();if(e.deltaY)turn(c,e.deltaY>0?1:-1);},{passive:false});}
  el.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.code)&&c.kind!=='button'){e.preventDefault();turn(c,e.code==='ArrowRight'?1:-1);}if(['Space','Enter'].includes(e.code)&&c.kind!=='analog'){e.preventDefault();if(!e.repeat)button(id,`focus:${e.code}`,true);}});
  el.addEventListener('keyup',e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();button(id,`focus:${e.code}`,false);}});
  el.addEventListener('blur',()=>{if([...held.get(id)||[]].some(source=>source.startsWith('focus:')))releaseAll();});
@@ -26,28 +27,21 @@ window.addEventListener('blur',releaseAll);window.addEventListener('pagehide',re
 // Any future adapter must invoke this same release path when it disconnects.
 window.addEventListener('controller-disconnect',releaseAll);
 $('#release').onclick=releaseAll;$('#clear').onclick=()=>{events.length=0;$('#events').textContent='';};$('#regions').onchange=e=>panel.classList.toggle('identify',e.target.checked);
-for(const l of leds){const el=document.createElement('div');el.className='led';el.title=l.id;el.dataset.id=l.id;el.style.left=`${l.x/21.5}%`;el.style.top=`${l.y/11.1}%`;panel.append(el);}
+for(const l of leds){if(l.id==='led-record'){const mask=document.createElement('div');mask.className='led-mask';mask.style.left=`${l.x/21.5}%`;mask.style.top=`${l.y/11.1}%`;panel.append(mask);}const el=document.createElement('div');el.className='led';el.title=l.id;el.dataset.id=l.id;el.style.left=`${l.x/21.5}%`;el.style.top=`${l.y/11.1}%`;panel.append(el);}
 let state=null;
-function draw(){
- const canvas=$('#display'),ctx=canvas.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,128,64);ctx.fillStyle='#fff';ctx.font='8px monospace';
- if(!state){ctx.fillText('DISCONNECTED',4,14);ctx.fillText('NO LIVE STATE',4,28);}else{
-  const track=state.tracks[state.viewTrack],edit=state.editStep<0?null:state.editStep;
-  ctx.fillText(`T${state.viewTrack+1} ${track.machine.replace('_','-')}`,2,8);
-  ctx.fillText(`${state.transport==='playing'?'PLAY':'STOP'} ${state.playhead<0?'--':String(state.playhead+1).padStart(2,'0')} ${state.lockEnabled?'LOCK':'BYP'}`,2,18);
-  ctx.fillText(edit===null?'SOURCE / BASE':`SOURCE / STEP ${edit+1}`,2,28);
-  track.controls.forEach((name,i)=>{const x=(i%4)*32,y=36+Math.floor(i/4)*15;ctx.fillText(name,x,y);ctx.fillText(String(state.editValues[i]),x,y+8);});
- }
- const data=ctx.getImageData(0,0,128,64);for(let i=0;i<data.data.length;i+=4){const v=data.data[i]>=128?255:0;data.data[i]=data.data[i+1]=data.data[i+2]=v;data.data[i+3]=255;}ctx.putImageData(data,0,0);$('#preview').getContext('2d').putImageData(data,0,0);
-}
+function draw(){ renderDisplay(state?.display,[$('#display'),$('#preview')]); }
+
 function render(snapshot){
  state=snapshot;draw();
  for(const el of document.querySelectorAll('.led')){el.style.setProperty('--led','#202422');el.style.opacity='1';el.style.boxShadow='none';}
  const led=(id,color)=>{const el=document.querySelector(`.led[data-id="${id}"]`);if(el){el.style.setProperty('--led',color);el.style.boxShadow=`0 0 8px ${color}`;}};
  if(!state){$('#source-state').textContent='Disconnected — displayed state is unavailable.';$('#parameters').replaceChildren();return;}
  const track=state.tracks[state.viewTrack],edit=state.editStep<0?null:state.editStep;
- track.steps.forEach((step,i)=>{let color=step.trig?'#69e4ac':'#202422';if(Object.keys(step.locks).length&&step.trig)color=state.lockEnabled?'#eebc61':'#8b8070';if(state.playhead===i)color='#f9ffff';led(`led-step-${i+1}`,color);});
+ if(state.recording)track.steps.forEach((step,i)=>{let color=step.trig?'#69e4ac':'#202422';if(Object.keys(step.locks).length&&step.trig)color=state.lockEnabled?'#eebc61':'#8b8070';if(state.playhead===i)color='#f9ffff';led(`led-step-${i+1}`,color);});
+ else state.trackHits.forEach((hit,i)=>led(`led-step-${i+1}`,hit?'#f9ffff':'#202422'));
+ led('led-record',state.recording?'#ff3f3f':'#202422');
  led('led-page-2','#69e4ac');led(`led-bank-${state.selectedTrack+1}`,'#69e4ac');led('led-mode-left',state.lockEnabled?'#69e4ac':'#ef9768');
- $('#source-state').textContent=`Track ${state.viewTrack+1} · ${track.machine} · ${state.transport} · ${state.tempo} BPM · ${state.lockEnabled?'locks enabled':'LOCK BYPASS (stored locks kept)'} · ${edit===null?'base editing':`editing step ${edit+1}`}`;
+ $('#source-state').textContent=`Track ${state.viewTrack+1} · ${track.machine} · ${state.recording?'RECORD / STEPS':'DEFAULT / TRACKS'} · ${state.transport} · ${state.tempo} BPM · ${state.lockEnabled?'locks enabled':'LOCK BYPASS (stored locks kept)'} · ${edit===null?'base editing':`editing step ${edit+1}`}`;
  const body=$('#parameters');body.replaceChildren();
  track.controls.forEach((name,i)=>{const row=document.createElement('tr');const stored=edit===null?null:track.steps[edit].locks[String(i)];
   // The effective column is supplied by the application; no browser lock resolver.

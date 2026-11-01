@@ -1,5 +1,7 @@
 # Two-track sequencer (first slice)
 
+> **26 October 2026:** this describes the existing SuperCollider reference. Production sequencing/application behavior must be ported to H743; G0B1 owns the panel. See [current software plan](../../software.md).
+
 One in-memory pattern, two monophonic tracks, sixteen sixteenth-note steps,
 one tempo. This is the first slice of the instrument application, not a desktop
 product: the pattern model, transport and command surface are the reusable
@@ -152,7 +154,7 @@ Filters, drive, sends and master effects are out of scope for this slice.
 one master Synth at the tail, then starts the driver. `stop` stops the driver,
 frees the owned Synths and the bus, nils the handles, and leaves nothing that
 can fire later. `MDSequencerDriver.stop` clears its scheduled routine.
-`MDSynthSink` gates on the server (`Changed` + `Trig1`) and sends lock values
+`MDSynthSink` gates on the server (`NamedControl.tr` + `Trig1`) and sends lock values
 only on triggering steps, so no per-hit language timer can outlive a stop.
 Nothing touches other servers or Synths.
 
@@ -175,3 +177,21 @@ switching, swing, microtiming, per-track rates/lengths, live recording, fill,
 machine-selection locks and FX automation. The model keeps room for these
 (per-track length, arbitrary track count, `MDPattern` as data) without
 implementing them.
+
+## Startup and master output correction
+
+The previous counter/Changed gate could swallow a trigger arriving in the
+node-creation block. The production SynthDefs now use an explicit trigger
+control, and each track receives base values, locks and its trigger in one
+OSC message. No warm-up bar is required. Snapshots expose `playhead = -1`
+until the first boundary is dispatched, then 0 for step 1; `step` still denotes
+the next boundary. This prevents a startup display wrap to step 16.
+
+The sequencer/simulator master is now linear gain only: no compressor,
+`tanh` saturation or hard clipping. Track gain is unchanged. The separate
+capacity stress demo deliberately retains its effects workload.
+
+`python3 firmware/tests/startup_check.py` renders the actual production
+SynthDefs offline and checks first-hit locks at startup and linear master gain.
+Restart the simulator process to load the updated classes and SynthDefs;
+refreshing the browser alone cannot update the running audio application.

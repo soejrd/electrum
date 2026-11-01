@@ -1,0 +1,21 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+(async()=>{const browser=await chromium.launch({channel:'chrome',headless:true});
+try{
+ const p=await browser.newPage({viewport:{width:1440,height:1100}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.goto('http://127.0.0.1:8766/simulator/display/review.html');await p.waitForSelector('html[data-ready=true]');
+ const frames=await p.locator('#cases canvas').evaluateAll(canvases=>canvases.map(c=>{const ctx=c.getContext('2d'),pixels=ctx.getImageData(0,0,128,64).data;const out=new Array(1024).fill(0);for(let y=0;y<64;y++)for(let x=0;x<128;x++){const i=(y*128+x)*4;if(![0,255].includes(pixels[i])||pixels[i]!==pixels[i+1]||pixels[i]!==pixels[i+2]||pixels[i+3]!==255)throw Error('not monochrome');out[(y>>3)*128+x]|=(pixels[i]===255?1:0)<<(y&7);}const r=c.getBoundingClientRect();if(r.width/128!==4||r.height/64!==4||ctx.imageSmoothingEnabled)throw Error('bad scaling');return out;}));
+ const native=fs.readFileSync('simulator/display/native-frames.bin');
+ frames.forEach((f,i)=>assert.deepEqual(Buffer.from(f),native.subarray(i*1024,(i+1)*1024)));
+ for(let i=1;i<frames.length-1;i++)assert.notDeepEqual(frames[i],frames[i-1]);
+ await p.screenshot({path:'simulator/display/previews/comparison.png',fullPage:true});
+ await p.setViewportSize({width:390,height:900});assert.equal(await p.locator('#cases canvas').first().evaluate(c=>c.getBoundingClientRect().width),256);
+ await p.setViewportSize({width:1440,height:1100});
+ await p.goto('http://127.0.0.1:8766/simulator/');await p.waitForFunction(()=>document.querySelector('#connection').textContent.startsWith('Connected'));
+ if(!(await p.locator('#source-state').textContent()).includes('RECORD / STEPS'))await p.locator('.hit[data-id="record"]').click();await p.waitForFunction(()=>document.querySelector('#source-state').textContent.includes('RECORD / STEPS'));
+ await p.keyboard.down('5');await p.waitForFunction(()=>document.querySelector('#source-state').textContent.includes('editing step 5'));
+ const states=await p.evaluate(async()=>{const {packState,renderBytes}=await import('./display/browser.js');let state;const session=crypto.randomUUID();const r=await fetch('/api/snapshot',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session})});state=(await r.json()).snapshot.display;return {bytes:packState(state).length,frame:renderBytes(packState(state)).length};});assert.deepEqual(states,{bytes:40,frame:1024});
+ await p.screenshot({path:'simulator/screenshot.png',fullPage:true});await p.evaluate(()=>window.dispatchEvent(new Event('blur')));await p.locator('.hit[data-id="record"]').click();
+ assert.deepEqual(errors,[]);console.log('PASS: browser canvases match native fixture bytes, exact monochrome/4x/no smoothing, eight visible cases, live panel consumes 40-byte semantic state and 1024-byte framebuffer.');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});

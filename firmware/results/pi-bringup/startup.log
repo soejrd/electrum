@@ -1,0 +1,7 @@
+PASS EFM_BD first hit + pitch lock at frame 0
+PASS EFM_BD first hit + pitch lock at frame 64
+PASS EFM_BD first hit + pitch lock at frame 512
+PASS TRX_SD first hit + pitch lock at frame 0
+PASS TRX_SD first hit + pitch lock at frame 64
+PASS TRX_SD first hit + pitch lock at frame 512
+PASS master gain is linear (no saturation/compression/clipping)

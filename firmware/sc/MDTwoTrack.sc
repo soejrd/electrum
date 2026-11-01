@@ -81,8 +81,8 @@ MDTwoTrack {
             var cls = MDVoices.classFor(suffix);
             var dur = (suffix == \EFM_BD).if({ 1.2 }, { 0.7 });
             var name = ("md_tt_" ++ suffix).asSymbol;
-            SynthDef(name, { |out = 0, trig = 0, amp = 0.5|
-                var gate = Trig1.kr(Changed.kr(trig), 0.002);
+            SynthDef(name, { |out = 0, amp = 0.5|
+                var gate = Trig1.kr(NamedControl.tr(\trig, 0), 0.002);
                 var base = cls.controls.collect { |c|
                     NamedControl.kr(c.asString.toLower.asSymbol, 64)
                 };
@@ -100,7 +100,7 @@ MDTwoTrack {
         };
         SynthDef(\md_tt_master, { |in = 0, out = 0, dry = 1.0|
             var sig = In.ar(in, 2);
-            Out.ar(out, (sig * dry).tanh.clip2(0.95));
+            Out.ar(out, sig * dry);
         }).add;
         ^defs
     }
@@ -124,13 +124,13 @@ MDTwoTrack {
                 \out, voiceBus.index, \trig, 0, \amp, amp
             ])
         };
-        /* Master after the voices in the same block; it only trims and limits. */
+        /* Master after the voices in the same block; it applies linear gain only. */
         masterSynth = Synth(\md_tt_master, [\in, voiceBus.index, \out, 0, \dry, 1.0],
                             addAction: \addToTail);
 
         controls = pat.tracks.collect { |trk| trk.controls };
         sink = MDSynthSink.new(trackSynths, controls);
-        sequencer = MDSequencer.new(pat, sink, 1);
+        sequencer = MDSequencer.new(pat, sink);
         sequencer.driver = MDSequencerDriver.new(sequencer, pat.tempo);
         sequencer.driver.start;
         ("MDTwoTrack: playing 2 tracks at % BPM; per-hit lock latch"

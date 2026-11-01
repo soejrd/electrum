@@ -76,7 +76,7 @@ Wiring: [LEDs](leds.md), [display](display.md).
 
 | Qty | Part / value | Rating / role |
 | ---: | --- | --- |
-| 28 | 100 nF | One per RGB LED |
+| 26 | 100 nF | One per RGB LED |
 | 1 | 100 nF | AHCT buffer bypass |
 | 1 | 470 µF electrolytic | ≥10 V; LED bulk; match diameter/height and ripple rating |
 | 1 | 330 Ω | First LED data series |
@@ -105,7 +105,7 @@ Wiring: [I/O](io.md).
 | Qty | Part / value | Rating / role |
 | ---: | --- | --- |
 | 1 | USBLC6-2SC6 | SOT-23-6; USB data ESD |
-| 1 | 1 nF | ≥1 kV; USB shield coupling; choose package for voltage rating |
+| 1 | 1 nF, ≥1 kV | USB shield coupling; 1206 X7R; C48579680 |
 | 1 | 1 MΩ | USB shield bleed |
 | 1 footprint, DNP | 0 Ω | Optional shield bond |
 | 1 | 1N4148W | SOD-123; C81598; MIDI IN reverse protection; additional to 43 matrix diodes |
@@ -128,7 +128,8 @@ Wiring: [I/O](io.md).
 | 3 | 6.35 mm TS socket | Mono input + L/R line outputs; insulated body preferred |
 | 1 | 6.35 mm TRS socket | Stereo headphones; insulated body preferred |
 | 2 | 3.5 mm TRS socket | Type A MIDI wiring; MIDI IN body/sleeve isolated from board ground |
-| 1 | Rear SPST power switch | ≥3 A DC at ≥5 V; cuts VBUS, not ground |
+| 1 | Rear SPST power switch | Owner-supplied external switch; ≥3 A DC at ≥5 V; two active pads cut VBUS, not ground; optional third pad |
+| 1 set | Rear switch harness termination | Three 3 A-rated PCB pads or connector (J3); common to PWR_IN, one throw to VBUS_PORT |
 | 1 | OLED four-pin connector | Actual module pin order/pitch; 3.3 V, GND, SCL, SDA |
 | 1 set | G0 SWD test pads | SWDIO, SWCLK, NRST, GND, 3V3_PANEL reference; no probe power feed |
 | 1 set | Seed recovery access | Retain access to onboard BOOT/RESET/debug contacts and micro-USB; no extra recovery MCU |

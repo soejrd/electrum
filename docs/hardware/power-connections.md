@@ -15,6 +15,18 @@
 
 Do not join 3V3_PANEL and 3V3_SEED. Seed VIN pin 39 is NC. No second normal power feed.
 
+## Rear switch harness — J3
+
+Three 3 A-rated connector pins for the owner-supplied rear switch. Do not assume the switch's physical terminal order; check continuity.
+
+| J3 connector pin | Connection |
+| --- | --- |
+| 1 | VBUS_PORT: USB-C VBUS before the switch |
+| 2 | PWR_IN: switched input to the LDO and eFuse |
+| 3 | Optional third pin; leave open for an SPDT switch, or use if the purchased switch requires it |
+
+Wire the switch common to J3 pin 2 and one throw to J3 pin 1. Leave the other throw unconnected. J3 pin 3 is a spare connection only; it must not carry the switched path in parallel with pins 1–2. This keeps the switch in series with VBUS and downstream of the input protection.
+
 ## TUSB320LAIRWBR — X2QFN-12
 
 | Pin | Connection |

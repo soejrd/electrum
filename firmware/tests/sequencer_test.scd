@@ -243,6 +243,14 @@ var mkPattern = {
     snap = seq.snapshot;
     check.("snapshot transport", snap[\transport] == \stopped);
     check.("snapshot step", snap[\step] == 0);
+    check.("no playhead before start", snap[\playhead] == -1);
+    seq.start;
+    check.("no step 16 flash on start", seq.snapshot[\playhead] == -1);
+    seq.advanceStep;
+    check.("first dispatched playhead is step 1", seq.snapshot[\playhead] == 0);
+    seq.stop;
+    check.("stop clears playhead", seq.snapshot[\playhead] == -1);
+
     check.("snapshot selectedTrack", snap[\selectedTrack] == 1);
     check.("snapshot track count", snap[\tracks].size == 2);
     check.("snapshot machine", snap[\tracks][0][\machine] == \EFM_BD);

@@ -1,4 +1,10 @@
+# S3 shared SOURCE renderer
+
 > **Production target:** H743 owns musical state/audio; G0B1 owns the real panel. This simulator still runs its existing SuperCollider/browser reference. No STM32 hardware adapter is implemented by these launch instructions.
+
+The live panel now uses portable C compiled to browser WebAssembly; the same source compiles for Pico 2 Cortex-M33. Launch remains `simulator/start.sh`. See [display/README.md](display/README.md) for the semantic state contract, framebuffer packing, licenses, visual deviations, target-build evidence and traffic budget. Compare the supplied artwork with pixel-rendered states at `/simulator/display/review.html`.
+
+RECORD now toggles the owner-confirmed modes: off = track view, on = step editing. The checklist below reflects this. The old provisional browser text renderer described in the historical S2 notes has been replaced; G0B1 owns rendering on the selected hardware; the existing Cortex-M33 object remains evidence for the earlier target only. S4 is not implemented.
 
 # S2 — local playable SOURCE slice
 
@@ -18,22 +24,23 @@ Press **Ctrl-C in the launch terminal** to stop the bridge, application and its 
 
 The session owns private scsynth UDP 57140, sclang UDP 57141 and HTTP 8766. It refuses occupied ports and does not attach to the CLI demo or SC IDE. To run multiple independent sessions, override `MD_PANEL_AUDIO`, `MD_PANEL_OSC`, `MD_PANEL_HTTP`. `SC_APP` overrides the SuperCollider app path; `MD_TEMPO` sets initial tempo. `MD_PANEL_SILENT=1` is an explicitly labelled development mode using the real sequencer/driver with its null sink; normal launch uses live audio.
 
-## Interaction checklist (provisional gestures)
+## Interaction checklist
 
-These gestures are an S2 proposal, not settled instrument behavior:
+RECORD/default behavior is owner-confirmed. Remaining shortcuts are provisional:
 
 - [ ] Click PLAY, then STOP. Start/stop again: pattern edits and lock bypass survive; restart begins at step 1. The application owns its Synths and clock.
-- [ ] Hold TRACK with the mouse and press **1** or **2** on the keyboard (or use a second pointer on step 1/2) to select track 1 EFM-BD or track 2 TRX-SD. Those selection presses do not toggle trigs. Green bank indicator 1/2 marks the selected track.
-- [ ] Tap a step: its trig toggles **on release**. Deferred toggle distinguishes a tap from a lock gesture without undoing an early edit. Green = trig; amber = trig with stored locks; muted amber = bypassed stored locks; white = last dispatched boundary.
+- [ ] Press RECORD to enter step editing (red LED on), press again to return to default track view (LED off). Default buttons 1/2 select the available tracks; LEDs pulse on dispatched track hits. Buttons 3–16 await additional tracks.
+- [ ] In record mode, hold TRACK with the mouse and press **1** or **2** on the keyboard (or use a second pointer on step 1/2) to select track 1 EFM-BD or track 2 TRX-SD. Those selection presses do not toggle trigs. Green bank indicator 1/2 marks the selected track.
+- [ ] In record mode, tap a step: its trig toggles **on release only for taps shorter than 0.5 seconds**. Longer holds leave it unchanged. Disabling a step immediately clears all its locks; re-enabling starts clean. Deferred toggle distinguishes a tap from a lock gesture without undoing an early edit. Green = trig; amber = trig with stored locks; muted amber = bypassed stored locks; white = last dispatched boundary.
 - [ ] Turn A–H using wheel over the encoder, or Tab to focus and Left/Right. No step held means edit that track's base, one unit per detent, clipped by the application to 0–127.
-- [ ] Hold **1–8** for steps 1–8; **Q W E R T Y U I** for steps 9–16. Turn A–H while holding: edit the stored lock, starting from the existing lock or base if absent. Release does **not** toggle the trig. Multiple held steps each receive the detent; each captures its original track. A non-trig step may store a lock but does not sound until its trig is enabled; no lock-only-hit behavior is added.
+- [ ] In record mode, hold **1–8** for steps 1–8; **Q W E R T Y U I** for steps 9–16. Turn A–H while holding: edit the stored lock, starting from the existing lock or base if absent. Release does **not** toggle the trig. Multiple held steps each receive the detent; each captures its original track. A non-trig step may store a lock but does not sound until its trig is enabled; no lock-only-hit behavior is added.
 - [ ] Hold track 1 step 5 and turn A: compare PTCH base with its stored lock in the SOURCE table. Hold track 2 step 13 and turn B to edit the default snare decay lock. The table reports base, stored lock and effective edit value separately; when several steps are held it shows the most recently pressed one and its captured track.
 - [ ] Press MODE to bypass locks, then again to restore. Stored values remain visible while held; effective values use base during bypass. The mode LED is green when enabled, orange when bypassed.
 - [ ] Hold a step and switch windows, cancel the pointer or press Release all: the gesture is cancelled without toggling a trig. Keyboard repeat does not create repeat presses.
 - [ ] Disconnect the tab/network while holding, then reconnect/reload: held inputs clear, no queued edits are replayed, and the application snapshot restores the current state. A disconnected screen is explicitly labelled; it does not claim transport stopped.
 - [ ] Background or close the browser while playing: audio continues. Reopen the URL to resume observing the same application state.
 
-SOURCE is the only page. Other page buttons, direction buttons, record, SHIFT, LEVEL/DATA, MASTER and encoder pushes remain physical events with no musical action in S2. They do not pretend to implement another workflow. Tab + Space/Enter operates buttons; pointer capture releases outside hit regions. Below 960 px the panel scrolls horizontally to retain usable targets.
+SOURCE is the only page. Other page buttons, direction buttons, SHIFT, LEVEL/DATA, MASTER and encoder pushes remain physical events with no musical action in S2. They do not pretend to implement another workflow. Tab + Space/Enter operates buttons; pointer capture releases outside hit regions. Below 960 px the panel scrolls horizontally to retain usable targets.
 
 ## Ownership and protocol
 
@@ -45,7 +52,7 @@ Application-side gesture sessions expire after 2 seconds without requests, inclu
 
 The snapshot's `step` means **next boundary** in the existing API. The adapter exposes `playhead` as the last dispatched boundary (`step - 1`, wrapping), or -1 when stopped. This is application scheduling state, not a measured DAC position. The 128×64 display and SOURCE table render authoritative values; there is no optimistic pattern state in the browser. In base-edit mode the table shows base; holding a step shows its stored lock alongside application-resolved effective values. Neither view claims to measure the voice's ringing tail. LED colors are approximations.
 
-The monochrome display remains a small **provisional browser renderer**, integer scaled and 2:1 within the artwork opening; Pico retains final rendering ownership. Shared rendering/font/transport design is S3 and has not been implemented.
+The monochrome display uses the shared C renderer, integer scaled and 2:1 within the artwork opening. Long needles remain inside the circles; the changed control shows an inverted numeric label for two seconds after its last detent, then its normal name.
 
 ## Verification actually run
 

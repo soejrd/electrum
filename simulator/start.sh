@@ -13,8 +13,11 @@ python3 - "$HTTP_PORT" "$MD_PANEL_AUDIO" "$MD_PANEL_OSC" <<'PY'
 import socket, sys
 sockets=[]
 for port, kind in zip(sys.argv[1:], [socket.SOCK_STREAM, socket.SOCK_DGRAM, socket.SOCK_DGRAM]):
-    s=socket.socket(socket.AF_INET,kind); s.bind(('127.0.0.1',int(port))); sockets.append(s)
+    s=socket.socket(socket.AF_INET,kind)
+    if kind == socket.SOCK_STREAM: s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+    s.bind(('127.0.0.1',int(port))); sockets.append(s)
 PY
+[[ -f "$HERE/display/source.wasm" ]] || { echo "Missing shared renderer; run simulator/display/build.sh" >&2; exit 1; }
 LANG_PID=""; HTTP_PID=""
 cleanup() {
     trap - EXIT INT TERM HUP
@@ -30,9 +33,9 @@ PY
 }
 trap cleanup EXIT
 trap 'exit 0' INT TERM HUP
-"$SCLANG" -D -u "$MD_PANEL_OSC" --include-path "$HERE/../firmware/sc" --include-path "$HERE/../firmware/sc/generated" "$HERE/panel.scd" &
+"$SCLANG" --include-path "$HERE" -D -u "$MD_PANEL_OSC" --include-path "$HERE/../firmware/sc" --include-path "$HERE/../firmware/sc/generated" "$HERE/panel.scd" &
 LANG_PID=$!
 python3 "$HERE/bridge.py" --port "$HTTP_PORT" --osc-port "$MD_PANEL_OSC" &
 HTTP_PID=$!
-echo "Stop this S2 session with Ctrl-C. Browser closure leaves audio running."
+echo "Stop this simulator session with Ctrl-C. Browser closure leaves audio running."
 while kill -0 "$LANG_PID" 2>/dev/null && kill -0 "$HTTP_PID" 2>/dev/null; do sleep 1; done

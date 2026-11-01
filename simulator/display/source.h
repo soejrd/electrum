@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef MD_SOURCE_DISPLAY_H
+#define MD_SOURCE_DISPLAY_H
+#include <stdint.h>
+#define MD_DISPLAY_WIDTH 128
+#define MD_DISPLAY_HEIGHT 64
+#define MD_DISPLAY_BYTES 1024
+#define MD_DISPLAY_STATE_BYTES 40
+/* Byte ABI, deliberately independent of struct padding/endian on each target.
+ 0 version=2; 1 connected; 2 track(1..99); 3 machine ID; 4 playing;
+ 5 transient edited value(0..127); 6 selected parameter(0..7,255 none);
+ 7 edit step(0..15,255 none); 8 locks enabled; 9 stored lock bitmask;
+ 10..11 tempo in tenths, little endian; 12..19 base; 20..27 stored lock;
+ 28..35 application-resolved effective values; 36 volume,37 delay,38 reverb
+ (0..127,255 unavailable); 39 displayed bar(1..8,255 unavailable).
+ */
+int md_source_render(const uint8_t state[MD_DISPLAY_STATE_BYTES], uint8_t out[MD_DISPLAY_BYTES]);
+/* Wrappers allow a browser adapter to copy state into WASM without libc. */
+uint8_t *md_state_ptr(void);
+uint8_t *md_framebuffer_ptr(void);
+int md_render(void);
+#endif

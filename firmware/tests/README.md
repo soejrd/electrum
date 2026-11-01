@@ -102,3 +102,12 @@ Results on 21 October 2026, this Mac:
 - The existing plugin comparison still passes 99/99 (11 voices).
 
 These are Mac observations, not Pi measurements.
+
+## First-hit startup regression
+
+Run `python3 firmware/tests/startup_check.py` on Mac (or supply `--sclang`,
+`--scsynth`, `--plugins`). It generates the actual MDTwoTrack SynthDefs and
+renders first-hit pitch locks at frames 0, 64 and 512 for both voices, plus a
+linear master-gain check. Before the trigger-control fix EFM-BD was silent at
+frames 0 and 64. All seven cases now pass. The model test additionally checks
+that no step-16 playhead is exposed before the first dispatched boundary.

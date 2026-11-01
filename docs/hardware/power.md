@@ -33,13 +33,13 @@ These are **design allocations at the 5 V input**, not measured or guaranteed ma
 | Load | Allocation |
 | --- | ---: |
 | Seed, including onboard codec, memory and regulation | 500 mA |
-| 28 WS2812B-2020-V6 LEDs and buffer | 1,200 mA |
+| 26 WS2812B-2020-V6 LEDs and buffer | 1,120 mA |
 | PAM8908 headphone amplifier | 150 mA |
 | Panel regulator input: G0 30 mA, OLED 50 mA, CC/interfaces 20 mA | 100 mA |
 | Operating margin | 150 mA |
 | **Total** | **2,100 mA / 10.5 W** |
 
-LED estimate: `28 × 3 × 12 mA ≈ 1,008 mA`, plus allowance. Headphone allocation includes output-drive and charge-pump losses; typical idle current is 4 mA. Confirm actual Seed and panel loads during bring-up.
+LED estimate: `26 × 3 × 12 mA ≈ 936 mA`, plus allowance. Headphone allocation includes output-drive and charge-pump losses; typical idle current is 4 mA. Confirm actual Seed and panel loads during bring-up.
 
 At the panel's 100 mA allocation, regulator dissipation is **0.22 W at 5.5 V input**. Provide suitable copper and check temperature. If the panel exceeds its allocation, revise the regulator/budget.
 

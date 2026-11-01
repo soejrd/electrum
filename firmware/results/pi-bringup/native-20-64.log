@@ -1,0 +1,13 @@
+md_bench
+  voices              20
+  host block          64 frames (1.451 ms)
+  rate                44100 Hz
+  audio rendered      29.999 s in 7.995 s wall
+  realtime factor     3.752x
+  triggers            3651
+  control updates     19280
+  voice replacements  80
+  mean block time     0.3867 ms
+  worst block time    0.5739 ms
+  deadline misses     0 / 20671 (0.000%)
+  output peak         1.0000

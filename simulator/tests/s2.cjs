@@ -18,8 +18,8 @@ attach(page);await page.goto(url+'/simulator/');await until(()=>latest,'connecte
 const control=id=>page.locator(`.hit[data-id="${id}"]`);
 const click=async id=>{await control(id).click();await pause(250);};
 async function select(track){await control('track').hover();await page.mouse.down();await page.keyboard.press(String(track+1));await page.mouse.up();await until(async()=>(await snapshot()).selectedTrack===track,'track selection');}
-async function detent(letter,direction=1){await control('encoder-'+letter).hover();await page.mouse.wheel(0,direction>0?-80:80);await pause(200);}
-await select(0);await click('stop');
+async function detent(letter,direction=1){await control('encoder-'+letter).hover();await page.mouse.wheel(0,direction>0?80:-80);await pause(200);}
+await select(0);await click('stop');if(!latest.recording)await click('record');
 let before=await snapshot();
 await page.keyboard.press('3');await until(async()=>(await snapshot()).tracks[0].steps[2].trig!==before.tracks[0].steps[2].trig,'track 1 trig');
 assert.equal((await snapshot()).tracks[1].steps[2].trig,before.tracks[1].steps[2].trig);
@@ -27,6 +27,7 @@ await select(1);await page.keyboard.press('4');await until(async()=>(await snaps
 let baseBefore=(await snapshot()).tracks[1].base;
 for(const letter of 'abcdefgh')await detent(letter);
 assert.deepEqual((await snapshot()).tracks[1].base,baseBefore.map(v=>v+1));
+const display=(await snapshot()).display;assert.equal(display.machineId,17);assert.equal(display.selectedParameter,7);assert.equal(display.v,2);
 assert.deepEqual((await snapshot()).tracks[0].base,before.tracks[0].base);
 // Existing snare DEC lock on step 13: edit from stored value, not base.
 await page.keyboard.down('t');await detent('b');await page.keyboard.up('t');await pause(200);
@@ -36,7 +37,7 @@ const trig5=s.tracks[1].steps[4].trig,trig6=s.tracks[1].steps[5].trig;
 await page.keyboard.down('5');await page.keyboard.down('6');await detent('a');await page.keyboard.up('5');await page.keyboard.up('6');await pause(200);
 s=await snapshot();assert.equal(s.tracks[1].steps[4].locks['0'],s.tracks[1].base[0]+1);assert.equal(s.tracks[1].steps[5].locks['0'],s.tracks[1].base[0]+1);assert.equal(s.tracks[1].steps[4].trig,trig5);assert.equal(s.tracks[1].steps[5].trig,trig6);
 const stored=JSON.stringify(s.tracks.map(t=>t.steps.map(s=>s.locks)));
-await click('mode');await page.keyboard.down('t');await until(()=>latest.editStep===12,'held lock view');assert.equal(latest.lockEnabled,false);assert.equal(latest.editValues[1],latest.tracks[1].base[1]);assert.equal(latest.tracks[1].steps[12].locks['1'],31);assert.match(await page.locator('#source-state').textContent(),/BYPASS/);await page.keyboard.up('t');await click('mode');
+await click('mode');await page.keyboard.down('t');await until(()=>latest.editStep===12,'held lock view');assert.equal(latest.lockEnabled,false);assert.equal(latest.editValues[1],latest.tracks[1].base[1]);assert.equal(latest.tracks[1].steps[12].locks['1'],31);assert.match(await page.locator('#source-state').textContent(),/BYPASS/);await pause(600);await page.keyboard.up('t');await click('mode');
 s=await snapshot();assert.equal(JSON.stringify(s.tracks.map(t=>t.steps.map(s=>s.locks))),stored);
 // Held track is captured even if selection changes mid-gesture.
 await select(0);await page.keyboard.down('7');await select(1);await detent('c');await until(()=>latest.editStep===6,'captured hold');assert.equal(latest.viewTrack,0);await page.keyboard.up('7');await pause(200);s=await snapshot();assert.equal(s.tracks[0].steps[6].locks['2'],65);assert.equal(s.tracks[1].steps[6].locks['2'],undefined);
@@ -50,7 +51,7 @@ await click('play');await until(async()=>(await snapshot()).transport==='playing
 execFileSync('python3',['simulator/tests/audio_probe.py','start','/tmp/md-panel-s2-probe']);
 await pause(800);const start=Date.now();
 const cdp=await context.newCDPSession(page);await cdp.send('Page.setWebLifecycleState',{state:'frozen'});
-let positions=new Set();for(let i=0;i<8;i++){positions.add((await snapshot()).step);await pause(360);}assert(positions.size>=6,'clock progresses while page frozen');
+const bars=new Set();let positions=new Set();for(let i=0;i<8;i++){const s=await snapshot();bars.add(s.display.loopBar);positions.add(s.step);await pause(360);}assert(positions.size>=6,'clock progresses while page frozen');assert(bars.size>=2,'application eight-repetition counter progresses');
 await cdp.send('Page.setWebLifecycleState',{state:'active'});await page.close();
 positions=new Set();for(let i=0;i<8;i++){positions.add((await snapshot()).step);await pause(360);}assert(positions.size>=6,'clock progresses with browser closed');
 execFileSync('python3',['simulator/tests/audio_probe.py','stop']);

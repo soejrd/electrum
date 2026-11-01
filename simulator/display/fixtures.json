@@ -1,0 +1,426 @@
+[
+  {
+    "name": "EFM-BD \u00b7 base \u00b7 live meters unavailable",
+    "state": {
+      "v": 2,
+      "selectedValue": 127,
+      "connected": true,
+      "track": 1,
+      "machineId": 32,
+      "playing": false,
+      "playhead": 255,
+      "selectedParameter": 255,
+      "editStep": 255,
+      "locksEnabled": true,
+      "lockMask": 0,
+      "bpmTenths": 1200,
+      "base": [
+        64,
+        92,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "stored": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "effective": [
+        64,
+        92,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "levels": [
+        255,
+        255,
+        255
+      ],
+      "loopBar": 255
+    }
+  },
+  {
+    "name": "EFM-BD \u00b7 selected PTCH \u00b7 0 / 127 boundaries",
+    "state": {
+      "v": 2,
+      "selectedValue": 127,
+      "connected": true,
+      "track": 1,
+      "machineId": 32,
+      "playing": false,
+      "playhead": 255,
+      "selectedParameter": 0,
+      "editStep": 255,
+      "locksEnabled": true,
+      "lockMask": 0,
+      "bpmTenths": 1200,
+      "base": [
+        127,
+        0,
+        127,
+        0,
+        127,
+        0,
+        127,
+        0
+      ],
+      "stored": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "effective": [
+        127,
+        0,
+        127,
+        0,
+        127,
+        0,
+        127,
+        0
+      ],
+      "levels": [
+        255,
+        255,
+        255
+      ],
+      "loopBar": 255
+    }
+  },
+  {
+    "name": "EFM-BD \u00b7 step 5 pitch lock (base 64 \u2192 100)",
+    "state": {
+      "v": 2,
+      "selectedValue": 100,
+      "connected": true,
+      "track": 1,
+      "machineId": 32,
+      "playing": true,
+      "playhead": 4,
+      "selectedParameter": 0,
+      "editStep": 4,
+      "locksEnabled": true,
+      "lockMask": 1,
+      "bpmTenths": 1200,
+      "base": [
+        64,
+        92,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "stored": [
+        100,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "effective": [
+        100,
+        92,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "levels": [
+        255,
+        255,
+        255
+      ],
+      "loopBar": 3
+    }
+  },
+  {
+    "name": "EFM-BD \u00b7 same stored lock bypassed",
+    "state": {
+      "v": 2,
+      "selectedValue": 100,
+      "connected": true,
+      "track": 1,
+      "machineId": 32,
+      "playing": true,
+      "playhead": 4,
+      "selectedParameter": 0,
+      "editStep": 4,
+      "locksEnabled": false,
+      "lockMask": 1,
+      "bpmTenths": 1200,
+      "base": [
+        64,
+        92,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "stored": [
+        100,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "effective": [
+        64,
+        92,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "levels": [
+        255,
+        255,
+        255
+      ],
+      "loopBar": 3
+    }
+  },
+  {
+    "name": "TRX-SD \u00b7 base \u00b7 full four-character labels",
+    "state": {
+      "v": 2,
+      "selectedValue": 127,
+      "connected": true,
+      "track": 2,
+      "machineId": 17,
+      "playing": false,
+      "playhead": 255,
+      "selectedParameter": 255,
+      "editStep": 255,
+      "locksEnabled": true,
+      "lockMask": 0,
+      "bpmTenths": 1200,
+      "base": [
+        70,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "stored": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "effective": [
+        70,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "levels": [
+        255,
+        255,
+        255
+      ],
+      "loopBar": 255
+    }
+  },
+  {
+    "name": "TRX-SD \u00b7 step 13 decay lock (base 64 \u2192 30)",
+    "state": {
+      "v": 2,
+      "selectedValue": 30,
+      "connected": true,
+      "track": 2,
+      "machineId": 17,
+      "playing": true,
+      "playhead": 12,
+      "selectedParameter": 1,
+      "editStep": 12,
+      "locksEnabled": true,
+      "lockMask": 2,
+      "bpmTenths": 1200,
+      "base": [
+        70,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "stored": [
+        255,
+        30,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "effective": [
+        70,
+        30,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "levels": [
+        255,
+        255,
+        255
+      ],
+      "loopBar": 8
+    }
+  },
+  {
+    "name": "TRX-SD \u00b7 all locks \u00b7 boundary values \u00b7 illustrative meters",
+    "state": {
+      "v": 2,
+      "selectedValue": 127,
+      "connected": true,
+      "track": 2,
+      "machineId": 17,
+      "playing": true,
+      "playhead": 15,
+      "selectedParameter": 7,
+      "editStep": 15,
+      "locksEnabled": true,
+      "lockMask": 255,
+      "bpmTenths": 3000,
+      "base": [
+        70,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "stored": [
+        0,
+        127,
+        0,
+        127,
+        0,
+        127,
+        0,
+        127
+      ],
+      "effective": [
+        0,
+        127,
+        0,
+        127,
+        0,
+        127,
+        0,
+        127
+      ],
+      "levels": [
+        127,
+        64,
+        32
+      ],
+      "loopBar": 8
+    }
+  },
+  {
+    "name": "Disconnected \u00b7 no stale musical state",
+    "state": {
+      "v": 2,
+      "selectedValue": 127,
+      "connected": false,
+      "track": 1,
+      "machineId": 32,
+      "playing": false,
+      "playhead": 255,
+      "selectedParameter": 255,
+      "editStep": 255,
+      "locksEnabled": true,
+      "lockMask": 0,
+      "bpmTenths": 1200,
+      "base": [
+        64,
+        92,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "stored": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "effective": [
+        64,
+        92,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "levels": [
+        255,
+        255,
+        255
+      ],
+      "loopBar": 255
+    }
+  }
+]

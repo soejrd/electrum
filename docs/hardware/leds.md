@@ -2,7 +2,7 @@
 
 [Hardware overview](../../hardware.md)
 
-**Selected: 28× Worldsemi WS2812B-2020-V6 addressable RGB LEDs, C52917434.** The existing 3 mm LEDs are mechanical placeholders. Use SMD PCB assembly; the light guides still need testing.
+**Selected: 26× Worldsemi WS2812B-2020-V6 addressable RGB LEDs, C52917434.** The panel was reduced from 28 to 26 RGB LED positions on 31 October 2026; the schematic chain has 26 LEDs (LED1–LED26). Firmware channel counts follow the 26-position panel. The existing 3 mm LEDs are mechanical placeholders. Use SMD PCB assembly; the light guides still need testing.
 
 ## Selected package
 
@@ -16,7 +16,7 @@ Use exact part numbers when buying. WS2812/SK6812 family names cover different f
 
 ```text
 G0B1 PA8 / TIM1_CH1 → 5 V logic buffer → 330 Ω resistor → LED 1 DI (pin 3)
-LED 1 DOUT → LED 2 DIN → … → LED 28 DIN
+LED 1 DOUT → LED 2 DIN → … → LED 26 DIN
 5 V and GND → every LED in parallel; common ground with MCU
 ```
 
@@ -25,7 +25,7 @@ LED 1 DOUT → LED 2 DIN → … → LED 28 DIN
 - Distribute LED power through suitably sized copper, with board-level bypass and bulk capacitance near the LED supply entry. Do not power the LEDs from an MCU GPIO or its 3.3 V regulator.
 - Drive the chain from G0B1 using a timer/DMA waveform so transmission does not block input scanning. Verify the chosen timer channel, DMA request and GPIO together; no RP2350 PIO dependency remains.
 
-The [WS2812B-2020-V6 datasheet, revision V1.4](https://datasheet.lcsc.com/datasheet/pdf/a29e59ba4bc7e47e236b4d50b6c26345.pdf?productCode=C52917434) specifies 24-bit GRB data, up to 800 kbit/s, a reset low interval of at least 280 µs, and a minimum input-high level of 0.55×VDD (2.75 V at 5 V). For 28 LEDs, transmission takes about 0.84 ms plus reset. Fit **100 nF from VDD to GND beside each LED**, following its current application circuit; older documentation saying capacitors are unnecessary should not override this revision. Use its exact footprint and pin numbering rather than the MINI's.
+The [WS2812B-2020-V6 datasheet, revision V1.4](https://datasheet.lcsc.com/datasheet/pdf/a29e59ba4bc7e47e236b4d50b6c26345.pdf?productCode=C52917434) specifies 24-bit GRB data, up to 800 kbit/s, a reset low interval of at least 280 µs, and a minimum input-high level of 0.55×VDD (2.75 V at 5 V). For 26 LEDs, transmission takes about 0.78 ms plus reset. Fit **100 nF from VDD to GND beside each LED**, following its current application circuit; older documentation saying capacitors are unnecessary should not override this revision. Use its exact footprint and pin numbering rather than the MINI's.
 
 ### MCU and buffer pins
 
@@ -35,7 +35,7 @@ Every LED has VDD pin 4 to 5 V and GND pin 2 to common ground, with its own 100 
 
 ## Power and brightness
 
-For the V6, 12 mA per color gives an **estimate** of about 1.01 A for 28 full-white LEDs, roughly 5 W at 5 V. This is not a guaranteed maximum supply-current specification. The selected power budget reserves **1.20 A for LEDs/buffer**, including allowance above this estimate. Measure the exact parts; full white is not a guaranteed worst-case current specification. The total budget includes Seed input, panel MCU, display, headphone amp and interfaces; do not count Seed’s onboard components a second time. Different WS2812 revisions may consume substantially different currents.
+For the V6, 12 mA per color gives an **estimate** of about 0.94 A for 26 full-white LEDs, roughly 4.7 W at 5 V. This is not a guaranteed maximum supply-current specification. The selected power budget reserves **1.20 A for LEDs/buffer**, including allowance above this estimate. Measure the exact parts; full white is not a guaranteed worst-case current specification. The total budget includes Seed input, panel MCU, display, headphone amp and interfaces; do not count Seed’s onboard components a second time. Different WS2812 revisions may consume substantially different currents.
 
 Panel indicators will probably need only a fraction of maximum brightness. Add a global brightness limit and perceptual/gamma correction in firmware, then tune by eye through the finished panel. Size the power path for the chosen hardware's credible worst case even if normal operation is dimmer. Keep pulsed LED supply currents away from sensitive audio paths and test for audible interference.
 
@@ -43,8 +43,8 @@ Panel indicators will probably need only a fraction of maximum brightness. Add a
 
 | Quantity | Component | Connection |
 | --- | --- | --- |
-| 28 | WS2812B-2020-V6, C52917434 | VDD to 5 V, GND to common ground |
-| 28 | 100 nF ceramic, X7R, ≥10 V, 0603 imperial | One across each LED's VDD/GND, close to the pads |
+| 26 | WS2812B-2020-V6, C52917434 | VDD to 5 V, GND to common ground |
+| 26 | 100 nF ceramic, X7R, ≥10 V, 0603 imperial | One across each LED's VDD/GND, close to the pads |
 | 1 | 470 µF electrolytic, 10 V | Across 5 V/GND near the LED power distribution; positive to 5 V |
 | 1 | TI SN74AHCT1G125DBVR, **C7484**, SOT-23-5 | VCC to 5 V, GND and active-low OE to GND |
 | 1 | 100 nF ceramic, ≥10 V | Beside buffer VCC/GND |
@@ -57,7 +57,7 @@ The 470 µF is a definite prototype value, not a claim that every supply/layout 
 
 ## Printed light guides
 
-SMD LEDs beneath custom guides are a sensible direction, but **prototype the optics before routing all 28 positions**. Treat printed transparent parts as an experiment: layer lines and material haze can make them behave more like diffusers than efficient light pipes.
+SMD LEDs beneath custom guides are a sensible direction, but **prototype the optics before routing all 26 positions**. Treat printed transparent parts as an experiment: layer lines and material haze can make them behave more like diffusers than efficient light pipes.
 
 - Start with a short, straight guide over each top-emitting LED and a frosted or translucent viewing face.
 - Try clear and translucent material, several guide heights, and different LED-to-guide gaps. The RGB dies need enough space/diffusion to mix into one apparent color.
@@ -65,4 +65,4 @@ SMD LEDs beneath custom guides are a sensible direction, but **prototype the opt
 - Compare against a bought molded light pipe or a translucent cap over a small mixing cavity. This gives a reference if printed guides look uneven or too dim.
 - Test red, green, blue, white, and dim mixed colors from several viewing angles under room light and in the dark.
 
-See [EasyEDA LED walkthrough](../easyeda.md#led-schematic-and-layout) and the [system power plan](power.md).
+See [EasyEDA workflow](../easyeda.md) and the [system power plan](power.md).

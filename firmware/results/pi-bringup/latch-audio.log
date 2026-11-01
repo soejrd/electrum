@@ -1,0 +1,15 @@
+Per-hit latch: native engine vs scsynth UGen lock inputs
+  EFM_BD  PTCH 120 BPM: native==scsynth exact          locked hits audible True
+  EFM_BD  DEC  120 BPM: native==scsynth exact          locked hits audible True
+  EFM_BD  PTCH  90 BPM: native==scsynth exact          locked hits audible True
+  EFM_BD  DEC   90 BPM: native==scsynth exact          locked hits audible True
+  EFM_BD  PTCH 160 BPM: native==scsynth exact          locked hits audible True
+  EFM_BD  DEC  160 BPM: native==scsynth exact          locked hits audible True
+  TRX_SD  PTCH 120 BPM: native==scsynth exact          locked hits audible True
+  TRX_SD  DEC  120 BPM: native==scsynth exact          locked hits audible True
+  TRX_SD  PTCH  90 BPM: native==scsynth exact          locked hits audible True
+  TRX_SD  DEC   90 BPM: native==scsynth exact          locked hits audible True
+  TRX_SD  PTCH 160 BPM: native==scsynth exact          locked hits audible True
+  TRX_SD  DEC  160 BPM: native==scsynth exact          locked hits audible True
+
+sequencer_latch_check: PASS (locks are per-hit, exact on the server path, and audible for pitch and decay)

@@ -1,0 +1,35 @@
+PASS placeholder +5V absent
+PASS placeholder +5V_LED absent
+PASS placeholder VCC absent
+PASS VBUS_PORT has required protection/switch only
+PASS PWR_IN feeds switch, eFuse, LDO, senses
+PASS 5V_MAIN supplied by U2 OUT and branch loads
+PASS 5V_MAIN not bridged to PWR_IN/VBUS_PORT
+PASS 3V3_PANEL isolated from 3V3_SEED
+PASS 3V3_PANEL produced by U4
+PASS switch pin1 raw VBUS, pin2 protected input
+PASS eFuse IN/OUT correctly placed
+PASS Seed VIN pin39 NC
+PASS Seed header USB D29/D30 are on separate cables
+PASS Seed 3V3 only sense
+PASS EFUSE_EN includes U2.1
+PASS EFUSE_OVLO includes U2.2
+PASS EFUSE_FLT includes U2.4
+PASS EFUSE_ILM includes U2.9
+PASS EFUSE_DVDT includes U2.7
+PASS CC_SCL includes U6.8
+PASS CC_SDA includes U6.7
+PASS CC_INT_N includes U6.6
+PASS VBUS_SENSE includes U3.18
+PASS SEED3V3_SENSE includes U3.21
+PASS G0_PB12_EFUSE_EN includes U3.32
+PASS POWER_RED includes U3.33
+PASS USB_DP includes J2.3
+PASS USB_DN includes J2.2
+PASS USB_SHIELD includes J1.1
+PASS USB CC1/CC2 both to TUSB320
+PASS pigtail VBUS only 5V_MAIN
+PASS pigtail ID NC
+PASS USB SBU NC
+
+33/33 assertions passed

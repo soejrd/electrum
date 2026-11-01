@@ -5,7 +5,10 @@
 | Path | Purpose |
 | --- | --- |
 | `hardware.md` | Hardware entry point, selected architecture and topic index |
-| `docs/hardware/schematic-plan.md` | EasyEDA drawing order, agent handoff and check criteria |
+| `docs/hardware/schematic-plan.md` | Six block-level schematic/PCB tasks and reporting rules |
+| `docs/hardware/tasks/schematic/` | Four schematic tasks, each with checks and a short Result section |
+| `docs/hardware/tasks/pcb/` | PCB construction and release checks |
+| `docs/hardware/tasks/completed/` | Completed A1/A2 findings and preserved netlist evidence |
 | `docs/hardware/bom.md` | Per-circuit parts, quantities, values and ratings |
 | `docs/hardware/power*.md` | Supply budget/operation and exact power connections |
 | `docs/hardware/audio.md`, `io.md` | Analogue, headphone, USB and MIDI wiring |
@@ -15,7 +18,7 @@
 | `docs/hardware/pin-map.csv`, `matrix-map.csv` | Package pads and switch intersections |
 | `docs/hardware/memory.md` | Seed storage and runtime-rate constraints |
 | `docs/hardware/daisy-seed-source-check.md` | Revision-specific source references |
-| `docs/easyeda.md` | Linked PCB workflow and mechanical checks |
+| `docs/easyeda.md` | Current schematic workflow and boundary with later PCB work |
 | `reference/Daisy_Seed_datasheet_v1.0.5_Rev5.pdf` | Manufacturer-authored Rev5 schematic/mechanics |
 
 ## Software and product

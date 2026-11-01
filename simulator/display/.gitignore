@@ -1,0 +1,5 @@
+*.o
+/source-test
+/source-test-sanitized
+/fixtures.bin
+/native-frames.bin

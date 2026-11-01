@@ -1,0 +1,48 @@
+compiling class library...
+	Found 757 primitives.
+	Compiling directory '/home/soejrd/md-controller/firmware/sc'
+	Compiling directory '/home/soejrd/.local/sc-stage/usr/local/share/SuperCollider/SCClassLibrary'
+	numentries = 705051 / 7835566 = 0.09
+	4111 method selectors, 1906 classes
+	method table size 10350088 bytes, big table size 62684528
+	Number of Symbols 9679
+	Byte Code Size 275989
+	compiled 235 files in 0.34 seconds
+
+Info: 4 methods are currently overwritten by extensions. To see which, execute:
+MethodOverride.printAll
+
+compile done
+localhost : setting clientID to 0.
+internal : setting clientID to 0.
+Class tree inited in 0.02 seconds
+
+
+*** Welcome to SuperCollider 3.14.1. *** For help type ctrl-c ctrl-h (Emacs) or :SChelp (vim).
+mdStress : setting clientID to 0.
+Booting server 'mdStress' on address 127.0.0.1:57130.
+JackDriver: client name is 'SuperCollider'
+SC_AudioDriver: sample rate = 44100.000000, driver's block size = 512
+JackDriver: connected  SuperCollider:out_1 to system:playback_1
+JackDriver: connected  SuperCollider:out_2 to system:playback_2
+SuperCollider 3 server ready.
+JackDriver: max output latency 34.8 ms
+Requested notification messages from server 'mdStress'
+mdStress: server process's maxLogins (1) matches with my options.
+mdStress: keeping clientID (0) as confirmed by server process.
+Shared memory server interface initialized
+md_stress: server 44100.0 Hz, block 64, 16 tracks
+md_stress running: 16 tracks, 11 machine types
+  stop: Ctrl-C, or firmware/scripts/md_stop.sh
+  voices: [EFM_BD, EFM_CB, EFM_CP, EFM_CY, EFM_HH, EFM_RS, EFM_SD, EFM_XT, PI_MA, TRX_OH, TRX_SD]
+md_stress: avgCPU 28.3, peakCPU 28.4, nodes 17
+md_stress: avgCPU 27.9, peakCPU 27.9, nodes 17
+md_stress: avgCPU 42.3, peakCPU 42.3, nodes 17
+md_stress: avgCPU 40.2, peakCPU 40.2, nodes 17
+md_stress: avgCPU 40.9, peakCPU 41.3, nodes 17
+md_stress: avgCPU 30.3, peakCPU 40.4, nodes 17
+md_stress: stopped
+server 'mdStress' disconnected shared memory interface
+'/quit' message sent to server 'mdStress'.
+main: quit request 0
+cleaning up OSC

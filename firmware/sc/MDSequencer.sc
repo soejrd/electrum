@@ -153,6 +153,7 @@ MDSequencer {
     var <>pattern;
     var <>sink;
     var <>state;                /* \stopped or \playing */
+    var <playhead;               /* last dispatched step; -1 before first hit */
     var <>currentStep;
     var <>selectedTrack;
     var <>driver;               /* optional MDSequencerDriver that owns it */
@@ -165,6 +166,7 @@ MDSequencer {
         sink = s ?? { MDNullSink.new };
         state = \stopped;
         currentStep = 0;
+        playhead = -1;
         selectedTrack = 0;
     }
     tracks { ^pattern.tracks }
@@ -190,6 +192,7 @@ MDSequencer {
     }
     start { |time = 0|
         currentStep = 0;
+        playhead = -1;
         state = \playing;
         this.prime(time);
     }
@@ -197,6 +200,7 @@ MDSequencer {
     stop { |time = 0|
         state = \stopped;
         currentStep = 0;
+        playhead = -1;
     }
     /* One boundary. The event carries:
      *   base     ordinary smoothed control values (always the track base)
@@ -228,6 +232,7 @@ MDSequencer {
                 latch: latch
             ));
         };
+        playhead = step;
         sink.emitBlock(time, block);
         currentStep = (step + 1) % pattern.length;
         ^block;
@@ -268,6 +273,7 @@ MDSequencer {
         ^(
             transport: state,
             step: currentStep,
+            playhead: playhead,
             selectedTrack: selectedTrack,
             lockEnabled: pattern.lockEnabled,
             tempo: pattern.tempo,
@@ -299,27 +305,13 @@ MDRecordingSink {
     }
 }
 
-/* Live sink: one Synth per track. `controls` is per track an Array of control
- * name symbols; a target array is sent as control-rate /n_set, and a trig
- * raises the voice's `trig` input for one server-side gate.
- *
- * Each track SynthDef must build its own gate from the `trig` control and pass
- * the lock inputs through to the voice UGen:
- *
- *     var gate = Trig1.kr(Changed.kr(trig), 0.002);
- *     Out.ar(out, MD_EFM_BD.ar(gate,
- *         ptch: ptch, dec: dec,
- *         lockptch: lockptch, lockdec: lockdec));
- *
- * `Changed` turns every distinct control value into a fresh rising edge, and
- * Trig1 holds it open for 2 ms. Firing is then `trig = 1, 0`; anything other
- * than 0 makes a new edge, so a counter (`fireCount`) is used rather than a
- * boolean. The gate lives entirely on the server: no per-hit language routine
- * survives a stop. */
+/* Live sink: send each track's base, locks and explicit trigger together.
+ * Track SynthDefs must use NamedControl.tr(\trig, 0), which resets on the
+ * server each block. Changed.kr(counter) can lose a creation-block trigger.
+ * No per-hit language timer survives stop. */
 MDSynthSink {
     var <>synths;               /* Array of Synth (or nil for a silent track) */
     var <>controls;             /* Array of Array of symbols                 */
-    var <>fireCount;            /* per track integer, sent as `trig`         */
 
     *new { |synths, controls|
         ^super.new.init(synths, controls)
@@ -327,7 +319,6 @@ MDSynthSink {
     init { |sy, ct|
         synths = sy;
         controls = ct;
-        fireCount = Array.fill(synths.size, 0);
     }
     emitBlock { |time, block|
         block.do { |e|
@@ -337,10 +328,11 @@ MDSynthSink {
                 var names = controls[track];
                 var base = e[\base];
                 var latch = e[\latch];
+                var args = List.new;
                 /* Ordinary path: always the track base, so it never carries a
                  * lock into a neighbouring hit. */
                 base.do { |v, i|
-                    if(i < names.size) { synth.set(names[i].asString.toLower.asSymbol, v) };
+                    if(i < names.size) { args.add(names[i].asString.toLower.asSymbol); args.add(v) };
                 };
                 /* Per-hit latch, only for a triggering step. A nil entry sends
                  * -1, the UGen's "no latch" sentinel, so controls this hit does
@@ -348,20 +340,21 @@ MDSynthSink {
                 if(e[\trig] == true) {
                     latch.do { |v, i|
                         if(i < names.size) {
-                            synth.set(("lock" ++ names[i].asString.toLower).asSymbol,
-                                      v ?? { -1 })
+                            args.add(("lock" ++ names[i].asString.toLower).asSymbol);
+                            args.add(v ?? { -1 })
                         };
                     };
                 };
-                if(e[\trig] == true) { this.fire(track) };
+                if(e[\trig] == true) { args.add(\trig); args.add(1) };
+                /* One OSC message: parameters and trigger share a block. */
+                synth.set(*args.asArray);
             };
         };
     }
     fire { |track|
         var synth = synths[track];
         if(synth.notNil) {
-            fireCount[track] = (fireCount[track] ?? 0) + 1;
-            synth.set(\trig, fireCount[track]);
+            synth.set(\trig, 1);
         };
     }
     /* Free every owned Synth and forget the gates: nothing on the server or in
@@ -369,7 +362,6 @@ MDSynthSink {
     release {
         synths.do { |synth| if(synth.notNil) { protect { synth.free } } };
         synths = Array.fill(synths.size, nil);
-        fireCount = Array.fill(fireCount.size, 0);
     }
 }
 

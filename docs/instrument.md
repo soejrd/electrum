@@ -120,3 +120,11 @@ The tree can change as answers reveal dependencies. Define glossary terms when t
 - [Hardware](../hardware.md)
 - [Signal path](signal-path.md)
 - Reference manuals: [Machinedrum SPS-1UW MKII](../reference/ELEKTRON_SPS1UWMKII_ENG.pdf), [Digitone II](../reference/Digitone-2-User-Manual_ENG_OS1.12_261008.pdf)
+
+## Confirmed panel modes (21 October 2026)
+
+RECORD is a toggle, independent of transport and lock bypass. Its LED is on while record mode is active. In record mode, the sixteen buttons address steps on the selected track; they edit trigs and support held-step parameter locks. Pressing RECORD again returns to default view and cancels pending step gestures. In default view, the sixteen buttons represent tracks (button 1 = track 1, etc.); their LEDs light when those tracks are triggered. Step editing and parameter locking are unavailable in this view. The current simulator exposes only its two implemented tracks.
+
+SOURCE display controls retain long potentiometer needles. Changing a parameter temporarily replaces its name with an inverted numeric value; it returns to its normal name two seconds after the last change.
+
+In record mode, only a tap shorter than 0.5 seconds toggles a step; holding for 0.5 seconds or longer must leave its trig unchanged on release, even if no parameter was edited. Disabling a step immediately clears all its stored parameter locks. Re-enabling therefore starts with no locks. Active parameter locks invert the SOURCE knob tile rather than displaying a separate mark; the temporary edited-value label remains independent.
