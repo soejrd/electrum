@@ -22,7 +22,7 @@ CC1/CC2 -> TUSB320LAI -> G0
 | --- | --- | --- |
 | TUSB320LAIRWBR | C132554 | Detect USB-C attachment and advertised current |
 | TPS259470ARPWR | C3662799 | Main-load protection, reverse-current blocking and controlled startup |
-| TLV70433DBVR | C94917 | 3.3 V panel supply, rated 150 mA |
+| TLV70433DBVRM3 | C21869455 | 3.3 V panel supply, rated 150 mA; TI's newer-die revision of TLV70433DBVR |
 
 Seed uses its onboard regulation. Common ground connects all branches; do not join Seed's 3.3 V outputs to 3V3_PANEL. The previous carrier buck and inductor are removed. Refresh assembly stock/prices before BOM release.
 

@@ -148,28 +148,83 @@ def main():
             lines.append('| ' + ' | '.join([row['Quantity'], esc(row['Designator']), esc(row.get('Manufacturer Part') or row.get('Comment'))]) + ' |')
         lines += ['', f"**{sum(int(r['Quantity']) for r in owner_rows)} owner-installed instances**. Keep these in the schematic and complete hardware BOM; exclude them from JLCPCB placement and parts charges."]
     if args.candidates:
-        candidates = json.loads(args.candidates.read_text(encoding='utf-8'))['candidates']
-        lines += ['', '## Basic optimization candidates', '',
-            'Candidates only: not applied to CAD or to the selected BOM. Check electrical requirements, footprint and quote/stock before approval. Keep all 0.1% resistors and high-power MIDI resistors out of ordinary 1%/0.1 W substitutions.', '',
-            '| Target | Instances | Candidate / MPN | Class | Qualification |',
-            '| --- | ---: | --- | --- | --- |']
-        for candidate in candidates:
-            lines.append('| ' + ' | '.join([esc(candidate['target']), str(candidate['instances']),
-                f"[{candidate['code']}]({candidate['source']}) / {candidate['mpn']}",
-                candidate['classification'], esc(candidate['qualification'])]) + ' |')
-        chosen = [ref for c in candidates for ref in c.get('designators', [])]
-        if len(chosen) != len(set(chosen)):
-            raise ValueError('Candidate references overlap')
-        by_ref = {ref: row for row in rows for ref in row['Designator'].split(',')}
-        if not set(chosen) <= by_ref.keys():
-            raise ValueError('Candidate reference absent from JLCPCB-populated BOM')
-        opportunities = {}
-        for ref in chosen:
-            code = by_ref[ref].get('Supplier Part', '').strip().upper()
-            state = cache.get(code, {}).get('status', 'Unassigned')
-            opportunities[state] = opportunities.get(state, 0) + 1
-        lines += ['', f"These candidates cover {len(chosen)} instances: " + ', '.join(f'{v} currently {k}' for k, v in opportunities.items()) + '. Counts assume all listed qualification conditions are satisfied; no CAD substitution has been applied.']
         meta = json.loads(args.candidates.read_text(encoding='utf-8'))
+        applied = meta.get('applied') or []
+        candidates = meta.get('candidates') or []
+        by_ref = {ref: row for row in rows for ref in row['Designator'].split(',')}
+        if applied:
+            applied_refs = [ref for item in applied for ref in item['designators']]
+            if len(applied_refs) != len(set(applied_refs)):
+                raise ValueError('Applied references overlap')
+            if not set(applied_refs) <= by_ref.keys():
+                raise ValueError('Applied reference absent from JLCPCB-populated BOM')
+            lines += ['', '## Applied Basic substitutions', '',
+                f"Applied to the schematic and to this exported BOM on {meta.get('applied_date', '—')}. Substituting a Basic part for an Extended part removes that part type's one-off feeder fee on Economic PCBA; value, tolerance and land pattern are unchanged, so no PCB change is required. Reconfirm classification, stock and price in the assembly quote.", '',
+                '| Instances | Designators | Replaced (Extended) | Now (Basic) |',
+                '| ---: | --- | --- | --- |']
+            applied_instances = 0
+            for item in applied:
+                applied_instances += item['instances']
+                source = '; '.join(f"[{s['code']}](https://jlcpcb.com/partdetail/{s['code']}) / {s['mpn']}" for s in item['from'])
+                target = f"[{item['to_code']}](https://jlcpcb.com/partdetail/{item['to_code']}) / {item['to_mpn']}"
+                lines.append('| ' + ' | '.join([str(item['instances']), esc(','.join(item['designators'])), source, target]) + ' |')
+            lines += ['', f"**{applied_instances} instances across {len(applied)} Extended part types** now use a Basic part. Every other Extended row above has no verified Basic equivalent and stays Extended."]
+        stock = meta.get('applied_stock_replacements') or []
+        if stock:
+            stock_refs = [ref for item in stock for ref in item['designators']]
+            if len(stock_refs) != len(set(stock_refs)):
+                raise ValueError('Applied stock-replacement references overlap')
+            if not set(stock_refs) <= by_ref.keys():
+                raise ValueError('Applied stock-replacement reference absent from JLCPCB-populated BOM')
+            lines += ['', '## Applied like-for-like stock replacements', '',
+                'Extended-to-Extended changes made only to make a part obtainable. They do not reduce the feeder-fee count and are not Basic substitutions.', '',
+                '| Instances | Designators | Replaced | Now | Why |',
+                '| ---: | --- | --- | --- | --- |']
+            for item in stock:
+                source = (f"[{item['from_code']}](https://jlcpcb.com/partdetail/{item['from_code']}) / "
+                          f"{item['from_mpn']} (stock {item.get('from_stock', '?')})")
+                target = (f"[{item['to_code']}](https://jlcpcb.com/partdetail/{item['to_code']}) / "
+                          f"{item['to_mpn']} (stock {item.get('to_stock', '?')})")
+                lines.append('| ' + ' | '.join([str(item['instances']), esc(','.join(item['designators'])),
+                    source, target, esc(item['qualification'])]) + ' |')
+        assigned = meta.get('assigned') or []
+        if assigned:
+            assigned_refs = [ref for item in assigned for ref in item['designators']]
+            if len(assigned_refs) != len(set(assigned_refs)):
+                raise ValueError('Assigned references overlap')
+            if not set(assigned_refs) <= by_ref.keys():
+                raise ValueError('Assigned reference absent from JLCPCB-populated BOM')
+            lines += ['', '## Applied first-part selections', '',
+                'Rows that had no catalogue part at all, so JLCPCB would not have populated them. These are first selections, not substitutions, and they remove no feeder fee; they make the part orderable and placed.', '',
+                '| Instances | Designators | Part | Class | Why |',
+                '| ---: | --- | --- | --- | --- |']
+            for item in assigned:
+                part = f"[{item['code']}](https://jlcpcb.com/partdetail/{item['code']}) / {item['mpn']}"
+                lines.append('| ' + ' | '.join([str(item['instances']), esc(','.join(item['designators'])),
+                    part, item.get('classification', '—'), esc(item['qualification'])]) + ' |')
+        if candidates:
+            chosen = [ref for c in candidates for ref in c.get('designators', [])]
+            if len(chosen) != len(set(chosen)):
+                raise ValueError('Candidate references overlap')
+            if set(chosen) & ({ref for item in applied for ref in item['designators']}
+                              | {ref for item in assigned for ref in item['designators']}):
+                raise ValueError('Applied reference still listed as a candidate')
+            if not set(chosen) <= by_ref.keys():
+                raise ValueError('Candidate reference absent from JLCPCB-populated BOM')
+            lines += ['', '## Basic optimization candidates', '',
+                'Not applied to CAD, to the schematic or to the selected BOM. These target rows that still have no exact catalogue part selected. Check electrical requirements, footprint and quote/stock before approval. Keep all 0.1% resistors and high-power MIDI resistors out of ordinary 1%/0.1 W substitutions.', '',
+                '| Target | Instances | Candidate / MPN | Class | Qualification |',
+                '| --- | ---: | --- | --- | --- |']
+            for candidate in candidates:
+                lines.append('| ' + ' | '.join([esc(candidate['target']), str(candidate['instances']),
+                    f"[{candidate['code']}]({candidate['source']}) / {candidate['mpn']}",
+                    candidate['classification'], esc(candidate['qualification'])]) + ' |')
+            opportunities = {}
+            for ref in chosen:
+                code = by_ref[ref].get('Supplier Part', '').strip().upper()
+                state = cache.get(code, {}).get('status', 'Unassigned')
+                opportunities[state] = opportunities.get(state, 0) + 1
+            lines += ['', f"These candidates cover {len(chosen)} instances: " + ', '.join(f'{v} currently {k}' for k, v in opportunities.items()) + '. Counts assume all listed qualification conditions are satisfied.']
         if meta.get('review'):
             lines += ['', '## Requirement / substitution review', '', '| Parts / role | Decision | Reason |', '| --- | --- | --- |']
             for row in meta['review']:

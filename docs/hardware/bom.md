@@ -8,27 +8,27 @@ Unless stated otherwise: resistors **0603 imperial, 1%, ≥0.1 W**; ceramic capa
 
 ## JLCPCB Basic / Extended audit
 
-Audited the [completed schematic BOM](tasks/schematic/evidence/04_MD-01_bom.csv), not just this reference list: **61 groups / 258 designators**. Excluding owner-installed items leaves **55 JLCPCB groups / 211 instances**, with **36 selected C-codes verified against official records on 2 November 2026**.
+Audited the [current schematic BOM](tasks/schematic/evidence/04_MD-01_bom.csv), not just this reference list: **57 groups / 257 designators**. Excluding owner-installed items leaves **50 JLCPCB groups / 205 instances**, with **42 selected C-codes verified against official records on 2 November 2026**.
 
 | Current selection | Component instances |
 | --- | ---: |
-| Basic | 46 |
-| Extended | 88 |
-| No exact C-code assigned | 77 |
-| Owner-installed (excluded from JLCPCB totals) | 47 |
+| Basic | 148 |
+| Extended | 57 |
+| No exact C-code assigned | 0 |
+| Owner-installed (excluded from JLCPCB totals) | 52 |
 
-[Every exported group, designator and classification](jlc-assembly.md) · [Basic passive candidates](jlc-assembly.md#basic-optimization-candidates). Missing C-codes remain unassigned, not assumed Basic. The audit does not change CAD parts or certify current assembly stock/service eligibility.
+[Every exported group, designator and classification](jlc-assembly.md) · [Applied Basic substitutions](jlc-assembly.md#applied-basic-substitutions) · [Applied first-part selections](jlc-assembly.md#applied-first-part-selections). Every JLCPCB-populated row now has a selected part; the only part-less row is the owner-installed Seed module (U5). Classification is not approval of a substitution, and the audit does not certify current assembly stock/service eligibility.
 
-**Owner-installed:** OLED1, ENC01–09, R25 (master pot), all 35 push buttons and U5 (Seed). Keep their symbols/footprints in the project and this complete hardware list; exclude them from JLCPCB assembly BOM/placement. [Assembly policy](sourcing/assembly-policy.json).
+**Owner-installed (52):** CN1–CN5 (3.5 mm jacks), OLED1, ENC01–09, R25 (master pot), all 35 push buttons and U5 (Seed). Keep their symbols/footprints in the project and this complete hardware list; exclude them from JLCPCB assembly BOM/placement. [Assembly policy](sourcing/assembly-policy.json).
 
-[Requirement/substitution review](jlc-assembly.md#requirement--substitution-review) distinguishes safe commodity choices from parts needing actual redesign. Basic candidates cover **98 instances: 32 currently Extended + 66 unassigned**, subject to the listed qualification checks. No CAD part has been changed.
+[Requirement/substitution review](jlc-assembly.md#requirement--substitution-review) records the reasoning behind each choice. **33 instances across 11 Extended part types are now sourced as Basic**, and **77 instances are first selections** for rows that previously had no catalogue part, so every JLCPCB-populated row is now assigned. Six of those first selections had to stay Extended — the Basic catalogue contains **no 0.1% resistor of any value**, and no 1.4 kΩ or 900 kΩ 0603 part — which adds **$18.42** of one-off feeder fees on Economic PCBA. A 1 MΩ Basic part was considered for the TUSB320 VBUS_DET resistor and rejected: TI requires 900 kΩ on that pin. The **only remaining open sourcing item** is that the four 0.1% values and both odd-value 1% parts are Extended, so reconfirm their stock in the assembly quote.
 
 - Ordinary pull-ups/down and series resistors can use inexpensive Basic **1%** parts; loosening to 5% offers no demonstrated sourcing benefit.
 - **X5R or X7R** is permitted for ordinary bypass/bulk and the PAM circuit within its rated temperature/effective-capacitance limits. X5R is not automatically smaller/weaker or electrically equivalent: check bias curves, especially LDO/pump capacitors.
 - Retain OVLO/input-voltage sense **0.1%** dividers, MIDI resistor wattage, stable ramp/RF capacitance and USB shield capacitor voltage rating. Conditional relaxations are recorded in the review, not silently applied.
 - Keep special-function ICs, addressable LEDs, connectors and protection devices unless an electrically verified Basic alternative is identified.
 
-Refresh with [audit_jlc_bom.py](../../scripts/hardware/audit_jlc_bom.py); the full command and dated evidence links are in the audit. Check the final JLCPCB assembly quote before ordering. Original schematic exports are preserved unchanged.
+Refresh with [audit_jlc_bom.py](../../scripts/hardware/audit_jlc_bom.py); the full command and dated evidence links are in the audit. Check the final JLCPCB assembly quote before ordering. The BOM export is regenerated from the schematic rather than hand-edited; the task-4 netlist export stays as that task's connectivity record, and connectivity was verified unchanged by the substitution.
 
 ## Main parts and modules
 
@@ -38,7 +38,7 @@ Refresh with [audit_jlc_bom.py](../../scripts/hardware/audit_jlc_bom.py); the fu
 | 1 | STM32G0B1RCT6 | LQFP64; C3034735 |
 | 1 | TUSB320LAIRWBR | RWB X2QFN-12; C132554 |
 | 1 | TPS259470ARPWR | RPW QFN-10; C3662799 |
-| 1 | TLV70433DBVR | SOT-23-5; C94917 |
+| 1 | TLV70433DBVRM3 | SOT-23-5; C21869455 |
 | 1 | PAM8908JER | U-QFN3030-16 + exposed pad; C33233 |
 | 1 | SN74AHCT1G125DBVR | SOT-23-5; C7484 |
 | 1 | H11L1S(TA), Everlight | SMD-6; C78589 |
@@ -129,7 +129,7 @@ Wiring: [I/O](io.md).
 | Qty | Part / value | Rating / role |
 | ---: | --- | --- |
 | 1 | USBLC6-2SC6 | SOT-23-6; USB data ESD |
-| 1 | 1 nF, ≥1 kV | USB shield coupling; 1206 X7R; C48579680 |
+| 1 | 1 nF, ≥1 kV | USB shield coupling; 1206 X7R; C9196 (2 kV) |
 | 1 | 1 MΩ | USB shield bleed |
 | 1 footprint, DNP | 0 Ω | Optional shield bond |
 | 1 | 1N4148W | SOD-123; C81598; MIDI IN reverse protection; additional to 43 matrix diodes |

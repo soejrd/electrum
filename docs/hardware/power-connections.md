@@ -44,7 +44,7 @@ Wire the switch common to J3 pin 2 and one throw to J3 pin 1. Leave the other th
 
 Internal Rd works with VDD off, allowing initial USB-C attachment; do not add external CC pull-downs. Pull-ups share VDD and must not precede it. Follow the package landing pattern and ≤25 ms VDD ramp requirement.
 
-## TLV70433DBVR — SOT-23-5
+## TLV70433DBVRM3 (TLV70433DBVR) — SOT-23-5
 
 | Pin | Connection |
 | --- | --- |
@@ -54,6 +54,8 @@ Internal Rd works with VDD off, allowing initial USB-C attachment; do not add ex
 | 4 / 5 NC | NC |
 
 Output capacitor ≥10 V; all regulator capacitors X5R/X7R. Allow copper for the 0.22 W design dissipation. Keep within the 100 mA panel allocation.
+
+Selected part is **C21869455 (TLV70433DBVRM3)**, TI's newer-die revision of the same TLV704; the previous C94917 was unobtainable at JLCPCB (stock 2, 105-piece minimum, not pre-orderable). Package, pinout and the 850 mV typical dropout at 100 mA are unchanged, and PWR_IN ≥4.70 V leaves ≥1.40 V headroom at the 100 mA allocation, so the revision does not alter this circuit. Dropout differs between TLV704 die revisions, so confirm it on the fitted part during bring-up.
 
 ## TPS259470ARPWR — RPW QFN-10
 

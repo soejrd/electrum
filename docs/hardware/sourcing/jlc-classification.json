@@ -1,483 +1,384 @@
 {
   "checked": "2026-11-02",
-  "bom_sha256": "8570169ea93867d8a15055eb12de3c3e0a8ac107ac9c92279638ed07de6783d7",
+  "bom_sha256": "d711304f5d784f327aea12f75ec7a5a7a09d7e40cd02bb7e50543874e6b3441e",
   "parts": {
-    "C113807": {
+    "C122538": {
       "status": "Extended",
-      "mpn": "CC0603KRX7R6BB105",
-      "package": "0603",
-      "preferred": false,
-      "stock": 1525,
-      "price_usd": 0.0188,
-      "source": "https://jlcpcb.com/partdetail/C113807",
-      "checked": "2026-11-02",
+      "mpn": "RT0603BRD07100KL",
+      "source": "https://jlcpcb.com/partdetail/C122538",
       "official": true,
-      "orderable": 0
+      "overseas_stock": 2006165,
+      "orderable": 1865782,
+      "checked": "2026-11-02"
     },
     "C132554": {
       "status": "Extended",
       "mpn": "TUSB320LAIRWBR",
-      "package": "X2-QFN-12(1.6x1.6)",
-      "preferred": false,
-      "stock": 5484,
-      "price_usd": 1.3451,
       "source": "https://jlcpcb.com/partdetail/C132554",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 5387
+      "overseas_stock": 5453,
+      "orderable": 5356,
+      "checked": "2026-11-02"
     },
-    "C143803": {
-      "status": "Extended",
-      "mpn": "PEC16-4020F-S0024",
-      "package": "\u63d2\u4ef6",
-      "preferred": false,
-      "stock": 42,
-      "price_usd": 3.1594,
-      "source": "https://jlcpcb.com/partdetail/C143803",
-      "checked": "2026-11-02",
+    "C14663": {
+      "status": "Basic",
+      "mpn": "CC0603KRX7R9BB104",
+      "source": "https://jlcpcb.com/partdetail/C14663",
       "official": true,
-      "orderable": 37
+      "overseas_stock": 40129451,
+      "orderable": 22142860,
+      "checked": "2026-11-02"
+    },
+    "C15849": {
+      "status": "Basic",
+      "mpn": "CL10A105KB8NNNC",
+      "source": "https://jlcpcb.com/partdetail/C15849",
+      "official": true,
+      "overseas_stock": 12123534,
+      "orderable": 9072108,
+      "checked": "2026-11-02"
     },
     "C165948": {
       "status": "Extended",
       "mpn": "TYPE-C-31-M-12",
-      "package": "SMD",
-      "preferred": false,
-      "stock": 178476,
-      "price_usd": 0.1872,
       "source": "https://jlcpcb.com/partdetail/C165948",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 165926
+      "overseas_stock": 177023,
+      "orderable": 164468,
+      "checked": "2026-11-02"
     },
     "C17903": {
       "status": "Basic",
       "mpn": "1206W4F100JT5E",
-      "package": "1206",
-      "preferred": false,
-      "stock": 1175464,
-      "price_usd": 0.0049,
       "source": "https://jlcpcb.com/partdetail/C17903",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 957868
+      "overseas_stock": 1174907,
+      "orderable": 957311,
+      "checked": "2026-11-02"
     },
-    "C18185770": {
-      "status": "Extended",
-      "mpn": "TCC0603X7R475K100CT",
-      "package": "0603",
-      "preferred": false,
-      "stock": 338203,
-      "price_usd": 0.021,
-      "source": "https://jlcpcb.com/partdetail/C18185770",
-      "checked": "2026-11-02",
+    "C19666": {
+      "status": "Basic",
+      "mpn": "CL10A475KO8NNNC",
+      "source": "https://jlcpcb.com/partdetail/C19666",
       "official": true,
-      "orderable": 331110
-    },
-    "C20166314": {
-      "status": "Extended",
-      "source": "https://jlcpcb.com/partdetail/C20166314",
-      "checked": "2026-11-02",
-      "mpn": "SR0603FR-07100KL",
-      "official": true,
-      "stock": 0,
-      "orderable": 0
-    },
-    "C2073661": {
-      "status": "Extended",
-      "mpn": "CRG0603F10K",
-      "package": "0603",
-      "preferred": false,
-      "stock": 4950,
-      "price_usd": 0.0077,
-      "source": "https://jlcpcb.com/partdetail/C2073661",
-      "checked": "2026-11-02",
-      "official": true,
-      "orderable": 4950
+      "overseas_stock": 4069347,
+      "orderable": 3298927,
+      "checked": "2026-11-02"
     },
     "C20917": {
       "status": "Basic",
       "mpn": "AO3400A",
-      "package": "SOT-23",
-      "preferred": false,
-      "stock": 976127,
-      "price_usd": 0.089,
       "source": "https://jlcpcb.com/partdetail/C20917",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 832396
+      "overseas_stock": 975227,
+      "orderable": 831500,
+      "checked": "2026-11-02"
+    },
+    "C21190": {
+      "status": "Basic",
+      "mpn": "0603WAF1001T5E",
+      "source": "https://jlcpcb.com/partdetail/C21190",
+      "official": true,
+      "overseas_stock": 30084075,
+      "orderable": 23478799,
+      "checked": "2026-11-02"
+    },
+    "C21869455": {
+      "status": "Extended",
+      "mpn": "TLV70433DBVRM3",
+      "source": "https://jlcpcb.com/partdetail/C21869455",
+      "official": true,
+      "overseas_stock": 390,
+      "orderable": 384,
+      "checked": "2026-11-02"
+    },
+    "C2286": {
+      "status": "Basic",
+      "mpn": "KT-0603R",
+      "source": "https://jlcpcb.com/partdetail/C2286",
+      "official": true,
+      "overseas_stock": 6974581,
+      "orderable": 6289956,
+      "checked": "2026-11-02"
+    },
+    "C22935": {
+      "status": "Basic",
+      "mpn": "0603WAF1004T5E",
+      "source": "https://jlcpcb.com/partdetail/C22935",
+      "official": true,
+      "overseas_stock": 4791090,
+      "orderable": 4006504,
+      "checked": "2026-11-02"
+    },
+    "C22962": {
+      "status": "Basic",
+      "mpn": "0603WAF2200T5E",
+      "source": "https://jlcpcb.com/partdetail/C22962",
+      "official": true,
+      "overseas_stock": 2996785,
+      "orderable": 2563390,
+      "checked": "2026-11-02"
+    },
+    "C23138": {
+      "status": "Basic",
+      "mpn": "0603WAF3300T5E",
+      "source": "https://jlcpcb.com/partdetail/C23138",
+      "official": true,
+      "overseas_stock": 3266960,
+      "orderable": 2648326,
+      "checked": "2026-11-02"
+    },
+    "C23162": {
+      "status": "Basic",
+      "mpn": "0603WAF4701T5E",
+      "source": "https://jlcpcb.com/partdetail/C23162",
+      "official": true,
+      "overseas_stock": 14836820,
+      "orderable": 11601330,
+      "checked": "2026-11-02"
+    },
+    "C23630": {
+      "status": "Basic",
+      "mpn": "CL10A225KO8NNNC",
+      "source": "https://jlcpcb.com/partdetail/C23630",
+      "official": true,
+      "overseas_stock": 2768482,
+      "orderable": 2194144,
+      "checked": "2026-11-02"
+    },
+    "C25803": {
+      "status": "Basic",
+      "mpn": "0603WAF1003T5E",
+      "source": "https://jlcpcb.com/partdetail/C25803",
+      "official": true,
+      "overseas_stock": 17202963,
+      "orderable": 14857030,
+      "checked": "2026-11-02"
+    },
+    "C25804": {
+      "status": "Basic",
+      "mpn": "0603WAF1002T5E",
+      "source": "https://jlcpcb.com/partdetail/C25804",
+      "official": true,
+      "overseas_stock": 47208742,
+      "orderable": 36842693,
+      "checked": "2026-11-02"
+    },
+    "C25957": {
+      "status": "Extended",
+      "mpn": "0603WAF1401T5E",
+      "source": "https://jlcpcb.com/partdetail/C25957",
+      "official": true,
+      "overseas_stock": 135484,
+      "orderable": 134588,
+      "checked": "2026-11-02"
     },
     "C2827654": {
       "status": "Extended",
       "mpn": "USBLC6-2SC6",
-      "package": "SOT-23-6",
-      "preferred": false,
-      "stock": 102798,
-      "price_usd": 0.045,
       "source": "https://jlcpcb.com/partdetail/C2827654",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 99092
+      "overseas_stock": 102648,
+      "orderable": 98928,
+      "checked": "2026-11-02"
     },
     "C2857264": {
       "status": "Extended",
       "mpn": "SMF6.0A",
-      "package": "SOD-123FL",
-      "preferred": false,
-      "stock": 129855,
-      "price_usd": 0.0168,
       "source": "https://jlcpcb.com/partdetail/C2857264",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 127485
-    },
-    "C2904521": {
-      "status": "Extended",
-      "mpn": "HoLTT0603-1/10W-4.7K-1%",
-      "package": "0603",
-      "preferred": false,
-      "stock": 0,
-      "price_usd": 0.0386,
-      "source": "https://jlcpcb.com/partdetail/C2904521",
-      "checked": "2026-11-02",
-      "official": true,
-      "orderable": 0
+      "overseas_stock": 129855,
+      "orderable": 127485,
+      "checked": "2026-11-02"
     },
     "C3000763": {
       "status": "Extended",
       "mpn": "FRC2010F33R0TS",
-      "package": "2010",
-      "preferred": false,
-      "stock": 62871,
-      "price_usd": 0.0189,
       "source": "https://jlcpcb.com/partdetail/C3000763",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 62481
+      "overseas_stock": 62871,
+      "orderable": 62481,
+      "checked": "2026-11-02"
     },
     "C3034735": {
       "status": "Extended",
       "mpn": "STM32G0B1RCT6",
-      "package": "LQFP-64(10x10)",
-      "preferred": false,
-      "stock": 232,
-      "price_usd": 7.1897,
       "source": "https://jlcpcb.com/partdetail/C3034735",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 179
+      "overseas_stock": 232,
+      "orderable": 179,
+      "checked": "2026-11-02"
     },
     "C33233": {
       "status": "Extended",
       "mpn": "PAM8908JER",
-      "package": "QFN-16-EP(3x3)",
-      "preferred": false,
-      "stock": 7480,
-      "price_usd": 0.3588,
       "source": "https://jlcpcb.com/partdetail/C33233",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 7449
-    },
-    "C361173": {
-      "status": "Extended",
-      "mpn": "RK09D1130C2P",
-      "package": "\u63d2\u4ef6",
-      "preferred": false,
-      "stock": 6626,
-      "price_usd": 0.7126,
-      "source": "https://jlcpcb.com/partdetail/C361173",
-      "checked": "2026-11-02",
-      "official": true,
-      "orderable": 5081
+      "overseas_stock": 7480,
+      "orderable": 7449,
+      "checked": "2026-11-02"
     },
     "C3662799": {
       "status": "Extended",
       "mpn": "TPS259470ARPWR",
-      "package": "QFN-10(2x2)",
-      "preferred": false,
-      "stock": 2469,
-      "price_usd": 1.2943,
       "source": "https://jlcpcb.com/partdetail/C3662799",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 2250
+      "overseas_stock": 2464,
+      "orderable": 2240,
+      "checked": "2026-11-02"
     },
     "C3702980": {
       "status": "Extended",
       "mpn": "TPD1E05U06DYAR",
-      "package": "SOT-5X3",
-      "preferred": false,
-      "stock": 5300,
-      "price_usd": 0.1815,
       "source": "https://jlcpcb.com/partdetail/C3702980",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 1317
-    },
-    "C393938": {
-      "status": "Extended",
-      "mpn": "TS665CJ",
-      "package": "Plugin-4P,6x6mm",
-      "preferred": false,
-      "stock": 158547,
-      "price_usd": 0.0194,
-      "source": "https://jlcpcb.com/partdetail/C393938",
-      "checked": "2026-11-02",
-      "official": true,
-      "orderable": 154275
-    },
-    "C3963985": {
-      "status": "Extended",
-      "source": "https://jlcpcb.com/partdetail/C3963985",
-      "checked": "2026-11-02",
-      "mpn": "RN73H1JTTD1001F25",
-      "official": true,
-      "stock": 0,
-      "orderable": 0
+      "overseas_stock": 5281,
+      "orderable": 1298,
+      "checked": "2026-11-02"
     },
     "C4747954": {
       "status": "Extended",
       "mpn": "RST470UF10V029",
-      "package": "SMD,D6.3xL7.7mm",
-      "preferred": false,
-      "stock": 186052,
-      "price_usd": 0.0393,
       "source": "https://jlcpcb.com/partdetail/C4747954",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 184293
-    },
-    "C48579680": {
-      "status": "Extended",
-      "mpn": "1206X7R102K102NT",
-      "package": "1206",
-      "preferred": false,
-      "stock": 2450,
-      "price_usd": 0.0099,
-      "source": "https://jlcpcb.com/partdetail/C48579680",
-      "checked": "2026-11-02",
-      "official": true,
-      "orderable": 2449
-    },
-    "C49652949": {
-      "status": "Extended",
-      "mpn": "GR0603F10KT5G00",
-      "package": "0603",
-      "preferred": false,
-      "stock": 106266,
-      "price_usd": 0.001,
-      "source": "https://jlcpcb.com/partdetail/C49652949",
-      "checked": "2026-11-02",
-      "official": true,
-      "orderable": 81264
-    },
-    "C5140263": {
-      "status": "Extended",
-      "mpn": "SCR0603F220R",
-      "package": "0603",
-      "preferred": false,
-      "stock": 0,
-      "price_usd": 0.001,
-      "source": "https://jlcpcb.com/partdetail/C5140263",
-      "checked": "2026-11-02",
-      "official": true,
-      "orderable": 0
-    },
-    "C5254679": {
-      "status": "Extended",
-      "mpn": "CSA0603X7R104K250JT",
-      "package": "0603",
-      "preferred": false,
-      "stock": 106251,
-      "price_usd": 0.0048,
-      "source": "https://jlcpcb.com/partdetail/C5254679",
-      "checked": "2026-11-02",
-      "official": true,
-      "orderable": 105848
+      "overseas_stock": 185992,
+      "orderable": 184233,
+      "checked": "2026-11-02"
     },
     "C5261083": {
       "status": "Extended",
       "mpn": "PESD5V0S1BA",
-      "package": "SOD-323",
-      "preferred": false,
-      "stock": 115257,
-      "price_usd": 0.016,
       "source": "https://jlcpcb.com/partdetail/C5261083",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 110762
+      "overseas_stock": 114685,
+      "orderable": 110190,
+      "checked": "2026-11-02"
     },
     "C52917434": {
       "status": "Extended",
       "mpn": "WS2812B-2020-V6",
-      "package": "SMD2020-4P",
-      "preferred": false,
-      "stock": 685589,
-      "price_usd": 0.0918,
       "source": "https://jlcpcb.com/partdetail/C52917434",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 663057
-    },
-    "C5360821": {
-      "status": "Extended",
-      "mpn": "TCC0603X7R225K160CT",
-      "package": "0603",
-      "preferred": false,
-      "stock": 15284,
-      "price_usd": 0.0261,
-      "source": "https://jlcpcb.com/partdetail/C5360821",
-      "checked": "2026-11-02",
-      "official": true,
-      "orderable": 15241
-    },
-    "C5368788": {
-      "status": "Extended",
-      "mpn": "2.54mm-2P WZ",
-      "package": "\u5f2f\u63d2,P=2.5mm",
-      "preferred": false,
-      "stock": 20938,
-      "price_usd": 0.0111,
-      "source": "https://jlcpcb.com/partdetail/C5368788",
-      "checked": "2026-11-02",
-      "official": true,
-      "orderable": 20853
+      "overseas_stock": 671434,
+      "orderable": 648902,
+      "checked": "2026-11-02"
     },
     "C5368789": {
       "status": "Extended",
       "mpn": "2.54mm-3P WZ",
-      "package": "\u5f2f\u63d2,P=2.5mm",
-      "preferred": false,
-      "stock": 10980,
-      "price_usd": 0.0152,
       "source": "https://jlcpcb.com/partdetail/C5368789",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 10972
+      "overseas_stock": 10980,
+      "orderable": 10972,
+      "checked": "2026-11-02"
     },
     "C5368791": {
       "status": "Extended",
       "mpn": "2.54mm-5P WZ",
-      "package": "\u5f2f\u63d2,P=2.5mm",
-      "preferred": false,
-      "stock": 3630,
-      "price_usd": 0.0248,
       "source": "https://jlcpcb.com/partdetail/C5368791",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 3559
+      "overseas_stock": 3630,
+      "orderable": 3559,
+      "checked": "2026-11-02"
     },
     "C54916667": {
       "status": "Extended",
-      "source": "https://jlcpcb.com/partdetail/C54916667",
-      "checked": "2026-11-02",
       "mpn": "CC0603CG100V221JN",
+      "source": "https://jlcpcb.com/partdetail/C54916667",
       "official": true,
-      "stock": 3645,
-      "orderable": 3643
+      "overseas_stock": 3645,
+      "orderable": 3643,
+      "checked": "2026-11-02"
     },
     "C55174859": {
       "status": "Extended",
-      "source": "https://jlcpcb.com/partdetail/C55174859",
-      "checked": "2026-11-02",
       "mpn": "FRP1206F2200TS",
+      "source": "https://jlcpcb.com/partdetail/C55174859",
       "official": true,
-      "stock": 20055,
-      "orderable": 20051
+      "overseas_stock": 20055,
+      "orderable": 20051,
+      "checked": "2026-11-02"
     },
-    "C55547601": {
+    "C55585693": {
       "status": "Extended",
-      "source": "https://jlcpcb.com/partdetail/C55547601",
-      "checked": "2026-11-02",
-      "mpn": "CAI0603X7R105K160JT",
+      "mpn": "RI0603L9003FT",
+      "source": "https://jlcpcb.com/partdetail/C55585693",
       "official": true,
-      "stock": 2992,
-      "orderable": 2984
+      "overseas_stock": 8085,
+      "orderable": 8044,
+      "checked": "2026-11-02"
     },
-    "C7466000": {
-      "status": "Extended",
-      "mpn": "HS242L03B2C01",
-      "package": "-",
-      "preferred": false,
-      "stock": 135,
-      "price_usd": 13.1653,
-      "source": "https://jlcpcb.com/partdetail/C7466000",
-      "checked": "2026-11-02",
+    "C57112": {
+      "status": "Basic",
+      "mpn": "0603B103K500NT",
+      "source": "https://jlcpcb.com/partdetail/C57112",
       "official": true,
-      "orderable": 128
+      "overseas_stock": 5441284,
+      "orderable": 3853729,
+      "checked": "2026-11-02"
+    },
+    "C705770": {
+      "status": "Extended",
+      "mpn": "RT0603BRD0734KL",
+      "source": "https://jlcpcb.com/partdetail/C705770",
+      "official": true,
+      "overseas_stock": 17808,
+      "orderable": 17735,
+      "checked": "2026-11-02"
     },
     "C7484": {
       "status": "Extended",
       "mpn": "SN74AHCT1G125DBVR",
-      "package": "SOT-23-5",
-      "preferred": false,
-      "stock": 42619,
-      "price_usd": 0.1006,
       "source": "https://jlcpcb.com/partdetail/C7484",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 28212
-    },
-    "C7496810": {
-      "status": "Extended",
-      "mpn": "F.0603.00008/P2-0603R1TS2-06T-002",
-      "package": "0603",
-      "preferred": false,
-      "stock": 12111,
-      "price_usd": 0.0043,
-      "source": "https://jlcpcb.com/partdetail/C7496810",
-      "checked": "2026-11-02",
-      "official": true,
-      "orderable": 11966
+      "overseas_stock": 41394,
+      "orderable": 26993,
+      "checked": "2026-11-02"
     },
     "C78589": {
       "status": "Extended",
       "mpn": "H11L1S(TA)",
-      "package": "SOP-6-2.54mm",
-      "preferred": false,
-      "stock": 9877,
-      "price_usd": 0.3184,
       "source": "https://jlcpcb.com/partdetail/C78589",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 9179
+      "overseas_stock": 9847,
+      "orderable": 9149,
+      "checked": "2026-11-02"
     },
     "C81598": {
       "status": "Basic",
       "mpn": "1N4148W",
-      "package": "SOD-123",
-      "preferred": false,
-      "stock": 3739570,
-      "price_usd": 0.0124,
       "source": "https://jlcpcb.com/partdetail/C81598",
-      "checked": "2026-11-02",
       "official": true,
-      "orderable": 3348272
+      "overseas_stock": 3703895,
+      "orderable": 3312782,
+      "checked": "2026-11-02"
     },
-    "C84931": {
+    "C861327": {
       "status": "Extended",
-      "mpn": "B3F-4055",
-      "package": "Plugin-4P,12x12mm",
-      "preferred": false,
-      "stock": 157148,
-      "price_usd": 0.1393,
-      "source": "https://jlcpcb.com/partdetail/C84931",
-      "checked": "2026-11-02",
+      "mpn": "RT0603BRD07330KL",
+      "source": "https://jlcpcb.com/partdetail/C861327",
       "official": true,
-      "orderable": 150476
+      "overseas_stock": 4060,
+      "orderable": 4002,
+      "checked": "2026-11-02"
     },
-    "C94917": {
-      "status": "Extended",
-      "mpn": "TLV70433DBVR",
-      "package": "SOT-23-5",
-      "preferred": false,
-      "stock": 2,
-      "price_usd": 0.1025,
-      "source": "https://jlcpcb.com/partdetail/C94917",
-      "checked": "2026-11-02",
+    "C9196": {
+      "status": "Basic",
+      "mpn": "1206B102K202NT",
+      "source": "https://jlcpcb.com/partdetail/C9196",
       "official": true,
-      "orderable": 0
+      "overseas_stock": 1767071,
+      "orderable": 1403869,
+      "checked": "2026-11-02"
+    },
+    "C95204": {
+      "status": "Extended",
+      "mpn": "RT0603BRD0710KL",
+      "source": "https://jlcpcb.com/partdetail/C95204",
+      "official": true,
+      "overseas_stock": 1770398,
+      "orderable": 1112688,
+      "checked": "2026-11-02"
     }
   }
 }

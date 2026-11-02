@@ -1,15 +1,368 @@
 {
-  "scope": "Candidate substitutions for JLCPCB assembly only; CAD/export unchanged. Classification verified; remaining electrical/footprint conditions are explicit.",
-  "candidates": [
+  "scope": "JLCPCB assembly sourcing for the MD-01 carrier. 'applied' records Extended-to-Basic substitutions; 'assigned' holds first selections for rows that had no catalogue part at all, written to the schematic the same way. Every JLCPCB-populated row now has a supplier part; 'candidates' is empty and no unassigned row remains. Classification is not approval of a substitution.",
+  "applied_date": "2026-11-02",
+  "applied_note": "Extended to Basic edits were written to the schematic component sourcing attributes (supplier, supplier part, manufacturer, manufacturer part). Library device, symbol and footprint are unchanged, so no PCB change is required. Pre-edit checkpoint wi5sf1sf6s8c4nqf; apply operation mutation:6206a261 applied and re-read all 33 instances.",
+  "final_assignment_note": "The last 11 rows that had no catalogue part were selected and written to the schematic the same way: supplier, supplier part, manufacturer and manufacturer part only, so library device, symbol and footprint are unchanged and no PCB change follows. Pre-edit checkpoint wajvg45niysc6nij; applied and re-read in operation mutation:d9c52003 with all 100 earlier assignments re-verified as unchanged. An earlier attempt was lost when EasyEDA crashed mid-execution, which is why this note records a different operation than the one that was interrupted.",
+  "assigned_note": "First-part selections were written to the schematic sourcing attributes the same way as the substitutions: supplier, supplier part, manufacturer and manufacturer part only. Library device, symbol and footprint are unchanged, so no PCB change follows. Pre-edit checkpoint 458xcgliuk5b81u9; the 64 instances were applied and re-read in operations mutation:95db2fbc, mutation:2dd1866f, mutation:4ba42b42 and mutation:4099c848. The first run stopped part-way because the PCB document held editor focus, which makes sch_PrimitiveComponent.modify fail; reopening schematic page cf41a4c7d7486dde restored it. The exported BOM was re-read afterwards and the 36 earlier substitutions were re-verified with no regression.",
+  "applied": [
     {
-      "code": "C25804",
+      "target": "1 µF, 0603",
+      "to_code": "C15849",
+      "to_mpn": "CL10A105KB8NNNC",
+      "instances": 5,
+      "designators": [
+        "C30",
+        "C63",
+        "C64",
+        "C65",
+        "C66"
+      ],
+      "from": [
+        {
+          "code": "C113807",
+          "mpn": "CC0603KRX7R6BB105",
+          "designators": [
+            "C30"
+          ]
+        },
+        {
+          "code": "C55547601",
+          "mpn": "CAI0603X7R105K160JT",
+          "designators": [
+            "C63",
+            "C64",
+            "C65",
+            "C66"
+          ]
+        }
+      ],
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C15849",
+      "qualification": "X5R 50 V replaces X7R 25 V and 16 V parts at the same 0603 land pattern; effective C under bias and the 85 °C X5R ceiling are accepted as-is",
+      "catalogue_description": "1uF 50V X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+    },
+    {
+      "target": "4.7 µF, 0603",
+      "to_code": "C19666",
+      "to_mpn": "CL10A475KO8NNNC",
+      "instances": 1,
+      "designators": [
+        "C28"
+      ],
+      "from": [
+        {
+          "code": "C18185770",
+          "mpn": "TCC0603X7R475K100CT",
+          "designators": [
+            "C28"
+          ]
+        }
+      ],
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C19666",
+      "qualification": "X5R 16 V replaces X7R 100 V; MCU bulk reservoir, effective C and 85 °C ceiling accepted as-is",
+      "catalogue_description": "16V 4.7uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+    },
+    {
+      "target": "2.2 µF, 0603",
+      "to_code": "C23630",
+      "to_mpn": "CL10A225KO8NNNC",
+      "instances": 4,
+      "designators": [
+        "C67",
+        "C68",
+        "C69",
+        "C70"
+      ],
+      "from": [
+        {
+          "code": "C5360821",
+          "mpn": "TCC0603X7R225K160CT",
+          "designators": [
+            "C67",
+            "C68",
+            "C69",
+            "C70"
+          ]
+        }
+      ],
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C23630",
+      "qualification": "X5R 16 V replaces X7R 16 V; PAM8908 flying-cap and reservoir effective-C behaviour accepted as-is",
+      "catalogue_description": "16V 2.2uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+    },
+    {
+      "target": "100 nF, 0603",
+      "to_code": "C14663",
+      "to_mpn": "CC0603KRX7R9BB104",
+      "instances": 2,
+      "designators": [
+        "C71",
+        "C72"
+      ],
+      "from": [
+        {
+          "code": "C5254679",
+          "mpn": "CSA0603X7R104K250JT",
+          "designators": [
+            "C71",
+            "C72"
+          ]
+        }
+      ],
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C14663",
+      "qualification": "X7R retained; 50 V replaces 25 V at the same 0603 land pattern",
+      "catalogue_description": "100nF ±10% 50V X7R 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+    },
+    {
+      "target": "1 nF, 1206",
+      "to_code": "C9196",
+      "to_mpn": "1206B102K202NT",
+      "instances": 1,
+      "designators": [
+        "C53"
+      ],
+      "from": [
+        {
+          "code": "C48579680",
+          "mpn": "1206X7R102K102NT",
+          "designators": [
+            "C53"
+          ]
+        }
+      ],
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C9196",
+      "qualification": "Replaces the 1 kV part with a 2 kV part of the same 1 nF X7R ±10% 1206 specification, so the shield transient rating is raised, not lowered",
+      "catalogue_description": "1nF ±10% 2kV X7R 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+    },
+    {
       "target": "10 kΩ, 0603",
-      "instances": 33,
-      "mpn": "0603WAF1002T5E",
+      "to_code": "C25804",
+      "to_mpn": "0603WAF1002T5E",
+      "instances": 12,
+      "designators": [
+        "R19",
+        "R43",
+        "R44",
+        "R53",
+        "R54",
+        "R55",
+        "R56",
+        "R57",
+        "R58",
+        "R59",
+        "R60",
+        "R61"
+      ],
+      "from": [
+        {
+          "code": "C2073661",
+          "mpn": "CRG0603F10K",
+          "designators": [
+            "R19",
+            "R53",
+            "R54",
+            "R55",
+            "R56",
+            "R57",
+            "R58",
+            "R59",
+            "R60",
+            "R61"
+          ]
+        },
+        {
+          "code": "C49652949",
+          "mpn": "GR0603F10KT5G00",
+          "designators": [
+            "R43",
+            "R44"
+          ]
+        }
+      ],
       "classification": "Basic",
       "checked": "2026-11-02",
       "source": "https://jlcpcb.com/partdetail/C25804",
-      "qualification": "1%, ≥0.1 W; ordinary 1% rows only, not 0.1% OVLO/sense resistors",
+      "qualification": "1%, 0.1 W, ±100 ppm/°C ordinary 1% rows only; the 0.1% OVLO/sense resistors are excluded",
+      "catalogue_description": "-55℃~+155℃ 100mW 10kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+    },
+    {
+      "target": "4.7 kΩ, 0603",
+      "to_code": "C23162",
+      "to_mpn": "0603WAF4701T5E",
+      "instances": 1,
+      "designators": [
+        "R20"
+      ],
+      "from": [
+        {
+          "code": "C2904521",
+          "mpn": "HoLTT0603-1/10W-4.7K-1%",
+          "designators": [
+            "R20"
+          ]
+        }
+      ],
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C23162",
+      "qualification": "1%, 0.1 W pull-up; the replaced Extended part was out of stock at JLCPCB and at LCSC",
+      "catalogue_description": "-55℃~+155℃ 100mW 4.7kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+    },
+    {
+      "target": "1 kΩ, 0603",
+      "to_code": "C21190",
+      "to_mpn": "0603WAF1001T5E",
+      "instances": 3,
+      "designators": [
+        "R21",
+        "R45",
+        "R48"
+      ],
+      "from": [
+        {
+          "code": "C3963985",
+          "mpn": "RN73H1JTTD1001F25",
+          "designators": [
+            "R21",
+            "R45",
+            "R48"
+          ]
+        }
+      ],
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C21190",
+      "qualification": "1%, 0.1 W, ±100 ppm/°C replaces a ±25 ppm/°C thin-film part; the looser tempco is accepted for these roles and the replaced part was out of stock",
+      "catalogue_description": "-55℃~+155℃ 100mW 1kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+    },
+    {
+      "target": "100 kΩ, 0603",
+      "to_code": "C25803",
+      "to_mpn": "0603WAF1003T5E",
+      "instances": 2,
+      "designators": [
+        "R46",
+        "R52"
+      ],
+      "from": [
+        {
+          "code": "C20166314",
+          "mpn": "SR0603FR-07100KL",
+          "designators": [
+            "R46",
+            "R52"
+          ]
+        }
+      ],
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C25803",
+      "qualification": "1%, 0.1 W ordinary pull-down only; the replaced part was out of stock at JLCPCB and at LCSC",
+      "catalogue_description": "-55℃~+155℃ 100kΩ 100mW 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+    },
+    {
+      "target": "220 Ω, 0603",
+      "to_code": "C22962",
+      "to_mpn": "0603WAF2200T5E",
+      "instances": 1,
+      "designators": [
+        "R51"
+      ],
+      "from": [
+        {
+          "code": "C5140263",
+          "mpn": "SCR0603F220R",
+          "designators": [
+            "R51"
+          ]
+        }
+      ],
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C22962",
+      "qualification": "1%, 0.1 W gate series; R47 needs 0.25 W and is not covered by this substitution. The replaced part was out of stock at JLCPCB and at LCSC",
+      "catalogue_description": "-55℃~+155℃ 100mW 220Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+    },
+    {
+      "target": "Red status LED, 0603",
+      "to_code": "C2286",
+      "to_mpn": "KT-0603R",
+      "instances": 1,
+      "designators": [
+        "D50"
+      ],
+      "from": [
+        {
+          "code": "C7496810",
+          "mpn": "F.0603.00008/P2-0603R1TS2-06T-002",
+          "designators": [
+            "D50"
+          ]
+        }
+      ],
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C2286",
+      "qualification": "Existing symbol pad 1 is the anode and pad 2 the cathode; the Basic part has the same A/K pad order on the same 0603 land pattern, so no rotation change is needed",
+      "catalogue_description": "-40℃~+85℃ 1.6mm x 0.8mm square LED 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS"
+    }
+  ],
+  "applied_stock_replacements": [
+    {
+      "target": "U4 panel 3.3 V LDO",
+      "designators": [
+        "U4"
+      ],
+      "instances": 1,
+      "from_code": "C94917",
+      "from_mpn": "TLV70433DBVR",
+      "from_stock": 2,
+      "to_code": "C21869455",
+      "to_mpn": "TLV70433DBVRM3",
+      "to_stock": 390,
+      "classification": "Extended",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C21869455",
+      "qualification": "Same TLV704 3.3 V / 150 mA / 24 V SOT-23-5 regulator from TI, in TI's newer-chip revision (30 V absolute maximum on the new die); pinout, land pattern, +125 °C junction grade, enable and overcurrent protection unchanged. The replaced part was effectively unobtainable: stock 2, 105-piece minimum purchase and a negative pre-order figure. Rejected alternatives: TDSEMIC C42422106, TECH PUBLIC C23380900/C3011203 and MSKSEMI C20538866 are third-party clones with a +85 °C grade, no overcurrent protection listed and unverified pinout; HXY C41381688 uses a different SOT-23-5L land pattern."
+    }
+  ],
+  "assigned": [
+    {
+      "target": "100 nF, 0603 (U4 input decoupling)",
+      "designators": [
+        "C57"
+      ],
+      "instances": 1,
+      "code": "C14663",
+      "mpn": "CC0603KRX7R9BB104",
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C14663",
+      "qualification": "First selection for a row that had no catalogue part, so JLCPCB would not have populated the U4 input capacitor at all. X7R 50 V covers the 25 V requirement, it is the only Basic 100 nF part in 0603, and it is the same part already used on C71/C72, so it adds no new part type. Physically local to U4 pin 2 (PWR_IN)."
+    },
+    {
+      "target": "2.2 µF, 0603 (U4 output reservoir)",
+      "designators": [
+        "C58"
+      ],
+      "instances": 1,
+      "code": "C23630",
+      "mpn": "CL10A225KO8NNNC",
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C23630",
+      "qualification": "First selection for a row that had no catalogue part, so JLCPCB would not have populated the U4 output capacitor at all. X5R 16 V covers the 10 V requirement and the design's ≥1 µF effective rule at 3.3 V bias, it is the only Basic 2.2 µF part in 0603, and it is the same part already used on C67–C70, so it adds no new part type. Physically local to U4 pin 3 (3V3_PANEL)."
+    },
+    {
+      "target": "10 kΩ, 0603 (first selection)",
       "designators": [
         "R3",
         "R4",
@@ -31,62 +384,46 @@
         "R23",
         "R24",
         "R33",
-        "R35",
-        "R19",
-        "R53",
-        "R54",
-        "R55",
-        "R56",
-        "R57",
-        "R58",
-        "R59",
-        "R60",
-        "R61",
-        "R43",
-        "R44"
-      ]
+        "R35"
+      ],
+      "instances": 21,
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C25804",
+      "qualification": "1%, 0.1 W, ±100 ppm/°C, applied to ordinary pull-up, pull-down and series roles only. The 0.1% OVLO and input-sense dividers, the eFuse current-limit and CC resistors and the high-power MIDI loop resistors are not included and are unchanged."
     },
     {
+      "target": "1 kΩ, 0603 (first selection)",
+      "designators": [
+        "R28",
+        "R42"
+      ],
+      "instances": 2,
       "code": "C21190",
-      "target": "1 kΩ, 0603",
-      "instances": 5,
       "mpn": "0603WAF1001T5E",
       "classification": "Basic",
       "checked": "2026-11-02",
       "source": "https://jlcpcb.com/partdetail/C21190",
-      "qualification": "1%, ≥0.1 W; check each resistor role before substitution",
-      "designators": [
-        "R21",
-        "R45",
-        "R48",
-        "R28",
-        "R42"
-      ]
+      "qualification": "1%, 0.1 W, ±100 ppm/°C. R28 and R42 are two of the design’s five 1 kΩ positions, all of which are series or pull-up roles (eFuse enable series, Source-status LED series, pot wiper-to-ADC series, headphone EN series, MIDI receiver pull-up to 3V3_SEED); none is a precision divider, so the looser tempco than the replaced thin-film part is acceptable."
     },
     {
+      "target": "4.7 kΩ, 0603 (first selection)",
+      "designators": [
+        "R36",
+        "R37"
+      ],
+      "instances": 2,
       "code": "C23162",
-      "target": "4.7 kΩ, 0603",
-      "instances": 3,
       "mpn": "0603WAF4701T5E",
       "classification": "Basic",
       "checked": "2026-11-02",
       "source": "https://jlcpcb.com/partdetail/C23162",
-      "qualification": "1%, ≥0.1 W; ordinary pull-ups",
-      "designators": [
-        "R20",
-        "R36",
-        "R37"
-      ]
+      "qualification": "1%, 0.1 W. All three 4.7 kΩ positions are ordinary pull-ups (two CC I²C pull-ups and the panel UART TX pull-up to 3V3_SEED)."
     },
     {
-      "code": "C14663",
-      "target": "100 nF, 0603",
-      "instances": 37,
-      "mpn": "CC0603KRX7R9BB104",
-      "classification": "Basic",
-      "checked": "2026-11-02",
-      "source": "https://jlcpcb.com/partdetail/C14663",
-      "qualification": "X7R, 50 V, ±10%; verify effective capacitance and actual footprint",
+      "target": "100 nF, 0603 (first selection)",
       "designators": [
         "C1",
         "C2",
@@ -121,212 +458,302 @@
         "C31",
         "C32",
         "C50",
-        "C54",
-        "C57",
-        "C71",
-        "C72"
-      ]
+        "C54"
+      ],
+      "instances": 34,
+      "code": "C14663",
+      "mpn": "CC0603KRX7R9BB104",
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C14663",
+      "qualification": "X7R 50 V ±10%. Replaces 10 V and 25 V bypass and filter rows at the same dielectric and the same C0603 land pattern, so neither the voltage rating nor the footprint is reduced; it is the same part already used on C71/C72."
     },
     {
-      "code": "C25803",
-      "target": "100 kΩ, 0603",
-      "instances": 4,
+      "target": "100 kΩ, 0603 (first selection)",
       "designators": [
         "R2",
-        "R29",
-        "R46",
-        "R52"
+        "R29"
       ],
+      "instances": 2,
+      "code": "C25803",
       "mpn": "0603WAF1003T5E",
       "classification": "Basic",
       "checked": "2026-11-02",
       "source": "https://jlcpcb.com/partdetail/C25803",
-      "qualification": "1%, 0.1 W; ordinary pull-downs only; precision sense resistors excluded",
+      "qualification": "1%, 0.1 W. All four 100 kΩ positions in this design are ordinary pull-downs (eFuse enable, buffer input, headphone EN and MIDI gate); the 0.1% sense resistors are not included.",
       "catalogue_description": "-55℃~+155℃ 100kΩ 100mW 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
     },
     {
-      "code": "C22962",
-      "target": "220 Ω, 0603",
-      "instances": 1,
-      "designators": [
-        "R51"
-      ],
-      "mpn": "0603WAF2200T5E",
-      "classification": "Basic",
-      "checked": "2026-11-02",
-      "source": "https://jlcpcb.com/partdetail/C22962",
-      "qualification": "1%, 0.1 W gate series; not R47, which needs 0.25 W",
-      "catalogue_description": "-55℃~+155℃ 100mW 220Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
-    },
-    {
-      "code": "C23138",
-      "target": "330 Ω, 0603",
-      "instances": 1,
+      "target": "330 Ω, 0603 (first selection)",
       "designators": [
         "R1"
       ],
+      "instances": 1,
+      "code": "C23138",
       "mpn": "0603WAF3300T5E",
       "classification": "Basic",
       "checked": "2026-11-02",
       "source": "https://jlcpcb.com/partdetail/C23138",
-      "qualification": "1%, 0.1 W LED-data series",
+      "qualification": "1%, 0.1 W LED-data series resistor. The stored Supplier Footprint attribute reads 0805, but the library footprint and the exported BOM both read R0603, so this 0603 part matches the actual land pattern.",
       "catalogue_description": "-55℃~+155℃ 100mW 330Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
     },
     {
-      "code": "C22935",
-      "target": "1 MΩ, 0603",
-      "instances": 1,
+      "target": "1 MΩ, 0603 (first selection)",
       "designators": [
         "R26"
       ],
+      "instances": 1,
+      "code": "C22935",
       "mpn": "0603WAF1004T5E",
       "classification": "Basic",
       "checked": "2026-11-02",
       "source": "https://jlcpcb.com/partdetail/C22935",
-      "qualification": "1%, 0.1 W USB shield bleed",
+      "qualification": "1%, 0.1 W USB shield bleed to ground. Tolerance and tempco are not critical for a shield bleed resistor.",
       "catalogue_description": "-55℃~+155℃ 100mW 1MΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
     },
     {
-      "code": "C15849",
-      "target": "1 µF, 0603",
-      "instances": 6,
+      "target": "1 µF, 0603 (first selection)",
       "designators": [
-        "C30",
-        "C55",
-        "C63",
-        "C64",
-        "C65",
-        "C66"
+        "C55"
       ],
+      "instances": 1,
+      "code": "C15849",
       "mpn": "CL10A105KB8NNNC",
       "classification": "Basic",
       "checked": "2026-11-02",
       "source": "https://jlcpcb.com/partdetail/C15849",
-      "qualification": "X5R, 50 V, ±10%; acceptable dielectric family; effective C and ≤85°C component temperature must qualify",
+      "qualification": "X5R 50 V ±10%. Covers the 10 V requirement of the eFuse output bypass and is the same part already used on C30/C63–C66; the X5R temperature ceiling and DC-bias loss were accepted as-is.",
       "catalogue_description": "1uF 50V X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
-      "code": "C23630",
-      "target": "2.2 µF, 0603",
-      "instances": 5,
+      "target": "10 nF, 0603 (eFuse dVdt ramp)",
       "designators": [
-        "C58",
-        "C67",
-        "C68",
-        "C69",
-        "C70"
+        "C56"
       ],
-      "mpn": "CL10A225KO8NNNC",
+      "instances": 1,
+      "code": "C57112",
+      "mpn": "0603B103K500NT",
       "classification": "Basic",
       "checked": "2026-11-02",
-      "source": "https://jlcpcb.com/partdetail/C23630",
-      "qualification": "X5R, 16 V, ±10%; check LDO effective-C minimum and pump reservoir/flying-cap relationship across tolerance/bias/temperature",
-      "catalogue_description": "16V 2.2uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+      "source": "https://jlcpcb.com/partdetail/C57112",
+      "qualification": "First selection for a row with no catalogue part. There is no Basic 5% 10 nF 0603 part (all three Basic 10 nF options in 0603 are X7R 50 V ±10%), so the ±10% tolerance is an accepted relaxation: the dVdt capacitor only sets ramp time, so ±10% moves it from about 25 ms to 22.5–27.5 ms and scales the inrush proportionally, while touching no protection threshold, current limit or trip point. X7R bias loss is small at 5 V on a 50 V-rated 0603 part. Swap by hand if bring-up shows a ramp problem."
     },
     {
-      "code": "C19666",
-      "target": "4.7 µF, 0603",
-      "instances": 1,
+      "target": "10 nF, 0603 (ADC filters)",
       "designators": [
-        "C28"
+        "C60",
+        "C61"
       ],
-      "mpn": "CL10A475KO8NNNC",
+      "instances": 2,
+      "code": "C57112",
+      "mpn": "0603B103K500NT",
       "classification": "Basic",
       "checked": "2026-11-02",
-      "source": "https://jlcpcb.com/partdetail/C19666",
-      "qualification": "X5R, 16 V, ±10%; MCU bulk; check effective capacitance and ≤85°C component temperature",
-      "catalogue_description": "16V 4.7uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+      "source": "https://jlcpcb.com/partdetail/C57112",
+      "qualification": "First selection for rows with no catalogue part. X7R 50 V covers the requirement, the tolerance is not critical for ADC input filtering, and it is the same Basic part as the eFuse ramp capacitor, so it adds no second part type."
     },
     {
-      "code": "C2286",
-      "target": "Red status LED, 0603",
-      "instances": 1,
+      "target": "34.0 kΩ, 0603, 0.1% (OVLO upper)",
       "designators": [
-        "D50"
+        "R30"
       ],
-      "mpn": "KT-0603R",
-      "classification": "Basic",
+      "instances": 1,
+      "code": "C705770",
+      "mpn": "RT0603BRD0734KL",
+      "classification": "Extended",
       "checked": "2026-11-02",
-      "source": "https://jlcpcb.com/partdetail/C2286",
-      "qualification": "KT-0603R; confirm A/K pad mapping and visibility with existing 1 kΩ series resistor",
-      "catalogue_description": "-40℃~+85℃ 1.6mm x 0.8mm square LED 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS"
+      "source": "https://jlcpcb.com/partdetail/C705770",
+      "qualification": "First selection for a row with no catalogue part. No Basic 0.1% resistor exists in the catalogue at all, so this stays Extended and carries a feeder fee. All four 0.1% divider values were taken from the one Yageo RT0603BRD series (±0.1%, ±25 ppm/°C) so the two halves of each divider track in temperature, which is what the trip-point calculation depends on."
+    },
+    {
+      "target": "10.0 kΩ, 0603, 0.1% (OVLO lower)",
+      "designators": [
+        "R31"
+      ],
+      "instances": 1,
+      "code": "C95204",
+      "mpn": "RT0603BRD0710KL",
+      "classification": "Extended",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C95204",
+      "qualification": "First selection for a row with no catalogue part. Same Yageo RT0603BRD 0.1% / ±25 ppm/°C series as R30 so the OVLO divider ratio is temperature-matched; no Basic 0.1% part exists."
+    },
+    {
+      "target": "330 kΩ, 0603, 0.1% (input-sense upper)",
+      "designators": [
+        "R38"
+      ],
+      "instances": 1,
+      "code": "C861327",
+      "mpn": "RT0603BRD07330KL",
+      "classification": "Extended",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C861327",
+      "qualification": "First selection for a row with no catalogue part. Same Yageo RT0603BRD 0.1% / ±25 ppm/°C series as R39 so the input-voltage sense divider ratio is temperature-matched. Stock 4,060 is the thinnest of the four values; reconfirm before ordering. The alternatives checked were worse: Viking ARG03BTC3303 has stock 2."
+    },
+    {
+      "target": "100 kΩ, 0603, 0.1% (input sense and Seed presence)",
+      "designators": [
+        "R39",
+        "R40",
+        "R41"
+      ],
+      "instances": 3,
+      "code": "C122538",
+      "mpn": "RT0603BRD07100KL",
+      "classification": "Extended",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C122538",
+      "qualification": "First selection for rows with no catalogue part. R39 pairs with R38 for input-voltage sense; R40/R41 are the Seed-rail presence pair. All three share one part, so the three instances cost one feeder fee. Relaxing R40/R41 to a Basic 1% part was rejected: R39 still needs the 0.1% type, so it would save no feeder fee while splitting a BOM group and breaking the matched pair."
+    },
+    {
+      "target": "1.40 kΩ, 0603, 1% (eFuse ILM)",
+      "designators": [
+        "R32"
+      ],
+      "instances": 1,
+      "code": "C25957",
+      "mpn": "0603WAF1401T5E",
+      "classification": "Extended",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C25957",
+      "qualification": "First selection for a row with no catalogue part. No Basic 1.4 kΩ exists in 0603, and the value is retained rather than rounded to a nearby Basic value because the documented ILM budget depends on it: the nominal 2.381 A limit would move off the 3 A ceiling or below the 2.0 A downstream allocation. It belongs to the same UNI-ROYAL 0603WAF 1% family as the Basic resistors already in the BOM."
+    },
+    {
+      "target": "900 kΩ, 0603, 1% (TUSB320 VBUS_DET)",
+      "designators": [
+        "R34"
+      ],
+      "instances": 1,
+      "code": "C55585693",
+      "mpn": "RI0603L9003FT",
+      "classification": "Extended",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C55585693",
+      "qualification": "First selection for a row with no catalogue part. The value is fixed by TI: the TUSB320 datasheet states VBUS_DET must be connected through a 900 kΩ resistor to VBUS, both to protect the pin from high VBUS and because the resistor divides with an internal resistance (so a 1 MΩ part would drop the pin voltage about 9% and shift the detection threshold). TI forum guidance for the same question was to keep 900 kΩ at ±1%, which this part meets. It is the only in-stock 0603 900 kΩ in the catalogue: the UNI-ROYAL 0603WAF9003T5E and FOJAN FRC0603F9003TS 0603 parts are both stock 0 with a 5,000 minimum, and all remaining hits are 0805, 1206 or through-hole."
     }
   ],
+  "candidates": [],
   "review": [
     {
-      "parts": "Ordinary resistors: pull-ups/down, series/gate resistors, line-input divider",
-      "decision": "Use Basic 1% parts",
-      "reason": "5% is usually sufficient for digital pull-ups, but Basic 1% options already exist. No saving is demonstrated by loosening tolerance; keep 1% to consolidate."
+      "parts": "Extended 10 kΩ/1 kΩ/4.7 kΩ/100 kΩ/220 Ω rows (33 instances)",
+      "decision": "Applied — Basic UNI-ROYAL 1% 0603",
+      "reason": "Ordinary 1% roles do not need branded precision parts, and four of the replaced Extended codes were out of stock at JLCPCB and LCSC. One KOA ±25 ppm/°C row moved to ±100 ppm/°C, which these roles tolerate."
+    },
+    {
+      "parts": "Unassigned ordinary resistors R3–R24, R33, R35, R2, R29, R28, R42, R36, R37, R1, R26 (21+2+2+2+1+1 = 29 instances)",
+      "decision": "Applied — Basic UNI-ROYAL 1% 0603, as first selections",
+      "reason": "These rows had no catalogue part selected, so JLCPCB would not have populated them at all. 5% would usually do for digital pull-ups, but the Basic 1% options are equally cheap and consolidate the BOM. Every one of these roles is an ordinary series, pull-up or pull-down: the 0.1% OVLO and input-sense dividers, the eFuse current-limit and CC resistors, and the two high-power MIDI loop resistors are excluded and unchanged."
     },
     {
       "parts": "R30/R31 OVLO; R38/R39 input-voltage sense",
-      "decision": "Keep 0.1%",
-      "reason": "Existing trip/acceptance calculations depend on divider accuracy. 1% OVLO resistors raise the computed worst-case trip to about 5.47 V, leaving little margin below 5.5 V; ADC thresholds would also need recalculation/calibration."
+      "decision": "Applied — Yageo RT0603BRD 0.1% (still Extended)",
+      "reason": "Kept at 0.1%. A control query confirms the Basic catalogue contains no 0.1% resistor of any value, so these cannot become Basic and each distinct value carries a feeder fee. All four divider values were taken from one ±25 ppm/°C thin-film series so the divider ratios track in temperature, which the trip and ADC calculations depend on."
     },
     {
       "parts": "R40/R41 Seed-rail presence sense",
-      "decision": "1% is possible conditionally",
-      "reason": "Only rail-present detection is required; a 1% resistor pair gives about ±1% divider gain error. Relax only with suitably wide firmware thresholds. Not included in proposed replacements yet."
+      "decision": "Applied — kept 0.1%, sharing R39’s part",
+      "reason": "Relaxing to a Basic 1% part would have saved no feeder fee, because R39 still requires the 0.1% type, and it would have split a BOM group and broken the matched divider pair. All three 100 kΩ instances now share one part and one feeder fee."
     },
     {
       "parts": "R32 eFuse current limit; R34 900 kΩ CC detection",
-      "decision": "Keep 1% and specified values",
-      "reason": "No need for expensive precision brands, but retain the current-limit/source-budget calculations and manufacturer CC recommendation. Exact Basic choices still unassigned."
+      "decision": "Applied — UNI-ROYAL 1.40 kΩ and 900 kΩ (Extended)",
+      "reason": "No Basic part exists for either value, and both values were retained rather than rounded to a nearby Basic value: 1.40 kΩ sets the documented ILM budget, and 900 kΩ is a TUSB320 datasheet requirement for VBUS_DET."
     },
     {
       "parts": "R47 220 Ω / R49 33 Ω MIDI loop resistors",
       "decision": "Keep 1% and ≥0.25 W / ≥0.5 W",
-      "reason": "Signal-current corner and contact-short dissipation matter. A common Basic 0603/0.1 W resistor is not an adequate replacement. R50 is already Basic."
+      "reason": "Signal-current corner and contact-short dissipation matter. A common Basic 0603/0.1 W resistor is not an adequate replacement, and no Basic part exists in a 1206 ≥0.25 W 220 Ω or any 2010 size. R50 is already Basic."
     },
     {
-      "parts": "C28/C30/C55/C58/C63–C70 µF ceramics",
-      "decision": "Basic X5R candidates listed",
-      "reason": "X7R is not universally required. X5R has a lower upper temperature rating; compare effective C under actual bias/tolerance/temperature. Keep the stated LDO/MCU minima and pump reservoir relationship. Input coupling permits X5R per PAM datasheet."
+      "parts": "C28/C30/C63–C70 µF ceramics (11 instances)",
+      "decision": "Applied — Basic Samsung X5R",
+      "reason": "X7R was not universally required. X5R has a lower upper temperature rating and more DC-bias loss; the user accepted this after review. Input coupling is permitted X5R by the PAM8908 datasheet."
     },
     {
-      "parts": "100 nF bypass / pot filter",
-      "decision": "Basic X7R candidate available",
-      "reason": "No dielectric downgrade needed. A 50 V rated part can cover existing 10/25 V requirements if size and capacitance qualify."
+      "parts": "C58 2.2 µF 10 V (U4 output)",
+      "decision": "Applied — Basic C23630, as a first selection rather than a substitution",
+      "reason": "The row had no catalogue part, so JLCPCB would not have populated the LDO output capacitor at all. X5R 16 V exceeds the 10 V requirement and holds well over the 1 µF effective minimum at 3.3 V bias. It is the only Basic 2.2 µF in 0603 and the same part already used on C67–C70, so it adds no new part type."
+    },
+    {
+      "parts": "C55 1 µF 10 V",
+      "decision": "Applied — Basic C15849 (first selection)",
+      "reason": "Row had no catalogue part. The 50 V Basic X5R part covers this 10 V requirement and is already used on C30/C63–C66, so it adds no new part type."
+    },
+    {
+      "parts": "C71/C72 100 nF 25 V",
+      "decision": "Applied — Basic X7R 50 V",
+      "reason": "Same X7R dielectric and 0603 land pattern with a higher voltage rating, so no dielectric trade-off was taken."
+    },
+    {
+      "parts": "Unassigned 100 nF bypass / pot filter rows (34 instances)",
+      "decision": "Applied — Basic X7R 50 V (C14663)",
+      "reason": "First selection for rows with no catalogue part. The only Basic 100 nF part in 0603 is X7R 50 V, which covers the existing 10 V and 25 V requirements with the same dielectric and the same land pattern, and it is already used on C71/C72, so it adds no new part type."
     },
     {
       "parts": "C56 eFuse ramp; C60/C61 ADC filters",
-      "decision": "Choose by role, not a shared dielectric rule",
-      "reason": "Keep ramp capacitor 10 nF/5% with stable effective C; ADC filtering is less tolerance-sensitive. Exact Basic codes remain unassigned."
+      "decision": "Applied — Basic C57112 (X7R 50 V, ±10%)",
+      "reason": "No Basic 5% 10 nF 0603 part exists — all three Basic 10 nF options in 0603 are ±10% — so the tolerance is relaxed. This is accepted because the dVdt capacitor only sets ramp time: ±10% moves it from about 25 ms to 22.5–27.5 ms and scales the inrush proportionally, with no effect on any protection threshold. C56 can be hand-swapped if bring-up shows a problem, and C60/C61 share the same Basic part, so the three instances add no feeder fee."
     },
     {
       "parts": "C62 220 pF input RF filter",
-      "decision": "Keep C0G for this pass",
-      "reason": "Basic C1603 is 220 pF X7R, not the same dielectric. It may work as an RF filter but is not qualified for the analogue distortion requirement; do not silently treat it as equivalent."
+      "decision": "Keep C0G",
+      "reason": "The three Basic 220 pF parts are all X7R, not C0G, so none is a dielectric-equivalent drop-in. It may work as an RF filter but is not qualified for the analogue distortion requirement; do not silently treat it as equivalent."
     },
     {
-      "parts": "C53 USB shield capacitor",
-      "decision": "Keep 1 nF / 1 kV",
-      "reason": "Ordinary 50 V Basic capacitors do not meet the selected transient rating. Changing the shield strategy is a separate design decision."
+      "parts": "C53 shield capacitor",
+      "decision": "Applied — Basic 1 nF / 2 kV 1206",
+      "reason": "The earlier note that the Basic option was only 50 V was wrong: C9196 is a 1 nF X7R ±10% 1206 part rated 2 kV, so the transient rating is raised. Same land pattern."
     },
     {
       "parts": "C73 470 µF bulk",
-      "decision": "Vendor may change; retain electrical/mechanical requirements",
-      "reason": "No verified Basic replacement identified. Match voltage, ripple, ESR and package; do not remove bulk merely for classification."
+      "decision": "Keep Extended",
+      "reason": "The JLCPCB catalogue contains no Basic electrolytic capacitor of any value or size. Match voltage, ripple, ESR and package; do not remove bulk merely for classification."
     },
     {
       "parts": "D50 status LED",
-      "decision": "Basic C2286 candidate",
-      "reason": "Exact optical brand is not essential; check polarity and indication at the actual resistor/current."
+      "decision": "Applied — Basic KT-0603R",
+      "reason": "Optical brand is not critical here. The existing symbol has pad 1 as anode and pad 2 as cathode and the Basic part has the same order on the same land pattern, so no rotation change was needed."
     },
     {
       "parts": "D46–D49, D51, D54–D57 protection devices",
-      "decision": "Keep selected protections for now",
-      "reason": "No verified Basic equivalent identified. Preserve standoff/clamp/leakage/capacitance and bidirectionality. ST USBLC6 C7519 is also Extended, so that vendor change alone provides no Basic saving."
+      "decision": "Keep Extended",
+      "reason": "No Basic equivalent exists. The catalogue has no Basic SOD-523 or SOD-323 parts at all, so D47/D48 and D51/D54–D57 cannot be substituted. Preserve standoff/clamp/leakage/capacitance and bidirectionality. ST USBLC6 C7519 is also Extended, so that vendor change alone provides no Basic saving."
+    },
+    {
+      "parts": "J1 USB-C; J2/J3 headers",
+      "decision": "Keep Extended",
+      "reason": "The catalogue contains no Basic part in any connector family — no USB, Type-C, header or wire-to-board family. Note that J2/J3 are 2.5 mm XH wire-to-board connectors despite their '2.54mm-…-WZ' BOM comments, so do not search for them as 2.54 mm pin headers."
+    },
+    {
+      "parts": "LED1–LED26 (WS2812B-2020)",
+      "decision": "Keep Extended",
+      "reason": "Addressable-LED package, current and timing constrain substitution, and no Basic addressable or 2020 LED exists. These remain JLC-populated."
     },
     {
       "parts": "U1, U2, U3, U4, U6, U7, U8",
       "decision": "Keep selected ICs Extended",
-      "reason": "No verified Basic functional/pin equivalent identified. AHCT cannot be casually replaced with HC; generic LDO/eFuse/CC or optocoupler substitutions require block-level voltage/startup/stability/threshold/timing review. Keep accepted PAM8908 and G0 choices."
+      "reason": "No verified Basic functional/pin equivalent exists; the catalogue has no Basic STM32, LQFP-64, QFN-10/16, X2QFN, SOT-23-5/6, 74LVC1G125, TLV704, TUSB320 or PAM8908. AHCT cannot be casually replaced with HC; generic LDO/eFuse/CC or optocoupler substitutions require block-level voltage/startup/stability/threshold/timing review."
     },
     {
-      "parts": "LED1–LED26; J1–J3",
-      "decision": "Keep for this pass",
-      "reason": "Addressable-LED package/current/timing and connector mating/pin maps constrain substitution. No verified Basic equivalents identified. These remain JLC-populated. The PJ-320A 3.5 mm jack is fixed in the schematic but owner-installed, so it carries no assembly charge."
+      "parts": "U4 panel 3.3 V LDO",
+      "decision": "Applied — TI TLV70433DBVRM3 (still Extended)",
+      "reason": "The selected part was effectively unobtainable at JLCPCB (stock 2, 105-piece minimum purchase, negative pre-order figure). The replacement is TI's own newer-chip revision of the same TLV704 3.3 V/150 mA SOT-23-5 regulator, so package, pinout, temperature grade and protection are unchanged and no PCB change follows. Because it is still Extended it saves no feeder fee: this was a stock fix, not a Basic substitution. Third-party clones were rejected as +85 °C parts with no overcurrent protection listed and unverified pinouts."
+    },
+    {
+      "parts": "PJ-320A 3.5 mm jack (CN1–CN5)",
+      "decision": "Owner-installed",
+      "reason": "Fixed in the schematic but excluded from JLCPCB placement, so it carries no assembly charge."
+    },
+    {
+      "parts": "R1 supplier-footprint attribute",
+      "decision": "No PCB action — the actual footprint is R0603",
+      "reason": "R1's stored 'Supplier Footprint' attribute reads 0805, while the library footprint and the exported BOM both read R0603, and every other part checked has an attribute that matches its footprint. The 0603 Basic part C23138 is therefore the right land pattern and no board change follows; the stale attribute is cosmetic and can be tidied in a later schematic pass."
+    },
+    {
+      "parts": "R34 VBUS_DET series resistor value",
+      "decision": "Keep 900 kΩ — 1 MΩ rejected",
+      "reason": "The TUSB320 datasheet states that VBUS_DET must be connected through a 900 kΩ resistor to VBUS, and the value is doing two jobs: protecting the pin from high VBUS and dividing with an internal resistance. Substituting the readily available Basic 1 MΩ would drop the pin voltage about 9% and shift the VBUS detection threshold on the pin that confirms a valid attach, so the Basic saving was declined. TI answers the equivalent question on its forum by advising that the datasheet value be kept at ±1%."
     }
   ],
   "sources": [
