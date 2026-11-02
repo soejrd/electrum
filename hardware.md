@@ -13,11 +13,14 @@ Current design: **Daisy Seed Rev5 + STM32G0B1RCT6**, on a custom carrier being d
 
 Follow the six-task execution plan: finish/check the schematic first, then build/check the PCB. Each requested task includes its own inspection and checks.
 
+PCB placement is owner-led. Agents provide documentation, answers and review; edit PCB placement/routing only when explicitly requested.
+
 ## Start here
 
 | Task | Read |
 | --- | --- |
 | Draw/review the schematic or hand work to agents | [Schematic plan](docs/hardware/schematic-plan.md) |
+| Place components manually by designator | [PCB placement guide](docs/hardware/pcb-placement.md) |
 | Place parts and count support components | [Schematic BOM](docs/hardware/bom.md) |
 | Find a circuit or pin assignment | Topic table below |
 | Understand the schematic/PCB task boundary | [EasyEDA workflow](docs/easyeda.md) |

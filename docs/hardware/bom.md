@@ -30,6 +30,8 @@ Audited the [current schematic BOM](tasks/schematic/evidence/04_MD-01_bom.csv), 
 
 Refresh with [audit_jlc_bom.py](../../scripts/hardware/audit_jlc_bom.py); the full command and dated evidence links are in the audit. Check the final JLCPCB assembly quote before ordering. The BOM export is regenerated from the schematic rather than hand-edited; the task-4 netlist export stays as that task's connectivity record, and connectivity was verified unchanged by the substitution.
 
+Manual placement: [which part goes next to which IC/pin](pcb-placement.md). This BOM lists values; the placement guide owns physical placement instructions.
+
 ## Main parts and modules
 
 | Qty | Part | Package / identifier |

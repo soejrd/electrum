@@ -41,7 +41,7 @@ All audio jacks are the same part so one mechanical outline covers every panel o
 | CN2 | J5 + J6 | `AUDIO_OUT_L` | `AUDIO_OUT_R` | GND |
 | CN3 | J7 | `HEADPHONE_L` | `HEADPHONE_R` | GND |
 
-The line input is mono, so its ring goes to ground: a TS plug shorts tip to sleeve, and grounding the ring also keeps it from floating with no plug inserted. CN2 uses a stereo socket for the two mono line outputs, tip left and ring right. Headphone sleeve carries the amplifier SGND return; the outputs remain stereo TRS. The switch contacts are unused and carry No-Connect flags.
+The line input is mono, so its ring goes to ground: a TS plug shorts the ring contact to sleeve, and grounding the ring also keeps it from floating with no plug inserted. CN2 uses a stereo socket for the two mono line outputs, tip left and ring right. Headphone sleeve carries the amplifier SGND return; the outputs remain stereo TRS. The switch contacts are unused and carry No-Connect flags.
 
 **Pad assignment must be confirmed on the physical parts before the PCB is ordered.** The contacts follow the manufacturer drawing, which does not label tip/ring/sleeve textually, and pin 2 is ring while pin 3 is the switch. Continuity-check a 3.5 mm plug — tip to pad 4, ring to pad 2, sleeve to pad 5 — on the first jack of the build; a transposed 2/3 would put one channel on the dead switch contact.
 
