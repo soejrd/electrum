@@ -4,15 +4,15 @@ Task 3 is one block of work, split into preparation plus six verifiable edit bat
 
 ## Run order
 
-| Call | Work | Dependency |
-| --- | --- | --- |
-| [3.0](03/00-prepare.md) | Freeze exact current→target edit list; no writes | Task 1; saved source available |
-| [3A](03/A-mcu-support.md) | MCU supply/reset/debug support | Ready 3.0 rows |
-| [3B](03/B-gpio-links.md) | MCU signal links | 3A |
-| [3C](03/C-matrix.md) | Matrix re-points | 3B |
-| [3D](03/D-encoders-pot.md) | Encoder B nets, filter removal and pot RC | 3B |
-| [3E](03/E-oled.md) | OLED supply/I²C | 3B |
-| [3F](03/F-leds.md) | TI buffer, MCU data and LED bulk | 3B |
+| Call | Work | Dependency | Status |
+| --- | --- | --- | --- |
+| [3.0](03/00-prepare.md) | Freeze exact current→target edit list; no writes | Task 1; saved source available | PASS (2 Nov 2026) |
+| [3A](03/A-mcu-support.md) | MCU supply/reset/debug support | Ready 3.0 rows | PASS (2 Nov 2026) |
+| [3B](03/B-gpio-links.md) | MCU signal links | 3A | NOT STARTED |
+| [3C](03/C-matrix.md) | Matrix re-points | 3B | NOT STARTED |
+| [3D](03/D-encoders-pot.md) | Encoder B nets, filter removal and pot RC | 3B | NOT STARTED |
+| [3E](03/E-oled.md) | OLED supply/I²C | 3B | NOT STARTED |
+| [3F](03/F-leds.md) | TI buffer, MCU data and LED bulk | 3B | NOT STARTED |
 
 C–F may be done in order without separate conversations when task 3 is requested in full. If the user requests a specific batch, execute only that batch and stop. No repeated whole-task inventory or new design research.
 
@@ -42,7 +42,7 @@ Reopened P1 `cf41a4c7d7486dde`, 257 components. These are prior observations; re
 
 ## Result
 
-Status: BLOCKED — prior editor disconnects, 1 November 2026; documentation split 2 November, no new editor calls.
-Saved revision/evidence: 257-component sheet reread intact after restart; checkpoint `y959vnty1aguwsno`. Operations `mutation:9dbd9412` and `mutation:bd930e8b` disconnected; reported unchanged sheet, individual operation completion unconfirmed.
-Changed/checked: no recorded task-3 schematic edits; batch files are NOT STARTED. Preserve the newer count correction above.
-Open: offline 3.0 preparation may proceed from saved source; healthy integration and settled outcomes are required before live calls/edits. Changing this plan does not resolve the tooling blocker.
+Status: 3.0 + 3A PASS — 2 November 2026; 3B–3F NOT STARTED
+Saved revision/evidence: `P1` `cf41a4c7d7486dde` saved with `save_doc`; read-back 264 components (257+7). Frozen [03-targets.csv](evidence/03-targets.csv), 208 rows.
+Changed/checked: 3A added G0 bypass/bulk, the NRST RC and debug labels; supply, reference and preserved power-management pins verified against the target list.
+Open: `extract_circuit` ignores `value` (parts take their device's value) and rejects in-place device replacement (pin mismatch) — remove-then-add works. The native-wire path is still unproven for 3B–3F re-points and renames.

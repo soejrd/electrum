@@ -1,0 +1,218 @@
+# source: MD-01 project bf80d8e4..., sheet Schematic1/P1 cf41a4c7d7486dde, 257 components
+# source read: live get_schematic (MCP) 2026-11-02 ~11:40+01:00; component/wire-group reads only, no editor writes
+# note: older saved netlists (A1, 01_*, 02_*) predate the MATRIX_ROWn rename, the C81598 diode device and the 5V_MAIN/3V3_PANEL renames; all rows below derive from the live read
+# note: connectivity is net-label based; same-named island labels merge. Net renames must cover every island of the net.
+# note: exact wire primitive/junction ids are not exposed by dedicated reads; native-wire re-points require the documented API lookup and a working checkpoint path at batch time (contract #4)
+# decision D1 (DECIDED 2026-11-02): adopt pin-map names MATRIX_COL1..MATRIX_COL9. The nine column renames run in 3B before the MCU column stubs exist, which also merges SW32's alias by name. Pilot one column net first; if the rename path proves unworkable, stop and revise the plan rather than fall back silently.
+# 3A applied 2026-11-02 (mutation:706477af, a5da4ff8, f70a4002, 649bb791, ef6e0e62); read-back 264 components = 257+7.
+# tooling: extract_circuit IGNORES the value field - a new part takes its device's value, so add_components must name a device whose value is the required one (see 3A rows for the devices actually used).
+# tooling: extract_circuit rejects in-place device replacement (unsafe replacement: pin mismatch). Remove the part first, then add the same designator with the new device (applies to 3F-01 U1).
+batch,operation,target_id,designator,pin,current_net,target_net,value_or_part,expected_check,state
+3A,add,3A-01,C27,1,,3V3_PANEL,100nF 0603 X7R >=10V @035e6ff02f374c0e9e78a0e542711bab,VDD bypass; read back C27.1=3V3_PANEL,READY
+3A,add,3A-02,C27,2,,GND,100nF 0603 X7R >=10V @035e6ff02f374c0e9e78a0e542711bab,read back C27.2=GND,READY
+3A,add,3A-03,C28,1,,3V3_PANEL,4.7uF C0603 X7R 10V @4f47e8d251c649ee908f7282a8cf670d,VDD bulk; read back C28.1=3V3_PANEL,READY
+3A,add,3A-04,C28,2,,GND,4.7uF C0603 X7R 10V @4f47e8d251c649ee908f7282a8cf670d,read back C28.2=GND,READY
+3A,add,3A-05,C29,1,,3V3_PANEL,100nF 0603 X7R >=10V @035e6ff02f374c0e9e78a0e542711bab,VREF+ bypass; read back C29.1=3V3_PANEL,READY
+3A,add,3A-06,C29,2,,GND,100nF 0603 X7R >=10V @035e6ff02f374c0e9e78a0e542711bab,read back C29.2=GND,READY
+3A,add,3A-07,C30,1,,3V3_PANEL,1uF C0603 X7R 10V @f799ba6cca454bf583b6ced5b3361d05,VREF+ reservoir; read back C30.1=3V3_PANEL,READY
+3A,add,3A-08,C30,2,,GND,1uF C0603 X7R 10V @f799ba6cca454bf583b6ced5b3361d05,read back C30.2=GND,READY
+3A,add,3A-09,C31,1,,3V3_PANEL,100nF 0603 X7R >=10V @035e6ff02f374c0e9e78a0e542711bab,VBAT bypass; read back C31.1=3V3_PANEL,READY
+3A,add,3A-10,C31,2,,GND,100nF 0603 X7R >=10V @035e6ff02f374c0e9e78a0e542711bab,read back C31.2=GND,READY
+3A,add,3A-11,C32,1,,NRST,100nF 0603 X7R >=10V @035e6ff02f374c0e9e78a0e542711bab,reset cap; read back C32.1=NRST,READY
+3A,add,3A-12,C32,2,,GND,100nF 0603 X7R >=10V @035e6ff02f374c0e9e78a0e542711bab,read back C32.2=GND,READY
+3A,add,3A-13,R19,1,,3V3_PANEL,10kOhm R0603 1% 100mW @37d3a2df709e430798d37c76a1425062,reset pull-up; read back R19.1=3V3_PANEL,READY
+3A,add,3A-14,R19,2,,NRST,10kOhm R0603 1% 100mW @37d3a2df709e430798d37c76a1425062,read back R19.2=NRST,READY
+3A,connect,3A-15,U3,6,,3V3_PANEL,,VBAT pad6; read back U3.6=3V3_PANEL,READY
+3A,connect,3A-16,U3,7,,3V3_PANEL,,VREF+ pad7; read back U3.7=3V3_PANEL,READY
+3A,connect,3A-17,U3,8,,3V3_PANEL,,VDD/VDDA pad8; read back U3.8=3V3_PANEL,READY
+3A,connect,3A-18,U3,9,,GND,,VSS/VSSA pad9; read back U3.9=GND,READY
+3A,connect,3A-19,U3,12,,NRST,,PF2/NRST pad12; read back U3.12=NRST,READY
+3A,connect,3A-20,U3,45,,SWDIO,,PA13 SWDIO terminal label; read back U3.45=SWDIO,READY
+3A,connect,3A-21,U3,46,,SWCLK_BOOT0,,PA14 SWCLK/BOOT0 terminal label; read back U3.46=SWCLK_BOOT0,READY
+3A,verify,3A-22,U5,38,3V3_SEED,3V3_SEED,,Seed 3V3_D / UART pull-up rail unchanged,READY
+3A,verify,3A-23,U5,40,GND,GND,,Seed DGND unchanged,READY
+3A,verify,3A-24,U5,20,GND,GND,,Seed AGND unchanged,READY
+3A,note,3A-25,U5,21,,NC,,3V3_A output not driven (pin-clock-plan); leave NC,NOTE
+3A,note,3A-26,U5,39,,NC,,VIN not driven; power via micro-USB pigtail (power-connections),NOTE
+3A,note,3A-27,U5,,,,,Seed flat-module symbol retained; A2 verified 40/40 pins (electrically correct),NOTE
+3A,note,3A-28,U3,,,,,SWD/GND/3V3 test-pad footprints are BOM mechanical items deferred to task 5; 3A adds net labels only,NOTE
+3A,note,3A-29,,,,,,"expected count delta +7 components (C27-C32, R19)",NOTE
+3B,add,3B-01,R20,1,,3V3_SEED,4.7k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,UART TX pull-up to Seed 3.3V (pin38); read back R20.1=3V3_SEED,READY
+3B,add,3B-02,R20,2,,PANEL_MAIN_TX,4.7k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,read back R20.2=PANEL_MAIN_TX,READY
+3B,connect,3B-03,U3,19,,PANEL_MAIN_TX,,PA2 TX; NEW net; read back U3.19=PANEL_MAIN_TX,READY
+3B,connect,3B-04,U3,20,,PANEL_MAIN_RX,,PA3 RX; NEW net; read back U3.20=PANEL_MAIN_RX,READY
+3B,connect,3B-05,U5,15,,PANEL_MAIN_TX,,Seed D14/PB7 RX (physical 15); crossed link,READY
+3B,connect,3B-06,U5,14,,PANEL_MAIN_RX,,Seed D13/PB6 TX (physical 14); crossed link,READY
+3B,connect,3B-07,U3,36,,MCU_LED,,PA8/TIM1_CH1 to buffer input net (pin-map name LED_PWM; see NOTE 3F-09),READY
+3B,connect,3B-08,U3,17,,VOLUME,,PA0/ADC1_IN0 pot endpoint; NEW net; read back U3.17=VOLUME,READY
+3B,connect,3B-09,U3,60,,OLED_SCL,,PB6 I2C1_SCL endpoint; NEW net,READY
+3B,connect,3B-10,U3,61,,OLED_SDA,,PB7 I2C1_SDA endpoint; NEW net,READY
+3B,connect,3B-11,U3,13,,MATRIX_ROW1,,PC0 row1; read back U3.13=MATRIX_ROW1,READY
+3B,connect,3B-12,U3,16,,MATRIX_ROW2,,PC3 row2,READY
+3B,connect,3B-13,U3,25,,MATRIX_ROW3,,PC4 row3,READY
+3B,connect,3B-14,U3,26,,MATRIX_ROW4,,PC5 row4,READY
+3B,connect,3B-15,U3,49,,MATRIX_ROW5,,PC9 row5,READY
+3B,rename,3B-r1,,,COL1,MATRIX_COL1,,rename every island label of column 1 before its MCU stub exists; no COL1 label remains; SW32.4 alias MATRIX_COL1 merges into this net; PILOT this mechanism before r2-r9,READY
+3B,rename,3B-r2,,,COL2,MATRIX_COL2,,rename every island label of column 2; no COL2 label remains,READY
+3B,rename,3B-r3,,,COL3,MATRIX_COL3,,rename every island label of column 3; no COL3 label remains,READY
+3B,rename,3B-r4,,,COL4,MATRIX_COL4,,rename every island label of column 4; no COL4 label remains,READY
+3B,rename,3B-r5,,,COL5,MATRIX_COL5,,rename every island label of column 5; no COL5 label remains,READY
+3B,rename,3B-r6,,,COL6,MATRIX_COL6,,rename every island label of column 6; no COL6 label remains,READY
+3B,rename,3B-r7,,,COL7,MATRIX_COL7,,rename every island label of column 7; no COL7 label remains,READY
+3B,rename,3B-r8,,,COL8,MATRIX_COL8,,rename every island label of column 8; no COL8 label remains,READY
+3B,rename,3B-r9,,,COL9,MATRIX_COL9,,rename every island label of column 9; no COL9 label remains,READY
+3B,connect,3B-16,U3,50,,MATRIX_COL1,,column 1 input; read back U3.50=MATRIX_COL1,READY
+3B,connect,3B-17,U3,51,,MATRIX_COL2,,column 2 input; read back U3.51=MATRIX_COL2,READY
+3B,connect,3B-18,U3,52,,MATRIX_COL3,,column 3 input; read back U3.52=MATRIX_COL3,READY
+3B,connect,3B-19,U3,53,,MATRIX_COL4,,column 4 input; read back U3.53=MATRIX_COL4,READY
+3B,connect,3B-20,U3,54,,MATRIX_COL5,,column 5 input; read back U3.54=MATRIX_COL5,READY
+3B,connect,3B-21,U3,55,,MATRIX_COL6,,column 6 input; read back U3.55=MATRIX_COL6,READY
+3B,connect,3B-22,U3,56,,MATRIX_COL7,,column 7 input; read back U3.56=MATRIX_COL7,READY
+3B,connect,3B-23,U3,40,,MATRIX_COL8,,column 8 input; read back U3.40=MATRIX_COL8,READY
+3B,connect,3B-24,U3,41,,MATRIX_COL9,,column 9 input; read back U3.41=MATRIX_COL9,READY
+3B,connect,3B-25,U3,14,ENC1_A,ENC1_A,,encoder rotation input; read back U3.14=ENC1_A (B name finalised by 3D rename),READY
+3B,connect,3B-26,U3,15,ENC1_C,ENC1_C,,encoder rotation input; read back U3.15=ENC1_C (B name finalised by 3D rename),READY
+3B,connect,3B-27,U3,22,ENC2_A,ENC2_A,,encoder rotation input; read back U3.22=ENC2_A (B name finalised by 3D rename),READY
+3B,connect,3B-28,U3,23,ENC2_C,ENC2_C,,encoder rotation input; read back U3.23=ENC2_C (B name finalised by 3D rename),READY
+3B,connect,3B-29,U3,24,ENC3_A,ENC3_A,,encoder rotation input; read back U3.24=ENC3_A (B name finalised by 3D rename),READY
+3B,connect,3B-30,U3,37,ENC3_C,ENC3_C,,encoder rotation input; read back U3.37=ENC3_C (B name finalised by 3D rename),READY
+3B,connect,3B-31,U3,42,ENC4_A,ENC4_A,,encoder rotation input; read back U3.42=ENC4_A (B name finalised by 3D rename),READY
+3B,connect,3B-32,U3,43,ENC4_C,ENC4_C,,encoder rotation input; read back U3.43=ENC4_C (B name finalised by 3D rename),READY
+3B,connect,3B-33,U3,44,ENC5_A,ENC5_A,,encoder rotation input; read back U3.44=ENC5_A (B name finalised by 3D rename),READY
+3B,connect,3B-34,U3,47,ENC5_C,ENC5_C,,encoder rotation input; read back U3.47=ENC5_C (B name finalised by 3D rename),READY
+3B,connect,3B-35,U3,27,ENC6_A,ENC6_A,,encoder rotation input; read back U3.27=ENC6_A (B name finalised by 3D rename),READY
+3B,connect,3B-36,U3,28,ENC6_C,ENC6_C,,encoder rotation input; read back U3.28=ENC6_C (B name finalised by 3D rename),READY
+3B,connect,3B-37,U3,29,ENC7_A,ENC7_A,,encoder rotation input; read back U3.29=ENC7_A (B name finalised by 3D rename),READY
+3B,connect,3B-38,U3,57,ENC7_C,ENC7_C,,encoder rotation input; read back U3.57=ENC7_C (B name finalised by 3D rename),READY
+3B,connect,3B-39,U3,58,ENC8_A,ENC8_A,,encoder rotation input; read back U3.58=ENC8_A (B name finalised by 3D rename),READY
+3B,connect,3B-40,U3,59,ENC8_C,ENC8_C,,encoder rotation input; read back U3.59=ENC8_C (B name finalised by 3D rename),READY
+3B,connect,3B-41,U3,38,ENC9_A,ENC9_A,,encoder rotation input; read back U3.38=ENC9_A (B name finalised by 3D rename),READY
+3B,connect,3B-42,U3,39,ENC9_C,ENC9_C,,encoder rotation input; read back U3.39=ENC9_C (B name finalised by 3D rename),READY
+3B,connect,3B-43,U3,48,,ENC9_SW_D,,PC8 direct encoder-9 push; read back U3.48=ENC9_SW_D (pin-map name ENC9_PUSH; see 3D-14),READY
+3B,note,3B-44,U3,10,EFUSE_FLT,EFUSE_FLT,,preserved eFuse fault link (pin-map name MAIN_FAULT_N; naming deviation),NOTE
+3B,note,3B-45,U3,32,G0_PB12_EFUSE_EN,G0_PB12_EFUSE_EN,,preserved eFuse enable link (pin-map name MAIN_ENABLE; naming deviation),NOTE
+3B,verify,3B-46,U3,11,CC_INT_N,CC_INT_N,,preserved CC interrupt,READY
+3B,verify,3B-47,U3,30,CC_SCL,CC_SCL,,preserved CC I2C SCL,READY
+3B,verify,3B-48,U3,31,CC_SDA,CC_SDA,,preserved CC I2C SDA,READY
+3B,verify,3B-49,U3,18,VBUS_SENSE,VBUS_SENSE,,preserved VBUS sense,READY
+3B,verify,3B-50,U3,21,SEED3V3_SENSE,SEED3V3_SENSE,,preserved Seed 3.3V sense,READY
+3B,verify,3B-51,U3,33,POWER_RED,POWER_RED,,preserved source-status LED,READY
+3B,note,3B-52,U3,"1-5,34,35,63",,NC,,"PC11-PC15, PB14/PB15 unallocated (pin-clock-plan)",NOTE
+3B,note,3B-53,,,,,,expected count delta +1 component (R20),NOTE
+3C,repoint,3C-01,SW33,4,MATRIX_COL6,MATRIX_COL2,,re-point the pin's existing stub/net label from MATRIX_COL6 to MATRIX_COL2; read back SW33.4=MATRIX_COL2; destination column keeps its other members,READY
+3C,repoint,3C-02,SW34,4,MATRIX_COL7,MATRIX_COL3,,re-point the pin's existing stub/net label from MATRIX_COL7 to MATRIX_COL3; read back SW34.4=MATRIX_COL3; destination column keeps its other members,READY
+3C,repoint,3C-03,SW35,4,MATRIX_COL8,MATRIX_COL4,,re-point the pin's existing stub/net label from MATRIX_COL8 to MATRIX_COL4; read back SW35.4=MATRIX_COL4; destination column keeps its other members,READY
+3C,repoint,3C-04,SW36,4,MATRIX_COL9,MATRIX_COL5,,re-point the pin's existing stub/net label from MATRIX_COL9 to MATRIX_COL5; read back SW36.4=MATRIX_COL5; destination column keeps its other members,READY
+3C,repoint,3C-05,ENC01,D,MATRIX_COL1,MATRIX_COL9,,re-point the pin's existing stub/net label from MATRIX_COL1 to MATRIX_COL9; read back ENC01.D=MATRIX_COL9; destination column keeps its other members,READY
+3C,repoint,3C-06,ENC02,D,MATRIX_COL2,MATRIX_COL1,,re-point the pin's existing stub/net label from MATRIX_COL2 to MATRIX_COL1; read back ENC02.D=MATRIX_COL1; destination column keeps its other members,READY
+3C,repoint,3C-07,ENC03,D,MATRIX_COL3,MATRIX_COL2,,re-point the pin's existing stub/net label from MATRIX_COL3 to MATRIX_COL2; read back ENC03.D=MATRIX_COL2; destination column keeps its other members,READY
+3C,repoint,3C-08,ENC04,D,MATRIX_COL4,MATRIX_COL3,,re-point the pin's existing stub/net label from MATRIX_COL4 to MATRIX_COL3; read back ENC04.D=MATRIX_COL3; destination column keeps its other members,READY
+3C,repoint,3C-09,ENC05,D,MATRIX_COL1,MATRIX_COL4,,re-point the pin's existing stub/net label from MATRIX_COL1 to MATRIX_COL4; read back ENC05.D=MATRIX_COL4; destination column keeps its other members,READY
+3C,repoint,3C-10,ENC06,D,MATRIX_COL2,MATRIX_COL5,,re-point the pin's existing stub/net label from MATRIX_COL2 to MATRIX_COL5; read back ENC06.D=MATRIX_COL5; destination column keeps its other members,READY
+3C,repoint,3C-11,ENC07,D,MATRIX_COL3,MATRIX_COL6,,re-point the pin's existing stub/net label from MATRIX_COL3 to MATRIX_COL6; read back ENC07.D=MATRIX_COL6; destination column keeps its other members,READY
+3C,repoint,3C-12,ENC08,D,MATRIX_COL4,MATRIX_COL7,,re-point the pin's existing stub/net label from MATRIX_COL4 to MATRIX_COL7; read back ENC08.D=MATRIX_COL7; destination column keeps its other members,READY
+3C,verify,3C-13,SW42,1,MATRIX_COL7,MATRIX_COL7,,cell already at target column/row; read back SW42.1=MATRIX_COL7,READY
+3C,verify,3C-14,SW43,1,MATRIX_COL6,MATRIX_COL6,,cell already at target column/row; read back SW43.1=MATRIX_COL6,READY
+3C,verify,3C-15,SW44,1,MATRIX_COL8,MATRIX_COL8,,cell already at target column/row; read back SW44.1=MATRIX_COL8,READY
+3C,verify,3C-16,SW32,2,$1N111,$1N111,,cell already at target column/row; read back SW32.2=$1N111,READY
+3C,verify,3C-17,SW32,1,MATRIX_ROW4,MATRIX_ROW4,,cell already at target column/row; read back SW32.1=MATRIX_ROW4,READY
+3C,repoint,3C-18,SW32,4,MATRIX_COL1,MATRIX_COL1,,alias merged by rename 3B-r1; verify SW32.4 and the other column-1 members resolve to one net MATRIX_COL1 with no orphan alias,READY
+3C,add,3C-19,R53,1,,3V3_PANEL,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 1 pull-up top; read back R53.1=3V3_PANEL,READY
+3C,add,3C-19b,R53,2,,MATRIX_COL1,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 1 pull-up; read back R53.2=MATRIX_COL1,READY
+3C,add,3C-20,R54,1,,3V3_PANEL,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 2 pull-up top; read back R54.1=3V3_PANEL,READY
+3C,add,3C-20b,R54,2,,MATRIX_COL2,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 2 pull-up; read back R54.2=MATRIX_COL2,READY
+3C,add,3C-21,R55,1,,3V3_PANEL,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 3 pull-up top; read back R55.1=3V3_PANEL,READY
+3C,add,3C-21b,R55,2,,MATRIX_COL3,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 3 pull-up; read back R55.2=MATRIX_COL3,READY
+3C,add,3C-22,R56,1,,3V3_PANEL,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 4 pull-up top; read back R56.1=3V3_PANEL,READY
+3C,add,3C-22b,R56,2,,MATRIX_COL4,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 4 pull-up; read back R56.2=MATRIX_COL4,READY
+3C,add,3C-23,R57,1,,3V3_PANEL,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 5 pull-up top; read back R57.1=3V3_PANEL,READY
+3C,add,3C-23b,R57,2,,MATRIX_COL5,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 5 pull-up; read back R57.2=MATRIX_COL5,READY
+3C,add,3C-24,R58,1,,3V3_PANEL,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 6 pull-up top; read back R58.1=3V3_PANEL,READY
+3C,add,3C-24b,R58,2,,MATRIX_COL6,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 6 pull-up; read back R58.2=MATRIX_COL6,READY
+3C,add,3C-25,R59,1,,3V3_PANEL,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 7 pull-up top; read back R59.1=3V3_PANEL,READY
+3C,add,3C-25b,R59,2,,MATRIX_COL7,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 7 pull-up; read back R59.2=MATRIX_COL7,READY
+3C,add,3C-26,R60,1,,3V3_PANEL,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 8 pull-up top; read back R60.1=3V3_PANEL,READY
+3C,add,3C-26b,R60,2,,MATRIX_COL8,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 8 pull-up; read back R60.2=MATRIX_COL8,READY
+3C,add,3C-27,R61,1,,3V3_PANEL,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 9 pull-up top; read back R61.1=3V3_PANEL,READY
+3C,add,3C-27b,R61,2,,MATRIX_COL9,10k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,column 9 pull-up; read back R61.2=MATRIX_COL9,READY
+3C,note,3C-46,,,,,,9 column pull-ups required by controls.md/bom.md; not named in the 3C batch text (inferred assignment),NOTE
+3C,verify,3C-47,D1,1,MATRIX_ROW1,MATRIX_ROW1,,"diode device already C81598-mapped: pin1=K=cathode on row; verify D1..D44 (A=pin2->switch, K=pin1->row)",READY
+3C,note,3C-48,,,,,,decision D1 (2026-11-02): COL1..COL9 adopt the pin-map names MATRIX_COL1..MATRIX_COL9; the renames run in 3B (3B-r1..r9) rather than here,NOTE
+3C,note,3C-49,,,,,,expected count delta +9 components (R53-R61); no switch/diode removal; 3B renames are count-neutral,NOTE
+3D,remove,3D-01,C34,1,ENC1_C,,10nF 0603,confirm 10nF/0603 and endpoint ENC1_C before removal; after removal read back ENC1_C keeps ENC01.B + pull-up R,READY
+3D,remove,3D-01b,C34,2,GND,,10nF 0603,confirm GND side of C34 before removal; GND net otherwise preserved,READY
+3D,remove,3D-02,C36,1,ENC2_C,,10nF 0603,confirm 10nF/0603 and endpoint ENC2_C before removal; after removal read back ENC2_C keeps ENC02.B + pull-up R,READY
+3D,remove,3D-02b,C36,2,GND,,10nF 0603,confirm GND side of C36 before removal; GND net otherwise preserved,READY
+3D,remove,3D-03,C38,1,ENC3_C,,10nF 0603,confirm 10nF/0603 and endpoint ENC3_C before removal; after removal read back ENC3_C keeps ENC03.B + pull-up R,READY
+3D,remove,3D-03b,C38,2,GND,,10nF 0603,confirm GND side of C38 before removal; GND net otherwise preserved,READY
+3D,remove,3D-04,C40,1,ENC4_C,,10nF 0603,confirm 10nF/0603 and endpoint ENC4_C before removal; after removal read back ENC4_C keeps ENC04.B + pull-up R,READY
+3D,remove,3D-04b,C40,2,GND,,10nF 0603,confirm GND side of C40 before removal; GND net otherwise preserved,READY
+3D,remove,3D-05,C42,1,ENC5_C,,10nF 0603,confirm 10nF/0603 and endpoint ENC5_C before removal; after removal read back ENC5_C keeps ENC05.B + pull-up R,READY
+3D,remove,3D-05b,C42,2,GND,,10nF 0603,confirm GND side of C42 before removal; GND net otherwise preserved,READY
+3D,remove,3D-06,C44,1,ENC6_C,,10nF 0603,confirm 10nF/0603 and endpoint ENC6_C before removal; after removal read back ENC6_C keeps ENC06.B + pull-up R,READY
+3D,remove,3D-06b,C44,2,GND,,10nF 0603,confirm GND side of C44 before removal; GND net otherwise preserved,READY
+3D,remove,3D-07,C46,1,ENC7_C,,10nF 0603,confirm 10nF/0603 and endpoint ENC7_C before removal; after removal read back ENC7_C keeps ENC07.B + pull-up R,READY
+3D,remove,3D-07b,C46,2,GND,,10nF 0603,confirm GND side of C46 before removal; GND net otherwise preserved,READY
+3D,remove,3D-08,C48,1,ENC8_C,,10nF 0603,confirm 10nF/0603 and endpoint ENC8_C before removal; after removal read back ENC8_C keeps ENC08.B + pull-up R,READY
+3D,remove,3D-08b,C48,2,GND,,10nF 0603,confirm GND side of C48 before removal; GND net otherwise preserved,READY
+3D,remove,3D-09,C51,1,ENC9_C,,10nF 0603,confirm 10nF/0603 and endpoint ENC9_C before removal; after removal read back ENC9_C keeps ENC09.B + pull-up R,READY
+3D,remove,3D-09b,C51,2,GND,,10nF 0603,confirm GND side of C51 before removal; GND net otherwise preserved,READY
+3D,remove,3D-10,C35,1,ENC1_A,,10nF 0603,confirm 10nF/0603 and endpoint ENC1_A before removal; after removal read back ENC1_A keeps ENC01.A + pull-up R,READY
+3D,remove,3D-10b,C35,2,GND,,10nF 0603,confirm GND side of C35 before removal; GND net otherwise preserved,READY
+3D,remove,3D-11,C37,1,ENC2_A,,10nF 0603,confirm 10nF/0603 and endpoint ENC2_A before removal; after removal read back ENC2_A keeps ENC02.A + pull-up R,READY
+3D,remove,3D-11b,C37,2,GND,,10nF 0603,confirm GND side of C37 before removal; GND net otherwise preserved,READY
+3D,remove,3D-12,C39,1,ENC3_A,,10nF 0603,confirm 10nF/0603 and endpoint ENC3_A before removal; after removal read back ENC3_A keeps ENC03.A + pull-up R,READY
+3D,remove,3D-12b,C39,2,GND,,10nF 0603,confirm GND side of C39 before removal; GND net otherwise preserved,READY
+3D,remove,3D-13,C41,1,ENC4_A,,10nF 0603,confirm 10nF/0603 and endpoint ENC4_A before removal; after removal read back ENC4_A keeps ENC04.A + pull-up R,READY
+3D,remove,3D-13b,C41,2,GND,,10nF 0603,confirm GND side of C41 before removal; GND net otherwise preserved,READY
+3D,remove,3D-14,C43,1,ENC5_A,,10nF 0603,confirm 10nF/0603 and endpoint ENC5_A before removal; after removal read back ENC5_A keeps ENC05.A + pull-up R,READY
+3D,remove,3D-14b,C43,2,GND,,10nF 0603,confirm GND side of C43 before removal; GND net otherwise preserved,READY
+3D,remove,3D-15,C45,1,ENC6_A,,10nF 0603,confirm 10nF/0603 and endpoint ENC6_A before removal; after removal read back ENC6_A keeps ENC06.A + pull-up R,READY
+3D,remove,3D-15b,C45,2,GND,,10nF 0603,confirm GND side of C45 before removal; GND net otherwise preserved,READY
+3D,remove,3D-16,C47,1,ENC7_A,,10nF 0603,confirm 10nF/0603 and endpoint ENC7_A before removal; after removal read back ENC7_A keeps ENC07.A + pull-up R,READY
+3D,remove,3D-16b,C47,2,GND,,10nF 0603,confirm GND side of C47 before removal; GND net otherwise preserved,READY
+3D,remove,3D-17,C49,1,ENC8_A,,10nF 0603,confirm 10nF/0603 and endpoint ENC8_A before removal; after removal read back ENC8_A keeps ENC08.A + pull-up R,READY
+3D,remove,3D-17b,C49,2,GND,,10nF 0603,confirm GND side of C49 before removal; GND net otherwise preserved,READY
+3D,remove,3D-18,C52,1,ENC9_A,,10nF 0603,confirm 10nF/0603 and endpoint ENC9_A before removal; after removal read back ENC9_A keeps ENC09.A + pull-up R,READY
+3D,remove,3D-18b,C52,2,GND,,10nF 0603,confirm GND side of C52 before removal; GND net otherwise preserved,READY
+3D,rename,3D-19,,,ENC1_C,ENC1_B,,rename the whole second-rotation net (encoder pin B + 10k pull-up) locally; read back ENC01.B=ENC1_B and common ENC01.C=GND,READY
+3D,rename,3D-20,,,ENC2_C,ENC2_B,,rename the whole second-rotation net (encoder pin B + 10k pull-up) locally; read back ENC02.B=ENC2_B and common ENC02.C=GND,READY
+3D,rename,3D-21,,,ENC3_C,ENC3_B,,rename the whole second-rotation net (encoder pin B + 10k pull-up) locally; read back ENC03.B=ENC3_B and common ENC03.C=GND,READY
+3D,rename,3D-22,,,ENC4_C,ENC4_B,,rename the whole second-rotation net (encoder pin B + 10k pull-up) locally; read back ENC04.B=ENC4_B and common ENC04.C=GND,READY
+3D,rename,3D-23,,,ENC5_C,ENC5_B,,rename the whole second-rotation net (encoder pin B + 10k pull-up) locally; read back ENC05.B=ENC5_B and common ENC05.C=GND,READY
+3D,rename,3D-24,,,ENC6_C,ENC6_B,,rename the whole second-rotation net (encoder pin B + 10k pull-up) locally; read back ENC06.B=ENC6_B and common ENC06.C=GND,READY
+3D,rename,3D-25,,,ENC7_C,ENC7_B,,rename the whole second-rotation net (encoder pin B + 10k pull-up) locally; read back ENC07.B=ENC7_B and common ENC07.C=GND,READY
+3D,rename,3D-26,,,ENC8_C,ENC8_B,,rename the whole second-rotation net (encoder pin B + 10k pull-up) locally; read back ENC08.B=ENC8_B and common ENC08.C=GND,READY
+3D,rename,3D-27,,,ENC9_C,ENC9_B,,rename the whole second-rotation net (encoder pin B + 10k pull-up) locally; read back ENC09.B=ENC9_B and common ENC09.C=GND,READY
+3D,rename,3D-28,,,ENC9_SW_D,ENC9_PUSH,,optional pin-map name; read back ENC09.D=ENC9_PUSH (cosmetic),PROVISIONAL
+3D,repoint,3D-29,R25,1,GND,3V3_PANEL,,RK09 end moved to 3V3_PANEL; read back R25.1=3V3_PANEL,READY
+3D,connect,3D-30,R25,2,,POT_WIPER,,wiper (A2: pin2); read back R25.2=POT_WIPER,READY
+3D,connect,3D-31,R25,3,,GND,,RK09 other end; read back R25.3=GND,READY
+3D,add,3D-32,R21,1,,POT_WIPER,1k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,wiper series; read back R21.1=POT_WIPER,READY
+3D,add,3D-33,R21,2,,VOLUME,1k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,read back R21.2=VOLUME,READY
+3D,add,3D-34,C50,1,,VOLUME,100nF 0603 X7R >=10V @035e6ff02f374c0e9e78a0e542711bab,ADC filter; read back C50.1=VOLUME,READY
+3D,add,3D-35,C50,2,,GND,100nF 0603 X7R >=10V @035e6ff02f374c0e9e78a0e542711bab,read back C50.2=GND,READY
+3D,note,3D-36,R25,4,,NC,,"RK09 pins 4/5 are the isolated frame/mount terminals in the library symbol (separate straight-line element); single-gang B10K per bom.md; leave NC, do not tie on assumption",NOTE
+3D,note,3D-37,R25,5,,NC,,as 3D-36,NOTE
+3D,note,3D-38,,,,,,"expected count delta -16 components (-18 filters, +R21, +C50)",NOTE
+3E,connect,3E-01,OLED1,2,,3V3_PANEL,,OLED VCC; read back OLED1.2=3V3_PANEL,READY
+3E,repoint,3E-02,OLED1,3,SCL,OLED_SCL,,clock net; read back OLED1.3=OLED_SCL (net label 'SCL' removed),READY
+3E,repoint,3E-03,OLED1,4,SDA,OLED_SDA,,data net; read back OLED1.4=OLED_SDA (net label 'SDA' removed),READY
+3E,add,3E-04,R62,1,,OLED_SCL,2.2k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,"optional I2C pull-up, DNP (not in BOM) until module pull-ups measured; read back R62.1=OLED_SCL, populate=DNP",READY
+3E,add,3E-05,R62,2,,3V3_PANEL,2.2k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,"read back R62.2=3V3_PANEL, populate=DNP",READY
+3E,add,3E-06,R63,1,,OLED_SDA,2.2k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,"optional I2C pull-up, DNP; read back R63.1=OLED_SDA, populate=DNP",READY
+3E,add,3E-07,R63,2,,3V3_PANEL,2.2k 0603 1% >=0.1W @77e4e58c188a4330a8ecb535773aacb1,"read back R63.2=3V3_PANEL, populate=DNP",READY
+3E,verify,3E-08,OLED1,1,GND,GND,,OLED GND unchanged,READY
+3E,note,3E-09,,,,,,OLED module onboard pull-up value unknown; R62/R63 fitted only if bus loading requires (display.md),NOTE
+3E,note,3E-10,,,,,,"expected count delta +2 components (R62, R63, DNP)",NOTE
+3F,replace,3F-01,U1,,,,TI SN74AHCT1G125DBVR @95f54609b19b4ca5bc76959e010e2458 (was UMW @36cd390c321146a292e31b5b2a325033),"replace device; pin functions identical (1 OE#, 2 A, 3 GND, 4 Y, 5 VCC); read back U1.1=GND, U1.2=MCU_LED, U1.3=GND, U1.4=$1N241, U1.5=5V_MAIN",READY
+3F,add,3F-02,C73,1,,5V_MAIN,470uF 10V electrolytic SMD @b58503a439414331ac3513a2777fd133,bulk + terminal; read back C73.1=5V_MAIN (polarity positive to 5V),READY
+3F,add,3F-03,C73,2,,GND,470uF 10V electrolytic SMD @b58503a439414331ac3513a2777fd133,bulk - terminal; read back C73.2=GND,READY
+3F,verify,3F-04,R2,1,GND,GND,,buffer input pull-down preserved,READY
+3F,verify,3F-05,R1,1,$1N241,$1N241,,first-data 330R: U1.Y -> R1 -> LED1.DI preserved,READY
+3F,verify,3F-06,R1,2,$1N239,$1N239,,LED1.3 data input preserved,READY
+3F,verify,3F-07,C33,1,5V_MAIN,5V_MAIN,,buffer 100nF bypass already present beside U1.VCC; do not duplicate,READY
+3F,verify,3F-08,LED26,1,$1N188,$1N188,,final DOUT of 26-LED chain left unconnected; 26 per-LED 100nF preserved,READY
+3F,note,3F-09,U3,36,MCU_LED,MCU_LED,,PA8->MCU_LED link is owned by 3B-07; pin-map net name LED_PWM not adopted (naming deviation),NOTE
+3F,note,3F-10,R1,,,,0805,"R1 is 0805 vs BOM 0603; electrical value 330R correct, footprint selection deferred to task 5",NOTE
+3F,note,3F-11,,,,,,expected count delta +1 component (C73); U1 replacement is count-neutral,NOTE

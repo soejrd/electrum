@@ -17,7 +17,7 @@ Every intended edit and protected connection has a deterministic target/check. R
 
 ## Result
 
-Status: NOT STARTED
-Saved revision/evidence: —
-Changed/checked: —
-Open: —
+Status: PASS — 2 November 2026
+Saved revision/evidence: live sheet P1 `cf41a4c7d7486dde`, 257 components; frozen [03-targets.csv](../evidence/03-targets.csv), 208 rows
+Changed/checked: no mutations. Resolved from evidence: RK09 pins 4/5 = frame terminals (NC); SW32–36/SW43/SW42/SW44 = BUTTON_28–35; B scope ENC1_C–ENC9_C → ENCn_B; SWD = labels only; D1 = pin-map MATRIX_COLn. Deltas +7/+1/+9/−16/+2/+1.
+Open: native-wire rename/re-point primitive ids and a working checkpoint path are unproven — pilot 3B-r1 first; child-process writes under `docs/` are ACL-denied.
