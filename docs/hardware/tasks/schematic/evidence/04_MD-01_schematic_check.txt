@@ -1,0 +1,56 @@
+Task 4 — complete schematic check and exports, 2 November 2026
+Revision: saved P1 cf41a4c7d7486dde, 259 components, 165 nets. Checkpoint at close: see Result.
+Exports (this folder):
+  04_MD-01_schematic.pdf         935,239 bytes  (Current Schematic Page, Black on White)
+  04_MD-01_netlist_protel2.txt   324,070 bytes  (PROTEL NETLIST 2, from sch_Netlist.getNetlist)
+  04_MD-01_bom.csv                 5,302 bytes  (61 groups, 258 designators; R27 DNP excluded)
+
+Audit: 69/69 assertions pass (see the checks below). No duplicate designators.
+
+ERC: sch_Drc.check(...) returns only the aggregate [{type:"warn",count:9}] — 0 errors.
+Per-item detail is NOT exposed by this editor build: verified with strict on/off, with and
+without the UI flag, and across both documented overloads; the array never carries items.
+Because the task forbids counting an unavailable check as passed, every potential finding was
+instead enumerated independently from the netlist and is classified below.
+
+Unconnected pins: 139, all intentional:
+  - 70 switch pins (SW*.1/.3 and SW42-44.2/.4): the unused half of each 4-pin tactile switch;
+    the paired contacts carry the matrix connection.
+  - 18 encoder pins 6/7: PEC16 mechanical/spare terminals.
+  - 36 Seed pins: unused D1-D12/D15-D30, 3V3_A output (21, must not be driven) and VIN
+    (39, NC in the selected micro-USB power route).
+  - 10 G0 pins: PC11-PC15, PB14/PB15, PB8/PB9, PC10 - unallocated per pin-clock-plan.
+  - NC by specification: U2.3 AUXOFF, U2.10 ITIMER, U4.4/U4.5 NC, U6.9 ID, U8.3 opto NC,
+    J1.A8/B8 SBU1/2, J2.4 micro-USB ID, J3.3 spare switch pin, R25.4/R25.5 pot frame, LED26.1
+    (final DOUT).
+
+Single-pin nets: 3, all intentional:
+  - MIDI_IN_SLEEVE_ISO (J8.3): deliberately isolated MIDI-IN sleeve.
+  - SWDIO, SWCLK_BOOT0: debug labels only; the physical SWD pads are deferred to task 5.
+
+Pin map: all 50 pin-map.csv rows match U3 (pad -> net). Four documented name equivalents:
+  MAIN_FAULT_N = EFUSE_FLT, MAIN_ENABLE = G0_PB12_EFUSE_EN, LED_PWM = MCU_LED,
+  ENC9_PUSH = ENC9_SW_D (the rename is blocked by an alias primitive - see task 3D).
+
+Power domains and back-power paths: VBUS_PORT (J1 VBUS, TVS D46, J3.1) -> rear switch ->
+PWR_IN (J3.2, U2.5, U4.2, sense dividers) -> 5V_MAIN (U2.6, J2.1 pigtail, LEDs, amp, buffer)
+and 3V3_PANEL (U4.3). 3V3_SEED carries only the sense divider, the MIDI-RX pull-up and the
+panel-TX pull-up, so the carrier never drives the Seed rail; 3V3_PANEL and 3V3_SEED are not
+joined. PANEL_MAIN_RX has no pull-up. GND is never switched. Default-off paths verified:
+eFuse EN 100k pulldown, amp EN 100k pulldown, LED data 100k pulldown.
+
+USB contacts: CC1/CC2 with TPD1E05U06 ESD, D+/D- joined locally through USBLC6-2SC6 to the
+micro-USB pigtail (J2.2/J2.3), VBUS through TVS to the switch, shield on C53 1nF/1kV + R26 1M
+with the R27 0R bond unpopulated. Seed header USB pins 36/37 and VIN 39 are NC.
+
+BOM reconciliation against bom.md: quantities and ratings match, including 44x 1N4148W
+(43 matrix + 1 MIDI), 35 switches (32 B3F-4055 + 3 TS665CJ), 9 encoders, 26 LEDs + 26 bypasses,
+9 column pull-ups, 19 encoder pull-ups, G0 support set, pot RC, LED buffer/bulk, audio support
+and MIDI support sets. Only R27 is excluded from the BOM (DNP), which matches the design.
+Deviations recorded: the two optional OLED I2C pull-ups are not placed (task 3E) and R1 is 0805
+against the 0603 default.
+
+Deferred to task 5 (physical, not electrical): actual jack/socket footprints and pad order,
+switch/cap/encoder/pot/OLED/light-guide footprints and mechanics, SWD test pads, OLED module
+connector order, R1 package, optional OLED pull-up footprints, Seed sockets, pigtail
+termination and panel cut-outs.
