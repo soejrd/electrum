@@ -10,7 +10,7 @@ Task 3 is one block of work, split into preparation plus six verifiable edit bat
 | [3A](03/A-mcu-support.md) | MCU supply/reset/debug support | Ready 3.0 rows | PASS (2 Nov 2026) |
 | [3B](03/B-gpio-links.md) | MCU signal links | 3A | PASS (2 Nov 2026) |
 | [3C](03/C-matrix.md) | Matrix re-points | 3B | PASS (2 Nov 2026) |
-| [3D](03/D-encoders-pot.md) | Encoder B nets, filter removal and pot RC | 3B | NOT STARTED |
+| [3D](03/D-encoders-pot.md) | Encoder B nets, filter removal and pot RC | 3B | PASS (2 Nov 2026) |
 | [3E](03/E-oled.md) | OLED supply/I²C | 3B | NOT STARTED |
 | [3F](03/F-leds.md) | TI buffer, MCU data and LED bulk | 3B | NOT STARTED |
 
@@ -42,7 +42,7 @@ Reopened P1 `cf41a4c7d7486dde`, 257 components. These are prior observations; re
 
 ## Result
 
-Status: 3.0, 3A, 3B, 3C PASS — 2 November 2026; 3D–3F NOT STARTED
-Saved revision/evidence: `P1` `cf41a4c7d7486dde` saved; read-back 274 components (257 + 17). Frozen [03-targets.csv](evidence/03-targets.csv), 208 rows.
-Changed/checked: 3C placed all 43 matrix cells correctly (zero net mismatches) and added the nine column pull-ups. `execute_js`, checkpoints and every other MCP operation run without crashes on this Windows host; the 1 November freeze reports were macOS.
-Open: 3D–3F remain (encoder B renames, filter removal, pot RC, OLED, LED buffer/bulk).
+Status: 3.0, 3A, 3B, 3C, 3D PASS — 2 November 2026; 3E–3F NOT STARTED
+Saved revision/evidence: `P1` `cf41a4c7d7486dde` saved; read-back 258 components. Frozen [03-targets.csv](evidence/03-targets.csv), 208 rows.
+Changed/checked: 3D removed the eighteen encoder filters, renamed the rotation B nets, and fitted the pot RC (R21, C50) with R25 on 3V3_PANEL/GND. Encoder commons stay grounded; every rotation net verified.
+Open: 3E–3F remain (OLED, LED buffer/bulk). The optional `ENC9_PUSH` rename is not applied — its alias wire refuses modification.

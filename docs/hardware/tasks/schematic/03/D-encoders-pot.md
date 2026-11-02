@@ -17,7 +17,7 @@ Nine distinct A/B pairs correct, common=GND; intended filters removed and pull-u
 
 ## Result
 
-Status: NOT STARTED
-Saved revision/evidence: —
-Changed/checked: —
-Open: —
+Status: PASS — 2 Nov 2026 (ENC9_PUSH rename not applied)
+Saved revision/evidence: `save_doc` ok, `P1` `cf41a4c7d7486dde`; read-back 258 components (274−18+2)
+Changed/checked: removed the eighteen 10 nF filters; renamed ENC1_C…ENC9_C to ENCn_B (zero mismatches; nine A/B pairs, commons GND); added R21 1 kΩ + C50 100 nF; R25 1→3V3_PANEL, 2→POT_WIPER, 3→GND, 4/5 NC.
+Open: the optional ENC9_SW_D→ENC9_PUSH rename was reverted — its name-bearing wire refuses modification, and renaming only the MCU stub split PC8 off the push.

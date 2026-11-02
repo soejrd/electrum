@@ -12,6 +12,8 @@
 # 3C current_net values below were refreshed after the 3B rename: the eight encoder push contacts now sit on ENC1/7/8_SW_D or COL1-4, not on MATRIX_COLn.
 # 3C applied 2026-11-02 (mutation:c6ad3ae3 pilot, 0d994704 alias delete, c5b8c84d repoints, 1bb00306 pull-ups); read-back 274 components, all 43 cells match matrix-map.csv, zero net mismatches.
 # tooling: five encoder push wires carried an extra COLn net-label alias (a closed triangle wire primitive) that blocked both setState_Net and extract_circuit re-points with "modify failed!" / "wire conflict". Deleting the alias primitive with sch_PrimitiveWire.delete([id]) exposes the pin's own ENCn_SW_D net and the re-point then succeeds.
+# 3D applied 2026-11-02 (mutation:e1bbfc67 removals, dbb725ae B renames, b5a9e6bf pot RC, c49103d1 revert); read-back 258 components (274-18+2), zero rotation-net mismatches.
+# tooling: the same alias-wire pattern blocks the ENC9_SW_D -> ENC9_PUSH rename (row 3D-28). Renaming only the MCU stub splits PC8 off the push, so 3D-28 is NOT applied and that net keeps the name ENC9_SW_D.
 batch,operation,target_id,designator,pin,current_net,target_net,value_or_part,expected_check,state
 3A,add,3A-01,C27,1,,3V3_PANEL,100nF 0603 X7R >=10V @035e6ff02f374c0e9e78a0e542711bab,VDD bypass; read back C27.1=3V3_PANEL,READY
 3A,add,3A-02,C27,2,,GND,100nF 0603 X7R >=10V @035e6ff02f374c0e9e78a0e542711bab,read back C27.2=GND,READY
