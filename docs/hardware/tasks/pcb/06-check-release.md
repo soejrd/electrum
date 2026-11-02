@@ -9,7 +9,7 @@ Use the saved schematic and PCB results. Do not infer electrical performance fro
 
 ## Do
 
-Check schematic/PCB net agreement, DRC, clearances, copper/current paths, ground/return routing, footprint polarity and pin 1, module/cable clearance, enclosure/panel alignment, assembly and 3D view. Resolve each finding. Export fabrication files, BOM, placement files and assembly drawing; inspect their correspondence. Check assembly eligibility/stock before final parts release; do not substitute silently.
+Check schematic/PCB net agreement, DRC, clearances, copper/current paths, ground/return routing, footprint polarity and pin 1, module/cable clearance, enclosure/panel alignment, assembly and 3D view. Resolve each finding. Export fabrication files, BOM, placement files and assembly drawing; inspect their correspondence. Exclude the owner-installed display, nine encoders, pot, push buttons and Seed from JLCPCB BOM/placement using [assembly policy](../../sourcing/assembly-policy.json); retain them in the full hardware BOM and mechanical checks. Check assembly eligibility/stock before final parts release; do not substitute silently.
 
 ## Done when
 

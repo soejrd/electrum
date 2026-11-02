@@ -46,7 +46,7 @@ U-QFN3030-16, manufacturer land pattern; do not substitute a generic QFN footpri
 | 16 OUTL | Headphone TRS tip |
 | Exposed pad | Solder to manufacturer landing pad, connected to PGND |
 
-Headphone sleeve goes to ground. No large output capacitors or series output resistors. Use ≥10 V X5R/X7R pump/supply capacitors, allowing for DC bias; output reservoirs must have effective capacitance ≥flying capacitor. Place capacitors immediately beside their pins and keep the pump loop short. Input capacitors are 1 µF ≥10 V X7R; four required, including the AC-grounded inputs.
+Headphone sleeve goes to ground. No large output capacitors or series output resistors. Use ≥10 V X5R/X7R pump/supply capacitors, allowing for DC bias; output reservoirs must have effective capacitance ≥flying capacitor. Place capacitors immediately beside their pins and keep the pump loop short. Input capacitors are 1 µF ≥10 V X5R/X7R per the PAM datasheet; four required, including the AC-grounded inputs.
 
 Selected for DT 770 Pro 80 Ω and CHU II; output capability accepted by the owner.
 

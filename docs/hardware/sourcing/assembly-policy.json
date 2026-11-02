@@ -1,0 +1,7 @@
+{
+  "owner_population": {
+    "designator_pattern": "^(?:OLED1|ENC[0-9]+|R25|SW[0-9]+|U5)$",
+    "items": "Display, all nine encoders, master pot, all push buttons, Daisy Seed",
+    "instruction": "Keep in schematic and complete hardware BOM; omit from JLCPCB assembly BOM and placement file. Owner installs these after PCBA."
+  }
+}

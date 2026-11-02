@@ -1,0 +1,346 @@
+{
+  "scope": "Candidate substitutions for JLCPCB assembly only; CAD/export unchanged. Classification verified; remaining electrical/footprint conditions are explicit.",
+  "candidates": [
+    {
+      "code": "C25804",
+      "target": "10 kΩ, 0603",
+      "instances": 33,
+      "mpn": "0603WAF1002T5E",
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C25804",
+      "qualification": "1%, ≥0.1 W; ordinary 1% rows only, not 0.1% OVLO/sense resistors",
+      "designators": [
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R22",
+        "R23",
+        "R24",
+        "R33",
+        "R35",
+        "R19",
+        "R53",
+        "R54",
+        "R55",
+        "R56",
+        "R57",
+        "R58",
+        "R59",
+        "R60",
+        "R61",
+        "R43",
+        "R44"
+      ]
+    },
+    {
+      "code": "C21190",
+      "target": "1 kΩ, 0603",
+      "instances": 5,
+      "mpn": "0603WAF1001T5E",
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C21190",
+      "qualification": "1%, ≥0.1 W; check each resistor role before substitution",
+      "designators": [
+        "R21",
+        "R45",
+        "R48",
+        "R28",
+        "R42"
+      ]
+    },
+    {
+      "code": "C23162",
+      "target": "4.7 kΩ, 0603",
+      "instances": 3,
+      "mpn": "0603WAF4701T5E",
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C23162",
+      "qualification": "1%, ≥0.1 W; ordinary pull-ups",
+      "designators": [
+        "R20",
+        "R36",
+        "R37"
+      ]
+    },
+    {
+      "code": "C14663",
+      "target": "100 nF, 0603",
+      "instances": 37,
+      "mpn": "CC0603KRX7R9BB104",
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C14663",
+      "qualification": "X7R, 50 V, ±10%; verify effective capacitance and actual footprint",
+      "designators": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C33",
+        "C59",
+        "C27",
+        "C29",
+        "C31",
+        "C32",
+        "C50",
+        "C54",
+        "C57",
+        "C71",
+        "C72"
+      ]
+    },
+    {
+      "code": "C25803",
+      "target": "100 kΩ, 0603",
+      "instances": 4,
+      "designators": [
+        "R2",
+        "R29",
+        "R46",
+        "R52"
+      ],
+      "mpn": "0603WAF1003T5E",
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C25803",
+      "qualification": "1%, 0.1 W; ordinary pull-downs only; precision sense resistors excluded",
+      "catalogue_description": "-55℃~+155℃ 100kΩ 100mW 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+    },
+    {
+      "code": "C22962",
+      "target": "220 Ω, 0603",
+      "instances": 1,
+      "designators": [
+        "R51"
+      ],
+      "mpn": "0603WAF2200T5E",
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C22962",
+      "qualification": "1%, 0.1 W gate series; not R47, which needs 0.25 W",
+      "catalogue_description": "-55℃~+155℃ 100mW 220Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+    },
+    {
+      "code": "C23138",
+      "target": "330 Ω, 0603",
+      "instances": 1,
+      "designators": [
+        "R1"
+      ],
+      "mpn": "0603WAF3300T5E",
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C23138",
+      "qualification": "1%, 0.1 W LED-data series",
+      "catalogue_description": "-55℃~+155℃ 100mW 330Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+    },
+    {
+      "code": "C22935",
+      "target": "1 MΩ, 0603",
+      "instances": 1,
+      "designators": [
+        "R26"
+      ],
+      "mpn": "0603WAF1004T5E",
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C22935",
+      "qualification": "1%, 0.1 W USB shield bleed",
+      "catalogue_description": "-55℃~+155℃ 100mW 1MΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+    },
+    {
+      "code": "C15849",
+      "target": "1 µF, 0603",
+      "instances": 6,
+      "designators": [
+        "C30",
+        "C55",
+        "C63",
+        "C64",
+        "C65",
+        "C66"
+      ],
+      "mpn": "CL10A105KB8NNNC",
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C15849",
+      "qualification": "X5R, 50 V, ±10%; acceptable dielectric family; effective C and ≤85°C component temperature must qualify",
+      "catalogue_description": "1uF 50V X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+    },
+    {
+      "code": "C23630",
+      "target": "2.2 µF, 0603",
+      "instances": 5,
+      "designators": [
+        "C58",
+        "C67",
+        "C68",
+        "C69",
+        "C70"
+      ],
+      "mpn": "CL10A225KO8NNNC",
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C23630",
+      "qualification": "X5R, 16 V, ±10%; check LDO effective-C minimum and pump reservoir/flying-cap relationship across tolerance/bias/temperature",
+      "catalogue_description": "16V 2.2uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+    },
+    {
+      "code": "C19666",
+      "target": "4.7 µF, 0603",
+      "instances": 1,
+      "designators": [
+        "C28"
+      ],
+      "mpn": "CL10A475KO8NNNC",
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C19666",
+      "qualification": "X5R, 16 V, ±10%; MCU bulk; check effective capacitance and ≤85°C component temperature",
+      "catalogue_description": "16V 4.7uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+    },
+    {
+      "code": "C2286",
+      "target": "Red status LED, 0603",
+      "instances": 1,
+      "designators": [
+        "D50"
+      ],
+      "mpn": "KT-0603R",
+      "classification": "Basic",
+      "checked": "2026-11-02",
+      "source": "https://jlcpcb.com/partdetail/C2286",
+      "qualification": "KT-0603R; confirm A/K pad mapping and visibility with existing 1 kΩ series resistor",
+      "catalogue_description": "-40℃~+85℃ 1.6mm x 0.8mm square LED 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS"
+    }
+  ],
+  "review": [
+    {
+      "parts": "Ordinary resistors: pull-ups/down, series/gate resistors, line-input divider",
+      "decision": "Use Basic 1% parts",
+      "reason": "5% is usually sufficient for digital pull-ups, but Basic 1% options already exist. No saving is demonstrated by loosening tolerance; keep 1% to consolidate."
+    },
+    {
+      "parts": "R30/R31 OVLO; R38/R39 input-voltage sense",
+      "decision": "Keep 0.1%",
+      "reason": "Existing trip/acceptance calculations depend on divider accuracy. 1% OVLO resistors raise the computed worst-case trip to about 5.47 V, leaving little margin below 5.5 V; ADC thresholds would also need recalculation/calibration."
+    },
+    {
+      "parts": "R40/R41 Seed-rail presence sense",
+      "decision": "1% is possible conditionally",
+      "reason": "Only rail-present detection is required; a 1% resistor pair gives about ±1% divider gain error. Relax only with suitably wide firmware thresholds. Not included in proposed replacements yet."
+    },
+    {
+      "parts": "R32 eFuse current limit; R34 900 kΩ CC detection",
+      "decision": "Keep 1% and specified values",
+      "reason": "No need for expensive precision brands, but retain the current-limit/source-budget calculations and manufacturer CC recommendation. Exact Basic choices still unassigned."
+    },
+    {
+      "parts": "R47 220 Ω / R49 33 Ω MIDI loop resistors",
+      "decision": "Keep 1% and ≥0.25 W / ≥0.5 W",
+      "reason": "Signal-current corner and contact-short dissipation matter. A common Basic 0603/0.1 W resistor is not an adequate replacement. R50 is already Basic."
+    },
+    {
+      "parts": "C28/C30/C55/C58/C63–C70 µF ceramics",
+      "decision": "Basic X5R candidates listed",
+      "reason": "X7R is not universally required. X5R has a lower upper temperature rating; compare effective C under actual bias/tolerance/temperature. Keep the stated LDO/MCU minima and pump reservoir relationship. Input coupling permits X5R per PAM datasheet."
+    },
+    {
+      "parts": "100 nF bypass / pot filter",
+      "decision": "Basic X7R candidate available",
+      "reason": "No dielectric downgrade needed. A 50 V rated part can cover existing 10/25 V requirements if size and capacitance qualify."
+    },
+    {
+      "parts": "C56 eFuse ramp; C60/C61 ADC filters",
+      "decision": "Choose by role, not a shared dielectric rule",
+      "reason": "Keep ramp capacitor 10 nF/5% with stable effective C; ADC filtering is less tolerance-sensitive. Exact Basic codes remain unassigned."
+    },
+    {
+      "parts": "C62 220 pF input RF filter",
+      "decision": "Keep C0G for this pass",
+      "reason": "Basic C1603 is 220 pF X7R, not the same dielectric. It may work as an RF filter but is not qualified for the analogue distortion requirement; do not silently treat it as equivalent."
+    },
+    {
+      "parts": "C53 USB shield capacitor",
+      "decision": "Keep 1 nF / 1 kV",
+      "reason": "Ordinary 50 V Basic capacitors do not meet the selected transient rating. Changing the shield strategy is a separate design decision."
+    },
+    {
+      "parts": "C73 470 µF bulk",
+      "decision": "Vendor may change; retain electrical/mechanical requirements",
+      "reason": "No verified Basic replacement identified. Match voltage, ripple, ESR and package; do not remove bulk merely for classification."
+    },
+    {
+      "parts": "D50 status LED",
+      "decision": "Basic C2286 candidate",
+      "reason": "Exact optical brand is not essential; check polarity and indication at the actual resistor/current."
+    },
+    {
+      "parts": "D46–D49, D51, D54–D57 protection devices",
+      "decision": "Keep selected protections for now",
+      "reason": "No verified Basic equivalent identified. Preserve standoff/clamp/leakage/capacitance and bidirectionality. ST USBLC6 C7519 is also Extended, so that vendor change alone provides no Basic saving."
+    },
+    {
+      "parts": "U1, U2, U3, U4, U6, U7, U8",
+      "decision": "Keep selected ICs Extended",
+      "reason": "No verified Basic functional/pin equivalent identified. AHCT cannot be casually replaced with HC; generic LDO/eFuse/CC or optocoupler substitutions require block-level voltage/startup/stability/threshold/timing review. Keep accepted PAM8908 and G0 choices."
+    },
+    {
+      "parts": "LED1–LED26; J1–J9",
+      "decision": "Keep for this pass",
+      "reason": "Addressable-LED package/current/timing and connector mating/pin maps constrain substitution. No verified Basic equivalents identified. These remain JLC-populated under the current owner-install list."
+    }
+  ],
+  "sources": [
+    {
+      "title": "PAM8908 capacitor requirements",
+      "url": "https://www.diodes.com/datasheet/download/PAM8908.pdf"
+    },
+    {
+      "title": "Murata DC-bias FAQ",
+      "url": "https://www.murata.com/en-global/support/faqs/capacitor/ceramiccapacitor/char/0005"
+    },
+    {
+      "title": "TLV704 capacitor requirements",
+      "url": "https://www.ti.com/lit/ds/symlink/tlv704.pdf"
+    }
+  ]
+}

@@ -1,10 +1,34 @@
-# Schematic BOM
+# Hardware BOM
 
-30 October 2026 · [Wiring index](../../hardware.md)
+2 November 2026 · [Wiring index](../../hardware.md)
 
-Quantities are **per instrument**, grouped by circuit. Add all groups; shared values on different rows are separate components. Seed's onboard components are excluded. This is the schematic-entry list, not a CAD-exported assembly BOM; reference designators follow schematic capture.
+Quantities are **per instrument**, grouped by circuit. Add all groups; shared values on different rows are separate components. Seed's onboard components are excluded. The tables below are the circuit reference list. For actual selected designators/parts after schematic completion, use the task-4 export and assembly audit below.
 
-Unless stated otherwise: resistors **0603 imperial, 1%, ≥0.1 W**; ceramic capacitors **0603 imperial, X7R, ≥10 V**. Larger capacitor packages are acceptable where needed to meet effective capacitance. Generic mechanical parts need the purchased part's footprint/contact numbering; no sourcing search requested.
+Unless stated otherwise: resistors **0603 imperial, 1%, ≥0.1 W**; ceramic capacitors **0603 imperial, X5R/X7R, ≥10 V**, subject to role-specific temperature and effective-capacitance requirements. Larger capacitor packages are acceptable where needed to meet effective capacitance. Generic mechanical parts need the purchased part's footprint/contact numbering; no sourcing search requested.
+
+## JLCPCB Basic / Extended audit
+
+Audited the [completed schematic BOM](tasks/schematic/evidence/04_MD-01_bom.csv), not just this reference list: **61 groups / 258 designators**. Excluding owner-installed items leaves **55 JLCPCB groups / 211 instances**, with **36 selected C-codes verified against official records on 2 November 2026**.
+
+| Current selection | Component instances |
+| --- | ---: |
+| Basic | 46 |
+| Extended | 88 |
+| No exact C-code assigned | 77 |
+| Owner-installed (excluded from JLCPCB totals) | 47 |
+
+[Every exported group, designator and classification](jlc-assembly.md) · [Basic passive candidates](jlc-assembly.md#basic-optimization-candidates). Missing C-codes remain unassigned, not assumed Basic. The audit does not change CAD parts or certify current assembly stock/service eligibility.
+
+**Owner-installed:** OLED1, ENC01–09, R25 (master pot), all 35 push buttons and U5 (Seed). Keep their symbols/footprints in the project and this complete hardware list; exclude them from JLCPCB assembly BOM/placement. [Assembly policy](sourcing/assembly-policy.json).
+
+[Requirement/substitution review](jlc-assembly.md#requirement--substitution-review) distinguishes safe commodity choices from parts needing actual redesign. Basic candidates cover **98 instances: 32 currently Extended + 66 unassigned**, subject to the listed qualification checks. No CAD part has been changed.
+
+- Ordinary pull-ups/down and series resistors can use inexpensive Basic **1%** parts; loosening to 5% offers no demonstrated sourcing benefit.
+- **X5R or X7R** is permitted for ordinary bypass/bulk and the PAM circuit within its rated temperature/effective-capacitance limits. X5R is not automatically smaller/weaker or electrically equivalent: check bias curves, especially LDO/pump capacitors.
+- Retain OVLO/input-voltage sense **0.1%** dividers, MIDI resistor wattage, stable ramp/RF capacitance and USB shield capacitor voltage rating. Conditional relaxations are recorded in the review, not silently applied.
+- Keep special-function ICs, addressable LEDs, connectors and protection devices unless an electrically verified Basic alternative is identified.
+
+Refresh with [audit_jlc_bom.py](../../scripts/hardware/audit_jlc_bom.py); the full command and dated evidence links are in the audit. Check the final JLCPCB assembly quote before ordering. Original schematic exports are preserved unchanged.
 
 ## Main parts and modules
 
@@ -19,7 +43,7 @@ Unless stated otherwise: resistors **0603 imperial, 1%, ≥0.1 W**; ceramic capa
 | 1 | SN74AHCT1G125DBVR | SOT-23-5; C7484 |
 | 1 | H11L1S(TA), Everlight | SMD-6; C78589 |
 | 1 | AO3400A | SOT-23; C20917 |
-| 28 | WS2812B-2020-V6 | Exact Worldsemi 2×2 mm footprint; C52917434 |
+| 26 | WS2812B-2020-V6 | Exact Worldsemi 2×2 mm footprint; C52917434 |
 | 1 | SSD1309 OLED module | 2.42 inch, 128×64, four-pin I²C, 3.3 V supply |
 
 ## Power support
@@ -135,7 +159,7 @@ Wiring: [I/O](io.md).
 | 1 set | Seed recovery access | Retain access to onboard BOOT/RESET/debug contacts and micro-USB; no extra recovery MCU |
 | 32 + 3 | Button caps | Existing round + rectangular panel positions; match switch stems |
 | 9 + 1 | Encoder knobs + pot knob | Match shafts and fixed panel |
-| 28 | Light guides | Existing panel positions; mechanical/optical fit |
+| 26 | Light guides | Existing panel positions; mechanical/optical fit |
 | As needed | Mounting hardware | Seed/OLED/carrier support and cable strain relief |
 
 G0 and Seed UART are direct PCB traces on the same carrier; no separate inter-MCU harness is required. A separate jack board is not needed for this baseline; if layout requires one later, specify its interconnect explicitly.

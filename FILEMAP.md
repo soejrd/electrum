@@ -10,7 +10,9 @@
 | `docs/hardware/tasks/schematic/03/` | Task 3 preparation and six gated batches; exact edit data under `evidence/` |
 | `docs/hardware/tasks/pcb/` | PCB construction and release checks |
 | `docs/hardware/tasks/completed/` | Completed A1/A2 findings and preserved netlist evidence |
-| `docs/hardware/bom.md` | Per-circuit parts, quantities, values and ratings |
+| `docs/hardware/bom.md` | Circuit parts plus assembly-classification summary |
+| `docs/hardware/jlc-assembly.md`, `sourcing/` | Full exported-BOM Basic/Extended audit and dated catalogue evidence |
+| `scripts/hardware/audit_jlc_bom.py` | Refresh classification by exact C-code; never changes CAD |
 | `docs/hardware/power*.md` | Supply budget/operation and exact power connections |
 | `docs/hardware/audio.md`, `io.md` | Analogue, headphone, USB and MIDI wiring |
 | `docs/hardware/controller.md`, `controls.md` | Panel MCU support and input circuits |
