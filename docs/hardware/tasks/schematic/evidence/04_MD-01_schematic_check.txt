@@ -1,10 +1,9 @@
 Task 4 — complete schematic check and exports, 2 November 2026
-Revision: saved P1 cf41a4c7d7486dde, 259 components, 165 nets. Checkpoint at close: see Result.
-Exports (this folder):
-  04_MD-01_schematic.pdf         931,581 bytes  (Current Schematic Page, Black on White; re-exported
-                                                  after the ERC cleanup below)
-  04_MD-01_netlist_protel2.txt   324,070 bytes  (PROTEL NETLIST 2, from sch_Netlist.getNetlist)
-  04_MD-01_bom.csv                 5,302 bytes  (61 groups, 258 designators; R27 DNP excluded)
+Revision: saved P1 cf41a4c7d7486dde, 258 components, 165 nets. Checkpoint at close: see Result.
+Exports (this folder), re-exported after the jack revision described at the end:
+  04_MD-01_schematic.pdf         939,527 bytes  (Current Schematic Page, Black on White)
+  04_MD-01_netlist_protel2.txt   321,765 bytes  (PROTEL NETLIST 2, from sch_ManufactureData.getNetlistFile)
+  04_MD-01_bom.csv                 5,202 bytes  (60 groups, 257 designators; R27 DNP excluded)
 
 Audit: 69/69 assertions pass (see the checks below). No duplicate designators.
 
@@ -81,7 +80,24 @@ and MIDI support sets. Only R27 is excluded from the BOM (DNP), which matches th
 Deviations recorded: the two optional OLED I2C pull-ups are not placed (task 3E) and R1 is 0805
 against the 0603 default.
 
-Deferred to task 5 (physical, not electrical): actual jack/socket footprints and pad order,
-switch/cap/encoder/pot/OLED/light-guide footprints and mechanics, SWD test pads, OLED module
-connector order, R1 package, optional OLED pull-up footprints, Seed sockets, pigtail
-termination and panel cut-outs.
+Deferred to task 5 (physical, not electrical): switch/cap/encoder/pot/OLED/light-guide footprints
+and mechanics, SWD test pads, OLED module connector order, R1 package, optional OLED pull-up
+footprints, Seed sockets, pigtail termination and panel cut-outs.
+
+Jack revision, 2 November 2026 (after the audit above; owner-requested):
+The six functional jack terminals were replaced by the real part. All five jacks are XKB
+PJ-320A (LCSC C2884926), right-angle through-hole, owner-soldered. J4-J9 were removed and
+CN1 (mono line in), CN2 (stereo line out), CN3 (headphones), CN4 (MIDI IN) and CN5 (MIDI OUT)
+take their place. Pads follow the manufacturer drawing by contact, not by number: 4=tip,
+2=ring, 5=sleeve, 3=switch. Every switch pad carries a No-Connect flag. The line-input ring
+is grounded because the input is mono; the two mono line outputs now share one stereo socket.
+Component count 259 -> 258 (six headers out, five jacks in); BOM 61 -> 60 groups and
+258 -> 257 designators; the jacks join the owner-installed list in jlc-assembly.md.
+Verification: the re-exported PROTEL netlist parses to the same 165 nets as the audited one,
+and exactly 11 nets differ - AUDIO_IN_TIP, AUDIO_OUT_L/R, HEADPHONE_L/R, MIDI_IN_CATHODE/RING,
+MIDI_IN_SLEEVE_ISO, MIDI_OUT_TIP/RING and GND - each only by the J-to-CN substitution
+(GND swaps J4.2/J5.2/J6.2/J7.3/J9.3 for CN1.2/CN1.5/CN2.5/CN3.5/CN5.5). No other net moved.
+ERC after the revision: unchanged at 0 errors / 3 warnings (the intentional single-pin nets).
+Open risk: the manufacturer drawing does not label tip/ring/sleeve textually, and pad 2 is
+ring while pad 3 is the switch. Continuity-check a plug against pads 4/2/5 on the first jack
+before ordering the PCB; a transposed 2/3 would put one channel on the dead switch contact.

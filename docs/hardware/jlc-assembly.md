@@ -1,6 +1,6 @@
 # JLCPCB assembly classification
 
-Checked 2026-11-02. Source BOM: `04_MD-01_bom.csv` (SHA-256 `c3aa245622f0`).
+Checked 2026-11-02. Source BOM: `04_MD-01_bom.csv` (SHA-256 `8570169ea938`).
 
 Classifications use exact official JLCPCB product records where available; rows marked community-only are provisional jlcsearch matches. This is not a final assembly quote. Stock/classification and service eligibility can change; verify in the quote before ordering. Preferred Extended is still Extended.
 
@@ -31,8 +31,6 @@ Only JLCPCB-populated references are counted below; owner-installed items are li
 | 1 | J1 | TYPE-C-31-M-12 | [C165948](https://jlcpcb.com/partdetail/C165948) | Extended | JLCPCB |
 | 1 | J2 | 2.54mm-5P WZ | [C5368791](https://jlcpcb.com/partdetail/C5368791) | Extended | JLCPCB |
 | 1 | J3 | 2.54mm-3P WZ | [C5368789](https://jlcpcb.com/partdetail/C5368789) | Extended | JLCPCB |
-| 3 | J4,J5,J6 | 2.54mm-2P WZ | [C5368788](https://jlcpcb.com/partdetail/C5368788) | Extended | JLCPCB |
-| 3 | J7,J8,J9 | 2.54mm-3P WZ | [C5368789](https://jlcpcb.com/partdetail/C5368789) | Extended | JLCPCB |
 | 26 | LED1,LED2,LED3,LED4,LED5,LED6,LED7,LED8,LED9,LED10,LED11,LED12,LED13,LED14,LED15,LED16,LED17,LED18,LED19,LED20,LED21,LED22,LED23,LED24,LED25,LED26 | WS2812B-2020-V6 | [C52917434](https://jlcpcb.com/partdetail/C52917434) | Extended | JLCPCB |
 | 1 | Q1 | AO3400A | [C20917](https://jlcpcb.com/partdetail/C20917) | Basic | JLCPCB |
 | 1 | R1 | 330 | — | Unassigned | — |
@@ -66,7 +64,7 @@ Only JLCPCB-populated references are counted below; owner-installed items are li
 
 ## Totals
 
-**46 Basic**, **88 Extended**, **77 Unassigned** across 55 JLCPCB groups (61 original hardware groups).
+**46 Basic**, **82 Extended**, **77 Unassigned** across 53 JLCPCB groups (60 original hardware groups).
 
 ## Refresh
 
@@ -78,6 +76,7 @@ Normalized exact-ID evidence and lookup dates are in `sourcing/jlc-classificatio
 
 | Qty | Designators | Part |
 | ---: | --- | --- |
+| 5 | CN1,CN2,CN3,CN4,CN5 | PJ-320A |
 | 9 | ENC01,ENC02,ENC03,ENC04,ENC05,ENC06,ENC07,ENC08,ENC09 | PEC16-4020F-S0024 |
 | 1 | OLED1 | HS242L03B2C01 |
 | 1 | R25 | RK09D1130C2P |
@@ -85,7 +84,7 @@ Normalized exact-ID evidence and lookup dates are in `sourcing/jlc-classificatio
 | 3 | SW42,SW43,SW44 | TS665CJ |
 | 1 | U5 | Daisy_Seed |
 
-**47 owner-installed instances**. Keep these in the schematic and complete hardware BOM; exclude them from JLCPCB placement and parts charges.
+**52 owner-installed instances**. Keep these in the schematic and complete hardware BOM; exclude them from JLCPCB placement and parts charges.
 
 ## Basic optimization candidates
 
@@ -126,6 +125,6 @@ These candidates cover 98 instances: 66 currently Unassigned, 32 currently Exten
 | D50 status LED | Basic C2286 candidate | Exact optical brand is not essential; check polarity and indication at the actual resistor/current. |
 | D46–D49, D51, D54–D57 protection devices | Keep selected protections for now | No verified Basic equivalent identified. Preserve standoff/clamp/leakage/capacitance and bidirectionality. ST USBLC6 C7519 is also Extended, so that vendor change alone provides no Basic saving. |
 | U1, U2, U3, U4, U6, U7, U8 | Keep selected ICs Extended | No verified Basic functional/pin equivalent identified. AHCT cannot be casually replaced with HC; generic LDO/eFuse/CC or optocoupler substitutions require block-level voltage/startup/stability/threshold/timing review. Keep accepted PAM8908 and G0 choices. |
-| LED1–LED26; J1–J9 | Keep for this pass | Addressable-LED package/current/timing and connector mating/pin maps constrain substitution. No verified Basic equivalents identified. These remain JLC-populated under the current owner-install list. |
+| LED1–LED26; J1–J3 | Keep for this pass | Addressable-LED package/current/timing and connector mating/pin maps constrain substitution. No verified Basic equivalents identified. These remain JLC-populated. The PJ-320A 3.5 mm jack is fixed in the schematic but owner-installed, so it carries no assembly charge. |
 
 Requirements checked against: [PAM8908 capacitor requirements](https://www.diodes.com/datasheet/download/PAM8908.pdf), [Murata DC-bias FAQ](https://www.murata.com/en-global/support/faqs/capacitor/ceramiccapacitor/char/0005), [TLV704 capacitor requirements](https://www.ti.com/lit/ds/symlink/tlv704.pdf).

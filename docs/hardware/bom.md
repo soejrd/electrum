@@ -149,9 +149,7 @@ Wiring: [I/O](io.md).
 | 1 | Internal micro-USB male pigtail | Short, shielded, strain-relieved; power conductors rated for Seed branch ≥500 mA; D+/D− preserved as USB pair |
 | 1 set | Pigtail PCB termination | Solder pads + strain relief; no additional breakout module |
 | 2 | 1×20 female socket strip | 2.54 mm pitch; Seed landing pattern/row spacing, correct insertion height |
-| 3 | 6.35 mm TS socket | Mono input + L/R line outputs; insulated body preferred |
-| 1 | 6.35 mm TRS socket | Stereo headphones; insulated body preferred |
-| 2 | 3.5 mm TRS socket | Type A MIDI wiring; MIDI IN body/sleeve isolated from board ground |
+| 5 | 3.5 mm stereo jack, XKB **PJ-320A** (C2884926), right-angle through-hole | CN1 mono line input, CN2 stereo line output, CN3 headphones, CN4 MIDI IN, CN5 MIDI OUT. Pads: 4=tip, 2=ring, 5=sleeve, 3=switch left No-Connect. CN4 sleeve stays isolated from board ground; owner-installed, see [assembly](jlc-assembly.md) |
 | 1 | Rear SPST power switch | Owner-supplied external switch; ≥3 A DC at ≥5 V; two active pads cut VBUS, not ground; optional third pad |
 | 1 set | Rear switch harness termination | Three 3 A-rated PCB pads or connector (J3); common to PWR_IN, one throw to VBUS_PORT |
 | 1 | OLED four-pin connector | Actual module pin order/pitch; 3.3 V, GND, SCL, SDA |

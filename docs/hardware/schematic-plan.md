@@ -21,7 +21,7 @@ Before editor calls, read [EasyEDA agent operating rules](../easyeda.md#agent-op
 
 - Execute only the requested task, then stop. Check prerequisite results; ask about an unmet electrical prerequisite rather than silently expanding scope.
 - Follow the **two-attempt clarification rule in [AGENTS.md](../../AGENTS.md)** for anything unresolved. Do not guess or loop on the same uncertainty.
-- Tasks 1–4 stay on the existing schematic sheet. Keep PCB/panel documents closed; physical footprint/mechanical questions go to task 5. Functional jack terminals suffice electrically.
+- Tasks 1–4 stay on the existing schematic sheet. Keep PCB/panel documents closed; physical footprint/mechanical questions go to task 5. The jack terminals are now real parts (five XKB PJ-320A, CN1–CN5), so only their placement, cut-outs and the owed continuity check remain for task 5.
 - Tasks 5–6 cover PCB/panel/footprint work. Preserve the fixed panel, existing linked board and valid work.
 - Reuse correct parts, wires and designators. Read only the task's references and relevant completed findings. Circuit sources live in [hardware.md](../../hardware.md); quantities/ratings in [bom.md](bom.md).
 - One agent edits the project at a time. Save an identifiable checkpoint before edits; use exported connectivity and actual checks as evidence.

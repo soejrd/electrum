@@ -28,7 +28,14 @@ Do not connect raw USB-C VBUS directly to the pigtail: that would bypass the rea
 
 ## TRS MIDI circuit
 
-3.5 mm **Type A**: tip=current return (DIN 5), ring=current source (DIN 4), sleeve=shield (DIN 2). Use sockets with isolated bodies for MIDI IN. Assign symbol pads from the actual jack drawing, not a generic numeric convention.
+3.5 mm **Type A**: tip=current return (DIN 5), ring=current source (DIN 4), sleeve=shield (DIN 2).
+
+Both MIDI sockets are **XKB PJ-320A**, LCSC [C2884926](https://www.lcsc.com/product-detail/C2884926.html) — the same part as the audio jacks, so one outline covers every panel opening. Pads are numbered 2, 3, 4, 5: **pad 4 = tip, pad 2 = ring, pad 5 = sleeve, pad 3 = switch (unused, No-Connect)**. CN4 is MIDI IN and CN5 is MIDI OUT. The mapping follows the manufacturer drawing by contact, not by number; confirm it on the physical parts with a plug before ordering the PCB ([audio.md](audio.md#jacks)).
+
+| Ref | tip (4) | ring (2) | sleeve (5) |
+| --- | --- | --- | --- |
+| CN4 MIDI IN | `MIDI_IN_CATHODE` | `MIDI_IN_RING` | `MIDI_IN_SLEEVE_ISO` |
+| CN5 MIDI OUT | `MIDI_OUT_TIP` | `MIDI_OUT_RING` | GND |
 
 | Circuit | Parts and wiring |
 | --- | --- |

@@ -324,9 +324,9 @@
       "reason": "No verified Basic functional/pin equivalent identified. AHCT cannot be casually replaced with HC; generic LDO/eFuse/CC or optocoupler substitutions require block-level voltage/startup/stability/threshold/timing review. Keep accepted PAM8908 and G0 choices."
     },
     {
-      "parts": "LED1–LED26; J1–J9",
+      "parts": "LED1–LED26; J1–J3",
       "decision": "Keep for this pass",
-      "reason": "Addressable-LED package/current/timing and connector mating/pin maps constrain substitution. No verified Basic equivalents identified. These remain JLC-populated under the current owner-install list."
+      "reason": "Addressable-LED package/current/timing and connector mating/pin maps constrain substitution. No verified Basic equivalents identified. These remain JLC-populated. The PJ-320A 3.5 mm jack is fixed in the schematic but owner-installed, so it carries no assembly charge."
     }
   ],
   "sources": [

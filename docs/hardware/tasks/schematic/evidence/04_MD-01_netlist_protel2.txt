@@ -10531,94 +10531,6 @@ QFN-16_L3.0-W3.0-P0.50-EP1.7
 ]
 [
 DESIGNATOR
-J4
-FOOTPRINT
-CONN-TH_2P-P2.50_HX-2.54MM-2P-WZ-1
-PARTTYPE
-2.54mm-2P WZ
-DESCRIPTION
-Pins Structure:1x2P Pitch:2.54mm Mounting Type:Right Angle Reference Series:XH Number of Pins:2P Number of Rows:1 Number of PINs Per Row:2 Row Spacing:- Current Rating:3A Contact Material:Brass Contact Plating:Tin Operating Temperature:-25℃~+85℃ Operating
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Symbol
-2.54MM-2P WZ
-Designator
-J4
-Device
-2.54mm-2P WZ
-Unique ID
-gge263
-Name
-2.54mm-2P WZ
-Reuse Block
-
-Group ID
-
-Channel ID
-
-Manufacturer
-SHOU HAN(首韩)
-Manufacturer Part
-2.54mm-2P WZ
-Supplier
-LCSC
-Supplier Part
-C5368788
-LCSC Part Name
-1x2P 间距:2.54mm 弯插 系列:XH
-Supplier Footprint
-弯插,P=2.5mm
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/2.54mm-2P%2520WZ/6208430.html
-Pins Structure
-1x2P
-Pitch
-2.54mm
-Mounting Type
-Right Angle
-Reference Series
-XH
-Number of Pins
-2P
-Number of Rows
-1
-Number of PINs Per Row
-2
-Row Spacing
--
-Current Rating
-3A
-Contact Material
-Brass
-Contact Plating
-Tin
-Operating Temperature
--25℃~+85℃
-Voltage Rating
-250V
-Plastic Material
-PA66
-Flame Retardant Rating
-UL94V-0
-Color
-White
-Description
-Pins Structure:1x2P Pitch:2.54mm Mounting Type:Right Angle Reference Series:XH Number of Pins:2P Number of Rows:1 Number of PINs Per Row:2 Row Spacing:- Current Rating:3A Contact Material:Brass Contact Plating:Tin Operating Temperature:-25℃~+85℃ Operating
-EasyEDA Copilot Part Ref
-{"uuid":"1d13b4eed9dd4dd5b3ec0847f8e63f3a","libraryUuid":"lcsc"}
-3D Model Title
-CONN-TH_2P-P2.50_HX-2.54MM-2P-WZ-1
-
-*
-]
-[
-DESIGNATOR
 C62
 FOOTPRINT
 C0603
@@ -11010,270 +10922,6 @@ EasyEDA Copilot Part Ref
 {"uuid":"788236843d7c4af89aa871571c246ba5","libraryUuid":"lcsc"}
 3D Model Title
 R0603
-
-*
-]
-[
-DESIGNATOR
-J5
-FOOTPRINT
-CONN-TH_2P-P2.50_HX-2.54MM-2P-WZ-1
-PARTTYPE
-2.54mm-2P WZ
-DESCRIPTION
-Pins Structure:1x2P Pitch:2.54mm Mounting Type:Right Angle Reference Series:XH Number of Pins:2P Number of Rows:1 Number of PINs Per Row:2 Row Spacing:- Current Rating:3A Contact Material:Brass Contact Plating:Tin Operating Temperature:-25℃~+85℃ Operating
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Symbol
-2.54MM-2P WZ
-Designator
-J5
-Device
-2.54mm-2P WZ
-LCSC Part Name
-1x2P 间距:2.54mm 弯插 系列:XH
-Supplier Part
-C5368788
-Manufacturer
-SHOU HAN(首韩)
-Manufacturer Part
-2.54mm-2P WZ
-Supplier Footprint
-弯插,P=2.5mm
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/2.54mm-2P%2520WZ/6208430.html
-Supplier
-LCSC
-Pins Structure
-1x2P
-Pitch
-2.54mm
-Mounting Type
-Right Angle
-Reference Series
-XH
-Number of Pins
-2P
-Number of Rows
-1
-Number of PINs Per Row
-2
-Row Spacing
--
-Current Rating
-3A
-Contact Material
-Brass
-Contact Plating
-Tin
-Operating Temperature
--25℃~+85℃
-Voltage Rating
-250V
-Plastic Material
-PA66
-Flame Retardant Rating
-UL94V-0
-Color
-White
-Name
-2.54mm-2P WZ
-Description
-Pins Structure:1x2P Pitch:2.54mm Mounting Type:Right Angle Reference Series:XH Number of Pins:2P Number of Rows:1 Number of PINs Per Row:2 Row Spacing:- Current Rating:3A Contact Material:Brass Contact Plating:Tin Operating Temperature:-25℃~+85℃ Operating
-Unique ID
-gge270
-Reuse Block
-
-Group ID
-
-Channel ID
-
-EasyEDA Copilot Part Ref
-{"uuid":"1d13b4eed9dd4dd5b3ec0847f8e63f3a","libraryUuid":"lcsc"}
-3D Model Title
-CONN-TH_2P-P2.50_HX-2.54MM-2P-WZ-1
-
-*
-]
-[
-DESIGNATOR
-J6
-FOOTPRINT
-CONN-TH_2P-P2.50_HX-2.54MM-2P-WZ-1
-PARTTYPE
-2.54mm-2P WZ
-DESCRIPTION
-Pins Structure:1x2P Pitch:2.54mm Mounting Type:Right Angle Reference Series:XH Number of Pins:2P Number of Rows:1 Number of PINs Per Row:2 Row Spacing:- Current Rating:3A Contact Material:Brass Contact Plating:Tin Operating Temperature:-25℃~+85℃ Operating
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Symbol
-2.54MM-2P WZ
-Designator
-J6
-Device
-2.54mm-2P WZ
-LCSC Part Name
-1x2P 间距:2.54mm 弯插 系列:XH
-Supplier Part
-C5368788
-Manufacturer
-SHOU HAN(首韩)
-Manufacturer Part
-2.54mm-2P WZ
-Supplier Footprint
-弯插,P=2.5mm
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/2.54mm-2P%2520WZ/6208430.html
-Supplier
-LCSC
-Pins Structure
-1x2P
-Pitch
-2.54mm
-Mounting Type
-Right Angle
-Reference Series
-XH
-Number of Pins
-2P
-Number of Rows
-1
-Number of PINs Per Row
-2
-Row Spacing
--
-Current Rating
-3A
-Contact Material
-Brass
-Contact Plating
-Tin
-Operating Temperature
--25℃~+85℃
-Voltage Rating
-250V
-Plastic Material
-PA66
-Flame Retardant Rating
-UL94V-0
-Color
-White
-Name
-2.54mm-2P WZ
-Description
-Pins Structure:1x2P Pitch:2.54mm Mounting Type:Right Angle Reference Series:XH Number of Pins:2P Number of Rows:1 Number of PINs Per Row:2 Row Spacing:- Current Rating:3A Contact Material:Brass Contact Plating:Tin Operating Temperature:-25℃~+85℃ Operating
-Unique ID
-gge271
-Reuse Block
-
-Group ID
-
-Channel ID
-
-EasyEDA Copilot Part Ref
-{"uuid":"1d13b4eed9dd4dd5b3ec0847f8e63f3a","libraryUuid":"lcsc"}
-3D Model Title
-CONN-TH_2P-P2.50_HX-2.54MM-2P-WZ-1
-
-*
-]
-[
-DESIGNATOR
-J7
-FOOTPRINT
-HDR-TH_3P-P2.50-H-F-W7.0-N
-PARTTYPE
-2.54mm-3P WZ
-DESCRIPTION
-Pins Structure:1x3P Pitch:2.54mm Mounting Type:Right Angle Reference Series:XH Number of Pins:3P Number of Rows:1 Number of PINs Per Row:3 Row Spacing:- Current Rating:3A Contact Material:Brass Contact Plating:Tin Operating Temperature:-25℃~+85℃ Operating
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Symbol
-2.54MM-3P WZ
-Designator
-J7
-Device
-2.54mm-3P WZ
-LCSC Part Name
-1x3P 间距:2.54mm 弯插 系列:XH
-Supplier Part
-C5368789
-Manufacturer
-SHOU HAN(首韩)
-Manufacturer Part
-2.54mm-3P WZ
-Supplier Footprint
-弯插,P=2.5mm
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/2.54mm-3P%2520WZ/6208431.html
-Supplier
-LCSC
-Pins Structure
-1x3P
-Pitch
-2.54mm
-Mounting Type
-Right Angle
-Reference Series
-XH
-Number of Pins
-3P
-Number of Rows
-1
-Number of PINs Per Row
-3
-Row Spacing
--
-Current Rating
-3A
-Contact Material
-Brass
-Contact Plating
-Tin
-Operating Temperature
--25℃~+85℃
-Voltage Rating
-250V
-Plastic Material
-PA66
-Flame Retardant Rating
-UL94V-0
-Color
-White
-Name
-2.54mm-3P WZ
-Description
-Pins Structure:1x3P Pitch:2.54mm Mounting Type:Right Angle Reference Series:XH Number of Pins:3P Number of Rows:1 Number of PINs Per Row:3 Row Spacing:- Current Rating:3A Contact Material:Brass Contact Plating:Tin Operating Temperature:-25℃~+85℃ Operating
-Unique ID
-gge272
-Reuse Block
-
-Group ID
-
-Channel ID
-
-EasyEDA Copilot Part Ref
-{"uuid":"e6c488e67bfd439989375f17267158b9","libraryUuid":"lcsc"}
-3D Model Title
-HDR-TH_3P-P2.50-H-F-W7.0-N
 
 *
 ]
@@ -12054,182 +11702,6 @@ EasyEDA Copilot Part Ref
 {"uuid":"dc3d6d31477b46439b88e17cf71cc44a","libraryUuid":"lcsc"}
 3D Model Title
 C0603_L1.6-W0.8-H0.8
-
-*
-]
-[
-DESIGNATOR
-J8
-FOOTPRINT
-HDR-TH_3P-P2.50-H-F-W7.0-N
-PARTTYPE
-2.54mm-3P WZ
-DESCRIPTION
-Pins Structure:1x3P Pitch:2.54mm Mounting Type:Right Angle Reference Series:XH Number of Pins:3P Number of Rows:1 Number of PINs Per Row:3 Row Spacing:- Current Rating:3A Contact Material:Brass Contact Plating:Tin Operating Temperature:-25℃~+85℃ Operating
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Symbol
-2.54MM-3P WZ
-Designator
-J8
-Device
-2.54mm-3P WZ
-LCSC Part Name
-1x3P 间距:2.54mm 弯插 系列:XH
-Supplier Part
-C5368789
-Manufacturer
-SHOU HAN(首韩)
-Manufacturer Part
-2.54mm-3P WZ
-Supplier Footprint
-弯插,P=2.5mm
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/2.54mm-3P%2520WZ/6208431.html
-Supplier
-LCSC
-Pins Structure
-1x3P
-Pitch
-2.54mm
-Mounting Type
-Right Angle
-Reference Series
-XH
-Number of Pins
-3P
-Number of Rows
-1
-Number of PINs Per Row
-3
-Row Spacing
--
-Current Rating
-3A
-Contact Material
-Brass
-Contact Plating
-Tin
-Operating Temperature
--25℃~+85℃
-Voltage Rating
-250V
-Plastic Material
-PA66
-Flame Retardant Rating
-UL94V-0
-Color
-White
-Name
-2.54mm-3P WZ
-Description
-Pins Structure:1x3P Pitch:2.54mm Mounting Type:Right Angle Reference Series:XH Number of Pins:3P Number of Rows:1 Number of PINs Per Row:3 Row Spacing:- Current Rating:3A Contact Material:Brass Contact Plating:Tin Operating Temperature:-25℃~+85℃ Operating
-Unique ID
-gge284
-Reuse Block
-
-Group ID
-
-Channel ID
-
-EasyEDA Copilot Part Ref
-{"uuid":"e6c488e67bfd439989375f17267158b9","libraryUuid":"lcsc"}
-3D Model Title
-HDR-TH_3P-P2.50-H-F-W7.0-N
-
-*
-]
-[
-DESIGNATOR
-J9
-FOOTPRINT
-HDR-TH_3P-P2.50-H-F-W7.0-N
-PARTTYPE
-2.54mm-3P WZ
-DESCRIPTION
-Pins Structure:1x3P Pitch:2.54mm Mounting Type:Right Angle Reference Series:XH Number of Pins:3P Number of Rows:1 Number of PINs Per Row:3 Row Spacing:- Current Rating:3A Contact Material:Brass Contact Plating:Tin Operating Temperature:-25℃~+85℃ Operating
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Symbol
-2.54MM-3P WZ
-Designator
-J9
-Device
-2.54mm-3P WZ
-LCSC Part Name
-1x3P 间距:2.54mm 弯插 系列:XH
-Supplier Part
-C5368789
-Manufacturer
-SHOU HAN(首韩)
-Manufacturer Part
-2.54mm-3P WZ
-Supplier Footprint
-弯插,P=2.5mm
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/2.54mm-3P%2520WZ/6208431.html
-Supplier
-LCSC
-Pins Structure
-1x3P
-Pitch
-2.54mm
-Mounting Type
-Right Angle
-Reference Series
-XH
-Number of Pins
-3P
-Number of Rows
-1
-Number of PINs Per Row
-3
-Row Spacing
--
-Current Rating
-3A
-Contact Material
-Brass
-Contact Plating
-Tin
-Operating Temperature
--25℃~+85℃
-Voltage Rating
-250V
-Plastic Material
-PA66
-Flame Retardant Rating
-UL94V-0
-Color
-White
-Name
-2.54mm-3P WZ
-Description
-Pins Structure:1x3P Pitch:2.54mm Mounting Type:Right Angle Reference Series:XH Number of Pins:3P Number of Rows:1 Number of PINs Per Row:3 Row Spacing:- Current Rating:3A Contact Material:Brass Contact Plating:Tin Operating Temperature:-25℃~+85℃ Operating
-Unique ID
-gge285
-Reuse Block
-
-Group ID
-
-Channel ID
-
-EasyEDA Copilot Part Ref
-{"uuid":"e6c488e67bfd439989375f17267158b9","libraryUuid":"lcsc"}
-3D Model Title
-HDR-TH_3P-P2.50-H-F-W7.0-N
 
 *
 ]
@@ -17587,6 +17059,404 @@ EasyEDA Copilot Part Ref
 
 *
 ]
+[
+DESIGNATOR
+CN1
+FOOTPRINT
+AUDIO-TH_XKB_PJ-320A
+PARTTYPE
+PJ-320A_C2884926
+DESCRIPTION
+Connector Type:3.5mm Headphone Jack Current Rating:500mA Voltage Rating (Max):30V Contact Material:Bronze Contact Plating:Tin Operating Temperature:-20℃~+70℃ Operating Temperature:-20℃~+70℃ Rank Number:TRRS Mounting Style:Right-Angle Color:Black Body Heig
+Component Kind
+Standard
+Unique ID
+gge319
+Add into BOM
+yes
+Convert to PCB
+yes
+Symbol
+PJ-320A_1
+Designator
+CN1
+Device
+PJ-320A_C2884926
+LCSC Part Name
+3.5mm耳机座
+Supplier Part
+C2884926
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+PJ-320A
+Supplier Footprint
+插件
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/PJ-320A/3095418.html
+Supplier
+LCSC
+3D Model Title
+AUDIO-TH_XKB_PJ-320A
+Connector Type
+3.5mm Headphone Jack
+Current Rating
+500mA
+Voltage Rating (Max)
+30V
+Contact Material
+Bronze
+Contact Plating
+Tin
+Operating Temperature
+-20℃~+70℃
+Rank Number
+TRRS
+Mounting Style
+Right-Angle
+Color
+Black
+Body Height
+5mm
+Length
+14.2mm
+Width
+6.2mm
+Name
+PJ-320A
+Description
+Connector Type:3.5mm Headphone Jack Current Rating:500mA Voltage Rating (Max):30V Contact Material:Bronze Contact Plating:Tin Operating Temperature:-20℃~+70℃ Operating Temperature:-20℃~+70℃ Rank Number:TRRS Mounting Style:Right-Angle Color:Black Body Heig
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+CN2
+FOOTPRINT
+AUDIO-TH_XKB_PJ-320A
+PARTTYPE
+PJ-320A_C2884926
+DESCRIPTION
+Connector Type:3.5mm Headphone Jack Current Rating:500mA Voltage Rating (Max):30V Contact Material:Bronze Contact Plating:Tin Operating Temperature:-20℃~+70℃ Operating Temperature:-20℃~+70℃ Rank Number:TRRS Mounting Style:Right-Angle Color:Black Body Heig
+Component Kind
+Standard
+Unique ID
+gge320
+Add into BOM
+yes
+Convert to PCB
+yes
+Symbol
+PJ-320A
+Designator
+CN2
+Device
+PJ-320A_C2884926
+LCSC Part Name
+3.5mm耳机座
+Supplier Part
+C2884926
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+PJ-320A
+Supplier Footprint
+插件
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/PJ-320A/3095418.html
+Supplier
+LCSC
+3D Model Title
+AUDIO-TH_XKB_PJ-320A
+Connector Type
+3.5mm Headphone Jack
+Current Rating
+500mA
+Voltage Rating (Max)
+30V
+Contact Material
+Bronze
+Contact Plating
+Tin
+Operating Temperature
+-20℃~+70℃
+Rank Number
+TRRS
+Mounting Style
+Right-Angle
+Color
+Black
+Body Height
+5mm
+Length
+14.2mm
+Width
+6.2mm
+Name
+PJ-320A
+Description
+Connector Type:3.5mm Headphone Jack Current Rating:500mA Voltage Rating (Max):30V Contact Material:Bronze Contact Plating:Tin Operating Temperature:-20℃~+70℃ Operating Temperature:-20℃~+70℃ Rank Number:TRRS Mounting Style:Right-Angle Color:Black Body Heig
+Reuse Block
+
+Group ID
+
+Channel ID
+
+EasyEDA Copilot Part Ref
+{"uuid":"befc0a4e129a413cb6927c67a79cd064","libraryUuid":"lcsc"}
+
+*
+]
+[
+DESIGNATOR
+CN3
+FOOTPRINT
+AUDIO-TH_XKB_PJ-320A
+PARTTYPE
+PJ-320A_C2884926
+DESCRIPTION
+Connector Type:3.5mm Headphone Jack Current Rating:500mA Voltage Rating (Max):30V Contact Material:Bronze Contact Plating:Tin Operating Temperature:-20℃~+70℃ Operating Temperature:-20℃~+70℃ Rank Number:TRRS Mounting Style:Right-Angle Color:Black Body Heig
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Symbol
+PJ-320A
+Designator
+CN3
+Device
+PJ-320A_C2884926
+LCSC Part Name
+3.5mm耳机座
+Supplier Part
+C2884926
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+PJ-320A
+Supplier Footprint
+插件
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/PJ-320A/3095418.html
+Supplier
+LCSC
+3D Model Title
+AUDIO-TH_XKB_PJ-320A
+Connector Type
+3.5mm Headphone Jack
+Current Rating
+500mA
+Voltage Rating (Max)
+30V
+Contact Material
+Bronze
+Contact Plating
+Tin
+Operating Temperature
+-20℃~+70℃
+Rank Number
+TRRS
+Mounting Style
+Right-Angle
+Color
+Black
+Body Height
+5mm
+Length
+14.2mm
+Width
+6.2mm
+Name
+PJ-320A
+Description
+Connector Type:3.5mm Headphone Jack Current Rating:500mA Voltage Rating (Max):30V Contact Material:Bronze Contact Plating:Tin Operating Temperature:-20℃~+70℃ Operating Temperature:-20℃~+70℃ Rank Number:TRRS Mounting Style:Right-Angle Color:Black Body Heig
+Unique ID
+gge321
+Reuse Block
+
+Group ID
+
+Channel ID
+
+EasyEDA Copilot Part Ref
+{"uuid":"befc0a4e129a413cb6927c67a79cd064","libraryUuid":"lcsc"}
+
+*
+]
+[
+DESIGNATOR
+CN4
+FOOTPRINT
+AUDIO-TH_XKB_PJ-320A
+PARTTYPE
+PJ-320A_C2884926
+DESCRIPTION
+Connector Type:3.5mm Headphone Jack Current Rating:500mA Voltage Rating (Max):30V Contact Material:Bronze Contact Plating:Tin Operating Temperature:-20℃~+70℃ Operating Temperature:-20℃~+70℃ Rank Number:TRRS Mounting Style:Right-Angle Color:Black Body Heig
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Symbol
+PJ-320A
+Designator
+CN4
+Device
+PJ-320A_C2884926
+LCSC Part Name
+3.5mm耳机座
+Supplier Part
+C2884926
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+PJ-320A
+Supplier Footprint
+插件
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/PJ-320A/3095418.html
+Supplier
+LCSC
+3D Model Title
+AUDIO-TH_XKB_PJ-320A
+Connector Type
+3.5mm Headphone Jack
+Current Rating
+500mA
+Voltage Rating (Max)
+30V
+Contact Material
+Bronze
+Contact Plating
+Tin
+Operating Temperature
+-20℃~+70℃
+Rank Number
+TRRS
+Mounting Style
+Right-Angle
+Color
+Black
+Body Height
+5mm
+Length
+14.2mm
+Width
+6.2mm
+Name
+PJ-320A
+Description
+Connector Type:3.5mm Headphone Jack Current Rating:500mA Voltage Rating (Max):30V Contact Material:Bronze Contact Plating:Tin Operating Temperature:-20℃~+70℃ Operating Temperature:-20℃~+70℃ Rank Number:TRRS Mounting Style:Right-Angle Color:Black Body Heig
+Unique ID
+gge322
+Reuse Block
+
+Group ID
+
+Channel ID
+
+EasyEDA Copilot Part Ref
+{"uuid":"befc0a4e129a413cb6927c67a79cd064","libraryUuid":"lcsc"}
+
+*
+]
+[
+DESIGNATOR
+CN5
+FOOTPRINT
+AUDIO-TH_XKB_PJ-320A
+PARTTYPE
+PJ-320A_C2884926
+DESCRIPTION
+Connector Type:3.5mm Headphone Jack Current Rating:500mA Voltage Rating (Max):30V Contact Material:Bronze Contact Plating:Tin Operating Temperature:-20℃~+70℃ Operating Temperature:-20℃~+70℃ Rank Number:TRRS Mounting Style:Right-Angle Color:Black Body Heig
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Symbol
+PJ-320A
+Designator
+CN5
+Device
+PJ-320A_C2884926
+LCSC Part Name
+3.5mm耳机座
+Supplier Part
+C2884926
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+PJ-320A
+Supplier Footprint
+插件
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/PJ-320A/3095418.html
+Supplier
+LCSC
+3D Model Title
+AUDIO-TH_XKB_PJ-320A
+Connector Type
+3.5mm Headphone Jack
+Current Rating
+500mA
+Voltage Rating (Max)
+30V
+Contact Material
+Bronze
+Contact Plating
+Tin
+Operating Temperature
+-20℃~+70℃
+Rank Number
+TRRS
+Mounting Style
+Right-Angle
+Color
+Black
+Body Height
+5mm
+Length
+14.2mm
+Width
+6.2mm
+Name
+PJ-320A
+Description
+Connector Type:3.5mm Headphone Jack Current Rating:500mA Voltage Rating (Max):30V Contact Material:Bronze Contact Plating:Tin Operating Temperature:-20℃~+70℃ Operating Temperature:-20℃~+70℃ Rank Number:TRRS Mounting Style:Right-Angle Color:Black Body Heig
+Unique ID
+gge323
+Reuse Block
+
+Group ID
+
+Channel ID
+
+EasyEDA Copilot Part Ref
+{"uuid":"befc0a4e129a413cb6927c67a79cd064","libraryUuid":"lcsc"}
+
+*
+]
 (
 MATRIX_COL1 
 SW1-4 B3F-4055_C84931-4 Passive 
@@ -18137,15 +18007,11 @@ U7-7 PAM8908JER-G1 Passive
 U7-17 PAM8908JER-EP Passive 
 U7-15 PAM8908JER-SGND Passive 
 U7-10 PAM8908JER-PGND Passive 
-J4-2 2.54mm-2P WZ-2 Passive 
 C62-2 CC0603CG100V221JN-2 Passive 
 C63-2 CAI0603X7R105K160JT-2 Passive 
 C67-2 TCC0603X7R225K160CT-2 Passive 
 C71-2 CSA0603X7R104K250JT-2 Passive 
 R46-2 SR0603FR-07100KL-2 Passive 
-J5-2 2.54mm-2P WZ-2 Passive 
-J6-2 2.54mm-2P WZ-2 Passive 
-J7-3 2.54mm-3P WZ-3 Passive 
 D54-2 PESD5V0S1BA_C5261083-2 Passive 
 D55-2 PESD5V0S1BA_C5261083-2 Passive 
 D56-2 PESD5V0S1BA_C5261083-2 Passive 
@@ -18154,7 +18020,6 @@ R44-2 GR0603F10KT5G00-2 Passive
 C66-2 CAI0603X7R105K160JT-2 Passive 
 C69-2 TCC0603X7R225K160CT-2 Passive 
 C70-2 TCC0603X7R225K160CT-2 Passive 
-J9-3 2.54mm-3P WZ-3 Passive 
 U8-5 H11L1S(TA)-GND Passive 
 C72-2 CSA0603X7R104K250JT-2 Passive 
 Q1-2 AO3400A_C20917-S Passive 
@@ -18169,6 +18034,11 @@ C50-2 CAP_0603-2 Input
 U1-1 SN74AHCT1G125DBVR-OE# Passive 
 U1-3 SN74AHCT1G125DBVR-GND Passive 
 C73-2 RST470UF10V029-2 Input   
+CN1-5 PJ-320A_C2884926-5 Passive 
+CN1-2 PJ-320A_C2884926-2 Passive 
+CN2-5 PJ-320A_C2884926-5 Passive 
+CN3-5 PJ-320A_C2884926-5 Passive 
+CN5-5 PJ-320A_C2884926-5 Passive 
 )
 (
 $1N241 
@@ -18572,16 +18442,16 @@ R51-1 SCR0603F220R-1 Passive
 (
 AUDIO_OUT_R 
 U5-19 Daisy_Seed-AUDIO_OUT_2 Output  
-J6-1 2.54mm-2P WZ-1 Passive 
 D55-1 PESD5V0S1BA_C5261083-1 Passive 
 C65-1 CAI0603X7R105K160JT-1 Passive 
+CN2-2 PJ-320A_C2884926-2 Passive 
 )
 (
 AUDIO_OUT_L 
 U5-18 Daisy_Seed-AUDIO_OUT_1 Output  
-J5-1 2.54mm-2P WZ-1 Passive 
 D54-1 PESD5V0S1BA_C5261083-1 Passive 
 C64-1 CAI0603X7R105K160JT-1 Passive 
+CN2-4 PJ-320A_C2884926-4 Passive 
 )
 (
 AUDIO_IN 
@@ -18695,7 +18565,7 @@ R42-2 Res_0603-2 Input
 AUDIO_IN_TIP 
 D51-1 PESD5V0S1BA_C5261083-1 Passive 
 R43-1 GR0603F10KT5G00-1 Passive 
-J4-1 2.54mm-2P WZ-1 Passive 
+CN1-4 PJ-320A_C2884926-4 Passive 
 )
 (
 HEADPHONE_EN 
@@ -18716,14 +18586,14 @@ C68-1 TCC0603X7R225K160CT-1 Passive
 (
 HEADPHONE_L 
 U7-16 PAM8908JER-OUTL Passive 
-J7-1 2.54mm-3P WZ-1 Passive 
 D56-1 PESD5V0S1BA_C5261083-1 Passive 
+CN3-4 PJ-320A_C2884926-4 Passive 
 )
 (
 HEADPHONE_R 
 U7-5 PAM8908JER-OUTR Passive 
-J7-2 2.54mm-3P WZ-2 Passive 
 D57-1 PESD5V0S1BA_C5261083-1 Passive 
+CN3-2 PJ-320A_C2884926-2 Passive 
 )
 (
 HEADPHONE_HPVSS 
@@ -18756,35 +18626,31 @@ U7-12 PAM8908JER-HPVDD Passive
 C69-1 TCC0603X7R225K160CT-1 Passive 
 )
 (
-MIDI_IN_CATHODE 
-J8-1 2.54mm-3P WZ-1 Passive 
-D52-2 1N4148W_C81598-A Passive 
-U8-2 H11L1S(TA)-CAT Passive 
-)
-(
-MIDI_IN_RING 
-J8-2 2.54mm-3P WZ-2 Passive 
-R47-1 FRP1206F2200TS-1 Passive 
-)
-(
-MIDI_IN_SLEEVE_ISO 
-J8-3 2.54mm-3P WZ-3 Passive 
-)
-(
-MIDI_OUT_TIP 
-J9-1 2.54mm-3P WZ-1 Passive 
-R50-2 1206W4F100JT5E-2 Input   
-)
-(
-MIDI_OUT_RING 
-J9-2 2.54mm-3P WZ-2 Passive 
-R49-2 FRC2010F33R0TS-2 Passive 
-)
-(
 MIDI_IN_ANODE 
 R47-2 FRP1206F2200TS-2 Passive 
 D52-1 1N4148W_C81598-K Passive 
 U8-1 H11L1S(TA)-AN Passive 
+)
+(
+MIDI_IN_RING 
+R47-1 FRP1206F2200TS-1 Passive 
+CN4-2 PJ-320A_C2884926-2 Passive 
+)
+(
+MIDI_IN_CATHODE 
+D52-2 1N4148W_C81598-A Passive 
+U8-2 H11L1S(TA)-CAT Passive 
+CN4-4 PJ-320A_C2884926-4 Passive 
+)
+(
+MIDI_OUT_RING 
+R49-2 FRC2010F33R0TS-2 Passive 
+CN5-2 PJ-320A_C2884926-2 Passive 
+)
+(
+MIDI_OUT_TIP 
+R50-2 1206W4F100JT5E-2 Input   
+CN5-4 PJ-320A_C2884926-4 Passive 
 )
 (
 MIDI_OUT_DRAIN 
@@ -18801,4 +18667,8 @@ R52-1 SR0603FR-07100KL-1 Passive
 $1N111 
 D32-2 1N4148W_C81598-A Passive 
 SW32-2 B3F-4055_C84931-2 Passive 
+)
+(
+MIDI_IN_SLEEVE_ISO 
+CN4-5 PJ-320A_C2884926-5 Passive 
 )

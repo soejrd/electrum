@@ -88,7 +88,7 @@ def main():
     exported_groups = len(rows)
     owner_rows = []
     if args.policy:
-        policy = json.loads(args.policy.read_text())['owner_population']
+        policy = json.loads(args.policy.read_text(encoding='utf-8'))['owner_population']
         pattern = re.compile(policy['designator_pattern'])
         assembly_rows = []
         for row in rows:
@@ -99,7 +99,7 @@ def main():
                     destination.append({**row, 'Designator': ','.join(subset), 'Quantity': str(len(subset))})
         rows = assembly_rows
     codes = sorted({r['Supplier Part'].strip().upper() for r in rows if re.fullmatch(r'C\d+', r.get('Supplier Part', '').strip(), re.I)})
-    cache = {} if args.refresh or not args.cache.exists() else json.loads(args.cache.read_text()).get('parts', {})
+    cache = {} if args.refresh or not args.cache.exists() else json.loads(args.cache.read_text(encoding='utf-8')).get('parts', {})
     today = datetime.now(timezone.utc).date().isoformat()
     for code in codes:
         if code in cache and cache[code].get('checked') == today and cache[code].get('status') != 'Unknown' and (not args.official or cache[code].get('official')):
@@ -120,7 +120,7 @@ def main():
         print(code, cache[code]['status'], cache[code].get('mpn', ''), flush=True)
         time.sleep(0.5)
     args.cache.parent.mkdir(parents=True, exist_ok=True)
-    args.cache.write_text(json.dumps({'checked': today, 'bom_sha256': hashlib.sha256(raw).hexdigest(), 'parts': cache}, indent=2) + '\n')
+    args.cache.write_text(json.dumps({'checked': today, 'bom_sha256': hashlib.sha256(raw).hexdigest(), 'parts': cache}, indent=2) + '\n', encoding='utf-8')
     lines = ['# JLCPCB assembly classification', '', f'Checked {today}. Source BOM: `{args.bom.name}` (SHA-256 `{hashlib.sha256(raw).hexdigest()[:12]}`).', '',
         'Classifications use exact official JLCPCB product records where available; rows marked community-only are provisional jlcsearch matches. This is not a final assembly quote. Stock/classification and service eligibility can change; verify in the quote before ordering. Preferred Extended is still Extended.', '',
         'Only JLCPCB-populated references are counted below; owner-installed items are listed separately. Unassigned means no exact catalogue part selected. The original complete hardware export is unchanged. Classification is not approval of substitutions.', '',
@@ -148,7 +148,7 @@ def main():
             lines.append('| ' + ' | '.join([row['Quantity'], esc(row['Designator']), esc(row.get('Manufacturer Part') or row.get('Comment'))]) + ' |')
         lines += ['', f"**{sum(int(r['Quantity']) for r in owner_rows)} owner-installed instances**. Keep these in the schematic and complete hardware BOM; exclude them from JLCPCB placement and parts charges."]
     if args.candidates:
-        candidates = json.loads(args.candidates.read_text())['candidates']
+        candidates = json.loads(args.candidates.read_text(encoding='utf-8'))['candidates']
         lines += ['', '## Basic optimization candidates', '',
             'Candidates only: not applied to CAD or to the selected BOM. Check electrical requirements, footprint and quote/stock before approval. Keep all 0.1% resistors and high-power MIDI resistors out of ordinary 1%/0.1 W substitutions.', '',
             '| Target | Instances | Candidate / MPN | Class | Qualification |',
@@ -169,7 +169,7 @@ def main():
             state = cache.get(code, {}).get('status', 'Unassigned')
             opportunities[state] = opportunities.get(state, 0) + 1
         lines += ['', f"These candidates cover {len(chosen)} instances: " + ', '.join(f'{v} currently {k}' for k, v in opportunities.items()) + '. Counts assume all listed qualification conditions are satisfied; no CAD substitution has been applied.']
-        meta = json.loads(args.candidates.read_text())
+        meta = json.loads(args.candidates.read_text(encoding='utf-8'))
         if meta.get('review'):
             lines += ['', '## Requirement / substitution review', '', '| Parts / role | Decision | Reason |', '| --- | --- | --- |']
             for row in meta['review']:
@@ -177,7 +177,7 @@ def main():
         if meta.get('sources'):
             lines += ['', 'Requirements checked against: ' + ', '.join(f"[{x['title']}]({x['url']})" for x in meta['sources']) + '.']
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text('\n'.join(lines) + '\n')
+    args.out.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print('TOTALS', json.dumps(totals), 'groups', len(rows))
 
 
