@@ -11,8 +11,8 @@ Task 3 is one block of work, split into preparation plus six verifiable edit bat
 | [3B](03/B-gpio-links.md) | MCU signal links | 3A | PASS (2 Nov 2026) |
 | [3C](03/C-matrix.md) | Matrix re-points | 3B | PASS (2 Nov 2026) |
 | [3D](03/D-encoders-pot.md) | Encoder B nets, filter removal and pot RC | 3B | PASS (2 Nov 2026) |
-| [3E](03/E-oled.md) | OLED supply/I²C | 3B | NOT STARTED |
-| [3F](03/F-leds.md) | TI buffer, MCU data and LED bulk | 3B | NOT STARTED |
+| [3E](03/E-oled.md) | OLED supply/I²C | 3B | PASS (2 Nov 2026) |
+| [3F](03/F-leds.md) | TI buffer, MCU data and LED bulk | 3B | PASS (2 Nov 2026) |
 
 C–F may be done in order without separate conversations when task 3 is requested in full. If the user requests a specific batch, execute only that batch and stop. No repeated whole-task inventory or new design research.
 
@@ -42,7 +42,7 @@ Reopened P1 `cf41a4c7d7486dde`, 257 components. These are prior observations; re
 
 ## Result
 
-Status: 3.0, 3A, 3B, 3C, 3D PASS — 2 November 2026; 3E–3F NOT STARTED
-Saved revision/evidence: `P1` `cf41a4c7d7486dde` saved; read-back 258 components. Frozen [03-targets.csv](evidence/03-targets.csv), 208 rows.
-Changed/checked: 3D removed the eighteen encoder filters, renamed the rotation B nets, and fitted the pot RC (R21, C50) with R25 on 3V3_PANEL/GND. Encoder commons stay grounded; every rotation net verified.
-Open: 3E–3F remain (OLED, LED buffer/bulk). The optional `ENC9_PUSH` rename is not applied — its alias wire refuses modification.
+Status: 3.0, 3A–3F PASS — 2 November 2026; task 3 complete
+Saved revision/evidence: `P1` `cf41a4c7d7486dde` saved; 259 components. Frozen [03-targets.csv](evidence/03-targets.csv), 208 rows.
+Changed/checked: all six batches applied and verified; the combined scoped netlist check passes every interface (43 matrix cells, 5 rows, 9 encoders, pot RC, OLED I²C, LED buffer/bulk/chain). Scoped ERC: 0 errors, 9 warnings.
+Open: optional OLED pull-up footprints deferred to task 5; `ENC9_PUSH` rename not applied; R1 0805→0603 in task 5. Task 4 owns full closure and ERC detail.

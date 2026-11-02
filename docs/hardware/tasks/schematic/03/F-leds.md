@@ -17,7 +17,7 @@ Buffer is TI C7484, connections and reset-low data state correct; 26-LED chain p
 
 ## Result
 
-Status: NOT STARTED
-Saved revision/evidence: —
-Changed/checked: —
-Open: —
+Status: PASS — 2 Nov 2026
+Saved revision/evidence: `save_doc` ok, `P1` `cf41a4c7d7486dde`; 259 components read back (258−1+2)
+Changed/checked: U1 replaced with TI C7484 by remove-then-add (pins verified: OE#/GND→GND, A→MCU_LED, Y→$1N241, VCC→5V_MAIN); R1.1 was re-linked to U1.Y after the removal dropped it; added C73 470 µF/10 V on 5V_MAIN. 26-LED chain, per-LED 100 nF, R2 pull-down and the unconnected final DOUT verified.
+Open: R1 remains 0805 against BOM 0603 — footprint selection belongs to task 5.

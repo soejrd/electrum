@@ -14,6 +14,11 @@
 # tooling: five encoder push wires carried an extra COLn net-label alias (a closed triangle wire primitive) that blocked both setState_Net and extract_circuit re-points with "modify failed!" / "wire conflict". Deleting the alias primitive with sch_PrimitiveWire.delete([id]) exposes the pin's own ENCn_SW_D net and the re-point then succeeds.
 # 3D applied 2026-11-02 (mutation:e1bbfc67 removals, dbb725ae B renames, b5a9e6bf pot RC, c49103d1 revert); read-back 258 components (274-18+2), zero rotation-net mismatches.
 # tooling: the same alias-wire pattern blocks the ENC9_SW_D -> ENC9_PUSH rename (row 3D-28). Renaming only the MCU stub splits PC8 off the push, so 3D-28 is NOT applied and that net keeps the name ENC9_SW_D.
+# 3E applied 2026-11-02 (mutation:db39a8b5 label rename, 13ffa064 OLED VCC wire+label, d1686d68 OLED GND repair, c77c5835 stray R62 removal); read-back 258 components. Net labels are attribute primitives: rename them with eda.sch_PrimitiveAttribute.modify(id,{value:newName}).
+# 3E open: R62/R63 (optional 2.2k I2C pull-ups, DNP) are NOT placed - extract_circuit refuses to add to the OLED_SCL/OLED_SDA nets (a wire already exists at the OLED pin) and native sch_PrimitiveComponent.create timed out three times. Footprints deferred to task 5.
+# 3F applied 2026-11-02 (mutation:81422494 U1 removal, d54fd32d TI U1 + C73, 385399ba R1.1 relink); read-back 259 components.
+# tooling: removing a component also drops its wires, so re-adding it leaves the partner pin unnamed - relink the partner pin afterwards (R1.1 -> U1.Y here).
+# task 3 final: combined scoped netlist check ALL PASS; scoped ERC 0 errors / 9 warnings (this build returns only a grouped summary; task 4 owns the detail).
 batch,operation,target_id,designator,pin,current_net,target_net,value_or_part,expected_check,state
 3A,add,3A-01,C27,1,,3V3_PANEL,100nF 0603 X7R >=10V @035e6ff02f374c0e9e78a0e542711bab,VDD bypass; read back C27.1=3V3_PANEL,READY
 3A,add,3A-02,C27,2,,GND,100nF 0603 X7R >=10V @035e6ff02f374c0e9e78a0e542711bab,read back C27.2=GND,READY
