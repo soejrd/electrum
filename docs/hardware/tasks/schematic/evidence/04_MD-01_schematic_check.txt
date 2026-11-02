@@ -1,30 +1,44 @@
 Task 4 — complete schematic check and exports, 2 November 2026
 Revision: saved P1 cf41a4c7d7486dde, 259 components, 165 nets. Checkpoint at close: see Result.
 Exports (this folder):
-  04_MD-01_schematic.pdf         935,239 bytes  (Current Schematic Page, Black on White)
+  04_MD-01_schematic.pdf         931,581 bytes  (Current Schematic Page, Black on White; re-exported
+                                                  after the ERC cleanup below)
   04_MD-01_netlist_protel2.txt   324,070 bytes  (PROTEL NETLIST 2, from sch_Netlist.getNetlist)
   04_MD-01_bom.csv                 5,302 bytes  (61 groups, 258 designators; R27 DNP excluded)
 
 Audit: 69/69 assertions pass (see the checks below). No duplicate designators.
 
-ERC (editor DRC log, 2 November 2026): 0 errors. 9 warnings at the start of this task;
-3 were fixed, 6 remain and all are explained.
+ERC (editor DRC log plus sch_Drc.check, 2 November 2026): 0 errors. 9 warnings at the start of
+this task; 6 were cleared, 3 remain and all are intentional. Warning count over the task: 9 -> 6
+-> 4 -> 3.
   FIXED - duplicate net names on three wires: $1N310 MATRIX_COL1 x2, $1N320 MATRIX_COL4 x2 and
     $1N324 MATRIX_COL3 x2. The batch-3B net renames had added a label beside an existing one.
     Re-pointing the three encoder push pins replaced those wires with clean single-label ports.
     DRC warning count 9 -> 6.
+  FIXED - 2 floating-pin groups (27 + 13 pins): SW32.1/.3, R25.4/.5, the unallocated G0 pins
+    PC11-PC15/PB14/PB15/PB8/PB9/PC10, the unused Seed D pins, Seed 3V3_A (21) and VIN (39).
+    Every listed pin is intentionally unused and the ERC only suggested placing No-Connect flags,
+    so flags were placed on the 42 affected pins: R25.4/.5; U3 pins 1-5, 34, 35, 62, 63, 64;
+    U5 pins 1-7, 9-13, 21-30, 33-37, 39; SW32.1/.3. All 42 read back as set. DRC warning count 6 -> 4.
+  FIXED - USB_SHIELD duplicate label: the wire feeding C53.1/R26.1/R27.1 carried three identical
+    USB_SHIELD net labels (pre-existing from task 1). Its two sibling wires - the USB-C shield
+    graphic and the rear pigtail - carry one label each, and three global net flags name the net,
+    so the extra pair was pure duplication. This editor build cannot delete a net-label attribute
+    (SCH_PrimitiveAttribute has no delete method; a label lives and dies with its parent
+    primitive), and the label only overlapped benignly, so the wire was redrawn with the same
+    geometry as e711a14e001b5731. It now carries one label, matching its siblings.
+    DRC warning count 4 -> 3.
   REMAINING, all intentional:
     1-3. Single-pin nets MIDI_IN_SLEEVE_ISO (isolated MIDI-IN sleeve), SWDIO and SWCLK_BOOT0
          (debug labels only; the physical SWD pads are deferred to task 5).
-    4.   Wire $1N573 carries USB_SHIELD three times - three identical labels on the USB-C shield
-         graphic, pre-existing from task 1. Same net, no electrical effect; cosmetic only. This
-         editor build cannot delete a net-label attribute (sch_PrimitiveAttribute.delete returns
-         false), so clearing it needs that wire to be redrawn.
-    5-6. Floating-pin groups (27 + 13 pins): SW32.1/.3, R25.4/.5, unallocated G0 pins
-         PC11-PC15/PB14/PB15/PB8/PB9/PC10, unused Seed D pins, Seed 3V3_A (21) and VIN (39).
-         The ERC only suggests placing No-Connect flags; every listed pin is intentionally unused.
-  Note: sch_Drc.check() returns only [{type:"warn",count:N}]. The per-item text appears in the
-  editor's DRC panel but is not exposed through the API in this build.
+  Note: sch_Drc.check(true, false, true) returns only [{type:"warn",count:N}]. The per-item text
+  appears in the editor's DRC panel but is not exposed through the API in this build.
+
+The cleanup was cosmetic and ERC-only: after all three fixes the PROTEL2 netlist re-exported
+byte-identical to the one recorded above (324,070 bytes, SHA-256
+6F3A00648095C6921660D79EEA7DCA27460215A435A5E9271E1A739C06BC4A7F), and the net census is
+unchanged at 259 components / 165 nets with USB_SHIELD = C53.1, J1.1-J1.4, R26.1, R27.1.
+No connection changed.
 
 Unconnected pins: 139, all intentional:
   - 70 switch pins (SW*.1/.3 and SW42-44.2/.4): the unused half of each 4-pin tactile switch;
@@ -36,6 +50,10 @@ Unconnected pins: 139, all intentional:
   - NC by specification: U2.3 AUXOFF, U2.10 ITIMER, U4.4/U4.5 NC, U6.9 ID, U8.3 opto NC,
     J1.A8/B8 SBU1/2, J2.4 micro-USB ID, J3.3 spare switch pin, R25.4/R25.5 pot frame, LED26.1
     (final DOUT).
+  42 of these pins now carry an explicit No-Connect flag, which is what the ERC floating-pin
+  checks asked for: R25.4/.5; U3 pins 1-5, 34, 35, 62, 63, 64; U5 pins 1-7, 9-13, 21-30, 33-37,
+  39; SW32.1/.3. The remaining unconnected pins are the paired halves of mechanical switches and
+  the spare encoder terminals, which the ERC does not report.
 
 Single-pin nets: 3, all intentional:
   - MIDI_IN_SLEEVE_ISO (J8.3): deliberately isolated MIDI-IN sleeve.
