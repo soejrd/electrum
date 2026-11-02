@@ -7,6 +7,9 @@
 # 3A applied 2026-11-02 (mutation:706477af, a5da4ff8, f70a4002, 649bb791, ef6e0e62); read-back 264 components = 257+7.
 # tooling: extract_circuit IGNORES the value field - a new part takes its device's value, so add_components must name a device whose value is the required one (see 3A rows for the devices actually used).
 # tooling: extract_circuit rejects in-place device replacement (unsafe replacement: pin mismatch). Remove the part first, then add the same designator with the new device (applies to 3F-01 U1).
+# 3B applied 2026-11-02 (mutation:5f4f77d3 pilot, 0d945e39 COL5 pilot, 9fa5eedd bulk partial, 2d6cf815 sync, 63bd834d + b9b4f8c2 links); read-back 265 components.
+# tooling: execute_js checkpoint path healthy 2026-11-02. Wire-net renames used w.toAsync().setState_Net(x) then await done(). Five encoder-push stubs (4-point polylines) refuse with "modify failed!" even via the sync path - re-point those pins with extract_circuit instead.
+# 3C current_net values below were refreshed after the 3B rename: the eight encoder push contacts now sit on ENC1/7/8_SW_D or COL1-4, not on MATRIX_COLn.
 batch,operation,target_id,designator,pin,current_net,target_net,value_or_part,expected_check,state
 3A,add,3A-01,C27,1,,3V3_PANEL,100nF 0603 X7R >=10V @035e6ff02f374c0e9e78a0e542711bab,VDD bypass; read back C27.1=3V3_PANEL,READY
 3A,add,3A-02,C27,2,,GND,100nF 0603 X7R >=10V @035e6ff02f374c0e9e78a0e542711bab,read back C27.2=GND,READY
@@ -103,14 +106,14 @@ batch,operation,target_id,designator,pin,current_net,target_net,value_or_part,ex
 3C,repoint,3C-02,SW34,4,MATRIX_COL7,MATRIX_COL3,,re-point the pin's existing stub/net label from MATRIX_COL7 to MATRIX_COL3; read back SW34.4=MATRIX_COL3; destination column keeps its other members,READY
 3C,repoint,3C-03,SW35,4,MATRIX_COL8,MATRIX_COL4,,re-point the pin's existing stub/net label from MATRIX_COL8 to MATRIX_COL4; read back SW35.4=MATRIX_COL4; destination column keeps its other members,READY
 3C,repoint,3C-04,SW36,4,MATRIX_COL9,MATRIX_COL5,,re-point the pin's existing stub/net label from MATRIX_COL9 to MATRIX_COL5; read back SW36.4=MATRIX_COL5; destination column keeps its other members,READY
-3C,repoint,3C-05,ENC01,D,MATRIX_COL1,MATRIX_COL9,,re-point the pin's existing stub/net label from MATRIX_COL1 to MATRIX_COL9; read back ENC01.D=MATRIX_COL9; destination column keeps its other members,READY
-3C,repoint,3C-06,ENC02,D,MATRIX_COL2,MATRIX_COL1,,re-point the pin's existing stub/net label from MATRIX_COL2 to MATRIX_COL1; read back ENC02.D=MATRIX_COL1; destination column keeps its other members,READY
-3C,repoint,3C-07,ENC03,D,MATRIX_COL3,MATRIX_COL2,,re-point the pin's existing stub/net label from MATRIX_COL3 to MATRIX_COL2; read back ENC03.D=MATRIX_COL2; destination column keeps its other members,READY
-3C,repoint,3C-08,ENC04,D,MATRIX_COL4,MATRIX_COL3,,re-point the pin's existing stub/net label from MATRIX_COL4 to MATRIX_COL3; read back ENC04.D=MATRIX_COL3; destination column keeps its other members,READY
-3C,repoint,3C-09,ENC05,D,MATRIX_COL1,MATRIX_COL4,,re-point the pin's existing stub/net label from MATRIX_COL1 to MATRIX_COL4; read back ENC05.D=MATRIX_COL4; destination column keeps its other members,READY
-3C,repoint,3C-10,ENC06,D,MATRIX_COL2,MATRIX_COL5,,re-point the pin's existing stub/net label from MATRIX_COL2 to MATRIX_COL5; read back ENC06.D=MATRIX_COL5; destination column keeps its other members,READY
-3C,repoint,3C-11,ENC07,D,MATRIX_COL3,MATRIX_COL6,,re-point the pin's existing stub/net label from MATRIX_COL3 to MATRIX_COL6; read back ENC07.D=MATRIX_COL6; destination column keeps its other members,READY
-3C,repoint,3C-12,ENC08,D,MATRIX_COL4,MATRIX_COL7,,re-point the pin's existing stub/net label from MATRIX_COL4 to MATRIX_COL7; read back ENC08.D=MATRIX_COL7; destination column keeps its other members,READY
+3C,repoint,3C-05,ENC01,D,ENC1_SW_D,MATRIX_COL9,,re-point the pin's existing stub/net label from ENC1_SW_D to MATRIX_COL9; read back ENC01.D=MATRIX_COL9; destination column keeps its other members,READY
+3C,repoint,3C-06,ENC02,D,COL2,MATRIX_COL1,,re-point the pin's existing stub/net label from COL2 to MATRIX_COL1; read back ENC02.D=MATRIX_COL1; destination column keeps its other members,READY
+3C,repoint,3C-07,ENC03,D,COL3,MATRIX_COL2,,re-point the pin's existing stub/net label from COL3 to MATRIX_COL2; read back ENC03.D=MATRIX_COL2; destination column keeps its other members,READY
+3C,repoint,3C-08,ENC04,D,COL4,MATRIX_COL3,,re-point the pin's existing stub/net label from COL4 to MATRIX_COL3; read back ENC04.D=MATRIX_COL3; destination column keeps its other members,READY
+3C,repoint,3C-09,ENC05,D,COL1,MATRIX_COL4,,re-point the pin's existing stub/net label from COL1 to MATRIX_COL4; read back ENC05.D=MATRIX_COL4; destination column keeps its other members,READY
+3C,repoint,3C-10,ENC06,D,COL2,MATRIX_COL5,,re-point the pin's existing stub/net label from COL2 to MATRIX_COL5; read back ENC06.D=MATRIX_COL5; destination column keeps its other members,READY
+3C,repoint,3C-11,ENC07,D,ENC7_SW_D,MATRIX_COL6,,re-point the pin's existing stub/net label from ENC7_SW_D to MATRIX_COL6; read back ENC07.D=MATRIX_COL6; destination column keeps its other members,READY
+3C,repoint,3C-12,ENC08,D,ENC8_SW_D,MATRIX_COL7,,re-point the pin's existing stub/net label from ENC8_SW_D to MATRIX_COL7; read back ENC08.D=MATRIX_COL7; destination column keeps its other members,READY
 3C,verify,3C-13,SW42,1,MATRIX_COL7,MATRIX_COL7,,cell already at target column/row; read back SW42.1=MATRIX_COL7,READY
 3C,verify,3C-14,SW43,1,MATRIX_COL6,MATRIX_COL6,,cell already at target column/row; read back SW43.1=MATRIX_COL6,READY
 3C,verify,3C-15,SW44,1,MATRIX_COL8,MATRIX_COL8,,cell already at target column/row; read back SW44.1=MATRIX_COL8,READY

@@ -17,7 +17,7 @@ MCU endpoints match the frozen pin map with no unintended net joins. GPIO linkag
 
 ## Result
 
-Status: NOT STARTED
-Saved revision/evidence: —
-Changed/checked: —
-Open: —
+Status: PASS — 2 Nov 2026 (one 3C-scoped residual)
+Saved revision/evidence: `save_doc` ok, `P1` `cf41a4c7d7486dde`; 265 components read back
+Changed/checked: added R20 4.7 kΩ; wired U3 rows/columns, 18 encoder inputs, PC8 push, crossed Seed UART, PA8→MCU_LED, PA0→VOLUME, PB6/PB7→OLED. All 38 U3 targets and the preserved sense/CC/enable/fault pins verified; columns renamed MATRIX_COL1–9.
+Open: rename refused (`modify failed!`) on five encoder-push stubs; ENC01/07/08.D stay on ENCn_SW_D, ENC02–06.D on COL1–4 — 3C re-points all eight. `execute_js` checkpoint path healthy.

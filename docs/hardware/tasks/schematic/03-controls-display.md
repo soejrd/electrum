@@ -8,7 +8,7 @@ Task 3 is one block of work, split into preparation plus six verifiable edit bat
 | --- | --- | --- | --- |
 | [3.0](03/00-prepare.md) | Freeze exact current→target edit list; no writes | Task 1; saved source available | PASS (2 Nov 2026) |
 | [3A](03/A-mcu-support.md) | MCU supply/reset/debug support | Ready 3.0 rows | PASS (2 Nov 2026) |
-| [3B](03/B-gpio-links.md) | MCU signal links | 3A | NOT STARTED |
+| [3B](03/B-gpio-links.md) | MCU signal links | 3A | PASS (2 Nov 2026) |
 | [3C](03/C-matrix.md) | Matrix re-points | 3B | NOT STARTED |
 | [3D](03/D-encoders-pot.md) | Encoder B nets, filter removal and pot RC | 3B | NOT STARTED |
 | [3E](03/E-oled.md) | OLED supply/I²C | 3B | NOT STARTED |
@@ -42,7 +42,7 @@ Reopened P1 `cf41a4c7d7486dde`, 257 components. These are prior observations; re
 
 ## Result
 
-Status: 3.0 + 3A PASS — 2 November 2026; 3B–3F NOT STARTED
-Saved revision/evidence: `P1` `cf41a4c7d7486dde` saved with `save_doc`; read-back 264 components (257+7). Frozen [03-targets.csv](evidence/03-targets.csv), 208 rows.
-Changed/checked: 3A added G0 bypass/bulk, the NRST RC and debug labels; supply, reference and preserved power-management pins verified against the target list.
-Open: `extract_circuit` ignores `value` (parts take their device's value) and rejects in-place device replacement (pin mismatch) — remove-then-add works. The native-wire path is still unproven for 3B–3F re-points and renames.
+Status: 3.0 + 3A + 3B PASS — 2 November 2026; 3C–3F NOT STARTED
+Saved revision/evidence: `P1` `cf41a4c7d7486dde` saved; read-back 265 components. Frozen [03-targets.csv](evidence/03-targets.csv), 208 rows.
+Changed/checked: 3B added R20, wired all 38 U3 signal endpoints and the crossed Seed UART, and renamed the switch columns to `MATRIX_COL1–9`. The `execute_js` checkpoint path is healthy.
+Open: the native wire-net rename refuses (`modify failed!`) on five encoder-push stubs; 3C owns all eight encoder cell placements.
