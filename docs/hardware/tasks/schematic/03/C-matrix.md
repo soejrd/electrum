@@ -17,7 +17,7 @@ Every button/push occupies its intended unique cell; two spare positions, correc
 
 ## Result
 
-Status: NOT STARTED
-Saved revision/evidence: —
-Changed/checked: —
-Open: —
+Status: PASS — 2 Nov 2026
+Saved revision/evidence: `save_doc` ok, `P1` `cf41a4c7d7486dde`; read-back 274 components (265+9)
+Changed/checked: re-pointed SW33–36 to MATRIX_COL2–5 and the eight encoder pushes to their target columns; added R53–R61, nine 10 kΩ column pull-ups. All 43 cells match matrix-map.csv with zero net mismatches, no orphan aliases, diode A/K direction preserved.
+Open: none. The encoder push wires carried hidden COL aliases that blocked re-pointing until those alias stubs were deleted.

@@ -9,7 +9,7 @@ Task 3 is one block of work, split into preparation plus six verifiable edit bat
 | [3.0](03/00-prepare.md) | Freeze exact current→target edit list; no writes | Task 1; saved source available | PASS (2 Nov 2026) |
 | [3A](03/A-mcu-support.md) | MCU supply/reset/debug support | Ready 3.0 rows | PASS (2 Nov 2026) |
 | [3B](03/B-gpio-links.md) | MCU signal links | 3A | PASS (2 Nov 2026) |
-| [3C](03/C-matrix.md) | Matrix re-points | 3B | NOT STARTED |
+| [3C](03/C-matrix.md) | Matrix re-points | 3B | PASS (2 Nov 2026) |
 | [3D](03/D-encoders-pot.md) | Encoder B nets, filter removal and pot RC | 3B | NOT STARTED |
 | [3E](03/E-oled.md) | OLED supply/I²C | 3B | NOT STARTED |
 | [3F](03/F-leds.md) | TI buffer, MCU data and LED bulk | 3B | NOT STARTED |
@@ -38,11 +38,11 @@ Reopened P1 `cf41a4c7d7486dde`, 257 components. These are prior observations; re
 - **3D:** 18 extra encoder filters at C34–C49/C51–C52; all 19 pull-ups stay. Pot R25 wiper pin2; A2 covers numeric diode A/K reversal.
 - **3E/F:** 26-LED chain/bypasses complete; OLED power/MCU links incomplete; TI buffer replacement, bulk and PA8 link missing. Exact actions are in their batch files.
 - **3A/B:** MCU support and many GPIO links absent; power-management pins already partly wired. Prior aggregate count conflicts with its wired-pin list; derive exact affected pins, not a guessed total.
-- **Tools:** extract_circuit did not re-point existing wired pins; replacement rejected changed signal sets. Native-wire method is not yet proven on this sheet; verify a minimal re-point only when the integration is healthy.
+- **Tools:** `extract_circuit` will not re-point an already-wired pin by itself; `external_rm_connect` + `external_connect` does, and a device replacement needs remove-then-add. Native wire/net edits via `execute_js` work — there are no crashes on this Windows host (see the [agent operating rules](../../../easyeda.md#agent-operating-rules)); the 1 November freeze reports were macOS.
 
 ## Result
 
-Status: 3.0 + 3A + 3B PASS — 2 November 2026; 3C–3F NOT STARTED
-Saved revision/evidence: `P1` `cf41a4c7d7486dde` saved; read-back 265 components. Frozen [03-targets.csv](evidence/03-targets.csv), 208 rows.
-Changed/checked: 3B added R20, wired all 38 U3 signal endpoints and the crossed Seed UART, and renamed the switch columns to `MATRIX_COL1–9`. The `execute_js` checkpoint path is healthy.
-Open: the native wire-net rename refuses (`modify failed!`) on five encoder-push stubs; 3C owns all eight encoder cell placements.
+Status: 3.0, 3A, 3B, 3C PASS — 2 November 2026; 3D–3F NOT STARTED
+Saved revision/evidence: `P1` `cf41a4c7d7486dde` saved; read-back 274 components (257 + 17). Frozen [03-targets.csv](evidence/03-targets.csv), 208 rows.
+Changed/checked: 3C placed all 43 matrix cells correctly (zero net mismatches) and added the nine column pull-ups. `execute_js`, checkpoints and every other MCP operation run without crashes on this Windows host; the 1 November freeze reports were macOS.
+Open: 3D–3F remain (encoder B renames, filter removal, pot RC, OLED, LED buffer/bulk).
