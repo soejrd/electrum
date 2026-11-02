@@ -1,37 +1,48 @@
-# 3 — Finish MCU support, controls, display and LEDs
+# 3 — MCU support, controls, display and LEDs
 
-Start after: task 1; may be done before task 2 · [Plan/rules](../../schematic-plan.md)
-Circuit sources: [controller](../../controller.md), [pin map](../../pin-map.csv), [controls](../../controls.md), [matrix](../../matrix-map.csv), [OLED](../../display.md), [LEDs](../../leds.md), [pot](../../audio.md)
+Task 3 is one block of work, split into preparation plus six verifiable edit batches. Keep the existing single sheet; no PCB/panel work.
 
-## Starting findings
+## Run order
 
-Read [A1 inventory](../completed/A1.md) and [A2 verified mappings](../completed/A2.md). U3/U5 support is unwired, pot incomplete, 26-LED chain exists, OLED incomplete, control counts/matrix differ. A2 records free designators, net renames, RK09 wiper pin 2 and C81598 reversed numeric A/K mapping. U1 must become TI C7484; the LED land-pattern name alone is not a mismatch.
+| Call | Work | Dependency |
+| --- | --- | --- |
+| [3.0](03/00-prepare.md) | Freeze exact current→target edit list; no writes | Task 1; saved source available |
+| [3A](03/A-mcu-support.md) | MCU supply/reset/debug support | Ready 3.0 rows |
+| [3B](03/B-gpio-links.md) | MCU signal links | 3A |
+| [3C](03/C-matrix.md) | Matrix re-points | 3B |
+| [3D](03/D-encoders-pot.md) | Encoder B nets, filter removal and pot RC | 3B |
+| [3E](03/E-oled.md) | OLED supply/I²C | 3B |
+| [3F](03/F-leds.md) | TI buffer, MCU data and LED bulk | 3B |
 
-## Do
+C–F may be done in order without separate conversations when task 3 is requested in full. If the user requests a specific batch, execute only that batch and stop. No repeated whole-task inventory or new design research.
 
-Complete Seed/G0 supplies/reference/reset/debug/UART and remaining GPIO links. Finish matrix, encoder contacts/pull-ups, pot RC, OLED, LED buffer/bypass/bulk. Resolve the actual matrix counts and extra encoder capacitors electrically; preserve valid connections and the fixed control count. Replacing diodes requires retaining anode-to-switch/cathode-to-row connectivity despite changed pin numbering. Reconcile pin/matrix maps with deliberate corrections. Ask under the two-attempt rule rather than guessing which extra switch to delete.
+Sources, consulted only for the active batch: [controller](../../controller.md), [pin map](../../pin-map.csv), [matrix](../../matrix-map.csv), [controls](../../controls.md), [OLED](../../display.md), [LEDs](../../leds.md), [pot](../../audio.md). [A1](../completed/A1.md)/[A2](../completed/A2.md) are historical; newer findings below supersede stale counts.
 
-## Done when
+## Batch execution contract
 
-All MCU support and control/display/LED nets checked; 35 buttons plus eight pushes occupy 43 matrix positions, ninth push PC8; 18 rotation inputs, B10K ADC RC and 26-LED chain correct. Save and check connectivity/counts/scoped ERC; document unresolved electrical blockers.
+1. Prepare locally from one current saved netlist/revision. `03/evidence/03-targets.csv` owns exact per-pin edits and expected checks; do not paste that table into prose. Refresh only stale rows before use.
+2. Ask the user about specific unresolved electrical choices after two targeted attempts. Existing documented wiring needs no blanket sign-off. Block only the affected rows/dependent batches; do not guess pin functions or remove controls by assumption.
+3. Before writing, confirm document and target IDs plus expected current state. If it changed, revise the local diff. Replace/remove only positively identified parts, preserving unrelated nets. A net rename is not a safe substitute for disconnecting one pin from a shared wire.
+4. Use supported dedicated tools first. The recorded extract_circuit wire-conflict/changed-signal-set rejections are validation limits, not transient errors to retry. Native wire edits need exact planned branch/junction targets, documented API semantics and a working checkpoint path under [EasyEDA rules](../../../easyeda.md#agent-operating-rules).
+5. Apply one coherent bounded batch at a time; a batch is not necessarily one call or atomic. Split at the first uncertain edit type, verify it, then reuse the proven approach. No concurrent commands, speculative scripts, extra checkpoints or automatic retries.
+6. Gate each batch: dedicated read-back → compare target net membership, values, removals/replacements and preserved neighbours → save_doc → confirm successful save. Reuse saved data for local comparisons. Record expected/actual count delta, but count alone never proves connectivity.
+7. On timeout/disconnect, stop; execution is unconfirmed even if a previous sub-operation saved. Use the operation recovery rules, then inspect all intended targets before resuming; never replay the whole batch. A white editor requires user recovery, not more commands.
 
-## Live-sheet findings (1 November 2026)
+Update each batch's Result in place, **80 words maximum**: status/date, saved revision/evidence, changes/checks and unresolved issue. Update the parent summary below with completed batch IDs, not copied findings or a diary. Parent task passes only when all batches pass and a final combined scoped netlist/ERC check confirms their interfaces. Task 4 still owns full schematic closure.
 
-Read from the reopened page `P1` (`cf41a4c7d7486dde`, 257 components) after the editor restart. No edit was applied before the crashes.
+## Starting state — recorded 1 November 2026
 
-- **Matrix population is not a mismatch.** 32 round `SW1–27`, `SW32–36` + 3 rectangular `SW42–44` = 35 buttons; with eight matrix encoder pushes that is 43 occupied cells of 45. A1's 36-switch/44-diode count is a **false alarm**; there is no spare switch and none may be deleted.
-- **Wrong cells, not wrong parts.** `SW32` is on orphan `MATRIX_COL1`; `SW33–36` are four columns late on `COL6–COL9`. Encoder pushes collide: `ENC02`/`ENC06` both (5,2), `ENC03`/`ENC07` (5,3), `ENC04`/`ENC08` (5,4), `ENC05` (5,1), `ENC01` at (4,1) instead of (4,9). Target cells are `matrix-map.csv`.
-- **Encoders:** all nine sit on `ENCn_C` with `ENCn_A`; A2 requires the B contact net to be `ENCn_B` (pin `B` is the second rotation contact, `C` is common to GND). 18 extra 10 nF A/B capacitors `C34–C49, C51–C52` contradict `controls.md` ("start without extra debounce capacitors"). All 19 pull-ups are correct and stay.
-- **Pot `R25`** (RK09, wiper = pin 2 per A2) still unwired: pin 1 to `3V3_PANEL`, pin 2 via 1 kΩ to `PA0` with 100 nF, pin 3 to `GND`. No 1 kΩ/100 nF fitted yet.
-- **OLED `OLED1`** has `SCL`/`SDA` on local nets `SCL`/`SDA` (not `OLED_SCL`/`OLED_SDA`), `VCC` unconnected; pull-ups not placed.
-- **LEDs:** 26-LED chain and per-LED 100 nF are complete. Missing: 470 µF bulk, buffer `U1` is the UMW device (BOM requires TI `C7484`), and `MCU_LED` is not linked to `PA8`. `R1` is 0805, BOM says 0603.
-- **MCU support absent:** 44 of 50 `pin-map.csv` rows are unconnected on `U3`, including VDD/VSS/VREF+/VBAT pin 6–9, `NRST` (12), SWD (45/46), all matrix/encoder GPIOs, `PA2`/`PA3`, `PA8`, `PB6`/`PB7` and `PC8`. Only `PF0`, `PF1`, `PA1`, `PA4`, `PB10–PB13` are wired. No reset RC, SWD pads, UART pull-up or Seed link exists yet.
-- **Tooling blocker:** `extract_circuit` cannot re-point already-wired pins (25+ net ports returned "wire conflict"), and its replacement path (`rm_components` + same designator) only accepts a component whose **signal set is unchanged**, so it cannot move a pin to another net. A scoped wire-level edit (`sch_PrimitiveWire.setState_Net` and breaking the short stub) is the correct mechanism.
+Reopened P1 `cf41a4c7d7486dde`, 257 components. These are prior observations; recheck only what changed.
+
+- **3C:** 32 round buttons + 3 rectangular =35, eight matrix pushes =43 cells. A1's extra-switch alarm was false. No switch is extra or to be deleted. Wrong cells/collisions are specified in 3C.
+- **3D:** 18 extra encoder filters at C34–C49/C51–C52; all 19 pull-ups stay. Pot R25 wiper pin2; A2 covers numeric diode A/K reversal.
+- **3E/F:** 26-LED chain/bypasses complete; OLED power/MCU links incomplete; TI buffer replacement, bulk and PA8 link missing. Exact actions are in their batch files.
+- **3A/B:** MCU support and many GPIO links absent; power-management pins already partly wired. Prior aggregate count conflicts with its wired-pin list; derive exact affected pins, not a guessed total.
+- **Tools:** extract_circuit did not re-point existing wired pins; replacement rejected changed signal sets. Native-wire method is not yet proven on this sheet; verify a minimal re-point only when the integration is healthy.
 
 ## Result
 
-Status: BLOCKED (editor crashes) — 1 November 2026. No schematic change applied; sheet re-read intact at 257 components after restart.
-Checkpoint: `y959vnty1aguwsno` (read-only, healthy); `mutation:9dbd9412` (write) and `mutation:bd930e8b` (read-only export) disconnected with unknown outcome, not replayed.
-Changed: none in EasyEDA; this task file only.
-Checked: every block recorded here rederived from the live netlist. A1's ambiguous 36-switch/44-diode count is a **false alarm** — 32 round + 3 rectangular = 35 buttons in 43 of 45 cells; no switch is extra or to be deleted.
-Open: matrix cell, encoder-net, pot, OLED, LED-bulk and MCU-support connections all remain. Two consecutive disconnects, one read-only, so no further editor calls were made. `extract_circuit` cannot re-point wired pins, and its replacement path rejects changed signal sets; a scoped wire edit (`sch_PrimitiveWire.setState_Net`) is required.
+Status: BLOCKED — prior editor disconnects, 1 November 2026; documentation split 2 November, no new editor calls.
+Saved revision/evidence: 257-component sheet reread intact after restart; checkpoint `y959vnty1aguwsno`. Operations `mutation:9dbd9412` and `mutation:bd930e8b` disconnected; reported unchanged sheet, individual operation completion unconfirmed.
+Changed/checked: no recorded task-3 schematic edits; batch files are NOT STARTED. Preserve the newer count correction above.
+Open: offline 3.0 preparation may proceed from saved source; healthy integration and settled outcomes are required before live calls/edits. Changing this plan does not resolve the tooling blocker.

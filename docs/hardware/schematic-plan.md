@@ -8,7 +8,7 @@ Finish the existing **single-sheet EasyEDA Pro schematic**, then build and check
 | --- | --- | --- | --- |
 | 1 | [Finish power and USB](tasks/schematic/01-power-usb.md) | Completed A1/A2 inspection | PASS (schematic block) |
 | 2 | [Finish audio and MIDI](tasks/schematic/02-audio-midi.md) | 1 | PROVISIONAL (schematic block) |
-| 3 | [Finish MCU support, controls, display and LEDs](tasks/schematic/03-controls-display.md) | 1; can precede 2 | BLOCKED (editor crashes; no edit applied) |
+| 3 | [Finish MCU support, controls, display and LEDs — batches 3.0, 3A–3F](tasks/schematic/03-controls-display.md) | 1; can precede 2 | BLOCKED (editor crashes; no edit applied) |
 | 4 | [Check complete schematic and export](tasks/schematic/04-check-schematic.md) | 1–3 | NOT STARTED |
 | 5 | [Build the PCB](tasks/pcb/05-build-pcb.md) | 4 passed | NOT STARTED |
 | 6 | [Check PCB and prepare manufacturing files](tasks/pcb/06-check-release.md) | 5 passed | NOT STARTED |
@@ -32,6 +32,8 @@ Before editor calls, read [EasyEDA agent operating rules](../easyeda.md#agent-op
 Update the task's existing **Result** section in place, maximum **150 words**: status/date, checkpoint, changes, checks/evidence and unresolved issues. Use NOT STARTED / PASS / BLOCKED / PROVISIONAL. Replace stale notes; keep history in Git, not repeated prose. Never mark unavailable checks or bench tests as passed.
 
 Keep large exports in that task folder's `evidence/`, prefixed with task ID. Link evidence; do not paste raw netlists or tool dumps. A1/A2 are preserved in `tasks/completed/`; no new global findings file or per-run reports.
+
+Task 3 can be run in full using its internal gates, or one batch at a time: **“Execute batch 3A of task 3.”** Start with **3.0** to prepare the exact edit list; retain completed gates when resuming.
 
 ## Agent prompt
 

@@ -7,6 +7,7 @@
 | `hardware.md` | Hardware entry point, selected architecture and topic index |
 | `docs/hardware/schematic-plan.md` | Six block-level schematic/PCB tasks and reporting rules |
 | `docs/hardware/tasks/schematic/` | Four schematic tasks, each with checks and a short Result section |
+| `docs/hardware/tasks/schematic/03/` | Task 3 preparation and six gated batches; exact edit data under `evidence/` |
 | `docs/hardware/tasks/pcb/` | PCB construction and release checks |
 | `docs/hardware/tasks/completed/` | Completed A1/A2 findings and preserved netlist evidence |
 | `docs/hardware/bom.md` | Per-circuit parts, quantities, values and ratings |
