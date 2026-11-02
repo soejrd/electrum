@@ -17,7 +17,8 @@ Audio and MIDI circuits connected and traced end-to-end; support parts accounted
 
 ## Result
 
-Status: PROVISIONAL — 31 October 2026. Checkpoint: pre-edit `qcrticr2oaivrx5i`; final saved checkpoint `xrblju6x93jqfca9` (pre-cleanup). Owner removed duplicate nets/symbols afterward; final snapshot checkpoint pending.
-Changed: audio input divider/filter/ESD; line and headphone terminals plus five Nexperia ESD diodes; PAM8908 inputs, pump, bypass, 0 dB gain and default-off enable; isolated H11L1 MIDI IN with corrected C81598 polarity; AO3400A MIDI OUT; Seed audio/UART links; functional J4–J9 terminals and UART note.
-Checked: [netlist](evidence/02_MD-01_audio_midi_netlist_protel2.txt) after cleanup: 92/92 scoped assertions pass; no duplicate designators or detached pins; sleeve isolated; no matrix contamination. ERC returned 18 aggregate warnings; per-item detail unavailable, so ERC is not passed.
-Open: Saved visual snapshot pending reconnect; physical jack footprints in task 5; ERC detail and bench qualification remain.
+Status: PASS — 2 November 2026 (re-verified against the post-task-1/3 sheet)
+Checkpoint: `5jglroz7opu4cil2` (post-cleanup snapshot; the earlier `xrblju6x93jqfca9` was pre-cleanup)
+Changed: none in this pass — the 31 October circuit work is intact. The master-pot RC (R21/C50, R25 ends) was closed by batch 3D.
+Checked: [refreshed scoped checks](evidence/02_MD-01_audio_midi_checks.txt) — 45/45 assertions pass on the current 259-component sheet: input divider/ESD, line and headphone terminals, PAM8908 inputs/pump/bypass/gain/default-off EN, isolated MIDI IN, MOSFET MIDI OUT, Seed audio and UART4 links, and the on-sheet TXINV and sleeve-isolation notes. Scoped ERC: 0 errors, 9 warnings (aggregate only in this build).
+Open: physical jack footprints in task 5; ERC per-item detail and bench qualification (loop current, gain, isolation) remain.

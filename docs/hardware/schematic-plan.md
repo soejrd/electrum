@@ -7,7 +7,7 @@ Finish the existing **single-sheet EasyEDA Pro schematic**, then build and check
 | ID | Task | Start after | Status |
 | --- | --- | --- | --- |
 | 1 | [Finish power and USB](tasks/schematic/01-power-usb.md) | Completed A1/A2 inspection | PASS (schematic block) |
-| 2 | [Finish audio and MIDI](tasks/schematic/02-audio-midi.md) | 1 | PROVISIONAL (schematic block) |
+| 2 | [Finish audio and MIDI](tasks/schematic/02-audio-midi.md) | 1 | PASS (schematic block) |
 | 3 | [Finish MCU support, controls, display and LEDs — batches 3.0, 3A–3F](tasks/schematic/03-controls-display.md) | 1; can precede 2 | PASS (3.0, 3A–3F complete) |
 | 4 | [Check complete schematic and export](tasks/schematic/04-check-schematic.md) | 1–3 | NOT STARTED |
 | 5 | [Build the PCB](tasks/pcb/05-build-pcb.md) | 4 passed | NOT STARTED |

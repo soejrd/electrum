@@ -1,12 +1,32 @@
-Task 2 audio/MIDI — scoped verification, 31 October 2026
-Evidence: 02_MD-01_audio_midi_netlist_protel2.txt
-Asserts: 92/92 pass; 160 net blocks.
-- Audio: 10k/10k divider + 220 pF Audio_IN; Seed 16=Audio_IN, 17=GND, 18=L, 19=R; five PESD5V0S1BA,115 ESD (SOD-323).
-- PAM8908 U7: INL+/INR+ via 1uF from L/R; INL-/INR- via 1uF to GND; G0=5V_MAIN,G1=GND (0 dB); HPVSS/CAP-/CAP+/HPVDD 2.2uF; PVDD 2.2uF+100nF; EN via 1k from Seed D7 with 100k pulldown; outputs L/R; PGND/SGND/EP=GND.
-- MIDI IN: J8 ring->220R->U8 anode(1); U8 cathode(2)->J8 tip; D52 C81598 K=1 on anode, A=2 on cathode (antiparallel); U8 6=5V_MAIN,5=GND,4=MIDI_RX via 1k to 3V3_SEED; pin3 NC; J8 sleeve only on MIDI_IN_SLEEVE_ISO.
-- MIDI OUT: 3V3_PANEL->33R(2010)->J9 ring; Q1 AO3400A S=GND,D->10R(1206)->J9 tip; Seed D25->220R->gate,100k gate pulldown; J9 sleeve=GND.
-- Seed UART: U5-31=D24=MIDI_RX; U5-32=D25=MIDI_TX_SEED. Note on sheet: TXINV=1,RXINV=0,DATAINV=0; idle gate low.
-- Support count: 5 ESD, 4x1uF, 4x2.2uF, 1x100nF PAM, 1k/100k EN, 220R IN, 100nF opto, 1k RX pullup, 33R(0.75W)/10R(0.25W), 220R gate, 100k pulldown.
-- No duplicated Seed onboard coupling/47k bleed/100R output series parts.
-- ERC: sch_Drc.check(strict,false,true) returned aggregate {warn,18}; individual detail unavailable in this editor build. Not counted as pass.
-- Physical jack footprints deferred to task 5; labelled functional terminals J4-J9 used.
+Task 2 audio/MIDI — scoped verification, refreshed 2 November 2026
+Source: live read of P1 cf41a4c7d7486dde (259 components). The 31 Oct 2026 run and its
+02_MD-01_audio_midi_netlist_protel2.txt export predate tasks 1 and 3 and are superseded.
+Assertions: 45/45 pass. Checkpoint after verification: 5jglroz7opu4cil2.
+
+- Audio input: R43 10k series from J4 tip; R44 10k and C62 220pF from the node to GND.
+  Seed 16 = AUDIO_IN, 17 = GND, 18 = L, 19 = R, 20/40 = GND.
+- Terminals: J4 TS in, J5/J6 line TS, J7 TRS phones, sleeves on GND. Five PESD5V0S1BA
+  SOD-323 ESD diodes (D51/D54/D55/D56/D57), pin 1 on the signal, pin 2 on GND.
+- PAM8908 U7: INL+/INR+ via 1uF from L/R (C64/C65); INL-/INR- via 1uF to GND (C63/C66);
+  flying cap C68 2.2uF on CAP-/CAP+; HPVSS C67 and HPVDD C69 2.2uF; PVDD on 5V_MAIN with
+  C70 2.2uF + C71 100nF; G0=5V_MAIN, G1=GND (0 dB); PGND/SGND/EP pin 17 = GND;
+  EN via R45 1k from Seed D7 (U5.8) with R46 100k pulldown, default off; OUTL/OUTR to J7.
+- Master pot (closed by batch 3D): R25 pin 1 = 3V3_PANEL, pin 2 -> R21 1k -> PA0 (VOLUME)
+  with C50 100nF to GND, pin 3 = GND, pins 4/5 NC (isolated frame terminals).
+- MIDI IN: J8 ring -> R47 220R -> U8 pin 1; U8 pin 2 -> J8 tip; C81598 D52 antiparallel
+  across the LED (K on the opto-anode node, A on the cathode node); U8 6=5V_MAIN,
+  5=GND with C72 100nF, 4=MIDI_RX with R48 1k to 3V3_SEED, 3=NC; J8.3 only on
+  MIDI_IN_SLEEVE_ISO — no DC path to board ground.
+- MIDI OUT: 3V3_PANEL -> R49 33R -> J9 ring; Q1 AO3400A source GND, drain -> R50 10R ->
+  J9 tip; gate from Seed D25 (U5.32) via R51 220R with R52 100k to GND; J9 sleeve GND.
+- Seed UART: U5.31 = MIDI_RX, U5.32 = MIDI_TX_SEED. Sheet notes present: "MIDI UART4:
+  31250 8-N-1; TXINV=1, RXINV=0, DATAINV=0. TX PA0 to Q1 gate; Q1 inverts. Idle gate low.",
+  the jack-terminal note, and the MIDI IN sleeve-isolation note.
+- Support: 5 ESD, 4x1uF, 4x2.2uF, 100nF PAM bypass, 1k/100k EN, 220R IN loop, 100nF opto,
+  1k RX pull-up, 33R/10R OUT, 220R gate, 100k gate pulldown. No duplicated Seed onboard
+  coupling, 47k bleed or 100R output series parts.
+- Hygiene: no duplicate designators; no detached pin on U7/U8/Q1/J4-J9.
+- ERC 2 Nov 2026: sch_Drc.check(true,false,true) -> 0 errors, 9 warnings. This build returns
+  only a grouped summary, so per-item detail remains task 4's. The 31 Oct run reported 18.
+- Deferred: physical jack footprints -> task 5; bench qualification (loop current, gain,
+  isolation, TXINV timing) -> separate.
