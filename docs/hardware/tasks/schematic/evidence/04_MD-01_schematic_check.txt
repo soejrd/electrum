@@ -7,11 +7,24 @@ Exports (this folder):
 
 Audit: 69/69 assertions pass (see the checks below). No duplicate designators.
 
-ERC: sch_Drc.check(...) returns only the aggregate [{type:"warn",count:9}] — 0 errors.
-Per-item detail is NOT exposed by this editor build: verified with strict on/off, with and
-without the UI flag, and across both documented overloads; the array never carries items.
-Because the task forbids counting an unavailable check as passed, every potential finding was
-instead enumerated independently from the netlist and is classified below.
+ERC (editor DRC log, 2 November 2026): 0 errors. 9 warnings at the start of this task;
+3 were fixed, 6 remain and all are explained.
+  FIXED - duplicate net names on three wires: $1N310 MATRIX_COL1 x2, $1N320 MATRIX_COL4 x2 and
+    $1N324 MATRIX_COL3 x2. The batch-3B net renames had added a label beside an existing one.
+    Re-pointing the three encoder push pins replaced those wires with clean single-label ports.
+    DRC warning count 9 -> 6.
+  REMAINING, all intentional:
+    1-3. Single-pin nets MIDI_IN_SLEEVE_ISO (isolated MIDI-IN sleeve), SWDIO and SWCLK_BOOT0
+         (debug labels only; the physical SWD pads are deferred to task 5).
+    4.   Wire $1N573 carries USB_SHIELD three times - three identical labels on the USB-C shield
+         graphic, pre-existing from task 1. Same net, no electrical effect; cosmetic only. This
+         editor build cannot delete a net-label attribute (sch_PrimitiveAttribute.delete returns
+         false), so clearing it needs that wire to be redrawn.
+    5-6. Floating-pin groups (27 + 13 pins): SW32.1/.3, R25.4/.5, unallocated G0 pins
+         PC11-PC15/PB14/PB15/PB8/PB9/PC10, unused Seed D pins, Seed 3V3_A (21) and VIN (39).
+         The ERC only suggests placing No-Connect flags; every listed pin is intentionally unused.
+  Note: sch_Drc.check() returns only [{type:"warn",count:N}]. The per-item text appears in the
+  editor's DRC panel but is not exposed through the API in this build.
 
 Unconnected pins: 139, all intentional:
   - 70 switch pins (SW*.1/.3 and SW42-44.2/.4): the unused half of each 4-pin tactile switch;

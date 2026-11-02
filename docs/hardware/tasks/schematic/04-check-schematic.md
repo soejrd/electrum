@@ -17,8 +17,8 @@ Complete electrical schematic and exports identify one saved revision; netlist/p
 
 ## Result
 
-Status: PASS — 2 November 2026 (ERC per-item detail unavailable in this build)
-Checkpoint: `55eb4l8v2tlr3c0m`; saved revision P1 `cf41a4c7d7486dde`
-Changed: none electrical — exports and records only.
-Checked: [evidence](evidence/04_MD-01_schematic_check.txt): 69/69 audit assertions pass on 259 components / 165 nets — all 50 pin-map rows, power domains and back-power paths, USB contacts, matrix, LED chain, audio L/R and MIDI isolation/polarity; no duplicate designators; all 139 unconnected pins and 3 single-pin nets classified as intentional. Exports: `04_MD-01_schematic.pdf` (935 KB), `04_MD-01_netlist_protel2.txt` (324 KB), `04_MD-01_bom.csv` (61 groups / 258 designators).
-Open: ERC returns 0 errors / 9 warnings as an aggregate only — this build exposes no per-item detail (checked with strict on/off and both overloads), so findings were enumerated independently. Physical footprints deferred to task 5.
+Status: PASS — 2 November 2026
+Checkpoint: `8we5fatlwy8md463` (final, after the ERC cleanup); earlier `55eb4l8v2tlr3c0m`; revision P1 `cf41a4c7d7486dde`
+Changed: fixed the three duplicate-net-name wires the ERC flagged (encoder pushes re-pointed on MATRIX_COL1/3/4); otherwise no electrical change — exports and records only.
+Checked: [evidence](evidence/04_MD-01_schematic_check.txt): 69/69 audit assertions on 259 components / 165 nets — all 50 pin-map rows, power domains and back-power paths, USB contacts, matrix, LED chain, audio L/R, MIDI isolation/polarity; no duplicate designators. Exports: `04_MD-01_schematic.pdf`, `04_MD-01_netlist_protel2.txt`, `04_MD-01_bom.csv` (61 groups / 258 designators).
+Open: ERC 0 errors, warnings 9→6 after the fix; the six are the 3 intentional single-pin nets, the pre-existing USB_SHIELD duplicate label and the 2 floating-pin groups — all explained in the evidence. `sch_Drc.check()` exposes no per-item text in this build. Physical footprints deferred to task 5.
