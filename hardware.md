@@ -15,6 +15,8 @@ Follow the six-task execution plan: finish/check the schematic first, then build
 
 PCB placement is owner-led. Agents provide documentation, answers and review; edit PCB placement/routing only when explicitly requested.
 
+PCB stack-up selected by owner: **2 layers, 1 oz copper**. Track-width/grounding guidance is in the placement guide.
+
 ## Start here
 
 | Task | Read |

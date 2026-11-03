@@ -119,6 +119,42 @@ For U7: solder exposed pad to its specified ground landing; keep PGND pump loops
 | D54 / D55 | At CN2 line-output tip / ring respectively. |
 | D56 / D57 | At CN3 headphone tip / ring respectively. |
 
+## Routing — two layers, 1 oz copper
+
+Owner-confirmed stack-up. **0.254 mm is a signal default, not a universal width.** These are engineering starting targets for external copper, not guaranteed ampacity or sign-off. Final sizing must include actual length, current, temperature, copper thickness, vias and voltage drop.
+
+| Connection | Starting width / approach |
+| --- | --- |
+| Buttons, encoders, UART, I²C, reset, control lines, analogue signals | 0.254 mm normally suitable; short narrower escapes may be needed at fine-pitch pads, within fabrication rules. Keep ADC/audio paths short and quiet. |
+| 3V3_PANEL distribution, allocated 100 mA | 0.4–0.5 mm convenient for the trunk; local short branches may use 0.254 mm. |
+| VBUS_PORT and PWR_IN, J1 → J3 → U2 | 2 mm where space permits, or broad pours. Design the shared path for the documented 3 A source/protection envelope. Include switch harness/contact resistance. |
+| 5V_MAIN shared trunk after U2 | 2 mm or broad pour until the loads branch. All connected USB power contacts must participate; avoid hidden bottlenecks. |
+| LED 5 V branch, allocated 1.12 A | About 1 mm or wider/pour; use broad distributed feeds rather than carrying the entire branch through a thin chain of pad connections. |
+| Seed 5 V branch, allocated 500 mA | About 0.5–0.75 mm; include pigtail conductor/termination resistance. |
+| Headphone-amp 5 V branch, allocated 150 mA | About 0.5 mm, with the local bypass/pump layout taking priority. |
+| USB_DP / USB_DN | Route together as a differential pair; width **and gap** depend on stack-up. Target 90 Ω differential. Do not assume the 0.254 mm signal default provides this. Keep the short Full Speed link simple; avoid unnecessary tuning meanders, stubs and layer changes. |
+| Ground | Continuous GND copper, not long 0.254 mm daisy-chain returns. |
+
+Example, not a thermal rating: 100 mm of 0.254 mm-wide, 35 µm copper has about 0.19 Ω resistance and drops about 0.39 V at 2 A. At 2 mm width it is about 0.025 Ω / 0.05 V. These figures exclude the return path, connectors, temperature rise and eFuse resistance.
+
+### Ground pours
+
+- Start with a bottom-layer GND pour/reference kept as unbroken as practical. Route most signals on top; keep bottom crossings short and check they do not cut the return plane into strips.
+- Optional top GND copper uses the **same GND net**, joined to bottom with stitching vias. Avoid isolated islands and long narrow ground connections. Refill pours after routing changes.
+- Do not split audio AGND and digital GND into separate islands. Separate noisy and sensitive current paths through component/trace arrangement on common ground. Avoid signals crossing gaps/slots in the reference copper.
+- Put ground vias near bypass/ESD return pads. When power changes layers, size the via path for current; do not funnel a wide high-current pour through one tiny via or narrow thermal-relief spokes.
+- Preserve the deliberate exceptions: **CN4 MIDI-IN sleeve/input-side isolation** and the **USB_SHIELD coupling network**. A general GND pour must not bridge them accidentally.
+
+### Route/check first
+
+1. Local bypass and U7 flying/reservoir loops; direct quiet ADC/reference paths.
+2. Short J1 → D49 → J2 USB pair over continuous reference copper; protection at connector entry.
+3. Shared 5 V/switch path and LED distribution; check narrow necks, pad escapes, thermal spokes, vias and cable terminations.
+4. Audio and headphone outputs/returns, away from LED/pump current paths; keep U7 SGND sensing out of the output-current route.
+5. Remaining control wiring. Then refill copper, check ground connectivity/islands and run DRC/unrouted checks. Review actual current paths manually: DRC alone does not calculate voltage drop or validate grounding.
+
+Ground/USB references: [TI mixed-signal grounding](https://www.ti.com/lit/an/slyt512/slyt512.pdf), [TI USB layout guidance](https://www.ti.com/video/6087491555001). The width targets above are project guidance, not values copied from those references.
+
 ## Before routing the remaining parts
 
 - Confirm every bypass capacitor is physically at its intended pin, not merely on the correct global power net. Route these loops first, followed by USB and U7 pump loops.
