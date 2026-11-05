@@ -1,6 +1,6 @@
 # PCB placement guide
 
-For manual placement on the existing board. Preserve the fixed panel and good existing placement; use this guide for missing parts and local corrections. No PCB was inspected or changed to produce it. This revision includes the remote PJ-320A jack and sourcing updates.
+For placement on the existing board, manually or through the [gated PCB restart](tasks/pcb/05-build-pcb.md). Preserve fixed panel parts; the restart permits moving the Seed/socket assembly and requires all components on top. Use this guide for local component ownership and routing requirements. No PCB was inspected or changed to produce it. This revision includes the remote PJ-320A jack and sourcing updates.
 
 Designators/nets are checked against the [task-4 netlist](tasks/schematic/evidence/04_MD-01_netlist_protel2.txt), [BOM](bom.md) and circuit documents. If later substitutions/reannotation changed them, follow the **function and actual connected pins**, not the old reference number alone. Parts sharing a supply net are not physically interchangeable: each bypass capacitor belongs at its assigned IC.
 
@@ -18,7 +18,7 @@ Use a continuous common ground reference. Keep LED/pump/headphone supply-current
 
 | Parts | Where / what to preserve |
 | --- | --- |
-| U5 Seed | Existing module position and actual socket pattern. Leave underside, USB plug/cable bend, BOOT/RESET and service access clear. VIN 39 and header USB 36/37 remain NC. |
+| U5 Seed | Owner position is the starting candidate; task 5 permits shifting the module/socket assembly while preserving the actual socket pattern. Leave underside, USB plug/cable bend, BOOT/RESET and service access clear. VIN 39 and header USB 36/37 remain NC. |
 | U3 panel MCU | Near the control-signal fan-in; leave space at pads 6–9 for reference/supply capacitors. Route ADC/reference away from LED data and power-current loops. |
 | U1 LED buffer | Near LED1 / beginning of the data chain; reserve C33 at pins 5/3 and R1 at output pin 4. |
 | U2 eFuse | In the PWR_IN → 5V_MAIN distribution path, near J3 return from the rear switch. Keep IN/OUT copper short and capable of the full documented load. |

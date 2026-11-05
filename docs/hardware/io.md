@@ -26,6 +26,10 @@ USBLC6-2SC6 sits next to USB-C, pinout per manufacturer: pins 1/6 one data line,
 
 Do not connect raw USB-C VBUS directly to the pigtail: that would bypass the rear switch and protection. Any separate service cable must be disconnected during normal operation; it can independently power Seed. Firmware still needs stereo audio/MIDI descriptors, routing and host validation; the physical interface is specified here.
 
+## Pigtail layout exception
+
+Owner decision, 5 November 2026: the pigtail termination currently uses footprint `CONN-TH-5P-P2.50_HX-2.54mm-5p-wz-ms`, but only its five pins are intended, without the depicted connector housing. Its housing silkscreen/documentation outline may overlap other placement envelopes. Verify actual hole spacing, pin numbering and wire termination against the fitted pins; the footprint name is not a dimension check. Preserve clearance for copper pads, drills, solder joints, exposed conductors, cable bend and strain relief. Remove or trim misleading fabrication silkscreen over exposed pads; record any housing-only courtyard exception specifically. This exception does not waive electrical or physical clearance. Preserve the USB/power mapping above and reconcile the BOM/assembly description with the actual termination before release.
+
 ## TRS MIDI circuit
 
 3.5 mm **Type A**: tip=current return (DIN 5), ring=current source (DIN 4), sleeve=shield (DIN 2).

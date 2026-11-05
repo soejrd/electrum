@@ -13,7 +13,7 @@ Current design: **Daisy Seed Rev5 + STM32G0B1RCT6**, on a custom carrier being d
 
 Follow the six-task execution plan: finish/check the schematic first, then build/check the PCB. Each requested task includes its own inspection and checks.
 
-PCB placement is owner-led. Agents provide documentation, answers and review; edit PCB placement/routing only when explicitly requested.
+PCB work follows the [gated restart plan](docs/hardware/tasks/pcb/05-build-pcb.md). Planning does not authorize CAD edits; an explicit request to execute a task-5 phase authorizes its placement/routing operations within the fixed-panel constraints.
 
 PCB stack-up selected by owner: **2 layers, 1 oz copper**. Track-width/grounding guidance is in the placement guide.
 
