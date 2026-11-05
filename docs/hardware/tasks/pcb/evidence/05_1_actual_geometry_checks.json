@@ -1,0 +1,141 @@
+{
+  "checks": [
+    {
+      "designator": "ENC01",
+      "pads": 7,
+      "maxPadCentreErrorMm": 0,
+      "width": 18.5081,
+      "height": 20.704,
+      "sourceOriginOffset": {
+        "x": 0.00014731999999773038,
+        "y": 1.792887079999997
+      }
+    },
+    {
+      "designator": "ENC02",
+      "pads": 7,
+      "maxPadCentreErrorMm": 0.00012699999997978217,
+      "width": 18.5081,
+      "height": 20.704,
+      "sourceOriginOffset": {
+        "x": 0.00014731999999773038,
+        "y": 1.792887079999997
+      }
+    },
+    {
+      "designator": "ENC03",
+      "pads": 7,
+      "maxPadCentreErrorMm": 0.00016256000000680615,
+      "width": 18.5081,
+      "height": 20.704,
+      "sourceOriginOffset": {
+        "x": 0.00014731999999773038,
+        "y": 1.792887079999997
+      }
+    },
+    {
+      "designator": "ENC04",
+      "pads": 7,
+      "maxPadCentreErrorMm": 0.0016129000000049132,
+      "width": 18.5081,
+      "height": 20.704,
+      "sourceOriginOffset": {
+        "x": 0.00014731999999773038,
+        "y": 1.792887079999997
+      }
+    },
+    {
+      "designator": "ENC05",
+      "pads": 7,
+      "maxPadCentreErrorMm": 0.00016256000000547388,
+      "width": 18.5081,
+      "height": 20.704,
+      "sourceOriginOffset": {
+        "x": 0.00014731999999773038,
+        "y": 1.792887079999997
+      }
+    },
+    {
+      "designator": "ENC06",
+      "pads": 7,
+      "maxPadCentreErrorMm": 0.00039877999999937686,
+      "width": 18.5081,
+      "height": 20.704,
+      "sourceOriginOffset": {
+        "x": 0.00014731999999773038,
+        "y": 1.792887079999997
+      }
+    },
+    {
+      "designator": "ENC07",
+      "pads": 7,
+      "maxPadCentreErrorMm": 0.00016256000000680615,
+      "width": 18.5081,
+      "height": 20.704,
+      "sourceOriginOffset": {
+        "x": 0.00014731999999773038,
+        "y": 1.792887079999997
+      }
+    },
+    {
+      "designator": "ENC08",
+      "pads": 7,
+      "maxPadCentreErrorMm": 0.0016129000000049132,
+      "width": 18.5081,
+      "height": 20.704,
+      "sourceOriginOffset": {
+        "x": 0.00014731999999773038,
+        "y": 1.792887079999997
+      }
+    },
+    {
+      "designator": "ENC09",
+      "pads": 7,
+      "maxPadCentreErrorMm": 0.0015798799999995339,
+      "width": 18.5081,
+      "height": 20.704,
+      "sourceOriginOffset": {
+        "x": 0.00014731999999773038,
+        "y": 1.792887079999997
+      }
+    },
+    {
+      "designator": "R25",
+      "pads": 5,
+      "maxPadCentreErrorMm": 0,
+      "width": 11.8081,
+      "height": 13.731,
+      "sourceOriginOffset": {
+        "x": 0.00014088000000089806,
+        "y": 1.2936598800000025
+      }
+    },
+    {
+      "designator": "C73",
+      "pads": 2,
+      "maxPadCentreErrorMm": 0,
+      "width": 8.0398,
+      "height": 8.0721,
+      "sourceOriginOffset": {
+        "x": 0.018360000000002152,
+        "y": 0.03550000000000067
+      }
+    },
+    {
+      "designator": "OLED1",
+      "pads": 4,
+      "maxPadCentreErrorMm": 0,
+      "width": 71.9999,
+      "height": 42.9999,
+      "sourceOriginOffset": {
+        "x": 0.04676124000000925,
+        "y": -0.0008610599999974156
+      }
+    }
+  ],
+  "fastenerEnvelopeDiameterMm": 6,
+  "fastenerDimensionProvisional": true,
+  "oledHeightAssumptionMm": 30,
+  "carrierMountingHolesAdded": false,
+  "cadEditsApplied": false
+}

@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "operation_id": "pcb-layout:a86c4345",
+  "layoutId": "e9170077-9952-4055-8b6f-d1250be22342",
+  "previewImagePath": "C:\\Users\\Sjoerd\\AppData\\Local\\Temp\\easyeda-copilot-mcp\\pcb-previews\\e9170077-9952-4055-8b6f-d1250be22342.png",
+  "previewSvgPath": "C:\\Users\\Sjoerd\\AppData\\Local\\Temp\\easyeda-copilot-mcp\\pcb-previews\\e9170077-9952-4055-8b6f-d1250be22342.svg",
+  "debugArtifactsDir": "C:\\Users\\Sjoerd\\AppData\\Local\\Temp\\easyeda-copilot-mcp\\pcb-layout-debug\\e9170077-9952-4055-8b6f-d1250be22342",
+  "debugArtifactsIndexPath": "C:\\Users\\Sjoerd\\AppData\\Local\\Temp\\easyeda-copilot-mcp\\pcb-layout-debug\\e9170077-9952-4055-8b6f-d1250be22342\\index.json",
+  "debugArtifacts": [
+    {
+      "name": "seed_smoke",
+      "path": "C:\\Users\\Sjoerd\\AppData\\Local\\Temp\\easyeda-copilot-mcp\\pcb-layout-debug\\e9170077-9952-4055-8b6f-d1250be22342\\block\\seed_smoke.svg"
+    }
+  ],
+  "content": "status: preview\n\nPREVIEW ONLY: true\nplaced selected components: 2 / 277\nignored components: 275\n- SW1\n- SW2\n- SW3\n- SW4\n- SW5\n- SW6\n- SW7\n- SW8\n- SW9\n- SW10\n- SW11\n- SW12\n- SW13\n- SW14\n- SW15\n- SW16\n- SW17\n- SW18\n- SW19\n- SW20\n- SW21\n- SW22\n- SW23\n- SW24\n- ... 251 more\npreview warnings: 1\n- PREVIEW ONLY: this placement contains only selected components and must not be treated as a final PCB layout.\n\nDSL:\nok: true\nwarnings: 1\n- PREVIEW ONLY: this placement contains only selected components and must not be treated as a final PCB layout.\n\nPlacement:\nok: true\n\nQuality:\nok: true\ngraph diagnostics: 7\n- warning v2_solver: Block postrefine: geometric; 0 moves, 6 ms\n- warning v2_solver: Block postrefine: geometric; 0 moves, 5 ms\n- warning v2_solver: Staged block search: 1 beam/singles hypotheses; 1 selected for pairs; routing metric=geometric; 1 duplicate/near-duplicate postrefine calls skipped (0.15 mm pose, tight electrical gates). Originals retained.\n- warning v2_solver: Block checkpoint portfolio: 5 legal candidates, 2 retained; original/singles: score=13862.24, electrical=7536.00, wire=11.28, area=1038.68; original/beam: score=14069.89, electrical=7738.45, wire=11.21, area=1039.98\n- warning v2_solver: Board soft spacing: 3.00mm extra, density 0.045, compactness scale 0.100\n- warning v2_solver: Block portfolio: 1 blocks, 17 candidates, 0 accepted\n- warning inferred_silkscreen_occupancy: U5: occupied body was inferred from footprint silkscreen; verify which side the physical body occupies or set component occupancy explicitly.\nwarnings: 1\n- 7 placement graph warning(s)."
+}

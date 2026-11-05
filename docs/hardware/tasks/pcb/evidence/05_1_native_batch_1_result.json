@@ -1,0 +1,209 @@
+{
+  "checkpoint": "n91xnbm3fe8n8hox",
+  "result": {
+    "batch": 1,
+    "requested": 49,
+    "applied": 49,
+    "errors": [],
+    "results": [
+      {
+        "designator": "U3",
+        "applied": true
+      },
+      {
+        "designator": "U2",
+        "applied": true
+      },
+      {
+        "designator": "U6",
+        "applied": true
+      },
+      {
+        "designator": "U4",
+        "applied": true
+      },
+      {
+        "designator": "U7",
+        "applied": true
+      },
+      {
+        "designator": "U8",
+        "applied": true
+      },
+      {
+        "designator": "U1",
+        "applied": true
+      },
+      {
+        "designator": "Q1",
+        "applied": true
+      },
+      {
+        "designator": "C73",
+        "applied": true
+      },
+      {
+        "designator": "J2",
+        "applied": true
+      },
+      {
+        "designator": "C27",
+        "applied": true
+      },
+      {
+        "designator": "C29",
+        "applied": true
+      },
+      {
+        "designator": "C31",
+        "applied": true
+      },
+      {
+        "designator": "C33",
+        "applied": true
+      },
+      {
+        "designator": "C54",
+        "applied": true
+      },
+      {
+        "designator": "C55",
+        "applied": true
+      },
+      {
+        "designator": "C56",
+        "applied": true
+      },
+      {
+        "designator": "C57",
+        "applied": true
+      },
+      {
+        "designator": "C58",
+        "applied": true
+      },
+      {
+        "designator": "C59",
+        "applied": true
+      },
+      {
+        "designator": "C71",
+        "applied": true
+      },
+      {
+        "designator": "C70",
+        "applied": true
+      },
+      {
+        "designator": "C68",
+        "applied": true
+      },
+      {
+        "designator": "C67",
+        "applied": true
+      },
+      {
+        "designator": "C69",
+        "applied": true
+      },
+      {
+        "designator": "C63",
+        "applied": true
+      },
+      {
+        "designator": "C64",
+        "applied": true
+      },
+      {
+        "designator": "C65",
+        "applied": true
+      },
+      {
+        "designator": "C66",
+        "applied": true
+      },
+      {
+        "designator": "C72",
+        "applied": true
+      },
+      {
+        "designator": "C50",
+        "applied": true
+      },
+      {
+        "designator": "C60",
+        "applied": true
+      },
+      {
+        "designator": "C61",
+        "applied": true
+      },
+      {
+        "designator": "C62",
+        "applied": true
+      },
+      {
+        "designator": "C32",
+        "applied": true
+      },
+      {
+        "designator": "C28",
+        "applied": true
+      },
+      {
+        "designator": "C30",
+        "applied": true
+      },
+      {
+        "designator": "D46",
+        "applied": true
+      },
+      {
+        "designator": "D47",
+        "applied": true
+      },
+      {
+        "designator": "D48",
+        "applied": true
+      },
+      {
+        "designator": "D49",
+        "applied": true
+      },
+      {
+        "designator": "D51",
+        "applied": true
+      },
+      {
+        "designator": "D52",
+        "applied": true
+      },
+      {
+        "designator": "D54",
+        "applied": true
+      },
+      {
+        "designator": "D55",
+        "applied": true
+      },
+      {
+        "designator": "D56",
+        "applied": true
+      },
+      {
+        "designator": "D57",
+        "applied": true
+      },
+      {
+        "designator": "R19",
+        "applied": true
+      },
+      {
+        "designator": "R28",
+        "applied": true
+      }
+    ]
+  },
+  "artifacts": [],
+  "operation_id": "mutation:8776c515"
+}

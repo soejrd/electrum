@@ -7,7 +7,7 @@ Current design: **Daisy Seed Rev5 + STM32G0B1RCT6**, on a custom carrier being d
 - Seed owns synthesis, sequencing, audio conversion, USB/MIDI and onboard-flash saves. G0 owns panel scanning, OLED, LEDs and master-pot readings.
 - Fixed panel: 35 buttons, nine encoders, 26 RGB LEDs, OLED and 9 mm single-gang B10K pot.
 - Connections: USB-C power/data, mono line input, L/R line outputs, stereo headphones, Type A TRS MIDI IN/OUT. Stereo USB audio/MIDI; sixteen internal tracks.
-- 5 V / 3 A USB-C source; rear switch directly cuts power. Seed mounts on removable headers and receives protected power through an internal micro-USB pigtail.
+- 5 V / 3 A USB-C source; the on-carrier rear slide switch SW29 directly cuts power. Seed mounts on removable headers and receives protected power through an internal micro-USB pigtail.
 - Seed codec plus PAM8908 headphones. Line/headphones share the mix and master control; USB recording level is independent.
 - Explicit saves to Seed onboard flash; no SD, extra carrier memory, standby rail or managed shutdown.
 

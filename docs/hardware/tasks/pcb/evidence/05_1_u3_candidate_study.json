@@ -1,0 +1,915 @@
+{
+  "coordinate_frame": "native PCB mm, positive Y upward",
+  "source": "live schematic/PCB snapshots after owner LED-ground repair",
+  "u3_pad_count": 64,
+  "control_endpoint_count": 110,
+  "endpoints": [
+    {
+      "net": "ENC1_A",
+      "owner": "ENC01",
+      "native_mm": [
+        127.5,
+        91.4
+      ]
+    },
+    {
+      "net": "ENC1_B",
+      "owner": "ENC01",
+      "native_mm": [
+        127.5,
+        91.4
+      ]
+    },
+    {
+      "net": "ENC2_A",
+      "owner": "ENC02",
+      "native_mm": [
+        150.5,
+        91.4
+      ]
+    },
+    {
+      "net": "ENC2_B",
+      "owner": "ENC02",
+      "native_mm": [
+        150.5,
+        91.4
+      ]
+    },
+    {
+      "net": "ENC3_A",
+      "owner": "ENC03",
+      "native_mm": [
+        173.5,
+        91.4
+      ]
+    },
+    {
+      "net": "ENC3_B",
+      "owner": "ENC03",
+      "native_mm": [
+        173.5,
+        91.4
+      ]
+    },
+    {
+      "net": "ENC4_A",
+      "owner": "ENC04",
+      "native_mm": [
+        196.5,
+        91.4
+      ]
+    },
+    {
+      "net": "ENC4_B",
+      "owner": "ENC04",
+      "native_mm": [
+        196.5,
+        91.4
+      ]
+    },
+    {
+      "net": "ENC5_A",
+      "owner": "ENC05",
+      "native_mm": [
+        127.5,
+        68.4
+      ]
+    },
+    {
+      "net": "ENC5_B",
+      "owner": "ENC05",
+      "native_mm": [
+        127.5,
+        68.4
+      ]
+    },
+    {
+      "net": "ENC6_A",
+      "owner": "ENC06",
+      "native_mm": [
+        150.5,
+        68.4
+      ]
+    },
+    {
+      "net": "ENC6_B",
+      "owner": "ENC06",
+      "native_mm": [
+        150.5,
+        68.4
+      ]
+    },
+    {
+      "net": "ENC7_A",
+      "owner": "ENC07",
+      "native_mm": [
+        173.5,
+        68.4
+      ]
+    },
+    {
+      "net": "ENC7_B",
+      "owner": "ENC07",
+      "native_mm": [
+        173.5,
+        68.4
+      ]
+    },
+    {
+      "net": "ENC8_A",
+      "owner": "ENC08",
+      "native_mm": [
+        196.5,
+        68.4
+      ]
+    },
+    {
+      "net": "ENC8_B",
+      "owner": "ENC08",
+      "native_mm": [
+        196.5,
+        68.4
+      ]
+    },
+    {
+      "net": "ENC9_A",
+      "owner": "ENC09",
+      "native_mm": [
+        10.6,
+        68.4
+      ]
+    },
+    {
+      "net": "ENC9_B",
+      "owner": "ENC09",
+      "native_mm": [
+        10.6,
+        68.4
+      ]
+    },
+    {
+      "net": "ENC9_SW_D",
+      "owner": "ENC09",
+      "native_mm": [
+        10.6,
+        68.4
+      ]
+    },
+    {
+      "net": "MATRIX_COL1",
+      "owner": "ENC02",
+      "native_mm": [
+        150.5,
+        91.4
+      ]
+    },
+    {
+      "net": "MATRIX_COL1",
+      "owner": "SW1",
+      "native_mm": [
+        7.5,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_COL1",
+      "owner": "SW10",
+      "native_mm": [
+        122.7,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_COL1",
+      "owner": "SW19",
+      "native_mm": [
+        33.1,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_COL1",
+      "owner": "SW32",
+      "native_mm": [
+        84.3,
+        32.1
+      ]
+    },
+    {
+      "net": "MATRIX_COL2",
+      "owner": "ENC03",
+      "native_mm": [
+        173.5,
+        91.4
+      ]
+    },
+    {
+      "net": "MATRIX_COL2",
+      "owner": "SW11",
+      "native_mm": [
+        135.5,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_COL2",
+      "owner": "SW2",
+      "native_mm": [
+        20.3,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_COL2",
+      "owner": "SW20",
+      "native_mm": [
+        45.9,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_COL2",
+      "owner": "SW33",
+      "native_mm": [
+        97.1,
+        32.095
+      ]
+    },
+    {
+      "net": "MATRIX_COL3",
+      "owner": "ENC04",
+      "native_mm": [
+        196.5,
+        91.4
+      ]
+    },
+    {
+      "net": "MATRIX_COL3",
+      "owner": "SW12",
+      "native_mm": [
+        148.3,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_COL3",
+      "owner": "SW21",
+      "native_mm": [
+        58.7,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_COL3",
+      "owner": "SW3",
+      "native_mm": [
+        33.1,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_COL3",
+      "owner": "SW34",
+      "native_mm": [
+        109.894,
+        32.1
+      ]
+    },
+    {
+      "net": "MATRIX_COL4",
+      "owner": "ENC05",
+      "native_mm": [
+        127.5,
+        68.4
+      ]
+    },
+    {
+      "net": "MATRIX_COL4",
+      "owner": "SW13",
+      "native_mm": [
+        161.1,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_COL4",
+      "owner": "SW22",
+      "native_mm": [
+        135.5,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_COL4",
+      "owner": "SW35",
+      "native_mm": [
+        84.3,
+        44.9
+      ]
+    },
+    {
+      "net": "MATRIX_COL4",
+      "owner": "SW4",
+      "native_mm": [
+        45.9,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_COL5",
+      "owner": "ENC06",
+      "native_mm": [
+        150.5,
+        68.4
+      ]
+    },
+    {
+      "net": "MATRIX_COL5",
+      "owner": "SW14",
+      "native_mm": [
+        173.9,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_COL5",
+      "owner": "SW23",
+      "native_mm": [
+        148.3,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_COL5",
+      "owner": "SW36",
+      "native_mm": [
+        97.095,
+        44.9
+      ]
+    },
+    {
+      "net": "MATRIX_COL5",
+      "owner": "SW5",
+      "native_mm": [
+        58.7,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_COL6",
+      "owner": "ENC07",
+      "native_mm": [
+        173.5,
+        68.4
+      ]
+    },
+    {
+      "net": "MATRIX_COL6",
+      "owner": "SW15",
+      "native_mm": [
+        186.7,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_COL6",
+      "owner": "SW24",
+      "native_mm": [
+        161.1,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_COL6",
+      "owner": "SW43",
+      "native_mm": [
+        98.2,
+        68.7
+      ]
+    },
+    {
+      "net": "MATRIX_COL6",
+      "owner": "SW6",
+      "native_mm": [
+        71.5,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_COL7",
+      "owner": "ENC08",
+      "native_mm": [
+        196.5,
+        68.4
+      ]
+    },
+    {
+      "net": "MATRIX_COL7",
+      "owner": "SW16",
+      "native_mm": [
+        199.5,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_COL7",
+      "owner": "SW25",
+      "native_mm": [
+        173.9,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_COL7",
+      "owner": "SW42",
+      "native_mm": [
+        98.2,
+        78.2
+      ]
+    },
+    {
+      "net": "MATRIX_COL7",
+      "owner": "SW7",
+      "native_mm": [
+        84.3,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_COL8",
+      "owner": "SW17",
+      "native_mm": [
+        7.5,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_COL8",
+      "owner": "SW26",
+      "native_mm": [
+        186.706,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_COL8",
+      "owner": "SW44",
+      "native_mm": [
+        98.2,
+        87.7
+      ]
+    },
+    {
+      "net": "MATRIX_COL8",
+      "owner": "SW8",
+      "native_mm": [
+        97.1,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_COL9",
+      "owner": "ENC01",
+      "native_mm": [
+        127.5,
+        91.4
+      ]
+    },
+    {
+      "net": "MATRIX_COL9",
+      "owner": "SW18",
+      "native_mm": [
+        20.3,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_COL9",
+      "owner": "SW27",
+      "native_mm": [
+        199.5,
+        42.995
+      ]
+    },
+    {
+      "net": "MATRIX_COL9",
+      "owner": "SW9",
+      "native_mm": [
+        109.9,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW1",
+      "owner": "SW1",
+      "native_mm": [
+        7.5,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW1",
+      "owner": "SW2",
+      "native_mm": [
+        20.3,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW1",
+      "owner": "SW3",
+      "native_mm": [
+        33.1,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW1",
+      "owner": "SW4",
+      "native_mm": [
+        45.9,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW1",
+      "owner": "SW5",
+      "native_mm": [
+        58.7,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW1",
+      "owner": "SW6",
+      "native_mm": [
+        71.5,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW1",
+      "owner": "SW7",
+      "native_mm": [
+        84.3,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW1",
+      "owner": "SW8",
+      "native_mm": [
+        97.1,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW1",
+      "owner": "SW9",
+      "native_mm": [
+        109.9,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW2",
+      "owner": "SW10",
+      "native_mm": [
+        122.7,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW2",
+      "owner": "SW11",
+      "native_mm": [
+        135.5,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW2",
+      "owner": "SW12",
+      "native_mm": [
+        148.3,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW2",
+      "owner": "SW13",
+      "native_mm": [
+        161.1,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW2",
+      "owner": "SW14",
+      "native_mm": [
+        173.9,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW2",
+      "owner": "SW15",
+      "native_mm": [
+        186.7,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW2",
+      "owner": "SW16",
+      "native_mm": [
+        199.5,
+        12.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW2",
+      "owner": "SW17",
+      "native_mm": [
+        7.5,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_ROW2",
+      "owner": "SW18",
+      "native_mm": [
+        20.3,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_ROW3",
+      "owner": "SW19",
+      "native_mm": [
+        33.1,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_ROW3",
+      "owner": "SW20",
+      "native_mm": [
+        45.9,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_ROW3",
+      "owner": "SW21",
+      "native_mm": [
+        58.7,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_ROW3",
+      "owner": "SW22",
+      "native_mm": [
+        135.5,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_ROW3",
+      "owner": "SW23",
+      "native_mm": [
+        148.3,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_ROW3",
+      "owner": "SW24",
+      "native_mm": [
+        161.1,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_ROW3",
+      "owner": "SW25",
+      "native_mm": [
+        173.9,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_ROW3",
+      "owner": "SW26",
+      "native_mm": [
+        186.706,
+        43.0
+      ]
+    },
+    {
+      "net": "MATRIX_ROW3",
+      "owner": "SW27",
+      "native_mm": [
+        199.5,
+        42.995
+      ]
+    },
+    {
+      "net": "MATRIX_ROW4",
+      "owner": "ENC01",
+      "native_mm": [
+        127.5,
+        91.4
+      ]
+    },
+    {
+      "net": "MATRIX_ROW4",
+      "owner": "SW32",
+      "native_mm": [
+        84.3,
+        32.1
+      ]
+    },
+    {
+      "net": "MATRIX_ROW4",
+      "owner": "SW33",
+      "native_mm": [
+        97.1,
+        32.095
+      ]
+    },
+    {
+      "net": "MATRIX_ROW4",
+      "owner": "SW34",
+      "native_mm": [
+        109.894,
+        32.1
+      ]
+    },
+    {
+      "net": "MATRIX_ROW4",
+      "owner": "SW35",
+      "native_mm": [
+        84.3,
+        44.9
+      ]
+    },
+    {
+      "net": "MATRIX_ROW4",
+      "owner": "SW36",
+      "native_mm": [
+        97.095,
+        44.9
+      ]
+    },
+    {
+      "net": "MATRIX_ROW4",
+      "owner": "SW42",
+      "native_mm": [
+        98.2,
+        78.2
+      ]
+    },
+    {
+      "net": "MATRIX_ROW4",
+      "owner": "SW43",
+      "native_mm": [
+        98.2,
+        68.7
+      ]
+    },
+    {
+      "net": "MATRIX_ROW4",
+      "owner": "SW44",
+      "native_mm": [
+        98.2,
+        87.7
+      ]
+    },
+    {
+      "net": "MATRIX_ROW5",
+      "owner": "ENC02",
+      "native_mm": [
+        150.5,
+        91.4
+      ]
+    },
+    {
+      "net": "MATRIX_ROW5",
+      "owner": "ENC03",
+      "native_mm": [
+        173.5,
+        91.4
+      ]
+    },
+    {
+      "net": "MATRIX_ROW5",
+      "owner": "ENC04",
+      "native_mm": [
+        196.5,
+        91.4
+      ]
+    },
+    {
+      "net": "MATRIX_ROW5",
+      "owner": "ENC05",
+      "native_mm": [
+        127.5,
+        68.4
+      ]
+    },
+    {
+      "net": "MATRIX_ROW5",
+      "owner": "ENC06",
+      "native_mm": [
+        150.5,
+        68.4
+      ]
+    },
+    {
+      "net": "MATRIX_ROW5",
+      "owner": "ENC07",
+      "native_mm": [
+        173.5,
+        68.4
+      ]
+    },
+    {
+      "net": "MATRIX_ROW5",
+      "owner": "ENC08",
+      "native_mm": [
+        196.5,
+        68.4
+      ]
+    },
+    {
+      "net": "OLED_SCL",
+      "owner": "OLED1",
+      "native_mm": [
+        56.5,
+        78.0
+      ]
+    },
+    {
+      "net": "OLED_SDA",
+      "owner": "OLED1",
+      "native_mm": [
+        56.5,
+        78.0
+      ]
+    },
+    {
+      "net": "PANEL_MAIN_RX",
+      "owner": "U5",
+      "native_mm": [
+        76.2,
+        70.358
+      ]
+    },
+    {
+      "net": "PANEL_MAIN_TX",
+      "owner": "U5",
+      "native_mm": [
+        76.2,
+        70.358
+      ]
+    },
+    {
+      "net": "VOLUME",
+      "owner": "R25",
+      "native_mm": [
+        10.6,
+        91.5
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "name": "right_control_band",
+      "native_mm": {
+        "x": 162,
+        "y": 27
+      },
+      "endpoint_manhattan_sum_mm": 9774.63,
+      "note": "Centre-distance screening only; no pad escape, support-envelope, or routability pass."
+    },
+    {
+      "name": "central_transition",
+      "native_mm": {
+        "x": 109,
+        "y": 55
+      },
+      "endpoint_manhattan_sum_mm": 8473.446,
+      "note": "Centre-distance screening only; no pad escape, support-envelope, or routability pass."
+    }
+  ],
+  "height_assumption_mm": 30,
+  "u5_intent": "Retain owner pose and socket geometry; no movement justified yet.",
+  "limitations": [
+    "A distance sum does not establish PCB routing or ground-return capacity.",
+    "Candidate regions must be tested against actual pads and complete support clusters.",
+    "Do not use unmeasured OLED fastener space as free board area."
+  ]
+}

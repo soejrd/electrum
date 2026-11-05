@@ -1,0 +1,12 @@
+[
+  {
+    "code": "PCB_INTENT_MOUNTING_HOLES",
+    "severity": "info",
+    "message": "No mounting holes were identified in the provided schematic or placement DSL. Consider adding at least one mounting hole or confirm that the board is secured by another method."
+  },
+  {
+    "code": "PCB_INTENT_PREVIEW_SCOPE",
+    "severity": "info",
+    "message": "Intent validation is limited to components selected by the placement preview."
+  }
+]

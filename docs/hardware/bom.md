@@ -109,6 +109,8 @@ Wiring: [LEDs](leds.md), [display](display.md).
 | 1 | 100 kΩ | Buffer input pull-down |
 | 2 footprints, DNP initially | 2.2 kΩ | OLED I²C pull-ups; populate only if module pull-ups are insufficient |
 
+Package check, 5 November 2026: PCB1_1 uses an **8 mm through-hole, 3.50 mm-pitch footprint for C73**, while its selected catalogue device's default footprint is 6.3 mm SMD. The owner confirmed C73 is suitable for the current layout, closing the placement fit check. Retain the actual through-hole CAD geometry; the final supplier/assembly BOM must identify the owner-confirmed fitted part rather than infer its package from the catalogue default.
+
 ## Audio support
 
 Wiring: [Audio](audio.md). Do not duplicate Seed's onboard coupling or output resistors.
@@ -152,10 +154,10 @@ Wiring: [I/O](io.md).
 | 1 set | Pigtail PCB termination | Solder pads + strain relief; no additional breakout module |
 | 2 | 1×20 female socket strip | 2.54 mm pitch; Seed landing pattern/row spacing, correct insertion height |
 | 5 | 3.5 mm stereo jack, XKB **PJ-320A** (C2884926), right-angle through-hole | CN1 mono line input, CN2 stereo line output, CN3 headphones, CN4 MIDI IN, CN5 MIDI OUT. Pads: 4=tip, 2=ring, 5=sleeve, 3=switch left No-Connect. CN4 sleeve stays isolated from board ground; owner-installed, see [assembly](jlc-assembly.md) |
-| 1 | Rear SPST power switch | Owner-supplied external switch; ≥3 A DC at ≥5 V; two active pads cut VBUS, not ground; optional third pad |
-| 1 set | Rear switch harness termination | Three 3 A-rated PCB pads or connector (J3); common to PWR_IN, one throw to VBUS_PORT |
+| 1 | Rear SPST power switch | On-carrier slide switch **SW29** (SK12D07VG5, footprint SW-TH_SK12D07VG5-1); ≥3 A DC at ≥5 V; pole to PWR_IN, one throw to VBUS_PORT, other contacts open; cuts VBUS, not ground |
+| 1 set | PCB probe points (test pads) | 19 x Test-Point-0.5mm: VBUS_PORT, EFUSE_EN, 5V_MAIN, 3V3_PANEL, 3V3_SEED, GND x8, SWDIO, SWCLK_BOOT0, NRST, PANEL UART TX/RX, LED_END chain; not fitted parts |
 | 1 | OLED four-pin connector | Actual module pin order/pitch; 3.3 V, GND, SCL, SDA |
-| 1 set | G0 SWD test pads | SWDIO, SWCLK, NRST, GND, 3V3_PANEL reference; no probe power feed |
+| 1 set | G0 SWD test pads | SWDIO, SWCLK, NRST, GND, 3V3_PANEL reference; no probe power feed. Realised as SWDIO/SWCLK/NRST/GND/3V3_PANEL probe points |
 | 1 set | Seed recovery access | Retain access to onboard BOOT/RESET/debug contacts and micro-USB; no extra recovery MCU |
 | 32 + 3 | Button caps | Existing round + rectangular panel positions; match switch stems |
 | 9 + 1 | Encoder knobs + pot knob | Match shafts and fixed panel |

@@ -1,0 +1,14 @@
+✔ passes exact 40-pad footprint using the short local footprint identity (0.9746ms)
+✔ preserves normal catalogue fallback when no sidecar exists (0.1185ms)
+✔ rejects unknown component instead of silently ignoring stale data (0.2518ms)
+✔ rejects malformed override data (0.0935ms)
+✔ all U5 pad centers and drills match the native footprint export (2.1264ms)
+✔ Windows native loader defaults to CPU and preserves explicit selections (309.5557ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 377.1931

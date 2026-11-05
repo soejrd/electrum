@@ -15,17 +15,17 @@
 
 Do not join 3V3_PANEL and 3V3_SEED. Seed VIN pin 39 is NC. No second normal power feed.
 
-## Rear switch harness — J3
+## Rear switch — SW29
 
-Three 3 A-rated connector pins for the owner-supplied rear switch. Do not assume the switch's physical terminal order; check continuity.
+The rear switch is now the PCB-mounted slide switch **SW29** (SK12D07VG5, footprint `SW-TH_SK12D07VG5-1`), not the J3 three-pin harness. It is the same owner-supplied switch, moved onto the carrier at the rear-left edge. J3 still exists only in the earlier Board1 copy and is not part of the live board. Do not assume the switch's physical terminal order; check continuity.
 
-| J3 connector pin | Connection |
+| SW29 pad | Connection |
 | --- | --- |
-| 1 | VBUS_PORT: USB-C VBUS before the switch |
+| 3 | VBUS_PORT: USB-C VBUS before the switch |
 | 2 | PWR_IN: switched input to the LDO and eFuse |
-| 3 | Optional third pin; leave open for an SPDT switch, or use if the purchased switch requires it |
+| 1, 4, 5 | Unused, no net |
 
-Wire the switch common to J3 pin 2 and one throw to J3 pin 1. Leave the other throw unconnected. J3 pin 3 is a spare connection only; it must not carry the switched path in parallel with pins 1–2. This keeps the switch in series with VBUS and downstream of the input protection.
+The switch stays in series with VBUS and downstream of the input protection: pole to PWR_IN, one throw to VBUS_PORT, other contacts open. Only the two active contacts may carry the switched path. Use the switch contact rating for the 3 A envelope and include the contact resistance in the drop budget. The adjacent `VBUS` probe pad sits on VBUS_PORT; see [PCB probe points](controller.md#pcb-probe-points).
 
 ## TUSB320LAIRWBR — X2QFN-12
 

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "kind": "block",
+  "label": "seed_regression",
+  "inputSha256": "a87546ca294d0e78a4b6201730bbeecb4c7f8b2fce304ba0c89a43cb8db477de",
+  "pid": 19880,
+  "threadId": 0,
+  "backendRequest": {
+    "variable": "PCB_BLOCK_BACKEND",
+    "requested": "auto",
+    "explicit": false,
+    "threadsVariable": null,
+    "threads": null
+  },
+  "stage": "initial",
+  "batchSize": 1,
+  "encodeMs": 1.5364000000008673,
+  "index": 0,
+  "capturedAt": "2026-11-05T20:04:01.996Z",
+  "status": "started"
+}

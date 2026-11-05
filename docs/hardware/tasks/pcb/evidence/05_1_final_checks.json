@@ -1,0 +1,455 @@
+{
+  "date": "2026-11-05",
+  "project": "MD-01",
+  "board": "Board2 / PCB1_1",
+  "pcb_uuid": "4f1e3261a2e5879a",
+  "instance_id": "2711314c-9504-47e7-86f2-af7922c2f919",
+  "phase": "5.1",
+  "status": "PASS: CAD floorplan checked; owner confirmed USB-plug and C73 fit",
+  "final_checkpoint": "9d7xpz1e9fr0zbhh",
+  "pre_placement_checkpoint": "ocsclqdycil17scc",
+  "recovery_note": "Pre-placement checkpoint predates the owner D50 edge move; avoid restoring over intervening owner work.",
+  "method": "Dedicated layout tool validated/solved blocks; full automatic packing was cancelled. Applied locally checked poses through guarded native MCP batches.",
+  "mcp_runtime": {
+    "version": "1.3.2",
+    "backend": "0.4.0",
+    "fresh_cli_id": "a6p9",
+    "fresh_runtime_stopped": true,
+    "fresh_U5_block_operation": "pcb-layout:4ed2dde4",
+    "U5_block_passed": true,
+    "full_automatic_operations_cancelled": [
+      "pcb-layout:b7587e2c",
+      "pcb-layout:86441f16",
+      "pcb-layout:e36b883a",
+      "pcb-layout:5ae1013f"
+    ],
+    "full_automatic_placement_pass_claimed": false,
+    "all_task_operations_terminal": true
+  },
+  "application_operations": [
+    "mutation:8776c515",
+    "mutation:08fc1012",
+    "mutation:76589583",
+    "mutation:bfc74d5b",
+    "mutation:bbe961b6",
+    "mutation:c7a17fed"
+  ],
+  "changes": {
+    "initial_support_positions_applied": 196,
+    "power_refinement_positions": 13,
+    "owner_LED_resistor_refinement": [
+      "R42"
+    ],
+    "owner_moved_component": "D50",
+    "original_fixed_positions_preserved": 81,
+    "final_fixed_positions_preserved": 82,
+    "outline_changed": false,
+    "pad_nets_changed_by_agent": false,
+    "footprints_changed": false,
+    "routing_applied": false,
+    "rules_changed": false
+  },
+  "owner_changes_and_assumptions": {
+    "LED_ground_repair": "Owner merged LED1..LED26 pin 2 to GND in schematic and PCB; verified before placement.",
+    "D50_native_mm": {
+      "x": 121.031,
+      "y": 101.6,
+      "rotation": 0
+    },
+    "D50_is_now_fixed": true,
+    "R42_native_mm": {
+      "x": 119.0,
+      "y": 101.5,
+      "rot": 90
+    },
+    "OLED_height_clearance_mm": 30,
+    "OLED_height_is_measured": false,
+    "OLED_standoff_diameter_owner_estimate_mm": 5,
+    "OLED_fastener_reserved_diameter_mm": 6,
+    "reserved_radial_margin_over_owner_estimate_mm": 0.5,
+    "estimated_5mm_fastener_to_USB_shield_pad_CAD_horizontal_gap_mm": 0.50808,
+    "Seed_current_arrangement_accepted_by_owner": true,
+    "Seed_USB_plug_body_dimensions": "Not measured by agent; owner confirmed fitted plug is suitable on 2026-11-05.",
+    "Seed_USB_plug_fit_owner_confirmed": true,
+    "C73_fit_owner_confirmed": true,
+    "confirmation_date": "2026-11-05"
+  },
+  "checks": {
+    "native_readback": {
+      "checkpoint": "ay87jk769b34iho6",
+      "result": {
+        "pcb": "4f1e3261a2e5879a",
+        "components": 277,
+        "topComponents": 277,
+        "fixedChecked": 82,
+        "padsChecked": 885,
+        "maxPadErrorMm": 0.0028671548802090383,
+        "errors": []
+      },
+      "artifacts": [],
+      "operation_id": "mutation:0beeaca6"
+    },
+    "source_preservation": {
+      "records": 2444,
+      "changed_record_types": {
+        "DOCHEAD": 1,
+        "COMPONENT": 196,
+        "ATTR": 459
+      },
+      "original_fixed_transforms_unchanged": 81,
+      "pad_net_changes": [],
+      "outline_changes": [],
+      "fixed_component_changes": [],
+      "footprint_device_designator_value_changes": [],
+      "unexpected_changes": [],
+      "copper_primitives": {
+        "LINE": 0,
+        "ARC": 0,
+        "VIA": 0,
+        "POUR": 0,
+        "FILL": 0
+      },
+      "owner_D50_native_mm": {
+        "x": 121.031,
+        "y": 101.6,
+        "rotation": 0
+      },
+      "comparison_baseline": "After owner LED-ground repair, before agent placement."
+    },
+    "native_DRC": {
+      "clearance_errors": 0,
+      "unrouted_connections": 738
+    },
+    "top_components": 277,
+    "pads_and_nets_checked": 885,
+    "additional_reconciled_instance_pad_centres": 74,
+    "main_corridors_found": 10,
+    "MCU_escape_ring_mm": 0.8,
+    "ground_via_reservation_square_mm": 1,
+    "images_reviewed": [
+      "05_1_live_floorplan.png",
+      "05_1_live_mcu.png",
+      "05_1_live_audio.png",
+      "05_1_annotated_floorplan.png"
+    ]
+  },
+  "placement_rationale": {
+    "U3": {
+      "selected_native_mm": {
+        "x": 109.5,
+        "y": 55.5,
+        "rot": 0
+      },
+      "two_region_study": [
+        {
+          "name": "right_control_band",
+          "native_mm": {
+            "x": 162,
+            "y": 27
+          },
+          "endpoint_manhattan_sum_mm": 9774.63,
+          "note": "Centre-distance screening only; no pad escape, support-envelope, or routability pass."
+        },
+        {
+          "name": "central_transition",
+          "native_mm": {
+            "x": 109,
+            "y": 55
+          },
+          "endpoint_manhattan_sum_mm": 8473.446,
+          "note": "Centre-distance screening only; no pad escape, support-envelope, or routability pass."
+        }
+      ],
+      "reason": "Central transition reduces control fan-in distance and leaves a complete bypass/reference/reset cluster, lead-field escape ring and accessible debug pads. Right control band is tighter for the full cluster and lengthens OLED/pot/Seed links."
+    },
+    "U5": {
+      "selected_native_mm": {
+        "x": 76.2,
+        "y": 70.358,
+        "rot": -90.00000000000001
+      },
+      "reason": "Retained owner pose and all socket geometry; no shift justified. Keep the service approach empty and remove OLED for recovery access."
+    },
+    "U2": "Moved from native (20.5,93) to (20.5,87) with its local support parts, reopening the switched-return corridor.",
+    "C73": "Used actual 8 mm through-hole CAD body and 3.5 mm lead spacing, not the catalogue-default SMD geometry."
+  },
+  "test_access": {
+    "probe_count": 19,
+    "probes": [
+      {
+        "designator": "3V3_P",
+        "net": "3V3_PANEL",
+        "native_mm": {
+          "x": 110.5,
+          "y": 47.5,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Top access outside OLED/Seed body keepouts",
+        "nearest_ground_probe": "GND",
+        "ground_probe_distance_mm": 1.0
+      },
+      {
+        "designator": "3V3_S",
+        "net": "3V3_SEED",
+        "native_mm": {
+          "x": 71.0,
+          "y": 53.0,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Top access outside OLED/Seed body keepouts",
+        "nearest_ground_probe": "GND6",
+        "ground_probe_distance_mm": 5.0
+      },
+      {
+        "designator": "5V_M",
+        "net": "5V_MAIN",
+        "native_mm": {
+          "x": 22.5,
+          "y": 86.0,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Remove OLED for top access",
+        "nearest_ground_probe": "GND3",
+        "ground_probe_distance_mm": 13.793114224133722
+      },
+      {
+        "designator": "EFUSE_EN",
+        "net": "EFUSE_EN",
+        "native_mm": {
+          "x": 17.5,
+          "y": 88.0,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Top access outside OLED/Seed body keepouts",
+        "nearest_ground_probe": "GND7",
+        "ground_probe_distance_mm": 12.206555615733702
+      },
+      {
+        "designator": "GND",
+        "net": "GND",
+        "native_mm": {
+          "x": 110.5,
+          "y": 46.5,
+          "rot": 180
+        },
+        "side": "Top",
+        "access": "Top access outside OLED/Seed body keepouts",
+        "nearest_ground_probe": "GND",
+        "ground_probe_distance_mm": 0.0
+      },
+      {
+        "designator": "GND1",
+        "net": "GND",
+        "native_mm": {
+          "x": 104.0,
+          "y": 47.5,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Top access outside OLED/Seed body keepouts",
+        "nearest_ground_probe": "GND1",
+        "ground_probe_distance_mm": 0.0
+      },
+      {
+        "designator": "GND2",
+        "net": "GND",
+        "native_mm": {
+          "x": 39.5,
+          "y": 83.5,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Remove OLED for top access",
+        "nearest_ground_probe": "GND2",
+        "ground_probe_distance_mm": 0.0
+      },
+      {
+        "designator": "GND3",
+        "net": "GND",
+        "native_mm": {
+          "x": 32.5,
+          "y": 95.5,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Remove OLED for top access",
+        "nearest_ground_probe": "GND3",
+        "ground_probe_distance_mm": 0.0
+      },
+      {
+        "designator": "GND4",
+        "net": "GND",
+        "native_mm": {
+          "x": 99.0,
+          "y": 97.0,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Top access outside OLED/Seed body keepouts",
+        "nearest_ground_probe": "GND4",
+        "ground_probe_distance_mm": 0.0
+      },
+      {
+        "designator": "GND5",
+        "net": "GND",
+        "native_mm": {
+          "x": 115.0,
+          "y": 90.5,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Top access outside OLED/Seed body keepouts",
+        "nearest_ground_probe": "GND5",
+        "ground_probe_distance_mm": 0.0
+      },
+      {
+        "designator": "GND6",
+        "net": "GND",
+        "native_mm": {
+          "x": 76.0,
+          "y": 53.0,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Top access outside OLED/Seed body keepouts",
+        "nearest_ground_probe": "GND6",
+        "ground_probe_distance_mm": 0.0
+      },
+      {
+        "designator": "GND7",
+        "net": "GND",
+        "native_mm": {
+          "x": 10.5,
+          "y": 98.0,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Top access outside OLED/Seed body keepouts",
+        "nearest_ground_probe": "GND7",
+        "ground_probe_distance_mm": 0.0
+      },
+      {
+        "designator": "LED_END",
+        "net": "5V_MAIN",
+        "native_mm": {
+          "x": 99.06,
+          "y": 96.012,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Top access outside OLED/Seed body keepouts",
+        "nearest_ground_probe": "GND4",
+        "ground_probe_distance_mm": 0.9898201856903098
+      },
+      {
+        "designator": "NRST",
+        "net": "NRST",
+        "native_mm": {
+          "x": 117.0,
+          "y": 46.5,
+          "rot": 180
+        },
+        "side": "Top",
+        "access": "Top access outside OLED/Seed body keepouts",
+        "nearest_ground_probe": "GND",
+        "ground_probe_distance_mm": 6.5
+      },
+      {
+        "designator": "RX",
+        "net": "PANEL_MAIN_TX",
+        "native_mm": {
+          "x": 121.5,
+          "y": 52.5,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Top access outside OLED/Seed body keepouts",
+        "nearest_ground_probe": "GND",
+        "ground_probe_distance_mm": 12.529964086141668
+      },
+      {
+        "designator": "SWCLK",
+        "net": "SWCLK_BOOT0",
+        "native_mm": {
+          "x": 108.0,
+          "y": 63.5,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Top access outside OLED/Seed body keepouts",
+        "nearest_ground_probe": "GND1",
+        "ground_probe_distance_mm": 16.492422502470642
+      },
+      {
+        "designator": "SWDIO",
+        "net": "SWDIO",
+        "native_mm": {
+          "x": 109.0,
+          "y": 63.5,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Top access outside OLED/Seed body keepouts",
+        "nearest_ground_probe": "GND1",
+        "ground_probe_distance_mm": 16.76305461424021
+      },
+      {
+        "designator": "TX",
+        "net": "PANEL_MAIN_RX",
+        "native_mm": {
+          "x": 121.5,
+          "y": 51.5,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Top access outside OLED/Seed body keepouts",
+        "nearest_ground_probe": "GND",
+        "ground_probe_distance_mm": 12.083045973594572
+      },
+      {
+        "designator": "VBUS",
+        "net": "VBUS_PORT",
+        "native_mm": {
+          "x": 32.5,
+          "y": 94.5,
+          "rot": 0
+        },
+        "side": "Top",
+        "access": "Remove OLED for top access",
+        "nearest_ground_probe": "GND3",
+        "ground_probe_distance_mm": 1.0
+      }
+    ],
+    "target_reference_pads_are_not_power_inputs": true,
+    "service_sequence": [
+      "Remove OLED for covered circuits",
+      "Disconnect Seed pigtail",
+      "Lift Seed from sockets for header/underside work"
+    ],
+    "Seed_recovery": "BOOT/RESET require OLED removal for assured direct access",
+    "scope": "CAD access plan, not a measured probe/plug fit test"
+  },
+  "remaining": [
+    "Final enclosure/assembly checks; owner fit confirmations do not constitute agent bench measurements.",
+    "Final C73 supplier/assembly BOM must identify the owner-confirmed fitted part, not infer the package from catalogue defaults.",
+    "Existing fixed body/pad proximity: retain panel geometry; check physical fit and underside solder/rework access.",
+    "Phase 5.2: real terminal escapes (4 mm zones excluded from corridor screen), via-array landings, bottom-GND/reference continuity and competing route capacity.",
+    "Phase 5.2: actual stack/thickness and USB width/gap; actual power-neck/length/drop/thermal proof.",
+    "Pre-order jack continuity and final silkscreen/assembly/release checks."
+  ],
+  "artifacts": {
+    "native_board_source": "05_1_floorplan_native_source.txt",
+    "native_preview": "05_1_live_floorplan.png",
+    "annotated_floorplan": "05_1_annotated_floorplan.png",
+    "poses": "05_1_local_candidate.json",
+    "fixed_pose_baseline": "05_1_final_fixed_poses.csv",
+    "cluster_envelopes": "05_1_cluster_envelopes.json",
+    "main_corridors": "05_1_corridor_reservations.json",
+    "native_DRC": "05_1_final_native_drc.json"
+  },
+  "user_constraint": "Do not use Computer Use; use MCP and local calculations. No Computer Use was performed after that request."
+}

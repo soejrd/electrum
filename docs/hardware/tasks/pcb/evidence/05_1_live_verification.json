@@ -1,0 +1,14 @@
+{
+  "checkpoint": "ay87jk769b34iho6",
+  "result": {
+    "pcb": "4f1e3261a2e5879a",
+    "components": 277,
+    "topComponents": 277,
+    "fixedChecked": 82,
+    "padsChecked": 885,
+    "maxPadErrorMm": 0.0028671548802090383,
+    "errors": []
+  },
+  "artifacts": [],
+  "operation_id": "mutation:0beeaca6"
+}

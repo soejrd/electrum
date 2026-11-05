@@ -1,0 +1,27 @@
+{
+  "records": 2444,
+  "changed_record_types": {
+    "DOCHEAD": 1,
+    "COMPONENT": 196,
+    "ATTR": 459
+  },
+  "original_fixed_transforms_unchanged": 81,
+  "pad_net_changes": [],
+  "outline_changes": [],
+  "fixed_component_changes": [],
+  "footprint_device_designator_value_changes": [],
+  "unexpected_changes": [],
+  "copper_primitives": {
+    "LINE": 0,
+    "ARC": 0,
+    "VIA": 0,
+    "POUR": 0,
+    "FILL": 0
+  },
+  "owner_D50_native_mm": {
+    "x": 121.031,
+    "y": 101.6,
+    "rotation": 0
+  },
+  "comparison_baseline": "After owner LED-ground repair, before agent placement."
+}

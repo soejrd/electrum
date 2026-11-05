@@ -1,0 +1,17 @@
+{
+  "checkpoint": "bdxamlberojrzcd1",
+  "result": {
+    "batch": "owner-LED-resistor",
+    "requested": 1,
+    "applied": 1,
+    "errors": [],
+    "results": [
+      {
+        "designator": "R42",
+        "applied": true
+      }
+    ]
+  },
+  "artifacts": [],
+  "operation_id": "mutation:c7a17fed"
+}

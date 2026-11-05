@@ -1,0 +1,266 @@
+{
+  "clusters": [
+    {
+      "name": "G0 support",
+      "components": [
+        "U3",
+        "C27",
+        "C28",
+        "C29",
+        "C30",
+        "C31",
+        "C32",
+        "C50",
+        "C60",
+        "C61",
+        "R19",
+        "R21",
+        "R24",
+        "R33",
+        "R38",
+        "R39",
+        "R40",
+        "R41",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R22",
+        "R23",
+        "R53",
+        "R54",
+        "R55",
+        "R56",
+        "R57",
+        "R58",
+        "R59",
+        "R60",
+        "R61"
+      ],
+      "native_bbox_mm": {
+        "left": 96.84176000000001,
+        "bottom": 42.84176,
+        "right": 122.15823999999999,
+        "top": 70.15823999999999
+      },
+      "width_mm": 25.316479999999984,
+      "height_mm": 27.31647999999999
+    },
+    {
+      "name": "USB entry",
+      "components": [
+        "U6",
+        "C59",
+        "D46",
+        "D47",
+        "D48",
+        "D49",
+        "R34",
+        "R35",
+        "R36",
+        "R37",
+        "C53",
+        "R26",
+        "R27"
+      ],
+      "native_bbox_mm": {
+        "left": 24.5682,
+        "bottom": 84.34176000000001,
+        "right": 36.15824,
+        "top": 95.94995999999999
+      },
+      "width_mm": 11.590039999999998,
+      "height_mm": 11.608199999999982
+    },
+    {
+      "name": "eFuse",
+      "components": [
+        "U2",
+        "C54",
+        "C55",
+        "C56",
+        "R28",
+        "R29",
+        "R30",
+        "R31",
+        "R32"
+      ],
+      "native_bbox_mm": {
+        "left": 18.05049619999999,
+        "bottom": 82.8418362,
+        "right": 24.10109,
+        "top": 92.1581638
+      },
+      "width_mm": 6.050593800000009,
+      "height_mm": 9.316327599999994
+    },
+    {
+      "name": "LDO",
+      "components": [
+        "U4",
+        "C57",
+        "C58"
+      ],
+      "native_bbox_mm": {
+        "left": 108.1489115,
+        "bottom": 64.5499,
+        "right": 112.94958,
+        "top": 70.10109
+      },
+      "width_mm": 4.8006685000000004,
+      "height_mm": 5.551190000000005
+    },
+    {
+      "name": "LED head",
+      "components": [
+        "U1",
+        "C33",
+        "R1",
+        "R2"
+      ],
+      "native_bbox_mm": {
+        "left": 7.841759999999999,
+        "bottom": 21.0499,
+        "right": 17.158239999999996,
+        "top": 24.4318
+      },
+      "width_mm": 9.316479999999997,
+      "height_mm": 3.381899999999998
+    },
+    {
+      "name": "Seed/local",
+      "components": [
+        "U5",
+        "R20",
+        "R43",
+        "R44",
+        "C62"
+      ],
+      "native_bbox_mm": {
+        "left": 26.6,
+        "bottom": 53.83800000000001,
+        "right": 78.80000000000001,
+        "top": 74.65823999999999
+      },
+      "width_mm": 52.20000000000001,
+      "height_mm": 20.820239999999984
+    },
+    {
+      "name": "Headphones",
+      "components": [
+        "U7",
+        "C63",
+        "C64",
+        "C65",
+        "C66",
+        "C67",
+        "C68",
+        "C69",
+        "C70",
+        "C71",
+        "R45",
+        "R46"
+      ],
+      "native_bbox_mm": {
+        "left": 37.34336020000001,
+        "bottom": 78.39964660000001,
+        "right": 47.600353399999996,
+        "top": 89.60108999999999
+      },
+      "width_mm": 10.256993199999982,
+      "height_mm": 11.201443399999974
+    },
+    {
+      "name": "MIDI in",
+      "components": [
+        "U8",
+        "C72",
+        "D52",
+        "R47",
+        "R48"
+      ],
+      "native_bbox_mm": {
+        "left": 103.89891,
+        "bottom": 76.7,
+        "right": 114.4318,
+        "top": 101.08153
+      },
+      "width_mm": 10.532889999999995,
+      "height_mm": 24.381529999999998
+    },
+    {
+      "name": "MIDI out",
+      "components": [
+        "Q1",
+        "R49",
+        "R50",
+        "R51",
+        "R52"
+      ],
+      "native_bbox_mm": {
+        "left": 108.64999,
+        "bottom": 82.41847,
+        "right": 119.00113999999999,
+        "top": 96.53149
+      },
+      "width_mm": 10.35114999999999,
+      "height_mm": 14.113020000000006
+    },
+    {
+      "name": "Status",
+      "components": [
+        "D50",
+        "R42"
+      ],
+      "native_bbox_mm": {
+        "left": 118.5682,
+        "bottom": 100.34176000000001,
+        "right": 122.38228,
+        "top": 102.65823999999999
+      },
+      "width_mm": 3.81407999999999,
+      "height_mm": 2.3164799999999843
+    },
+    {
+      "name": "Pigtail pins",
+      "components": [
+        "J2"
+      ],
+      "native_bbox_mm": {
+        "left": 75.24817,
+        "bottom": 83.1999,
+        "right": 86.79881999999999,
+        "top": 84.8001
+      },
+      "width_mm": 11.55064999999999,
+      "height_mm": 1.600200000000001
+    },
+    {
+      "name": "LED bulk",
+      "components": [
+        "C73"
+      ],
+      "native_bbox_mm": {
+        "left": 1.4984600000000023,
+        "bottom": 26.4284,
+        "right": 9.499060000000002,
+        "top": 34.4291
+      },
+      "width_mm": 8.000599999999999,
+      "height_mm": 8.000699999999998
+    }
+  ],
+  "note": "Outer body/pad bounds, not solid occupancy or copper keepouts. Distributed LED capacitors and matrix diodes remain at their individual owners."
+}

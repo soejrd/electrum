@@ -1,0 +1,14 @@
+{
+  "status": "running",
+  "operation_id": "pcb-layout:5ae1013f",
+  "kind": "pcb-layout",
+  "stage": "placing",
+  "progress": {
+    "message": "Solving board-level placement.",
+    "details": {
+      "stage": "solve_board",
+      "progress": 85,
+      "content": "Solving board-level placement."
+    }
+  }
+}

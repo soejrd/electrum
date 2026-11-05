@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-05",
+  "pcb_uuid": "4f1e3261a2e5879a",
+  "checkpoint": "1r9ipbv7ahc1b6e0",
+  "native_snapshot_operation": "mutation:56cf6a9e",
+  "component_poses_compared": 277,
+  "component_pose_changes": [],
+  "all_on_top": true,
+  "owner_led_ground_repair_verified_pins": 26,
+  "agent_placement_applied": false,
+  "agent_routing_applied": false,
+  "height_assumption_mm": 30,
+  "height_measured": false,
+  "fresh_runtime": "a6p9",
+  "fresh_u5_verification_operation": "pcb-layout:4ed2dde4",
+  "cancelled_unapplied_operations": {
+    "pcb-layout:b7587e2c": "Corrected stale pin-to-pin intent",
+    "pcb-layout:86441f16": "Split the 56-component MCU placement family",
+    "pcb-layout:e36b883a": "Correct verified catalogue-versus-live geometry mismatches"
+  },
+  "geometry_findings_file": "05_1_geometry_checks.json",
+  "fixed_components_preserved": 81,
+  "last_editor_check": "No connected instances; last attempted read rejected before execution",
+  "pending": "Reconnect editor; reconcile actual footprint geometry; rerun and verify complete floorplan and routing-space gate"
+}

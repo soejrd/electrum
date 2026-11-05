@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-05",
+  "project": "MD-01",
+  "pcb_uuid": "4f1e3261a2e5879a",
+  "instance": "2711314c-9504-47e7-86f2-af7922c2f919",
+  "mcp_version": "1.3.2",
+  "backend_version": "0.4.0",
+  "checkpoint": "xjqvxbwxf5vqe9lh",
+  "native_footprint_uuid": "4f1e3261a2e5879a_541bd2a020d7e09b",
+  "local_device": {
+    "uuid": "c9f3ddd2442f469a82f15f49529e3fcd",
+    "libraryUuid": "SjoerdCustom",
+    "native_device_has_footprint_association": false
+  },
+  "fixes": [
+    "Optional <DSL-file>.footprints.json by designator passed to existing backend footprints input",
+    "Windows native loader defaults block, board and refinement to cpu; explicit overrides retained"
+  ],
+  "backups": [
+    "dist/chunk-MHWVFTDR.js.before-local-footprints",
+    "node_modules/eda-copilot-backend/native/pcb-board-packer/index.cjs.before-local-footprints"
+  ],
+  "verified": {
+    "pad_centres_and_drills": 40,
+    "automated_checks_passed": 6,
+    "block_operation": "pcb-layout:a04e1d74",
+    "boardpack_operation": "pcb-layout:a86c4345",
+    "boardpack_preview_layoutId": "e9170077-9952-4055-8b6f-d1250be22342",
+    "dsl_placement_quality_passed": true,
+    "assembly_applied": false,
+    "routing_applied": false,
+    "unchanged_board_records": 2444,
+    "board_records_sha256": "1f38b0d0e70c2ac3806295e57c9f5c0a6139b4983f1be3aeaf0dec722e4e1c8d",
+    "final_readback_operation": "mutation:a60e1091",
+    "final_readback_checkpoint": "lknzmyrcu3mewedt",
+    "final_readback_unchanged_records": 2444,
+    "final_U5_pose_mil": {
+      "x": 3000,
+      "y": 2770,
+      "rotation": -90,
+      "layer": 1,
+      "pads": 40
+    },
+    "diagnostic_runtimes_stopped": true
+  },
+  "full_floorplan": {
+    "operation": "pcb-layout:41fb95b0",
+    "status": "cancelled",
+    "last_stage": "solve_islands",
+    "reason": "Long whole-board solve is outside the tooling repair; completed scoped U5 solver/packing previews instead",
+    "gate_5_1_passed": false
+  },
+  "crash": {
+    "automatic_gpu_path_exit": "0x80000003",
+    "reproduced_node_versions": [
+      "26.13.0",
+      "24.22.1"
+    ],
+    "reproduced_without_editor": true,
+    "single_thread_still_failed": true,
+    "cpu_replay_passed": true,
+    "binary_rebuild_required": false
+  },
+  "inspected_source_revisions": {
+    "easyeda-copilot": "380bd72b03b636cb3b85ed65441e0ce2e4ccfb35",
+    "eda-copilot-backend": "173104ce36e64bf9363ef9a61f2eaab9cb8ba437"
+  },
+  "runtime_note": "Fresh CLI/MCP runtime verified. Current chat stdio connection predates repair and needs reconnect; user denied UI access, so no reconnect was performed."
+}

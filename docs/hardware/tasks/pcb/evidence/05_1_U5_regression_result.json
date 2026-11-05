@@ -1,0 +1,5 @@
+{
+  "status": "completed",
+  "operation_id": "pcb-layout:44b6b3b1",
+  "content": "status: error\n\nDSL:\nok: false\nerrors: 8\n- Workerpool Worker terminated Unexpectedly\n- exitCode: `2147483651`\n- signalCode: `null`\n- workerpool.script: `C:\\Users\\Sjoerd\\AppData\\Roaming\\npm\\node_modules\\easyeda-copilot-mcp\\node_modules\\eda-copilot-backend\\dist\\run-pcb-layout.worker.js`\n- spawnArgs: `C:\\Program Files\\nodejs\\node.exe,C:\\Users\\Sjoerd\\AppData\\Roaming\\npm\\node_modules\\easyeda-copilot-mcp\\node_modules\\eda-copilot-backend\\dist\\run-pcb-layout.worker.js`\n- spawnfile: `C:\\Program Files\\nodejs\\node.exe`\n- stdout: `null`\n- stderr: `null`\n\nPlacement:\nok: false\n\nQuality:\nok: false\n\nSolver:\nok: false\nLikely causes: 1\n- The layout DSL is invalid, so placement did not start.\nSuggested DSL fixes: 3\n- Fix the DSL errors first.\n- Ensure every circuit component belongs to exactly one block.\n- Split any block with more than 12 components into smaller physical satellite blocks."
+}

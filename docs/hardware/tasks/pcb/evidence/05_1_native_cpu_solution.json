@@ -1,0 +1,575 @@
+{
+  "checkpoints": [
+    {
+      "numericFrame": {
+        "origin": {
+          "x": 0,
+          "y": 0
+        },
+        "outputOrigin": {
+          "x": 0,
+          "y": 0
+        },
+        "precision": "f32-rte-ftz-v1"
+      },
+      "rank": {
+        "hardCount": 0,
+        "hardSeverity": 0,
+        "score": 14069.8896484375
+      },
+      "stage": "beam",
+      "states": [
+        {
+          "placements": [
+            {
+              "designator": "U5",
+              "layer": "top",
+              "rotate": 0,
+              "score": 0,
+              "x": -1,
+              "y": 0
+            }
+          ],
+          "primitiveId": "primitive:tree:component:U5",
+          "rotation": 0,
+          "translationX": -1,
+          "translationY": 0
+        },
+        {
+          "placements": [
+            {
+              "designator": "R20",
+              "layer": "top",
+              "rotate": 90,
+              "score": 0,
+              "x": 9.187000274658203,
+              "y": -10.307000160217285
+            }
+          ],
+          "primitiveId": "primitive:tree:component:R20",
+          "rotation": 90,
+          "translationX": 9.187000274658203,
+          "translationY": -10.307000160217285
+        }
+      ],
+      "version": 4
+    },
+    {
+      "numericFrame": {
+        "origin": {
+          "x": 0,
+          "y": 0
+        },
+        "outputOrigin": {
+          "x": 0,
+          "y": 0
+        },
+        "precision": "f32-rte-ftz-v1"
+      },
+      "rank": {
+        "hardCount": 0,
+        "hardSeverity": 0,
+        "score": 13862.2412109375
+      },
+      "stage": "singles",
+      "states": [
+        {
+          "placements": [
+            {
+              "designator": "U5",
+              "layer": "top",
+              "rotate": 0,
+              "score": 0,
+              "x": -0.9750000238418579,
+              "y": 0
+            }
+          ],
+          "primitiveId": "primitive:tree:component:U5",
+          "rotation": 0,
+          "translationX": -0.9750000238418579,
+          "translationY": 0
+        },
+        {
+          "placements": [
+            {
+              "designator": "R20",
+              "layer": "top",
+              "rotate": 90,
+              "score": 0,
+              "x": 9.187000274658203,
+              "y": -9.807000160217285
+            }
+          ],
+          "primitiveId": "primitive:tree:component:R20",
+          "rotation": 90,
+          "translationX": 9.187000274658203,
+          "translationY": -9.807000160217285
+        }
+      ],
+      "version": 4
+    },
+    {
+      "numericFrame": {
+        "origin": {
+          "x": 0,
+          "y": 0
+        },
+        "outputOrigin": {
+          "x": 0,
+          "y": 0
+        },
+        "precision": "f32-rte-ftz-v1"
+      },
+      "rank": {
+        "hardCount": 0,
+        "hardSeverity": 0,
+        "score": 13862.2412109375
+      },
+      "stage": "pairs",
+      "states": [
+        {
+          "placements": [
+            {
+              "designator": "U5",
+              "layer": "top",
+              "rotate": 0,
+              "score": 0,
+              "x": -0.9750000238418579,
+              "y": 0
+            }
+          ],
+          "primitiveId": "primitive:tree:component:U5",
+          "rotation": 0,
+          "translationX": -0.9750000238418579,
+          "translationY": 0
+        },
+        {
+          "placements": [
+            {
+              "designator": "R20",
+              "layer": "top",
+              "rotate": 90,
+              "score": 0,
+              "x": 9.187000274658203,
+              "y": -9.807000160217285
+            }
+          ],
+          "primitiveId": "primitive:tree:component:R20",
+          "rotation": 90,
+          "translationX": 9.187000274658203,
+          "translationY": -9.807000160217285
+        }
+      ],
+      "version": 4
+    }
+  ],
+  "numericFrame": {
+    "origin": {
+      "x": 0,
+      "y": 0
+    },
+    "outputOrigin": {
+      "x": 0,
+      "y": 0
+    },
+    "precision": "f32-rte-ftz-v1"
+  },
+  "pairSeed": [
+    {
+      "primitive": {
+        "allowedOrientations": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "bbox": {
+          "bottom": 26.100000381469727,
+          "left": -9.024999618530273,
+          "right": 9.074999809265137,
+          "top": -26.100000381469727
+        },
+        "canRotate": true,
+        "collisionBoxLayers": [],
+        "collisionBoxes": [
+          {
+            "bottom": 26.100000381469727,
+            "left": -9.024999618530273,
+            "right": 9.074999809265137,
+            "top": -26.100000381469727
+          }
+        ],
+        "connectionPointLayers": [],
+        "connectionPoints": [
+          {
+            "net": "PANEL_MAIN_RX",
+            "ref": "U5.14",
+            "x": 7.494999885559082,
+            "y": -9.520000457763672
+          },
+          {
+            "net": "PANEL_MAIN_TX",
+            "ref": "U5.15",
+            "x": 7.494999885559082,
+            "y": -12.0600004196167
+          },
+          {
+            "net": "",
+            "ref": "U5.22",
+            "x": -7.744999885559082,
+            "y": -22.219999313354492
+          },
+          {
+            "net": "",
+            "ref": "U5.23",
+            "x": -7.744999885559082,
+            "y": -19.68000030517578
+          },
+          {
+            "net": "",
+            "ref": "U5.24",
+            "x": -7.744999885559082,
+            "y": -17.139999389648438
+          },
+          {
+            "net": "",
+            "ref": "U5.25",
+            "x": -7.744999885559082,
+            "y": -14.600000381469727
+          },
+          {
+            "net": "",
+            "ref": "U5.26",
+            "x": -7.744999885559082,
+            "y": -12.0600004196167
+          },
+          {
+            "net": "",
+            "ref": "U5.27",
+            "x": -7.744999885559082,
+            "y": -9.520000457763672
+          },
+          {
+            "net": "",
+            "ref": "U5.28",
+            "x": -7.744999885559082,
+            "y": -6.980000019073486
+          },
+          {
+            "net": "",
+            "ref": "U5.29",
+            "x": -7.744999885559082,
+            "y": -4.440000057220459
+          },
+          {
+            "net": "",
+            "ref": "U5.30",
+            "x": -7.744999885559082,
+            "y": -1.899999976158142
+          },
+          {
+            "net": "MIDI_RX",
+            "ref": "U5.31",
+            "x": -7.744999885559082,
+            "y": 0.6399999856948853
+          },
+          {
+            "net": "MIDI_TX_SEED",
+            "ref": "U5.32",
+            "x": -7.744999885559082,
+            "y": 3.180000066757202
+          },
+          {
+            "net": "",
+            "ref": "U5.33",
+            "x": -7.744999885559082,
+            "y": 5.71999979019165
+          },
+          {
+            "net": "",
+            "ref": "U5.34",
+            "x": -7.744999885559082,
+            "y": 8.260000228881836
+          },
+          {
+            "net": "",
+            "ref": "U5.35",
+            "x": -7.744999885559082,
+            "y": 10.800000190734863
+          },
+          {
+            "net": "",
+            "ref": "U5.36",
+            "x": -7.744999885559082,
+            "y": 13.34000015258789
+          },
+          {
+            "net": "",
+            "ref": "U5.37",
+            "x": -7.744999885559082,
+            "y": 15.880000114440918
+          },
+          {
+            "net": "AUDIO_OUT_R",
+            "ref": "U5.19",
+            "x": 7.494999885559082,
+            "y": -22.219999313354492
+          },
+          {
+            "net": "AUDIO_OUT_L",
+            "ref": "U5.18",
+            "x": 7.494999885559082,
+            "y": -19.68000030517578
+          },
+          {
+            "net": "GND",
+            "ref": "U5.17",
+            "x": 7.494999885559082,
+            "y": -17.139999389648438
+          },
+          {
+            "net": "AUDIO_IN",
+            "ref": "U5.16",
+            "x": 7.494999885559082,
+            "y": -14.600000381469727
+          },
+          {
+            "net": "",
+            "ref": "U5.13",
+            "x": 7.494999885559082,
+            "y": -6.980000019073486
+          },
+          {
+            "net": "",
+            "ref": "U5.12",
+            "x": 7.494999885559082,
+            "y": -4.440000057220459
+          },
+          {
+            "net": "",
+            "ref": "U5.11",
+            "x": 7.494999885559082,
+            "y": -1.899999976158142
+          },
+          {
+            "net": "",
+            "ref": "U5.10",
+            "x": 7.494999885559082,
+            "y": 0.6399999856948853
+          },
+          {
+            "net": "",
+            "ref": "U5.9",
+            "x": 7.494999885559082,
+            "y": 3.180000066757202
+          },
+          {
+            "net": "HEADPHONE_SEED_EN",
+            "ref": "U5.8",
+            "x": 7.494999885559082,
+            "y": 5.71999979019165
+          },
+          {
+            "net": "",
+            "ref": "U5.7",
+            "x": 7.494999885559082,
+            "y": 8.260000228881836
+          },
+          {
+            "net": "",
+            "ref": "U5.6",
+            "x": 7.494999885559082,
+            "y": 10.800000190734863
+          },
+          {
+            "net": "",
+            "ref": "U5.5",
+            "x": 7.494999885559082,
+            "y": 13.34000015258789
+          },
+          {
+            "net": "",
+            "ref": "U5.4",
+            "x": 7.494999885559082,
+            "y": 15.880000114440918
+          },
+          {
+            "net": "",
+            "ref": "U5.3",
+            "x": 7.494999885559082,
+            "y": 18.420000076293945
+          },
+          {
+            "net": "",
+            "ref": "U5.2",
+            "x": 7.494999885559082,
+            "y": 20.959999084472656
+          },
+          {
+            "net": "",
+            "ref": "U5.1",
+            "x": 7.494999885559082,
+            "y": 23.5
+          },
+          {
+            "net": "",
+            "ref": "U5.39",
+            "x": -7.744999885559082,
+            "y": 20.959999084472656
+          },
+          {
+            "net": "GND",
+            "ref": "U5.40",
+            "x": -7.744999885559082,
+            "y": 23.5
+          },
+          {
+            "net": "3V3_SEED",
+            "ref": "U5.38",
+            "x": -7.744999885559082,
+            "y": 18.420000076293945
+          },
+          {
+            "net": "GND",
+            "ref": "U5.20",
+            "x": 7.494999885559082,
+            "y": -24.760000228881836
+          },
+          {
+            "net": "",
+            "ref": "U5.21",
+            "x": -7.744999885559082,
+            "y": -24.760000228881836
+          }
+        ],
+        "edgePlace": null,
+        "height": 52.20000076293945,
+        "id": "primitive:tree:component:U5",
+        "kind": "component",
+        "label": "U5",
+        "locked": false,
+        "pathPorts": [],
+        "placements": [
+          {
+            "designator": "U5",
+            "layer": "top",
+            "rotate": 0,
+            "score": 0,
+            "x": 0.02500000037252903,
+            "y": 0
+          }
+        ],
+        "sourceNodeId": "tree:component:U5",
+        "sourceNodeIds": [
+          "tree:component:U5"
+        ],
+        "width": 18.100000381469727
+      },
+      "rotation": 0
+    },
+    {
+      "primitive": {
+        "allowedOrientations": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "bbox": {
+          "bottom": -8.395999908447266,
+          "left": 9.50100040435791,
+          "right": 10.873000144958496,
+          "top": -11.218000411987305
+        },
+        "canRotate": true,
+        "collisionBoxLayers": [],
+        "collisionBoxes": [
+          {
+            "bottom": -8.395999908447266,
+            "left": 9.50100040435791,
+            "right": 10.873000144958496,
+            "top": -11.218000411987305
+          }
+        ],
+        "connectionPointLayers": [],
+        "connectionPoints": [
+          {
+            "net": "PANEL_MAIN_TX",
+            "ref": "R20.2",
+            "x": 10.187000274658203,
+            "y": -10.5600004196167
+          },
+          {
+            "net": "3V3_SEED",
+            "ref": "R20.1",
+            "x": 10.187000274658203,
+            "y": -9.053999900817871
+          }
+        ],
+        "edgePlace": null,
+        "height": 2.822000026702881,
+        "id": "primitive:tree:component:R20",
+        "kind": "component",
+        "label": "R20",
+        "locked": false,
+        "pathPorts": [],
+        "placements": [
+          {
+            "designator": "R20",
+            "layer": "top",
+            "rotate": 90,
+            "score": 0,
+            "x": 10.187000274658203,
+            "y": -9.807000160217285
+          }
+        ],
+        "sourceNodeId": "tree:component:R20",
+        "sourceNodeIds": [
+          "tree:component:R20"
+        ],
+        "width": 1.371999979019165
+      },
+      "rotation": 90
+    }
+  ],
+  "rank": {
+    "hardCount": 0,
+    "hardSeverity": 0,
+    "score": 13862.2412109375
+  },
+  "states": [
+    {
+      "placements": [
+        {
+          "designator": "U5",
+          "layer": "top",
+          "rotate": 0,
+          "score": 0,
+          "x": -0.9750000238418579,
+          "y": 0
+        }
+      ],
+      "primitiveId": "primitive:tree:component:U5",
+      "rotation": 0,
+      "translationX": -0.9750000238418579,
+      "translationY": 0
+    },
+    {
+      "placements": [
+        {
+          "designator": "R20",
+          "layer": "top",
+          "rotate": 90,
+          "score": 0,
+          "x": 9.187000274658203,
+          "y": -9.807000160217285
+        }
+      ],
+      "primitiveId": "primitive:tree:component:R20",
+      "rotation": 90,
+      "translationX": 9.187000274658203,
+      "translationY": -9.807000160217285
+    }
+  ],
+  "version": 4
+}

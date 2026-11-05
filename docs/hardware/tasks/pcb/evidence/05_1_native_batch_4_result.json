@@ -1,0 +1,209 @@
+{
+  "checkpoint": "ubbwuvkq9vatwc6p",
+  "result": {
+    "batch": 4,
+    "requested": 49,
+    "applied": 49,
+    "errors": [],
+    "results": [
+      {
+        "designator": "D12",
+        "applied": true
+      },
+      {
+        "designator": "D13",
+        "applied": true
+      },
+      {
+        "designator": "D14",
+        "applied": true
+      },
+      {
+        "designator": "D15",
+        "applied": true
+      },
+      {
+        "designator": "D16",
+        "applied": true
+      },
+      {
+        "designator": "D17",
+        "applied": true
+      },
+      {
+        "designator": "D18",
+        "applied": true
+      },
+      {
+        "designator": "D19",
+        "applied": true
+      },
+      {
+        "designator": "D20",
+        "applied": true
+      },
+      {
+        "designator": "D21",
+        "applied": true
+      },
+      {
+        "designator": "D22",
+        "applied": true
+      },
+      {
+        "designator": "D23",
+        "applied": true
+      },
+      {
+        "designator": "D24",
+        "applied": true
+      },
+      {
+        "designator": "D25",
+        "applied": true
+      },
+      {
+        "designator": "D26",
+        "applied": true
+      },
+      {
+        "designator": "D27",
+        "applied": true
+      },
+      {
+        "designator": "D28",
+        "applied": true
+      },
+      {
+        "designator": "D29",
+        "applied": true
+      },
+      {
+        "designator": "D30",
+        "applied": true
+      },
+      {
+        "designator": "D31",
+        "applied": true
+      },
+      {
+        "designator": "D32",
+        "applied": true
+      },
+      {
+        "designator": "D33",
+        "applied": true
+      },
+      {
+        "designator": "D34",
+        "applied": true
+      },
+      {
+        "designator": "D35",
+        "applied": true
+      },
+      {
+        "designator": "D36",
+        "applied": true
+      },
+      {
+        "designator": "D37",
+        "applied": true
+      },
+      {
+        "designator": "D38",
+        "applied": true
+      },
+      {
+        "designator": "D39",
+        "applied": true
+      },
+      {
+        "designator": "D40",
+        "applied": true
+      },
+      {
+        "designator": "D42",
+        "applied": true
+      },
+      {
+        "designator": "D43",
+        "applied": true
+      },
+      {
+        "designator": "D44",
+        "applied": true
+      },
+      {
+        "designator": "3V3_P",
+        "applied": true
+      },
+      {
+        "designator": "3V3_S",
+        "applied": true
+      },
+      {
+        "designator": "5V_M",
+        "applied": true
+      },
+      {
+        "designator": "EFUSE_EN",
+        "applied": true
+      },
+      {
+        "designator": "GND",
+        "applied": true
+      },
+      {
+        "designator": "GND1",
+        "applied": true
+      },
+      {
+        "designator": "GND2",
+        "applied": true
+      },
+      {
+        "designator": "GND3",
+        "applied": true
+      },
+      {
+        "designator": "GND4",
+        "applied": true
+      },
+      {
+        "designator": "GND5",
+        "applied": true
+      },
+      {
+        "designator": "GND6",
+        "applied": true
+      },
+      {
+        "designator": "GND7",
+        "applied": true
+      },
+      {
+        "designator": "NRST",
+        "applied": true
+      },
+      {
+        "designator": "SWCLK",
+        "applied": true
+      },
+      {
+        "designator": "SWDIO",
+        "applied": true
+      },
+      {
+        "designator": "TX",
+        "applied": true
+      },
+      {
+        "designator": "VBUS",
+        "applied": true
+      }
+    ]
+  },
+  "artifacts": [],
+  "operation_id": "mutation:bfc74d5b"
+}

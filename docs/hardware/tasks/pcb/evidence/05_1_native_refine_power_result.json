@@ -1,0 +1,65 @@
+{
+  "checkpoint": "ylgh8hhonsgge0up",
+  "result": {
+    "batch": "power-refinement",
+    "requested": 13,
+    "applied": 13,
+    "errors": [],
+    "results": [
+      {
+        "designator": "U2",
+        "applied": true
+      },
+      {
+        "designator": "C54",
+        "applied": true
+      },
+      {
+        "designator": "C55",
+        "applied": true
+      },
+      {
+        "designator": "C56",
+        "applied": true
+      },
+      {
+        "designator": "R28",
+        "applied": true
+      },
+      {
+        "designator": "R29",
+        "applied": true
+      },
+      {
+        "designator": "R30",
+        "applied": true
+      },
+      {
+        "designator": "R31",
+        "applied": true
+      },
+      {
+        "designator": "R32",
+        "applied": true
+      },
+      {
+        "designator": "R27",
+        "applied": true
+      },
+      {
+        "designator": "C53",
+        "applied": true
+      },
+      {
+        "designator": "5V_M",
+        "applied": true
+      },
+      {
+        "designator": "EFUSE_EN",
+        "applied": true
+      }
+    ]
+  },
+  "artifacts": [],
+  "operation_id": "mutation:bbe961b6"
+}

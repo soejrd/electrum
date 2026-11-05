@@ -59,6 +59,23 @@ Seed USART1 uses D13/PB6 TX (physical 14) to G0 PA3 RX, and D14/PB7 RX (physical
 
 ## Programming and bring-up
 
+### PCB probe points
+
+The carrier exposes 19 `Test-Point-0.5mm` pads (0.5 mm round, hand-probe only). They are importable test fixtures, not fitted or assembled parts:
+
+| Probe designator | Net | Purpose |
+| --- | --- | --- |
+| `SWDIO`, `SWCLK` | SWDIO, SWCLK_BOOT0 | G0 SWD data/clock |
+| `NRST` | NRST | G0 reset |
+| `3V3_P` | 3V3_PANEL | G0 debug/RD target-voltage reference (not a power feed) |
+| `5V_M`, `VBUS`, `EFUSE_EN` | 5V_MAIN, VBUS_PORT, EFUSE_EN | main rail, raw port VBUS and eFuse-enable |
+| `3V3_S` | 3V3_SEED | Seed rail sense |
+| `LED_END` | 5V_MAIN | far end of the LED power chain |
+| `TX`, `RX` | PANEL_MAIN_TX, PANEL_MAIN_RX | inter-MCU UART |
+| `GND`, `GND1`–`GND7` | GND | ground reference beside the probes above |
+
+Place each near its node with a local ground probe; the target-voltage reference is a sense pad, never a supply input. See the [placement guide](pcb-placement.md).
+
 Provide SWD, GND, target-voltage reference and reset access for each MCU. The selected PCB USB-C/internal micro-USB connection preserves Seed ROM DFU. Panel updates through the inter-MCU link also require an implemented bootloader. Keep G0 SWD and Seed micro-USB/SWD recovery accessible.
 
 First verify rails/reset/SWD, then one input, matrix combinations, encoders, OLED orientation and LED order. Finally measure input responsiveness with display/LED traffic and reconnect tests. No STM32 panel firmware or physical board is validated yet; the pin allocation has only passed static package/AF checks.

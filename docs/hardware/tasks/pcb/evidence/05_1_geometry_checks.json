@@ -1,0 +1,5861 @@
+{
+  "pcb_uuid": "4f1e3261a2e5879a",
+  "checkpoint": "1r9ipbv7ahc1b6e0",
+  "components_checked": 277,
+  "pads_read": 885,
+  "source": "Native readback mutation:56cf6a9e versus installed backend resolver",
+  "notes": [
+    "The live PCB and supplier catalogue can use different footprint origins or geometry.",
+    "Encoder pads 6/7 cannot match a catalogue footprint containing duplicate pad number 6.",
+    "C73 native pads are 3.5 mm apart; its catalogue device resolves a different SMD footprint.",
+    "OLED catalogue MH1..MH4 are absent from native carrier pads; they must not be described as drilled carrier holes.",
+    "Matching pad centres does not verify bodies, mechanical access, pad shapes, routing, or fabrication.",
+    "Correct affected solver metadata before calculating or assembling another full candidate."
+  ],
+  "records": [
+    {
+      "designator": "C1",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.00029971999999406764
+      },
+      "max_offset_spread_mm": 0.001980000000001203,
+      "max_origin_difference_mm": 0.00029971999999406764,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C2",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.00029971999999406764
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 0.00029971999999406764,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C3",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.00029971999999406764
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 0.00029971999999406764,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C4",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C5",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019799999999996487,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C6",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C7",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.00029971999999406764
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 0.00029971999999406764,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C8",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C9",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.00029971999999406764
+      },
+      "max_offset_spread_mm": 0.0019800000000185225,
+      "max_origin_difference_mm": 0.00029971999999406764,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C10",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0006611999999947549,
+        "y": 0.00029971999999406764
+      },
+      "max_offset_spread_mm": 0.0005600000000137717,
+      "max_origin_difference_mm": 0.0007611999999947549,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C11",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019800000000185225,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C12",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.00029971999999406764
+      },
+      "max_offset_spread_mm": 0.0019800000000185225,
+      "max_origin_difference_mm": 0.00029971999999406764,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C13",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.00029971999999406764
+      },
+      "max_offset_spread_mm": 0.0019800000000185225,
+      "max_origin_difference_mm": 0.00029971999999406764,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C14",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019800000000185225,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C15",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.00029971999999406764
+      },
+      "max_offset_spread_mm": 0.0019800000000185225,
+      "max_origin_difference_mm": 0.00029971999999406764,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C16",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.00029971999999406764
+      },
+      "max_offset_spread_mm": 0.0019800000000185225,
+      "max_origin_difference_mm": 0.00029971999999406764,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C17",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C18",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019800000000185225,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C19",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019800000000185225,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C20",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C21",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019800000000185225,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C22",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.000151599999997587,
+        "y": -7.62000000039734e-05
+      },
+      "max_offset_spread_mm": 0.0019800000000185225,
+      "max_origin_difference_mm": 7.62000000039734e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C23",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019800000000185225,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C24",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019800000000185225,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C25",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019800000000185225,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C26",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C33",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED1",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24895000000000006,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.002360000000002138,
+      "max_origin_difference_mm": 5.0000000000050004e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED2",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24787986000000256,
+        "y": 0.0003886200000006723
+      },
+      "max_offset_spread_mm": 0.0003599999999995829,
+      "max_origin_difference_mm": 0.0010201399999974492,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED3",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24942671999999982,
+        "y": 0.0003886200000006723
+      },
+      "max_offset_spread_mm": 0.0003599999999966963,
+      "max_origin_difference_mm": 0.000526719999999814,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED4",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24816433999999615,
+        "y": 0.0003886200000006723
+      },
+      "max_offset_spread_mm": 0.00036000000000246946,
+      "max_origin_difference_mm": 0.0007356600000038571,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED5",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.2494241799999975,
+        "y": 0.0003886200000006723
+      },
+      "max_offset_spread_mm": 0.00036000000000246946,
+      "max_origin_difference_mm": 0.0005241799999974872,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED6",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24832944000000085,
+        "y": 0.0003886200000006723
+      },
+      "max_offset_spread_mm": 0.00036000000000246946,
+      "max_origin_difference_mm": 0.0005705599999991651,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED7",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24793827999999513,
+        "y": 0.0003886200000006723
+      },
+      "max_offset_spread_mm": 0.00036000000000246946,
+      "max_origin_difference_mm": 0.0009617200000048842,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED8",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.2496502400000043,
+        "y": 0.0003886200000006723
+      },
+      "max_offset_spread_mm": 0.00036000000000246946,
+      "max_origin_difference_mm": 0.0007502400000042875,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED9",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24857581999999684,
+        "y": 0.0003886200000006723
+      },
+      "max_offset_spread_mm": 0.00035999999999092314,
+      "max_origin_difference_mm": 0.0003886200000006723,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED10",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24972643999999095,
+        "y": 0.0003886200000006723
+      },
+      "max_offset_spread_mm": 0.00035999999999092314,
+      "max_origin_difference_mm": 0.0008264399999909355,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED11",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24873330000000343,
+        "y": 0.0003886200000006723
+      },
+      "max_offset_spread_mm": 0.0003600000000140158,
+      "max_origin_difference_mm": 0.0003886200000006723,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED12",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24847168000001713,
+        "y": 0.0003886200000006723
+      },
+      "max_offset_spread_mm": 0.00035999999999092314,
+      "max_origin_difference_mm": 0.0004283199999828846,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED13",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24962992000000367,
+        "y": 0.0003886200000006723
+      },
+      "max_offset_spread_mm": 0.00035999999999092314,
+      "max_origin_difference_mm": 0.0007299200000036588,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED14",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24924637999999016,
+        "y": 0.0003886200000006723
+      },
+      "max_offset_spread_mm": 0.00035999999999092314,
+      "max_origin_difference_mm": 0.0003886200000006723,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED15",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24786462000002513,
+        "y": 0.0003886200000006723
+      },
+      "max_offset_spread_mm": 0.0003600000000140158,
+      "max_origin_difference_mm": 0.0010353799999748836,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED16",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24902285999998858,
+        "y": 0.0003886200000006723
+      },
+      "max_offset_spread_mm": 0.0003600000000140158,
+      "max_origin_difference_mm": 0.0003886200000006723,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED17",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24981026000001033,
+        "y": 0.0006095999999942703
+      },
+      "max_offset_spread_mm": 0.0003600000000140158,
+      "max_origin_difference_mm": 0.0009102600000103211,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED18",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24840055999998883,
+        "y": 0.0003479800000021904
+      },
+      "max_offset_spread_mm": 0.00035999999999092314,
+      "max_origin_difference_mm": 0.0004994400000111754,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED19",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.2489093599999756,
+        "y": 0.0006095999999942703
+      },
+      "max_offset_spread_mm": 0.002279999999995286,
+      "max_origin_difference_mm": 0.0006095999999942703,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED20",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24823038000001424,
+        "y": 0.0006095999999942703
+      },
+      "max_offset_spread_mm": 0.00035999999999092314,
+      "max_origin_difference_mm": 0.000669619999985771,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED21",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.2478900200000072,
+        "y": 0.0006095999999942703
+      },
+      "max_offset_spread_mm": 0.0003600000000140158,
+      "max_origin_difference_mm": 0.001009979999992805,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED22",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24882982000000237,
+        "y": 0.0006095999999942703
+      },
+      "max_offset_spread_mm": 0.00035999999999092314,
+      "max_origin_difference_mm": 0.0006095999999942703,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED23",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24976961999998587,
+        "y": 0.0006095999999942703
+      },
+      "max_offset_spread_mm": 0.00035999999999092314,
+      "max_origin_difference_mm": 0.00086961999998586,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED24",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24816942000002956,
+        "y": 0.0006095999999942703
+      },
+      "max_offset_spread_mm": 0.00035999999999092314,
+      "max_origin_difference_mm": 0.0007305799999704488,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED25",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24910922000000152,
+        "y": 0.0006095999999942703
+      },
+      "max_offset_spread_mm": 0.0003600000000140158,
+      "max_origin_difference_mm": 0.0006095999999942703,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED26",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "41b0c16f415091fc",
+        "name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P"
+      },
+      "solver_footprint_name": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.2489,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.24921081999999334,
+        "y": 1.0159999985936974e-05
+      },
+      "max_offset_spread_mm": 0.00036000000000246946,
+      "max_origin_difference_mm": 0.0003108199999933281,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R2",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW1",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0008889999999999176,
+        "y": -0.0007802399999998766
+      },
+      "max_offset_spread_mm": 0.0012800000000017242,
+      "max_origin_difference_mm": 0.0008889999999999176,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW2",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0008889999999999176,
+        "y": -0.001720039999995926
+      },
+      "max_offset_spread_mm": 0.0012799999999995038,
+      "max_origin_difference_mm": 0.0008889999999999176,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW3",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0008889999999999176,
+        "y": -0.0018191000000016277
+      },
+      "max_offset_spread_mm": 0.0012599999999971523,
+      "max_origin_difference_mm": 0.0008889999999999176,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW4",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0008889999999999176,
+        "y": -0.0019156200000032264
+      },
+      "max_offset_spread_mm": 0.0012600000000029254,
+      "max_origin_difference_mm": 0.0008889999999999176,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW5",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0008889999999999176,
+        "y": -0.0009758200000025141
+      },
+      "max_offset_spread_mm": 0.0012600000000029254,
+      "max_origin_difference_mm": 0.0008889999999999176,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW6",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0008889999999999176,
+        "y": -0.001420320000012243
+      },
+      "max_offset_spread_mm": 0.0012600000000029254,
+      "max_origin_difference_mm": 0.0008889999999999176,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW7",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0008889999999999176,
+        "y": -0.0010799599999877785
+      },
+      "max_offset_spread_mm": 0.0012799999999968392,
+      "max_origin_difference_mm": 0.0008889999999999176,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW8",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0008889999999999176,
+        "y": -0.001232360000013033
+      },
+      "max_offset_spread_mm": 0.0012600000000033695,
+      "max_origin_difference_mm": 0.0008889999999999176,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW9",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0004445000000004029,
+        "y": -0.0010571000000110242
+      },
+      "max_offset_spread_mm": 0.0012799999999963951,
+      "max_origin_difference_mm": 0.0004445000000004029,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW10",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0008889999999999176,
+        "y": -0.0008462799999886528
+      },
+      "max_offset_spread_mm": 0.0012599999999913791,
+      "max_origin_difference_mm": 0.0008889999999999176,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW11",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0008889999999999176,
+        "y": -0.0011409199999956599
+      },
+      "max_offset_spread_mm": 0.0012600000000144718,
+      "max_origin_difference_mm": 0.0008889999999999176,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW12",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0008889999999999176,
+        "y": -0.001387300000008862
+      },
+      "max_offset_spread_mm": 0.0012799999999963951,
+      "max_origin_difference_mm": 0.0008889999999999176,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW13",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0008889999999999176,
+        "y": -0.001483820000007574
+      },
+      "max_offset_spread_mm": 0.0012800000000194878,
+      "max_origin_difference_mm": 0.0008889999999999176,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW14",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0008889999999999176,
+        "y": -0.0018165600000106252
+      },
+      "max_offset_spread_mm": 0.0012599999999913791,
+      "max_origin_difference_mm": 0.0008889999999999176,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW15",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0008889999999999176,
+        "y": -0.0014177800000012564
+      },
+      "max_offset_spread_mm": 0.0012799999999963951,
+      "max_origin_difference_mm": 0.0008889999999999176,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW16",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0008889999999999176,
+        "y": -0.0019207000000018848
+      },
+      "max_offset_spread_mm": 0.0012799999999963951,
+      "max_origin_difference_mm": 0.0008889999999999176,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW17",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0005105399999991711,
+        "y": -0.0010012199999993587
+      },
+      "max_offset_spread_mm": 0.0012800000000017242,
+      "max_origin_difference_mm": 0.0005105399999991711,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW18",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0005105399999991711,
+        "y": -0.0008284999999990106
+      },
+      "max_offset_spread_mm": 0.0012600000000029254,
+      "max_origin_difference_mm": 0.0005715000000009894,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW19",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0005359400000037873,
+        "y": -0.0018851400000021723
+      },
+      "max_offset_spread_mm": 0.0012599999999971523,
+      "max_origin_difference_mm": 0.0005359400000037873,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW20",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0005359400000037873,
+        "y": -0.0009123199999980791
+      },
+      "max_offset_spread_mm": 0.0012800000000021683,
+      "max_origin_difference_mm": 0.0005359400000037873,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW21",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0002412999999972243,
+        "y": -0.0008640599999956144
+      },
+      "max_offset_spread_mm": 0.0012600000000038136,
+      "max_origin_difference_mm": 0.0005359400000043855,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW22",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0005359400000037873,
+        "y": -0.0008742199999645095
+      },
+      "max_offset_spread_mm": 0.0012600000000144718,
+      "max_origin_difference_mm": 0.0005359400000037873,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW23",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0005359400000037873,
+        "y": -0.0012044200000085326
+      },
+      "max_offset_spread_mm": 0.0012799999999968392,
+      "max_origin_difference_mm": 0.0005359400000037873,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW24",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0005359400000037873,
+        "y": -0.0016489199999949467
+      },
+      "max_offset_spread_mm": 0.0012800000000194878,
+      "max_origin_difference_mm": 0.0005359400000037873,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW25",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0005359400000037873,
+        "y": -0.00130855999999957
+      },
+      "max_offset_spread_mm": 0.0012599999999913791,
+      "max_origin_difference_mm": 0.0005359400000037873,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW26",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0005359400000037873,
+        "y": -0.0017149600000017085
+      },
+      "max_offset_spread_mm": 0.0012799999999963951,
+      "max_origin_difference_mm": 0.0005359400000037873,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW27",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.00011176000002954822,
+        "y": -0.0009199399999961777
+      },
+      "max_offset_spread_mm": 0.0012800000000012801,
+      "max_origin_difference_mm": 0.0004800600000038223,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW32",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.00014986000000005717,
+        "y": -0.0012145800000060714
+      },
+      "max_offset_spread_mm": 0.002080000000000304,
+      "max_origin_difference_mm": 0.00018541999999392863,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW33",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0006400800000183615,
+        "y": -0.0018038599999994354
+      },
+      "max_offset_spread_mm": 0.0012800000000012801,
+      "max_origin_difference_mm": 0.0006400800000183615,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW34",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.00014986000000005717,
+        "y": -0.0013644399999972467
+      },
+      "max_offset_spread_mm": 0.002080000000000304,
+      "max_origin_difference_mm": 0.00014986000000005717,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW35",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.00016001999998849215,
+        "y": -0.0018800600000006273
+      },
+      "max_offset_spread_mm": 0.0020799999999940866,
+      "max_origin_difference_mm": 0.00048006000000062735,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW36",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "6e3a2222df1a01ef",
+        "name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH"
+      },
+      "solver_footprint_name": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0014
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0008509000000000988,
+        "y": -0.000775159999995001
+      },
+      "max_offset_spread_mm": 0.0012799999999968392,
+      "max_origin_difference_mm": 0.0008509000000000988,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R3",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.00015239999998484244,
+        "y": -0.0012420600000058585
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0012420600000058585,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R4",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R5",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.00015239999998484244,
+        "y": 0.0012217400000051838
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0012217400000051838,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R6",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.00015239999998484244,
+        "y": -0.0011938000000006467
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0011938000000006467,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R7",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R8",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R9",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.00015240000000793508,
+        "y": -0.0012420600000000832
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0012420600000000832,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R10",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.00015240000000793508,
+        "y": -0.001269999999998845
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.001269999999998845,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R11",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0003505199999929154,
+        "y": -0.0006680199999997967
+      },
+      "max_offset_spread_mm": 0.0005800000000184546,
+      "max_origin_difference_mm": 0.0006680199999997967,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R12",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0003505199999929154,
+        "y": -0.000695960000010109
+      },
+      "max_offset_spread_mm": 0.0005800000000184546,
+      "max_origin_difference_mm": 0.000695960000010109,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R13",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.00015239999998484244,
+        "y": -0.0012420600000058585
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0012420600000058585,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R14",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.00015239999998484244,
+        "y": -0.0012699999999930696
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0012699999999930696,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R15",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.00015240000000793508,
+        "y": -0.0006680199999997967
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0006680199999997967,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R16",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.00015240000000793508,
+        "y": -0.000695960000010109
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.000695960000010109,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R17",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.00015240000000793508,
+        "y": -0.0012420600000058585
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0012420600000058585,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R18",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.00015240000000793508,
+        "y": -0.0012699999999930696
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0012699999999930696,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "ENC01",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e787336556ab379e",
+        "name": "SW-TH_PEC16-4020F-S0024"
+      },
+      "solver_footprint_name": "SW-TH_PEC16-4020F-S0024",
+      "status": "ORIGIN_MISMATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0979
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.00014731999999773038,
+        "y": 1.7931470799999971
+      },
+      "max_offset_spread_mm": 0.0007999999999981355,
+      "max_origin_difference_mm": 1.695247079999997,
+      "unmatched_or_ambiguous_pad_numbers": [
+        "6",
+        "7"
+      ]
+    },
+    {
+      "designator": "ENC02",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e787336556ab379e",
+        "name": "SW-TH_PEC16-4020F-S0024"
+      },
+      "solver_footprint_name": "SW-TH_PEC16-4020F-S0024",
+      "status": "ORIGIN_MISMATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0979
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 7.873999999752357e-05,
+        "y": 1.7930200800000176
+      },
+      "max_offset_spread_mm": 0.0007999999999981355,
+      "max_origin_difference_mm": 1.6951200800000175,
+      "unmatched_or_ambiguous_pad_numbers": [
+        "6",
+        "7"
+      ]
+    },
+    {
+      "designator": "ENC03",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e787336556ab379e",
+        "name": "SW-TH_PEC16-4020F-S0024"
+      },
+      "solver_footprint_name": "SW-TH_PEC16-4020F-S0024",
+      "status": "ORIGIN_MISMATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0979
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -1.5240000007743504e-05,
+        "y": 1.7931470799999971
+      },
+      "max_offset_spread_mm": 0.0007999999999981355,
+      "max_origin_difference_mm": 1.695247079999997,
+      "unmatched_or_ambiguous_pad_numbers": [
+        "6",
+        "7"
+      ]
+    },
+    {
+      "designator": "ENC04",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e787336556ab379e",
+        "name": "SW-TH_PEC16-4020F-S0024"
+      },
+      "solver_footprint_name": "SW-TH_PEC16-4020F-S0024",
+      "status": "ORIGIN_MISMATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0979
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.000779780000006447,
+        "y": 1.7931470799999971
+      },
+      "max_offset_spread_mm": 0.0007999999999981355,
+      "max_origin_difference_mm": 1.695247079999997,
+      "unmatched_or_ambiguous_pad_numbers": [
+        "6",
+        "7"
+      ]
+    },
+    {
+      "designator": "ENC05",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e787336556ab379e",
+        "name": "SW-TH_PEC16-4020F-S0024"
+      },
+      "solver_footprint_name": "SW-TH_PEC16-4020F-S0024",
+      "status": "ORIGIN_MISMATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0979
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.00014731999999773038,
+        "y": 1.792984519999992
+      },
+      "max_offset_spread_mm": 0.0007999999999981355,
+      "max_origin_difference_mm": 1.695084519999992,
+      "unmatched_or_ambiguous_pad_numbers": [
+        "6",
+        "7"
+      ]
+    },
+    {
+      "designator": "ENC06",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e787336556ab379e",
+        "name": "SW-TH_PEC16-4020F-S0024"
+      },
+      "solver_footprint_name": "SW-TH_PEC16-4020F-S0024",
+      "status": "ORIGIN_MISMATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0979
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0002514600000003142,
+        "y": 1.792984519999992
+      },
+      "max_offset_spread_mm": 0.0007999999999981355,
+      "max_origin_difference_mm": 1.695084519999992,
+      "unmatched_or_ambiguous_pad_numbers": [
+        "6",
+        "7"
+      ]
+    },
+    {
+      "designator": "ENC07",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e787336556ab379e",
+        "name": "SW-TH_PEC16-4020F-S0024"
+      },
+      "solver_footprint_name": "SW-TH_PEC16-4020F-S0024",
+      "status": "ORIGIN_MISMATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0979
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -1.5240000007743504e-05,
+        "y": 1.792984519999992
+      },
+      "max_offset_spread_mm": 0.0007999999999981355,
+      "max_origin_difference_mm": 1.695084519999992,
+      "unmatched_or_ambiguous_pad_numbers": [
+        "6",
+        "7"
+      ]
+    },
+    {
+      "designator": "ENC08",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e787336556ab379e",
+        "name": "SW-TH_PEC16-4020F-S0024"
+      },
+      "solver_footprint_name": "SW-TH_PEC16-4020F-S0024",
+      "status": "ORIGIN_MISMATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0979
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.000779780000006447,
+        "y": 1.792984519999992
+      },
+      "max_offset_spread_mm": 0.0007999999999981355,
+      "max_origin_difference_mm": 1.695084519999992,
+      "unmatched_or_ambiguous_pad_numbers": [
+        "6",
+        "7"
+      ]
+    },
+    {
+      "designator": "SW42",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d00c7ba2eab6180f",
+        "name": "SW-TH_4P-L6.0-W6.0-P4.50-LS6.5"
+      },
+      "solver_footprint_name": "SW-TH_4P-L6.0-W6.0-P4.50-LS6.5",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0002489199999953229,
+        "y": 0.0002108199999932836
+      },
+      "max_offset_spread_mm": 0.0014600000000024593,
+      "max_origin_difference_mm": 0.0002489199999953229,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW43",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d00c7ba2eab6180f",
+        "name": "SW-TH_4P-L6.0-W6.0-P4.50-LS6.5"
+      },
+      "solver_footprint_name": "SW-TH_4P-L6.0-W6.0-P4.50-LS6.5",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0006502399999985808,
+        "y": 0.0002108199999932836
+      },
+      "max_offset_spread_mm": 0.0014600000000024593,
+      "max_origin_difference_mm": 0.0006502399999985808,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW44",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d00c7ba2eab6180f",
+        "name": "SW-TH_4P-L6.0-W6.0-P4.50-LS6.5"
+      },
+      "solver_footprint_name": "SW-TH_4P-L6.0-W6.0-P4.50-LS6.5",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.00014986000000294375,
+        "y": 0.0002108199999932836
+      },
+      "max_offset_spread_mm": 0.0014600000000024593,
+      "max_origin_difference_mm": 0.0002108199999932836,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R22",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R23",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "ENC09",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e787336556ab379e",
+        "name": "SW-TH_PEC16-4020F-S0024"
+      },
+      "solver_footprint_name": "SW-TH_PEC16-4020F-S0024",
+      "status": "ORIGIN_MISMATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0979
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0008127999999995495,
+        "y": 1.7923215799999923
+      },
+      "max_offset_spread_mm": 0.0007999999999999119,
+      "max_origin_difference_mm": 1.6944215799999922,
+      "unmatched_or_ambiguous_pad_numbers": [
+        "6",
+        "7"
+      ]
+    },
+    {
+      "designator": "R24",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "OLED1",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "bb95fcc2de192d0c",
+        "name": "OLED-TH_4P-L72.0-W43.0-P2.54"
+      },
+      "solver_footprint_name": "OLED-TH_4P-L72.0-W43.0-P2.54",
+      "status": "ORIGIN_MISMATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 33.4988,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.04676124000000925,
+        "y": -0.0008610599999975266
+      },
+      "max_offset_spread_mm": 4.440892098500626e-16,
+      "max_origin_difference_mm": 33.45203875999999,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R1",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R25",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "4f1e3261a2e5879a_aeb934cb63e07b7a",
+        "name": "RES-TH_RK09D1130C2P"
+      },
+      "solver_footprint_name": "RES-TH_RK09D1130C2P",
+      "status": "ORIGIN_MISMATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -2.2615
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.00014088000000089806,
+        "y": 1.2936598800000025
+      },
+      "max_offset_spread_mm": 0.0018200000000000102,
+      "max_origin_difference_mm": 3.5551598800000024,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "U3",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "52e9a327c50e444b",
+        "name": "LQFP-64_L10.0-W10.0-P0.50-LS12.0-BL"
+      },
+      "solver_footprint_name": "LQFP-64_L10.0-W10.0-P0.50-LS12.0-BL",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": -9.999999996512798e-06
+      },
+      "max_offset_spread_mm": 0.0026000000000001577,
+      "max_origin_difference_mm": 9.999999996512798e-06,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C54",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -2.6200000001086465e-05,
+        "y": 7.619999999242282e-05
+      },
+      "max_offset_spread_mm": 0.001980000000001203,
+      "max_origin_difference_mm": 0.00012620000000108646,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C55",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C56",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -2.6199999995313306e-05,
+        "y": -7.619999999819809e-05
+      },
+      "max_offset_spread_mm": 0.001980000000001203,
+      "max_origin_difference_mm": 0.0001261999999953133,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C57",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001980000000001203,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C58",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001980000000001203,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C59",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C60",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C61",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D46",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "1da746e545051265",
+        "name": "SOD-123FL_L2.8-W1.9-LS3.7-RD"
+      },
+      "solver_footprint_name": "SOD-123FL_L2.8-W1.9-LS3.7-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -1.4432899320127035e-15,
+        "y": 1.8488927466117464e-31
+      },
+      "max_offset_spread_mm": 0.0014799999999983715,
+      "max_origin_difference_mm": 0.0001000000000014433,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D47",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "55125d505ed355c9",
+        "name": "SOD-523_L1.2-W0.8-LS1.6-TPD1E05U06DYAR"
+      },
+      "solver_footprint_name": "SOD-523_L1.2-W0.8-LS1.6-TPD1E05U06DYAR",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0004800000000011462,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D48",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "55125d505ed355c9",
+        "name": "SOD-523_L1.2-W0.8-LS1.6-TPD1E05U06DYAR"
+      },
+      "solver_footprint_name": "SOD-523_L1.2-W0.8-LS1.6-TPD1E05U06DYAR",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0004800000000011462,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D49",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "088902ac58317e9b",
+        "name": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL"
+      },
+      "solver_footprint_name": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": -0.1396,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.13964317999999204,
+        "y": 0.00010667999999636191
+      },
+      "max_offset_spread_mm": 0.000500000000000389,
+      "max_origin_difference_mm": 0.00010667999999636191,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D50",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "acd02d0cf2728b97",
+        "name": "LED0603_RED"
+      },
+      "solver_footprint_name": "LED0603_RED",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.098,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.09805000000000003,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0016999999999999238,
+      "max_origin_difference_mm": 5.000000000002225e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "J1",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e1b33a3e73326c13",
+        "name": "USB-C_SMD-TYPE-C-31-M-12_1"
+      },
+      "solver_footprint_name": "USB-C_SMD-TYPE-C-31-M-12_1",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.858
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 9.999999999177334e-06,
+        "y": 0.8580399999999977
+      },
+      "max_offset_spread_mm": 0.0019600000000023488,
+      "max_origin_difference_mm": 3.9999999997708535e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "J2",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "959b7851f14462a8",
+        "name": "CONN-TH_5P-P2.50_HX-2.54MM-5P-WZ-MS"
+      },
+      "solver_footprint_name": "CONN-TH_5P-P2.50_HX-2.54MM-5P-WZ-MS",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 3.223
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0007400000000008511,
+        "y": 3.223
+      },
+      "max_offset_spread_mm": 0.0018200000000017091,
+      "max_origin_difference_mm": 0.0007400000000008511,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R26",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R27",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R28",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R29",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R30",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 7.61999999953078e-05,
+        "y": 7.620000000397339e-05
+      },
+      "max_offset_spread_mm": 0.001959999999996631,
+      "max_origin_difference_mm": 7.620000000397339e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R31",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -7.61999999953078e-05,
+        "y": -7.620000000397338e-05
+      },
+      "max_offset_spread_mm": 0.001959999999996631,
+      "max_origin_difference_mm": 7.620000000397338e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R32",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -7.61999999953078e-05,
+        "y": -7.620000000397338e-05
+      },
+      "max_offset_spread_mm": 0.001959999999996631,
+      "max_origin_difference_mm": 7.620000000397338e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R33",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R34",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R35",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R36",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R37",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R38",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R39",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R40",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R41",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R42",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "U2",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "f6974635434d4dfe",
+        "name": "VQFN-10_L2.0-W2.0-P0.45-TL"
+      },
+      "solver_footprint_name": "VQFN-10_L2.0-W2.0-P0.45-TL",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": -0.1903,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.1903761999999924,
+        "y": -7.619999999820055e-05
+      },
+      "max_offset_spread_mm": 0.002119999999999095,
+      "max_origin_difference_mm": 7.619999999820055e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "U4",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e0dee5b389b2928c",
+        "name": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR"
+      },
+      "solver_footprint_name": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0003184999999967797,
+        "y": 0.0006721400000045952
+      },
+      "max_offset_spread_mm": 0.0007600000000023144,
+      "max_origin_difference_mm": 0.0005721400000045951,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "U6",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "abba884f76ae709b",
+        "name": "X2QFN-12_L1.6-W1.6-P0.40-TL"
+      },
+      "solver_footprint_name": "X2QFN-12_L1.6-W1.6-P0.40-TL",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": -0.0492,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.04915000000000003,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0016200000000046177,
+      "max_origin_difference_mm": 4.999999999997368e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C53",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "bc383f9bfe7bd0a0",
+        "name": "C1206"
+      },
+      "solver_footprint_name": "C1206",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 3.99999999980416e-05,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C62",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C63",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.000583399999998957,
+        "y": 0.000939799999983552
+      },
+      "max_offset_spread_mm": 0.0005600000000022254,
+      "max_origin_difference_mm": 0.000939799999983552,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C64",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.000483399999998968,
+        "y": -0.0009397999999835519
+      },
+      "max_offset_spread_mm": 0.0005600000000022254,
+      "max_origin_difference_mm": 0.0009397999999835519,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C65",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.000483399999998968,
+        "y": -0.0009397999999893271
+      },
+      "max_offset_spread_mm": 0.0005600000000022254,
+      "max_origin_difference_mm": 0.0009397999999893271,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C66",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.000583399999998957,
+        "y": 0.0009397999999893271
+      },
+      "max_offset_spread_mm": 0.0005600000000022254,
+      "max_origin_difference_mm": 0.0009397999999893271,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C67",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.00038019999999217013,
+        "y": -0.0007365999999999076
+      },
+      "max_offset_spread_mm": 0.0005600000000023364,
+      "max_origin_difference_mm": 0.0007365999999999076,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C68",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C69",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C70",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0002802000000153293,
+        "y": 0.0007365999999999075
+      },
+      "max_offset_spread_mm": 0.0005600000000022254,
+      "max_origin_difference_mm": 0.0007365999999999075,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C71",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0002802000000153293,
+        "y": 0.0007365999999999075
+      },
+      "max_offset_spread_mm": 0.0005600000000022254,
+      "max_origin_difference_mm": 0.0007365999999999075,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C72",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019800000000185225,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D51",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "a5e1864e4fdf3233",
+        "name": "SOD-323_L1.7-W1.3-LS2.5-BI"
+      },
+      "solver_footprint_name": "SOD-323_L1.7-W1.3-LS2.5-BI",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0152
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": -0.0152
+      },
+      "max_offset_spread_mm": 0.002080000000001192,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D52",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0001
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D54",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "a5e1864e4fdf3233",
+        "name": "SOD-323_L1.7-W1.3-LS2.5-BI"
+      },
+      "solver_footprint_name": "SOD-323_L1.7-W1.3-LS2.5-BI",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0152
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": -0.0152
+      },
+      "max_offset_spread_mm": 0.002080000000001192,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D55",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "a5e1864e4fdf3233",
+        "name": "SOD-323_L1.7-W1.3-LS2.5-BI"
+      },
+      "solver_footprint_name": "SOD-323_L1.7-W1.3-LS2.5-BI",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0152
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": -0.0152
+      },
+      "max_offset_spread_mm": 0.002080000000001192,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D56",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "a5e1864e4fdf3233",
+        "name": "SOD-323_L1.7-W1.3-LS2.5-BI"
+      },
+      "solver_footprint_name": "SOD-323_L1.7-W1.3-LS2.5-BI",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0152
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": -0.0152
+      },
+      "max_offset_spread_mm": 0.002080000000001192,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D57",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "a5e1864e4fdf3233",
+        "name": "SOD-323_L1.7-W1.3-LS2.5-BI"
+      },
+      "solver_footprint_name": "SOD-323_L1.7-W1.3-LS2.5-BI",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": -0.0152
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.00033019999999217564,
+        "y": -0.015936599999999905
+      },
+      "max_offset_spread_mm": 0.00046000000000190333,
+      "max_origin_difference_mm": 0.000736599999999905,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "Q1",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "763397453273ed30",
+        "name": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+      },
+      "solver_footprint_name": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.000759999999990546,
+        "y": 1.2255775307146938e-16
+      },
+      "max_offset_spread_mm": 0.0015199999999817582,
+      "max_origin_difference_mm": 0.000759999999990546,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R43",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R44",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R45",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0003302000000152683,
+        "y": -0.0007365999999999076
+      },
+      "max_offset_spread_mm": 0.0005800000000069083,
+      "max_origin_difference_mm": 0.0007365999999999076,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R46",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0003302000000152683,
+        "y": 0.0007365999999999075
+      },
+      "max_offset_spread_mm": 0.0005800000000069083,
+      "max_origin_difference_mm": 0.0007365999999999075,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R47",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "7f83e963e5481a0b",
+        "name": "R1206"
+      },
+      "solver_footprint_name": "R1206",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0010399999999974874,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R48",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R49",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "c5745c85339db31f",
+        "name": "R2010"
+      },
+      "solver_footprint_name": "R2010",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0021200000000050068,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R50",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "71b2eed35b6a48b1",
+        "name": "R1206"
+      },
+      "solver_footprint_name": "R1206",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0010399999999974874,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R51",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R52",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "U7",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "b86db163721e7923",
+        "name": "QFN-16_L3.0-W3.0-P0.50-BL-EP1.7"
+      },
+      "solver_footprint_name": "QFN-16_L3.0-W3.0-P0.50-BL-EP1.7",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0004203999999983221,
+        "y": 0.0002095799999934922
+      },
+      "max_offset_spread_mm": 0.0023600000000026378,
+      "max_origin_difference_mm": 0.0004203999999983221,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "U8",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "ba3a95503349d0f7",
+        "name": "SMD-6_L7.3-W6.5-P2.54-LS10.2-BL"
+      },
+      "solver_footprint_name": "SMD-6_L7.3-W6.5-P2.54-LS10.2-BL",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": -0.1551,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.15510000000000002,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.002079999999995863,
+      "max_origin_difference_mm": 2.7755575615628914e-17,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D1",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0006095999999982116,
+        "y": 0.0004810000000083164
+      },
+      "max_offset_spread_mm": 0.0001600000000006041,
+      "max_origin_difference_mm": 0.0006095999999982116,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D2",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.00033019999999361893,
+        "y": 0.0004810000000083164
+      },
+      "max_offset_spread_mm": 0.00015999999999971593,
+      "max_origin_difference_mm": 0.0003810000000083164,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D3",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.000838200000009004,
+        "y": 0.0004810000000083164
+      },
+      "max_offset_spread_mm": 0.0001600000000026025,
+      "max_origin_difference_mm": 0.000838200000009004,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D4",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0007620000000022609,
+        "y": 0.0004810000000083164
+      },
+      "max_offset_spread_mm": 0.00015999999999682935,
+      "max_origin_difference_mm": 0.0007620000000022609,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D5",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0008381999999974576,
+        "y": 0.0004810000000083164
+      },
+      "max_offset_spread_mm": 0.00015999999999105619,
+      "max_origin_difference_mm": 0.0008381999999974576,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D6",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -2.5399999999398126e-05,
+        "y": 0.0004810000000083164
+      },
+      "max_offset_spread_mm": 0.002380000000006488,
+      "max_origin_difference_mm": 0.0003810000000083164,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D7",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.00033020000000372196,
+        "y": 0.0004810000000083164
+      },
+      "max_offset_spread_mm": 0.0001600000000026025,
+      "max_origin_difference_mm": 0.0003810000000083164,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D8",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0010922000000087584,
+        "y": 0.0004810000000083164
+      },
+      "max_offset_spread_mm": 0.0001600000000026025,
+      "max_origin_difference_mm": 0.0010922000000087584,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D9",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0003301999999979488,
+        "y": 0.0009127999999807799
+      },
+      "max_offset_spread_mm": 0.00015999999999105619,
+      "max_origin_difference_mm": 0.0008127999999807798,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D10",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0007112000000063512,
+        "y": 0.0004810000000083164
+      },
+      "max_offset_spread_mm": 0.00015999999999105619,
+      "max_origin_difference_mm": 0.0007112000000063512,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D11",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.001016000000010675,
+        "y": 0.0004810000000083164
+      },
+      "max_offset_spread_mm": 0.00016000000001414882,
+      "max_origin_difference_mm": 0.001016000000010675,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D12",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -1.1546319456101628e-14,
+        "y": 0.0004810000000083164
+      },
+      "max_offset_spread_mm": 0.00016000000001437087,
+      "max_origin_difference_mm": 0.0003810000000083164,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D13",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -7.619999996932858e-05,
+        "y": 0.0004810000000083164
+      },
+      "max_offset_spread_mm": 0.00015999999999105619,
+      "max_origin_difference_mm": 0.0003810000000083164,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D14",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0008635999999911936,
+        "y": 0.0004810000000083164
+      },
+      "max_offset_spread_mm": 0.00015999999999105619,
+      "max_origin_difference_mm": 0.0008635999999911936,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D15",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -2.5399999993624967e-05,
+        "y": 0.0004810000000083164
+      },
+      "max_offset_spread_mm": 0.00016000000001414882,
+      "max_origin_difference_mm": 0.0003810000000083164,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D16",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0005079999999879625,
+        "y": 0.0004810000000083164
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 0.0005079999999879625,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D17",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.00040639999999148024,
+        "y": 0.0008620000000050822
+      },
+      "max_offset_spread_mm": 0.0001600000000006041,
+      "max_origin_difference_mm": 0.0007620000000050822,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D18",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0006857999999909659,
+        "y": 0.0008620000000050822
+      },
+      "max_offset_spread_mm": 0.00015999999999971593,
+      "max_origin_difference_mm": 0.0007620000000050822,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D19",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0007873999999928882,
+        "y": 0.0008365999999999076
+      },
+      "max_offset_spread_mm": 0.0001600000000026025,
+      "max_origin_difference_mm": 0.0007873999999928882,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D20",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.00048259999999722414,
+        "y": 0.0008365999999999076
+      },
+      "max_offset_spread_mm": 0.00015999999999682935,
+      "max_origin_difference_mm": 0.0007365999999999075,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D21",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0010159999999991287,
+        "y": 0.0008365999999999076
+      },
+      "max_offset_spread_mm": 0.00015999999999105619,
+      "max_origin_difference_mm": 0.0010159999999991287,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D22",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0007365999999998651,
+        "y": 0.0008365999999999076
+      },
+      "max_offset_spread_mm": 0.00016000000001414882,
+      "max_origin_difference_mm": 0.0007365999999999075,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D23",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.00020320000000673133,
+        "y": 0.0008365999999999076
+      },
+      "max_offset_spread_mm": 0.00016000000001437087,
+      "max_origin_difference_mm": 0.0007365999999999075,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D24",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0002540000000055276,
+        "y": 0.0008365999999999076
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 0.0007365999999999075,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D25",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.00010160000000913882,
+        "y": 0.0008365999999999076
+      },
+      "max_offset_spread_mm": 0.0023799999999951638,
+      "max_origin_difference_mm": 0.0007365999999999075,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D26",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -5.079999999879625e-05,
+        "y": 0.0008365999999999076
+      },
+      "max_offset_spread_mm": 0.00016000000001437087,
+      "max_origin_difference_mm": 0.0007365999999999075,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D27",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.00010159999998604619,
+        "y": 0.0008365999999999076
+      },
+      "max_offset_spread_mm": 0.0023799999999951638,
+      "max_origin_difference_mm": 0.0007365999999999075,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D28",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0001
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D29",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0001
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D30",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0001
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D31",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0001
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D32",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 9.74599999948623e-05
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 2.5400000051377082e-06,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D33",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0001
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D34",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0001
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D35",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 9.492000000127519e-05
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 5.079999998724814e-06,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D36",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.00010507999999872482
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 5.079999998724814e-06,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D37",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0001
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D38",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0001
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D39",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0001
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D40",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0001
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D42",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0001
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D43",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0004810000000025411
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 0.0003810000000025411,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "D44",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "79e153ec6222251d",
+        "name": "SOD-123F_L2.7-W1.6-LS3.8-RD"
+      },
+      "solver_footprint_name": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0008645400000044447
+      },
+      "max_offset_spread_mm": 0.00015999999999127823,
+      "max_origin_difference_mm": 0.0007645400000044447,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C27",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0005224400000026774,
+        "y": 0.0008432799999962298
+      },
+      "max_offset_spread_mm": 0.0005600000000023364,
+      "max_origin_difference_mm": 0.0008432799999962298,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C28",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0005224400000026774,
+        "y": 0.0008432799999962298
+      },
+      "max_offset_spread_mm": 0.0005600000000023364,
+      "max_origin_difference_mm": 0.0008432799999962298,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C29",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0005224400000026774,
+        "y": 0.0008432799999962298
+      },
+      "max_offset_spread_mm": 0.0005600000000023364,
+      "max_origin_difference_mm": 0.0008432799999962298,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C30",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C31",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C32",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 4.999999999999449e-05,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.00197999999999543,
+      "max_origin_difference_mm": 5.000000000000551e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C50",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e89fd81eb11f5c7c",
+        "name": "C0603"
+      },
+      "solver_footprint_name": "C0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0.0001,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.00015160000000336016,
+        "y": -7.620000000974871e-05
+      },
+      "max_offset_spread_mm": 0.001980000000001203,
+      "max_origin_difference_mm": 7.620000000974871e-05,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R19",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R20",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R21",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0019600000000024043,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R53",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R54",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R55",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R56",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R57",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R58",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R59",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R60",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "R61",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "049db072af0e51ea",
+        "name": "R0603"
+      },
+      "solver_footprint_name": "R0603",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.001959999999990858,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "U1",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e0dee5b389b2928c",
+        "name": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR"
+      },
+      "solver_footprint_name": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0003800000000011572,
+        "y": 6.000000000216943e-05
+      },
+      "max_offset_spread_mm": 0.0007600000000023144,
+      "max_origin_difference_mm": 0.0003800000000011572,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "CN1",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e6796c1322ef4f38",
+        "name": "AUDIO-TH_XKB_PJ-320A"
+      },
+      "solver_footprint_name": "AUDIO-TH_XKB_PJ-320A",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": -1.973,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -1.9733800000000012,
+        "y": -0.0008943600000008711
+      },
+      "max_offset_spread_mm": 0.0012600000000024814,
+      "max_origin_difference_mm": 0.0008943600000008711,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "CN2",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e6796c1322ef4f38",
+        "name": "AUDIO-TH_XKB_PJ-320A"
+      },
+      "solver_footprint_name": "AUDIO-TH_XKB_PJ-320A",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": -1.973,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -1.9733800000000012,
+        "y": 0.0006728200000043483
+      },
+      "max_offset_spread_mm": 0.0012600000000024814,
+      "max_origin_difference_mm": 0.0006728200000043483,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "CN3",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e6796c1322ef4f38",
+        "name": "AUDIO-TH_XKB_PJ-320A"
+      },
+      "solver_footprint_name": "AUDIO-TH_XKB_PJ-320A",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": -1.973,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -1.973380000000001,
+        "y": -0.000300000000000189
+      },
+      "max_offset_spread_mm": 0.0012600000000020373,
+      "max_origin_difference_mm": 0.00038000000000093515,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "CN4",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e6796c1322ef4f38",
+        "name": "AUDIO-TH_XKB_PJ-320A"
+      },
+      "solver_footprint_name": "AUDIO-TH_XKB_PJ-320A",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": -1.973,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -1.9733800000000012,
+        "y": -0.00029999999999996696
+      },
+      "max_offset_spread_mm": 0.0012600000000024814,
+      "max_origin_difference_mm": 0.0003800000000011572,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "CN5",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "e6796c1322ef4f38",
+        "name": "AUDIO-TH_XKB_PJ-320A"
+      },
+      "solver_footprint_name": "AUDIO-TH_XKB_PJ-320A",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": -1.973,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -1.9733800000000012,
+        "y": 0.0006728199999812556
+      },
+      "max_offset_spread_mm": 0.0012600000000024814,
+      "max_origin_difference_mm": 0.0006728199999812556,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "C73",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "dd8e63cdf34773e9",
+        "name": "CAP-TH_BD8.0-P3.50-D0.6-FD-5"
+      },
+      "solver_footprint_name": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.2-FD",
+      "status": "PAD_PATTERN_MISMATCH",
+      "provided_source_origin_offset_mm": {
+        "x": -0.0001,
+        "y": -0.0003
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": -0.0004
+      },
+      "max_offset_spread_mm": 1.839679999999996,
+      "max_origin_difference_mm": 0.00010000000000000005,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "3V3_P",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -6.350000000138607e-05,
+        "y": 0.0009423400000002402
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0009423400000002402,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "3V3_S",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0001904999999926076,
+        "y": 0.0009423400000002402
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0009423400000002402,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "5V_M",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "EFUSE_EN",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "GND",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0012064999999974587,
+        "y": 0.00018033999999515798
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0012064999999974587,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "GND1",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "GND2",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "GND3",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.000825500000000693,
+        "y": 0.00018033999999515798
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.000825500000000693,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "GND4",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0006985000000036962,
+        "y": 0.00018034000000093328
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0006985000000036962,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "GND5",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0010794999999889114,
+        "y": 0.00018033999999515798
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0010794999999889114,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "GND6",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0003175000000184809,
+        "y": 0.0001803400000023771
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0003175000000184809,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "GND7",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0005714999999994802,
+        "y": 0.0001803400000023771
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0005714999999994802,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "LED_END",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "NRST",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0009525000000092404,
+        "y": 0.0006883400000048028
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0009525000000092404,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "RX",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SWCLK",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0008255000000064683,
+        "y": -0.0010896599999979117
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0010896599999979117,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SWDIO",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": -0.0008255000000064683,
+        "y": -0.0003276599999986047
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0008255000000064683,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "TX",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "VBUS",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d7cde151c3911212",
+        "name": "Test-Point-0.5mm"
+      },
+      "solver_footprint_name": "Test-Point-0.5mm",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0004444999999981519,
+        "y": 0.00119633999999279
+      },
+      "max_offset_spread_mm": 0.0,
+      "max_origin_difference_mm": 0.00119633999999279,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "SW29",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "d5dc7c83dce2bada",
+        "name": "SW-TH_SK12D07VG5-1"
+      },
+      "solver_footprint_name": "SW-TH_SK12D07VG5-1",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 0,
+        "y": 0.0001
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 0.0,
+        "y": 0.0001
+      },
+      "max_offset_spread_mm": 0.00204000000000093,
+      "max_origin_difference_mm": 0.0,
+      "unmatched_or_ambiguous_pad_numbers": []
+    },
+    {
+      "designator": "U5",
+      "live_footprint": {
+        "libraryUuid": "bf80d8e4adc127fceab32d5b5d60f1812bc7a1ddca52ea4cd734f406afec367a",
+        "uuid": "dfd24e601c4d12ec",
+        "name": "Daisy_Seed"
+      },
+      "solver_footprint_name": "Daisy_Seed",
+      "status": "PAD_CENTRES_MATCH",
+      "provided_source_origin_offset_mm": {
+        "x": 7.47,
+        "y": 23.5
+      },
+      "implied_source_origin_offset_mm": {
+        "x": 7.470000000000004,
+        "y": 23.5
+      },
+      "max_offset_spread_mm": 7.993605777301127e-15,
+      "max_origin_difference_mm": 4.440892098500626e-15,
+      "unmatched_or_ambiguous_pad_numbers": []
+    }
+  ]
+}

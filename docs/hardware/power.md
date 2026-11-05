@@ -5,7 +5,7 @@
 ## Supply and switching
 
 - **Input:** one USB-C port for 5 V power and USB data. Require a source advertising **3 A**; no USB-PD voltage negotiation.
-- **Switch:** rear mechanical switch cuts VBUS to all instrument circuitry. Use ≥3 A DC-rated switch, connector, wiring and PCB paths.
+- **Switch:** the on-carrier rear slide switch **SW29** (SK12D07VG5) cuts VBUS to all instrument circuitry. Use a ≥3 A DC-rated switch, wiring and PCB paths; the earlier external-switch harness J3 is retired on this board. See [power connections](power-connections.md#rear-switch--sw29).
 - **Saving:** explicit save before switching off. No standby rail, automatic shutdown save, battery, relay or hold-up supply.
 - **Compatibility:** default-current and 1.5 A sources are refused. Computer connection requires a data-capable USB-C source or powered hub advertising 5 V / 3 A.
 

@@ -1,0 +1,260 @@
+{
+  "probe_count": 19,
+  "probes": [
+    {
+      "designator": "3V3_P",
+      "net": "3V3_PANEL",
+      "native_mm": {
+        "x": 110.5,
+        "y": 47.5,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Top access outside OLED/Seed body keepouts",
+      "nearest_ground_probe": "GND",
+      "ground_probe_distance_mm": 1.0
+    },
+    {
+      "designator": "3V3_S",
+      "net": "3V3_SEED",
+      "native_mm": {
+        "x": 71.0,
+        "y": 53.0,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Top access outside OLED/Seed body keepouts",
+      "nearest_ground_probe": "GND6",
+      "ground_probe_distance_mm": 5.0
+    },
+    {
+      "designator": "5V_M",
+      "net": "5V_MAIN",
+      "native_mm": {
+        "x": 22.5,
+        "y": 86.0,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Remove OLED for top access",
+      "nearest_ground_probe": "GND3",
+      "ground_probe_distance_mm": 13.793114224133722
+    },
+    {
+      "designator": "EFUSE_EN",
+      "net": "EFUSE_EN",
+      "native_mm": {
+        "x": 17.5,
+        "y": 88.0,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Top access outside OLED/Seed body keepouts",
+      "nearest_ground_probe": "GND7",
+      "ground_probe_distance_mm": 12.206555615733702
+    },
+    {
+      "designator": "GND",
+      "net": "GND",
+      "native_mm": {
+        "x": 110.5,
+        "y": 46.5,
+        "rot": 180
+      },
+      "side": "Top",
+      "access": "Top access outside OLED/Seed body keepouts",
+      "nearest_ground_probe": "GND",
+      "ground_probe_distance_mm": 0.0
+    },
+    {
+      "designator": "GND1",
+      "net": "GND",
+      "native_mm": {
+        "x": 104.0,
+        "y": 47.5,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Top access outside OLED/Seed body keepouts",
+      "nearest_ground_probe": "GND1",
+      "ground_probe_distance_mm": 0.0
+    },
+    {
+      "designator": "GND2",
+      "net": "GND",
+      "native_mm": {
+        "x": 39.5,
+        "y": 83.5,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Remove OLED for top access",
+      "nearest_ground_probe": "GND2",
+      "ground_probe_distance_mm": 0.0
+    },
+    {
+      "designator": "GND3",
+      "net": "GND",
+      "native_mm": {
+        "x": 32.5,
+        "y": 95.5,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Remove OLED for top access",
+      "nearest_ground_probe": "GND3",
+      "ground_probe_distance_mm": 0.0
+    },
+    {
+      "designator": "GND4",
+      "net": "GND",
+      "native_mm": {
+        "x": 99.0,
+        "y": 97.0,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Top access outside OLED/Seed body keepouts",
+      "nearest_ground_probe": "GND4",
+      "ground_probe_distance_mm": 0.0
+    },
+    {
+      "designator": "GND5",
+      "net": "GND",
+      "native_mm": {
+        "x": 115.0,
+        "y": 90.5,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Top access outside OLED/Seed body keepouts",
+      "nearest_ground_probe": "GND5",
+      "ground_probe_distance_mm": 0.0
+    },
+    {
+      "designator": "GND6",
+      "net": "GND",
+      "native_mm": {
+        "x": 76.0,
+        "y": 53.0,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Top access outside OLED/Seed body keepouts",
+      "nearest_ground_probe": "GND6",
+      "ground_probe_distance_mm": 0.0
+    },
+    {
+      "designator": "GND7",
+      "net": "GND",
+      "native_mm": {
+        "x": 10.5,
+        "y": 98.0,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Top access outside OLED/Seed body keepouts",
+      "nearest_ground_probe": "GND7",
+      "ground_probe_distance_mm": 0.0
+    },
+    {
+      "designator": "LED_END",
+      "net": "5V_MAIN",
+      "native_mm": {
+        "x": 99.06,
+        "y": 96.012,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Top access outside OLED/Seed body keepouts",
+      "nearest_ground_probe": "GND4",
+      "ground_probe_distance_mm": 0.9898201856903098
+    },
+    {
+      "designator": "NRST",
+      "net": "NRST",
+      "native_mm": {
+        "x": 117.0,
+        "y": 46.5,
+        "rot": 180
+      },
+      "side": "Top",
+      "access": "Top access outside OLED/Seed body keepouts",
+      "nearest_ground_probe": "GND",
+      "ground_probe_distance_mm": 6.5
+    },
+    {
+      "designator": "RX",
+      "net": "PANEL_MAIN_TX",
+      "native_mm": {
+        "x": 121.5,
+        "y": 52.5,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Top access outside OLED/Seed body keepouts",
+      "nearest_ground_probe": "GND",
+      "ground_probe_distance_mm": 12.529964086141668
+    },
+    {
+      "designator": "SWCLK",
+      "net": "SWCLK_BOOT0",
+      "native_mm": {
+        "x": 108.0,
+        "y": 63.5,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Top access outside OLED/Seed body keepouts",
+      "nearest_ground_probe": "GND1",
+      "ground_probe_distance_mm": 16.492422502470642
+    },
+    {
+      "designator": "SWDIO",
+      "net": "SWDIO",
+      "native_mm": {
+        "x": 109.0,
+        "y": 63.5,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Top access outside OLED/Seed body keepouts",
+      "nearest_ground_probe": "GND1",
+      "ground_probe_distance_mm": 16.76305461424021
+    },
+    {
+      "designator": "TX",
+      "net": "PANEL_MAIN_RX",
+      "native_mm": {
+        "x": 121.5,
+        "y": 51.5,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Top access outside OLED/Seed body keepouts",
+      "nearest_ground_probe": "GND",
+      "ground_probe_distance_mm": 12.083045973594572
+    },
+    {
+      "designator": "VBUS",
+      "net": "VBUS_PORT",
+      "native_mm": {
+        "x": 32.5,
+        "y": 94.5,
+        "rot": 0
+      },
+      "side": "Top",
+      "access": "Remove OLED for top access",
+      "nearest_ground_probe": "GND3",
+      "ground_probe_distance_mm": 1.0
+    }
+  ],
+  "target_reference_pads_are_not_power_inputs": true,
+  "service_sequence": [
+    "Remove OLED for covered circuits",
+    "Disconnect Seed pigtail",
+    "Lift Seed from sockets for header/underside work"
+  ],
+  "Seed_recovery": "BOOT/RESET require OLED removal for assured direct access",
+  "scope": "CAD access plan, not a measured probe/plug fit test"
+}

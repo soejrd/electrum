@@ -79,9 +79,12 @@ Normalized exact-ID evidence and lookup dates are in `sourcing/jlc-classificatio
 | 1 | R25 | RK09D1130C2P |
 | 32 | SW1,SW2,SW3,SW4,SW5,SW6,SW7,SW8,SW9,SW10,SW11,SW12,SW13,SW14,SW15,SW16,SW17,SW18,SW19,SW20,SW21,SW22,SW23,SW24,SW25,SW26,SW27,SW32,SW33,SW34,SW35,SW36 | B3F-4055 |
 | 3 | SW42,SW43,SW44 | TS665CJ |
+| 1 | SW29 | SK12D07VG5 (rear slide power switch; owner-supplied) |
 | 1 | U5 | Daisy_Seed |
 
-**52 owner-installed instances**. Keep these in the schematic and complete hardware BOM; exclude them from JLCPCB placement and parts charges.
+**53 owner-installed instances**. Keep these in the schematic and complete hardware BOM; exclude them from JLCPCB placement and parts charges.
+
+Live-board reconciliation (5 November 2026, Board2/PCB1_1): the rear-switch connector **J3** from this older export is retired and replaced on the board by the owner-supplied slide switch **SW29** (SK12D07VG5). The J3 row in the JLCPCB table below belongs to the superseded Board1 copy. The board also carries 19 `Test-Point-0.5mm` probe pads (see [controller](controller.md#pcb-probe-points)); they are machine test fixtures, not parts, and are not in the assembly BOM.
 
 ## Applied Basic substitutions
 

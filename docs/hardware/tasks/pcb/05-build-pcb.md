@@ -78,8 +78,8 @@ For later runs, replace 5.0 with 5.1, 5.2 or 5.3; retain passed evidence unless 
 
 ## Result
 
-Status: NOT STARTED — PCB restart plan prepared 5 November 2026; phases 5.0–5.3 pending.
-Checkpoint: —
-Changed: execution plan only; no CAD edits.
-Checked: repository circuit/placement guidance and task-4 prerequisite reviewed. Owner-reported reset state is not CAD-verified.
-Open: live PCB geometry, fixed-object baseline, fabrication rules, OLED/Seed height and service clearances, routing feasibility and pre-order jack continuity. No EasyEDA MCP tools available in the planning chat.
+Status: 5.0–5.1 PASS (CAD floorplan and owner-confirmed fit); 5.2–5.3 NOT STARTED — 5 November 2026.
+Checkpoint: `9d7xpz1e9fr0zbhh`; PCB `4f1e3261a2e5879a`; pre-placement `ocsclqdycil17scc`.
+Changed: placed 196 support parts through guarded native MCP batches after automatic packing stalled. Preserved original 81 fixed transforms and the owner's new top-edge D50 position; R42 is adjacent. Kept U5's owner pose; compared two U3 regions. Reconciled local footprint metadata, including C73 through-hole geometry.
+Checked: [final record](evidence/05_1_final_checks.json), [annotated floorplan](evidence/05_1_annotated_floorplan.png), 277 Top components; 885 pads/nets and footprint references unchanged; outline/rules preserved. Native DRC: zero clearance errors, 738 unrouted connections. Ten main-corridor envelopes, MCU escape space and ground-via sites screened; no copper applied.
+Owner confirmed USB-plug and C73 fit, closing 5.1; 30 mm height and approximately 5 mm standoffs are owner inputs, not agent measurements. 5.2 must prove terminal escapes, bottom-GND continuity, power neck/drop and stack-dependent USB geometry. Assembly-BOM, enclosure and jack-continuity checks remain release work.
