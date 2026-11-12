@@ -10,7 +10,7 @@ The carrier uses a header-mounted **Daisy Seed Rev5** for audio/sequencing and *
 
 ## Software
 
-The working desktop/Pi reference has eleven C drum voices wrapped in a SuperCollider plugin, a two-track sequencer, parameter locks, browser panel and shared C display renderer. Initial Pi tests pass; the Seed runtime and sustained complete-instrument performance remain unvalidated.
+The working desktop/Pi reference has eleven C drum voices wrapped in a SuperCollider plugin, a two-track sequencer, parameter locks, browser panel and shared C display renderer. A first SuperCollider-free offline core renders EFM-BD at 44.1 kHz; see the [M01 workflow](firmware/README.md#portable-core-m01). Initial Pi tests pass; the Seed runtime and sustained complete-instrument performance remain unvalidated.
 
 - [Software direction](software.md) and [reuse map](docs/software-reuse.md)
 - [Firmware/plugin workflow](firmware/README.md)

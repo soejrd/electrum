@@ -70,26 +70,28 @@ static void sidebar(uint8_t *fb,const uint8_t *s,int machine) {
 }
 int md_source_render(const uint8_t *s,uint8_t *fb) {
     for(int i=0;i<1024;i++) fb[i]=0;
-    if(s[0]!=2) { text(fb,4,25,"STATE VERSION",1,5); return -1; }
+    if(s[0]!=2 && s[0]!=3) { text(fb,4,25,"STATE VERSION",1,5); return -1; }
     if(!s[1]) { text(fb,4,25,"DISCONNECTED",1,5); return 0; }
-    int machine=-1; for(int m=0;m<2;m++) if(machines[m].id==s[3])machine=m;
+    int machine=-1; for(int m=0;m<(int)(sizeof machines / sizeof machines[0]);m++) if(machines[m].id==s[3])machine=m;
     if(machine<0) { text(fb,4,25,"UNKNOWN MACHINE",1,5); return -2; }
     sidebar(fb,s,machine);
-    text(fb,26,1,"SOURCE",1,5);
+    int trigger=s[0]==3 && s[39]==1;
+    text(fb,26,1,trigger?"TRIG":"SOURCE",1,5);
     if(s[7]!=255) { text(fb,61,1,"S",1,5); number(fb,77,1,(unsigned)s[7]+1,1); }
     else if(s[4]) { /* Tiny transport triangle in the title's unused space. */
         for(int x=0;x<3;x++)rect(fb,84+x,1+x,1,5-2*x,1);
     }
     rect(fb,96,0,15,7,1);rect(fb,112,0,16,7,1);
-    char count[4]={(char)(s[39]>=1&&s[39]<=8?'0'+s[39]:'-'),':','8',0};
+    char count[4]={(char)(s[0]==2&&s[39]>=1&&s[39]<=8?'0'+s[39]:'-'),':','8',0};
     text(fb,96,1,count,0,4);
     number(fb,119,1,(unsigned)(s[10]|((unsigned)s[11]<<8))/10,0);
-    for(int i=0;i<8;i++) {
+    for(int i=0;i<(trigger?4:8);i++) {
         int cx=38+(i%4)*26,cy=i<4?20:48;
         unsigned value=s[6]==i?s[5]:s[28+i]; if(value>127)value=127;
         knob(fb,cx,cy,(int)value);
         int x=26+(i%4)*26,y=i<4?31:59;
-        const char *label=machines[machine].labels[i];int len=0;while(label[len])len++;
+        static const char *trigger_labels[4]={"ROOT","VEL","LEN","COND"};
+        const char *label=trigger?trigger_labels[i]:machines[machine].labels[i];int len=0;while(label[len])len++;
         int selected=s[6]==i;
         if(selected)rect(fb,x,y-1,24,6,1);
         if(selected) number(fb,cx,y,s[5]>127?127:s[5],0);

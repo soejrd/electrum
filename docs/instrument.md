@@ -12,6 +12,8 @@ Confirmed musical scope:
 
 - Primarily a drum machine for live jamming, including switching patterns and banks. Song arrangement is outside the current scope.
 - Initial sound generation is synthesis only, with approximately 30 drum synthesis machines. Sample playback is a future requirement.
+- **12 November 2026:** add MONO2K synth machines alongside the MD drum voices, using the same sixteen tracks and freely assignable machine model. Target GND, SID, FM, SWAV, DIGI-WAV and VOX families; duplicate MONO2K/Hortator drum engines are not requested. Interested in Hortator-like resonators and custom performance effects; exact routing and performance gestures remain to be defined. This expands the sound palette beyond the original drum-only machine inventory.
+- **13 November 2026:** the shared trigger stage carries note pitch, velocity, gate length and probability for drums and synths; it supplies the common event model for both.
 - Trigger note and the machine's own tune/pitch control are separate ways to pitch a sound. Both support a base value and per-step overrides; triggering C4 produces a higher pitch than C3. Exact reference tuning/ranges remain to be defined. No chords.
 - No arpeggiator, scales or extensive melodic playing features; other instruments cover those roles.
 
@@ -128,3 +130,7 @@ RECORD is a toggle, independent of transport and lock bypass. Its LED is on whil
 SOURCE display controls retain long potentiometer needles. Changing a parameter temporarily replaces its name with an inverted numeric value; it returns to its normal name two seconds after the last change.
 
 In record mode, only a tap shorter than 0.5 seconds toggles a step; holding for 0.5 seconds or longer must leave its trig unchanged on release, even if no parameter was edited. Disabling a step immediately clears all its stored parameter locks. Re-enabling therefore starts with no locks. Active parameter locks invert the SOURCE knob tile rather than displaying a separate mark; the temporary edited-value label remains independent.
+
+## Trigger page — confirmed 13 November 2026
+
+Top row A–D: ROOT (note pitch), VEL (velocity), LEN (gate length), COND (probability). E–H remain empty/inactive. All four have per-track base values and independent per-step locks; removing a trig clears both trigger and synth locks. COND is 0–100% only; ratio/loop conditions are deferred. Emulator units: ROOT is MIDI note 0–127 (one semitone per detent), VEL 0–127, LEN 1–127 units of 1/16 sequencer step (16 = one full step), COND 0–100 in one-percent increments. LEN units are an initial implementation choice, not a hardware timing measurement. Locks resolve for each hit without overwriting base; an unlocked hit restores base. Chance failure suppresses the hit and its voice changes. One-shot drums keep their natural tails after gate release.

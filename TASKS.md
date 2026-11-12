@@ -1,31 +1,37 @@
 # MD Controller task board
 
-Updated 30 October 2026 for the Seed Rev5 carrier architecture. This board tracks work; [instrument requirements](docs/instrument.md) define behavior. No code task is started by this documentation update.
+Updated 12 November 2026 for the Seed Rev5 carrier architecture and emulator-first software plan. This board tracks work; [instrument requirements](docs/instrument.md) define behavior. Implementation began 13 November 2026 on `codex/emulator-core` (owner: Codex); M01 is the first bounded slice.
 
 ## Next milestone
 
-A playable sixteen-track synthesized instrument on **Daisy Seed Rev5**, using **G0B1RCT6** panel firmware and the onboard **WM8731** codec: SOURCE editing, reliable per-hit locks, machine assignment and one safely saved/reloaded pattern. Stereo USB audio/MIDI is accepted by the owner, replacing the sixteen-channel USB recording target. Preserve the 44.1 kHz reference contract while qualifying actual Seed rates. Requirements for later sequencing features remain intact.
+A playable sixteen-track synthesized instrument on **Daisy Seed Rev5**, using **G0B1RCT6** panel firmware and the onboard **WM8731** codec: SOURCE editing, reliable per-hit locks, machine assignment and one safely saved/reloaded pattern. Stereo USB audio/MIDI is accepted by the owner, replacing the sixteen-channel USB recording target. The owner selected 44.1 kHz; qualify that rate on the actual Seed. Requirements for later sequencing features remain intact.
 
 ## Ready
 
 | ID | Work | Deliverable |
 | --- | --- | --- |
-| B00 | Integrate/checkpoint current dirty work | Preserve simulator/renderer/startup changes, run relevant existing checks and make a reproducible base when assigned; no unsolicited push |
+| B00 | Portable-core baseline preserved | Complete for M01: base `08312b5`, prior planning edits backed up locally, full existing lock checks pass and isolated EFM-only source build passes; no commit/push |
 | D01 | Settle save/reload behavior | Owner-confirmed unsaved edits, switching/recovery rules and versioned single-pattern representation |
 | D02 | Reconcile panel/net map | Match artwork, 35-button requirement, nine encoders, pot, LEDs and actual PCB nets; record discrepancies |
 | H02 | Close Seed carrier pin/clock/mechanics plan | Use hardware.md and pin-clock-plan.md; verify actual Rev5 schematic/module, socket/USB access, G0 map and 44.1 kHz versus standard libDaisy rates; final simultaneous pin map after architecture/power review |
 | H03 | Redesign carrier power system | Architecture/budget selected: 5 V / 3 A, 2.10 A design allocation, TUSB320LAI + TPS259470A + TLV70433, direct cutoff/no standby. Enter/review schematic, refresh BOM stock and validate loads, thermal/inrush/fault/service-power behavior |
 | H04 | Complete Seed audio/USB/MIDI schematic | PAM8908JER / C33233 selected; headphone suitability accepted by owner. Close headphone schematic/BOM and revise input/output support, use the selected protected micro-USB pigtail, check MIDI pin changes and power-off states; coordinate H02/H03 |
 
-B00 precedes implementation. Schematic planning can proceed using the Seed direction; resolve circuit/rate gaps before board release. No firmware implementation is started by this update.
+B00 precedes implementation. Schematic planning can proceed using the Seed direction; resolve circuit/rate gaps before board release. M01 implements the desktop-portable offline slice; Seed and panel firmware are not yet started.
 
 ## Implementation backlog
 
 | ID | Work | Prerequisites / acceptance |
 | --- | --- | --- |
 | M01 | Portable instrument-core boundary | B00; reuse C voice wrapper and accepted gesture/lock behavior, explicit hardware adapters; preserve desktop reference |
+| E01 | Native desktop emulator | M01; miniaudio host + existing browser panel, two-track SOURCE/transport/lock parity, no SC runtime; cancellation/reconnect and callback-size checks; see [software plan](software.md#desktop-emulator--seed-plan) |
+| S01 | First MONO2K synth in emulator | M01/E01; inventory non-drum engines and dependencies; extract one FM engine with caller-owned state, note/gate support, SOURCE/lock mapping; pinned upstream render comparison at 44.1 kHz; independent duplicate instances |
+| S02 | Remaining MONO2K synth families | S01; port GND, SID, remaining FM, SWAV, DIGI-WAV and VOX in bounded batches; stable IDs/metadata, machine-change tests, mixed MD/synth patterns; measure Seed cost via M02/V01; duplicate drums and FX machines excluded |
+| X01 | DaisySP resonator comparison/integration | M01/E01; compare audio-excited DaisySP Resonator against desired Hortator behavior; decide routing/instances/tails in signal-path.md before integration; record Seed CPU/RAM and missing features |
+| X02 | Custom performance effects | E01; follow mixed-machine slice; owner-selected initial effects, gestures/routing/release/reset rules and bounded buffers; implement with DSP primitives, no Hortator performance-code port assumed |
+| R01 | Qualify shared-engine sample rate | M01/M02; owner-selected 44.1 kHz engine rate; qualify custom Seed clock/codec configuration; report blockers before changing rate; decision belongs in docs/hardware/memory.md |
 | M02 | Daisy audio scaffold | M01; one C voice in real callback, correct rate/clock and measured cycles/RAM; verify Rev5 WM8731 init, memory and executable/assets/saves partition |
-| V01 | Sustained sixteen-voice MCU workload | M02; intended filter/drive/FX graph and dense controls; record peak callback load, misses, RAM/stack and memory traffic with settings/source revision |
+| V01 | Sustained sixteen-voice MCU workload | M02; mixed MD/MONO2K machines, intended filter/drive/FX graph and dense controls; record peak callback load, misses, RAM/stack and memory traffic with settings/source revision |
 | V02 | MCU margin and portability | V01; heavier workload and Teensy comparison; measured results, not extrapolated Pi capacity |
 | P01 | Versioned panel UART protocol | B00 + D02 logical IDs; framing/version/length/error handling, held-control release, snapshots and traffic budget |
 | P02 | G0B1 diagnostic firmware | P01; build/flash/SWD startup, portable renderer linked; distinguish compile-only evidence from real execution |
@@ -42,7 +48,27 @@ B00 precedes implementation. Schematic planning can proceed using the Seed direc
 | U02 | Shared-port firmware updates | Verify ROM DFU via preferred micro-USB link or Daisy extdfu for header USB; large-image QSPI boot/partition and interrupted-update recovery; G0 SWD/bootloader separately |
 | V03 | Playable-hardware acceptance | V01/P05/A03/A04/H01; jam checklist, sustained load and owner review; USB acceptance reported separately |
 
-IDs V01/V02 now mean **MCU** tests; the previous Pi soak briefs are retired. P02/P05 and H01 similarly target Seed/WM8731 + G0 rather than the previous discrete codec or Pi/Pico. No work is currently claimed as Doing.
+IDs V01/V02 now mean **MCU** tests; the previous Pi soak briefs are retired. P02/P05 and H01 similarly target Seed/WM8731 + G0 rather than the previous discrete codec or Pi/Pico. M01 completed its first offline slice on 13 November 2026; E01 native live slice is implemented; owner browser/audio acceptance pending.
+
+## M01 Result — 13 November 2026
+
+Owner: Codex · branch: `codex/emulator-core` · base: `08312b5`. Existing planning edits preserved; pre-implementation patch saved locally at `/tmp/md-controller-before-m01.patch` (not a commit). The EFM-only target is reproducible without private tables; full historical voice availability still depends on `reference/out`.
+
+Implemented optional SC builds, reusable voice/core libraries, bounded sample-timed trigger/base events, per-hit source locks, deterministic probability, gate expiry/replacement, caller-owned EFM-BD state and an offline stereo WAV host. Trigger pitch/velocity/gate/probability are one event contract as confirmed by the owner. M01 remains one voice without pattern sequencing or UI transport. EFM-BD supports neutral note 60 only (other notes rejected), linear harness velocity and one-shot tails; full musical pitch/velocity mapping is still pending.
+
+Checks: native minimal core tests; default full reference/plugin build and existing lock tests; exact direct-C parity across seven callback sizes; identical two-second 44.1 kHz WAVs at 37/512-frame chunks. An isolated source build without SC headers/vendor or `reference/out` passes. Address/undefined-behavior sanitizer tests pass; generated registries reproduce exactly. Commands and limits: [firmware README](firmware/README.md#portable-core-m01). No audio-device, browser or Seed execution claimed. E01 is the next separate card.
+
+## E01 Result — 13 November 2026
+
+Owner: Codex · branch: `codex/emulator-core`. Native macOS AudioQueue host with EFM-BD/EFM-SD, sample-clock two-track sequencing, base/lock editing, transport, tempo and track mute. Existing browser input/reconnect paths connect over loopback HTTP; artwork updated to 0.40, including PERFORM, MUTE, SETTING and removed mode LEDs. Added snare metadata to the shared display renderer. No SuperCollider/private tables needed for `PANEL`. Run `simulator/start.sh`; see [simulator README](simulator/README.md). Native core checks pass; owner browser/audio acceptance remains pending. MONO2K, full effects, saving and sixteen-track expansion are not implemented in this card.
+
+## S01 Result — 13 November 2026
+
+Owner: Codex · branch: `codex/emulator-core`. Extracted MONO2K FM+STAT oscillator and required tables at `95d5763` with GPL source provenance. Added a shared Machine adapter and independent synth track 3 to the live host, source controls/locks, and display metadata. Initial gate/velocity amp wrapper is local, with C3/200 ms demo triggers; editable trigger page and arbitrary assignment remain later work. Core/FM tests pass; extracted oscillator matches upstream samples at neutral controls beyond the local attack ramp. Optional CMake `MD_MONO2K_REFERENCE_DIR` reproduces that test against the pinned checkout. Owner live acceptance pending; no browser automation performed for S01. S02 remains unstarted.
+
+## Trigger page Result — 13 November 2026
+
+Owner: Codex · branch: `codex/emulator-core`. Native trigger bases/locks resolve ROOT/VEL/LEN/COND into each hit; COND is 0–100% only. Browser page switching and shared display show four active controls, E–H empty. Source/trigger lock banks stay independent and both clear when disabling a trig. LEN is in 1/16-step units, gate sample count follows tempo. FM ROOT/gate feed the synth; initial MD ROOT uses playback-rate interpolation (including envelope-time scaling). Existing core/FM/upstream checks pass. Terminal integration checks cover trigger editing/locks and zero/full probability; owner listening acceptance pending.
 
 ## Existing work and review
 

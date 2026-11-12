@@ -2,7 +2,8 @@
 """Generate the SuperCollider-facing artefacts from firmware/voices.json.
 
 Outputs (all overwritten, none hand-edited):
-  firmware/src/md_voice_registry.c        C table of buildable voices
+  firmware/src/md_voice_registry.c        C table of wrapped voices
+  firmware/src/md_voice_registry_minimal.c self-contained EFM-BD registry
   firmware/src/md_voice_registry.h        matching declarations
   firmware/src/md_voice_voices.inc        UGen ctor/load boilerplate
   firmware/sc/generated/MDVoices.sc       one class per voice
@@ -64,8 +65,8 @@ def gen_registry_c(voices: list[dict]) -> str:
         f'offsetof({state_type(v)}, clock) }},'
         for v in voices)
     return HEADER + f"""\
-/* Buildable voices only: every TU here compiles against the checked-in
- * reference tree without reference/out. See firmware/voices.json. */
+/* Selected wrapped voices. Some require private reference/out tables.
+ * See firmware/voices.json and docs/dependency-audit.md. */
 #include "md_voice_registry.h"
 
 {inc}
@@ -226,6 +227,10 @@ def main() -> int:
 
     (root / "src/md_voice_registry.h").write_text(gen_registry_h())
     (root / "src/md_voice_registry.c").write_text(gen_registry_c(buildable))
+    (root / "src/md_voice_registry_minimal.c").write_text(
+        gen_registry_c([v for v in buildable if v["sc_suffix"] == "EFM_BD"]))
+    (root / "src/md_voice_registry_panel.c").write_text(
+        gen_registry_c([v for v in buildable if v["sc_suffix"] in ("EFM_BD", "EFM_SD")]))
     (root / "src/md_voice_voices.inc").write_text(gen_inc(buildable))
     gen = root / "sc/generated"
     gen.mkdir(parents=True, exist_ok=True)

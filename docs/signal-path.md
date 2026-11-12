@@ -5,7 +5,7 @@ Working design note, started 20 October 2026. The path below is the owner's init
 ## Current signal-path model
 
 ```text
-Trigger + p-locks
+Trigger (pitch, velocity, gate length, probability) + p-locks
     ↓
 Machine (one active voice per track; machine change replaces that voice)
     ↓
@@ -21,13 +21,17 @@ Filter 1 → Filter 2 → Drive → Amp level
                                                     Stereo output
 ```
 
-The trigger is a control event that starts or changes a voice, rather than an audio-processing stage. Each track has only one active voice: a new hit, including a machine change selected by a p-lock, replaces the previous voice rather than overlapping it. Each track has a machine amp level and a separate internal-mixer level. The amp level is before the sends, so existing effect tails can continue after the dry voice ends.
+The trigger is a control event that starts or changes a voice, rather than an audio-processing stage. **Confirmed 13 November 2026:** the trigger page/event owns note pitch, velocity, gate length and probability for both drum and synth machines. These belong to the existing trigger stage, not a separate musical workflow. Probability decides whether a hit is dispatched; the dispatched note and gate feed the chosen machine. Gate release must not stop an inherently one-shot drum tail. Machine-specific pitch/velocity/release mappings remain adapter behavior to implement and validate. Each track has only one active voice: a new hit, including a machine change selected by a p-lock, replaces the previous voice rather than overlapping it. Each track has a machine amp level and a separate internal-mixer level. The amp level is before the sends, so existing effect tails can continue after the dry voice ends.
 
 There are initially two shared send buses, delay and reverb. A track's send amount belongs to that track: p-locking the snare's delay send does not change the hi-hat's send. FX settings such as delay feedback belong to the shared buses, so a p-lock changing feedback affects that shared effect. One FX settings sequence track controls the shared send effects; one step may carry multiple p-locks. Each master effect has its own sequence track, controlling that effect's own parameters. This ownership model avoids conflicts between separate tracks locking the same shared parameter.
 
 The FX settings sequence and master-effect sequences are stored per pattern, follow its master cycle, and may use their own lengths and rates. They contain parameter changes only, without sound triggers. Every effect parameter can be controlled on a step, and a step may lock multiple parameters.
 
 The internal stereo mixer is followed by independent master drive and compressor stages, in that order, then stereo output. The per-track drive and master drive are separate instances with independent settings and sequences.
+
+## Resonators and performance effects — 12 November 2026
+
+The owner requested Hortator-like resonators and our own performance-effect implementation. Begin with an audio-excited DaisySP Resonator audition and compare desired behavior with Hortator. Placement (track insert, send or master), instance count, dry/wet controls, excitation source, tuning/key-follow and tail/reset behavior remain open. The diagram above is preserved until routing is decided. Self-excited modal/string voices are a separate machine option, not equivalent to processing track audio through a resonator. Performance-effect choices, gestures, placement and release behavior also remain to be settled before implementation. See [software plan](../software.md).
 
 ## Questions to settle
 

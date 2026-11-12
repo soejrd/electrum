@@ -1,6 +1,6 @@
 # MD voice UGens (SuperCollider plugin)
 
-> **26 October 2026:** Current production target is H743IIT6 + G0B1RCT6; see [software direction](../software.md). This directory currently implements the desktop/Pi SuperCollider reference and portable C voices, not a complete STM32 firmware build. Keep these build/run instructions for that working reference.
+> **13 November 2026:** Current production target is Daisy Seed Rev5 / STM32H750 + G0B1RCT6; see [software direction](../software.md). This directory implements the desktop/Pi SuperCollider reference, portable C voices and the M01 offline core below, not a complete STM32 firmware build. Keep these build/run instructions for that working reference.
 
 Wraps the supplied C drum voices from [`../reference/machines/`](../reference/machines/)
 as a compiled SuperCollider UGen plugin. The DSP is used as-is: no translation
@@ -36,6 +36,26 @@ firmware/
   scripts/                  macOS launch/stop scripts for the live stress demo
   vendor/supercollider/     SuperCollider source, for the plugin headers only
 ```
+
+## Portable core (M01)
+
+Build the self-contained offline slice with CMake and C99/C++17; no SuperCollider, audio-device library, private tables or network fetch is needed:
+
+```sh
+cmake -S firmware -B firmware/build/m01 -DMD_BUILD_SC_PLUGIN=OFF -DMD_VOICE_SET=EFM_BD -DCMAKE_BUILD_TYPE=Release
+cmake --build firmware/build/m01 -j 4
+ctest --test-dir firmware/build/m01 --output-on-failure
+./firmware/build/m01/md_core_render --output firmware/build/m01/md-core.wav --chunk 37
+```
+
+The WAV is two seconds of EFM-BD at 44.1 kHz, stereo PCM16 (same mono signal on both channels), with a SOURCE pitch lock on the second hit and restoration on the third. Offline monitoring gain is 0.25; this is not the full instrument mixer. `--chunk 512` produces the identical WAV. Existing `md_render` and `md_bench` also build with this EFM-only registry. Keep the default `ALL` set to build the original reference/plugin; it still needs SC headers and TRX-SD's private tables. `MD_BUILD_SC_PLUGIN=OFF` also works with `ALL` when those tables are available.
+
+- `src/core/engine.*`: sample-timed one-machine host-independent renderer; 128-event fixed queue, same-frame insertion order, late/out-of-order/overflow rejection, source base/locks, deterministic probability and note gate release. Events at the end of a callback belong to the next callback. All enqueue/render operations require the same owner; this queue is not a thread-safe browser/IPC transport. All event frames and gate durations are resolved samples, not a pattern serialization format. No tempo clock or pattern sequencer yet.
+- `src/core/efm_bd.*`: existing C drum wrapper with caller-owned aligned memory. Note pitch, velocity, gate duration and probability share the trigger contract. This first adapter accepts neutral MIDI note 60 only; transposition requests fail explicitly. SOURCE PTCH remains available. Velocity uses a linear monitoring law; note-off does not truncate the one-shot tail. Final trigger-pitch reference, velocity law and expressive synth gates are later adapter work.
+- `tools/md_core_render.cpp`: allocating/file-writing offline host. Core processing uses preallocated storage and no OS/network/file APIs. Keep storage writes, UI transport and allocation on host/control paths.
+- `tests/md_core_test.cpp`: byte-identical direct-C voice comparison (locks/restoration at off-block frames), seven callback sizes, trigger metadata/gate timing and replacement, deterministic probability, capacity/order/late rejection, queue wraparound, reset and independent instances. An accepting test machine exercises arbitrary note events; that does not claim EFM-BD transposition support.
+
+13 November checks on this Mac: minimal tests pass; isolated source build with no SC vendor/headers or `reference/out` passes; default full build including SC plugin and existing `md_lock_test` passes; AddressSanitizer/UndefinedBehaviorSanitizer core checks pass; generator output is reproducible. One existing signed-comparison warning remains in `md_voice_ugen.cpp`. No live browser/audio-device or Seed validation is implied. Next card: E01 native audio host + existing browser panel, followed by MONO2K extraction as planned.
 
 ## Prerequisites
 

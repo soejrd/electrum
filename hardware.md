@@ -43,6 +43,6 @@ PCB stack-up selected by owner: **2 layers, 1 oz copper**. Track-width/grounding
 
 ## What remains
 
-Follow the schematic plan for pin/library checks, ERC, netlist/BOM reconciliation and handoff exports. Generic connector/control footprints must match actual parts and the fixed panel before PCB layout. Production sample rate, USB firmware and flash partitioning remain firmware integration work. Bench measurements follow assembly; documented allocations are not measured maxima.
+Follow the schematic plan for pin/library checks, ERC, netlist/BOM reconciliation and handoff exports. Generic connector/control footprints must match actual parts and the fixed panel before PCB layout. Selected 44.1 kHz rate qualification, USB firmware and flash partitioning remain firmware integration work. Bench measurements follow assembly; documented allocations are not measured maxima.
 
 [Archived designs](docs/archive/discrete-stm32/README.md) are historical, not circuit instructions for this carrier. [TASKS.md](TASKS.md) tracks assigned work.

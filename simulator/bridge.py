@@ -112,7 +112,7 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path.split('?')[0] == '/':
             self.send_response(302); self.send_header('Location', '/simulator/'); self.end_headers(); return
         path = self.path.split('?')[0]
-        allowed = {'/simulator/', '/simulator/index.html', '/simulator/app.js', '/simulator/connection.js', '/simulator/manifest.js', '/simulator/style.css', '/reference/md-controller-0.39.svg'}
+        allowed = {'/simulator/', '/simulator/index.html', '/simulator/app.js', '/simulator/connection.js', '/simulator/manifest.js', '/simulator/style.css', '/reference/md-controller-0.39.svg', '/reference/md-controller-0.40.svg'}
         allowed.update({'/simulator/display/browser.js', '/simulator/display/source.wasm', '/simulator/display/review.html', '/simulator/display/review.js', '/simulator/display/fixtures.json', '/reference/md-display-01.svg', '/reference/md-display-01.png'})
         if path not in allowed:
             self.send_error(404); return
@@ -125,7 +125,7 @@ def main():
     args = parser.parse_args()
     server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
     server.application = Application(args.osc_port)
-    buttons = ['play', 'stop', 'track', 'mode', 'source', 'shift', 'record', 'yes', 'no', 'up', 'left', 'down', 'right', 'pattern', 'swing', 'trigger', 'filter', 'fx', 'mod', 'fill']
+    buttons = ['play', 'stop', 'track', 'mode', 'perform', 'source', 'shift', 'record', 'yes', 'no', 'up', 'left', 'down', 'right', 'pattern', 'swing', 'trigger', 'filter', 'fx', 'mod', 'fill', 'setting']
     server.input_ids = set(buttons + [f'step-{i}' for i in range(1, 17)] + [f'encoder-{c}{suffix}' for c in 'abcdefgh' for suffix in ('', '-push')] + ['encoder-level', 'encoder-level-push'])
     print(f'Panel: http://127.0.0.1:{args.port}/simulator/', flush=True)
     try:
