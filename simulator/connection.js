@@ -21,7 +21,10 @@ export function connectPanel(render, releaseInputs) {
       online = true; status.textContent = body.snapshot.audio ? 'Connected · live audio' : 'Connected · SILENT TEST';
       status.dataset.online = 'true'; render(body.snapshot);
     } catch (error) {
-      if (epoch === generation) disconnected('Disconnected · reconnecting');
+      if (epoch === generation) {
+        console.error('Panel request/render failed', error);
+        disconnected(`Disconnected · ${error.message} · reconnecting`);
+      }
     }
   }
   function enqueue(op, event) {

@@ -15,29 +15,25 @@ def tap(ident):event(ident,True);event(ident,False)
 def snap():return app.call('picker')['snapshot']
 def flush():app.lib.md_live_render_test(app.handle,(C.c_float*2)(),0)
 try:
-    event('shift',True);tap('source');event('shift',False)
-    assert snap()['page']=='picker'
-    assert snap()['display']['pickerFolder']==-1
-    tap('down');tap('yes')
-    assert snap()['display']['pickerFolder']==1
-    tap('no');assert snap()['display']['pickerFolder']==-1
-    tap('yes');tap('yes');flush()
-    assert snap()['page']=='source'
-    assert snap()['tracks'][0]['machine']=='FM+STAT'
-    assert snap()['tracks'][1]['machine']=='EFM_SD'
-    assert snap()['tracks'][0]['base']==[64]*8
-    event('shift',True);tap('source');event('shift',False)
-    tap('no');assert snap()['page']=='source'
-    # Family/voice columns preserve SD when moving from TRX to EFM.
-    event('shift',True);tap('source');event('shift',False);tap('yes')
-    assert snap()['display']['pickerFamily']==0
-    tap('right');tap('down') # TRX SD
-    assert snap()['display']['pickerColumn']==1
-    tap('left');tap('down') # EFM SD
-    assert snap()['display']['pickerFamily']==1
-    assert snap()['display']['pickerCursor']==1
-    tap('right');tap('yes');flush()
+    def open_picker():
+        event('shift',True);tap('source');event('shift',False)
+    open_picker()
+    assert snap()['display']['pickerColumn']==2
+    assert snap()['display']['pickerFamily']==1 # current EFM BD
+    tap('down');tap('yes');flush()
     assert snap()['tracks'][0]['machine']=='EFM_SD'
+    open_picker();assert snap()['display']['pickerColumn']==2 and snap()['display']['pickerCursor']==1
+    tap('left');tap('up') # TRX SD retained
+    assert snap()['display']['pickerFamily']==0 and snap()['display']['pickerCursor']==1
+    tap('yes');flush();assert snap()['tracks'][0]['machine']=='TRX_SD' # YES at family
+    open_picker();tap('left');tap('left');tap('down');tap('yes');flush() # YES at root M2K
+    assert snap()['tracks'][0]['machine']=='FM+STAT'
+    open_picker();assert snap()['display']['pickerColumn']==1 and snap()['display']['pickerFolder']==1
+    tap('left');tap('up');tap('yes');flush()
+    assert snap()['tracks'][0]['machine']=='TRX_BD'
+    tap('step-2');open_picker() # selected-track state, not last global picker choice
+    assert snap()['display']['pickerFamily']==1 and snap()['display']['pickerCursor']==1
+    tap('no');tap('no');tap('no');assert snap()['page']=='source'
     # Every catalog entry can be assigned independently and rendered.
     import json,math
     catalog=json.loads((pathlib.Path(__file__).resolve().parents[2]/'firmware/machines.json').read_text())

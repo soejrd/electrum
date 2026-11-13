@@ -9,6 +9,8 @@ function pack(s){const b=new Uint8Array(50);b.set([s.v,+s.connected,s.track,s.ma
 const states=fixtures.map(f=>pack(f.state));
 for(const viewId of [0,1,2,99])states.push(pack({...fixtures[0].state,v:4,viewId}));
 for(const viewId of [0,1,2])states.push(pack({...fixtures[0].state,v:4,viewId,windowId:1,muteMask:2,pendingMuteMask:3}));
+const pickerStart=states.length;
+for(const pickerColumn of [0,1,2])states.push(pack({...fixtures[0].state,v:4,viewId:2,pickerFolder:0,pickerFamily:1,pickerCursor:0,pickerColumn}));
 // Fixed-seed fuzz covers malformed bytes and every selection/lock/value boundary.
 let seed=0x12345678;
 for(let n=0;n<1000;n++){const b=new Uint8Array(50);for(let i=0;i<50;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;b[i]=seed>>>24;}if(n%3){b[0]=2;b[1]=1;b[3]=n%2?32:17;}states.push(b);}
@@ -35,6 +37,16 @@ assert.equal(pixel(frame(0),36,12),1);assert.equal(pixel(frame(0),0,14),0);
 for(let x=26;x<50;x++)assert.equal(pixel(frame(2),x,30),1);
 assert.equal(pixel(frame(2),28,11),1);assert.equal(pixel(frame(3),28,11),0);
 assert.equal(pixel(frame(6),126,39),1);
+// Precise picker grid: 7px header, 28x9 item, dot and inactive underline.
+for(let col=0;col<3;col++){
+ const f=frame(pickerStart+col),x=29+col*30,y=col===1?22:12;
+ assert.equal(pixel(f,25,6),1);assert.equal(pixel(f,25,7),0);
+ assert.equal(pixel(f,x+1,y),1);assert.equal(pixel(f,x,y+1),1);
+ assert.equal(pixel(f,x+24,y+3),0);assert.equal(pixel(f,x+28,y+1),0);
+ assert.equal(pixel(f,x+1,y+9),0);
+}
+assert.equal(pixel(frame(pickerStart+2),29,20),1);
+assert.equal(pixel(frame(pickerStart+2),59,30),1);
 // The actual application metadata must match the generated renderer table.
 const metadata=fs.readFileSync(path.join(here,'metadata.h'),'utf8');
 const voices=JSON.parse(fs.readFileSync(path.join(here,'../../firmware/voices.json'))).buildable;

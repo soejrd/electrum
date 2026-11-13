@@ -14,7 +14,7 @@ class Controller {
     Instrument& instrument_;
     bool recording_=false;
     int selected_=0,changed_=255;
-    int folder_=-1,cursor_=0,family_=0,column_=0;
+    int folder_=0,cursor_=0,family_=0,column_=0;
     Window window_=Window::None;
     int window_owner_=-1;
     std::array<unsigned,16> pending_{};
@@ -33,8 +33,21 @@ class Controller {
     static const char* family_name(int family){return family==0?"TRX":family==1?"EFM":"PI";}
     int family_count() const {int n=0;for(int i:md_indices)if(!std::strncmp(machine_names[i],family_name(family_),std::strlen(family_name(family_))))++n;return n;}
     int machine_index() const {int row=0;for(int i:md_indices)if(!std::strncmp(machine_names[i],family_name(family_),std::strlen(family_name(family_)))){if(row++==cursor_)return i;}return 0;}
+    void open_picker(){
+        InstrumentSnapshot state;instrument_.snapshot(state);
+        int machine=state.tracks[selected_].machine;
+        folder_=machine==2?1:0;family_=0;cursor_=0;
+        if(folder_==0){
+            const char* name=machine_names[machine];
+            family_=!std::strncmp(name,"TRX",3)?0:!std::strncmp(name,"EFM",3)?1:2;
+            int row=0;for(int index:md_indices)if(!std::strncmp(machine_names[index],family_name(family_),std::strlen(family_name(family_)))){if(index==machine)cursor_=row;++row;}
+        }
+        column_=folder_==0?2:1;page_=View::Picker;changed_=255;
+        for(auto& session_holds:holds_)for(int i=7;i<23;++i)session_holds[i]={};
+    }
     void move(int delta){
-        if(folder_==0 && column_==0){
+        if(column_==0){folder_=std::clamp(folder_+delta,0,1);cursor_=0;return;}
+        if(folder_==0 && column_==1){
             const char* role=std::strchr(machine_names[machine_index()],'_')+1;
             family_=std::clamp(family_+delta,0,2);cursor_=0;int row=0;
             for(int i:md_indices)if(!std::strncmp(machine_names[i],family_name(family_),std::strlen(family_name(family_)))){if(!std::strcmp(std::strchr(machine_names[i],'_')+1,role))cursor_=row;++row;}
@@ -58,17 +71,16 @@ public:
                 return instrument_.input({CommandKind::Mute,track});
             }
             if(has_window(session)){if(button==Button::No){close_window();}return true;}
-            if(button==Button::Source && holds[int(Button::Shift)].down){page_=View::Picker;folder_=-1;cursor_=0;changed_=255;for(auto& session_holds:holds_)for(int i=7;i<23;++i)session_holds[i]={};return true;}
+            if(button==Button::Source && holds[int(Button::Shift)].down){open_picker();return true;}
             if(page_==View::Picker){
                 if(button==Button::Up)move(-1);
                 if(button==Button::Down)move(1);
-                if(button==Button::Left){if(folder_==0)column_=0;else if(folder_==1){folder_=-1;cursor_=1;}}
-                if(button==Button::No){if(folder_<0)page_=View::Source;else{cursor_=folder_;folder_=-1;}}
-                if(button==Button::Right && folder_==0)column_=1;
-                if(button==Button::Yes || (button==Button::Right && folder_<0)){
-                    if(folder_<0){folder_=cursor_;cursor_=0;family_=0;column_=0;}
-                    else if(folder_==0 && column_==0)column_=1;
-                    else{if(!instrument_.input({CommandKind::AssignMachine,selected_,0,0,folder_==0?machine_index():2}))return false;page_=View::Source;}
+                int last=folder_==0?2:1;
+                if(button==Button::Left)column_=std::max(0,column_-1);
+                if(button==Button::No){if(column_==0)page_=View::Source;else --column_;}
+                if(button==Button::Right)column_=std::min(last,column_+1);
+                if(button==Button::Yes){
+                    if(!instrument_.input({CommandKind::AssignMachine,selected_,0,0,folder_==0?machine_index():2}))return false;page_=View::Source;
                 }
                 return true;
             }

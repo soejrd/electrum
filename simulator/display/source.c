@@ -73,50 +73,43 @@ static void sidebar(uint8_t *fb,const uint8_t *s,int machine) {
 struct parameter_view { const char *title; int count; const char *const *labels; };
 static const char *const trigger_labels[]={"ROOT","VEL","LEN","COND"};
 static const struct parameter_view trigger_view={"TRIG",4,trigger_labels};
+/* Exact picker grid: x=29/59/89, 28x9 items, 1px row gaps. */
+static void picker_item(uint8_t *fb,int column,int row,const char* label,int selected,int active){
+    int x=29+column*30,y=12+row*10;
+    if(selected && active){
+        rect(fb,x+1,y,26,9,1);rect(fb,x,y+1,28,7,1);
+        rect(fb,x+24,y+3,3,3,0);
+    }else if(selected)rect(fb,x,y+8,28,1,1);
+    text(fb,x+2,y+2,label,!(selected && active),5);
+}
 static void picker(uint8_t *fb,const uint8_t *s) {
-    rect(fb,0,0,128,8,1);text(fb,3,1,"MACHINE SEL",0,5);number(fb,119,1,s[2],0);
-    if(s[41]==0){
-        const char *families[]={"TRX","EFM","PI"};
-        unsigned family=s[43]<3?s[43]:0;int focus=s[44]==1;
-        text(fb,3,10,"MD",1,5);text(fb,68,10,"VOICE",1,5);
-        rect(fb,focus?58:1,17,focus?63:49,1,1);
-        rect(fb,53,19,1,35,1);
-        for(int i=0;i<3;i++){
-            int y=23+i*10,selected=i==(int)family;
-            if(selected && !focus)rect(fb,1,y-1,49,8,1);
-            text(fb,5,y,families[i],!(selected && !focus),5);
-            if(selected){for(int k=0;k<3;k++)rect(fb,44+k,y+k,1,5-2*k,!(selected && !focus));}
-        }
-        int count=0;for(unsigned i=0;i<sizeof md_picker_names/sizeof *md_picker_names;i++)if(md_picker_names[i][0]==families[family][0])count++;
-        int cursor=s[42]<count?s[42]:0,first=cursor>=4?cursor-3:0,row=0;
-        for(unsigned i=0;i<sizeof md_picker_names/sizeof *md_picker_names;i++){
-            const char* name=md_picker_names[i];if(name[0]!=families[family][0])continue;
-            int index=row++;if(index<first||index>=first+4)continue;
-            int y=23+(index-first)*8,selected=index==cursor;
-            if(selected && focus)rect(fb,58,y-1,63,8,1);
-            if(selected && !focus)rect(fb,58,y-1,1,7,1);
-            while(*name && *name!='-')name++;if(*name)name++;
-            text(fb,64,y,name,!(selected && focus),5);
-        }
-        if(first>0)text(fb,123,22,"^",1,5);
-        if(first+4<count)text(fb,123,46,"+",1,5);
-        text(fb,3,57,"NO:BACK",1,5);text(fb,67,57,focus?"YES:LOAD":"YES:OPEN",1,5);
-        return;
+    int machine=0;for(unsigned i=0;i<sizeof machines/sizeof *machines;i++)if(machines[i].id==s[3])machine=(int)i;
+    sidebar(fb,s,machine);
+    rect(fb,25,0,103,7,1);text(fb,37,1,"MACHINE SELECTION",0,5);
+    int folder=s[41]==1?1:0,focus=s[44],family=s[43]<3?s[43]:0;
+    const char* roots[]={"MD","M2K"},*families[]={"TRX","EFM","PI"};
+    for(int i=0;i<2;i++)picker_item(fb,0,i,roots[i],folder==i,focus==0);
+    int count=1,cursor=s[42],last=folder==0?2:1;
+    if(folder==0){
+        for(int i=0;i<3;i++)picker_item(fb,1,i,families[i],family==i,focus==1);
+        count=0;for(unsigned i=0;i<sizeof md_picker_names/sizeof *md_picker_names;i++)if(md_picker_names[i][0]==families[family][0])count++;
     }
-    /* Static engine motif, not an audio meter. */
-    for(int x=5;x<42;x++){int y=26+((x/5)%2?4:-4);rect(fb,x,y,1,3,1);}
-    text(fb,8,48,s[41]==255?"SYN":s[41]==0?"MD":"M2K",1,5);
-    const char *root[]={"MD","M2K"},*m2k[]={"FM+STAT"};
-    int count=s[41]==255?2:s[41]==0?(int)(sizeof md_picker_names/sizeof *md_picker_names):1;
-    const char **names=s[41]==255?root:s[41]==0?md_picker_names:m2k;
-    text(fb,49,10,"< BACK",1,5);
-    int first=s[42]>=4?s[42]-3:0;
-    for(int i=first;i<count && i<first+4;i++){
-        int y=23+(i-first)*10,selected=s[42]==i;
-        if(selected)rect(fb,48,y-1,79,8,1);
-        text(fb,50,y,names[i],!selected,5);
-        if(s[41]==255)text(fb,120,y,">",!selected,5);
+    if(cursor>=count)cursor=0;
+    int first=cursor>=5?cursor-4:0,row=0;
+    if(folder==1)picker_item(fb,1,0,"STAT",1,focus==1);
+    else for(unsigned i=0;i<sizeof md_picker_names/sizeof *md_picker_names;i++){
+        const char* name=md_picker_names[i];if(name[0]!=families[family][0])continue;
+        int index=row++;if(index<first||index>=first+5)continue;
+        while(*name && *name!='-')name++;if(*name)name++;
+        picker_item(fb,last,index-first,name,index==cursor,focus==last);
     }
+    /* 5px scroll rail; proportional outlined thumb, checkerboard remainder. */
+    int total=focus==0?2:folder==0 && focus==1?3:count;
+    int position=focus==0?folder:folder==0 && focus==1?family:cursor;
+    int height=total<=5?55:55*5/total;
+    int top=8+(total<=5?0:(55-height)*position/(total-1));
+    for(int y=8;y<63;y++)for(int x=123;x<126;x++)if((x+y)&1)pixel(fb,x,y,1);
+    rect(fb,122,top,5,height,1);rect(fb,123,top+1,3,height-2,0);
 }
 static int render_view(const uint8_t *s,uint8_t *fb) {
     for(int i=0;i<1024;i++) fb[i]=0;

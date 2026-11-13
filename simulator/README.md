@@ -41,10 +41,14 @@ Assignment resets voice state, source controls to 64 and source locks; it preser
 
 The live launcher uses `MD_VOICE_SET=MDKIT`, requiring the existing private headers in `reference/out`. These remain local and are not regenerated or committed. `PANEL` and `EFM_BD` remain minimal offline builds. Full emulator catalog/registry/CMake sources are generated with `python3 firmware/tools/gen_emulator_catalog.py` from the C descriptors; then run `sh simulator/display/build.sh`. `voices.json` remains the older SC subset, not the complete emulator inventory. Preallocating every machine is a desktop strategy; Seed memory allocation still needs qualification.
 
-Inside MD, the picker has family (TRX/EFM/PI) and voice (BD/SD/etc.) columns. LEFT/RIGHT changes focus; UP/DOWN or DATA moves within the focused column. Switching families retains the voice type where available, otherwise selects the first voice. YES enters the voice column or loads the voice; NO returns to the root folders. The underlined heading marks the focused column.
+Inside MD, the picker has family (TRX/EFM/PI) and voice (BD/SD/etc.) columns. LEFT/RIGHT changes focus; UP/DOWN or DATA moves within the focused column. Switching families retains the voice type where available, otherwise selects the first voice. YES loads the selected machine from either column; NO returns to the root folders. The underlined heading marks the focused column.
 
 ## Mute window
 
 SHIFT+TRIG immediately toggles that track outside the window. SHIFT+TRACK opens MUTE; NO closes it. The window overlays the current view and intercepts editing. TRIG toggles immediately inside it; hold SHIFT and press TRIG to prepare changes, then release SHIFT to apply the entire batch. Squares are active tracks, `-` muted, `+` prepared unmute and `X` prepared mute. Cancel/disconnect discards prepared operations. Sixteen runtime tracks are available; tracks 4–16 begin with empty patterns.
 
 Windows are independent of pages: `Window` in Controller owns modal input, `ControlView` publishes window/pending state, and the C renderer composes the overlay after drawing the base view. Add future windows through this same path. Audio-owned mute batches use one typed command. Terminal regression: `python3 simulator/tests/native_mute.py`.
+
+Machine selection uses simultaneous columns: MD → TRX/EFM/PI → voice; M2K → STAT. LEFT/RIGHT moves focus, UP/DOWN or DATA changes the focused selection. YES loads the selected machine from any column; NO moves left or exits from the first column. Active selection is filled with a dot; inactive selections are underlined. The original sidebar remains visible. Geometry follows the supplied design: 7px header, 28×9px items with 1px vertical gaps, and a proportional scrollbar.
+
+Opening machine selection focuses the final column and resolves the selected track's assigned machine into folder, family and voice. LEFT/RIGHT navigates columns; YES confirms from any column. Changing family preserves the voice type where present (otherwise selects its first voice).

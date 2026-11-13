@@ -62,6 +62,12 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
+    def end_headers(self):
+        # Development assets and their WASM ABI must reload as one current set.
+        if self.command in ('GET', 'HEAD'):
+            self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
     def log_message(self, fmt, *args):
         if not args or '200' not in args:
             super().log_message(fmt, *args)
@@ -116,6 +122,9 @@ class Handler(SimpleHTTPRequestHandler):
         allowed.update({'/simulator/display/browser.js', '/simulator/display/source.wasm', '/simulator/display/review.html', '/simulator/display/review.js', '/simulator/display/fixtures.json', '/reference/md-display-01.svg', '/reference/md-display-01.png'})
         if path not in allowed:
             self.send_error(404); return
+        # Ignore old validators: a rebuild may change related files independently.
+        for header in ('If-Modified-Since', 'If-None-Match'):
+            if header in self.headers: del self.headers[header]
         super().do_GET()
 
 def main():

@@ -104,3 +104,7 @@ MD picker columns: family/voice navigation lives in Controller; MD families are 
 Mute window: independent overlay/input interception, direct SHIFT+TRIG, immediate in-window toggles and staged batch commit on SHIFT release. Sixteen runtime tracks; extra patterns empty. Terminal mute/picker/trigger and C++ checks pass; 1015 native/WASM cases include overlays on all base views. Pixel inspection performed without browser.
 
 Mute reopen fix: regression reproduced session release retaining global MUTE, causing plain TRIG to mute and SHIFT+TRACK to toggle closed. Controller now owns modal lifecycle through explicit entry/exit and session ownership; release/expiry clears modal and preparation, fresh sessions cannot inherit routing, and opening is idempotent. native_reconnect.py fails before fix and passes after, including multi-session and expiry cases. Existing terminal interaction/C++ checks pass. No browser testing.
+
+Machine selection design: simultaneous two/three columns, original sidebar, exact 7px header and 9px item/1px gap grid, active dot/fill, inactive underline and scrollbar. Portable navigation updated; terminal interaction regression and native/WASM geometry checks cover focus changes. No browser testing.
+
+Picker refinement: open on the selected track's assigned machine at final column; YES assigns from every column. Terminal regression covers reopening EFM-SD, preserving SD into TRX, confirmation from root/family/voice, M2K reopen and track-specific selection.
