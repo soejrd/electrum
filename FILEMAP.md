@@ -25,17 +25,19 @@
 | `docs/easyeda.md` | Current schematic workflow and boundary with later PCB work |
 | `reference/Daisy_Seed_datasheet_v1.0.5_Rev5.pdf` | Manufacturer-authored Rev5 schematic/mechanics |
 
-## Software and product
+## Firmware
 
 | Path | Purpose |
 | --- | --- |
-| `TASKS.md` | Work queue and dependencies |
-| `software.md`, `docs/software-reuse.md` | Runtime direction and reusable code boundaries |
-| `firmware/README.md` | Feature placement, portable ownership and build/check workflow |
-| `firmware/src/core/`, `firmware/tools/md_core_render.cpp` | Portable Instrument/Controller, machine adapters and offline WAV host |
-| `firmware/tests/`, `firmware/results/` | Verification procedures and recorded results |
-| `simulator/README.md` | Browser panel and bridge |
-| `simulator/display/README.md` | Shared C display renderer |
-| `docs/instrument.md`, `docs/signal-path.md` | Instrument behavior and signal flow |
-| `reference/` | Manuals, panel artwork and source/reference voices |
-| `docs/archive/` | Retired designs; consult only for explicit historical comparisons |
+| `firmware/README.md` | Development entry point: current runtime, ownership, build and checks |
+| `firmware/requirements.md` | Intended behavior, signal path and open decisions |
+| `TASKS.md` | Remaining work; hardware details stay in circuit/task documents |
+| `firmware/src/core/`, `firmware/tools/` | Portable runtime and desktop/offline hosts |
+| `firmware/machines.json` | Generated playable catalog (MD and M2K) |
+| `firmware/vendor-src/mono2k/` | Imported engines, license and provenance |
+| `firmware/docs/dependency-audit.*` | Generated private-table dependency inventory |
+| `firmware/tests/`, `firmware/sc/`, `firmware/examples/` | Native checks and retained SC comparison reference |
+| `simulator/README.md` | Emulator launch and controls |
+| `simulator/display/README.md` | Shared display renderer and binary contract |
+| `reference/` | Source voices, manuals, panel artwork and datasheets |
+| `docs/archive/` | Historical hardware/prototype evidence; not current instructions |

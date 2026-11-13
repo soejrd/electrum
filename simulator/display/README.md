@@ -11,7 +11,7 @@
 
 State v4 is 50 bytes, documented in `source.h`: byte 39 is loop count, byte 40 is view ID (0 SOURCE, 1 TRIGGER, 2 PICKER), bytes 41–42 are picker folder (255 root) and voice cursor; bytes 43–44 are MD family and focused column. Unknown versions/views produce diagnostics. Legacy v2 SOURCE and v3 page-in-byte-39 inputs remain readable. This local display contract is not a selected UART protocol.
 
-`browser.js` packs state and paints framebuffer bytes; it contains no layout rules. `generate_metadata.py` generates `metadata.h` from MD `firmware/voices.json` plus FM metadata in `firmware/machines.json`. Do not hand-edit generated metadata. `font.h` is local bitmap data. Frame byte `(y>>3)*128+x`, bit `y&7`; 1024 bytes total.
+`browser.js` packs state and paints framebuffer bytes; it contains no layout rules. `generate_metadata.py` generates `metadata.h` from `firmware/machines.json`. Do not hand-edit generated metadata. `font.h` is local bitmap data. Frame byte `(y>>3)*128+x`, bit `y&7`; 1024 bytes total.
 
 From repository root:
 

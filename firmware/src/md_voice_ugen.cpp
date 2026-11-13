@@ -2,7 +2,7 @@
  * md_voice_ugen.cpp - SuperCollider UGen wrapper for the md_voice C voices.
  *
  * The DSP is not touched: each UGen owns one md_voice instance and forwards
- * knobs and triggers through md_voice_instance. See firmware/docs/integration.md
+ * knobs and triggers through md_voice_instance. See firmware/tests/README.md
  * for the audited behaviour this file implements:
  *
  *   Rate        one instance is the md_voice ABI, which is defined at 44.1 kHz.

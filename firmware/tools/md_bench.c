@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT
  * md_bench.c - offline capacity harness for the wrapped drum voices.
  *
- * Mirrors the signal-path experiment in software.md: N simultaneous voices,
+ * Mirrors the signal-path experiment in firmware/requirements.md: N simultaneous voices,
  * two filters and drive per voice, per-voice sends into a shared delay and
  * reverb, then master drive and compression. The point is to stress the voice
  * wrappers and the per-track chain under dense parameter traffic, not to be a

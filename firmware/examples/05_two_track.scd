@@ -27,7 +27,7 @@
  *
  * A lock is latched at its own hit's trigger, so it does not affect the
  * preceding hit and the following unlocked hit returns to base. See
- * docs/sequencer.md.
+ * firmware/requirements.md.
  */
 (
 var syntaxOnly = ("MD_SYNTAX_ONLY".getenv ?? "0").asInteger != 0;
