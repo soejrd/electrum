@@ -42,6 +42,13 @@ try:
         audio=(C.c_float*(22050*2))();app.lib.md_live_render_test(app.handle,audio,22050)
         assert snap()['tracks'][0]['machine']==machine['name']
         assert all(math.isfinite(v) for v in audio),machine['name']
-    print('PASS all 31 catalog assignments and finite mixed audio')
+        if machine['id']>=128:
+            tap('step-1');open_picker()
+            display=snap()['display']
+            assert display['pickerFolder']==1 and display['pickerColumn']==1
+            expected=[v['id'] for v in catalog if v['id']>=128].index(machine['id'])
+            assert display['pickerCursor']==expected
+            tap('yes');flush();assert snap()['tracks'][0]['machine']==machine['name']
+    print(f'PASS all {len(catalog)} catalog assignments and finite mixed audio')
     print('PASS picker folders, back/cancel, assignment and track isolation')
 finally:app.close()

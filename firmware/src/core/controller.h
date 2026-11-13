@@ -36,12 +36,13 @@ class Controller {
     void open_picker(){
         InstrumentSnapshot state;instrument_.snapshot(state);
         int machine=state.tracks[selected_].machine;
-        folder_=machine==2?1:0;family_=0;cursor_=0;
+        folder_=(mono_models[machine]>=0 || machine==2)?1:0;family_=0;cursor_=0;
         if(folder_==0){
             const char* name=machine_names[machine];
             family_=!std::strncmp(name,"TRX",3)?0:!std::strncmp(name,"EFM",3)?1:2;
             int row=0;for(int index:md_indices)if(!std::strncmp(machine_names[index],family_name(family_),std::strlen(family_name(family_)))){if(index==machine)cursor_=row;++row;}
         }
+        if(folder_==1)for(int i=0;i<m2k_count;i++)if(m2k_indices[i]==machine)cursor_=i;
         column_=folder_==0?2:1;page_=View::Picker;changed_=255;
         for(auto& session_holds:holds_)for(int i=7;i<23;++i)session_holds[i]={};
     }
@@ -51,7 +52,7 @@ class Controller {
             const char* role=std::strchr(machine_names[machine_index()],'_')+1;
             family_=std::clamp(family_+delta,0,2);cursor_=0;int row=0;
             for(int i:md_indices)if(!std::strncmp(machine_names[i],family_name(family_),std::strlen(family_name(family_)))){if(!std::strcmp(std::strchr(machine_names[i],'_')+1,role))cursor_=row;++row;}
-        }else cursor_=std::clamp(cursor_+delta,0,(folder_<0?2:folder_==0?family_count():1)-1);
+        }else cursor_=std::clamp(cursor_+delta,0,(folder_<0?2:folder_==0?family_count():m2k_count)-1);
     }
 public:
     explicit Controller(Instrument& instrument):instrument_(instrument){}
@@ -80,7 +81,7 @@ public:
                 if(button==Button::No){if(column_==0)page_=View::Source;else --column_;}
                 if(button==Button::Right)column_=std::min(last,column_+1);
                 if(button==Button::Yes){
-                    if(!instrument_.input({CommandKind::AssignMachine,selected_,0,0,folder_==0?machine_index():2}))return false;page_=View::Source;
+                    if(!instrument_.input({CommandKind::AssignMachine,selected_,0,0,folder_==0?machine_index():m2k_indices[cursor_]}))return false;page_=View::Source;
                 }
                 return true;
             }

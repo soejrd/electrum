@@ -80,7 +80,8 @@ static void picker_item(uint8_t *fb,int column,int row,const char* label,int sel
         rect(fb,x+1,y,26,9,1);rect(fb,x,y+1,28,7,1);
         rect(fb,x+24,y+3,3,3,0);
     }else if(selected)rect(fb,x,y+8,28,1,1);
-    text(fb,x+2,y+2,label,!(selected && active),5);
+    char short_label[5]={0};for(int i=0;i<4 && label[i];i++)short_label[i]=label[i];
+    text(fb,x+2,y+2,short_label,!(selected && active),5);
 }
 static void picker(uint8_t *fb,const uint8_t *s) {
     int machine=0;for(unsigned i=0;i<sizeof machines/sizeof *machines;i++)if(machines[i].id==s[3])machine=(int)i;
@@ -89,14 +90,19 @@ static void picker(uint8_t *fb,const uint8_t *s) {
     int folder=s[41]==1?1:0,focus=s[44],family=s[43]<3?s[43]:0;
     const char* roots[]={"MD","M2K"},*families[]={"TRX","EFM","PI"};
     for(int i=0;i<2;i++)picker_item(fb,0,i,roots[i],folder==i,focus==0);
-    int count=1,cursor=s[42],last=folder==0?2:1;
+    int count=sizeof m2k_picker_names/sizeof *m2k_picker_names,cursor=s[42],last=folder==0?2:1;
     if(folder==0){
         for(int i=0;i<3;i++)picker_item(fb,1,i,families[i],family==i,focus==1);
         count=0;for(unsigned i=0;i<sizeof md_picker_names/sizeof *md_picker_names;i++)if(md_picker_names[i][0]==families[family][0])count++;
     }
     if(cursor>=count)cursor=0;
     int first=cursor>=5?cursor-4:0,row=0;
-    if(folder==1)picker_item(fb,1,0,"STAT",1,focus==1);
+    if(folder==1){for(int i=first;i<count && i<first+5;i++){
+        int y=12+(i-first)*10,selected=i==cursor,active=focus==1;
+        if(selected && active){rect(fb,60,y,56,9,1);rect(fb,59,y+1,58,7,1);rect(fb,113,y+3,3,3,0);}
+        else if(selected)rect(fb,59,y+8,58,1,1);
+        text(fb,61,y+2,m2k_picker_names[i],!(selected && active),5);
+    }}
     else for(unsigned i=0;i<sizeof md_picker_names/sizeof *md_picker_names;i++){
         const char* name=md_picker_names[i];if(name[0]!=families[family][0])continue;
         int index=row++;if(index<first||index>=first+5)continue;

@@ -33,6 +33,7 @@ public:
     virtual void note_on(const Hit&, const Controls& base) = 0;
     virtual void note_off() = 0;
     virtual void reset() = 0;
+    virtual void external_note(int) {}
     virtual void render(float* mono, std::uint32_t frames) = 0;
 };
 
@@ -50,6 +51,7 @@ public:
     bool render(float* mono, std::uint32_t frames);
     void reset(std::uint32_t seed = 1); // cancel events, release/reset voice, seek 0
     std::uint64_t position() const { return position_; }
+    int last_note() const {return last_note_;}
     std::size_t pending() const { return count_; }
 private:
     enum class Kind { base, hit };
@@ -68,6 +70,7 @@ private:
     std::size_t head_ = 0, count_ = 0;
     std::uint64_t position_ = 0, release_at_ = 0;
     std::uint32_t random_ = 1;
+    int last_note_=60;
     bool gate_ = false;
 };
 } // namespace md

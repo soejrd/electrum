@@ -35,7 +35,7 @@ Leave browser/listening acceptance to the owner when requested. Historical SC in
 
 ## Machine picker
 
-SHIFT + SYNTH opens the selected track's machine picker. UP/DOWN or LEVEL/DATA selects a row, YES/RIGHT enters a folder or assigns a machine, NO/LEFT goes back (at root it cancels). MD offers all 30 local clones (8 EFM, 9 PI, 13 TRX); M2K offers FM+STAT. The MD list scrolls as you navigate. The left waveform is a static illustration, not a live audio visualizer.
+SHIFT + SYNTH opens the selected track's machine picker. UP/DOWN or LEVEL/DATA selects a row, YES/RIGHT enters a folder or assigns a machine, NO/LEFT goes back (at root it cancels). MD offers all 30 local clones (8 EFM, 9 PI, 13 TRX); M2K offers the twelve agreed synth machines. The MD list scrolls as you navigate. The left waveform is a static illustration, not a live audio visualizer.
 
 Assignment resets voice state, source controls to 64 and source locks; it preserves trigs, trigger controls/locks and mute. All 31 candidate instances per track are preallocated, so assignment does not allocate in the audio callback. Current machine construction/catalog in Instrument and picker rows in Controller/display must be updated together when integrating another voice. Terminal regression: `python3 simulator/tests/native_picker.py`.
 
@@ -49,6 +49,8 @@ SHIFT+TRIG immediately toggles that track outside the window. SHIFT+TRACK opens 
 
 Windows are independent of pages: `Window` in Controller owns modal input, `ControlView` publishes window/pending state, and the C renderer composes the overlay after drawing the base view. Add future windows through this same path. Audio-owned mute batches use one typed command. Terminal regression: `python3 simulator/tests/native_mute.py`.
 
-Machine selection uses simultaneous columns: MD → TRX/EFM/PI → voice; M2K → STAT. LEFT/RIGHT moves focus, UP/DOWN or DATA changes the focused selection. YES loads the selected machine from any column; NO moves left or exits from the first column. Active selection is filled with a dot; inactive selections are underlined. The original sidebar remains visible. Geometry follows the supplied design: 7px header, 28×9px items with 1px vertical gaps, and a proportional scrollbar.
+Machine selection uses simultaneous columns: MD → TRX/EFM/PI → voice; M2K → synth machine. LEFT/RIGHT moves focus, UP/DOWN or DATA changes the focused selection. YES loads the selected machine from any column; NO moves left or exits from the first column. Active selection is filled with a dot; inactive selections are underlined. The original sidebar remains visible. Geometry follows the supplied design: 7px header, 28×9px items with 1px vertical gaps, and a proportional scrollbar.
 
 Opening machine selection focuses the final column and resolves the selected track's assigned machine into folder, family and voice. LEFT/RIGHT navigates columns; YES confirms from any column. Changing family preserves the voice type where present (otherwise selects its first voice).
+
+M2K catalog: GND-SIN/NOIS/PERC, SID-6581, FM+STAT/PAR/DYN, SWAV-SAW/PUL/ENS, DIGI-WAV and VOX-6. New adapters live in `core/mono_synth.*` and `vendor-src/mono2k/synth.c`; FM+STAT retains its original adapter. Catalog generation derives source controls from the extracted case comments. Preserve the enum/model map when adding machines. See the vendor README for mono side-output, original 32-wave DIGI bank, upstream reserved VOX controls and hard-trigger limitations. Seed cost/memory remains unqualified.

@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: GPL-3.0-only
+#pragma once
+#include "engine.h"
+#include <vector>
+namespace md {
+class MonoSynth final:public Machine {
+    std::vector<std::max_align_t> memory_;
+    int model_,note_=60;Controls effective_{};int16_t block_[16]{};unsigned pos_=16;
+    bool gate_=false;float level_=0,velocity_=1;
+public:
+    explicit MonoSynth(int model);
+    bool accepts(const Trigger&)const override{return true;}
+    void set_base(const Controls& v)override;
+    void note_on(const Hit& h,const Controls& base)override;
+    void note_off()override{gate_=false;}
+    void reset()override;
+    void external_note(int note)override;
+    void render(float* out,uint32_t frames)override;
+};
+}

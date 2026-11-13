@@ -3,6 +3,7 @@
 #include "efm_bd.h"
 #include "fm_stat.h"
 #include "catalog.h"
+#include "mono_synth.h"
 #include <array>
 #include <atomic>
 #include <algorithm>
@@ -44,6 +45,7 @@ public:
             if(t>=3){trigger_base[t][0]=60;trigger_base[t][1]=127;trigger_base[t][2]=16;trigger_base[t][3]=100;}
             for(int m=0;m<machine_count;++m){
                 if(m==2)machine_pool[t*machine_count+m]=std::make_unique<md::FmStat>();
+                else if(mono_models[m]>=0)machine_pool[t*machine_count+m]=std::make_unique<md::MonoSynth>(mono_models[m]);
                 else {const char* name=machine_names[m];auto& storage=memory[t*machine_count+m];storage.resize((md::EfmBd::required_bytes(name)+sizeof(std::max_align_t)-1)/sizeof(std::max_align_t));machine_pool[t*machine_count+m]=std::make_unique<md::EfmBd>(storage.data(),storage.size()*sizeof(std::max_align_t),name);}
             }
             voices[t]=machine_pool[t*machine_count+assignments[t]].get();
@@ -123,7 +125,7 @@ public:
                 }
             }
             float sum=0;
-            for(int t=0;t<track_count;++t){float v=0;engines[t]->render(&v,1);if(!mute[t])sum+=v;}
+            for(int t=0;t<track_count;++t){float v=0;voices[t]->external_note(engines[(t+track_count-1)%track_count]->last_note());engines[t]->render(&v,1);if(!mute[t])sum+=v;}
             out[i*2]=out[i*2+1]=std::clamp(sum*.20f,-1.0f,1.0f);
         }
         rendered.fetch_add(n,std::memory_order_relaxed);publish();

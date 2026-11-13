@@ -6,6 +6,7 @@
 namespace md {
 Engine::Engine(Machine& machine, std::uint32_t seed) : machine_(machine) { reset(seed); }
 void Engine::reset(std::uint32_t seed) {
+    last_note_=60;
     machine_.note_off();
     machine_.reset();
     base_.fill(64);
@@ -58,6 +59,7 @@ void Engine::apply(const Event& event) {
         // Replace an active gate. Its old expiry can no longer release this hit.
         if(gate_) machine_.note_off();
         machine_.note_on(event.hit, base_);
+        last_note_=event.hit.trigger.note;
         release_at_ = position_ + event.hit.trigger.gate_samples;
         gate_ = true;
     }
