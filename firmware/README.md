@@ -55,6 +55,23 @@ Inside MD, the picker has family (TRX/EFM/PI) and voice (BD/SD/etc.) columns. LE
 
 ## Mute window
 
-SHIFT+TRIG immediately toggles that track outside the window. SHIFT+TRACK opens/closes MUTE; NO closes it. The window overlays the current view and intercepts editing. TRIG toggles immediately inside it; hold SHIFT and press TRIG to prepare changes, then release SHIFT to apply the entire batch. Squares are active tracks, `-` muted, `+` prepared unmute and `X` prepared mute. Cancel/disconnect discards prepared operations. Sixteen runtime tracks are available; tracks 4–16 begin with empty patterns.
+SHIFT+TRIG immediately toggles that track outside the window. SHIFT+TRACK opens MUTE; NO closes it. The window overlays the current view and intercepts editing. TRIG toggles immediately inside it; hold SHIFT and press TRIG to prepare changes, then release SHIFT to apply the entire batch. Squares are active tracks, `-` muted, `+` prepared unmute and `X` prepared mute. Cancel/disconnect discards prepared operations. Sixteen runtime tracks are available; tracks 4–16 begin with empty patterns.
 
 Windows are independent of pages: `Window` in Controller owns modal input, `ControlView` publishes window/pending state, and the C renderer composes the overlay after drawing the base view. Add future windows through this same path. Audio-owned mute batches use one typed command. Terminal regression: `python3 simulator/tests/native_mute.py`.
+
+## Interaction state and recovery
+
+Controller uses explicit `View` and `Window` states; musical state remains in Instrument. A modal window has one session owner. Only that session sees/uses its modal input routing. Opening a new modal cancels the previous prepared operations; opening MUTE is idempotent. `open_mute` / `close_window` own entry/exit cleanup. NO, release, cancellation and session expiry discard pending operations; only a real SHIFT-up commits the owning session's prepared batch. Release never changes musical mute state.
+
+When adding windows, define transitions and input consumption before rendering. Keep base-view state independent, consume modal inputs before page gestures, and cancel pre-existing step holds on entry. Test normal exit, repeated entry, lost release, expiry, reopen and concurrent sessions. Window state must not survive its input session. Add a small transition table here for each new interaction; a state-machine library is not currently required.
+
+| Event | Result |
+| --- | --- |
+| SHIFT+TRACK | Open session-owned MUTE; cancel stale preparation |
+| TRIG in MUTE | Immediate mute toggle |
+| SHIFT+TRIG in MUTE | Prepare toggle |
+| SHIFT release | Commit prepared mask as one command |
+| NO / cancel / release / expiry | Close and discard preparation |
+| New browser session | No inherited window or held modifiers |
+
+Terminal recovery regression: `python3 simulator/tests/native_reconnect.py`. Run it alongside native_mute.py, native_picker.py and native_trigger.py after changing input/session handling. These checks do not replace owner listening/browser acceptance.

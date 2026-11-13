@@ -16,10 +16,20 @@ class Controller {
     int selected_=0,changed_=255;
     int folder_=-1,cursor_=0,family_=0,column_=0;
     Window window_=Window::None;
+    int window_owner_=-1;
     std::array<unsigned,16> pending_{};
     View page_=View::Source;
     double changed_until_=0;
     unsigned order_=0;
+    bool has_window(int session) const {return window_!=Window::None && window_owner_==session;}
+    void close_window(){
+        pending_.fill(0);window_=Window::None;window_owner_=-1;
+    }
+    void open_mute(int session){
+        close_window();window_=Window::Mute;window_owner_=session;
+        // A hold begun on the base view must not finish as a tap through a modal.
+        for(auto& h:holds_[session])h.edited=true;
+    }
     static const char* family_name(int family){return family==0?"TRX":family==1?"EFM":"PI";}
     int family_count() const {int n=0;for(int i:md_indices)if(!std::strncmp(machine_names[i],family_name(family_),std::strlen(family_name(family_))))++n;return n;}
     int machine_index() const {int row=0;for(int i:md_indices)if(!std::strncmp(machine_names[i],family_name(family_),std::strlen(family_name(family_)))){if(row++==cursor_)return i;}return 0;}
@@ -32,7 +42,7 @@ class Controller {
     }
 public:
     explicit Controller(Instrument& instrument):instrument_(instrument){}
-    void release(int session){ if(session>=0 && session<16){holds_[session]={};pending_[session]=0;} }
+    void release(int session){ if(session>=0 && session<16){holds_[session]={};pending_[session]=0;if(window_owner_==session)close_window();} }
     bool button(int session,Button button,bool down,double now) {
         int id=int(button);if(session<0||session>=16||id<0||id>=29)return false;
         auto& holds=holds_[session];auto& h=holds[id];
@@ -41,13 +51,13 @@ public:
             h={true,false,false,selected_,now,++order_};
             if(button==Button::Play)return instrument_.input({CommandKind::Play});
             if(button==Button::Stop)return instrument_.input({CommandKind::Stop});
-            if(button==Button::Track && holds[int(Button::Shift)].down){window_=window_==Window::Mute?Window::None:Window::Mute;return true;}
-            if(id>=7 && id<23 && (window_==Window::Mute || holds[int(Button::Shift)].down)){
+            if(button==Button::Track && holds[int(Button::Shift)].down){open_mute(session);return true;}
+            if(id>=7 && id<23 && (has_window(session) || holds[int(Button::Shift)].down)){
                 h.edited=h.selection=true;int track=id-7;
-                if(window_==Window::Mute && holds[int(Button::Shift)].down){pending_[session]^=1u<<track;return true;}
+                if(has_window(session) && holds[int(Button::Shift)].down){pending_[session]^=1u<<track;return true;}
                 return instrument_.input({CommandKind::Mute,track});
             }
-            if(window_!=Window::None){if(button==Button::No){window_=Window::None;pending_.fill(0);}return true;}
+            if(has_window(session)){if(button==Button::No){close_window();}return true;}
             if(button==Button::Source && holds[int(Button::Shift)].down){page_=View::Picker;folder_=-1;cursor_=0;changed_=255;for(auto& session_holds:holds_)for(int i=7;i<23;++i)session_holds[i]={};return true;}
             if(page_==View::Picker){
                 if(button==Button::Up)move(-1);
@@ -66,8 +76,7 @@ public:
             if(button==Button::Record){recording_=!recording_;for(auto& session_holds:holds_)for(int i=7;i<23;++i)session_holds[i]={};}
             if(id>=7 && id<23) {
                 int step=id-7;
-                if(holds[int(Button::Shift)].down && holds[int(Button::Track)].down){h.edited=h.selection=true;if(step<track_count)return instrument_.input({CommandKind::Mute,step});}
-                else if(!recording_||holds[int(Button::Track)].down){if(step<track_count)selected_=step;h.edited=h.selection=true;}
+                if(!recording_||holds[int(Button::Track)].down){if(step<track_count)selected_=step;h.edited=h.selection=true;}
             }
         } else {
             auto previous=h;h={};
@@ -81,7 +90,7 @@ public:
     }
     bool encoder(int session,int control,int delta,double now) {
         if(session<0||session>=16||control<0||control>8)return false;
-        if(window_!=Window::None)return true;
+        if(has_window(session))return true;
         if(page_==View::Picker){if(control==8)move(delta>0?1:-1);return true;}
         int value=delta>0?1:0;
         if(control==8)return instrument_.input({CommandKind::Tempo,0,0,0,value});
@@ -92,11 +101,11 @@ public:
         changed_=control;changed_until_=now+2;return true;
     }
     ControlView view(int session,double now) const {
-        ControlView v{recording_,selected_,selected_,-1,int(page_),now<changed_until_?changed_:255,folder_,cursor_,family_,column_,int(window_),0};
-        for(unsigned mask:pending_)v.pending|=int(mask);
+        ControlView v{recording_,selected_,selected_,-1,int(page_),now<changed_until_?changed_:255,folder_,cursor_,family_,column_,has_window(session)?int(window_):0,0};
+        if(has_window(session))v.pending=int(pending_[session]);
         if(session<0||session>=16)return v;
         const auto& holds=holds_[session];unsigned order=0;
-        if(window_==Window::None && page_!=View::Picker && recording_ && !holds[int(Button::Track)].down)for(int s=0;s<step_count;++s){const auto& h=holds[7+s];if(h.down && !h.selection && h.order>order){order=h.order;v.view=h.track;v.edit_step=s;}}
+        if(!has_window(session) && page_!=View::Picker && recording_ && !holds[int(Button::Track)].down)for(int s=0;s<step_count;++s){const auto& h=holds[7+s];if(h.down && !h.selection && h.order>order){order=h.order;v.view=h.track;v.edit_step=s;}}
         return v;
     }
 };

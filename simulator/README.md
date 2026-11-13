@@ -45,6 +45,6 @@ Inside MD, the picker has family (TRX/EFM/PI) and voice (BD/SD/etc.) columns. LE
 
 ## Mute window
 
-SHIFT+TRIG immediately toggles that track outside the window. SHIFT+TRACK opens/closes MUTE; NO closes it. The window overlays the current view and intercepts editing. TRIG toggles immediately inside it; hold SHIFT and press TRIG to prepare changes, then release SHIFT to apply the entire batch. Squares are active tracks, `-` muted, `+` prepared unmute and `X` prepared mute. Cancel/disconnect discards prepared operations. Sixteen runtime tracks are available; tracks 4–16 begin with empty patterns.
+SHIFT+TRIG immediately toggles that track outside the window. SHIFT+TRACK opens MUTE; NO closes it. The window overlays the current view and intercepts editing. TRIG toggles immediately inside it; hold SHIFT and press TRIG to prepare changes, then release SHIFT to apply the entire batch. Squares are active tracks, `-` muted, `+` prepared unmute and `X` prepared mute. Cancel/disconnect discards prepared operations. Sixteen runtime tracks are available; tracks 4–16 begin with empty patterns.
 
 Windows are independent of pages: `Window` in Controller owns modal input, `ControlView` publishes window/pending state, and the C renderer composes the overlay after drawing the base view. Add future windows through this same path. Audio-owned mute batches use one typed command. Terminal regression: `python3 simulator/tests/native_mute.py`.
