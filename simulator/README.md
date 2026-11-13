@@ -1,6 +1,6 @@
 # Emulator
 
-Run `simulator/start.sh` from the repository root on macOS, then open [the panel](http://127.0.0.1:8766/simulator/). Requires CMake, Apple C/C++ tools, Python 3 and the local private MD tables in `reference/out`; no SuperCollider or pip packages. Ctrl-C stops it. Closing the browser leaves audio running; restarting loses edits. The launcher refuses an occupied port.
+Run `simulator/start.sh` from the repository root on macOS, then open [the panel](http://127.0.0.1:8766/simulator/). Requires CMake, Apple C/C++ tools, Python 3 and the local private MD tables in `reference/out`; no SuperCollider or pip packages. Ctrl-C stops it. Closing the browser leaves audio running; the active pattern’s latest working checkpoint is restored on restart. The launcher refuses an occupied port.
 
 ## Controls
 
@@ -8,9 +8,14 @@ Run `simulator/start.sh` from the repository root on macOS, then open [the panel
 - Default trig buttons select tracks 1–16; TRACK + TRIG selects a track while editing. Tracks 1–3 start with EFM-BD, EFM-SD and FM+STAT; tracks 4–16 have empty patterns.
 - In RECORD, tap a step under 0.5 seconds to toggle it. Hold steps and turn encoders for locks; longer holds do not toggle. Disabling a trig clears both lock banks.
 - SYNTH A–H edit source parameters. TRIGGER A–D edit ROOT, VEL, LEN and COND; see [units](../firmware/requirements.md#panel-behavior). E–H are inactive on TRIGGER.
+- FILTER cycles page 1 (BASE/WIDTH filter) and page 2 (resonator). A–H follow the [specified layouts](../firmware/requirements.md#filter-pages); both support held-step locks. FILTER+NO reloads the page that was active before the chord.
 - SHIFT+SYNTH opens machine selection at the current assignment: MD → TRX/EFM/PI → voice, or M2K → synth. LEFT/RIGHT changes column; UP/DOWN or DATA changes selection. Family changes preserve the voice type where possible. YES assigns from any column; NO moves left or exits at the first column. Assignment resets voice/source settings and source locks, preserving trigs, trigger settings/locks and mute. The waveform is decorative.
 - SHIFT+TRIG toggles mute directly. SHIFT+TRACK opens MUTE; NO closes it. Inside, TRIG toggles immediately; SHIFT+TRIG prepares toggles committed together on SHIFT release. `-` means muted, `+` prepared unmute, `X` prepared mute. Cancellation/disconnect discards preparation.
-- PERFORM, SETTING, other pages and physical MASTER control are not connected yet.
+- SHIFT+YES temporarily saves the whole active pattern; SHIFT+NO restores it, falling back to the permanent save. SOURCE+NO / TRIGGER+NO reload that page; TRACK+TRIG+NO reloads the track sound from the same baseline.
+- SETTING opens the single-pattern storage menu: save/reload whole pattern, kit or sequence. UP/DOWN or DATA selects; YES opens confirmation, YES commits, NO cancels. SHIFT+SETTING saves the whole active pattern directly. SAVED/RELOADED/error notices dismiss on the next input. A first whole-pattern save is needed before partial saves or permanent reloads.
+- PERFORM, other pages and physical MASTER control are not connected yet. Full project/bank/preset management is still pending.
+
+Storage is local in ignored `firmware/state/`: working checkpoints are separate from permanent saves, temporary snapshots clear on restart. Checkpoints run every 0.5 seconds and on clean exit. See [storage details](../firmware/README.md#pattern-storage).
 
 ## Development
 

@@ -4,3 +4,5 @@ __pycache__/
 /firmware/build/
 /firmware/vendor/
 /firmware/tests/synthdefs/
+
+/firmware/state/

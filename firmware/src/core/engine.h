@@ -51,6 +51,7 @@ public:
     bool render(float* mono, std::uint32_t frames);
     void reset(std::uint32_t seed = 1); // cancel events, release/reset voice, seek 0
     std::uint64_t position() const { return position_; }
+    unsigned hits() const{return hits_;}
     int last_note() const {return last_note_;}
     std::size_t pending() const { return count_; }
 private:
@@ -70,6 +71,7 @@ private:
     std::size_t head_ = 0, count_ = 0;
     std::uint64_t position_ = 0, release_at_ = 0;
     std::uint32_t random_ = 1;
+    unsigned hits_=0;
     int last_note_=60;
     bool gate_ = false;
 };

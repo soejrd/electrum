@@ -3,6 +3,8 @@
 #include "efm_bd.h"
 #include "fm_stat.h"
 #include "catalog.h"
+#include "pattern.h"
+#include "track_fx.h"
 #include "mono_synth.h"
 #include <array>
 #include <atomic>
@@ -13,10 +15,10 @@
 #include <cstring>
 namespace md {
 constexpr int track_count = 16, step_count = 16;
-enum class CommandKind { Play, Stop, SourceBase, ToggleStep, SourceLock, Mute, Tempo, TriggerBase, TriggerLock, AssignMachine, ToggleMuteMask };
+enum class CommandKind { Play, Stop, SourceBase, ToggleStep, SourceLock, Mute, Tempo, TriggerBase, TriggerLock, AssignMachine, ToggleMuteMask, PatternTransfer, FxBase, FxLock };
 struct Command { CommandKind kind; int track=0, step=0, control=0, value=0; };
-struct StepSnapshot { int trig; int source_locks[8]; int trigger_locks[4]; };
-struct TrackSnapshot { int muted; int machine; int source_base[8]; int trigger_base[4]; StepSnapshot steps[step_count]; };
+struct StepSnapshot { int trig; int source_locks[8]; int trigger_locks[4]; int filter_locks[8],resonator_locks[8]; };
+struct TrackSnapshot { int muted; int machine; int source_base[8]; int trigger_base[4]; int filter_base[8],resonator_base[8]; StepSnapshot steps[step_count]; };
 struct InstrumentSnapshot { int playing, step, tempo; TrackSnapshot tracks[track_count]; };
 static_assert(sizeof(InstrumentSnapshot) % sizeof(int) == 0);
 
@@ -28,6 +30,9 @@ private:
     std::array<md::Machine*,track_count> voices;
     std::array<std::unique_ptr<md::Engine>,track_count> engines;
     md::Controls base[track_count];
+    std::array<TrackFx,track_count> effects_;
+    std::array<std::array<FxValues,2>,track_count> fx_base_{},fx_effective_{};
+    std::array<std::array<std::array<FxValues,2>,step_count>,track_count> fx_locks_{};
     int trigger_base[track_count][4]{{60,127,16,100},{60,127,16,100},{48,127,16,100}};
     int trigger_locks[track_count][16][4];
     int trig[track_count][16]{}, locks[track_count][16][8], mute[track_count]{};
@@ -36,12 +41,72 @@ private:
     std::atomic<unsigned> read{0}, write{0};
     std::atomic<unsigned long long> rendered{0};
     std::atomic<unsigned> version{0};
+    // Single bounded control/audio exchange: 0 idle, 1 submitted, 2 complete.
+    Pattern transfer_{};
+    std::array<char,33> name_{{'U','N','T','I','T','L','E','D',0}};
+    std::atomic<int> transfer_state_{0};
+    bool transfer_replace_=false;
+    PatternPart transfer_part_=PatternPart::Whole;
+    int transfer_track_=0;
+    void capture_pattern(Pattern& p) const {
+        p.name=name_;p.tempo=tempo;
+        for(int t=0;t<track_count;++t){auto& track=p.tracks[t];track.machine=assignments[t];track.filter=fx_base_[t][0];track.resonator=fx_base_[t][1];
+            for(int c=0;c<8;++c)track.source[c]=base[t][c];
+            for(int c=0;c<4;++c)track.trigger[c]=trigger_base[t][c];
+            for(int s=0;s<step_count;++s){auto& step=track.steps[s];step.trig=trig[t][s];step.filter_locks=fx_locks_[t][s][0];step.resonator_locks=fx_locks_[t][s][1];
+                for(int c=0;c<8;++c)step.source_locks[c]=locks[t][s][c];
+                for(int c=0;c<4;++c)step.trigger_locks[c]=trigger_locks[t][s][c];}
+        }
+    }
+    void apply_pattern(const Pattern& p,PatternPart part,int target) {
+        bool whole=part==PatternPart::Whole,kit=whole||part==PatternPart::Kit,sequence=whole||part==PatternPart::Sequence;
+        if(whole)name_=p.name;
+        if(sequence)tempo=p.tempo; // Preserve transport phase and play/stop state.
+        for(int t=0;t<track_count;++t){
+            if(!kit&&!sequence&&t!=target)continue;
+            bool sound=kit||part==PatternPart::SourcePage||part==PatternPart::Preset;
+            if(sound){
+                // Existing instances are preallocated; no allocation or file IO.
+                assignments[t]=p.tracks[t].machine;voices[t]=machine_pool[t*machine_count+assignments[t]].get();
+                engines[t]->~Engine();new(engines[t].get()) Engine(*voices[t],unsigned(t+1));
+                for(int c=0;c<8;++c)base[t][c]=p.tracks[t].source[c];
+                engines[t]->enqueue_base(0,base[t]);
+            }else if(sequence){engines[t]->reset();engines[t]->enqueue_base(0,base[t]);}
+            if(kit||part==PatternPart::Preset||part==PatternPart::FilterPage)fx_base_[t][0]=p.tracks[t].filter;
+            if(kit||part==PatternPart::Preset||part==PatternPart::ResonatorPage)fx_base_[t][1]=p.tracks[t].resonator;
+            if(kit||sequence||part==PatternPart::Preset)fx_effective_[t]=fx_base_[t];
+            else if(part==PatternPart::FilterPage)fx_effective_[t][0]=fx_base_[t][0];
+            else if(part==PatternPart::ResonatorPage)fx_effective_[t][1]=fx_base_[t][1];
+            effects_[t].controls(fx_effective_[t][0],fx_effective_[t][1]);if(kit||part==PatternPart::Preset)effects_[t].reset();
+            if(sequence||part==PatternPart::TriggerPage)for(int c=0;c<4;++c)trigger_base[t][c]=p.tracks[t].trigger[c];
+            if(sequence)for(int s=0;s<step_count;++s){trig[t][s]=p.tracks[t].steps[s].trig;fx_locks_[t][s][0]=p.tracks[t].steps[s].filter_locks;fx_locks_[t][s][1]=p.tracks[t].steps[s].resonator_locks;
+                for(int c=0;c<8;++c)locks[t][s][c]=p.tracks[t].steps[s].source_locks[c];
+                for(int c=0;c<4;++c)trigger_locks[t][s][c]=p.tracks[t].steps[s].trigger_locks[c];}
+        }
+    }
     bool playing=false; int step=-1, tempo=120;
     double next=0; unsigned long long frame=0;
 public:
+    // Control owner submits once, then polls. The command queue establishes
+    // ordering with edits; audio publishes completion before control reads data.
+    bool begin_pattern(const Pattern* replacement=nullptr,PatternPart part=PatternPart::Whole,int track=0){
+        if(transfer_state_.load()!=0||track<0||track>=track_count||int(part)<0||int(part)>7)return false;
+        if(replacement&&!valid_pattern(*replacement))return false;
+        transfer_replace_=replacement!=nullptr;transfer_part_=part;transfer_track_=track;
+        if(replacement)transfer_=*replacement;
+        transfer_state_.store(1);
+        if(!input({CommandKind::PatternTransfer})){transfer_state_.store(0);return false;}
+        return true;
+    }
+    bool finish_pattern(Pattern& result){
+        if(transfer_state_.load()!=2)return false;
+        result=transfer_;transfer_state_.store(0);return true;
+    }
     unsigned long long frames() const {return rendered.load();}
     Instrument() {
         for(int t=0;t<track_count;++t) {
+            fx_base_[t]={{filter_defaults,resonator_defaults}};fx_effective_[t]=fx_base_[t];
+            for(auto& step:fx_locks_[t])for(auto& page:step)page.fill(-1);
             if(t>=3){trigger_base[t][0]=60;trigger_base[t][1]=127;trigger_base[t][2]=16;trigger_base[t][3]=100;}
             for(int m=0;m<machine_count;++m){
                 if(m==2)machine_pool[t*machine_count+m]=std::make_unique<md::FmStat>();
@@ -60,10 +125,11 @@ public:
         snapshot.playing=playing; snapshot.step=step; snapshot.tempo=tempo;
         for(int t=0;t<track_count;++t) {
             auto& track=snapshot.tracks[t];track.muted=mute[t];track.machine=assignments[t];
-            for(int c=0;c<8;++c)track.source_base[c]=base[t][c];
+            for(int c=0;c<8;++c){track.source_base[c]=base[t][c];track.filter_base[c]=fx_base_[t][0][c];track.resonator_base[c]=fx_base_[t][1][c];}
             for(int c=0;c<4;++c)track.trigger_base[c]=trigger_base[t][c];
             for(int s=0;s<step_count;++s) {
                 track.steps[s].trig=trig[t][s];
+                for(int c=0;c<8;++c){track.steps[s].filter_locks[c]=fx_locks_[t][s][0][c];track.steps[s].resonator_locks[c]=fx_locks_[t][s][1][c];}
                 for(int c=0;c<8;++c)track.steps[s].source_locks[c]=locks[t][s][c];
                 for(int c=0;c<4;++c)track.steps[s].trigger_locks[c]=trigger_locks[t][s][c];
             }
@@ -83,7 +149,7 @@ public:
         std::memcpy(&out,scalars.data(),sizeof out);
     }
     bool input(Command c) {
-        if(int(c.kind)<0 || int(c.kind)>10 || c.track<0 || c.track>=track_count || c.step<0 || c.step>=step_count || c.control<0 || c.control>=8 || c.value<0 || c.value>(c.kind==CommandKind::ToggleMuteMask?65535:c.kind==CommandKind::AssignMachine?machine_count-1:1))return false;
+        if(int(c.kind)<0 || int(c.kind)>13 || c.track<0 || c.track>=track_count || c.step<0 || c.step>=step_count || c.control<0 || c.control>=((c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock)?16:8) || c.value<0 || c.value>(c.kind==CommandKind::ToggleMuteMask?65535:c.kind==CommandKind::AssignMachine?machine_count-1:1))return false;
         if((c.kind==CommandKind::TriggerBase || c.kind==CommandKind::TriggerLock) && c.control>=4)return false;
         unsigned w=write.load(std::memory_order_relaxed),r=read.load(std::memory_order_acquire);
         if(w-r==commands.size()) return false;
@@ -93,18 +159,28 @@ public:
         unsigned r=read.load(std::memory_order_relaxed),w=write.load(std::memory_order_acquire);
         while(r!=w) {
             auto c=commands[r++%commands.size()];
+            if(c.kind==CommandKind::PatternTransfer){
+                if(transfer_replace_)apply_pattern(transfer_,transfer_part_,transfer_track_);
+                capture_pattern(transfer_);transfer_state_.store(2);
+            }
+            if(c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock){
+                int page=c.control/8,control=c.control%8;
+                int& v=c.kind==CommandKind::FxBase?fx_base_[c.track][page][control]:fx_locks_[c.track][c.step][page][control];
+                v=std::clamp((v<0?fx_base_[c.track][page][control]:v)+(c.value?1:-1),fx_min(page,control),fx_max(page,control));
+                if(c.kind==CommandKind::FxBase){fx_effective_[c.track][page][control]=v;effects_[c.track].controls(fx_effective_[c.track][0],fx_effective_[c.track][1]);}
+            }
             if(c.kind==CommandKind::ToggleMuteMask)for(int t=0;t<track_count;++t)if(c.value&(1<<t))mute[t]=!mute[t];
             if(c.kind==CommandKind::AssignMachine){
                 // All candidate instances are prepared before audio starts.
-                int t=c.track;assignments[t]=c.value;voices[t]=machine_pool[t*machine_count+c.value].get();
+                int t=c.track;effects_[t].reset();assignments[t]=c.value;voices[t]=machine_pool[t*machine_count+c.value].get();
                 engines[t]->~Engine();new(engines[t].get()) md::Engine(*voices[t],unsigned(t+1));
                 base[t].fill(64);engines[t]->enqueue_base(0,base[t]);
                 for(auto& row:locks[t])for(int& v:row)v=-1;
             }
             if(c.kind==CommandKind::Play) {playing=true;step=-1;next=double(frame);}
-            if(c.kind==CommandKind::Stop) {playing=false;step=-1;for(int t=0;t<track_count;++t){engines[t]->reset();engines[t]->enqueue_base(0,base[t]);}}
+            if(c.kind==CommandKind::Stop) {for(auto& fx:effects_)fx.reset();playing=false;step=-1;for(int t=0;t<track_count;++t){engines[t]->reset();engines[t]->enqueue_base(0,base[t]);}}
             if(c.kind==CommandKind::SourceBase) {base[c.track][c.control]=std::clamp(int(base[c.track][c.control])+(c.value?1:-1),0,127);engines[c.track]->enqueue_base(engines[c.track]->position(),base[c.track]);}
-            if(c.kind==CommandKind::ToggleStep) {trig[c.track][c.step]=!trig[c.track][c.step];if(!trig[c.track][c.step]){for(int& v:locks[c.track][c.step])v=-1;for(int& v:trigger_locks[c.track][c.step])v=-1;}}
+            if(c.kind==CommandKind::ToggleStep) {trig[c.track][c.step]=!trig[c.track][c.step];if(!trig[c.track][c.step]){for(int& v:locks[c.track][c.step])v=-1;for(int& v:trigger_locks[c.track][c.step])v=-1;for(auto& page:fx_locks_[c.track][c.step])page.fill(-1);}}
             if(c.kind==CommandKind::SourceLock) {int& v=locks[c.track][c.step][c.control];v=std::clamp((v<0?int(base[c.track][c.control]):v)+(c.value?1:-1),0,127);}
             if(c.kind==CommandKind::Mute) mute[c.track]=!mute[c.track];
             if(c.kind==CommandKind::TriggerBase || c.kind==CommandKind::TriggerLock){int& v=c.kind==CommandKind::TriggerBase?trigger_base[c.track][c.control]:trigger_locks[c.track][c.step][c.control];v=std::clamp((v<0?trigger_base[c.track][c.control]:v)+(c.value?1:-1),c.control==2?1:0,c.control==3?100:127);}
@@ -125,7 +201,14 @@ public:
                 }
             }
             float sum=0;
-            for(int t=0;t<track_count;++t){float v=0;voices[t]->external_note(engines[(t+track_count-1)%track_count]->last_note());engines[t]->render(&v,1);if(!mute[t])sum+=v;}
+            for(int t=0;t<track_count;++t){
+                float v=0;voices[t]->external_note(engines[(t+track_count-1)%track_count]->last_note());unsigned hits=engines[t]->hits();engines[t]->render(&v,1);
+                if(engines[t]->hits()!=hits){
+                    for(int page=0;page<2;++page)for(int c=0;c<8;++c)fx_effective_[t][page][c]=step>=0&&fx_locks_[t][step][page][c]>=0?fx_locks_[t][step][page][c]:fx_base_[t][page][c];
+                    effects_[t].controls(fx_effective_[t][0],fx_effective_[t][1]);effects_[t].trigger(engines[t]->last_note());
+                }
+                v=effects_[t].process(v);if(!mute[t])sum+=v;
+            }
             out[i*2]=out[i*2+1]=std::clamp(sum*.20f,-1.0f,1.0f);
         }
         rendered.fetch_add(n,std::memory_order_relaxed);publish();

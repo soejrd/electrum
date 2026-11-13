@@ -33,6 +33,7 @@
 | `firmware/requirements.md` | Intended behavior, signal path and open decisions |
 | `TASKS.md` | Remaining work; hardware details stay in circuit/task documents |
 | `firmware/src/core/`, `firmware/tools/` | Portable runtime and desktop/offline hosts |
+| `firmware/src/core/pattern.*`, `simulator/storage.py` | Portable pattern codec/restore points and desktop durable file adapter |
 | `firmware/machines.json` | Generated playable catalog (MD and M2K) |
 | `firmware/vendor-src/mono2k/` | Imported engines, license and provenance |
 | `firmware/docs/dependency-audit.*` | Generated private-table dependency inventory |

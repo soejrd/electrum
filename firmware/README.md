@@ -1,6 +1,6 @@
 # Firmware
 
-Start the macOS emulator with `simulator/start.sh`; see [controls](../simulator/README.md). The portable runtime runs at 44.1 kHz with sixteen tracks, sixteen steps, 30 MD drum machines and twelve M2K synth machines. SOURCE/TRIGGER editing, per-hit locks, machine assignment and muting work; edits are in memory only.
+Start the macOS emulator with `simulator/start.sh`; see [controls](../simulator/README.md). The portable runtime runs at 44.1 kHz with sixteen tracks, sixteen steps, 30 MD drum machines and twelve M2K synth machines. SOURCE/TRIGGER and both FILTER pages, per-hit locks, machine assignment and muting work. The active pattern now has desktop save/reload and working-state recovery.
 
 Daisy Seed Rev5/STM32H750 runs the instrument; STM32G0B1RCT6 handles the panel. Neither target has been validated on hardware. Intended behavior and routing live in [requirements.md](requirements.md); remaining work lives in [TASKS.md](../TASKS.md).
 
@@ -13,13 +13,15 @@ Daisy Seed Rev5/STM32H750 runs the instrument; STM32G0B1RCT6 handles the panel. 
 | Machine interface and adapters | `src/core/engine.h`, other files in `src/core/` |
 | Existing MD synthesis and instance wrapper | `../reference/machines/`, `src/md_voice_instance.*` |
 | Imported M2K synthesis and provenance | [vendor-src/mono2k](vendor-src/mono2k/README.md) |
+| Pattern data, JSON validation and restore-point policy | `src/core/pattern.*` |
+| Desktop durable files | `../simulator/storage.py` |
 | macOS AudioQueue and desktop C interface | `tools/md_live.cpp` |
 | HTTP sessions and snapshot-to-JSON projection | `../simulator/native.py` |
 | Display layouts and pixels | [../simulator/display](../simulator/display/README.md) |
 
 Controller has one serialized control owner and sends typed commands through a bounded SPSC queue. Only the audio owner mutates Instrument; hosts read published snapshots. Keep allocation, locks, files, flash writes and network operations outside rendering. Hosts provide monotonic input time, ordering and session release; disconnect must discard held inputs and pending gestures without replaying edits. Desktop ABI/display bytes are not the final UART protocol.
 
-Seed will use libDaisy hardware adapters around the same core. G0 scans controls and renders semantic display/LED state; musical state and sample timing stay on Seed. DaisySP is selected for new DSP primitives, but is not integrated. Preserve existing MD/M2K engines and internal processing cadence.
+Seed will use libDaisy hardware adapters around the same core. G0 scans controls and renders semantic display/LED state; musical state and sample timing stay on Seed. DaisySP supplies the filter/one-pole primitives and modal resonator SVF. Preserve existing MD/M2K engines and internal processing cadence.
 
 ## Build and checks
 
@@ -33,6 +35,8 @@ python3 simulator/tests/native_trigger.py
 python3 simulator/tests/native_picker.py
 python3 simulator/tests/native_mute.py
 python3 simulator/tests/native_reconnect.py
+python3 simulator/tests/native_storage.py
+python3 simulator/tests/native_filter.py
 ```
 
 `MDKIT` requires private headers already present in `reference/out`; do not fabricate, regenerate or commit replacements. `PANEL` (EFM-BD/SD) and `EFM_BD` provide builds without private tables or SuperCollider. Default `ALL` is the older SC subset. The generated [dependency audit](docs/dependency-audit.md) lists table requirements.
@@ -53,9 +57,19 @@ The generator owns `machines.json`, `src/core/catalog.h`, the MDKIT registry and
 
 Pages and modal windows belong in Controller and the shared display renderer. Define input consumption and entry/exit transitions; cancel held-step edits on modal entry. MUTE has one session owner: SHIFT-up commits its prepared batch, while NO/cancel/release/expiry discards it. Repeated entry is idempotent; new sessions inherit no window or held modifiers. Run all four interaction regressions after changing this behavior.
 
+## Pattern storage
+
+Schema 4 stores sixteen tracks × sixteen steps, stable `md:`/`m2k:` machine keys, eight source bases/locks, four trigger bases/locks, eight filter and eight resonator bases/locks, tempo and an ASCII pattern name (up to 32 characters). Absent locks are JSON `null`. Unknown versions/machines/fields, wrong dimensions, duplicate keys, invalid types/ranges and oversized files are rejected before live state changes. Schema 1 introduces default filter/resonator values. Schemas 2/3 merge HP/LP resonance by maximum, keep B-ENV as ENV, initialize DELAY/DRIVE to zero and EXCITE to unity (64), and discard obsolete control locks after validation. Filter integers use the absolute base/width mapping. Future field changes require a deliberate schema update.
+
+The portable core owns captures, atomic replacement and temporary/permanent restore points. One bounded transfer slot is ordered with normal commands; JSON parsing and file work stay on the control owner. Reload preserves play/stop state, transport phase and current global mutes. Kit reload changes machine/source/filter/resonator settings; sequence reload changes tempo, trigs and locks; page/preset reload changes only its selected track data.
+
+Desktop storage defaults to ignored `firmware/state/` (`python3 simulator/native.py --data-dir /path` overrides it). Working state checkpoints every 0.5 seconds and at clean exit; permanent saves change only on explicit save. Each has two checksummed generations, temp-file/fsync/rename commits and directory sync. Startup chooses the newest schema-valid copy; if neither is valid it reports an error and leaves files intact. One process may own a storage directory. Recent edits after the last checkpoint can be lost on abrupt termination; Seed power-loss recovery is unvalidated.
+
+This is one active pattern, not the full project/bank/preset manager. Temporary snapshots clear on restart. Bank switching, global-mute/project persistence, flash partitions and Seed file/flash adapters remain separate work. Panel controls: [emulator](../simulator/README.md).
+
 ## Current limits
 
 - MD note pitch uses playback-rate interpolation, including envelope-time changes, without an anti-alias filter. Drum gate release preserves one-shot tails.
 - M2K uses a local attack/release/velocity wrapper; stereo side output, full upstream effects/amp chain, legato and glide are absent. See vendor notes for SID routing, DIGI bank and reserved VOX controls.
 - All 42 machine candidates per track are preallocated for desktop assignment. Seed needs an actual memory/stack/flash budget and measured callback load.
-- Storage, full effects, MIDI/USB audio and panel firmware remain unimplemented. Qualify the selected 44.1 kHz clock/WM8731 configuration on Seed before expanding DSP; desktop success is not hardware evidence.
+- Seed flash storage, full effects, MIDI/USB audio and panel firmware remain unimplemented. Qualify the selected 44.1 kHz clock/WM8731 configuration on Seed before expanding DSP; desktop success is not hardware evidence.

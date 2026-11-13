@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: MIT
+#include "core/pattern.h"
+#include "core/catalog.h"
+#include "core/instrument.h"
+#include <cassert>
+#include <cstring>
+int main(){
+    md::Pattern p;
+    for(int t=0;t<16;++t){auto& track=p.tracks[t];track.machine=(t*3)%md::machine_count;
+        for(int c=0;c<8;++c)track.source[c]=(t*8+c)%128;
+        track.trigger={{t,127-t,1+t,t*6}};
+        for(int s=0;s<16;++s){auto& step=track.steps[s];step.trig=s%2;step.source_locks[s%8]=(t+s)%128;step.trigger_locks={{s,127-s,1+s,s*6}};}
+    }
+    p.tempo=173;p.name.fill(0);std::strcpy(p.name.data(),"A \"quoted\" \\ name");
+    std::string json=md::encode_pattern(p),error;md::Pattern decoded;
+    assert(md::decode_pattern(json,decoded,error));assert(md::encode_pattern(decoded)==json);
+    for(int machine=0;machine<md::machine_count;++machine){p.tracks[0].machine=machine;assert(md::decode_pattern(md::encode_pattern(p),decoded,error));assert(decoded.tracks[0].machine==machine);}
+    auto reject=[&](const std::string& bad){auto before=md::encode_pattern(decoded);assert(!md::decode_pattern(bad,decoded,error));assert(!error.empty());assert(md::encode_pattern(decoded)==before);};
+    reject(json+"junk");reject(json.substr(0,json.size()/2));reject(std::string(128*1024+1,' '));
+    for(auto pair:{std::pair<const char*,const char*>{"\"schema_version\":4","\"schema_version\":5"},{"\"schema_version\":4","\"schema_version\":true"},{"\"bpm\":173","\"bpm\":301"},{"\"bpm\":173","\"bpm\":173.0"},{"\"bpm\":173","\"bpm\":0173"},{"\"bpm\":173","\"bpm\":173,\"bpm\":120"},{"\"trig\":false","\"trig\":0"},{"\"source_locks\":[0,","\"source_locks\":[128,"},{"\"source_locks\":[0,","\"source_locks\":[-1,"},{"md:EFM_BD","md:UNKNOWN"}}){auto bad=json;auto pos=bad.find(pair.first);assert(pos!=std::string::npos);bad.replace(pos,std::strlen(pair.first),pair.second);reject(bad);}
+    reject("{\"schema_version\":4}");
+    md::Pattern saved,edited=p;edited.tempo=142;
+    auto kit=md::merge_pattern(saved,edited,md::PatternPart::Kit);assert(kit.tempo==saved.tempo);assert(kit.tracks[2].source==edited.tracks[2].source);assert(kit.tracks[2].trigger==saved.tracks[2].trigger);
+    auto sequence=md::merge_pattern(saved,edited,md::PatternPart::Sequence);assert(sequence.tempo==142);assert(sequence.tracks[2].source==saved.tracks[2].source);assert(sequence.tracks[2].trigger==edited.tracks[2].trigger);
+    md::PatternHistory history;assert(!history.restore());history.saved(saved);assert(history.restore()->tempo==120);history.temporary(edited);assert(history.restore()->tempo==142);history.saved(kit);assert(history.restore()->tempo==142);assert(history.permanent()->tempo==120);
+    md::Instrument instrument;md::Pattern capture;
+    assert(instrument.input({md::CommandKind::SourceBase,0,0,0,1}));
+    assert(instrument.begin_pattern());assert(!instrument.begin_pattern());assert(!instrument.finish_pattern(capture));
+    instrument.render(nullptr,0);assert(instrument.finish_pattern(capture));assert(capture.tracks[0].source[0]==65);
+    assert(instrument.input({md::CommandKind::Mute,0}));assert(instrument.input({md::CommandKind::Play}));
+    assert(instrument.begin_pattern(&p));instrument.render(nullptr,0);assert(instrument.finish_pattern(capture));assert(md::encode_pattern(capture)==md::encode_pattern(p));
+    md::InstrumentSnapshot state;instrument.snapshot(state);assert(state.playing);assert(state.tracks[0].muted); // transient/global state excluded
+    md::Pattern invalid=p;invalid.tracks[15].trigger[3]=101;assert(!instrument.begin_pattern(&invalid));
+    // Whole replacement does not partially apply on an invalid last track.
+    assert(instrument.begin_pattern());instrument.render(nullptr,0);assert(instrument.finish_pattern(capture));assert(md::encode_pattern(capture)==md::encode_pattern(p));
+    auto other=p;other.tempo=90;other.tracks[5].source.fill(12);other.tracks[5].trigger.fill(44);
+    assert(instrument.begin_pattern(&other,md::PatternPart::SourcePage,5));instrument.render(nullptr,0);assert(instrument.finish_pattern(capture));assert(capture.tracks[5].source==other.tracks[5].source);assert(capture.tracks[4].source==p.tracks[4].source);assert(capture.tempo==p.tempo);assert(capture.tracks[5].trigger==p.tracks[5].trigger);
+    // Full queues reject a transfer without leaving its mailbox stuck.
+    for(int i=0;i<256;++i)assert(instrument.input({md::CommandKind::SourceBase,0,0,0,1}));
+    assert(!instrument.begin_pattern());instrument.render(nullptr,0);
+    assert(instrument.begin_pattern());instrument.render(nullptr,0);assert(instrument.finish_pattern(capture));
+    // Reload preserves the running transport cursor.
+    float small[128];instrument.render(small,64);instrument.snapshot(state);int position=state.step;
+    assert(instrument.begin_pattern(&p));instrument.render(nullptr,0);assert(instrument.finish_pattern(capture));instrument.snapshot(state);assert(state.playing&&state.step==position);
+    // Callback sizes do not change restored sound or scheduling.
+    md::Instrument a,b;md::Pattern result;
+    assert(a.begin_pattern(&p));assert(b.begin_pattern(&p));a.render(nullptr,0);b.render(nullptr,0);a.finish_pattern(result);b.finish_pattern(result);
+    a.input({md::CommandKind::Play});b.input({md::CommandKind::Play});
+    float left[1024],right[1024];a.render(left,512);for(int i=0;i<512;i+=32)b.render(right+i*2,32);assert(!std::memcmp(left,right,sizeof left));
+}
