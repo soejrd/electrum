@@ -10,7 +10,7 @@ The carrier uses a header-mounted **Daisy Seed Rev5** for audio/sequencing and *
 
 ## Software
 
-The working desktop/Pi reference has eleven C drum voices wrapped in a SuperCollider plugin, a two-track sequencer, parameter locks, browser panel and shared C display renderer. A first SuperCollider-free offline core renders EFM-BD at 44.1 kHz; see the [M01 workflow](firmware/README.md#portable-core-m01). Initial Pi tests pass; the Seed runtime and sustained complete-instrument performance remain unvalidated.
+The native macOS emulator runs EFM-BD, EFM-SD and MONO2K FM+STAT at 44.1 kHz, with browser controls, SOURCE/TRIGGER pages and parameter locks. Start with `simulator/start.sh`. Portable C++ owns musical sequencing and rendering; the shared C display renderer supplies browser pixels. SuperCollider is retained as a comparison reference. Seed and G0B1 execution remain unvalidated.
 
 - [Software direction](software.md) and [reuse map](docs/software-reuse.md)
 - [Firmware/plugin workflow](firmware/README.md)

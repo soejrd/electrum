@@ -13,7 +13,10 @@ for suffix in ('EFM_BD', 'TRX_SD', 'EFM_SD'):
     rows.append(f' {{{voice["machine_id"]},"{family}","{role}",{{{controls}}}}}')
 content = '/* Generated from firmware/voices.json; run generate_metadata.py. SPDX-License-Identifier: MIT */\n'
 content += 'static const struct { unsigned char id; const char *family, *role; const char *labels[8]; } machines[4] = {\n'
-rows.append(' {128,"FM+","STAT",{"1FRQ","1FIN","1ENV","1FB","2FRQ","2VOL","TONE","TUNE"}}')
+for machine in json.loads((root/'firmware/machines.json').read_text()):
+    if machine['name'] == 'FM+STAT':
+        labels=','.join(json.dumps(c) for c in machine['controls'])
+        rows.append(f' {{{machine["id"]},"FM+","STAT",{{{labels}}}}}')
 content += ',\n'.join(rows) + '\n};\n'
 path = pathlib.Path(__file__).with_name('metadata.h')
 if not path.exists() or path.read_text() != content:

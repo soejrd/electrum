@@ -68,15 +68,23 @@ static void sidebar(uint8_t *fb,const uint8_t *s,int machine) {
             if(i==0||((x+y)&1)) pixel(fb,xs[i]+1+x,62-y,1);
     }
 }
+/* View definitions share the parameter-grid layout; future settings/list views
+ * get their own renderer rather than masquerading as machine parameters. */
+struct parameter_view { const char *title; int count; const char *const *labels; };
+static const char *const trigger_labels[]={"ROOT","VEL","LEN","COND"};
+static const struct parameter_view trigger_view={"TRIG",4,trigger_labels};
 int md_source_render(const uint8_t *s,uint8_t *fb) {
     for(int i=0;i<1024;i++) fb[i]=0;
-    if(s[0]!=2 && s[0]!=3) { text(fb,4,25,"STATE VERSION",1,5); return -1; }
+    if(s[0]!=2 && s[0]!=3 && s[0]!=4) { text(fb,4,25,"STATE VERSION",1,5); return -1; }
     if(!s[1]) { text(fb,4,25,"DISCONNECTED",1,5); return 0; }
     int machine=-1; for(int m=0;m<(int)(sizeof machines / sizeof machines[0]);m++) if(machines[m].id==s[3])machine=m;
     if(machine<0) { text(fb,4,25,"UNKNOWN MACHINE",1,5); return -2; }
     sidebar(fb,s,machine);
-    int trigger=s[0]==3 && s[39]==1;
-    text(fb,26,1,trigger?"TRIG":"SOURCE",1,5);
+    int view=s[0]==4?s[40]:(s[0]==3 && s[39]==1?MD_VIEW_TRIGGER:MD_VIEW_SOURCE);
+    if(view!=MD_VIEW_SOURCE && view!=MD_VIEW_TRIGGER){text(fb,4,25,"UNKNOWN VIEW",1,5);return -3;}
+    struct parameter_view source_view={"SOURCE",8,machines[machine].labels};
+    const struct parameter_view *layout=view==MD_VIEW_TRIGGER?&trigger_view:&source_view;
+    text(fb,26,1,layout->title,1,5);
     if(s[7]!=255) { text(fb,61,1,"S",1,5); number(fb,77,1,(unsigned)s[7]+1,1); }
     else if(s[4]) { /* Tiny transport triangle in the title's unused space. */
         for(int x=0;x<3;x++)rect(fb,84+x,1+x,1,5-2*x,1);
@@ -85,13 +93,12 @@ int md_source_render(const uint8_t *s,uint8_t *fb) {
     char count[4]={(char)(s[0]==2&&s[39]>=1&&s[39]<=8?'0'+s[39]:'-'),':','8',0};
     text(fb,96,1,count,0,4);
     number(fb,119,1,(unsigned)(s[10]|((unsigned)s[11]<<8))/10,0);
-    for(int i=0;i<(trigger?4:8);i++) {
+    for(int i=0;i<layout->count;i++) {
         int cx=38+(i%4)*26,cy=i<4?20:48;
         unsigned value=s[6]==i?s[5]:s[28+i]; if(value>127)value=127;
         knob(fb,cx,cy,(int)value);
         int x=26+(i%4)*26,y=i<4?31:59;
-        static const char *trigger_labels[4]={"ROOT","VEL","LEN","COND"};
-        const char *label=trigger?trigger_labels[i]:machines[machine].labels[i];int len=0;while(label[len])len++;
+        const char *label=layout->labels[i];int len=0;while(label[len])len++;
         int selected=s[6]==i;
         if(selected)rect(fb,x,y-1,24,6,1);
         if(selected) number(fb,cx,y,s[5]>127?127:s[5],0);

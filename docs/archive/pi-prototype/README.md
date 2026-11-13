@@ -11,4 +11,4 @@ Snapshots preserved on 26 October 2026 when active documentation moved to the se
 - [EasyEDA workflow](docs/easyeda.md)
 - [Control wiring](docs/hardware/controls.md)
 
-Actual source code, simulator assets and [Pi measurement reports](../../../firmware/results/pi-bringup/README.md) remain in their original locations. Use [current hardware](../../../hardware.md), [software](../../../software.md) and [tasks](../../../TASKS.md) for new work.
+Actual source code, simulator assets and [Pi measurement reports](../../../docs/archive/pi-prototype/results/pi-bringup/README.md) remain in their original locations. Use [current hardware](../../../hardware.md), [software](../../../software.md) and [tasks](../../../TASKS.md) for new work.

@@ -6,7 +6,7 @@
 
 Working direction, 20 October 2026: build our own instrument software, reusing useful components and ideas from existing projects. A source-level audit is recorded in the [reuse map](../../software-reuse.md).
 
-Standalone SuperCollider is now implemented to the extent of a working UGen plugin for the supplied EFM voices: see [firmware/](../../../firmware) and its [build/validation notes](../../../firmware/docs/integration.md). The plugin builds and renders on this Mac; **initial Pi 4 bring-up measurements now pass** (see [results](../../../firmware/results/pi-bringup/README.md)); sustained capacity testing remains open and no sequencer, UI or panel firmware exists. Treat the runtime as prototyped, not approved.
+Standalone SuperCollider is now implemented to the extent of a working UGen plugin for the supplied EFM voices: see [firmware/](../../../firmware) and its [build/validation notes](../../../firmware/docs/integration.md). The plugin builds and renders on this Mac; **initial Pi 4 bring-up measurements now pass** (see [results](../../../docs/archive/pi-prototype/results/pi-bringup/README.md)); sustained capacity testing remains open and no sequencer, UI or panel firmware exists. Treat the runtime as prototyped, not approved.
 
 The [instrument requirements](../../instrument.md) and [signal path](../../signal-path.md) guide what we reuse.
 
@@ -81,7 +81,7 @@ The wrapper lives in [firmware/](../../../firmware) and is described in [firmwar
 
 ### What still requires hardware or unfinished work
 
-- **Initial Pi bring-up passes.** Native/offline correctness, first-hit locks, two 30-second live workloads and a short block-size sweep are recorded in [the Pi report](../../../firmware/results/pi-bringup/README.md). A sustained soak, final audio interface and measured latency remain pending; see [the test plan](../../../firmware/docs/pi-measurement.md).
+- **Initial Pi bring-up passes.** Native/offline correctness, first-hit locks, two 30-second live workloads and a short block-size sweep are recorded in [the Pi report](../../../docs/archive/pi-prototype/results/pi-bringup/README.md). A sustained soak, final audio interface and measured latency remain pending; see [the test plan](../../../firmware/docs/pi-measurement.md).
 - **The plugin loads and renders inside scsynth.** Offline comparisons cover all 11 wrapped voices (99/99 comparisons, max sample error 0, including TRX-SD control changes and retriggers). The full stress graph also runs live on the Mac's audio device (see the live demo note above); the owner subsequently listened and reported that audio sounds fine (21 October 2026).
 - **Nineteen voices remain outside the plugin inventory.** Their `reference/out` dependencies are present locally; the audit reports 30/30 compile with the tables present. Being untracked is not the same as being absent. Integration and source packaging remain to do. TRX-SD is wrapped but, unlike the EFM set/PI-MA/TRX-CH, only builds when `reference/out/trx-b2-sine.h` and `reference/out/trx-sd-data.h` are supplied; that packaging requirement is recorded in [firmware/docs/dependency-audit.md](../../../firmware/docs/dependency-audit.md).
 - **Sequencer limits are explicit.** Per-hit locks are exact, but a ring after a locked hit continues from the locked value until the next hit; tails, lock-only steps and overlapping decay are still provisional ([sequencer notes](../../../firmware/docs/sequencer.md)). No display or panel firmware, banks, persistence, swing or microtiming.
@@ -90,4 +90,4 @@ The wrapper lives in [firmware/](../../../firmware) and is described in [firmwar
 
 Raspberry Pi OS Lite 64-bit is proposed for the instrument, subject to testing the selected DA7212 audio board. Standalone SuperCollider is the first implementation target, conditional on the Pi capacity test, at **44.1 kHz** as specified above. See [hardware integration proposals](docs/hardware/proposals.md#9-os-and-storage-proposal) for OS, audio-service, storage, and shutdown considerations.
 
-Latest hardware evidence: [Pi 4 bring-up, 21 October 2026](../../../firmware/results/pi-bringup/README.md).
+Latest hardware evidence: [Pi 4 bring-up, 21 October 2026](../../../docs/archive/pi-prototype/results/pi-bringup/README.md).

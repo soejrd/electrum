@@ -74,7 +74,7 @@ Owner: Codex · branch: `codex/emulator-core`. Native trigger bases/locks resolv
 
 - Eleven wrapped C machines, native/SC comparison tools, two-track sequencer and per-hit locks remain reusable foundations.
 - Browser panel and shared C SOURCE renderer exist; review outstanding artwork/gesture details and startup fixes with the owner. Preserve uncommitted work.
-- [Initial Pi report](firmware/results/pi-bringup/README.md): reference correctness and short load measurements only. MCU capacity is unmeasured.
+- [Initial Pi report](docs/archive/pi-prototype/results/pi-bringup/README.md): reference correctness and short load measurements only. MCU capacity is unmeasured.
 - Existing simulator builds target native/WASM and Cortex-M33; G0B1 execution still needs proof.
 
 ## Working rules
@@ -86,3 +86,9 @@ Claim one bounded card explicitly, record owner/branch, inspect current changes 
 Independent track lengths/rates, queued patterns/banks, probability/conditions/retriggers, swing/slide/accent, shared FX sequences, machine locks, fill/performance controls, live recording and remaining machine families. Samples follow synthesis; no new cue bus. Split each increment into a bounded card before implementation.
 
 [Previous task briefs and statuses](docs/archive/pi-prototype/TASKS.md) are preserved for behavioral acceptance detail, not current Pi/Pico deployment instructions.
+
+## Framework cleanup Result — 13 November 2026
+
+Owner: Codex, branch `codex/emulator-core`. Extracted portable Instrument runtime from macOS audio adapter without changing render logic. Centralized playable emulator labels/IDs for Python and MONO2K display generation in `firmware/machines.json`. Archived Raspberry Pi measurements/procedure; Physical Modeling voices remain. Terminal trigger integration passes. Remaining framework work: portable gesture controller, typed commands/snapshots, explicit display views, unified generated machine inventory and effects routing. Browser acceptance belongs to owner; no browser used.
+
+Framework continuation: portable Controller now owns gestures and page selection; typed CommandKind and named InstrumentSnapshot replace numeric core contracts/offsets. Instrument internals are private. Display v4 adds explicit view identity and shared parameter-view definitions. Terminal controller, trigger integration, sound parity and native/WASM display checks cover this refactor; no browser testing.

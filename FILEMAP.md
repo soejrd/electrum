@@ -31,8 +31,8 @@
 | --- | --- |
 | `TASKS.md` | Work queue and dependencies |
 | `software.md`, `docs/software-reuse.md` | Runtime direction and reusable code boundaries |
-| `firmware/README.md` | Offline core build, SuperCollider plugin and C voice workflow |
-| `firmware/src/core/`, `firmware/tools/md_core_render.cpp` | Portable sample-event core, EFM-BD adapter and offline WAV host |
+| `firmware/README.md` | Feature placement, portable ownership and build/check workflow |
+| `firmware/src/core/`, `firmware/tools/md_core_render.cpp` | Portable Instrument/Controller, machine adapters and offline WAV host |
 | `firmware/tests/`, `firmware/results/` | Verification procedures and recorded results |
 | `simulator/README.md` | Browser panel and bridge |
 | `simulator/display/README.md` | Shared C display renderer |

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "EFM_BD",
+    "id": 32,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "RAMP",
+      "RDEC",
+      "MOD",
+      "MFRQ",
+      "MDEC",
+      "MFB"
+    ]
+  },
+  {
+    "name": "EFM_SD",
+    "id": 33,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "NOIS",
+      "NDEC",
+      "MOD",
+      "MFRQ",
+      "MDEC",
+      "HPF"
+    ]
+  },
+  {
+    "name": "FM+STAT",
+    "id": 128,
+    "controls": [
+      "1FRQ",
+      "1FIN",
+      "1ENV",
+      "1FB",
+      "2FRQ",
+      "2VOL",
+      "TONE",
+      "TUNE"
+    ]
+  }
+]

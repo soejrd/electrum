@@ -19,7 +19,7 @@ Musical state and timing have one owner on Seed. The panel does not duplicate lo
 - `firmware/src/md_voice_instance.*` and the underlying C voices are host-independent reuse candidates. Eleven machines are currently wrapped; see [inventory](firmware/voices.json) and [table dependency audit](firmware/docs/dependency-audit.md).
 - The shared integer C [SOURCE renderer](simulator/display/README.md) already serves native/WASM builds. Its existing Cortex-M33 object is build evidence for the earlier target, not a G0B1 firmware result.
 - Two-track sequencing, locks and panel gestures exist in SuperCollider/browser code. Port their accepted behavior and fixtures; SuperCollider, JACK/ALSA and Python are not production MCU dependencies.
-- Initial Pi correctness and short load results remain [reference measurements](firmware/results/pi-bringup/README.md). They do not establish Seed capacity.
+- Initial Pi correctness and short load results remain [reference measurements](docs/archive/pi-prototype/results/pi-bringup/README.md). They do not establish Seed capacity.
 
 No production MCU runtime, complete G0B1 firmware, final effects graph, storage implementation or stereo USB audio/MIDI has been validated yet.
 
@@ -89,9 +89,19 @@ Before storage and the full voice graph, budget H750 internal flash and the shar
 
 Keep existing provisional ringing-tail behavior during the first parity port. Save/reload semantics, tail/lock-only behavior, incompatible machine-lock handling and remaining gestures need focused owner decisions before their dependent cards. No new semantics are inferred from the old SC implementation.
 
-## Next step
+## Current framework
 
-The M01 offline slice is implemented on `codex/emulator-core`: sample-timed bounded events, shared trigger data, EFM-BD adapter and WAV output. See [build/check commands and limitations](firmware/README.md#portable-core-m01). Next bounded card is E01, connecting native live audio and the existing panel. No live emulator, MONO2K port or Seed hardware result is claimed by M01.
+The native emulator provides three fixed tracks (EFM-BD, EFM-SD, FM+STAT), SOURCE and TRIGGER editing and parameter locks. `firmware/src/core/instrument.h` owns sequencing, pattern state, commands, snapshots and mixing independently of the operating system. `firmware/tools/md_live.cpp` only adapts this runtime to macOS AudioQueue and the desktop C interface. The runtime currently retains prototype fixed capacities and numeric command/snapshot encoding; these are internal desktop contracts, not a selected UART protocol.
+
+`firmware/machines.json` lists the playable emulator machines and their presentation metadata. MD DSP inventory remains in `firmware/voices.json`; MONO2K provenance stays with its extracted source. The Python adapter loads playable metadata instead of repeating labels and IDs.
+
+`firmware/src/core/controller.h` owns page/track selection, record mode, tap/hold classification, multi-step locks and chords behind button/encoder/release/view operations. The transport supplies monotonic time and bounded session slots; it owns expiry and sequence deduplication. Controller calls belong to one serialized control owner and submit typed commands through the SPSC queue to the audio owner. Instrument snapshots have named track/step fields, atomically published without exposing live state.
+
+Display state v4 has an explicit view ID at byte 40, separate from the loop counter at byte 39. SOURCE and TRIGGER have parameter-view definitions sharing drawing helpers; unknown views render a diagnostic. Legacy v2/v3 display input remains readable. Python projects the portable controller and instrument snapshots into browser JSON; it contains no gesture decisions. The desktop ctypes structures are a local ABI, not the UART wire protocol.
+
+Add a voice through the Machine interface and inventory; add page gestures in Controller and a display view definition/renderer. Effects routing remains future feature work in Instrument following signal-path.md. Fixed three-track assignment remains the current product slice.
+
+Historical Raspberry Pi measurements and procedures live under `docs/archive/pi-prototype/`. SuperCollider remains an executable comparison reference via `simulator/start-sc.sh`; it is not a native runtime dependency. `reference/machines/pi` contains Physical Modeling synthesis and must remain active source material.
 
 ## Earlier research and prototype
 
