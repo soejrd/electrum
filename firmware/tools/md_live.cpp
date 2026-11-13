@@ -20,7 +20,7 @@ int md_live_start(void* p) {
     return AudioQueueStart(l->audio,nullptr);
 }
 int md_live_input(void* p,int kind,int track,int step,int control,int value) {
-    if(kind<0||kind>8||track<0||track>2||step<0||step>15||control<0||control>7||value<0||value>300)return 0;
+    if(kind<0||kind>10||track<0||track>=md::track_count||step<0||step>15||control<0||control>7||value<0||value>65535)return 0;
     if((kind==2||kind==4)&&value>127)return 0;
     if((kind==7||kind==8)&&(control>3||value>1))return 0;
     if(kind==6&&value>1)return 0;

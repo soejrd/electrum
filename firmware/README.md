@@ -31,7 +31,7 @@ New effects belong in portable DSP code and Instrument routing, following signal
 From repository root:
 
 ```sh
-cmake -S firmware -B firmware/build/live -DMD_BUILD_SC_PLUGIN=OFF -DMD_VOICE_SET=PANEL -DCMAKE_BUILD_TYPE=Release
+cmake -S firmware -B firmware/build/live -DMD_BUILD_SC_PLUGIN=OFF -DMD_VOICE_SET=MDKIT -DCMAKE_BUILD_TYPE=Release
 cmake --build firmware/build/live -j 4
 ctest --test-dir firmware/build/live --output-on-failure
 python3 simulator/tests/native_trigger.py
@@ -42,3 +42,19 @@ python3 simulator/tests/native_trigger.py
 The live slice has three fixed tracks, sixteen steps and in-memory edits only. MD ROOT uses playback-rate interpolation, changing envelope duration too; no anti-alias filter yet. Drum gate release preserves one-shot tails. FM+STAT uses a local amp wrapper, not the full MONO2K chain. Seed rate qualification, storage, full effects and machine assignment remain future work.
 
 Historical SuperCollider build/validation: [reference workflow](../docs/archive/pi-prototype/firmware-reference.md). Raspberry Pi measurements: [archive](../docs/archive/pi-prototype/results/pi-bringup/README.md). `reference/machines/pi` means Physical Modeling synthesis, not Raspberry Pi.
+
+## Machine picker
+
+SHIFT + SYNTH opens the selected track's machine picker. UP/DOWN or LEVEL/DATA selects a row, YES/RIGHT enters a folder or assigns a machine, NO/LEFT goes back (at root it cancels). MD offers all 30 local clones (8 EFM, 9 PI, 13 TRX); M2K offers FM+STAT. The MD list scrolls as you navigate. The left waveform is a static illustration, not a live audio visualizer.
+
+Assignment resets voice state, source controls to 64 and source locks; it preserves trigs, trigger controls/locks and mute. All 31 candidate instances per track are preallocated, so assignment does not allocate in the audio callback. Current machine construction/catalog in Instrument and picker rows in Controller/display must be updated together when integrating another voice. Terminal regression: `python3 simulator/tests/native_picker.py`.
+
+The live launcher uses `MD_VOICE_SET=MDKIT`, requiring the existing private headers in `reference/out`. These remain local and are not regenerated or committed. `PANEL` and `EFM_BD` remain minimal offline builds. Full emulator catalog/registry/CMake sources are generated with `python3 firmware/tools/gen_emulator_catalog.py` from the C descriptors; then run `sh simulator/display/build.sh`. `voices.json` remains the older SC subset, not the complete emulator inventory. Preallocating every machine is a desktop strategy; Seed memory allocation still needs qualification.
+
+Inside MD, the picker has family (TRX/EFM/PI) and voice (BD/SD/etc.) columns. LEFT/RIGHT changes focus; UP/DOWN or DATA moves within the focused column. Switching families retains the voice type where available, otherwise selects the first voice. YES enters the voice column or loads the voice; NO returns to the root folders. The underlined heading marks the focused column.
+
+## Mute window
+
+SHIFT+TRIG immediately toggles that track outside the window. SHIFT+TRACK opens/closes MUTE; NO closes it. The window overlays the current view and intercepts editing. TRIG toggles immediately inside it; hold SHIFT and press TRIG to prepare changes, then release SHIFT to apply the entire batch. Squares are active tracks, `-` muted, `+` prepared unmute and `X` prepared mute. Cancel/disconnect discards prepared operations. Sixteen runtime tracks are available; tracks 4–16 begin with empty patterns.
+
+Windows are independent of pages: `Window` in Controller owns modal input, `ControlView` publishes window/pending state, and the C renderer composes the overlay after drawing the base view. Add future windows through this same path. Audio-owned mute batches use one typed command. Terminal regression: `python3 simulator/tests/native_mute.py`.

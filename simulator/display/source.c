@@ -73,10 +73,56 @@ static void sidebar(uint8_t *fb,const uint8_t *s,int machine) {
 struct parameter_view { const char *title; int count; const char *const *labels; };
 static const char *const trigger_labels[]={"ROOT","VEL","LEN","COND"};
 static const struct parameter_view trigger_view={"TRIG",4,trigger_labels};
-int md_source_render(const uint8_t *s,uint8_t *fb) {
+static void picker(uint8_t *fb,const uint8_t *s) {
+    rect(fb,0,0,128,8,1);text(fb,3,1,"MACHINE SEL",0,5);number(fb,119,1,s[2],0);
+    if(s[41]==0){
+        const char *families[]={"TRX","EFM","PI"};
+        unsigned family=s[43]<3?s[43]:0;int focus=s[44]==1;
+        text(fb,3,10,"MD",1,5);text(fb,68,10,"VOICE",1,5);
+        rect(fb,focus?58:1,17,focus?63:49,1,1);
+        rect(fb,53,19,1,35,1);
+        for(int i=0;i<3;i++){
+            int y=23+i*10,selected=i==(int)family;
+            if(selected && !focus)rect(fb,1,y-1,49,8,1);
+            text(fb,5,y,families[i],!(selected && !focus),5);
+            if(selected){for(int k=0;k<3;k++)rect(fb,44+k,y+k,1,5-2*k,!(selected && !focus));}
+        }
+        int count=0;for(unsigned i=0;i<sizeof md_picker_names/sizeof *md_picker_names;i++)if(md_picker_names[i][0]==families[family][0])count++;
+        int cursor=s[42]<count?s[42]:0,first=cursor>=4?cursor-3:0,row=0;
+        for(unsigned i=0;i<sizeof md_picker_names/sizeof *md_picker_names;i++){
+            const char* name=md_picker_names[i];if(name[0]!=families[family][0])continue;
+            int index=row++;if(index<first||index>=first+4)continue;
+            int y=23+(index-first)*8,selected=index==cursor;
+            if(selected && focus)rect(fb,58,y-1,63,8,1);
+            if(selected && !focus)rect(fb,58,y-1,1,7,1);
+            while(*name && *name!='-')name++;if(*name)name++;
+            text(fb,64,y,name,!(selected && focus),5);
+        }
+        if(first>0)text(fb,123,22,"^",1,5);
+        if(first+4<count)text(fb,123,46,"+",1,5);
+        text(fb,3,57,"NO:BACK",1,5);text(fb,67,57,focus?"YES:LOAD":"YES:OPEN",1,5);
+        return;
+    }
+    /* Static engine motif, not an audio meter. */
+    for(int x=5;x<42;x++){int y=26+((x/5)%2?4:-4);rect(fb,x,y,1,3,1);}
+    text(fb,8,48,s[41]==255?"SYN":s[41]==0?"MD":"M2K",1,5);
+    const char *root[]={"MD","M2K"},*m2k[]={"FM+STAT"};
+    int count=s[41]==255?2:s[41]==0?(int)(sizeof md_picker_names/sizeof *md_picker_names):1;
+    const char **names=s[41]==255?root:s[41]==0?md_picker_names:m2k;
+    text(fb,49,10,"< BACK",1,5);
+    int first=s[42]>=4?s[42]-3:0;
+    for(int i=first;i<count && i<first+4;i++){
+        int y=23+(i-first)*10,selected=s[42]==i;
+        if(selected)rect(fb,48,y-1,79,8,1);
+        text(fb,50,y,names[i],!selected,5);
+        if(s[41]==255)text(fb,120,y,">",!selected,5);
+    }
+}
+static int render_view(const uint8_t *s,uint8_t *fb) {
     for(int i=0;i<1024;i++) fb[i]=0;
     if(s[0]!=2 && s[0]!=3 && s[0]!=4) { text(fb,4,25,"STATE VERSION",1,5); return -1; }
     if(!s[1]) { text(fb,4,25,"DISCONNECTED",1,5); return 0; }
+    if(s[0]==4 && s[40]==MD_VIEW_PICKER){picker(fb,s);return 0;}
     int machine=-1; for(int m=0;m<(int)(sizeof machines / sizeof machines[0]);m++) if(machines[m].id==s[3])machine=m;
     if(machine<0) { text(fb,4,25,"UNKNOWN MACHINE",1,5); return -2; }
     sidebar(fb,s,machine);
@@ -110,4 +156,22 @@ int md_source_render(const uint8_t *s,uint8_t *fb) {
         }
     }
     return 0;
+}
+
+/* Overlay composition is independent of the underlying view. */
+int md_source_render(const uint8_t *s,uint8_t *fb){
+    int result=render_view(s,fb);
+    if(result || !s[1] || s[0]!=4 || !s[45])return result;
+    if(s[45]!=1)return -4;
+    rect(fb,9,12,110,41,0);rect(fb,10,13,108,39,1);rect(fb,11,14,106,37,0);
+    text(fb,54,17,"MUTE",1,5);
+    unsigned muted=s[46]|(s[47]<<8),pending=s[48]|(s[49]<<8);
+    for(int i=0;i<16;i++){
+        int x=16+i*6,y=29;unsigned bit=1u<<i;
+        if(pending&bit){if(muted&bit){rect(fb,x,y+2,5,1,1);rect(fb,x+2,y,1,5,1);}else for(int k=0;k<5;k++){pixel(fb,x+k,y+k,1);pixel(fb,x+4-k,y+k,1);}}
+        else if(muted&bit)rect(fb,x,y+2,4,1,1);
+        else {rect(fb,x,y,5,5,1);rect(fb,x+1,y+1,3,3,0);}
+        if(i%4==0)number(fb,x+2,38,i+1,1);
+    }
+    return result;
 }

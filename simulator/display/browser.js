@@ -2,18 +2,18 @@
 const {instance} = await WebAssembly.instantiate(await (await fetch(new URL('./source.wasm', import.meta.url))).arrayBuffer());
 const api = instance.exports;
 export function packState(state) {
-  const bytes = new Uint8Array(41);
+  const bytes = new Uint8Array(50);
   if (!state) { bytes[0]=2; return bytes; }
   bytes.set([state.v, +state.connected, state.track, state.machineId, +state.playing,
     state.selectedValue, state.selectedParameter, state.editStep, +state.locksEnabled, state.lockMask]);
   bytes[10]=state.bpmTenths&255; bytes[11]=state.bpmTenths>>8;
   bytes.set(state.base,12); bytes.set(state.stored,20); bytes.set(state.effective,28);
-  bytes.set(state.levels,36); bytes[39]=state.loopBar; bytes[40]=state.viewId??0;
+  bytes.set(state.levels,36); bytes[39]=state.loopBar; bytes[40]=state.viewId??0; bytes[41]=state.pickerFolder??255; bytes[42]=state.pickerCursor??0; bytes[43]=state.pickerFamily??0; bytes[44]=state.pickerColumn??0; bytes[45]=state.windowId??0; bytes[46]=(state.muteMask??0)&255; bytes[47]=(state.muteMask??0)>>8; bytes[48]=(state.pendingMuteMask??0)&255; bytes[49]=(state.pendingMuteMask??0)>>8;
   return bytes;
 }
 export function renderBytes(bytes) {
-  if (bytes.length!==40 && bytes.length!==41) throw new Error('SOURCE state must be 40 bytes');
-  new Uint8Array(api.memory.buffer,api.md_state_ptr(),41).set(bytes);
+  if (bytes.length!==40 && bytes.length!==41 && bytes.length!==43 && bytes.length!==45 && bytes.length!==50) throw new Error('SOURCE state must be 40 bytes');
+  new Uint8Array(api.memory.buffer,api.md_state_ptr(),50).set(bytes);
   const result=api.md_render();
   if (result<0) throw new Error(`Invalid SOURCE state (${result})`);
   return new Uint8Array(api.memory.buffer,api.md_framebuffer_ptr(),1024).slice();
