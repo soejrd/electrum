@@ -11,7 +11,7 @@
 enum md_dial_kind { MD_DIAL_REGULAR, MD_DIAL_BIPOLAR, MD_DIAL_ATTACK,
     MD_DIAL_DECAY, MD_DIAL_HIGHPASS, MD_DIAL_LOWPASS, MD_DIAL_MODEL,
     MD_DIAL_TONE, MD_DIAL_STRUCTURE, MD_DIAL_POSITION, MD_DIAL_EXCITE,
-    MD_DIAL_RESONANCE, MD_DIAL_DRIVE };
+    MD_DIAL_RESONANCE, MD_DIAL_DRIVE, MD_DIAL_CURVE, MD_DIAL_SWITCH3 };
 static void dial_line(uint8_t *fb,int x,int y,int tx,int ty) {
     int dx=tx>x?tx-x:x-tx, sx=x<tx?1:-1;
     int dy=ty>y?y-ty:ty-y, sy=y<ty?1:-1, error=dx+dy;
@@ -48,7 +48,29 @@ static void draw_base_width(uint8_t *fb,int x,int y,int base,int width) {
 static void draw_dial(uint8_t *fb,int x,int y,enum md_dial_kind kind,int value) {
     if(value<0)value=0;
     if(value>127)value=127;
-    if(kind==MD_DIAL_EXCITE) {
+    if(kind==MD_DIAL_SWITCH3) {
+        /* Exact supplied 24x19 SVG outline; three translated thumb positions. */
+        rect(fb,x+4,y+4,16,1,1);rect(fb,x+4,y+12,16,1,1);
+        rect(fb,x+2,y+6,1,5,1);rect(fb,x+21,y+6,1,5,1);
+        pixel(fb,x+3,y+5,1);pixel(fb,x+20,y+5,1);
+        pixel(fb,x+3,y+11,1);pixel(fb,x+20,y+11,1);
+        int offset=(value<3?value:2)*6;
+        rect(fb,x+4+offset,y+6,4,5,1);
+        rect(fb,x+3+offset,y+7,1,3,1);rect(fb,x+8+offset,y+7,1,3,1);
+    } else if(kind==MD_DIAL_CURVE) {
+        /* Dotted guide without a handle. Blend linear with cubic ease-in/out
+         * for pronounced curvature while retaining fixed endpoints. */
+        for(int j=1;j<18;j+=2)pixel(fb,x+5,y+j,1);
+        int previous=4;
+        int weight=value<64?64-value:value-64;
+        for(int i=0;i<=14;i++){
+            int linear=i*14*14;
+            int curved=value<64?i*i*i:14*14*14-(14-i)*(14-i)*(14-i);
+            int next=4+13*(linear*(64-weight)+curved*weight)/(14*14*14*64);
+            if(i)dial_line(fb,x+5+i,y+previous,x+6+i,y+next);
+            previous=next;
+        }
+    } else if(kind==MD_DIAL_EXCITE) {
         /* Packets enter a resonant body; its charged core grows with EXCITE. */
         static const int8_t body[][2]={{14,3},{19,3},{22,6},{22,12},{19,15},{14,15},{11,12},{11,6},{14,3}};
         for(int i=0;i<8;i++)dial_line(fb,x+body[i][0],y+body[i][1],x+body[i+1][0],y+body[i+1][1]);

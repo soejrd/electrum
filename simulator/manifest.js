@@ -19,3 +19,5 @@ export const leds=[
  {id:'led-record',x:1022,y:131},
  ...Array.from({length:4},(_,i)=>({id:`led-bank-${i+1}`,x:1982+35*i,y:560}))
 ];
+
+export const pageLed = page => ({trigger:'led-page-1',source:'led-page-2',picker:'led-page-2',filter:'led-page-3',resonator:'led-page-3',amp:'led-page-3'})[page];

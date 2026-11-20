@@ -20,7 +20,7 @@ static void rect(uint8_t *fb,int x,int y,int w,int h,int on) {
 static int glyph(char c) {
     if(c>='A'&&c<='Z') return c-'A';
     if(c>='0'&&c<='9') return 26+c-'0';
-    return c=='-'?36:c==':'?37:-1;
+    return c=='-'?36:c==':'?37:c=='/'?38:c=='.'?39:-1;
 }
 static void text(uint8_t *fb,int x,int y,const char *s,int on,int advance) {
     for(int n=0;s[n];n++) { int g=glyph(s[n]); if(g<0) continue;
@@ -92,6 +92,10 @@ static void sidebar(uint8_t *fb,const uint8_t *s,int machine) {
 struct parameter_format { const char *const *choices; unsigned count; };
 struct parameter_view { const char *title; int count; const char *const *labels; const struct parameter_format *formats; };
 static const char *const trigger_labels[]={"ROOT","VEL","LEN","COND"};
+static const char *const amp_labels[]={"ATK","DEC","CURV","TYPE","AMF","AMD","PAN","VOL"};
+static const char *const amp_modes[]={"ONE","GATE","LOOP"};
+static const struct parameter_format amp_formats[]={{0,0},{0,0},{0,0},{amp_modes,3},{0,0},{0,0},{0,0},{0,0}};
+static const struct parameter_view amp_view={"AMP",8,amp_labels,amp_formats};
 static const char *const filter_labels[]={"ATK","DEC","DLY","DRV","BASE","WDTH","RES","ENV"};
 static const char *const resonator_labels[]={"TUNE","MIX","EXCT","DEC","TYPE","TONE","STRC","POS"};
 static const char *const resonator_types[]={"OFF","STRNG","PIPE","CHORD","MODAL"};
@@ -152,9 +156,9 @@ static int render_view(const uint8_t *s,uint8_t *fb) {
     if(machine<0) { text(fb,4,25,"UNKNOWN MACHINE",1,5); return -2; }
     sidebar(fb,s,machine);
     int view=s[0]>=4?s[40]:(s[0]==3 && s[39]==1?MD_VIEW_TRIGGER:MD_VIEW_SOURCE);
-    if(view!=MD_VIEW_SOURCE && view!=MD_VIEW_TRIGGER && view!=MD_VIEW_FILTER && view!=MD_VIEW_RESONATOR){text(fb,4,25,"UNKNOWN VIEW",1,5);return -3;}
+    if(view!=MD_VIEW_SOURCE && view!=MD_VIEW_TRIGGER && view!=MD_VIEW_FILTER && view!=MD_VIEW_RESONATOR && view!=MD_VIEW_AMP){text(fb,4,25,"UNKNOWN VIEW",1,5);return -3;}
     struct parameter_view source_view={"SOURCE",8,machines[machine].labels,0};
-    const struct parameter_view *layout=view==MD_VIEW_TRIGGER?&trigger_view:view==MD_VIEW_FILTER?&filter_view:view==MD_VIEW_RESONATOR?&resonator_view:&source_view;
+    const struct parameter_view *layout=view==MD_VIEW_AMP?&amp_view:view==MD_VIEW_TRIGGER?&trigger_view:view==MD_VIEW_FILTER?&filter_view:view==MD_VIEW_RESONATOR?&resonator_view:&source_view;
     text(fb,26,1,layout->title,1,5);
     if(s[7]!=255) {
         int title_len=0;while(layout->title[title_len])title_len++;
@@ -172,7 +176,10 @@ static int render_view(const uint8_t *s,uint8_t *fb) {
         int cx=38+(i%4)*26,cy=i<4?20:48;
         unsigned value=s[6]==i?s[5]:s[28+i]; if(value>127)value=127;
         int dial=(int)value;
-        if(view==MD_VIEW_FILTER) {
+        if(view==MD_VIEW_AMP) {
+            static const enum md_dial_kind kinds[]={MD_DIAL_ATTACK,MD_DIAL_DECAY,MD_DIAL_CURVE,MD_DIAL_SWITCH3,MD_DIAL_REGULAR,MD_DIAL_REGULAR,MD_DIAL_BIPOLAR,MD_DIAL_REGULAR};
+            draw_dial(fb,cx-12,cy-9,kinds[i],(int)value);
+        } else if(view==MD_VIEW_FILTER) {
             static const enum md_dial_kind kinds[]={MD_DIAL_ATTACK,MD_DIAL_DECAY,
                 MD_DIAL_REGULAR,MD_DIAL_DRIVE,MD_DIAL_REGULAR,MD_DIAL_REGULAR,
                 MD_DIAL_RESONANCE,MD_DIAL_BIPOLAR};
@@ -199,6 +206,11 @@ static int render_view(const uint8_t *s,uint8_t *fb) {
         if(format && format->choices && format->count){
             parameter_text(fb,cx,y,format->choices[value<format->count?value:0],!selected);
         }
+        else if(selected && view==MD_VIEW_AMP && i==4){
+            unsigned division=s[52]|((unsigned)s[53]<<8);
+            if(division){char label[7];int n=0;char digits[4];do{digits[n++]=(char)('0'+division%10);division/=10;}while(division&&n<4);label[0]='1';label[1]='/';for(int j=0;j<n;++j)label[2+j]=digits[n-1-j];label[2+n]=0;parameter_text(fb,cx,y,label,!selected);}
+            else {unsigned hz=s[50]|((unsigned)s[51]<<8);if(hz<10){char label[]={(char)('0'+hz),'.',(char)('0'+s[41]%10),'H','Z',0};parameter_text(fb,cx,y,label,!selected);}else frequency(fb,cx,y,hz,!selected);}
+        }
         else if(selected && view==MD_VIEW_FILTER && (i==4||i==5) && s[0]>=5){
             int offset=50+(i-4)*2;unsigned hz=s[offset]|((unsigned)s[offset+1]<<8);
             if(hz)frequency(fb,cx,y,hz,0);else parameter_text(fb,cx,y,"--",0);
@@ -212,7 +224,7 @@ static int render_view(const uint8_t *s,uint8_t *fb) {
         else parameter_text(fb,cx,y,label,1);
         if(s[8] && (s[9]&(1u<<i))) {
             // Active lock: invert the knob tile, matching the supplied reference.
-            int styled=view==MD_VIEW_FILTER || view==MD_VIEW_RESONATOR;
+            int styled=view==MD_VIEW_FILTER || view==MD_VIEW_RESONATOR || view==MD_VIEW_AMP;
             int left=styled?cx-12:cx-10;
             int width=styled?MD_DIAL_WIDTH:21;
             for(int yy=cy-9;yy<=cy+9;yy++) for(int xx=left;xx<left+width;xx++)

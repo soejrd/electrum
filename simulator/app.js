@@ -1,6 +1,6 @@
 import {renderDisplay} from './display/browser.js';
 import {connectPanel} from './connection.js';
-import {controls,leds,geometry} from './manifest.js';
+import {controls,leds,geometry,pageLed} from './manifest.js';
 const $=s=>document.querySelector(s),panel=$('#panel');
 const held=new Map(),events=[];let seq=0,cancelling=false;
 const elements=new Map();
@@ -40,8 +40,8 @@ function render(snapshot){
  if(state.recording)track.steps.forEach((step,i)=>{let color=step.trig?'#69e4ac':'#202422';if(Object.keys(step.locks).length&&step.trig)color=state.lockEnabled?'#eebc61':'#8b8070';if(state.playhead===i)color='#f9ffff';led(`led-step-${i+1}`,color);});
  else state.trackHits.forEach((hit,i)=>led(`led-step-${i+1}`,hit?'#f9ffff':'#202422'));
  led('led-record',state.recording?'#ff3f3f':'#202422');
- led(state.page==='trigger'?'led-page-1':state.page==='filter'||state.page==='resonator'?'led-page-3':'led-page-2','#69e4ac');led(`led-bank-${state.selectedTrack+1}`,'#69e4ac');
- $('#source-state').textContent=`Track ${state.viewTrack+1} · ${track.machine} · ${state.recording?'RECORD / STEPS':'DEFAULT / TRACKS'} · ${state.transport} · ${state.tempo} BPM · ${state.lockEnabled?'locks enabled':'LOCK BYPASS (stored locks kept)'} · ${({trigger:'TRIGGER · LEN in 1/16 step units',filter:'FILTER · BASE/WIDTH',resonator:'RESONATOR',picker:'MACHINE SELECTION'})[state.page]??'SYNTH'} · ${edit===null?'base editing':`editing step ${edit+1}`}`;
+ led(pageLed(state.page),'#69e4ac');led(`led-bank-${state.selectedTrack+1}`,'#69e4ac');
+ $('#source-state').textContent=`Track ${state.viewTrack+1} · ${track.machine} · ${state.recording?'RECORD / STEPS':'DEFAULT / TRACKS'} · ${state.transport} · ${state.tempo} BPM · ${state.lockEnabled?'locks enabled':'LOCK BYPASS (stored locks kept)'} · ${({trigger:'TRIGGER · LEN in 1/16 step units',filter:'FILTER · BASE/WIDTH',amp:'AMP',resonator:'RESONATOR',picker:'MACHINE SELECTION'})[state.page]??'SYNTH'} · ${edit===null?'base editing':`editing step ${edit+1}`}`;
  const body=$('#parameters');body.replaceChildren();
  track.controls.forEach((name,i)=>{const row=document.createElement('tr');const stored=edit===null?null:track.steps[edit].locks[String(i)];
   // The effective column is supplied by the application; no browser lock resolver.

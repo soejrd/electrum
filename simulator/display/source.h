@@ -6,7 +6,7 @@
 #define MD_DISPLAY_HEIGHT 64
 #define MD_DISPLAY_BYTES 1024
 #define MD_DISPLAY_STATE_BYTES 54
-enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD_VIEW_FILTER=3, MD_VIEW_RESONATOR=4 };
+enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD_VIEW_FILTER=3, MD_VIEW_RESONATOR=4, MD_VIEW_AMP=5 };
 /* Byte ABI, deliberately independent of struct padding/endian on each target.
  0 version=5 (legacy 2/3/4 accepted); 1 connected; 2 track(1..99); 3 machine ID; 4 playing;
  5 transient edited value(0..127); 6 selected parameter(0..7,255 none);
@@ -19,6 +19,8 @@ enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD
  50..51 nominal lower filter cutoff Hz; 52..53 nominal upper cutoff Hz,
  little-endian uint16, 0 unavailable, 65535 bypass/OPEN (v5 only). Supplied by
  the application: absolute 20..14700 Hz before envelope/resonance compensation.
+ AMP reuses 50..51 for AMF Hz, 52..53 for division denominator (0 = Hz),
+ byte 41 for fractional Hz tenths below 10 Hz; AMF dial is frequency-projected.
  */
 int md_source_render(const uint8_t state[MD_DISPLAY_STATE_BYTES], uint8_t out[MD_DISPLAY_BYTES]);
 /* Wrappers allow a browser adapter to copy state into WASM without libc. */

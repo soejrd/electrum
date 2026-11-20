@@ -2,8 +2,8 @@
 #pragma once
 #include "instrument.h"
 namespace md {
-enum class View { Source=0, Trigger=1, Picker=2, Filter=3, Resonator=4 };
-enum class Button { Play, Stop, Record, Track, Shift, Source, Trigger, Step0, Yes=23, No, Up, Down, Left, Right, Setting, Filter };
+enum class View { Source=0, Trigger=1, Picker=2, Filter=3, Resonator=4, Amp=5 };
+enum class Button { Play, Stop, Record, Track, Shift, Source, Trigger, Step0, Yes=23, No, Up, Down, Left, Right, Setting, Filter, Amp };
 enum class Window { None, Mute, Storage, Notice };
 struct StorageRequest { StorageAction action=StorageAction::None; int track=0; };
 struct ControlView { int recording, selected, view, edit_step, page, changed, folder, cursor, family, column, window, pending; };
@@ -11,7 +11,7 @@ struct ControlView { int recording, selected, view, edit_step, page, changed, fo
 // Session lifecycle/sequence deduplication belongs to transport; musical gestures live here.
 class Controller {
     struct Hold { bool down=false, edited=false, selection=false; int track=0; double time=0; unsigned order=0; };
-    std::array<std::array<Hold,31>,16> holds_{};
+    std::array<std::array<Hold,32>,16> holds_{};
     struct EncoderGesture { EncoderDivider divider; int control=-1,track=-1,page=-1; unsigned steps=0; };
     std::array<EncoderGesture,16> encoder_gestures_{};
     Instrument& instrument_;
@@ -74,7 +74,7 @@ public:
     void storage_notice(int session,int code){close_window();window_=Window::Notice;window_owner_=session;notice_=code;}
     void release(int session){ if(session>=0 && session<16){holds_[session]={};pending_[session]=0;encoder_gestures_[session]={};if(window_owner_==session)close_window();} }
     bool button(int session,Button button,bool down,double now) {
-        int id=int(button);if(session<0||session>=16||id<0||id>=31)return false;
+        int id=int(button);if(session<0||session>=16||id<0||id>=32)return false;
         auto& holds=holds_[session];auto& h=holds[id];
         if(down) {
             if(h.down)return true;
@@ -121,10 +121,12 @@ public:
                     if(holds[int(Button::Track)].down)for(int t=0;t<16;++t)if(holds[7+t].down)return request_storage(StorageAction::ReloadPreset);
                     if(holds[int(Button::Source)].down)return request_storage(StorageAction::ReloadSource);
                     if(holds[int(Button::Trigger)].down)return request_storage(StorageAction::ReloadTrigger);
-                    if(holds[int(Button::Filter)].down){page_=filter_origin_[session];return request_storage(page_==View::Resonator?StorageAction::ReloadResonator:StorageAction::ReloadFilter);}
+                    if(holds[int(Button::Amp)].down)return request_storage(StorageAction::ReloadAmp);
+                    if(holds[int(Button::Filter)].down){page_=filter_origin_[session];if(page_==View::Amp)return request_storage(StorageAction::ReloadAmp);return request_storage(page_==View::Resonator?StorageAction::ReloadResonator:StorageAction::ReloadFilter);}
                 }
             }
-            if(button==Button::Filter){filter_origin_[session]=page_==View::Resonator?View::Resonator:View::Filter;page_=page_==View::Filter?View::Resonator:View::Filter;changed_=255;encoder_gestures_={};}
+            if(button==Button::Amp){page_=View::Amp;changed_=255;encoder_gestures_={};}
+            if(button==Button::Filter){filter_origin_[session]=page_;page_=holds[int(Button::Shift)].down?View::Amp:page_==View::Filter?View::Resonator:View::Filter;changed_=255;encoder_gestures_={};}
             if(button==Button::Source||button==Button::Trigger){page_=button==Button::Source?View::Source:View::Trigger;changed_=255;encoder_gestures_={};}
             if(button==Button::Record){recording_=!recording_;encoder_gestures_={};for(auto& session_holds:holds_)for(int i=7;i<23;++i)session_holds[i]={};}
             if(id>=7 && id<23) {
@@ -153,9 +155,9 @@ public:
         int value=delta>0?1:0;
         if(control==8)return instrument_.input({CommandKind::Tempo,0,0,0,value});
         if(page_==View::Trigger && control>=4)return true;
-        bool fx=page_==View::Filter||page_==View::Resonator;
-        int encoded=page_==View::Filter?filter_controls[control]:fx?resonator_controls[control]+8:control;
-        auto& holds=holds_[session];bool edited=false;
+        bool fx=page_==View::Filter||page_==View::Resonator||page_==View::Amp;
+        int encoded=page_==View::Amp?amp_controls[control]+16:page_==View::Filter?filter_controls[control]:fx?resonator_controls[control]+8:control;
+        auto& holds=holds_[session];if(page_==View::Amp&&control==4&&holds[int(Button::Shift)].down)value+=2;bool edited=false;
         unsigned steps=0;
         if(recording_&&!holds[int(Button::Track)].down)for(int s=0;s<step_count;++s)
             if(holds[7+s].down&&!holds[7+s].selection){steps|=1u<<s;holds[7+s].edited=true;}

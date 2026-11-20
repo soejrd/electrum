@@ -28,7 +28,7 @@ Digitone II model, checked against the local [OS 1.12 manual](../reference/Digit
 
 ### Pattern data contract
 
-Use a complete-pattern JSON document with an explicit integer `schema_version` (current version 4; versions 1–3 migrate to the current filter/resonator controls), pattern name, kit and sequence sections. Kit stores sixteen independently owned machine assignments and source/sound bases; sequence stores per-track trigs, source/trigger lock presence and values, TRIGGER bases and pattern timing settings. Identify machines by stable namespaced keys, never picker positions or runtime pointers. Add implemented mixer/FX and sequencing settings to their owning sections; revisit the save/reload split when those features are complete.
+Use a complete-pattern JSON document with an explicit integer `schema_version` (current version 7; schemas 5/6 migrate AMF encoding, versions 1–4 introduce AMP defaults, and versions 1–3 migrate to the current filter/resonator controls), pattern name, kit and sequence sections. Kit stores sixteen independently owned machine assignments and source/sound bases; sequence stores per-track trigs, source/trigger lock presence and values, TRIGGER bases and pattern timing settings. Identify machines by stable namespaced keys, never picker positions or runtime pointers. Add implemented mixer/FX and sequencing settings to their owning sections; revisit the save/reload split when those features are complete.
 
 Exclude transport position, sounding voices/DSP buffers, held buttons, selected page/track, dialogs, clipboards, temporary snapshots and project-wide mutes from the saved pattern. Keep working state, per-pattern temporary snapshots and permanent saves separate. The portable codec and desktop single-pattern storage implement this contract for current controls. Unsupported/corrupt data must fail without partially replacing the active pattern. Revisit coverage and kit/sequence boundaries as remaining parameters are implemented; full project/bank/preset management and Seed flash storage remain pending.
 
@@ -44,7 +44,7 @@ Exclude transport position, sounding voices/DSP buffers, held buttons, selected 
 
 ## Panel behavior
 
-Use AMP as the page name replacing the former DRIVE page. AMP and FX parameter layouts remain to be defined; page naming does not remove the track-drive DSP stage.
+Use AMP as the page name replacing the former DRIVE page. The [AMP page design](../docs/firmware/signal/amp.md) owns its agreed layout and open behavior, including bipolar AM. FX layout remains to be defined; page naming does not remove the track-drive DSP stage.
 
 RECORD toggles step editing independently of transport and lock bypass; its LED follows record state. Default trig buttons select tracks and show track hits. In RECORD they edit steps on the selected track. Leaving RECORD cancels pending step gestures.
 

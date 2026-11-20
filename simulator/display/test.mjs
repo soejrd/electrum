@@ -7,12 +7,17 @@ const here=path.dirname(fileURLToPath(import.meta.url));
 const fixtures=JSON.parse(fs.readFileSync(path.join(here,'fixtures.json')));
 function pack(s){const b=new Uint8Array(54);b.set([s.v,+s.connected,s.track,s.machineId,+s.playing,s.selectedValue,s.selectedParameter,s.editStep,+s.locksEnabled,s.lockMask]);b[10]=s.bpmTenths&255;b[11]=s.bpmTenths>>8;b.set(s.base,12);b.set(s.stored,20);b.set(s.effective,28);b.set(s.levels,36);b[39]=s.loopBar;b[40]=s.viewId??0;b[41]=s.pickerFolder??255;b[42]=s.pickerCursor??0;b[43]=s.pickerFamily??0;b[44]=s.pickerColumn??0;b[45]=s.windowId??0;b[46]=(s.muteMask??0)&255;b[47]=(s.muteMask??0)>>8;b[48]=(s.pendingMuteMask??0)&255;b[49]=(s.pendingMuteMask??0)>>8;for(let i=0;i<2;i++){const hz=s.filterHz?.[i]??0;b[50+i*2]=hz&255;b[51+i*2]=hz>>8;}return b;}
 const states=fixtures.map(f=>pack(f.state));
-for(const viewId of [0,1,2,3,4,99])states.push(pack({...fixtures[0].state,v:4,viewId}));
-for(const viewId of [0,1,2,3,4])states.push(pack({...fixtures[0].state,v:4,viewId,windowId:1,muteMask:2,pendingMuteMask:3}));
-for(const viewId of [0,1,2,3,4]){
+for(const viewId of [0,1,2,3,4,5,99])states.push(pack({...fixtures[0].state,v:4,viewId}));
+for(const viewId of [0,1,2,3,4,5])states.push(pack({...fixtures[0].state,v:4,viewId,windowId:1,muteMask:2,pendingMuteMask:3}));
+for(const viewId of [0,1,2,3,4,5]){
  for(let row=0;row<6;row++)for(const confirm of [0,8])states.push(pack({...fixtures[0].state,v:4,viewId,windowId:2,pendingMuteMask:row+confirm}));
  for(let code=1;code<=4;code++)states.push(pack({...fixtures[0].state,v:4,viewId,windowId:3,pendingMuteMask:code}));
 }
+for(let value=0;value<128;value++)for(const lockMask of [0,255])states.push(pack({...fixtures[0].state,v:5,viewId:5,selectedParameter:4,selectedValue:value,effective:Array(8).fill(value),lockMask,filterHz:[16000,0]}));
+const ampStyleStart=states.length;
+for(let value=0;value<128;value++)for(const lockMask of [0,255])states.push(pack({...fixtures[0].state,v:5,viewId:5,selectedParameter:255,locksEnabled:true,lockMask,effective:[value,value,value,value%3,64,64,64,127],filterHz:[200,0]}));
+const amfLabelStart=states.length;
+for(const selectedParameter of [255,4])for(const denominator of [0,16])states.push(pack({...fixtures[0].state,v:5,viewId:5,selectedParameter,selectedValue:64,effective:[0,100,64,0,64,0,64,127],filterHz:[20,denominator]}));
 const pickerStart=states.length;
 for(const pickerColumn of [0,1,2])states.push(pack({...fixtures[0].state,v:4,viewId:2,pickerFolder:0,pickerFamily:1,pickerCursor:0,pickerColumn}));
 // Sweep the complete FILTER value domain, including bipolar neutral and locks.
@@ -75,8 +80,24 @@ for(let col=0;col<3;col++){
 }
 assert.equal(pixel(frame(pickerStart+2),29,20),1);
 assert.equal(pixel(frame(pickerStart+2),59,30),1);
+const amfCaption=f=>Array.from({length:24*5},(_,n)=>pixel(f,26+n%24,59+Math.floor(n/24)));
+assert.deepEqual(amfCaption(frame(amfLabelStart)),amfCaption(frame(amfLabelStart+1)),'idle AMF label ignores Hz/division setting');
+assert.notDeepEqual(amfCaption(frame(amfLabelStart)),amfCaption(frame(amfLabelStart+2)),'edited AMF shows Hz');
+// 1/16: four glyphs at advance 5, start x=29. Slash is glyph two.
+for(const [row,bits] of [1,2,2,4,8].entries())for(let col=0;col<4;col++)
+ assert.equal(pixel(frame(amfLabelStart+3),34+col,59+row),1-((bits>>(3-col))&1),'division slash is rendered in the inverted readout');
 const tile=(x,y)=>x>=26 && x<128 && (x-26)%26<24 &&
  ((y>=11 && y<30)||(y>=39 && y<58));
+for(let value=0;value<128;value++){
+ const plain=frame(ampStyleStart+value*2),locked=frame(ampStyleStart+value*2+1);
+ for(let y=0;y<64;y++)for(let x=0;x<128;x++){
+  assert.equal(pixel(plain,x,y)^pixel(locked,x,y),+tile(x,y),'AMP lock inversion stays in tiles');
+  if(!tile(x,y)&&y<30)assert.equal(pixel(plain,x,y),pixel(frame(ampStyleStart),x,y),'AMP dial animation stays in tiles');
+ }
+ const thumb=104+4+(value%3)*6;
+ assert.equal(pixel(plain,thumb,17),1,'TYPE thumb follows the supplied switch');
+ assert.equal(pixel(plain,108,15),1,'supplied switch top rail');
+}
 for(let value=0;value<128;value++){
  const plain=frame(filterStart+value*2),locked=frame(filterStart+value*2+1);
  for(let y=0;y<64;y++)for(let x=0;x<128;x++){

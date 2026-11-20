@@ -9,7 +9,7 @@
 3. Add a view definition/renderer in `source.c`. SOURCE/TRIGGER share parameter-grid helpers; settings/list screens should get their own layout using common drawing helpers.
 4. Extend `test.mjs` with representative/invalid states, rebuild WASM and run native/WASM parity checks. Let the owner check legibility in the browser.
 
-State v5 is 54 bytes, documented in `source.h`: byte 39 is loop count, byte 40 is view ID (0 SOURCE, 1 TRIGGER, 2 PICKER, 3 FILTER, 4 RESONATOR), bytes 41–42 are picker folder (255 root) and voice cursor; bytes 43–44 are MD family and focused column. Unknown versions/views produce diagnostics. Bytes 50–53 hold application-supplied lower/upper nominal cutoff Hz (little-endian uint16). Legacy v2 SOURCE, v3 page-in-byte-39 and v4 50-byte inputs remain readable. This local display contract is not a selected UART protocol.
+State v5 is 54 bytes, documented in `source.h`: byte 39 is loop count, byte 40 is view ID (0 SOURCE, 1 TRIGGER, 2 PICKER, 3 FILTER, 4 RESONATOR, 5 AMP), bytes 41–42 are picker folder (255 root) and voice cursor; bytes 43–44 are MD family and focused column. Unknown versions/views produce diagnostics. Bytes 50–53 hold application-supplied lower/upper nominal cutoff Hz (little-endian uint16). Legacy v2 SOURCE, v3 page-in-byte-39 and v4 50-byte inputs remain readable. This local display contract is not a selected UART protocol.
 
 `browser.js` packs state and paints framebuffer bytes; it contains no layout rules. `generate_metadata.py` generates `metadata.h` from `firmware/machines.json`. Do not hand-edit generated metadata. `font.h` is local bitmap data. Frame byte `(y>>3)*128+x`, bit `y&7`; 1024 bytes total.
 
@@ -41,3 +41,7 @@ Build requires LLVM WASM/ARM backends and wasm-ld (paths overridable in build.sh
 Window composition follows base-view rendering. Bytes 45–49 are window ID (0 none, 1 MUTE), muted mask and prepared toggle mask (two little-endian uint16s). Windows do not replace view IDs.
 
 Storage uses window IDs 2 (six-row save/reload menu) and 3 (status notice). Bytes 48–49 are window-specific: menu row 0–5 plus confirmation bit 3, or notice code 1 saved / 2 reloaded / 3 missing baseline / 4 error. See `source.h`; these overlays share the first 50 bytes of the ABI.
+
+AMP uses the shared parameter grid with persistent ONE/GATE/LOOP names. AMF returns to its label after the standard edit timeout. Its edited readout uses the tempo division tag or application-supplied Hz in bytes 50–51. AMP uses bytes 52–53 for the selected division denominator (zero for Hz), and byte 41 for the fractional Hz digit below 10 Hz. Its dial value is a frequency projection, independent of storage tags.
+
+AMP top row is ATK / DEC / CURV / TYPE. ATK/DEC share FILTER templates; CURV uses a bending envelope segment, and TYPE uses the supplied three-position SVG geometry with ONE/GATE/LOOP positions.

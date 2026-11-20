@@ -20,7 +20,7 @@ int md_live_start(void* p) {
     return AudioQueueStart(l->audio,nullptr);
 }
 int md_live_input(void* p,int kind,int track,int step,int control,int value) {
-    if(kind<0||kind>13||kind==11||track<0||track>=md::track_count||step<0||step>15||control<0||control>((kind==12||kind==13)?15:7)||value<0||value>65535)return 0;
+    if(kind<0||kind>13||kind==11||track<0||track>=md::track_count||step<0||step>15||control<0||control>((kind==12||kind==13)?23:7)||value<0||value>65535)return 0;
     if((kind==2||kind==4)&&value>127)return 0;
     if((kind==7||kind==8)&&(control>3||value>1))return 0;
     if(kind==6&&value>1)return 0;
@@ -42,7 +42,7 @@ int md_live_storage_saved(void* p,const char* json){auto* l=static_cast<Live*>(p
 int md_live_pattern_valid(const char* json){md::Pattern p;std::string error;return json&&md::decode_pattern(json,p,error);}
 int md_live_pattern_begin(void* p,const char* json,int part,int track){
     auto* l=static_cast<Live*>(p);md::Pattern pattern;
-    if(part<0||part>7)return 0;
+    if(part<0||part>8)return 0;
     if(json&&!md::decode_pattern(json,pattern,l->pattern_error))return 0;
     return l->begin_pattern(json?&pattern:nullptr,static_cast<md::PatternPart>(part),track);
 }

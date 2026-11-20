@@ -10,7 +10,7 @@ The carrier uses a header-mounted **Daisy Seed Rev5** for audio/sequencing and *
 
 ## Firmware
 
-The macOS emulator runs sixteen tracks with 30 MD drum and twelve M2K synth machines at 44.1 kHz, with SOURCE/TRIGGER and two FILTER pages, locks, machine selection and mute. Run `simulator/start.sh`; the active pattern supports desktop save/reload and working-state recovery. Seed and G0B1 execution remain unvalidated.
+The macOS emulator runs sixteen tracks with 30 MD drum and twelve M2K synth machines at 44.1 kHz, with SOURCE/TRIGGER two FILTER pages and AMP, locks, machine selection and mute. Run `simulator/start.sh`; the active pattern supports desktop save/reload and working-state recovery. Seed and G0B1 execution remain unvalidated.
 
 - [Firmware development](firmware/README.md): architecture, build and checks
 - [Emulator controls](simulator/README.md)

@@ -1,6 +1,6 @@
 # Firmware
 
-Start the macOS emulator with `simulator/start.sh`; see [controls](../simulator/README.md). The portable runtime runs at 44.1 kHz with sixteen tracks, sixteen steps, 30 MD drum machines and twelve M2K synth machines. SOURCE/TRIGGER and both FILTER pages, per-hit locks, machine assignment and muting work. The active pattern now has desktop save/reload and working-state recovery.
+Start the macOS emulator with `simulator/start.sh`; see [controls](../simulator/README.md). The portable runtime runs at 44.1 kHz with sixteen tracks, sixteen steps, 30 MD drum machines and twelve M2K synth machines. SOURCE/TRIGGER and both FILTER pages plus AMP, per-hit locks, machine assignment and muting work. The active pattern now has desktop save/reload and working-state recovery.
 
 Daisy Seed Rev5/STM32H750 runs the instrument; STM32G0B1RCT6 handles the panel. Neither target has been validated on hardware. Intended behavior and routing live in [requirements.md](requirements.md); remaining work lives in [TASKS.md](../TASKS.md).
 
@@ -37,6 +37,7 @@ python3 simulator/tests/native_mute.py
 python3 simulator/tests/native_reconnect.py
 python3 simulator/tests/native_storage.py
 python3 simulator/tests/native_filter.py
+python3 simulator/tests/native_amp.py
 ```
 
 `MDKIT` requires private headers already present in `reference/out`; do not fabricate, regenerate or commit replacements. `PANEL` (EFM-BD/SD) and `EFM_BD` provide builds without private tables or SuperCollider. Default `ALL` is the older SC subset. The generated [dependency audit](docs/dependency-audit.md) lists table requirements.
@@ -59,7 +60,7 @@ Pages and modal windows belong in Controller and the shared display renderer. De
 
 ## Pattern storage
 
-Schema 4 stores sixteen tracks × sixteen steps, stable `md:`/`m2k:` machine keys, eight source bases/locks, four trigger bases/locks, eight filter and eight resonator bases/locks, tempo and an ASCII pattern name (up to 32 characters). Absent locks are JSON `null`. Unknown versions/machines/fields, wrong dimensions, duplicate keys, invalid types/ranges and oversized files are rejected before live state changes. Schema 1 introduces default filter/resonator values. Schemas 2/3 merge HP/LP resonance by maximum, keep B-ENV as ENV, initialize DELAY/DRIVE to zero and EXCITE to unity (64), and discard obsolete control locks after validation. Filter integers use the absolute base/width mapping. Future field changes require a deliberate schema update.
+Schema 7 stores sixteen tracks × sixteen steps, stable `md:`/`m2k:` machine keys, eight source bases/locks, four trigger bases/locks, eight filter, eight resonator and eight AMP bases/locks, tempo and an ASCII pattern name (up to 32 characters). Absent locks are JSON `null`. Unknown versions/machines/fields, wrong dimensions, duplicate keys, invalid types/ranges and oversized files are rejected before live state changes. Schemas 1–4 introduce default AMP values; schemas 5/6 migrate the earlier AMF encoding to the half-note–3 kHz range. Schema 1 introduces default filter/resonator values. Schemas 2/3 merge HP/LP resonance by maximum, keep B-ENV as ENV, initialize DELAY/DRIVE to zero and EXCITE to unity (64), and discard obsolete control locks after validation. Filter integers use the absolute base/width mapping. Future field changes require a deliberate schema update.
 
 The portable core owns captures, atomic replacement and temporary/permanent restore points. One bounded transfer slot is ordered with normal commands; JSON parsing and file work stay on the control owner. Reload preserves play/stop state, transport phase and current global mutes. Kit reload changes machine/source/filter/resonator settings; sequence reload changes tempo, trigs and locks; page/preset reload changes only its selected track data.
 
