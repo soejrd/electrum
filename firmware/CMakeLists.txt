@@ -17,37 +17,15 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
 endif()
 
-# ---------------------------------------------------------------------------
-# SuperCollider headers.
-#
-# Point SC_SOURCE_DIR at a SuperCollider checkout (firmware/vendor/supercollider
-# by default) or set SC_INCLUDE_DIR to a directory containing plugin_interface/.
-# ---------------------------------------------------------------------------
+option(MD_BUILD_SC_PLUGIN "Build the SuperCollider reference plugin" ON)
+set(MD_VOICE_SET "ALL" CACHE STRING "Voice set: ALL, PANEL (BD/SD), or EFM_BD (no private tables)")
+set_property(CACHE MD_VOICE_SET PROPERTY STRINGS ALL PANEL EFM_BD MDKIT)
 set(MD_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/..")
-set(SC_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/vendor/supercollider" CACHE PATH
-    "SuperCollider source tree (for plugin_interface headers)")
-
-if(NOT SC_INCLUDE_DIR)
-    if(EXISTS "${SC_SOURCE_DIR}/include/plugin_interface/SC_PlugIn.h")
-        if(EXISTS "${SC_SOURCE_DIR}/common/SC_AllocPool.h")
-            # Building from a source checkout: the plugin ABI headers need the
-            # common/ include root as well.
-            set(SC_INCLUDE_DIR "${SC_SOURCE_DIR}/include/plugin_interface"
-                               "${SC_SOURCE_DIR}/include/common"
-                               "${SC_SOURCE_DIR}/include"
-                               "${SC_SOURCE_DIR}/common")
-        else()
-            set(SC_INCLUDE_DIR "${SC_SOURCE_DIR}/include")
-        endif()
-    endif()
+if(NOT MD_VOICE_SET STREQUAL "ALL" AND NOT MD_VOICE_SET STREQUAL "EFM_BD" AND NOT MD_VOICE_SET STREQUAL "PANEL" AND NOT MD_VOICE_SET STREQUAL "MDKIT")
+    message(FATAL_ERROR "MD_VOICE_SET must be ALL, PANEL or EFM_BD")
 endif()
-
-if(NOT SC_INCLUDE_DIR)
-    message(FATAL_ERROR
-        "SuperCollider headers not found.\n"
-        "  Set SC_SOURCE_DIR to a SuperCollider checkout, or SC_INCLUDE_DIR to a\n"
-        "  directory containing plugin_interface/SC_PlugIn.h.\n"
-        "  See firmware/README.md for the vendor/supercollider setup.")
+if(MD_BUILD_SC_PLUGIN AND NOT MD_VOICE_SET STREQUAL "ALL")
+    message(FATAL_ERROR "The generated SC classes require ALL voices; use MD_BUILD_SC_PLUGIN=OFF for EFM_BD")
 endif()
 
 set(MD_VOICE_INCLUDES
@@ -91,91 +69,129 @@ set(MD_VOICE_SOURCES
     "${MD_ROOT}/reference/machines/trx/sd/md_trx_sd.c"   # TRX-SD (needs reference/out)
 )
 
-add_library(MDVoices MODULE
-    src/md_voice_registry.c
-    src/md_voice_instance.c
-    src/md_voice_ugen.cpp
-    ${MD_VOICE_SOURCES}
-)
-
-target_include_directories(MDVoices PRIVATE
-    "${CMAKE_CURRENT_SOURCE_DIR}/src"
-    ${MD_VOICE_INCLUDES}
-    ${SC_INCLUDE_DIR}
-)
-
-target_compile_options(MDVoices PRIVATE
-    -Wall -Wextra -Wno-unused-parameter
-    $<$<COMPILE_LANGUAGE:C>:-Wno-unused-function>
-)
-
-# The voices and the adapter are C99 that must not pull libm: the ABI provides
-# its own sin/exp. Link nothing but the C++ runtime and the system loader.
-if(APPLE)
-    set_target_properties(MDVoices PROPERTIES SUFFIX ".scx")
-elseif(UNIX)
-    set_target_properties(MDVoices PROPERTIES SUFFIX ".so")
-    target_link_libraries(MDVoices PRIVATE m)
+if(MD_VOICE_SET STREQUAL "MDKIT")
+    include(mdkit.cmake)
+elseif(MD_VOICE_SET STREQUAL "EFM_BD")
+    set(MD_VOICE_SOURCES "${MD_ROOT}/reference/machines/efm/bd/md_efm_bd.c")
+    set(MD_REGISTRY src/md_voice_registry_minimal.c)
+elseif(MD_VOICE_SET STREQUAL "PANEL")
+    set(MD_VOICE_SOURCES "${MD_ROOT}/reference/machines/efm/bd/md_efm_bd.c" "${MD_ROOT}/reference/machines/efm/sd/md_efm_sd.c")
+    set(MD_REGISTRY src/md_voice_registry_panel.c)
+else()
+    set(MD_REGISTRY src/md_voice_registry.c)
 endif()
 
-# ---------------------------------------------------------------------------
-# Native reference harness. Renders the same voices through the same adapter
-# without SuperCollider, for the direct-vs-wrapped comparison.
-# ---------------------------------------------------------------------------
-add_executable(md_render
-    tools/md_render.c
-    src/md_voice_registry.c
-    src/md_voice_instance.c
-    ${MD_VOICE_SOURCES}
-)
-target_include_directories(md_render PRIVATE
-    "${CMAKE_CURRENT_SOURCE_DIR}/src"
-    ${MD_VOICE_INCLUDES}
-)
+add_library(md_voices STATIC ${MD_REGISTRY} src/md_voice_instance.c ${MD_VOICE_SOURCES})
+target_include_directories(md_voices PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src" ${MD_VOICE_INCLUDES})
+target_compile_options(md_voices PRIVATE -Wall -Wextra -Wno-unused-parameter -Wno-unused-function)
 if(UNIX AND NOT APPLE)
-    target_link_libraries(md_render PRIVATE m)
+    target_link_libraries(md_voices PUBLIC m)
 endif()
 
-# ---------------------------------------------------------------------------
-# Capacity/benchmark harness (no SuperCollider runtime required).
-# ---------------------------------------------------------------------------
-add_executable(md_bench
-    tools/md_bench.c
-    src/md_voice_registry.c
-    src/md_voice_instance.c
-    ${MD_VOICE_SOURCES}
-)
-target_include_directories(md_bench PRIVATE
-    "${CMAKE_CURRENT_SOURCE_DIR}/src"
-    ${MD_VOICE_INCLUDES}
-)
-if(UNIX AND NOT APPLE)
-    target_link_libraries(md_bench PRIVATE m)
+if(MD_BUILD_SC_PLUGIN)
+    set(SC_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/vendor/supercollider" CACHE PATH "SuperCollider source tree")
+    if(NOT SC_INCLUDE_DIR AND EXISTS "${SC_SOURCE_DIR}/include/plugin_interface/SC_PlugIn.h")
+        set(SC_INCLUDE_DIR "${SC_SOURCE_DIR}/include/plugin_interface"
+            "${SC_SOURCE_DIR}/include/common" "${SC_SOURCE_DIR}/include" "${SC_SOURCE_DIR}/common")
+    endif()
+    if(NOT SC_INCLUDE_DIR)
+        message(FATAL_ERROR "SuperCollider headers not found. Set SC_SOURCE_DIR/SC_INCLUDE_DIR, or MD_BUILD_SC_PLUGIN=OFF.")
+    endif()
+    add_library(MDVoices MODULE src/md_voice_ugen.cpp)
+    target_link_libraries(MDVoices PRIVATE md_voices)
+    target_include_directories(MDVoices PRIVATE ${SC_INCLUDE_DIR})
+    target_compile_options(MDVoices PRIVATE -Wall -Wextra -Wno-unused-parameter)
+    if(APPLE)
+        set_target_properties(MDVoices PROPERTIES SUFFIX ".scx")
+    elseif(UNIX)
+        set_target_properties(MDVoices PROPERTIES SUFFIX ".so")
+    endif()
+    set(MD_PLUGIN_INSTALL_DIR "~/.local/share/SuperCollider/Extensions" CACHE PATH "SC plugin install directory")
+    install(TARGETS MDVoices LIBRARY DESTINATION "${MD_PLUGIN_INSTALL_DIR}" RUNTIME DESTINATION "${MD_PLUGIN_INSTALL_DIR}")
 endif()
 
-# ---------------------------------------------------------------------------
-# Per-hit lock/latch checks (no SuperCollider runtime required).
-# ---------------------------------------------------------------------------
-add_executable(md_lock_test
-    tests/md_lock_test.c
-    src/md_voice_registry.c
-    src/md_voice_instance.c
-    ${MD_VOICE_SOURCES}
-)
-target_include_directories(md_lock_test PRIVATE
-    "${CMAKE_CURRENT_SOURCE_DIR}/src"
-    ${MD_VOICE_INCLUDES}
-)
-if(UNIX AND NOT APPLE)
-    target_link_libraries(md_lock_test PRIVATE m)
+add_executable(md_render tools/md_render.c)
+target_link_libraries(md_render PRIVATE md_voices)
+add_executable(md_bench tools/md_bench.c)
+target_link_libraries(md_bench PRIVATE md_voices)
+
+add_library(md_core STATIC src/core/track_fx.cpp vendor-src/daisysp/Filters/svf.cpp src/core/pattern.cpp src/core/engine.cpp src/core/efm_bd.cpp src/core/fm_stat.cpp src/core/mono_synth.cpp vendor-src/mono2k/synth.c)
+target_link_libraries(md_core PUBLIC md_voices)
+target_include_directories(md_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/vendor-src/daisysp" "${CMAKE_CURRENT_SOURCE_DIR}/vendor-src/daisysp/Utility")
+target_include_directories(md_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
+target_compile_options(md_core PRIVATE -Wall -Wextra -Wpedantic)
+add_executable(md_core_render tools/md_core_render.cpp)
+target_link_libraries(md_core_render PRIVATE md_core)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(md_core_test tests/md_core_test.cpp)
+    target_link_libraries(md_core_test PRIVATE md_core)
+    add_test(NAME core COMMAND md_core_test)
+    if(MD_VOICE_SET STREQUAL "ALL")
+        add_executable(md_lock_test tests/md_lock_test.c)
+        target_link_libraries(md_lock_test PRIVATE md_voices)
+        add_test(NAME voice_locks COMMAND md_lock_test)
+    endif()
 endif()
 
-if(NOT MD_PLUGIN_INSTALL_DIR)
-    set(MD_PLUGIN_INSTALL_DIR "~/.local/share/SuperCollider/Extensions" CACHE PATH
-        "Where `make install` copies MDVoices.scx")
+if(APPLE AND MD_VOICE_SET STREQUAL "MDKIT")
+    add_library(md_live SHARED tools/md_live.cpp)
+    target_link_libraries(md_live PRIVATE md_core "-framework AudioToolbox" "-framework CoreFoundation")
+    target_compile_options(md_live PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+if(BUILD_TESTING)
+    add_executable(fm_stat_test tests/fm_stat_test.cpp)
+    target_link_libraries(fm_stat_test PRIVATE md_core)
+    add_test(NAME fm_stat COMMAND fm_stat_test)
 endif()
 
-install(TARGETS MDVoices
-    LIBRARY DESTINATION "${MD_PLUGIN_INSTALL_DIR}"
-    RUNTIME DESTINATION "${MD_PLUGIN_INSTALL_DIR}"
-)
+set(MD_MONO2K_REFERENCE_DIR "" CACHE PATH "Optional pinned MONO2K checkout for oscillator parity")
+if(BUILD_TESTING AND MD_MONO2K_REFERENCE_DIR)
+    add_executable(fm_upstream_test tests/fm_stat_test.cpp tests/mono2k_stat_reference.c)
+    target_include_directories(fm_upstream_test PRIVATE "${MD_MONO2K_REFERENCE_DIR}/firmware/src" "${MD_MONO2K_REFERENCE_DIR}/firmware/gen")
+    target_compile_definitions(fm_upstream_test PRIVATE MD_UPSTREAM_REFERENCE)
+    set_target_properties(fm_upstream_test PROPERTIES C_STANDARD 11)
+    target_link_libraries(fm_upstream_test PRIVATE md_core)
+    add_test(NAME fm_upstream_parity COMMAND fm_upstream_test)
+endif()
+
+if(BUILD_TESTING AND MD_VOICE_SET STREQUAL "MDKIT")
+    add_executable(controller_test tests/controller_test.cpp)
+    target_link_libraries(controller_test PRIVATE md_core)
+    target_compile_options(controller_test PRIVATE -UNDEBUG)
+    add_test(NAME controller COMMAND controller_test)
+endif()
+
+if(BUILD_TESTING)
+    add_executable(mono_synth_test tests/mono_synth_test.cpp)
+    target_link_libraries(mono_synth_test PRIVATE md_core)
+    target_compile_options(mono_synth_test PRIVATE -UNDEBUG)
+    add_test(NAME mono_synth COMMAND mono_synth_test)
+    if(MD_MONO2K_REFERENCE_DIR)
+        add_executable(mono_upstream_test tests/mono_synth_test.cpp tests/mono2k_stat_reference.c)
+        target_include_directories(mono_upstream_test PRIVATE "${MD_MONO2K_REFERENCE_DIR}/firmware/src" "${MD_MONO2K_REFERENCE_DIR}/firmware/gen")
+        target_compile_definitions(mono_upstream_test PRIVATE MD_UPSTREAM_REFERENCE)
+        target_compile_options(mono_upstream_test PRIVATE -UNDEBUG)
+        target_link_libraries(mono_upstream_test PRIVATE md_core)
+        add_test(NAME mono_upstream COMMAND mono_upstream_test)
+    endif()
+endif()
+
+if(BUILD_TESTING AND MD_VOICE_SET STREQUAL "MDKIT")
+    add_executable(pattern_test tests/pattern_test.cpp)
+    target_link_libraries(pattern_test PRIVATE md_core)
+    target_compile_options(pattern_test PRIVATE -UNDEBUG)
+    add_test(NAME pattern COMMAND pattern_test)
+endif()
+
+if(BUILD_TESTING)
+    add_executable(amp_test tests/amp_test.cpp)
+    target_link_libraries(amp_test PRIVATE md_core)
+    target_compile_options(amp_test PRIVATE -UNDEBUG)
+    add_test(NAME amp COMMAND amp_test)
+    add_executable(track_fx_test tests/track_fx_test.cpp)
+    target_link_libraries(track_fx_test PRIVATE md_core)
+    target_compile_options(track_fx_test PRIVATE -UNDEBUG)
+    add_test(NAME track_fx COMMAND track_fx_test)
+endif()

@@ -1,0 +1,557 @@
+[
+  {
+    "name": "EFM_BD",
+    "id": 32,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "RAMP",
+      "RDEC",
+      "MOD",
+      "MFRQ",
+      "MDEC",
+      "MFB"
+    ]
+  },
+  {
+    "name": "EFM_SD",
+    "id": 33,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "NOIS",
+      "NDEC",
+      "MOD",
+      "MFRQ",
+      "MDEC",
+      "HPF"
+    ]
+  },
+  {
+    "name": "FM+STAT",
+    "id": 128,
+    "controls": [
+      "1FRQ",
+      "1FIN",
+      "1ENV",
+      "1FB",
+      "2FRQ",
+      "2VOL",
+      "TONE",
+      "TUNE"
+    ]
+  },
+  {
+    "name": "TRX_BD",
+    "id": 16,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "RAMP",
+      "RDEC",
+      "STRT",
+      "NOIS",
+      "HARM",
+      "CLIP"
+    ]
+  },
+  {
+    "name": "TRX_SD",
+    "id": 17,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "BUMP",
+      "BENV",
+      "SNAP",
+      "TONE",
+      "TUNE",
+      "CLIP"
+    ]
+  },
+  {
+    "name": "TRX_XT",
+    "id": 18,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "RAMP",
+      "RDEC",
+      "DAMP",
+      "DIST",
+      "DTYP"
+    ]
+  },
+  {
+    "name": "TRX_CP",
+    "id": 19,
+    "controls": [
+      "CLPY",
+      "TONE",
+      "HARD",
+      "RICH",
+      "RATE",
+      "ROOM",
+      "RSIZ",
+      "RTUN"
+    ]
+  },
+  {
+    "name": "TRX_RS",
+    "id": 20,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "DIST"
+    ]
+  },
+  {
+    "name": "TRX_CB",
+    "id": 21,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "ENH",
+      "DAMP",
+      "TONE",
+      "BUMP"
+    ]
+  },
+  {
+    "name": "TRX_CH",
+    "id": 22,
+    "controls": [
+      "GAP",
+      "DEC",
+      "HPF",
+      "LPF",
+      "MTAL"
+    ]
+  },
+  {
+    "name": "TRX_OH",
+    "id": 23,
+    "controls": [
+      "GAP",
+      "DEC",
+      "HPF",
+      "LPF",
+      "MTAL"
+    ]
+  },
+  {
+    "name": "TRX_CY",
+    "id": 24,
+    "controls": [
+      "RICH",
+      "DEC",
+      "TOP",
+      "TTUN",
+      "SIZE",
+      "PEAK"
+    ]
+  },
+  {
+    "name": "TRX_MA",
+    "id": 25,
+    "controls": [
+      "ATT",
+      "SUS",
+      "REV",
+      "DAMP",
+      "RATL",
+      "RTYP",
+      "TONE",
+      "HARD"
+    ]
+  },
+  {
+    "name": "TRX_CL",
+    "id": 26,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "DUAL",
+      "ENH",
+      "TUNE",
+      "CLIC"
+    ]
+  },
+  {
+    "name": "TRX_XC",
+    "id": 27,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "RAMP",
+      "RDEC",
+      "DAMP",
+      "DIST",
+      "DTYP"
+    ]
+  },
+  {
+    "name": "TRX_B2",
+    "id": 28,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "RAMP",
+      "HOLD",
+      "TICK",
+      "NOIS",
+      "DIRT",
+      "DIST"
+    ]
+  },
+  {
+    "name": "EFM_XT",
+    "id": 34,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "RAMP",
+      "RDEC",
+      "MOD",
+      "MFRQ",
+      "MDEC",
+      "CLIC"
+    ]
+  },
+  {
+    "name": "EFM_CP",
+    "id": 35,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "CLPS",
+      "CDEC",
+      "MOD",
+      "MFRQ",
+      "MDEC",
+      "HPF"
+    ]
+  },
+  {
+    "name": "EFM_RS",
+    "id": 36,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "MOD",
+      "HPF",
+      "SNAR",
+      "SPTC",
+      "SDEC",
+      "SMOD"
+    ]
+  },
+  {
+    "name": "EFM_CB",
+    "id": 37,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "SNAP",
+      "FB",
+      "MOD",
+      "MFRQ",
+      "MDEC"
+    ]
+  },
+  {
+    "name": "EFM_HH",
+    "id": 38,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "TREM",
+      "TFRQ",
+      "MOD",
+      "MFRQ",
+      "MDEC",
+      "FB"
+    ]
+  },
+  {
+    "name": "EFM_CY",
+    "id": 39,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "FB",
+      "HPF",
+      "MOD",
+      "MFRQ",
+      "MDEC"
+    ]
+  },
+  {
+    "name": "PI_BD",
+    "id": 64,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "HARD",
+      "HAMR",
+      "TENS",
+      "DAMP"
+    ]
+  },
+  {
+    "name": "PI_SD",
+    "id": 65,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "HARD",
+      "RING",
+      "TENS",
+      "RVOL",
+      "RDEC"
+    ]
+  },
+  {
+    "name": "PI_MT",
+    "id": 66,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "HARD",
+      "HAMR",
+      "TUNE",
+      "DAMP",
+      "SIZE",
+      "POS"
+    ]
+  },
+  {
+    "name": "PI_ML",
+    "id": 67,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "HARD",
+      "TENS"
+    ]
+  },
+  {
+    "name": "PI_MA",
+    "id": 68,
+    "controls": [
+      "GRNS",
+      "DEC",
+      "GLEN",
+      "SIZE",
+      "HARD"
+    ]
+  },
+  {
+    "name": "PI_RS",
+    "id": 69,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "HARD",
+      "RING",
+      "RVOL",
+      "RDEC"
+    ]
+  },
+  {
+    "name": "PI_RC",
+    "id": 70,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "HARD",
+      "RING",
+      "AG",
+      "AU",
+      "BR",
+      "GRAB"
+    ]
+  },
+  {
+    "name": "PI_CC",
+    "id": 71,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "HARD",
+      "RING",
+      "AG",
+      "AU",
+      "BR",
+      "GRAB"
+    ]
+  },
+  {
+    "name": "PI_HH",
+    "id": 72,
+    "controls": [
+      "PTCH",
+      "DEC",
+      "CLSN",
+      "RING",
+      "AG",
+      "AU",
+      "BR",
+      "CLOS"
+    ]
+  },
+  {
+    "name": "GND_SIN",
+    "id": 129,
+    "controls": [
+      "FOLD",
+      "SUB",
+      "NOIS",
+      "PDEP",
+      "PDEC",
+      "CLIK",
+      "HARM",
+      "TUNE"
+    ]
+  },
+  {
+    "name": "GND_NOIS",
+    "id": 130,
+    "controls": [
+      "ST",
+      "RED",
+      "STON",
+      "-",
+      "-",
+      "-",
+      "-",
+      "TUNE"
+    ]
+  },
+  {
+    "name": "GND_PERC",
+    "id": 131,
+    "controls": [
+      "COLR",
+      "S&H",
+      "META",
+      "MSPR",
+      "PDEP",
+      "PDEC",
+      "GRIT",
+      "-"
+    ]
+  },
+  {
+    "name": "SID_6581",
+    "id": 132,
+    "controls": [
+      "PW",
+      "PWAD",
+      "PWRS",
+      "WAVE",
+      "MOD",
+      "MSRC",
+      "MFRQ",
+      "TUNE"
+    ]
+  },
+  {
+    "name": "FM+PAR",
+    "id": 133,
+    "controls": [
+      "1FRQ",
+      "1ENV",
+      "2FRQ",
+      "2ENV",
+      "3FRQ",
+      "3ENV",
+      "TONE",
+      "TUNE"
+    ]
+  },
+  {
+    "name": "FM+DYN",
+    "id": 134,
+    "controls": [
+      "1FRQ",
+      "1FEN",
+      "1VOL",
+      "1VEN",
+      "2FRQ",
+      "2ENV",
+      "2FB",
+      "TUNE"
+    ]
+  },
+  {
+    "name": "SWAV_SAW",
+    "id": 135,
+    "controls": [
+      "UNIL",
+      "UNIW",
+      "UNIX",
+      "DRFT",
+      "SUBX",
+      "SUB1",
+      "SUB2",
+      "TUNE"
+    ]
+  },
+  {
+    "name": "SWAV_PUL",
+    "id": 136,
+    "controls": [
+      "UNIL",
+      "UNIW",
+      "SUB1",
+      "SUB2",
+      "PW",
+      "PWAD",
+      "PWRS",
+      "TUNE"
+    ]
+  },
+  {
+    "name": "SWAV_ENS",
+    "id": 137,
+    "controls": [
+      "PCH2",
+      "PCH3",
+      "PCH4",
+      "WAVE",
+      "PW",
+      "CHRL",
+      "CHRW",
+      "TUNE"
+    ]
+  },
+  {
+    "name": "DIGI_WAV",
+    "id": 138,
+    "controls": [
+      "WAVE",
+      "SCAN",
+      "STIM",
+      "SYNC",
+      "BITS",
+      "DTUN",
+      "MIX2",
+      "STEP"
+    ]
+  },
+  {
+    "name": "VOX_6",
+    "id": 139,
+    "controls": [
+      "VOC1",
+      "VOC2",
+      "V-SW",
+      "VOIC",
+      "CONS",
+      "CLEN",
+      "CVOL",
+      "TUNE"
+    ]
+  }
+]

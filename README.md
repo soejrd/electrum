@@ -8,18 +8,17 @@ The carrier uses a header-mounted **Daisy Seed Rev5** for audio/sequencing and *
 
 **Start with [hardware.md](hardware.md).** For schematic work, use the [execution plan](docs/hardware/schematic-plan.md) and [BOM](docs/hardware/bom.md).
 
-## Software
+## Firmware
 
-The working desktop/Pi reference has eleven C drum voices wrapped in a SuperCollider plugin, a two-track sequencer, parameter locks, browser panel and shared C display renderer. Initial Pi tests pass; the Seed runtime and sustained complete-instrument performance remain unvalidated.
+The macOS emulator runs sixteen tracks with 30 MD drum and twelve M2K synth machines at 44.1 kHz, with SOURCE/TRIGGER two FILTER pages and AMP, locks, machine selection and mute. Run `simulator/start.sh`; the active pattern supports desktop save/reload and working-state recovery. Seed and G0B1 execution remain unvalidated.
 
-- [Software direction](software.md) and [reuse map](docs/software-reuse.md)
-- [Firmware/plugin workflow](firmware/README.md)
-- [Simulator](simulator/README.md)
+- [Firmware development](firmware/README.md): architecture, build and checks
+- [Emulator controls](simulator/README.md)
+- [Instrument requirements](firmware/requirements.md): intended behavior and audio routing
 
 ## Navigate
 
 - [File map](FILEMAP.md): where information and code live
 - [Agent guide](AGENTS.md): how to work in this repository
 - [Task board](TASKS.md): work and dependencies
-- [Instrument requirements](docs/instrument.md): intended behavior
 - [Reference material](reference/): manuals, artwork and datasheets

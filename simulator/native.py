@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Native-core/AudioQueue host with the existing loopback panel HTTP adapter."""
+import argparse
+import ctypes as C
+import json
+import math
+import pathlib
+import threading
+import time
+from http.server import ThreadingHTTPServer
+from bridge import Handler
+from storage import PatternFiles
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+MACHINES = json.loads((ROOT / "firmware/machines.json").read_text())
+
+def filter_cutoff_hz(encoded):
+    """Absolute nominal cutoff before envelope/resonance compensation."""
+    return round(20*math.exp2(max(0,min(127,encoded))*math.log2(14700/20)/127))
+
+class StepSnapshot(C.Structure):
+    _fields_ = [('trig', C.c_int), ('source_locks', C.c_int*8), ('trigger_locks', C.c_int*4), ('filter_locks',C.c_int*8), ('resonator_locks',C.c_int*8), ('amp_locks',C.c_int*8)]
+class TrackSnapshot(C.Structure):
+    _fields_ = [('muted', C.c_int), ('machine', C.c_int), ('source_base', C.c_int*8), ('trigger_base', C.c_int*4), ('filter_base',C.c_int*8), ('resonator_base',C.c_int*8), ('amp_base',C.c_int*8), ('steps', StepSnapshot*16)]
+class InstrumentSnapshot(C.Structure):
+    _fields_ = [('playing', C.c_int), ('step', C.c_int), ('tempo', C.c_int), ('tracks', TrackSnapshot*16)]
+class ControlView(C.Structure):
+    _fields_ = [(name, C.c_int) for name in ('recording','selected','view','edit_step','page','changed','folder','cursor','family','column','window','pending')]
+BUTTONS = {name:i for i,name in enumerate(('play','stop','record','track','shift','source','trigger'))}
+BUTTONS.update({name:23+i for i,name in enumerate(('yes','no','up','down','left','right'))})
+BUTTONS['setting']=29
+BUTTONS['filter']=30
+BUTTONS['amp']=31
+BUTTONS.update({f'step-{i+1}':7+i for i in range(16)})
+
+class Application:
+    def __init__(self, audio=True, data_dir=None):
+        self.lib = C.CDLL(str(ROOT / 'firmware/build/live/libmd_live.dylib'))
+        lib = self.lib
+        lib.md_live_create.restype = C.c_void_p
+        lib.md_live_start.argtypes = [C.c_void_p]
+        lib.md_live_input.argtypes = [C.c_void_p] + [C.c_int]*5
+        lib.md_live_snapshot.argtypes = [C.c_void_p,C.POINTER(InstrumentSnapshot)]
+        lib.md_live_frames.argtypes = [C.c_void_p];lib.md_live_frames.restype=C.c_ulonglong
+        lib.md_live_destroy.argtypes = [C.c_void_p]
+        self.handle = lib.md_live_create()
+        if not self.handle: raise RuntimeError('Native core initialization failed')
+        lib.md_live_render_test.argtypes=[C.c_void_p,C.POINTER(C.c_float),C.c_uint]
+        self.lock = threading.Lock()
+        self.sessions = {}
+        lib.md_live_release.argtypes=[C.c_void_p,C.c_int]
+        lib.md_live_button.argtypes=[C.c_void_p,C.c_int,C.c_int,C.c_int,C.c_double]
+        lib.md_live_encoder.argtypes=[C.c_void_p,C.c_int,C.c_int,C.c_int,C.c_double]
+        lib.md_live_view.argtypes=[C.c_void_p,C.c_int,C.c_double,C.POINTER(ControlView)]
+        lib.md_live_pattern_begin.argtypes=[C.c_void_p,C.c_char_p,C.c_int,C.c_int]
+        lib.md_live_pattern_poll.argtypes=[C.c_void_p];lib.md_live_pattern_poll.restype=C.c_char_p
+        lib.md_live_pattern_valid.argtypes=[C.c_char_p]
+        lib.md_live_storage_prepare.argtypes=[C.c_void_p,C.c_int,C.c_char_p];lib.md_live_storage_prepare.restype=C.c_char_p
+        lib.md_live_storage_saved.argtypes=[C.c_void_p,C.c_char_p]
+        lib.md_live_storage_request.argtypes=[C.c_void_p,C.POINTER(C.c_int)]
+        lib.md_live_storage_notice.argtypes=[C.c_void_p,C.c_int,C.c_int]
+        self.audio=False
+        self.pending_pattern=False
+        self.files=None
+        self.stop_storage=threading.Event()
+        self.storage_thread=None
+        self.last_working=None
+        self.storage_error=None
+        try:
+            self.files=PatternFiles(data_dir) if data_dir is not None else None
+            if self.files:
+                saved=self.files.load('saved',self.valid_pattern)
+                working=self.files.load('working',self.valid_pattern)
+                if saved:lib.md_live_storage_saved(self.handle,saved)
+                if working or saved:self.pattern_transfer(working or saved)
+                self.last_working=working
+            err=lib.md_live_start(self.handle) if audio else 0
+            if err:raise RuntimeError(f'Audio output initialization failed: OSStatus {err}')
+            self.audio=audio
+            if audio and self.files:
+                self.storage_thread=threading.Thread(target=self._storage_loop,daemon=True)
+                self.storage_thread.start()
+        except Exception:
+            if self.files:self.files.close()
+            lib.md_live_destroy(self.handle)
+            raise
+
+    def valid_pattern(self, payload):
+        return isinstance(payload,bytes) and b"\0" not in payload and len(payload)<=128*1024 and bool(self.lib.md_live_pattern_valid(payload))
+
+    def pattern_transfer(self, payload=None, part=0, track=0):
+        # Called under the control-owner lock. Commands before this transfer are
+        # included; later commands cannot mutate its completed capture.
+        if self.pending_pattern:
+            if not self.lib.md_live_pattern_poll(self.handle):
+                raise TimeoutError('Pattern transfer still pending; not replayed')
+            self.pending_pattern=False
+        if payload is not None and not self.valid_pattern(payload):
+            raise ValueError("Invalid pattern")
+        if not self.lib.md_live_pattern_begin(self.handle,payload,part,track):
+            raise ValueError('Invalid pattern or transfer queue full')
+        self.pending_pattern=True
+        until=time.monotonic()+2
+        while True:
+            if not self.audio:self.lib.md_live_render_test(self.handle,(C.c_float*2)(),0)
+            result=self.lib.md_live_pattern_poll(self.handle)
+            if result:
+                self.pending_pattern=False
+                return result
+            if time.monotonic()>=until:
+                raise TimeoutError('Pattern transfer pending; not replayed')
+            time.sleep(.001)
+
+    def save_working(self):
+        if not self.files:return
+        payload=self.pattern_transfer()
+        if payload!=self.last_working:
+            self.files.save('working',payload,self.valid_pattern)
+            self.last_working=payload
+
+    def _storage_loop(self):
+        while not self.stop_storage.wait(.5):
+            with self.lock:
+                try:self.save_working();self.storage_error=None
+                except (OSError,ValueError,TimeoutError) as exc:self.storage_error=str(exc)
+
+    def storage_action(self, action, track=0, slot=0):
+        current=self.pattern_transfer()
+        target=self.lib.md_live_storage_prepare(self.handle,action,current)
+        if not target:
+            self.lib.md_live_storage_notice(self.handle,slot,3) # no saved baseline
+            return
+        if action==1: # Temporary save: C++ owns the restore point, never written.
+            code=1
+        elif action in (3,4,5):
+            if not self.files:
+                raise ValueError('No storage directory configured')
+            self.files.save('saved',target,self.valid_pattern)
+            # Advance baseline only after durable commit succeeded.
+            self.lib.md_live_storage_saved(self.handle,target)
+            code=1
+        else:
+            part={2:0,6:0,7:1,8:2,9:3,10:4,11:5,12:6,13:7,14:8}[action]
+            self.pattern_transfer(target,part,track)
+            code=2
+        self.save_working()
+        self.storage_error=None
+        self.lib.md_live_storage_notice(self.handle,slot,code)
+
+
+    def command(self, kind, track=0, step=0, control=0, value=0):
+        if not self.lib.md_live_input(self.handle,kind,track,step,control,value):
+            raise ValueError('Native command queue full or invalid command; input cancelled')
+
+    def state(self):
+        data=InstrumentSnapshot();self.lib.md_live_snapshot(self.handle,C.byref(data))
+        tracks=[]
+        for t,track in enumerate(data.tracks):
+            tracks.append(dict(machine=MACHINES[track.machine]['name'],controls=MACHINES[track.machine]['controls'],machineIndex=track.machine,base=list(track.source_base),triggerBase=list(track.trigger_base),filterBase=list(track.filter_base),resonatorBase=list(track.resonator_base),ampBase=list(track.amp_base),muted=bool(track.muted),steps=[dict(trig=bool(step.trig),locks={str(c):v for c,v in enumerate(step.source_locks) if v>=0},triggerLocks={str(c):v for c,v in enumerate(step.trigger_locks) if v>=0},filterLocks={str(c):v for c,v in enumerate(step.filter_locks) if v>=0},ampLocks={str(c):v for c,v in enumerate(step.amp_locks) if v>=0},resonatorLocks={str(c):v for c,v in enumerate(step.resonator_locks) if v>=0}) for step in track.steps]))
+        return dict(tracks=tracks,transport='playing' if data.playing else 'stopped',playhead=data.step,tempo=data.tempo)
+
+    def call(self,sid,op='snapshot',event=None):
+        with self.lock:
+            now=time.monotonic()
+            for k in list(self.sessions):
+                if now-self.sessions[k]['seen']>2:
+                    self.lib.md_live_release(self.handle,self.sessions[k]['slot']);del self.sessions[k]
+            if sid not in self.sessions:
+                used={s['slot'] for s in self.sessions.values()}
+                slot=next((i for i in range(16) if i not in used),None)
+                if slot is None:raise ValueError('Too many panel sessions')
+                self.sessions[sid]=dict(last=0,seen=now,slot=slot)
+            session=self.sessions[sid];session['seen']=now;slot=session['slot']
+            if op=='release':self.lib.md_live_release(self.handle,slot)
+            if op=='input' and event['seq']>session['last']:
+                session['last']=event['seq'];ident=event['id'];ok=True
+                if event.get('cancelled'):
+                    self.lib.md_live_release(self.handle,slot)
+                elif event['type']=='button' and ident in BUTTONS:
+                    ok=self.lib.md_live_button(self.handle,slot,BUTTONS[ident],event['down'],now)
+                elif event['type']=='encoder':
+                    control=8 if ident=='encoder-level' else ord(ident[-1])-ord('a') if ident.startswith('encoder-') and ident[-1] in 'abcdefgh' else -1
+                    if control>=0:ok=self.lib.md_live_encoder(self.handle,slot,control,event['delta'],now)
+                if not ok:
+                    self.lib.md_live_release(self.handle,slot)
+                    raise ValueError('Native command queue full or invalid input; gesture cancelled')
+            track=C.c_int()
+            action=self.lib.md_live_storage_request(self.handle,C.byref(track))
+            if action:
+                try:self.storage_action(action,track.value,slot)
+                except (OSError,ValueError,TimeoutError) as exc:
+                    self.storage_error=str(exc)
+                    self.lib.md_live_storage_notice(self.handle,slot,4)
+            return self.snapshot(session)
+
+    def snapshot(self,session):
+        s=self.state();ui=ControlView()
+        self.lib.md_live_view(self.handle,session['slot'],time.monotonic(),C.byref(ui))
+        edit=ui.edit_step;view=ui.view;page={0:'source',1:'trigger',2:'picker',3:'filter',4:'resonator',5:'amp'}[ui.page]
+        track=s['tracks'][view]
+        for item in s['tracks']:
+            item['sourceBase']=item['base'];item['sourceControls']=item['controls']
+            if page=='trigger':
+                item['controls']=['ROOT','VEL','LEN','COND'];item['base']=item['triggerBase']
+                for step in item['steps']:step['sourceLocks']=step['locks'];step['locks']=step['triggerLocks']
+            if page in ('filter','resonator','amp'):
+                item['controls']=['ATTACK','DECAY','DELAY','DRIVE','BASE','WIDTH','RES','ENV'] if page=='filter' else ['ATTACK','DECAY','CURVE','TYPE','AMF','AMD','PAN','VOLUME'] if page=='amp' else ['TUNE','MIX','EXCITE','DECAY','TYPE','TONE','STRCT','POS']
+                order=[4,5,3,7,0,1,2,6] if page=='filter' else [0,1,3,2,4,5,6,7] if page=='amp' else [1,3,7,2,0,4,5,6]
+                canonical=item['filterBase' if page=='filter' else 'ampBase' if page=='amp' else 'resonatorBase']
+                item['base']=[canonical[c] for c in order]
+                for step in item['steps']:
+                    step['sourceLocks']=step['locks']
+                    canonical=step['filterLocks' if page=='filter' else 'ampLocks' if page=='amp' else 'resonatorLocks']
+                    step['locks']={str(i):canonical[str(c)] for i,c in enumerate(order) if str(c) in canonical}
+        stored=track['steps'][edit]['locks'] if edit>=0 else {}
+        effective=[stored.get(str(c),v) for c,v in enumerate(track['base'])]
+        playing=s['transport']=='playing'
+        s.update(storageError=self.storage_error,page=page,selectedTrack=ui.selected,viewTrack=view,editStep=edit,editValues=effective,recording=bool(ui.recording),lockEnabled=True,audio=True,trackHits=[playing and t['steps'][max(s['playhead'],0)]['trig'] and not t['muted'] for t in s['tracks']])
+        s['display']=dict(v=5,viewId=ui.page,windowId=ui.window,muteMask=sum(1<<i for i,t in enumerate(s['tracks']) if t['muted']),pendingMuteMask=ui.pending,pickerFolder=ui.folder,pickerCursor=ui.cursor,pickerFamily=ui.family,pickerColumn=ui.column,connected=True,track=view+1,machineId=MACHINES[track['machineIndex']]['id'],playing=playing,selectedParameter=ui.changed,selectedValue=effective[ui.changed] if ui.changed<len(effective) else 0,editStep=edit if edit>=0 else 255,locksEnabled=True,lockMask=sum(1<<int(c) for c in stored),bpmTenths=s['tempo']*10,base=track['base']+[0]*(8-len(track['base'])),stored=[stored.get(str(c),255) for c in range(8)],effective=effective+[0]*(8-len(effective)),levels=[255]*3,loopBar=255)
+        if page=='amp':
+            encoded=effective[4]
+            hz=s['tempo']/120*2**encoded if encoded<9 else .25*12000**((encoded-9)/118)
+            division=2<<encoded if encoded<9 else 0
+            # Storage tags are not dial positions. Project frequency onto one
+            # logarithmic sweep, identically for free and tempo-snapped edits.
+            low=s['tempo']/120
+            dial=round(127*max(0,min(1,math.log(max(hz,low)/low)/math.log(3000/low))))
+            s['display']['effective']=s['display']['effective'][:]
+            s['display']['effective'][4]=dial
+            if ui.changed==4:s['display']['selectedValue']=dial
+            s['display']['filterHz']=[int(hz) if hz<10 else round(hz),division]
+            s['display']['pickerFolder']=round(hz*10)%10
+        if page=='filter':
+            base,width=effective[4:6]
+            s['display']['filterHz']=[65535 if base==0 else filter_cutoff_hz(base),65535 if base+width>=127 else filter_cutoff_hz(base+width)]
+        if self.storage_error and not ui.window:
+            s['display']['windowId']=3;s['display']['pendingMuteMask']=4
+        return dict(v=1,ack=session['last'],snapshot=s)
+
+    def close(self):
+        self.stop_storage.set()
+        if self.storage_thread:self.storage_thread.join()
+        try:
+            with self.lock:self.save_working()
+        finally:
+            if self.files:self.files.close()
+            self.lib.md_live_destroy(self.handle)
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--port',type=int,default=8766);parser.add_argument('--data-dir',type=pathlib.Path,default=ROOT/'firmware/state');args=parser.parse_args()
+    server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
+    app=Application(data_dir=args.data_dir);server.application=app
+    server.input_ids=set(['play','stop','record','track','shift','perform','setting','source','pattern','swing','trigger','filter','amp','fx','mod','yes','no','up','down','left','right']+[f'step-{i}' for i in range(1,17)]+[f'encoder-{c}{s}' for c in 'abcdefgh' for s in ('','-push')]+['encoder-level','encoder-level-push'])
+    print(f'Native audio live: http://127.0.0.1:{args.port}/simulator/',flush=True)
+    try:server.serve_forever()
+    except KeyboardInterrupt:pass
+    finally:server.server_close();app.close()
+if __name__=='__main__':main()

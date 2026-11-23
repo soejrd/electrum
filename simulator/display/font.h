@@ -2,7 +2,7 @@
  * Original hand-drawn pixel glyphs for this project; no external font dependency.
  * Five rows, MSB on the left. Labels use four columns; values use three.
  */
-static const unsigned char label_font[38][5] = {
+static const unsigned char label_font[40][5] = {
  {6,9,15,9,9},{14,9,14,9,14},{7,8,8,8,7},{14,9,9,9,14},
  {15,8,14,8,15},{15,8,14,8,8},{7,8,11,9,7},{9,9,15,9,9},
  {7,2,2,2,7},{3,1,1,9,6},{9,10,12,10,9},{8,8,8,8,15},
@@ -12,5 +12,5 @@ static const unsigned char label_font[38][5] = {
  {5,5,2,2,2},{15,1,6,8,15},
  {7,5,5,5,7},{2,6,2,2,7},{7,1,7,4,7},{7,1,7,1,7},
  {5,5,7,1,1},{7,4,7,1,7},{7,4,7,5,7},{7,1,1,1,1},
- {7,5,7,5,7},{7,5,7,1,7},{0,0,7,0,0},{0,2,0,2,0}
+ {7,5,7,5,7},{7,5,7,1,7},{0,0,7,0,0},{0,2,0,2,0},{1,2,2,4,8},{0,0,0,0,2}
 };

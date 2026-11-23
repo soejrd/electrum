@@ -90,7 +90,7 @@ These reviews are part of B00; they are not instructions to redo S1–S3.
 | Two-track sequencer + per-hit latch | EFM-BD/TRX-SD, trig/base/lock commands and snapshots; advanced timing/pattern features remain absent. |
 | S1 panel shell and S2 application connection | Existing `simulator/`; use it, do not rebuild it. |
 | Shared SOURCE renderer implementation | C/native/WASM/Cortex-M33 build reported; actual Pico display execution still untested. Visual review above. |
-| Initial Pi 4 bring-up | [Report](../../../firmware/results/pi-bringup/README.md): 99 offline comparisons, 12 lock-audio cases, 7 startup checks, short 16/20-voice live runs. Not a thermal soak. |
+| Initial Pi 4 bring-up | [Report](../../../docs/archive/pi-prototype/results/pi-bringup/README.md): 99 offline comparisons, 12 lock-audio cases, 7 startup checks, short 16/20-voice live runs. Not a thermal soak. |
 
 ## Card briefs
 

@@ -4,11 +4,11 @@
 
 > **26 October 2026 target review:** [MCU architecture review](../discrete-stm32/docs/hardware/mcu-direction.md) selects an H743IIT6 firmware runtime with a G0B1RCT6 panel MCU. The SuperCollider/Pi implementation below remains the desktop/prototype reference; its sequencer/application must be ported, while the C voices and shared C display renderer are reuse candidates. No MCU capacity result exists yet.
 
-Working direction, 20 October 2026: build our own instrument software, reusing useful components and ideas from existing projects. A source-level audit is recorded in the [reuse map](../../software-reuse.md).
+Working direction, 20 October 2026: build our own instrument software, reusing useful components and ideas from existing projects. A source-level audit is recorded in the [reuse map](../../../firmware/README.md).
 
-Standalone SuperCollider is now implemented to the extent of a working UGen plugin for the supplied EFM voices: see [firmware/](../../../firmware) and its [build/validation notes](../../../firmware/docs/integration.md). The plugin builds and renders on this Mac; **initial Pi 4 bring-up measurements now pass** (see [results](../../../firmware/results/pi-bringup/README.md)); sustained capacity testing remains open and no sequencer, UI or panel firmware exists. Treat the runtime as prototyped, not approved.
+Standalone SuperCollider is now implemented to the extent of a working UGen plugin for the supplied EFM voices: see [firmware/](../../../firmware) and its [build/validation notes](../../../firmware/tests/README.md). The plugin builds and renders on this Mac; **initial Pi 4 bring-up measurements now pass** (see [results](../../../docs/archive/pi-prototype/results/pi-bringup/README.md)); sustained capacity testing remains open and no sequencer, UI or panel firmware exists. Treat the runtime as prototyped, not approved.
 
-The [instrument requirements](../../instrument.md) and [signal path](../../signal-path.md) guide what we reuse.
+The [instrument requirements](../../../firmware/requirements.md) and [signal path](../../../firmware/requirements.md) guide what we reuse.
 
 ## Goal
 
@@ -35,7 +35,7 @@ For our application, prefer running the core natively with simulated controls an
 
 ## Reuse direction after source inspection
 
-The [component reuse map](../../software-reuse.md) documents inspected source, dependencies, removal effort and unresolved runtime questions.
+The [component reuse map](../../../firmware/README.md) documents inspected source, dependencies, removal effort and unresolved runtime questions.
 
 The leading proposal is our own instrument application over an existing audio runtime. Evaluate SuperCollider directly. Norns, Mosaic and Zynthian/ZynSeq remain references, not proposed runtime dependencies. The owner prefers one primary audio foundation with our own application, avoiding a stack of adapted instrument projects. This is a recommendation to prototype, not an approved architecture.
 
@@ -54,8 +54,8 @@ Develop the instrument application natively on Mac while Pi capacity validation 
 
 Two focused work plans are ready:
 
-- [Mac sequencer handoffs](../../mac-sequencer-task.md): integrate TRX-SD first, then a two-track EFM-BD/TRX-SD sequencer with parameter locks. Each task ends with a report to the owner.
-- [Controller simulator plan](../../controller-simulator-plan.md): an interactive shell using the supplied panel artwork, followed by connection to the shared application. The shell can be built independently of the sequencer.
+- [Mac sequencer handoffs](../../../firmware/README.md): integrate TRX-SD first, then a two-track EFM-BD/TRX-SD sequencer with parameter locks. Each task ends with a report to the owner.
+- [Controller simulator plan](../../../firmware/README.md): an interactive shell using the supplied panel artwork, followed by connection to the shared application. The shell can be built independently of the sequencer.
 
 Start with an audio capacity experiment before implementing the complete sequencer/UI: reuse the supplied EFM C voices, exercise 16 voices and a 20-voice stress case, two filters per voice, drive, shared delay/reverb and master processing. Add dense parameter changes and repeated machine replacements. Test candidate sample rates/buffer sizes and record deadline misses, peak processing load and sustained thermal behavior. These are proposed measurements, not established performance claims.
 
@@ -65,7 +65,7 @@ Proceed with **standalone SuperCollider as the first implementation target**, co
 
 ### Implemented so far (plugin prototype)
 
-The wrapper lives in [firmware/](../../../firmware) and is described in [firmware/docs/integration.md](../../../firmware/docs/integration.md). Status:
+The wrapper lives in [firmware/](../../../firmware) and is described in [firmware/docs/integration.md](../../../firmware/tests/README.md). Status:
 
 - **Dependency audit complete.** All 30 reference voices were compiled and linked; no quoted include is missing. Nine translation units include headers that only exist under the untracked `reference/out/`, and eight more depend on those transitively through private tables — 20 voices remain outside the plugin inventory, and no tables were fabricated. Their dependencies are now present locally; the historical blocked label needs updating as voices are integrated. Report: [firmware/docs/dependency-audit.md](../../../firmware/docs/dependency-audit.md).
 - **Eleven voices are wrapped**: EFM-BD, EFM-CB, EFM-CP, EFM-CY, EFM-HH, EFM-RS, EFM-SD, EFM-XT, PI-MA, TRX-OH and TRX-SD. EFM-BD was the integration reference; TRX-SD was added on 21 October 2026 (the first wrapped voice that needs the generated `reference/out` boot tables).
@@ -76,18 +76,18 @@ The wrapper lives in [firmware/](../../../firmware) and is described in [firmwar
 - **Real-time safety**: no allocation, file I/O or locks in the render path.
 - **Validation**: native rendering and end-to-end offline SuperCollider rendering have been compared; see [validation coverage](../../../firmware/tests/README.md). Pi measurements remain pending.
 - **Live demo**: [firmware/examples/04_stress.scd](../../../firmware/examples/04_stress.scd) runs the complete graph on the Mac's own audio output at 44.1 kHz — 16 tracks and the optional 20-track stress case, two filters and drive per voice, shared delay/reverb, master drive/compression. Launched with [firmware/scripts/md_stress.sh](../../../firmware/scripts/md_stress.sh), stopped with [md_stop.sh](../../../firmware/scripts/md_stop.sh). It ran without server errors or xruns here; audible quality is for a listener to judge.
-- **Two-track sequencer (first slice)**: [firmware/sc/MDSequencer.sc](../../../firmware/sc/MDSequencer.sc) holds the pattern/base/lock model, transport and sinks; [firmware/sc/MDTwoTrack.sc](../../../firmware/sc/MDTwoTrack.sc) runs EFM-BD and TRX-SD for one 16-step pattern with live tempo, trig and lock edits. Launch: [firmware/scripts/md_sequence.sh](../../../firmware/scripts/md_sequence.sh); stop: [md_sequence_stop.sh](../../../firmware/scripts/md_sequence_stop.sh). Design and evidence: [firmware/docs/sequencer.md](../../../firmware/docs/sequencer.md).
+- **Two-track sequencer (first slice)**: [firmware/sc/MDSequencer.sc](../../../firmware/sc/MDSequencer.sc) holds the pattern/base/lock model, transport and sinks; [firmware/sc/MDTwoTrack.sc](../../../firmware/sc/MDTwoTrack.sc) runs EFM-BD and TRX-SD for one 16-step pattern with live tempo, trig and lock edits. Launch: [firmware/scripts/md_sequence.sh](../../../firmware/scripts/md_sequence.sh); stop: [md_sequence_stop.sh](../../../firmware/scripts/md_sequence_stop.sh). Design and evidence: [firmware/docs/sequencer.md](../../../firmware/requirements.md).
 - **Parameter locks are per-hit.** Locks use a separate latch path from ordinary knob smoothing: the UGen's optional `lock*` inputs are written straight into the voice's control clock at the trigger sample, and controls the previous hit latched are restored to base on the next hit. Ordinary smoothed knob behavior is unchanged. Measured on this Mac: model checks 44/44, exact per-hit engine checks 97/97 (pitch and decay, both voices, alternating and consecutive locks, first hit, loop wrap, 120/90/160 BPM), live transport checks 23/23, and native-vs-scsynth latch rendering sample-identical (max error 0).
 
 ### What still requires hardware or unfinished work
 
-- **Initial Pi bring-up passes.** Native/offline correctness, first-hit locks, two 30-second live workloads and a short block-size sweep are recorded in [the Pi report](../../../firmware/results/pi-bringup/README.md). A sustained soak, final audio interface and measured latency remain pending; see [the test plan](../../../firmware/docs/pi-measurement.md).
+- **Initial Pi bring-up passes.** Native/offline correctness, first-hit locks, two 30-second live workloads and a short block-size sweep are recorded in [the Pi report](../../../docs/archive/pi-prototype/results/pi-bringup/README.md). A sustained soak, final audio interface and measured latency remain pending; see [the test plan](pi-measurement.md).
 - **The plugin loads and renders inside scsynth.** Offline comparisons cover all 11 wrapped voices (99/99 comparisons, max sample error 0, including TRX-SD control changes and retriggers). The full stress graph also runs live on the Mac's audio device (see the live demo note above); the owner subsequently listened and reported that audio sounds fine (21 October 2026).
 - **Nineteen voices remain outside the plugin inventory.** Their `reference/out` dependencies are present locally; the audit reports 30/30 compile with the tables present. Being untracked is not the same as being absent. Integration and source packaging remain to do. TRX-SD is wrapped but, unlike the EFM set/PI-MA/TRX-CH, only builds when `reference/out/trx-b2-sine.h` and `reference/out/trx-sd-data.h` are supplied; that packaging requirement is recorded in [firmware/docs/dependency-audit.md](../../../firmware/docs/dependency-audit.md).
-- **Sequencer limits are explicit.** Per-hit locks are exact, but a ring after a locked hit continues from the locked value until the next hit; tails, lock-only steps and overlapping decay are still provisional ([sequencer notes](../../../firmware/docs/sequencer.md)). No display or panel firmware, banks, persistence, swing or microtiming.
+- **Sequencer limits are explicit.** Per-hit locks are exact, but a ring after a locked hit continues from the locked value until the next hit; tails, lock-only steps and overlapping decay are still provisional ([sequencer notes](../../../firmware/requirements.md)). No display or panel firmware, banks, persistence, swing or microtiming.
 
 ## Deployment proposal
 
 Raspberry Pi OS Lite 64-bit is proposed for the instrument, subject to testing the selected DA7212 audio board. Standalone SuperCollider is the first implementation target, conditional on the Pi capacity test, at **44.1 kHz** as specified above. See [hardware integration proposals](docs/hardware/proposals.md#9-os-and-storage-proposal) for OS, audio-service, storage, and shutdown considerations.
 
-Latest hardware evidence: [Pi 4 bring-up, 21 October 2026](../../../firmware/results/pi-bringup/README.md).
+Latest hardware evidence: [Pi 4 bring-up, 21 October 2026](../../../docs/archive/pi-prototype/results/pi-bringup/README.md).

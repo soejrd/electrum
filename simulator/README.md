@@ -1,80 +1,25 @@
-# S3 shared SOURCE renderer
+# Emulator
 
-> **Production target:** H743 owns musical state/audio; G0B1 owns the real panel. This simulator still runs its existing SuperCollider/browser reference. No STM32 hardware adapter is implemented by these launch instructions.
+Run `simulator/start.sh` from the repository root on macOS, then open [the panel](http://127.0.0.1:8766/simulator/). Requires CMake, Apple C/C++ tools, Python 3 and the local private MD tables in `reference/out`; no SuperCollider or pip packages. Ctrl-C stops it. Closing the browser leaves audio running; the active pattern’s latest working checkpoint is restored on restart. The launcher refuses an occupied port.
 
-The live panel now uses portable C compiled to browser WebAssembly; the same source compiles for Pico 2 Cortex-M33. Launch remains `simulator/start.sh`. See [display/README.md](display/README.md) for the semantic state contract, framebuffer packing, licenses, visual deviations, target-build evidence and traffic budget. Compare the supplied artwork with pixel-rendered states at `/simulator/display/review.html`.
+## Controls
 
-RECORD now toggles the owner-confirmed modes: off = track view, on = step editing. The checklist below reflects this. The old provisional browser text renderer described in the historical S2 notes has been replaced; G0B1 owns rendering on the selected hardware; the existing Cortex-M33 object remains evidence for the earlier target only. S4 is not implemented.
+- PLAY/STOP control transport; LEVEL/DATA changes tempo outside the picker. RECORD toggles step editing.
+- Default trig buttons select tracks 1–16; TRACK + TRIG selects a track while editing. Tracks 1–3 start with EFM-BD, EFM-SD and FM+STAT; tracks 4–16 have empty patterns.
+- In RECORD, tap a step under 0.5 seconds to toggle it. Hold steps and turn encoders for locks; longer holds do not toggle. Disabling a trig clears both lock banks.
+- SYNTH A–H edit source parameters. TRIGGER A–D edit ROOT, VEL, LEN and COND; see [units](../firmware/requirements.md#panel-behavior). E–H are inactive on TRIGGER.
+- FILTER cycles page 1 (BASE/WIDTH filter) and page 2 (resonator). A–H follow the [specified layouts](../firmware/requirements.md#filter-pages); both support held-step locks. FILTER+NO reloads the page that was active before the chord.
+- SHIFT+SYNTH opens machine selection at the current assignment: MD → TRX/EFM/PI → voice, or M2K → synth. LEFT/RIGHT changes column; UP/DOWN or DATA changes selection. Family changes preserve the voice type where possible. YES assigns from any column; NO moves left or exits at the first column. Assignment resets voice/source settings and source locks, preserving trigs, trigger settings/locks and mute. The waveform is decorative.
+- SHIFT+TRIG toggles mute directly. SHIFT+TRACK opens MUTE; NO closes it. Inside, TRIG toggles immediately; SHIFT+TRIG prepares toggles committed together on SHIFT release. `-` means muted, `+` prepared unmute, `X` prepared mute. Cancellation/disconnect discards preparation.
+- SHIFT+YES temporarily saves the whole active pattern; SHIFT+NO restores it, falling back to the permanent save. SOURCE+NO / TRIGGER+NO reload that page; TRACK+TRIG+NO reloads the track sound from the same baseline.
+- SETTING opens the single-pattern storage menu: save/reload whole pattern, kit or sequence. UP/DOWN or DATA selects; YES opens confirmation, YES commits, NO cancels. SHIFT+SETTING saves the whole active pattern directly. SAVED/RELOADED/error notices dismiss on the next input. A first whole-pattern save is needed before partial saves or permanent reloads.
+- SHIFT+FILTER opens AMP (repeated presses stay on AMP); plain FILTER returns to FILTER page 1. The shared FILTER LED lights for AMP. AMP edits ATK, DEC, CURV, TYPE / AMF, AMD, PAN, VOLUME. TYPE selects ONE/GATE/LOOP; SHIFT+AMF steps through tempo divisions. FILTER+NO reloads AMP when starting on that page. AM is bipolar; AMF reaches 3 kHz. See [AMP design](../docs/firmware/signal/amp.md) for ranges and behavior.
+- PERFORM, other pages and physical MASTER control are not connected yet. Full project/bank/preset management is still pending.
 
-# S2 — local playable SOURCE slice
+Storage is local in ignored `firmware/state/`: working checkpoints are separate from permanent saves, temporary snapshots clear on restart. Checkpoints run every 0.5 seconds and on clean exit. See [storage details](../firmware/README.md#pattern-storage).
 
-S1 artwork, 960 px panel limit, hidden region labels, keyboard controls and direction IDs are preserved. All adapter/frontend work lives under `simulator/`. Original artwork, sequencer classes, per-hit latch/DSP and Pico code are unchanged.
+## Development
 
-## Launch / stop
+[Firmware README](../firmware/README.md) owns architecture, build and interaction checks. `native.py` manages transport sessions and projects C++ snapshots; `app.js` handles physical input/feedback, `connection.js` requests/reconnect, `manifest.js` hit regions and `style.css` presentation. Artwork: `reference/md-controller-0.40.svg`; SYNTH's physical ID remains `source`.
 
-From the repository root:
-
-```sh
-simulator/start.sh
-```
-
-Open **http://127.0.0.1:8766/simulator/**. Requires Python 3, SuperCollider.app and the existing built `firmware/build/libMDVoices.scx`. If the plugin is missing, follow `firmware/README.md` before launching. No npm dependencies, install or build for the simulator.
-
-Press **Ctrl-C in the launch terminal** to stop the bridge, application and its private audio server. Closing the browser intentionally leaves playback running. The session starts with transport stopped; PLAY makes sound. No settings or pattern edits survive stopping the application process.
-
-The session owns private scsynth UDP 57140, sclang UDP 57141 and HTTP 8766. It refuses occupied ports and does not attach to the CLI demo or SC IDE. To run multiple independent sessions, override `MD_PANEL_AUDIO`, `MD_PANEL_OSC`, `MD_PANEL_HTTP`. `SC_APP` overrides the SuperCollider app path; `MD_TEMPO` sets initial tempo. `MD_PANEL_SILENT=1` is an explicitly labelled development mode using the real sequencer/driver with its null sink; normal launch uses live audio.
-
-## Interaction checklist
-
-RECORD/default behavior is owner-confirmed. Remaining shortcuts are provisional:
-
-- [ ] Click PLAY, then STOP. Start/stop again: pattern edits and lock bypass survive; restart begins at step 1. The application owns its Synths and clock.
-- [ ] Press RECORD to enter step editing (red LED on), press again to return to default track view (LED off). Default buttons 1/2 select the available tracks; LEDs pulse on dispatched track hits. Buttons 3–16 await additional tracks.
-- [ ] In record mode, hold TRACK with the mouse and press **1** or **2** on the keyboard (or use a second pointer on step 1/2) to select track 1 EFM-BD or track 2 TRX-SD. Those selection presses do not toggle trigs. Green bank indicator 1/2 marks the selected track.
-- [ ] In record mode, tap a step: its trig toggles **on release only for taps shorter than 0.5 seconds**. Longer holds leave it unchanged. Disabling a step immediately clears all its locks; re-enabling starts clean. Deferred toggle distinguishes a tap from a lock gesture without undoing an early edit. Green = trig; amber = trig with stored locks; muted amber = bypassed stored locks; white = last dispatched boundary.
-- [ ] Turn A–H using wheel over the encoder, or Tab to focus and Left/Right. No step held means edit that track's base, one unit per detent, clipped by the application to 0–127.
-- [ ] In record mode, hold **1–8** for steps 1–8; **Q W E R T Y U I** for steps 9–16. Turn A–H while holding: edit the stored lock, starting from the existing lock or base if absent. Release does **not** toggle the trig. Multiple held steps each receive the detent; each captures its original track. A non-trig step may store a lock but does not sound until its trig is enabled; no lock-only-hit behavior is added.
-- [ ] Hold track 1 step 5 and turn A: compare PTCH base with its stored lock in the SOURCE table. Hold track 2 step 13 and turn B to edit the default snare decay lock. The table reports base, stored lock and effective edit value separately; when several steps are held it shows the most recently pressed one and its captured track.
-- [ ] Press MODE to bypass locks, then again to restore. Stored values remain visible while held; effective values use base during bypass. The mode LED is green when enabled, orange when bypassed.
-- [ ] Hold a step and switch windows, cancel the pointer or press Release all: the gesture is cancelled without toggling a trig. Keyboard repeat does not create repeat presses.
-- [ ] Disconnect the tab/network while holding, then reconnect/reload: held inputs clear, no queued edits are replayed, and the application snapshot restores the current state. A disconnected screen is explicitly labelled; it does not claim transport stopped.
-- [ ] Background or close the browser while playing: audio continues. Reopen the URL to resume observing the same application state.
-
-SOURCE is the only page. Other page buttons, direction buttons, SHIFT, LEVEL/DATA, MASTER and encoder pushes remain physical events with no musical action in S2. They do not pretend to implement another workflow. Tab + Space/Enter operates buttons; pointer capture releases outside hit regions. Below 960 px the panel scrolls horizontally to retain usable targets.
-
-## Ownership and protocol
-
-`panel.scd` is an application-side physical gesture adapter. It calls **the existing MDSequencer command and snapshot API** (`toggleTrig`, `setBase`, `setLock`, `setLockEnabled`, `selectTrack`, `effectiveValues`, `snapshot`). MDTwoTrack owns live Synths; its existing stop/start methods free/recreate audio resources. While stopped, an MDSequencer using the same pattern supplies commands/snapshots without audio resources. It holds no second pattern and does not implement lock resolution. `~mdPanelSequencer.value` and `~mdPanelSnapshot.value` expose those same objects/commands within the application process.
-
-`bridge.py` serves only the panel assets on loopback and transports ordered requests to the private language port using OSC. It holds no pattern, parameter cache, musical timer or resolver. Browser `connection.js` serializes physical input and snapshot requests, drops unsent events after a connection failure, and fetches fresh snapshots on reconnect. There are no mutation retries after ambiguous timeouts. Protocol fields are version 1, session UUID, monotonic event `seq`, physical `type/id`, `down` or signed `delta`. The application deduplicates old sequences per session. Snapshot polling is ~10 Hz for feedback only; the existing TempoClock schedules audio independently.
-
-Application-side gesture sessions expire after 2 seconds without requests, including if the bridge dies. Blur/visibility loss/pointer cancellation send an explicit cancellation, and page exit also attempts a release beacon. Releases never stop audio. Inputs from separate browser sessions do not share holds; application selection and pattern state are shared. A snapshot/connection timeout clears local holds. This is localhost development transport, not a network deployment or final UART protocol.
-
-The snapshot's `step` means **next boundary** in the existing API. The adapter exposes `playhead` as the last dispatched boundary (`step - 1`, wrapping), or -1 when stopped. This is application scheduling state, not a measured DAC position. The 128×64 display and SOURCE table render authoritative values; there is no optimistic pattern state in the browser. In base-edit mode the table shows base; holding a step shows its stored lock alongside application-resolved effective values. Neither view claims to measure the voice's ringing tail. LED colors are approximations.
-
-The monochrome display uses the shared C renderer, integer scaled and 2:1 within the artwork opening. Long needles remain inside the circles; the changed control shows an inverted numeric label for two seconds after its last detent, then its normal name.
-
-## Verification actually run
-
-Against the real private SuperCollider server at 44100 Hz, with the existing plugin:
-
-- Track 1/2 selection, independent trig edits, all eight SOURCE base edits on track 2 without altering track 1.
-- Existing snare DEC lock increments from stored 30 to 31 while base stays separate; two simultaneously held steps acquire locks without changing their trig state.
-- Lock bypass retains every stored lock and reports base as the effective held-step value; re-enable preserves locks.
-- A held step retains track 1 when selection changes to track 2; table shows its original track.
-- Blur and pointer cancellation clear holds without a trig commit; application-side session expiry was also verified after 2.3 s without heartbeat; offline/reconnect clears holds and restores authoritative state; a new tab restores playback, selection and locks. Start/stop/start retains the same pattern.
-- Real driver progression while the entire browser page was frozen (~2.9 s) and then closed (~2.9 s). A test-only output tap recorded 7.163 s of stereo 44100 Hz audio, with non-silent audio in every complete 500 ms window (RMS 0.094–0.154). This is a bounded continuity test, not proof of zero jitter, sample alignment or hardware latency. No DSP/latch changes or revalidation claims are made.
-
-Reproducible development tests require optional Playwright plus installed Chrome. Start a **fresh** application session (the tests edit its in-memory pattern), compile the test-only recording tap, then run:
-
-```sh
-mkdir -p /tmp/md-panel-s2-probe
-MD_PROBE_DIR=/tmp/md-panel-s2-probe /Applications/SuperCollider.app/Contents/MacOS/sclang -D -u 57143 simulator/tests/audio-probe.scd
-NODE_PATH=<directory-containing-playwright> node simulator/tests/s2.cjs
-python3 simulator/tests/check_audio.py
-python3 simulator/tests/lease.py
-```
-
-The recording tap is loaded only by the tests, never by the application. Test artifacts go to `/tmp/md-panel-s2-probe/`; `screenshot.png` is the browser preview. `verify.cjs` additionally checks physical input ordering and all hit-region centres at desktop/mobile sizes, strict monochrome framebuffer, 2:1 geometry and integer scaling.
-
-Unknowns retained from S1: artwork has 36 standalone buttons versus 35 in hardware notes; physical/GPIO and final LED mappings need PCB reconciliation. Direction IDs are owner-confirmed up/left/down/right. No persistence, other pages, DSP/latch edits, production renderer or Pico firmware. **Stop here: S2 requires owner review before another slice.**
+Pixels come from the [shared C renderer](display/README.md). After display changes run `sh simulator/display/build.sh` and `node simulator/display/test.mjs`. Browser/listening acceptance is separate from terminal checks. `start-sc.sh` retains the older SuperCollider comparison host.

@@ -15,3 +15,5 @@ __pycache__/
 /hardware/easyeda/*_backup/
 /hardware/easyeda/*.eext
 /hardware/enclosure/*.bak
+
+/firmware/state/

@@ -8,3 +8,15 @@ for(const fixture of fixtures){
  pair.append(ref,result);section.append(pair);document.querySelector('#cases').append(section);renderDisplay(fixture.state,[canvas]);
 }
 document.documentElement.dataset.ready='true';
+const sweep={...fixtures[0].state,v:4,viewId:3,selectedParameter:255,locksEnabled:true};
+function animateFilter(time){
+ const phase=Math.floor(time/32)%254,value=phase<=127?phase:254-phase;
+ const effective=Array(8).fill(value);
+ renderDisplay({...sweep,effective,lockMask:0},[document.querySelector('#filter-sweep')]);
+ renderDisplay({...sweep,effective,lockMask:255},[document.querySelector('#filter-lock-sweep')]);
+ const resonator=[24+Math.round(value*72/127),value,value,value,Math.floor(value*4/127),value,value,value];
+ renderDisplay({...sweep,viewId:4,effective:resonator,lockMask:0},[document.querySelector('#resonator-sweep')]);
+ renderDisplay({...sweep,viewId:4,effective:resonator,lockMask:255},[document.querySelector('#resonator-lock-sweep')]);
+ requestAnimationFrame(animateFilter);
+}
+requestAnimationFrame(animateFilter);

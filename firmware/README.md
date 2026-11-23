@@ -1,174 +1,76 @@
-# MD voice UGens (SuperCollider plugin)
+# Firmware
 
-> **26 October 2026:** Current production target is H743IIT6 + G0B1RCT6; see [software direction](../software.md). This directory currently implements the desktop/Pi SuperCollider reference and portable C voices, not a complete STM32 firmware build. Keep these build/run instructions for that working reference.
+Start the macOS emulator with `simulator/start.sh`; see [controls](../simulator/README.md). The portable runtime runs at 44.1 kHz with sixteen tracks, sixteen steps, 30 MD drum machines and twelve M2K synth machines. SOURCE/TRIGGER and both FILTER pages plus AMP, per-hit locks, machine assignment and muting work. The active pattern now has desktop save/reload and working-state recovery.
 
-Wraps the supplied C drum voices from [`../reference/machines/`](../reference/machines/)
-as a compiled SuperCollider UGen plugin. The DSP is used as-is: no translation
-to Faust/Rust, no re-derivation, no optimisation. The reference tree is left
-untouched and the same C also builds into a SuperCollider-free native renderer.
+Daisy Seed Rev5/STM32H750 runs the instrument; STM32G0B1RCT6 handles the panel. Neither target has been validated on hardware. Intended behavior and routing live in [requirements.md](requirements.md); remaining work lives in [TASKS.md](../TASKS.md).
 
-Design and behavior details: [docs/integration.md](docs/integration.md).
-Voice availability: [docs/dependency-audit.md](docs/dependency-audit.md).
-Pi measurement procedure: [docs/pi-measurement.md](docs/pi-measurement.md).
+## Code ownership
 
-## Layout
+| Change | Location |
+| --- | --- |
+| Sequencing, pattern state, locks, routing and mix | `src/core/instrument.h` |
+| Gestures, pages, picker and modal windows | `src/core/controller.h` |
+| Machine interface and adapters | `src/core/engine.h`, other files in `src/core/` |
+| Existing MD synthesis and instance wrapper | `../reference/machines/`, `src/md_voice_instance.*` |
+| Imported M2K synthesis and provenance | [vendor-src/mono2k](vendor-src/mono2k/README.md) |
+| Pattern data, JSON validation and restore-point policy | `src/core/pattern.*` |
+| Desktop durable files | `../simulator/storage.py` |
+| macOS AudioQueue and desktop C interface | `tools/md_live.cpp` |
+| HTTP sessions and snapshot-to-JSON projection | `../simulator/native.py` |
+| Display layouts and pixels | [../simulator/display](../simulator/display/README.md) |
 
-```
-firmware/
-  CMakeLists.txt          build for the plugin, the native renderer and the bench
-  voices.json             voice inventory: buildable + blocked, with reasons
-  src/
-    md_voice_instance.[ch]  per-instance wrapper; no SuperCollider dependency
-    md_voice_ugen.cpp       the UGen (rate guard, RT memory, trigger edges)
-    md_voice_registry.[ch]  generated: buildable voices
-    md_voice_voices.inc     generated: per-voice ctor/load
-  sc/
-    generated/MDVoices.sc   generated: one class per buildable voice
-    MDVoices.sc             hand-written inventory helpers
-    MDTrigger.sc            gate helpers for trigger inputs
-  tools/
-    gen_sc_classes.py       regenerate everything generated from voices.json
-    md_dependency_audit.py  regenerate the dependency report
-    md_render.c             native renderer (direct C, no SuperCollider)
-    md_bench.c              capacity/stress harness (no SuperCollider)
-  tests/                    SynthDef generation and the comparison runner
-  examples/                 runnable SuperCollider scripts
-  scripts/                  macOS launch/stop scripts for the live stress demo
-  vendor/supercollider/     SuperCollider source, for the plugin headers only
-```
+Controller has one serialized control owner and sends typed commands through a bounded SPSC queue. Only the audio owner mutates Instrument; hosts read published snapshots. Keep allocation, locks, files, flash writes and network operations outside rendering. Hosts provide monotonic input time, ordering and session release; disconnect must discard held inputs and pending gestures without replaying edits. Desktop ABI/display bytes are not the final UART protocol.
 
-## Prerequisites
+Seed will use libDaisy hardware adapters around the same core. G0 scans controls and renders semantic display/LED state; musical state and sample timing stay on Seed. DaisySP supplies the filter/one-pole primitives and modal resonator SVF. Preserve existing MD/M2K engines and internal processing cadence.
 
-- CMake 3.16+ and a C99/C++17 toolchain.
-- SuperCollider's `plugin_interface` headers. Either clone SuperCollider into
-  `firmware/vendor/supercollider`, or point the build at an existing tree:
+## Build and checks
 
-  ```
-  cmake -S firmware -B firmware/build -DSC_SOURCE_DIR=/path/to/supercollider
-  ```
+From the repository root:
 
-  `SC_INCLUDE_DIR` can also be set directly if the headers are already
-  unpacked somewhere (a directory containing `plugin_interface/SC_PlugIn.h`).
-
-SuperCollider itself is not needed to build the plugin, and not needed at all
-for `md_render`/`md_bench`.
-
-## Build
-
-```
-cmake -S firmware -B firmware/build -DCMAKE_BUILD_TYPE=Release
-cmake --build firmware/build -j
+```sh
+cmake -S firmware -B firmware/build/live -DMD_BUILD_SC_PLUGIN=OFF -DMD_VOICE_SET=MDKIT -DCMAKE_BUILD_TYPE=Release
+cmake --build firmware/build/live -j 4
+ctest --test-dir firmware/build/live --output-on-failure
+python3 simulator/tests/native_trigger.py
+python3 simulator/tests/native_picker.py
+python3 simulator/tests/native_mute.py
+python3 simulator/tests/native_reconnect.py
+python3 simulator/tests/native_storage.py
+python3 simulator/tests/native_filter.py
+python3 simulator/tests/native_amp.py
 ```
 
-Outputs:
+`MDKIT` requires private headers already present in `reference/out`; do not fabricate, regenerate or commit replacements. `PANEL` (EFM-BD/SD) and `EFM_BD` provide builds without private tables or SuperCollider. Default `ALL` is the older SC subset. The generated [dependency audit](docs/dependency-audit.md) lists table requirements.
 
-- `firmware/build/libMDVoices.scx` (`.so` on Linux) - the plugin.
-- `firmware/build/md_render` - native renderer.
-- `firmware/build/md_bench` - capacity harness.
+Optional `-DMD_MONO2K_REFERENCE_DIR=/path/to/mono2k` enables oscillator comparisons against the pinned upstream checkout named in the vendor README. Clear it with `-DMD_MONO2K_REFERENCE_DIR=` if unavailable. These tests establish bounded parity, not full preset equivalence, listening acceptance or Seed capacity. SC remains a comparison reference: [checks](tests/README.md), [examples](examples/README.md).
 
-## Install
+## Adding machines and interactions
 
-Copy the plugin and the class files where SuperCollider will find them:
+Implement `Machine` with independent state, note/gate/control/reset operations and chunk-invariant rendering. Register sources and update `tools/gen_emulator_catalog.py` for new machine/model mappings. Run:
 
-```
-# plugin
-mkdir -p ~/.local/share/SuperCollider/Extensions
-cp firmware/build/libMDVoices.scx ~/.local/share/SuperCollider/Extensions/
-
-# classes
-cp firmware/sc/generated/MDVoices.sc firmware/sc/MDVoices.sc \
-   firmware/sc/MDTrigger.sc ~/.local/share/SuperCollider/Extensions/
+```sh
+python3 firmware/tools/gen_emulator_catalog.py
+sh simulator/display/build.sh
+node simulator/display/test.mjs
 ```
 
-Or `cmake --install firmware/build` for the plugin alone. On the Pi, follow the
-SuperCollider Raspberry Pi build notes and start `scsynth` at **44100 Hz**; the
-plugin refuses other rates on purpose.
+The generator owns `machines.json`, `src/core/catalog.h`, the MDKIT registry and CMake source list; display generation consumes that catalog. `voices.json` and `tools/gen_sc_classes.py` belong to the older SC subset. Keep imported source notices and pinned provenance beside the source. Test duplicate instances, assignment/reset, source/trigger locks, gate release and callback-size independence.
 
-To run without installing, add `firmware/sc` to the language startup include paths and supply the built plugin directory to the server. See [validation instructions](tests/README.md).
+Pages and modal windows belong in Controller and the shared display renderer. Define input consumption and entry/exit transitions; cancel held-step edits on modal entry. MUTE has one session owner: SHIFT-up commits its prepared batch, while NO/cancel/release/expiry discards it. Repeated entry is idempotent; new sessions inherit no window or held modifiers. Run all four interaction regressions after changing this behavior.
 
-## Use
+## Pattern storage
 
-```
-// needs the plugin on SC_PLUGIN_PATH and the class files loaded
-(
-{
-    var trig = Impulse.ar(MouseX.kr(1, 20));
-    MD_EFM_BD.ar(trig, ptch: 64, dec: 80)
-}.play;
-)
-```
+Schema 7 stores sixteen tracks × sixteen steps, stable `md:`/`m2k:` machine keys, eight source bases/locks, four trigger bases/locks, eight filter, eight resonator and eight AMP bases/locks, tempo and an ASCII pattern name (up to 32 characters). Absent locks are JSON `null`. Unknown versions/machines/fields, wrong dimensions, duplicate keys, invalid types/ranges and oversized files are rejected before live state changes. Schemas 1–4 introduce default AMP values; schemas 5/6 migrate the earlier AMF encoding to the half-note–3 kHz range. Schema 1 introduces default filter/resonator values. Schemas 2/3 merge HP/LP resonance by maximum, keep B-ENV as ENV, initialize DELAY/DRIVE to zero and EXCITE to unity (64), and discard obsolete control locks after validation. Filter integers use the absolute base/width mapping. Future field changes require a deliberate schema update.
 
-Every generated class takes the trigger first, then its controls as keyword
-arguments in stock knob order, 0..127, defaulting to 64. `MDVoices.buildable`
-lists what exists; `MDVoices.classFor(\EFM_BD)` returns the class.
+The portable core owns captures, atomic replacement and temporary/permanent restore points. One bounded transfer slot is ordered with normal commands; JSON parsing and file work stay on the control owner. Reload preserves play/stop state, transport phase and current global mutes. Kit reload changes machine/source/filter/resonator settings; sequence reload changes tempo, trigs and locks; page/preset reload changes only its selected track data.
 
-`MDTrigger.gate` turns an impulse or a held gate into a clean voice trigger;
-`MDTrigger.gateAt` adds a sample offset for microtiming.
+Desktop storage defaults to ignored `firmware/state/` (`python3 simulator/native.py --data-dir /path` overrides it). Working state checkpoints every 0.5 seconds and at clean exit; permanent saves change only on explicit save. Each has two checksummed generations, temp-file/fsync/rename commits and directory sync. Startup chooses the newest schema-valid copy; if neither is valid it reports an error and leaves files intact. One process may own a storage directory. Recent edits after the last checkpoint can be lost on abrupt termination; Seed power-loss recovery is unvalidated.
 
-## Validation
+This is one active pattern, not the full project/bank/preset manager. Temporary snapshots clear on restart. Bank switching, global-mute/project persistence, flash partitions and Seed file/flash adapters remain separate work. Panel controls: [emulator](../simulator/README.md).
 
-Runnable checks, in order of cost:
+## Current limits
 
-```
-# 1. the native renderer can list and render every wrapped voice
-./firmware/build/md_render --list
-./firmware/build/md_render --voice EFM_BD --frames 8192 --chunk 512 --trigger 0 --raw /tmp/a.raw
-
-# 2. chunk-size independence: same input, different host block sizes
-./firmware/build/md_render --voice EFM_BD --frames 8192 --chunk 37 --trigger 0 --raw /tmp/b.raw
-cmp /tmp/a.raw /tmp/b.raw      # must be identical
-
-# 3. scenario scripts: dense updates, retriggers, replacement
-./firmware/build/md_render --voice TRX_OH --script tests/scenarios/dense.txt --raw /tmp/c.raw
-
-# 4. capacity/stress (desktop figures are NOT Pi figures)
-./firmware/build/md_bench --voices 16 --block 64 --seconds 30
-./firmware/build/md_bench --voices 20 --block 64 --seconds 30
-
-# 5. live stress graph on the Mac's own audio output at 44.1 kHz
-firmware/scripts/md_stress.sh                 # 16 tracks
-MD_TRACKS=20 firmware/scripts/md_stress.sh    # 20-track stress case
-firmware/scripts/md_stop.sh                   # stop (or Ctrl-C in the launcher)
-```
-
-The SuperCollider-side comparison - render the same scenario through the UGen in
-`scsynth` and diff against `md_render` - is written up in
-[tests/README.md](tests/README.md), together with the live run that was executed
-on this Mac. Nothing there is a Pi measurement.
-
-## Regenerating
-
-After editing `voices.json`:
-
-```
-python3 firmware/tools/gen_sc_classes.py
-```
-
-This rewrites `src/md_voice_registry.[ch]`, `src/md_voice_voices.inc` and
-`sc/generated/`. Do not edit those by hand. The dependency report is regenerated
-with:
-
-```
-python3 firmware/tools/md_dependency_audit.py
-```
-
-## Licensing and provenance
-
-The voice sources under `reference/machines/` are SPDX `MIT`. The generated and
-hand-written files in this directory are `MIT` as well, except
-`vendor/supercollider/`, which is SuperCollider's own GPL-licensed source,
-vendored only for its plugin interface headers; it is not part of the plugin
-binary's sources and not modified. Keep the SPDX headers and the
-`reference/out` provenance comments intact.
-
-## Not built here
-
-Sequencer, pattern model, display and panel firmware are out of scope for this
-task. Nineteen voices remain blocked on private tables under `reference/out`
-that are absent locally; see [docs/dependency-audit.md](docs/dependency-audit.md).
-
-TRX-SD is wrapped, but unlike the EFM set/PI-MA/TRX-CH it does not compile
-without `reference/out`: it includes the untracked `trx-b2-sine.h` and
-`trx-sd-data.h`. Packaging the plugin therefore requires those two generated
-tables to be supplied (see the packaging note in
-[docs/dependency-audit.md](docs/dependency-audit.md)).
+- MD note pitch uses playback-rate interpolation, including envelope-time changes, without an anti-alias filter. Drum gate release preserves one-shot tails.
+- M2K uses a local attack/release/velocity wrapper; stereo side output, full upstream effects/amp chain, legato and glide are absent. See vendor notes for SID routing, DIGI bank and reserved VOX controls.
+- All 42 machine candidates per track are preallocated for desktop assignment. Seed needs an actual memory/stack/flash budget and measured callback load.
+- Seed flash storage, full effects, MIDI/USB audio and panel firmware remain unimplemented. Qualify the selected 44.1 kHz clock/WM8731 configuration on Seed before expanding DSP; desktop success is not hardware evidence.

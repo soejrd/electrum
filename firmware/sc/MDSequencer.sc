@@ -32,7 +32,7 @@
  *
  * The latch also updates the voice's control target, so the ring after a lock
  * continues from the locked value until the next event resets it to base. That
- * ring/tail rule is provisional; see docs/sequencer.md.
+ * ring/tail rule is provisional; see firmware/requirements.md.
  */
 MDPatternStep {
     var <>trig;                 /* Boolean: does this step fire the voice */

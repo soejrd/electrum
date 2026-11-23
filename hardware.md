@@ -43,6 +43,6 @@ PCB stack-up selected by owner: **2 layers, nominal 1.6 mm, 1 oz copper**, using
 
 ## What remains
 
-Pre-order status, 20 November 2026: **PJ-3200 / C2689690 is selected for all five jacks; owner schematic/PCB replacement and affected release checks/exports are pending before ordering.** See the [release result](docs/hardware/tasks/pcb/06-check-release.md#result). The five owner confirmations from 19 November remain the baseline for unchanged work, not a fresh agent CAD review or approval of the replacement. Production sample rate, USB/standby firmware and flash partitioning remain firmware integration work. Bench measurements follow assembly; documented allocations are not measured maxima. Enclosure work remains deferred.
+Pre-order status, 20 November 2026: **PJ-3200 / C2689690 is selected for all five jacks; owner schematic/PCB replacement and affected release checks/exports are pending before ordering.** See the [release result](docs/hardware/tasks/pcb/06-check-release.md#result). The five owner confirmations from 19 November remain the baseline for unchanged work, not a fresh agent CAD review or approval of the replacement. Selected 44.1 kHz rate qualification, USB/standby firmware and flash partitioning remain firmware integration work. Bench measurements follow assembly; documented allocations are not measured maxima. Enclosure work remains deferred.
 
 [Archived designs](docs/archive/discrete-stm32/README.md) are historical, not circuit instructions for this carrier. [TASKS.md](TASKS.md) tracks assigned work.

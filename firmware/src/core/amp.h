@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: MIT
+#pragma once
+#include "fx_parameters.h"
+#include <algorithm>
+#include <cmath>
+namespace md {
+// Audio-owner only. Envelope stages are explicitly gate aware; no allocation.
+class Amp {
+    FxValues values_=amp_defaults;
+    float level_=0,start_=0,phase_=0,progress_=0,attack_=1,decay_=1,curve_=1,freq_=2,depth_=0,volume_=1;
+    unsigned remaining_=0;
+    int stage_=0;
+    bool gated_=false;
+    void enter(int stage){stage_=stage;progress_=0;start_=level_;}
+public:
+    float left=1,right=1;
+    void reset(){level_=phase_=progress_=0;stage_=0;remaining_=0;gated_=false;}
+    void controls(const FxValues& v,int bpm){
+        values_=v;attack_=v[0]==0?1:1.f/(44.1f*std::pow(10000.f,v[0]/127.f));
+        decay_=1.f/(220.5f*std::pow(4000.f,v[1]/127.f));
+        curve_=std::pow(4.f,(v[3]-64)/64.f);freq_=amp_frequency(v[4],bpm);depth_=v[5]/127.f;volume_=v[7]/127.f;
+        float pan=std::clamp((v[6]-64)/63.f,-1.f,1.f);
+        // Equal-power pan, unity per channel at centre (preserves old mix gain).
+        left=std::sqrt(2.f)*std::cos((pan+1)*.7853981634f);right=std::sqrt(2.f)*std::sin((pan+1)*.7853981634f);
+    }
+    void trigger(unsigned gate){level_=0;remaining_=gate;gated_=true;enter(1);}
+    float process(float in){
+        if(gated_&&remaining_--==0){gated_=false;if(values_[2]!=0)enter(3);}
+        if(stage_==1){progress_=std::min(1.f,progress_+attack_);level_=start_+(1-start_)*std::pow(progress_,curve_);if(progress_>=1)enter(values_[2]==1&&gated_?2:3);}
+        else if(stage_==2){if(values_[2]!=1||!gated_)enter(3);}
+        else if(stage_==3){progress_=std::min(1.f,progress_+decay_);level_=start_*std::pow(1-progress_,curve_);if(progress_>=1){if(values_[2]==2&&gated_)enter(1);else stage_=0;}}
+        float sine=std::sin(phase_*6.283185307f);phase_+=freq_/44100.f;phase_-=std::floor(phase_);
+        float modulation=sine;
+        return in*level_*volume_*(1-depth_+depth_*modulation);
+    }
+};
+}

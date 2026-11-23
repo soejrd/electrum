@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: GPL-3.0-only
+#pragma once
+#include <array>
+#include <algorithm>
+#include "fx_parameters.h"
+#include "Filters/svf.h"
+#include "Filters/onepole.h"
+#include "PhysicalModeling/resonator.h"
+namespace md {
+class TrackFx {
+    daisysp::Svf hp_,lp_;
+    daisysp::OnePole hp1_,lp1_,lp2_;
+    daisysp::ResonatorSvf<4> modal_[3];
+    std::array<float,1352> line_{};
+    float damp_[4]{},apx_[4]{},apy_[4]{};
+    float lengths_[4]{},from_lengths_[4]{},taps_[4]{},from_taps_[4]{},gains_[4]{};
+    float freq_[12]{},q_[12]{},gain_[12]{};
+    FxValues filter_=filter_defaults,reson_=resonator_defaults;
+    unsigned clock_=0,write_=0,quiet_=0;
+    int model_=0,fade_=0,note_=60,stage_=0;
+    float envelope_=0,key_=0,damping_=1,allpass_=0,peak_=0;
+    bool ringing_=false;
+    FxValues cached_filter_{},cached_reson_{};
+    int cached_note_=-1,cached_model_=-1;
+    float cached_env_=-1,cached_key_=-999;
+    float hp_hz_=1,lp_hz_=20000;
+    bool hp_bypass_=true,lp_bypass_=true;
+    unsigned envelope_delay_=0;
+    float drive_amount_=0,drive_gain_=1,drive_makeup_=1;
+    void coefficients();
+    void resonator_coefficients();
+    void clear_resonator();
+    float resonator(float);
+public:
+    TrackFx(){reset();}
+    void reset();
+    void controls(const FxValues& filter,const FxValues& reson){filter_=filter;reson_=reson;}
+    void trigger(int note);
+    float process(float);
+    float envelope()const{return envelope_;}
+    float high_cutoff()const{return hp_hz_;}
+    float low_cutoff()const{return lp_hz_;}
+    float resonator_note()const{return std::clamp(reson_[1]+key_,0.f,127.f);}
+};
+}

@@ -1,6 +1,6 @@
 # Memory, storage and runtime rate
 
-30 October 2026 · [Source evidence](daisy-seed-source-check.md)
+12 November 2026 · [Source evidence](daisy-seed-source-check.md)
 
 | Resource | Role / constraint |
 | --- | --- |
@@ -12,4 +12,4 @@
 
 Buffer duration depends on format: allocating all 64 MiB at 48 kHz would hold about 175 seconds of stereo float32 or 233 seconds of stereo packed 24-bit. Real capacity is lower after other allocations; the advertised ten-minute figure is not a general stereo recording guarantee.
 
-The existing DSP reference is **44.1 kHz**. Standard libDaisy settings include 48/96 kHz but not 44.1 kHz. Production rate is open: qualify custom 44.1 kHz clock/codec configuration or deliberately adapt and test the DSP at 48 kHz. Label temporary bench rates clearly. Sample-rate capability alone does not establish full sixteen-track DSP performance.
+**Selected production/engine rate: 44.1 kHz**, confirmed by the owner on 12 November 2026, matching the existing DSP reference. Standard libDaisy settings include 48/96 kHz but not 44.1 kHz. Qualify a custom 44.1 kHz clock/codec configuration on the actual Rev5 Seed; this selection is a requirement, not a demonstrated hardware result. If it cannot meet clock/codec/USB constraints, return the evidence to the owner before changing the product rate. Label any temporary bench rates clearly. Sample-rate capability alone does not establish full sixteen-track DSP performance.
