@@ -1,0 +1,5 @@
+# Large CAD sources and exports use Git LFS.
+hardware/easyeda/*.eprj2 filter=lfs diff=lfs merge=lfs -text
+hardware/enclosure/*.sc filter=lfs diff=lfs merge=lfs -text
+hardware/PCB/*.step filter=lfs diff=lfs merge=lfs -text
+hardware/PCB/*.obj filter=lfs diff=lfs merge=lfs -text

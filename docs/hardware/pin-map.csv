@@ -49,3 +49,5 @@ G0B1,SWDIO,PA13,45,Dedicated,,
 G0B1,SWCLK_BOOT0,PA14,46,Dedicated,,
 G0B1,NRST,PF2,12,Dedicated,,
 G0B1,MAIN_ENABLE,PB12,32,GPIO,,output active high; 100k pulldown; startup admission only
+G0B1,PANEL_RUN,PB14,34,GPIO,,push-pull active high; preload low; low speed
+G0B1,SEED_LINK,PB15,35,GPIO,,push-pull active high; preload low; low speed

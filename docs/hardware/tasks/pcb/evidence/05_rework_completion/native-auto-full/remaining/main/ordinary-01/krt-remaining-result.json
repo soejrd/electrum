@@ -1,0 +1,734 @@
+{
+  "stage": "remaining",
+  "backend": "krt",
+  "status": "completed",
+  "attempted": true,
+  "inputBoard": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\routing-board.kicad_pcb",
+  "outputBoard": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\05-main-01.kicad_pcb",
+  "command": [
+    "C:\\Users\\Sjoerd\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "-c",
+    "import importlib,importlib.util,json,os,runpy,sys;sys.dont_write_bytecode=True;script=sys.argv[1];sys.path[:0]=[os.path.dirname(script),*[\"C:\\\\Users\\\\Sjoerd\\\\AppData\\\\Roaming\\\\npm\\\\node_modules\\\\easyeda-copilot-mcp\\\\node_modules\\\\eda-copilot-router\\\\assets\\\\krt-patches\",\"C:\\\\Users\\\\Sjoerd\\\\AppData\\\\Local\\\\eda-copilot\\\\router\\\\runtimes\\\\krt\\\\0.22.0\\\\cpython-310-win32-x64\"]];importlib.import_module('copilot_router_krt_patch') if importlib.util.find_spec('copilot_router_krt_patch') else None;tool_args=json.load(open(sys.argv[2],encoding='utf-8'));isinstance(tool_args,list) or (_ for _ in ()).throw(RuntimeError('KRT args sidecar must contain a JSON array'));sys.argv=[script,*[str(value) for value in tool_args]];runpy.run_path(script,run_name='__main__')",
+    "C:\\Users\\Sjoerd\\AppData\\Local\\eda-copilot\\router\\backends\\krt\\0.22.0\\plugins\\py_router\\route.py",
+    "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\main\\ordinary-01\\krt-remaining-args.json"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "elapsedMs": 13310.298300000002,
+  "stdout": "<stored in A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\main\\ordinary-01\\krt-remaining.stdout.log>",
+  "stderr": "",
+  "jsonSummaries": [
+    {
+      "routed_single": [],
+      "failed_single": [],
+      "open_single": [],
+      "failed_multipoint": [
+        {
+          "net_name": "3V3_SEED",
+          "failed_pads": [
+            {
+              "component_ref": "R40",
+              "pad_number": "?",
+              "x": 122.6736,
+              "y": -51.1811
+            }
+          ]
+        }
+      ],
+      "multipoint_nets": 1,
+      "multipoint_pads_connected": 4,
+      "multipoint_pads_total": 5,
+      "multipoint_edges_routed": 0,
+      "multipoint_edges_failed": 1,
+      "ripup_success_pairs": [],
+      "rerouted_pairs": [],
+      "single_ended_target_swaps": [],
+      "layer_swaps": 0,
+      "successful": 0,
+      "failed": 1,
+      "total_time": 0.55,
+      "total_iterations": 820000,
+      "total_vias": 4,
+      "cleanup_disconnected": [],
+      "min_clearance_used": 0.17,
+      "design_rules": {
+        "escalation_policy": "fab",
+        "fab_tier": "auto",
+        "board_floors": {
+          "clearance": 0.152,
+          "track_width": 0.127,
+          "via_diameter": 0.508,
+          "via_drill": 0.3048,
+          "board_edge": 0.3
+        },
+        "count": 0,
+        "nets": [],
+        "narrowed": [],
+        "min_delivered": {},
+        "fab_tier_escalations": 0,
+        "fab_tier_contexts": [],
+        "unsupported_rules": []
+      },
+      "preexisting_rips": {
+        "OLED_SCL": "original copper restored [was blocking '3V3_SEED']",
+        "OLED_SDA": "rerouted [was blocking '3V3_SEED']",
+        "MIDI_OUT_RING": "original copper restored [was blocking '3V3_SEED']"
+      },
+      "stacked_copper": [
+        {
+          "category": "stacked-copper",
+          "net": "GND",
+          "layer": "F.Cu",
+          "x": 109.751,
+          "y": -49.803,
+          "detail": "2 duplicate segments stacked on (109.751, -49.803)-(109.751, -49.799)",
+          "size": 0.003999999999997783
+        },
+        {
+          "category": "stacked-copper",
+          "net": "GND",
+          "layer": "F.Cu",
+          "x": 110.5,
+          "y": -46.5,
+          "detail": "2 duplicate segments stacked on (110.500, -46.500)-(110.501, -46.495)",
+          "size": 0.0050990195135962296
+        }
+      ],
+      "oracle_check": "disabled",
+      "protected_skipped": {
+        "pre-existing rip candidacy": {
+          "$1N239": "locked",
+          "$1N157": "locked",
+          "$1N201": "locked",
+          "$1N162": "locked",
+          "$1N161": "locked",
+          "$1N168": "locked",
+          "$1N167": "locked",
+          "$1N166": "locked",
+          "$1N173": "locked",
+          "$1N171": "locked",
+          "$1N198": "locked",
+          "$1N182": "locked",
+          "$1N188": "locked",
+          "ENC2_SW_E": "locked",
+          "POT_WIPER": "locked",
+          "USB_CC2": "locked",
+          "USB_DN": "locked",
+          "USB_SHIELD": "locked",
+          "AUDIO_OUT_L": "locked",
+          "HEADPHONE_INR": "locked",
+          "AUDIO_OUT_R": "locked",
+          "AUDIO_IN_TIP": "locked",
+          "MIDI_IN_CATHODE": "locked",
+          "MIDI_IN_ANODE": "locked",
+          "HEADPHONE_L": "locked",
+          "HEADPHONE_EN": "locked",
+          "HEADPHONE_SEED_EN": "locked",
+          "MIDI_RX": "locked",
+          "MIDI_TX_SEED": "locked"
+        }
+      },
+      "blockers": [
+        {
+          "net": "3V3_SEED",
+          "stage": "phase3",
+          "blocked_by": [
+            {
+              "net": "MATRIX_ROW2",
+              "blocked_count": 92,
+              "unique_cells": 92,
+              "track_cells": 92,
+              "via_cells": 0,
+              "near_target_cells": 0,
+              "near_source_cells": 0
+            },
+            {
+              "net": "ENC1_B",
+              "blocked_count": 79,
+              "unique_cells": 79,
+              "track_cells": 79,
+              "via_cells": 0,
+              "near_target_cells": 0,
+              "near_source_cells": 0
+            },
+            {
+              "net": "ENC7_A",
+              "blocked_count": 28,
+              "unique_cells": 28,
+              "track_cells": 28,
+              "via_cells": 0,
+              "near_target_cells": 0,
+              "near_source_cells": 0
+            },
+            {
+              "net": "MIDI_OUT_RING",
+              "blocked_count": 23,
+              "unique_cells": 23,
+              "track_cells": 23,
+              "via_cells": 0,
+              "near_target_cells": 0,
+              "near_source_cells": 0
+            },
+            {
+              "net": "MIDI_OUT_TIP",
+              "blocked_count": 15,
+              "unique_cells": 15,
+              "track_cells": 15,
+              "via_cells": 0,
+              "near_target_cells": 0,
+              "near_source_cells": 0
+            },
+            {
+              "net": "MIDI_TX_GATE",
+              "blocked_count": 14,
+              "unique_cells": 14,
+              "track_cells": 14,
+              "via_cells": 0,
+              "near_target_cells": 0,
+              "near_source_cells": 0
+            },
+            {
+              "net": "ENC1_A",
+              "blocked_count": 12,
+              "unique_cells": 12,
+              "track_cells": 12,
+              "via_cells": 0,
+              "near_target_cells": 0,
+              "near_source_cells": 0
+            },
+            {
+              "net": "MIDI_OUT_DRAIN",
+              "blocked_count": 10,
+              "unique_cells": 10,
+              "track_cells": 10,
+              "via_cells": 0,
+              "near_target_cells": 0,
+              "near_source_cells": 0
+            },
+            {
+              "net": "$1N123",
+              "blocked_count": 1,
+              "unique_cells": 1,
+              "track_cells": 1,
+              "via_cells": 0,
+              "near_target_cells": 0,
+              "near_source_cells": 0
+            }
+          ]
+        },
+        {
+          "net": "3V3_SEED",
+          "stage": "preexisting",
+          "blocked_by": [
+            {
+              "net": "MATRIX_COL4",
+              "preexisting": true
+            },
+            {
+              "net": "MATRIX_COL9",
+              "preexisting": true
+            },
+            {
+              "net": "MATRIX_COL1",
+              "preexisting": true
+            },
+            {
+              "net": "MATRIX_COL8",
+              "preexisting": true
+            },
+            {
+              "net": "MATRIX_COL3",
+              "preexisting": true
+            },
+            {
+              "net": "MATRIX_ROW4",
+              "preexisting": true
+            }
+          ]
+        }
+      ],
+      "pad_pairs_connected": 6,
+      "pad_pairs_total": 7,
+      "pad_pairs_open": [
+        {
+          "net": "3V3_SEED",
+          "pairs_connected": 3,
+          "pairs_total": 4,
+          "outcome": "open",
+          "open_subtype": "partial"
+        }
+      ],
+      "scope": "run",
+      "env_knobs": {
+        "KICAD_BARE_PAD_ESCAPE": "0",
+        "KICAD_DYNAMIC_ITERATIONS": "0",
+        "KICAD_DYNAMIC_ITERATIONS_CLAMP": "200000",
+        "KICAD_FINALIZE_RIP": "1",
+        "KICAD_IMPEDANCE_NECKDOWN": "1",
+        "KICAD_NET_RESCUE": "0",
+        "KICAD_PLANE_FINALIZE": "0",
+        "KICAD_RESCUE_CAP_MOVE": "0",
+        "KICAD_RIP_PREEXISTING": "1",
+        "KICAD_TERMINAL_ESCALATION": "0"
+      }
+    },
+    {
+      "routed_single": [],
+      "failed_single": [],
+      "open_single": [],
+      "failed_multipoint": [
+        {
+          "net_name": "3V3_SEED",
+          "failed_pads": [
+            {
+              "component_ref": "R40",
+              "pad_number": "?",
+              "x": 122.6736,
+              "y": -51.1811
+            }
+          ]
+        }
+      ],
+      "multipoint_nets": 1,
+      "multipoint_pads_connected": 4,
+      "multipoint_pads_total": 5,
+      "multipoint_edges_routed": 0,
+      "multipoint_edges_failed": 1,
+      "ripup_success_pairs": [],
+      "rerouted_pairs": [],
+      "single_ended_target_swaps": [],
+      "layer_swaps": 0,
+      "successful": 0,
+      "failed": 1,
+      "total_time": 0.48,
+      "total_iterations": 820000,
+      "total_vias": 0,
+      "cleanup_disconnected": [],
+      "min_clearance_used": 0.17,
+      "design_rules": {
+        "escalation_policy": "fab",
+        "fab_tier": "auto",
+        "board_floors": {
+          "clearance": 0.152,
+          "track_width": 0.127,
+          "via_diameter": 0.508,
+          "via_drill": 0.3048,
+          "board_edge": 0.3
+        },
+        "count": 0,
+        "nets": [],
+        "narrowed": [],
+        "min_delivered": {},
+        "fab_tier_escalations": 0,
+        "fab_tier_contexts": [],
+        "unsupported_rules": []
+      },
+      "stacked_copper": [
+        {
+          "category": "stacked-copper",
+          "net": "GND",
+          "layer": "F.Cu",
+          "x": 109.751,
+          "y": -49.803,
+          "detail": "2 duplicate segments stacked on (109.751, -49.803)-(109.751, -49.799)",
+          "size": 0.003999999999997783
+        },
+        {
+          "category": "stacked-copper",
+          "net": "GND",
+          "layer": "F.Cu",
+          "x": 110.5,
+          "y": -46.5,
+          "detail": "2 duplicate segments stacked on (110.500, -46.500)-(110.501, -46.495)",
+          "size": 0.0050990195135962296
+        }
+      ],
+      "oracle_check": "skipped",
+      "protected_skipped": {
+        "pre-existing rip candidacy": {
+          "$1N239": "locked",
+          "$1N157": "locked",
+          "$1N201": "locked",
+          "$1N162": "locked",
+          "$1N161": "locked",
+          "$1N168": "locked",
+          "$1N167": "locked",
+          "$1N166": "locked",
+          "$1N173": "locked",
+          "$1N171": "locked",
+          "$1N198": "locked",
+          "$1N182": "locked",
+          "$1N188": "locked",
+          "ENC2_SW_E": "locked",
+          "POT_WIPER": "locked",
+          "USB_CC2": "locked",
+          "USB_DN": "locked",
+          "USB_SHIELD": "locked",
+          "AUDIO_OUT_L": "locked",
+          "HEADPHONE_INR": "locked",
+          "AUDIO_OUT_R": "locked",
+          "AUDIO_IN_TIP": "locked",
+          "MIDI_IN_CATHODE": "locked",
+          "MIDI_IN_ANODE": "locked",
+          "HEADPHONE_L": "locked",
+          "HEADPHONE_EN": "locked",
+          "HEADPHONE_SEED_EN": "locked",
+          "MIDI_RX": "locked",
+          "MIDI_TX_SEED": "locked"
+        }
+      },
+      "pad_pairs_connected": 3,
+      "pad_pairs_total": 4,
+      "pad_pairs_open": [
+        {
+          "net": "3V3_SEED",
+          "pairs_connected": 3,
+          "pairs_total": 4,
+          "outcome": "open",
+          "open_subtype": "partial"
+        }
+      ],
+      "scope": "reconciliation-subset",
+      "board_scoped_keys": [
+        "stacked_copper",
+        "min_clearance_used"
+      ],
+      "env_knobs": {
+        "KICAD_BARE_PAD_ESCAPE": "0",
+        "KICAD_DYNAMIC_ITERATIONS": "0",
+        "KICAD_DYNAMIC_ITERATIONS_CLAMP": "200000",
+        "KICAD_FINALIZE_RIP": "1",
+        "KICAD_IMPEDANCE_NECKDOWN": "1",
+        "KICAD_NET_RESCUE": "0",
+        "KICAD_PLANE_FINALIZE": "0",
+        "KICAD_RESCUE_CAP_MOVE": "0",
+        "KICAD_RIP_PREEXISTING": "1",
+        "KICAD_TERMINAL_ESCALATION": "0"
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "KRT_RECONCILIATION_SUMMARY_MERGED",
+      "severity": "info",
+      "message": "Consumed KRT's authoritative merged reconciliation summary.",
+      "details": {
+        "count": 2,
+        "path": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\main\\ordinary-01\\krt-remaining-summary.json"
+      }
+    },
+    {
+      "code": "KRT_MULTIPOINT_INCOMPLETE",
+      "severity": "error",
+      "message": "KRT left one or more multi-point pads disconnected.",
+      "details": [
+        {
+          "net_name": "3V3_SEED",
+          "failed_pads": [
+            {
+              "component_ref": "R40",
+              "pad_number": "?",
+              "x": 122.6736,
+              "y": -51.1811
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "KRT_PAD_PAIRS_OPEN",
+      "severity": "error",
+      "message": "KRT's final pad-pair report contains open nets.",
+      "details": [
+        {
+          "net": "3V3_SEED",
+          "pairs_connected": 3,
+          "pairs_total": 4,
+          "outcome": "open",
+          "open_subtype": "partial"
+        }
+      ]
+    }
+  ],
+  "inputArtifactPath": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\main\\ordinary-01\\krt-remaining-input.kicad_pcb",
+  "mergedSummaryPath": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\main\\ordinary-01\\krt-remaining-summary.json",
+  "manifestPath": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\main\\ordinary-01\\krt-remaining-manifest.json",
+  "invocationPath": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\main\\ordinary-01\\krt-remaining-invocation.json",
+  "stdoutPath": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\main\\ordinary-01\\krt-remaining.stdout.log",
+  "stderrPath": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\main\\ordinary-01\\krt-remaining.stderr.log",
+  "jsonSummaryMin": {
+    "escalations": 0,
+    "failed": 1,
+    "failed_single": [],
+    "main_loop_time_s": 1.03,
+    "min_clearance_used": 0.17,
+    "multipoint_deficit": 1,
+    "open_single": [],
+    "pad_pairs_open": {
+      "count": 1,
+      "nets": [
+        "3V3_SEED"
+      ]
+    },
+    "routed": 0,
+    "scope": "merged",
+    "terminal_restores_broken": [],
+    "vias": 4
+  },
+  "jsonSummary": {
+    "routed_single": [],
+    "failed_single": [],
+    "open_single": [],
+    "failed_multipoint": [
+      {
+        "net_name": "3V3_SEED",
+        "failed_pads": [
+          {
+            "component_ref": "R40",
+            "pad_number": "?",
+            "x": 122.6736,
+            "y": -51.1811
+          }
+        ]
+      }
+    ],
+    "multipoint_nets": 1,
+    "multipoint_pads_connected": 4,
+    "multipoint_pads_total": 5,
+    "multipoint_edges_routed": 0,
+    "multipoint_edges_failed": 1,
+    "ripup_success_pairs": [],
+    "rerouted_pairs": [],
+    "single_ended_target_swaps": [],
+    "layer_swaps": 0,
+    "successful": 0,
+    "failed": 1,
+    "total_time": 1.03,
+    "total_iterations": 1640000,
+    "total_vias": 4,
+    "cleanup_disconnected": [],
+    "min_clearance_used": 0.17,
+    "design_rules": {
+      "escalation_policy": "fab",
+      "fab_tier": "auto",
+      "board_floors": {
+        "clearance": 0.152,
+        "track_width": 0.127,
+        "via_diameter": 0.508,
+        "via_drill": 0.3048,
+        "board_edge": 0.3
+      },
+      "count": 0,
+      "nets": [],
+      "narrowed": [],
+      "min_delivered": {},
+      "fab_tier_escalations": 0,
+      "fab_tier_contexts": [],
+      "unsupported_rules": []
+    },
+    "stacked_copper": [
+      {
+        "category": "stacked-copper",
+        "net": "GND",
+        "layer": "F.Cu",
+        "x": 109.751,
+        "y": -49.803,
+        "detail": "2 duplicate segments stacked on (109.751, -49.803)-(109.751, -49.799)",
+        "size": 0.003999999999997783
+      },
+      {
+        "category": "stacked-copper",
+        "net": "GND",
+        "layer": "F.Cu",
+        "x": 110.5,
+        "y": -46.5,
+        "detail": "2 duplicate segments stacked on (110.500, -46.500)-(110.501, -46.495)",
+        "size": 0.0050990195135962296
+      }
+    ],
+    "oracle_check": "disabled",
+    "protected_skipped": {
+      "pre-existing rip candidacy": {
+        "$1N239": "locked",
+        "$1N157": "locked",
+        "$1N201": "locked",
+        "$1N162": "locked",
+        "$1N161": "locked",
+        "$1N168": "locked",
+        "$1N167": "locked",
+        "$1N166": "locked",
+        "$1N173": "locked",
+        "$1N171": "locked",
+        "$1N198": "locked",
+        "$1N182": "locked",
+        "$1N188": "locked",
+        "ENC2_SW_E": "locked",
+        "POT_WIPER": "locked",
+        "USB_CC2": "locked",
+        "USB_DN": "locked",
+        "USB_SHIELD": "locked",
+        "AUDIO_OUT_L": "locked",
+        "HEADPHONE_INR": "locked",
+        "AUDIO_OUT_R": "locked",
+        "AUDIO_IN_TIP": "locked",
+        "MIDI_IN_CATHODE": "locked",
+        "MIDI_IN_ANODE": "locked",
+        "HEADPHONE_L": "locked",
+        "HEADPHONE_EN": "locked",
+        "HEADPHONE_SEED_EN": "locked",
+        "MIDI_RX": "locked",
+        "MIDI_TX_SEED": "locked"
+      }
+    },
+    "pad_pairs_connected": 6,
+    "pad_pairs_total": 7,
+    "pad_pairs_open": [
+      {
+        "net": "3V3_SEED",
+        "pairs_connected": 3,
+        "pairs_total": 4,
+        "outcome": "open",
+        "open_subtype": "partial"
+      }
+    ],
+    "scope": "reconciliation-subset",
+    "board_scoped_keys": [
+      "stacked_copper",
+      "min_clearance_used"
+    ],
+    "env_knobs": {
+      "KICAD_BARE_PAD_ESCAPE": "0",
+      "KICAD_DYNAMIC_ITERATIONS": "0",
+      "KICAD_DYNAMIC_ITERATIONS_CLAMP": "200000",
+      "KICAD_FINALIZE_RIP": "1",
+      "KICAD_IMPEDANCE_NECKDOWN": "1",
+      "KICAD_NET_RESCUE": "0",
+      "KICAD_PLANE_FINALIZE": "0",
+      "KICAD_RESCUE_CAP_MOVE": "0",
+      "KICAD_RIP_PREEXISTING": "1",
+      "KICAD_TERMINAL_ESCALATION": "0"
+    },
+    "blockers": [
+      {
+        "net": "3V3_SEED",
+        "stage": "phase3",
+        "blocked_by": [
+          {
+            "net": "MATRIX_ROW2",
+            "blocked_count": 92,
+            "unique_cells": 92,
+            "track_cells": 92,
+            "via_cells": 0,
+            "near_target_cells": 0,
+            "near_source_cells": 0
+          },
+          {
+            "net": "ENC1_B",
+            "blocked_count": 79,
+            "unique_cells": 79,
+            "track_cells": 79,
+            "via_cells": 0,
+            "near_target_cells": 0,
+            "near_source_cells": 0
+          },
+          {
+            "net": "ENC7_A",
+            "blocked_count": 28,
+            "unique_cells": 28,
+            "track_cells": 28,
+            "via_cells": 0,
+            "near_target_cells": 0,
+            "near_source_cells": 0
+          },
+          {
+            "net": "MIDI_OUT_RING",
+            "blocked_count": 23,
+            "unique_cells": 23,
+            "track_cells": 23,
+            "via_cells": 0,
+            "near_target_cells": 0,
+            "near_source_cells": 0
+          },
+          {
+            "net": "MIDI_OUT_TIP",
+            "blocked_count": 15,
+            "unique_cells": 15,
+            "track_cells": 15,
+            "via_cells": 0,
+            "near_target_cells": 0,
+            "near_source_cells": 0
+          },
+          {
+            "net": "MIDI_TX_GATE",
+            "blocked_count": 14,
+            "unique_cells": 14,
+            "track_cells": 14,
+            "via_cells": 0,
+            "near_target_cells": 0,
+            "near_source_cells": 0
+          },
+          {
+            "net": "ENC1_A",
+            "blocked_count": 12,
+            "unique_cells": 12,
+            "track_cells": 12,
+            "via_cells": 0,
+            "near_target_cells": 0,
+            "near_source_cells": 0
+          },
+          {
+            "net": "MIDI_OUT_DRAIN",
+            "blocked_count": 10,
+            "unique_cells": 10,
+            "track_cells": 10,
+            "via_cells": 0,
+            "near_target_cells": 0,
+            "near_source_cells": 0
+          },
+          {
+            "net": "$1N123",
+            "blocked_count": 1,
+            "unique_cells": 1,
+            "track_cells": 1,
+            "via_cells": 0,
+            "near_target_cells": 0,
+            "near_source_cells": 0
+          }
+        ]
+      },
+      {
+        "net": "3V3_SEED",
+        "stage": "preexisting",
+        "blocked_by": [
+          {
+            "net": "MATRIX_COL4",
+            "preexisting": true
+          },
+          {
+            "net": "MATRIX_COL9",
+            "preexisting": true
+          },
+          {
+            "net": "MATRIX_COL1",
+            "preexisting": true
+          },
+          {
+            "net": "MATRIX_COL8",
+            "preexisting": true
+          },
+          {
+            "net": "MATRIX_COL3",
+            "preexisting": true
+          },
+          {
+            "net": "MATRIX_ROW4",
+            "preexisting": true
+          }
+        ]
+      }
+    ]
+  },
+  "outputArtifactPath": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\main\\ordinary-01\\krt-remaining-output.kicad_pcb",
+  "resultPath": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\main\\ordinary-01\\krt-remaining-result.json"
+}

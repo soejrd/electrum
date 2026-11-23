@@ -1,0 +1,460 @@
+Checking CC_INT_N, CC_SCL, CC_SDA, EFUSE_FLT, ENC1_A, ENC1_B, ENC2_A, ENC2_B, ENC3_A, ENC3_B, ENC4_A, ENC4_B, ENC5_A, ENC5_B, ENC6_A, ENC6_B, ENC7_A, ENC7_B, ENC8_A, ENC8_B, ENC9_A, ENC9_B, ENC9_SW_D, G0_PB12_EFUSE_EN, MATRIX_COL1, MATRIX_COL2, MATRIX_COL3, MATRIX_COL4, MATRIX_COL5, MATRIX_COL6, MATRIX_COL7, MATRIX_COL8, MATRIX_COL9, MATRIX_ROW1, MATRIX_ROW2, MATRIX_ROW3, MATRIX_ROW4, MATRIX_ROW5, MCU_LED, NRST, OLED_SCL, OLED_SDA, PANEL_MAIN_RX, PANEL_MAIN_TX, POWER_RED, SEED3V3_SENSE, SWCLK_BOOT0, SWDIO, VBUS_SENSE, VOLUME for connectivity... FAILED (100 issues)
+============================================================
+FOUND 100 ISSUES:
+
+  Unrouted nets (50):
+    MCU_LED (3 pads)
+    MATRIX_COL1 (7 pads)
+    MATRIX_COL2 (7 pads)
+    MATRIX_COL3 (7 pads)
+    MATRIX_COL4 (7 pads)
+    MATRIX_COL5 (7 pads)
+    MATRIX_COL6 (7 pads)
+    MATRIX_COL7 (7 pads)
+    MATRIX_COL8 (6 pads)
+    MATRIX_COL9 (6 pads)
+    ENC1_B (3 pads)
+    ENC1_A (3 pads)
+    ENC2_B (3 pads)
+    ENC2_A (3 pads)
+    ENC3_B (3 pads)
+    ENC3_A (3 pads)
+    ENC4_B (3 pads)
+    ENC4_A (3 pads)
+    ENC5_B (3 pads)
+    ENC5_A (3 pads)
+    ENC6_B (3 pads)
+    ENC6_A (3 pads)
+    ENC7_B (3 pads)
+    ENC7_A (3 pads)
+    ENC8_B (3 pads)
+    ENC8_A (3 pads)
+    ENC9_B (3 pads)
+    ENC9_A (3 pads)
+    ENC9_SW_D (3 pads)
+    OLED_SCL (2 pads)
+    OLED_SDA (2 pads)
+    EFUSE_FLT (3 pads)
+    CC_INT_N (3 pads)
+    NRST (4 pads)
+    MATRIX_ROW1 (10 pads)
+    MATRIX_ROW2 (10 pads)
+    VOLUME (3 pads)
+    VBUS_SENSE (4 pads)
+    PANEL_MAIN_TX (4 pads)
+    PANEL_MAIN_RX (3 pads)
+    SEED3V3_SENSE (4 pads)
+    MATRIX_ROW3 (10 pads)
+    MATRIX_ROW4 (10 pads)
+    CC_SCL (3 pads)
+    CC_SDA (3 pads)
+    G0_PB12_EFUSE_EN (2 pads)
+    POWER_RED (2 pads)
+    SWDIO (2 pads)
+    SWCLK_BOOT0 (2 pads)
+    MATRIX_ROW5 (8 pads)
+
+  Connectivity issues (50):
+
+  MCU_LED (net 29):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (111.75, -61.20) on F.Cu [U3]
+      (13.80, -22.50) on F.Cu [U1]
+
+  MATRIX_COL1 (net 31):
+    Segments: 0, Vias: 0, Pads: 7
+    Disconnected components: 7
+    Disconnected pads:
+      (120.20, -5.95) on F.Cu [SW10]
+      (30.60, -36.75) on F.Cu [SW19]
+      (86.80, -38.35) on F.Cu [SW32]
+      (147.96, -98.46) on F.Cu [ENC02]
+      (103.80, -58.75) on F.Cu [U3]
+      ... and 1 more
+
+  MATRIX_COL2 (net 33):
+    Segments: 0, Vias: 0, Pads: 7
+    Disconnected components: 7
+    Disconnected pads:
+      (133.00, -5.95) on F.Cu [SW11]
+      (43.40, -36.75) on F.Cu [SW20]
+      (90.85, -34.60) on F.Cu [SW33]
+      (170.96, -98.46) on F.Cu [ENC03]
+      (103.80, -58.25) on F.Cu [U3]
+      ... and 1 more
+
+  MATRIX_COL3 (net 35):
+    Segments: 0, Vias: 0, Pads: 7
+    Disconnected components: 7
+    Disconnected pads:
+      (145.80, -5.95) on F.Cu [SW12]
+      (64.95, -40.50) on F.Cu [SW21]
+      (112.39, -38.35) on F.Cu [SW34]
+      (193.96, -98.46) on F.Cu [ENC04]
+      (103.80, -57.75) on F.Cu [U3]
+      ... and 1 more
+
+  MATRIX_COL4 (net 37):
+    Segments: 0, Vias: 0, Pads: 7
+    Disconnected components: 7
+    Disconnected pads:
+      (158.60, -5.95) on F.Cu [SW13]
+      (133.00, -36.75) on F.Cu [SW22]
+      (78.05, -47.40) on F.Cu [SW35]
+      (124.96, -75.46) on F.Cu [ENC05]
+      (103.80, -57.25) on F.Cu [U3]
+      ... and 1 more
+
+  MATRIX_COL5 (net 39):
+    Segments: 0, Vias: 0, Pads: 7
+    Disconnected components: 7
+    Disconnected pads:
+      (171.40, -5.95) on F.Cu [SW14]
+      (145.80, -36.75) on F.Cu [SW23]
+      (99.59, -51.15) on F.Cu [SW36]
+      (147.96, -75.46) on F.Cu [ENC06]
+      (103.80, -56.75) on F.Cu [U3]
+      ... and 1 more
+
+  MATRIX_COL6 (net 41):
+    Segments: 0, Vias: 0, Pads: 7
+    Disconnected components: 7
+    Disconnected pads:
+      (184.20, -5.95) on F.Cu [SW15]
+      (158.60, -36.75) on F.Cu [SW24]
+      (170.96, -75.46) on F.Cu [ENC07]
+      (95.95, -65.45) on F.Cu [SW43]
+      (103.80, -56.25) on F.Cu [U3]
+      ... and 1 more
+
+  MATRIX_COL7 (net 43):
+    Segments: 0, Vias: 0, Pads: 7
+    Disconnected components: 7
+    Disconnected pads:
+      (197.00, -5.95) on F.Cu [SW16]
+      (171.40, -36.75) on F.Cu [SW25]
+      (193.96, -75.46) on F.Cu [ENC08]
+      (95.95, -74.95) on F.Cu [SW42]
+      (103.80, -55.75) on F.Cu [U3]
+      ... and 1 more
+
+  MATRIX_COL8 (net 45):
+    Segments: 0, Vias: 0, Pads: 6
+    Disconnected components: 6
+    Disconnected pads:
+      (5.00, -36.75) on F.Cu [SW17]
+      (184.21, -36.75) on F.Cu [SW26]
+      (95.95, -84.45) on F.Cu [SW44]
+      (109.75, -61.20) on F.Cu [U3]
+      (107.00, -66.25) on F.Cu [R60]
+
+  MATRIX_COL9 (net 47):
+    Segments: 0, Vias: 0, Pads: 6
+    Disconnected components: 6
+    Disconnected pads:
+      (17.80, -36.75) on F.Cu [SW18]
+      (193.25, -45.50) on F.Cu [SW27]
+      (124.96, -98.46) on F.Cu [ENC01]
+      (109.25, -61.20) on F.Cu [U3]
+      (109.50, -68.25) on F.Cu [R61]
+
+  ENC1_B (net 71):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (116.00, -47.25) on F.Cu [R3]
+      (112.75, -49.80) on F.Cu [U3]
+
+  ENC1_A (net 73):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (114.50, -44.75) on F.Cu [R4]
+      (112.25, -49.80) on F.Cu [U3]
+
+  ENC2_B (net 74):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (117.75, -56.50) on F.Cu [R5]
+      (115.20, -54.75) on F.Cu [U3]
+
+  ENC2_A (net 75):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (117.75, -50.50) on F.Cu [R6]
+      (115.20, -54.25) on F.Cu [U3]
+
+  ENC3_B (net 76):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (111.75, -64.00) on F.Cu [R7]
+      (111.25, -61.20) on F.Cu [U3]
+
+  ENC3_A (net 77):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (117.75, -58.00) on F.Cu [R8]
+      (115.20, -55.25) on F.Cu [U3]
+
+  ENC4_B (net 78):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (107.00, -63.75) on F.Cu [R9]
+      (108.25, -61.20) on F.Cu [U3]
+
+  ENC4_A (net 79):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (105.75, -64.00) on F.Cu [R10]
+      (108.75, -61.20) on F.Cu [U3]
+
+  ENC5_B (net 80):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (103.00, -63.75) on F.Cu [R11]
+      (106.25, -61.20) on F.Cu [U3]
+
+  ENC5_A (net 81):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (105.50, -65.25) on F.Cu [R12]
+      (107.75, -61.20) on F.Cu [U3]
+
+  ENC6_B (net 82):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (118.00, -59.25) on F.Cu [R13]
+      (115.20, -57.25) on F.Cu [U3]
+
+  ENC6_A (net 83):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (120.50, -56.75) on F.Cu [R14]
+      (115.20, -56.75) on F.Cu [U3]
+
+  ENC7_B (net 84):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (101.25, -55.50) on F.Cu [R15]
+      (103.80, -55.25) on F.Cu [U3]
+
+  ENC7_A (net 85):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (118.00, -61.75) on F.Cu [R16]
+      (115.20, -57.75) on F.Cu [U3]
+
+  ENC8_B (net 86):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (101.25, -54.00) on F.Cu [R17]
+      (103.80, -54.25) on F.Cu [U3]
+
+  ENC8_A (net 87):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (101.25, -57.00) on F.Cu [R18]
+      (103.80, -54.75) on F.Cu [U3]
+
+  ENC9_B (net 99):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (114.25, -64.00) on F.Cu [R22]
+      (110.25, -61.20) on F.Cu [U3]
+
+  ENC9_A (net 100):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (114.00, -65.25) on F.Cu [R23]
+      (110.75, -61.20) on F.Cu [U3]
+
+  ENC9_SW_D (net 101):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (101.25, -61.00) on F.Cu [R24]
+      (105.75, -61.20) on F.Cu [U3]
+
+  OLED_SCL (net 102):
+    Segments: 0, Vias: 0, Pads: 2
+    Disconnected components: 2
+    Disconnected pads:
+      (103.80, -53.75) on F.Cu [U3]
+
+  OLED_SDA (net 103):
+    Segments: 0, Vias: 0, Pads: 2
+    Disconnected components: 2
+    Disconnected pads:
+      (103.80, -53.25) on F.Cu [U3]
+
+  EFUSE_FLT (net 106):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (110.25, -43.50) on F.Cu [R33]
+      (19.59, -86.10) on F.Cu [U2]
+
+  CC_INT_N (net 107):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (34.00, -86.75) on F.Cu [R35]
+      (33.10, -87.25) on F.Cu [U6]
+
+  NRST (net 108):
+    Segments: 0, Vias: 0, Pads: 4
+    Disconnected components: 4
+    Disconnected pads:
+      (111.50, -47.20) on F.Cu [C32]
+      (114.50, -47.25) on F.Cu [R19]
+      (117.00, -46.50) on F.Cu [NRST]
+
+  MATRIX_ROW1 (net 109):
+    Segments: 0, Vias: 0, Pads: 10
+    Disconnected components: 10
+    Disconnected pads:
+      (15.23, -5.00) on F.Cu [D1]
+      (24.50, -1.26) on F.Cu [D2]
+      (33.50, -1.76) on F.Cu [D3]
+      (50.50, -1.76) on F.Cu [D4]
+      (59.50, -1.26) on F.Cu [D5]
+      ... and 4 more
+
+  MATRIX_ROW2 (net 110):
+    Segments: 0, Vias: 0, Pads: 10
+    Disconnected components: 10
+    Disconnected pads:
+      (123.50, -1.26) on F.Cu [D10]
+      (143.24, -5.00) on F.Cu [D11]
+      (152.50, -1.26) on F.Cu [D12]
+      (161.50, -1.76) on F.Cu [D13]
+      (178.50, -1.76) on F.Cu [D14]
+      ... and 4 more
+
+  VOLUME (net 111):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (117.80, -52.00) on F.Cu [C50]
+      (120.25, -49.00) on F.Cu [R21]
+
+  VBUS_SENSE (net 112):
+    Segments: 0, Vias: 0, Pads: 4
+    Disconnected components: 4
+    Disconnected pads:
+      (117.80, -53.50) on F.Cu [C60]
+      (117.75, -49.00) on F.Cu [R38]
+      (117.25, -47.50) on F.Cu [R39]
+
+  PANEL_MAIN_TX (net 113):
+    Segments: 0, Vias: 0, Pads: 4
+    Disconnected components: 4
+    Disconnected pads:
+      (115.20, -52.75) on F.Cu [U3]
+      (40.50, -72.75) on F.Cu [R20]
+      (121.50, -52.63) on F.Cu [RX]
+
+  PANEL_MAIN_RX (net 114):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (115.20, -53.25) on F.Cu [U3]
+      (122.90, -52.90) on F.Cu [TX]
+
+  SEED3V3_SENSE (net 115):
+    Segments: 0, Vias: 0, Pads: 4
+    Disconnected components: 4
+    Disconnected pads:
+      (117.80, -55.00) on F.Cu [C61]
+      (121.17, -51.18) on F.Cu [R40]
+      (121.50, -53.75) on F.Cu [R41]
+
+  MATRIX_ROW3 (net 116):
+    Segments: 0, Vias: 0, Pads: 10
+    Disconnected components: 10
+    Disconnected pads:
+      (35.50, -31.27) on F.Cu [D19]
+      (48.50, -31.27) on F.Cu [D20]
+      (70.24, -45.50) on F.Cu [D21]
+      (138.00, -31.27) on F.Cu [D22]
+      (152.50, -32.27) on F.Cu [D23]
+      ... and 4 more
+
+  MATRIX_ROW4 (net 117):
+    Segments: 0, Vias: 0, Pads: 10
+    Disconnected components: 10
+    Disconnected pads:
+      (73.77, -38.50) on F.Cu [D32]
+      (91.00, -21.77) on F.Cu [D33]
+      (110.74, -40.50) on F.Cu [D34]
+      (72.77, -42.50) on F.Cu [D35]
+      (95.00, -56.74) on F.Cu [D36]
+      ... and 4 more
+
+  CC_SCL (net 118):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (34.25, -89.50) on F.Cu [R37]
+      (33.25, -88.20) on F.Cu [U6]
+
+  CC_SDA (net 119):
+    Segments: 0, Vias: 0, Pads: 3
+    Disconnected components: 3
+    Disconnected pads:
+      (34.25, -88.00) on F.Cu [R36]
+      (33.25, -87.80) on F.Cu [U6]
+
+  G0_PB12_EFUSE_EN (net 120):
+    Segments: 0, Vias: 0, Pads: 2
+    Disconnected components: 2
+    Disconnected pads:
+      (24.63, -91.06) on F.Cu [R28]
+
+  POWER_RED (net 121):
+    Segments: 0, Vias: 0, Pads: 2
+    Disconnected components: 2
+    Disconnected pads:
+      (119.00, -100.75) on F.Cu [R42]
+
+  SWDIO (net 122):
+    Segments: 0, Vias: 0, Pads: 2
+    Disconnected components: 2
+    Disconnected pads:
+      (109.00, -63.50) on F.Cu [SWDIO]
+
+  SWCLK_BOOT0 (net 123):
+    Segments: 0, Vias: 0, Pads: 2
+    Disconnected components: 2
+    Disconnected pads:
+      (108.00, -63.50) on F.Cu [SWCLK]
+
+  MATRIX_ROW5 (net 124):
+    Segments: 0, Vias: 0, Pads: 8
+    Disconnected components: 8
+    Disconnected pads:
+      (130.00, -81.24) on F.Cu [D28]
+      (153.00, -81.24) on F.Cu [D29]
+      (176.00, -81.24) on F.Cu [D30]
+      (199.00, -81.24) on F.Cu [D31]
+      (149.77, -101.00) on F.Cu [D38]
+      ... and 2 more
+============================================================

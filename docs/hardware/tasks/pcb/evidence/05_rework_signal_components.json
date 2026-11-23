@@ -1,0 +1,4810 @@
+{
+  "3V3_SEED": [
+    {
+      "pads": [
+        "R48_2",
+        "R20_1",
+        "3V3_S_1",
+        "U5_38"
+      ],
+      "copper": [
+        {
+          "id": "fda87fec0a4d2a31",
+          "kind": "track"
+        },
+        {
+          "id": "4ce39cd8d9f0ee3d",
+          "kind": "track"
+        },
+        {
+          "id": "2a9ffde28b19f7fa",
+          "kind": "track"
+        },
+        {
+          "id": "4823c278f0e3a1cc",
+          "kind": "track"
+        },
+        {
+          "id": "901ba87745553aac",
+          "kind": "track"
+        },
+        {
+          "id": "e7eb51dda8564658",
+          "kind": "track"
+        },
+        {
+          "id": "ab482294c256adf6",
+          "kind": "track"
+        },
+        {
+          "id": "6da6c1c2cfbc5075",
+          "kind": "track"
+        },
+        {
+          "id": "5606b6a9987d7df3",
+          "kind": "track"
+        },
+        {
+          "id": "4496d1a74a473a1f",
+          "kind": "track"
+        },
+        {
+          "id": "bd47a4e22f2fbbba",
+          "kind": "track"
+        },
+        {
+          "id": "e488441170518d4b",
+          "kind": "track"
+        },
+        {
+          "id": "332200178d80f25d",
+          "kind": "track"
+        },
+        {
+          "id": "f576bb9915964a9b",
+          "kind": "track"
+        },
+        {
+          "id": "56737688ed243858",
+          "kind": "track"
+        },
+        {
+          "id": "5878a1e137bb6d60",
+          "kind": "track"
+        },
+        {
+          "id": "dad34c803a0b88dc",
+          "kind": "track"
+        },
+        {
+          "id": "401d53d48bf94104",
+          "kind": "track"
+        },
+        {
+          "id": "f72052abf808a837",
+          "kind": "track"
+        },
+        {
+          "id": "0f0bb1be70b88f39",
+          "kind": "track"
+        },
+        {
+          "id": "4d0824172aafb2ca",
+          "kind": "track"
+        },
+        {
+          "id": "4efb3cdcd30cded8",
+          "kind": "track"
+        },
+        {
+          "id": "8dbb891a22bf3cc2",
+          "kind": "track"
+        },
+        {
+          "id": "ca6761e26a35b2d5",
+          "kind": "via"
+        },
+        {
+          "id": "ca27e38dc78c898c",
+          "kind": "via"
+        },
+        {
+          "id": "8df056d0f5dbad0d",
+          "kind": "via"
+        },
+        {
+          "id": "e0fe6d29b78b7d0b",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R40_1"
+      ],
+      "copper": []
+    }
+  ],
+  "CC_INT_N": [
+    {
+      "pads": [
+        "R35_1",
+        "U6_6"
+      ],
+      "copper": [
+        {
+          "id": "041988fa61b4de7b",
+          "kind": "track"
+        },
+        {
+          "id": "81d2f5bd5a27a2d5",
+          "kind": "track"
+        },
+        {
+          "id": "6274fa3d3d41537b",
+          "kind": "track"
+        },
+        {
+          "id": "a352fd5664be93df",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_11"
+      ],
+      "copper": [
+        {
+          "id": "34290d067ad0adcc",
+          "kind": "track"
+        },
+        {
+          "id": "b69ace95b6bc0792",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "CC_SCL": [
+    {
+      "pads": [
+        "R37_1",
+        "U6_8"
+      ],
+      "copper": [
+        {
+          "id": "7026007bd1d1761a",
+          "kind": "track"
+        },
+        {
+          "id": "c5ee5d8b8f1a3a71",
+          "kind": "track"
+        },
+        {
+          "id": "a2a8cbd7517fc9f3",
+          "kind": "track"
+        },
+        {
+          "id": "abdacd6fc7569608",
+          "kind": "track"
+        },
+        {
+          "id": "da778fcaa303c5be",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_30"
+      ],
+      "copper": [
+        {
+          "id": "f1377ecd5a37550b",
+          "kind": "track"
+        },
+        {
+          "id": "5243732ffdc8e5ce",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "CC_SDA": [
+    {
+      "pads": [
+        "R36_1",
+        "U6_7"
+      ],
+      "copper": [
+        {
+          "id": "a426e59879f013ce",
+          "kind": "track"
+        },
+        {
+          "id": "77cd2906280734a2",
+          "kind": "track"
+        },
+        {
+          "id": "2d9bcb4c3600065e",
+          "kind": "track"
+        },
+        {
+          "id": "4a3282c410505fbf",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_31"
+      ],
+      "copper": [
+        {
+          "id": "f908403794636177",
+          "kind": "track"
+        },
+        {
+          "id": "65c700b3fa0c64b3",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "EFUSE_FLT": [
+    {
+      "pads": [
+        "U3_10"
+      ],
+      "copper": [
+        {
+          "id": "f7d070f7d217a7ab",
+          "kind": "track"
+        },
+        {
+          "id": "0fa9a8bcf04fcda8",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R33_1"
+      ],
+      "copper": []
+    },
+    {
+      "pads": [
+        "U2_4"
+      ],
+      "copper": []
+    }
+  ],
+  "ENC1_A": [
+    {
+      "pads": [
+        "R4_1",
+        "U3_14"
+      ],
+      "copper": [
+        {
+          "id": "b0f1dfe21c05e2e1",
+          "kind": "track"
+        },
+        {
+          "id": "07f19bf9f44ca56d",
+          "kind": "track"
+        },
+        {
+          "id": "74f7716c0b0618e6",
+          "kind": "track"
+        },
+        {
+          "id": "3dfab79067777c2c",
+          "kind": "track"
+        },
+        {
+          "id": "90151291e504d10e",
+          "kind": "track"
+        },
+        {
+          "id": "4aca953120783c19",
+          "kind": "track"
+        },
+        {
+          "id": "f6a4b6ee80060547",
+          "kind": "track"
+        },
+        {
+          "id": "834ac0c2e9d1c99c",
+          "kind": "track"
+        },
+        {
+          "id": "8dc59cd6dbbbbc34",
+          "kind": "track"
+        },
+        {
+          "id": "5404371b4bc69bc1",
+          "kind": "track"
+        },
+        {
+          "id": "485b1bc362ec6cd9",
+          "kind": "track"
+        },
+        {
+          "id": "581db7967a44de8b",
+          "kind": "track"
+        },
+        {
+          "id": "535ed349607e578d",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "ENC01_A"
+      ],
+      "copper": [
+        {
+          "id": "ef3289a8046ed6fd",
+          "kind": "track"
+        },
+        {
+          "id": "1ef74e4048367875",
+          "kind": "track"
+        }
+      ]
+    }
+  ],
+  "ENC1_B": [
+    {
+      "pads": [
+        "R3_2",
+        "U3_15"
+      ],
+      "copper": [
+        {
+          "id": "9e3613827fc2239d",
+          "kind": "track"
+        },
+        {
+          "id": "88cf042891e753cb",
+          "kind": "track"
+        },
+        {
+          "id": "7d082a7ba16ce7f4",
+          "kind": "track"
+        },
+        {
+          "id": "a602a649a6ecfc64",
+          "kind": "track"
+        },
+        {
+          "id": "c7340db1432986bb",
+          "kind": "track"
+        },
+        {
+          "id": "a9e12d7a22e97cd8",
+          "kind": "track"
+        },
+        {
+          "id": "d4a03ffece9bea61",
+          "kind": "track"
+        },
+        {
+          "id": "3830ef2155ace218",
+          "kind": "track"
+        },
+        {
+          "id": "8874fbd1cf75a6fe",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "ENC01_B"
+      ],
+      "copper": [
+        {
+          "id": "ad445877c433f7de",
+          "kind": "track"
+        },
+        {
+          "id": "a1375ec22f2cd66a",
+          "kind": "track"
+        },
+        {
+          "id": "0e40ff601bc4d6e5",
+          "kind": "track"
+        },
+        {
+          "id": "3a225e93798f7f79",
+          "kind": "track"
+        }
+      ]
+    }
+  ],
+  "ENC2_A": [
+    {
+      "pads": [
+        "U3_22"
+      ],
+      "copper": [
+        {
+          "id": "bca9881015997fcf",
+          "kind": "track"
+        },
+        {
+          "id": "25f83f11f8718cda",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R6_1"
+      ],
+      "copper": []
+    },
+    {
+      "pads": [
+        "ENC02_A"
+      ],
+      "copper": []
+    }
+  ],
+  "ENC2_B": [
+    {
+      "pads": [
+        "U3_23"
+      ],
+      "copper": [
+        {
+          "id": "efadff2b53ed75e4",
+          "kind": "track"
+        },
+        {
+          "id": "eb452d7ca9ffcea3",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R5_2"
+      ],
+      "copper": []
+    },
+    {
+      "pads": [
+        "ENC02_B"
+      ],
+      "copper": []
+    }
+  ],
+  "ENC3_A": [
+    {
+      "pads": [
+        "U3_24"
+      ],
+      "copper": [
+        {
+          "id": "0da1b8d4f7644377",
+          "kind": "track"
+        },
+        {
+          "id": "1ce64292072cca05",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R8_1"
+      ],
+      "copper": []
+    },
+    {
+      "pads": [
+        "ENC03_A"
+      ],
+      "copper": []
+    }
+  ],
+  "ENC3_B": [
+    {
+      "pads": [
+        "U3_37"
+      ],
+      "copper": [
+        {
+          "id": "6ebd552026d2fd10",
+          "kind": "track"
+        },
+        {
+          "id": "5c6bebf80d2f721b",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R7_2"
+      ],
+      "copper": []
+    },
+    {
+      "pads": [
+        "ENC03_B"
+      ],
+      "copper": []
+    }
+  ],
+  "ENC4_A": [
+    {
+      "pads": [
+        "U3_42"
+      ],
+      "copper": [
+        {
+          "id": "2b84524b5f7065f2",
+          "kind": "track"
+        },
+        {
+          "id": "29a547aecb968be1",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R10_1"
+      ],
+      "copper": []
+    },
+    {
+      "pads": [
+        "ENC04_A"
+      ],
+      "copper": []
+    }
+  ],
+  "ENC4_B": [
+    {
+      "pads": [
+        "U3_43"
+      ],
+      "copper": [
+        {
+          "id": "dd5baa194c179d53",
+          "kind": "track"
+        },
+        {
+          "id": "d73fe601603007fc",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R9_2"
+      ],
+      "copper": []
+    },
+    {
+      "pads": [
+        "ENC04_B"
+      ],
+      "copper": []
+    }
+  ],
+  "ENC5_A": [
+    {
+      "pads": [
+        "U3_44"
+      ],
+      "copper": [
+        {
+          "id": "c45495c15e4ef0a6",
+          "kind": "track"
+        },
+        {
+          "id": "9bd4d3308029a7c1",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R12_1"
+      ],
+      "copper": []
+    },
+    {
+      "pads": [
+        "ENC05_A"
+      ],
+      "copper": []
+    }
+  ],
+  "ENC5_B": [
+    {
+      "pads": [
+        "R11_2",
+        "U3_47"
+      ],
+      "copper": [
+        {
+          "id": "0beb152f9be829e4",
+          "kind": "track"
+        },
+        {
+          "id": "02b3f7e1c9cf984f",
+          "kind": "track"
+        },
+        {
+          "id": "8b095ef1afbb3dbf",
+          "kind": "track"
+        },
+        {
+          "id": "7e56ad15b5a5094c",
+          "kind": "track"
+        },
+        {
+          "id": "2213e7b5716ac4f9",
+          "kind": "track"
+        },
+        {
+          "id": "016ff243ceb7c1a7",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "ENC05_B"
+      ],
+      "copper": []
+    }
+  ],
+  "ENC6_A": [
+    {
+      "pads": [
+        "U3_27"
+      ],
+      "copper": [
+        {
+          "id": "bc96546ce344ee7e",
+          "kind": "track"
+        },
+        {
+          "id": "f768d451f95762ac",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R14_1"
+      ],
+      "copper": []
+    },
+    {
+      "pads": [
+        "ENC06_A"
+      ],
+      "copper": []
+    }
+  ],
+  "ENC6_B": [
+    {
+      "pads": [
+        "U3_28"
+      ],
+      "copper": [
+        {
+          "id": "5e8c4ccf3df26d19",
+          "kind": "track"
+        },
+        {
+          "id": "0f065186ed083dce",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R13_2"
+      ],
+      "copper": []
+    },
+    {
+      "pads": [
+        "ENC06_B"
+      ],
+      "copper": []
+    }
+  ],
+  "ENC7_A": [
+    {
+      "pads": [
+        "R16_1",
+        "ENC07_A"
+      ],
+      "copper": [
+        {
+          "id": "81f49140d87f6fa9",
+          "kind": "track"
+        },
+        {
+          "id": "b8e892611dae6bfe",
+          "kind": "track"
+        },
+        {
+          "id": "73a6d18a31d571bd",
+          "kind": "track"
+        },
+        {
+          "id": "fd10268a0c38a443",
+          "kind": "track"
+        },
+        {
+          "id": "48e1c494a310457f",
+          "kind": "track"
+        },
+        {
+          "id": "2c75f9aa7110b1b1",
+          "kind": "track"
+        },
+        {
+          "id": "8ce61c6fc9b5b766",
+          "kind": "track"
+        },
+        {
+          "id": "c5fe00954875861a",
+          "kind": "track"
+        },
+        {
+          "id": "95a0b3711001ca36",
+          "kind": "track"
+        },
+        {
+          "id": "2d70c3f14876cd06",
+          "kind": "track"
+        },
+        {
+          "id": "7e37604f9b7e5e2a",
+          "kind": "track"
+        },
+        {
+          "id": "40dbbb8908926a83",
+          "kind": "via"
+        },
+        {
+          "id": "95b5a50dbd8dda3b",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_29"
+      ],
+      "copper": [
+        {
+          "id": "44cab80111170c4e",
+          "kind": "track"
+        },
+        {
+          "id": "615e3edf024e42ad",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "ENC7_B": [
+    {
+      "pads": [
+        "U3_57"
+      ],
+      "copper": [
+        {
+          "id": "023512847ac7266e",
+          "kind": "track"
+        },
+        {
+          "id": "c72b03a77e4744e4",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R15_2"
+      ],
+      "copper": []
+    },
+    {
+      "pads": [
+        "ENC07_B"
+      ],
+      "copper": []
+    }
+  ],
+  "ENC8_A": [
+    {
+      "pads": [
+        "U3_58"
+      ],
+      "copper": [
+        {
+          "id": "91c1cf4041184952",
+          "kind": "track"
+        },
+        {
+          "id": "39bb70975ea1030a",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R18_1"
+      ],
+      "copper": []
+    },
+    {
+      "pads": [
+        "ENC08_A"
+      ],
+      "copper": []
+    }
+  ],
+  "ENC8_B": [
+    {
+      "pads": [
+        "U3_59"
+      ],
+      "copper": [
+        {
+          "id": "1a35fe04f3e1fdd7",
+          "kind": "track"
+        },
+        {
+          "id": "4825ad666c7f593d",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R17_2"
+      ],
+      "copper": []
+    },
+    {
+      "pads": [
+        "ENC08_B"
+      ],
+      "copper": []
+    }
+  ],
+  "ENC9_A": [
+    {
+      "pads": [
+        "R23_1",
+        "ENC09_A"
+      ],
+      "copper": [
+        {
+          "id": "df2371e0f4948cab",
+          "kind": "track"
+        },
+        {
+          "id": "a91cf35fa74e1ff3",
+          "kind": "track"
+        },
+        {
+          "id": "513fe7283f50feb6",
+          "kind": "track"
+        },
+        {
+          "id": "052f67cfcbea553a",
+          "kind": "track"
+        },
+        {
+          "id": "cf25fc61c8aae069",
+          "kind": "track"
+        },
+        {
+          "id": "a84508a793eed1be",
+          "kind": "track"
+        },
+        {
+          "id": "66cb00654b91ab6a",
+          "kind": "track"
+        },
+        {
+          "id": "58230494e122ca0d",
+          "kind": "track"
+        },
+        {
+          "id": "12293fdc2f68fcac",
+          "kind": "track"
+        },
+        {
+          "id": "b092451d75ba5b27",
+          "kind": "track"
+        },
+        {
+          "id": "be0ba427d40b1b7d",
+          "kind": "track"
+        },
+        {
+          "id": "0181d3702f2e339b",
+          "kind": "track"
+        },
+        {
+          "id": "ab3b29c27763a891",
+          "kind": "track"
+        },
+        {
+          "id": "42161736483fda0d",
+          "kind": "via"
+        },
+        {
+          "id": "2518372dbbfb3f46",
+          "kind": "via"
+        },
+        {
+          "id": "883c58e7bc6c2f4a",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_38"
+      ],
+      "copper": [
+        {
+          "id": "8487b1e5d51c1caa",
+          "kind": "track"
+        },
+        {
+          "id": "45e96d9f95a3cb32",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "ENC9_B": [
+    {
+      "pads": [
+        "U3_39"
+      ],
+      "copper": [
+        {
+          "id": "4bbbf97f6128e715",
+          "kind": "track"
+        },
+        {
+          "id": "68239146b37fd63e",
+          "kind": "track"
+        },
+        {
+          "id": "90e64e6d7548a0f4",
+          "kind": "track"
+        },
+        {
+          "id": "5ae5b6aed22ee616",
+          "kind": "track"
+        },
+        {
+          "id": "2fe9df9f969b1c17",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R22_2"
+      ],
+      "copper": [
+        {
+          "id": "83431318ed972d31",
+          "kind": "track"
+        },
+        {
+          "id": "09ac5eedb8c367ab",
+          "kind": "track"
+        },
+        {
+          "id": "d975524276ffe644",
+          "kind": "track"
+        },
+        {
+          "id": "2618329969c3c944",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "ENC09_B"
+      ],
+      "copper": [
+        {
+          "id": "43b0826e65c7e3c9",
+          "kind": "track"
+        },
+        {
+          "id": "05b31633fa6acf95",
+          "kind": "track"
+        }
+      ]
+    }
+  ],
+  "ENC9_SW_D": [
+    {
+      "pads": [
+        "R24_1",
+        "U3_48"
+      ],
+      "copper": [
+        {
+          "id": "89ab46e9309277be",
+          "kind": "track"
+        },
+        {
+          "id": "d60479d2a5b332cb",
+          "kind": "track"
+        },
+        {
+          "id": "b88c7c16c8acd897",
+          "kind": "track"
+        },
+        {
+          "id": "90ff4beec754519a",
+          "kind": "track"
+        },
+        {
+          "id": "2c3a1536d77bf649",
+          "kind": "track"
+        },
+        {
+          "id": "c3ab6da1ef810c7b",
+          "kind": "via"
+        },
+        {
+          "id": "40b008d017bfd917",
+          "kind": "via"
+        },
+        {
+          "id": "085b6d222dd61f41",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "ENC09_D"
+      ],
+      "copper": []
+    }
+  ],
+  "G0_PB12_EFUSE_EN": [
+    {
+      "pads": [
+        "U3_32"
+      ],
+      "copper": [
+        {
+          "id": "c0d4cd961399a907",
+          "kind": "track"
+        },
+        {
+          "id": "e44ef33934453ccd",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R28_1"
+      ],
+      "copper": []
+    }
+  ],
+  "HEADPHONE_R": [
+    {
+      "pads": [
+        "D57_1",
+        "CN3_2"
+      ],
+      "copper": [
+        {
+          "id": "6fb15f0f68feac1b",
+          "kind": "track"
+        },
+        {
+          "id": "47f94601689d5f2a",
+          "kind": "track"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U7_5"
+      ],
+      "copper": []
+    }
+  ],
+  "MATRIX_COL1": [
+    {
+      "pads": [
+        "SW1_4",
+        "SW10_4",
+        "SW19_4",
+        "SW32_4",
+        "ENC02_D",
+        "U3_50",
+        "R53_2"
+      ],
+      "copper": [
+        {
+          "id": "c076305e94395b79",
+          "kind": "track"
+        },
+        {
+          "id": "d62f7338c4da3b7a",
+          "kind": "track"
+        },
+        {
+          "id": "636fa9fb8beab35f",
+          "kind": "track"
+        },
+        {
+          "id": "d5c64279668014b9",
+          "kind": "track"
+        },
+        {
+          "id": "551fd338a022d78e",
+          "kind": "track"
+        },
+        {
+          "id": "480ce78e4aba4051",
+          "kind": "track"
+        },
+        {
+          "id": "53678f3b16467e7a",
+          "kind": "track"
+        },
+        {
+          "id": "0a70769651d6f9ca",
+          "kind": "track"
+        },
+        {
+          "id": "cf7c34204f8cb03c",
+          "kind": "track"
+        },
+        {
+          "id": "662e3a94065e2bc2",
+          "kind": "track"
+        },
+        {
+          "id": "489adfba05321074",
+          "kind": "track"
+        },
+        {
+          "id": "3a2e3a7929d076b4",
+          "kind": "track"
+        },
+        {
+          "id": "4e722bfd0493e42c",
+          "kind": "track"
+        },
+        {
+          "id": "2f0994a01643ccf6",
+          "kind": "track"
+        },
+        {
+          "id": "187575cb68f1cf44",
+          "kind": "track"
+        },
+        {
+          "id": "6c7b9c607e585591",
+          "kind": "track"
+        },
+        {
+          "id": "a3ce1f08b6aec311",
+          "kind": "track"
+        },
+        {
+          "id": "3a3dda5e5745b463",
+          "kind": "track"
+        },
+        {
+          "id": "1b01b77a147c986e",
+          "kind": "track"
+        },
+        {
+          "id": "2088dba968fd316d",
+          "kind": "track"
+        },
+        {
+          "id": "c3533f98f3ddb2c5",
+          "kind": "track"
+        },
+        {
+          "id": "8610149b2307c536",
+          "kind": "track"
+        },
+        {
+          "id": "3431ea06ad48934f",
+          "kind": "track"
+        },
+        {
+          "id": "588236e0f4692aeb",
+          "kind": "track"
+        },
+        {
+          "id": "7aa0d0f3f8c5dfdb",
+          "kind": "track"
+        },
+        {
+          "id": "13b23ae57deda450",
+          "kind": "track"
+        },
+        {
+          "id": "35a9e4d731424448",
+          "kind": "track"
+        },
+        {
+          "id": "baf3376583e72da7",
+          "kind": "track"
+        },
+        {
+          "id": "e510dd76dda18d03",
+          "kind": "track"
+        },
+        {
+          "id": "13330f5d49394398",
+          "kind": "track"
+        },
+        {
+          "id": "8a9926b8bfaded29",
+          "kind": "track"
+        },
+        {
+          "id": "92a60783190c253c",
+          "kind": "track"
+        },
+        {
+          "id": "998e7aa1f8f18319",
+          "kind": "track"
+        },
+        {
+          "id": "dade5f7ac650cbf6",
+          "kind": "track"
+        },
+        {
+          "id": "9764a7bffc6ed459",
+          "kind": "track"
+        },
+        {
+          "id": "0c4fbf387a39fa58",
+          "kind": "track"
+        },
+        {
+          "id": "74326a6c6b337657",
+          "kind": "track"
+        },
+        {
+          "id": "fcd3a27653fc177a",
+          "kind": "track"
+        },
+        {
+          "id": "c0b7772b6e82410f",
+          "kind": "via"
+        },
+        {
+          "id": "239429bec07bf2d7",
+          "kind": "via"
+        },
+        {
+          "id": "697e36c7ac70b24f",
+          "kind": "via"
+        },
+        {
+          "id": "e61e9401752af42a",
+          "kind": "via"
+        },
+        {
+          "id": "dd4109853da957cc",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "MATRIX_COL2": [
+    {
+      "pads": [
+        "SW2_4",
+        "SW11_4",
+        "SW20_4",
+        "SW33_4",
+        "ENC03_D"
+      ],
+      "copper": [
+        {
+          "id": "2da43d20a83b7306",
+          "kind": "track"
+        },
+        {
+          "id": "6e18afc264baa1b0",
+          "kind": "track"
+        },
+        {
+          "id": "064f343a8ffa0f4d",
+          "kind": "track"
+        },
+        {
+          "id": "696f3d93449e403c",
+          "kind": "track"
+        },
+        {
+          "id": "67be24c82c9d13d6",
+          "kind": "track"
+        },
+        {
+          "id": "966f1a8482eab1e6",
+          "kind": "track"
+        },
+        {
+          "id": "355d60e63bdb4838",
+          "kind": "track"
+        },
+        {
+          "id": "7362967978617b01",
+          "kind": "track"
+        },
+        {
+          "id": "26933cf852dd2a0c",
+          "kind": "track"
+        },
+        {
+          "id": "b0d6560a27d8ac54",
+          "kind": "track"
+        },
+        {
+          "id": "51d97d8ea8052bf0",
+          "kind": "track"
+        },
+        {
+          "id": "e2f75b219c0b6328",
+          "kind": "track"
+        },
+        {
+          "id": "75c422b6db3788de",
+          "kind": "track"
+        },
+        {
+          "id": "ef720585e8ef7102",
+          "kind": "track"
+        },
+        {
+          "id": "7e7cb9718333aa47",
+          "kind": "track"
+        },
+        {
+          "id": "1a73aa7836963e27",
+          "kind": "track"
+        },
+        {
+          "id": "f92799a50b45f067",
+          "kind": "track"
+        },
+        {
+          "id": "ae808198a1a0749c",
+          "kind": "track"
+        },
+        {
+          "id": "32489deb43947a0c",
+          "kind": "track"
+        },
+        {
+          "id": "071ac95d0dc223bd",
+          "kind": "track"
+        },
+        {
+          "id": "b68e4dc0d85bd49b",
+          "kind": "track"
+        },
+        {
+          "id": "45831c0b89763191",
+          "kind": "track"
+        },
+        {
+          "id": "81d2214d88a0ad9c",
+          "kind": "track"
+        },
+        {
+          "id": "57f12c8cf3f00dd4",
+          "kind": "track"
+        },
+        {
+          "id": "b110fe7709685a9a",
+          "kind": "track"
+        },
+        {
+          "id": "ccba52f11c1a86fd",
+          "kind": "track"
+        },
+        {
+          "id": "a86b672f12d2a7a5",
+          "kind": "track"
+        },
+        {
+          "id": "bd6880bd8d92bbf1",
+          "kind": "track"
+        },
+        {
+          "id": "befb1d7c2f860c6e",
+          "kind": "track"
+        },
+        {
+          "id": "5b0d789f7bffd071",
+          "kind": "track"
+        },
+        {
+          "id": "bf4e29b0bfd813e7",
+          "kind": "track"
+        },
+        {
+          "id": "ef5f4a83b275273f",
+          "kind": "track"
+        },
+        {
+          "id": "12d71537b0521c45",
+          "kind": "track"
+        },
+        {
+          "id": "a983307413fdab15",
+          "kind": "track"
+        },
+        {
+          "id": "b2017fac3b83b990",
+          "kind": "track"
+        },
+        {
+          "id": "f57839f3feabbff7",
+          "kind": "track"
+        },
+        {
+          "id": "82e08e5d4c427310",
+          "kind": "track"
+        },
+        {
+          "id": "841dc90bd80ed0f3",
+          "kind": "track"
+        },
+        {
+          "id": "efa2d7f23ca8810c",
+          "kind": "track"
+        },
+        {
+          "id": "400945a3887d8274",
+          "kind": "track"
+        },
+        {
+          "id": "73e3fb0f932a70e0",
+          "kind": "track"
+        },
+        {
+          "id": "478ca70b4fa9798b",
+          "kind": "track"
+        },
+        {
+          "id": "bc5b7b9efbf8a2aa",
+          "kind": "track"
+        },
+        {
+          "id": "2d5587a5e8dd3b8b",
+          "kind": "via"
+        },
+        {
+          "id": "b9414581c756bba1",
+          "kind": "via"
+        },
+        {
+          "id": "3d2806ccb49a1b7b",
+          "kind": "via"
+        },
+        {
+          "id": "f5e83144f1ee3171",
+          "kind": "via"
+        },
+        {
+          "id": "25c787307dee5049",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R54_2"
+      ],
+      "copper": [
+        {
+          "id": "e6dd0b2c4c7ec292",
+          "kind": "track"
+        },
+        {
+          "id": "1bfcdbcabe3b98ac",
+          "kind": "track"
+        },
+        {
+          "id": "c7699ee36f8613e8",
+          "kind": "track"
+        },
+        {
+          "id": "504349e0020f53c8",
+          "kind": "track"
+        },
+        {
+          "id": "00e6dbf4298d49bf",
+          "kind": "track"
+        },
+        {
+          "id": "e4792647d7144e18",
+          "kind": "track"
+        },
+        {
+          "id": "c5eb985add1e60ac",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_51"
+      ],
+      "copper": [
+        {
+          "id": "ce2a060598fa952e",
+          "kind": "track"
+        },
+        {
+          "id": "51c3a351dfe01bf8",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "MATRIX_COL3": [
+    {
+      "pads": [
+        "SW12_4",
+        "SW34_4",
+        "ENC04_D"
+      ],
+      "copper": [
+        {
+          "id": "b40e3d4b81539510",
+          "kind": "track"
+        },
+        {
+          "id": "6abc1babff7d8e24",
+          "kind": "track"
+        },
+        {
+          "id": "af37cb8ac91e48ae",
+          "kind": "track"
+        },
+        {
+          "id": "cc7e2bdeb4498983",
+          "kind": "track"
+        },
+        {
+          "id": "0a7281922778c256",
+          "kind": "track"
+        },
+        {
+          "id": "146cfceb17dc9d2f",
+          "kind": "track"
+        },
+        {
+          "id": "d7a42353403151b3",
+          "kind": "track"
+        },
+        {
+          "id": "bb70c0529fbae530",
+          "kind": "track"
+        },
+        {
+          "id": "3fd1a228ba12ad15",
+          "kind": "track"
+        },
+        {
+          "id": "6497c2fef6106d06",
+          "kind": "track"
+        },
+        {
+          "id": "6a2b9c3f19795fb1",
+          "kind": "track"
+        },
+        {
+          "id": "961cd7a921429094",
+          "kind": "track"
+        },
+        {
+          "id": "d37e81dbdee630f6",
+          "kind": "track"
+        },
+        {
+          "id": "0e4771d54272ad24",
+          "kind": "track"
+        },
+        {
+          "id": "547277063fe87743",
+          "kind": "track"
+        },
+        {
+          "id": "1a32555daf08c68a",
+          "kind": "track"
+        },
+        {
+          "id": "25622cd8d2da5b1f",
+          "kind": "via"
+        },
+        {
+          "id": "95219ce821e715fc",
+          "kind": "via"
+        },
+        {
+          "id": "544aae8cef593482",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "SW3_4",
+        "SW21_4"
+      ],
+      "copper": [
+        {
+          "id": "df910b3974004f1a",
+          "kind": "track"
+        },
+        {
+          "id": "03d107d00d1e4c7e",
+          "kind": "track"
+        },
+        {
+          "id": "dfc55a6bc24e9cec",
+          "kind": "track"
+        },
+        {
+          "id": "9da2985d7a67272d",
+          "kind": "track"
+        },
+        {
+          "id": "486edc95655af33b",
+          "kind": "track"
+        },
+        {
+          "id": "48545260ee09e438",
+          "kind": "track"
+        },
+        {
+          "id": "95b1c90d848c1851",
+          "kind": "track"
+        },
+        {
+          "id": "9a882c2251acd42b",
+          "kind": "track"
+        },
+        {
+          "id": "7c4f28fb66f8e64c",
+          "kind": "track"
+        },
+        {
+          "id": "5dd930a094bae0dd",
+          "kind": "track"
+        },
+        {
+          "id": "75c86b190dd802a3",
+          "kind": "track"
+        },
+        {
+          "id": "55fcbc553f67944b",
+          "kind": "track"
+        },
+        {
+          "id": "b132d4fd7da70c48",
+          "kind": "track"
+        },
+        {
+          "id": "317c5b0f730c813c",
+          "kind": "track"
+        },
+        {
+          "id": "520e0b81752e19c3",
+          "kind": "track"
+        },
+        {
+          "id": "cea1f63887fe9590",
+          "kind": "via"
+        },
+        {
+          "id": "ad7ec530c34b2a57",
+          "kind": "via"
+        },
+        {
+          "id": "94661f78c944c4de",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_52"
+      ],
+      "copper": [
+        {
+          "id": "d535d331dab7215e",
+          "kind": "track"
+        },
+        {
+          "id": "5cb6364933fffc16",
+          "kind": "track"
+        },
+        {
+          "id": "d476b4fc00263ed2",
+          "kind": "track"
+        },
+        {
+          "id": "b4ab1cb9a9a7aa3e",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [],
+      "copper": [
+        {
+          "id": "4ae70585ed067348",
+          "kind": "track"
+        },
+        {
+          "id": "719beccb102f4cc0",
+          "kind": "track"
+        },
+        {
+          "id": "0241c38b712d3b81",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R55_2"
+      ],
+      "copper": []
+    }
+  ],
+  "MATRIX_COL4": [
+    {
+      "pads": [
+        "SW4_4",
+        "SW13_4",
+        "SW22_4",
+        "SW35_4",
+        "ENC05_D",
+        "R56_2"
+      ],
+      "copper": [
+        {
+          "id": "8a5e10e116d5383d",
+          "kind": "track"
+        },
+        {
+          "id": "10ad2e49b10ef408",
+          "kind": "track"
+        },
+        {
+          "id": "da2a6b566ff39a15",
+          "kind": "track"
+        },
+        {
+          "id": "9e4e5de353700eff",
+          "kind": "track"
+        },
+        {
+          "id": "fe7728045e499354",
+          "kind": "track"
+        },
+        {
+          "id": "6f840c0c6f262a88",
+          "kind": "track"
+        },
+        {
+          "id": "5b845cf84785b31b",
+          "kind": "track"
+        },
+        {
+          "id": "cd2456b26735a7c9",
+          "kind": "track"
+        },
+        {
+          "id": "7de165045efa4e13",
+          "kind": "track"
+        },
+        {
+          "id": "50db288ab5b0b0dd",
+          "kind": "track"
+        },
+        {
+          "id": "bffb8c434d70f6be",
+          "kind": "track"
+        },
+        {
+          "id": "8866f79803b25750",
+          "kind": "track"
+        },
+        {
+          "id": "100c5e64499fd327",
+          "kind": "track"
+        },
+        {
+          "id": "6a92699a233efe8f",
+          "kind": "track"
+        },
+        {
+          "id": "60bf1b57a0ef28a1",
+          "kind": "track"
+        },
+        {
+          "id": "c8d7a3f7a567cbe5",
+          "kind": "track"
+        },
+        {
+          "id": "ad1a94c195841576",
+          "kind": "track"
+        },
+        {
+          "id": "cc90570fd76413d4",
+          "kind": "track"
+        },
+        {
+          "id": "359cb677a72afa75",
+          "kind": "track"
+        },
+        {
+          "id": "eb8ca8dd472599f9",
+          "kind": "track"
+        },
+        {
+          "id": "eeac8e9579bea2bd",
+          "kind": "track"
+        },
+        {
+          "id": "efb1841d0fe6eea1",
+          "kind": "track"
+        },
+        {
+          "id": "898f55795f922b84",
+          "kind": "track"
+        },
+        {
+          "id": "42fbbf68464f1414",
+          "kind": "track"
+        },
+        {
+          "id": "791e891799b35d30",
+          "kind": "track"
+        },
+        {
+          "id": "6582ee850d348d69",
+          "kind": "track"
+        },
+        {
+          "id": "031632d55d6b6fbd",
+          "kind": "track"
+        },
+        {
+          "id": "4171e40e4deab4d5",
+          "kind": "track"
+        },
+        {
+          "id": "3beedc4b1f1c8d29",
+          "kind": "track"
+        },
+        {
+          "id": "b29b3c7652d4aad2",
+          "kind": "track"
+        },
+        {
+          "id": "1c8161f4b86e04f9",
+          "kind": "track"
+        },
+        {
+          "id": "e7e51cc77b3d18ad",
+          "kind": "track"
+        },
+        {
+          "id": "448972aa0b631cf1",
+          "kind": "track"
+        },
+        {
+          "id": "3d1006ce8ac71874",
+          "kind": "track"
+        },
+        {
+          "id": "6901501f9885193c",
+          "kind": "track"
+        },
+        {
+          "id": "2c3fecf0c04e0d58",
+          "kind": "via"
+        },
+        {
+          "id": "0bef5332ff46bd22",
+          "kind": "via"
+        },
+        {
+          "id": "5af5d4d65aa75446",
+          "kind": "via"
+        },
+        {
+          "id": "66ff1595da80a9e4",
+          "kind": "via"
+        },
+        {
+          "id": "e5cf552599b41e5e",
+          "kind": "via"
+        },
+        {
+          "id": "7de6a781a86ac7cf",
+          "kind": "via"
+        },
+        {
+          "id": "2bd86269099bdab1",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_53"
+      ],
+      "copper": [
+        {
+          "id": "a8359bb6c908d87e",
+          "kind": "track"
+        },
+        {
+          "id": "96d7ec3283058114",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "MATRIX_COL5": [
+    {
+      "pads": [
+        "SW5_4",
+        "SW14_4",
+        "SW23_4",
+        "SW36_4",
+        "ENC06_D"
+      ],
+      "copper": [
+        {
+          "id": "64b5fb5f4a3cd2e9",
+          "kind": "track"
+        },
+        {
+          "id": "4f2a705bf81fabfd",
+          "kind": "track"
+        },
+        {
+          "id": "72d899e8607bd873",
+          "kind": "track"
+        },
+        {
+          "id": "13f04317f30dca3b",
+          "kind": "track"
+        },
+        {
+          "id": "d7358b1433b217ed",
+          "kind": "track"
+        },
+        {
+          "id": "068d7f402bd4292f",
+          "kind": "track"
+        },
+        {
+          "id": "da183b49b836825f",
+          "kind": "track"
+        },
+        {
+          "id": "b591172c82826afb",
+          "kind": "track"
+        },
+        {
+          "id": "400600b5b3fe60da",
+          "kind": "track"
+        },
+        {
+          "id": "4a5b2e188dcbf178",
+          "kind": "track"
+        },
+        {
+          "id": "62ff351fc141e89f",
+          "kind": "track"
+        },
+        {
+          "id": "53e1f627444edfdf",
+          "kind": "track"
+        },
+        {
+          "id": "0744f9538a013f40",
+          "kind": "track"
+        },
+        {
+          "id": "aebcef3df914271f",
+          "kind": "track"
+        },
+        {
+          "id": "482371c00f657448",
+          "kind": "track"
+        },
+        {
+          "id": "3b7f2445bd6fddb2",
+          "kind": "track"
+        },
+        {
+          "id": "320bedd539889d66",
+          "kind": "track"
+        },
+        {
+          "id": "665ebd423a13f891",
+          "kind": "track"
+        },
+        {
+          "id": "dfd2c96e096559ab",
+          "kind": "track"
+        },
+        {
+          "id": "0e961583d47058a8",
+          "kind": "track"
+        },
+        {
+          "id": "8e32e048b35f5415",
+          "kind": "track"
+        },
+        {
+          "id": "ba290036218713a3",
+          "kind": "track"
+        },
+        {
+          "id": "9da5140160b3f92d",
+          "kind": "track"
+        },
+        {
+          "id": "aee8b8f2d95ee951",
+          "kind": "track"
+        },
+        {
+          "id": "44ba38f14b740a1c",
+          "kind": "track"
+        },
+        {
+          "id": "438c2fe5c412269b",
+          "kind": "track"
+        },
+        {
+          "id": "743a8881deddeff5",
+          "kind": "track"
+        },
+        {
+          "id": "3478cec26044034a",
+          "kind": "track"
+        },
+        {
+          "id": "14020f89326b77f6",
+          "kind": "track"
+        },
+        {
+          "id": "fd952feb9d0ddee0",
+          "kind": "track"
+        },
+        {
+          "id": "5cc2e96641e5c9d4",
+          "kind": "track"
+        },
+        {
+          "id": "78fcc5ffdc46a117",
+          "kind": "track"
+        },
+        {
+          "id": "63fcca399d9da886",
+          "kind": "track"
+        },
+        {
+          "id": "d25f097110a7e07d",
+          "kind": "track"
+        },
+        {
+          "id": "791531deb1b6d90d",
+          "kind": "track"
+        },
+        {
+          "id": "f6b550d018759381",
+          "kind": "track"
+        },
+        {
+          "id": "160626a0f24fa315",
+          "kind": "track"
+        },
+        {
+          "id": "cdc2feaf62064e9c",
+          "kind": "track"
+        },
+        {
+          "id": "fb5fca4bae55ae0f",
+          "kind": "via"
+        },
+        {
+          "id": "a32abbfc9786116c",
+          "kind": "via"
+        },
+        {
+          "id": "44714a0e0dfcbf6e",
+          "kind": "via"
+        },
+        {
+          "id": "acc57a254d56ea18",
+          "kind": "via"
+        },
+        {
+          "id": "82a7496f0e34c323",
+          "kind": "via"
+        },
+        {
+          "id": "a7ddcc0250e4403e",
+          "kind": "via"
+        },
+        {
+          "id": "756af5d734465000",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_54"
+      ],
+      "copper": [
+        {
+          "id": "59d431420bc81d44",
+          "kind": "track"
+        },
+        {
+          "id": "07d3e0a62d24a980",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R57_2"
+      ],
+      "copper": []
+    }
+  ],
+  "MATRIX_COL6": [
+    {
+      "pads": [
+        "SW6_4",
+        "SW15_4",
+        "SW24_4",
+        "ENC07_D",
+        "SW43_1"
+      ],
+      "copper": [
+        {
+          "id": "2a213dcc1f2f0046",
+          "kind": "track"
+        },
+        {
+          "id": "1cb9ee2b6bde47ba",
+          "kind": "track"
+        },
+        {
+          "id": "031aba337352876f",
+          "kind": "track"
+        },
+        {
+          "id": "f11e54652f3c3712",
+          "kind": "track"
+        },
+        {
+          "id": "11c840bf3e72b553",
+          "kind": "track"
+        },
+        {
+          "id": "16ece62c73b0902a",
+          "kind": "track"
+        },
+        {
+          "id": "387c5f5b77007308",
+          "kind": "track"
+        },
+        {
+          "id": "4261c34243d8bc5e",
+          "kind": "track"
+        },
+        {
+          "id": "b0a8668241de05f5",
+          "kind": "track"
+        },
+        {
+          "id": "c1711acc907e1718",
+          "kind": "track"
+        },
+        {
+          "id": "0f3e2a10a68f2310",
+          "kind": "track"
+        },
+        {
+          "id": "129d1b46a28d2e18",
+          "kind": "track"
+        },
+        {
+          "id": "2dedc5d7dd86d435",
+          "kind": "track"
+        },
+        {
+          "id": "fe7b857be6c8381b",
+          "kind": "track"
+        },
+        {
+          "id": "921f164bdf43f376",
+          "kind": "track"
+        },
+        {
+          "id": "65289b2931a752ff",
+          "kind": "track"
+        },
+        {
+          "id": "fcf288bd35569553",
+          "kind": "track"
+        },
+        {
+          "id": "0c699860add54bf1",
+          "kind": "track"
+        },
+        {
+          "id": "2bc8971a50e92d2a",
+          "kind": "track"
+        },
+        {
+          "id": "72d82b9712e4c1b3",
+          "kind": "track"
+        },
+        {
+          "id": "ac788c8823195ef7",
+          "kind": "track"
+        },
+        {
+          "id": "be09c04bb5fce62f",
+          "kind": "track"
+        },
+        {
+          "id": "49a6cbddff3b0963",
+          "kind": "track"
+        },
+        {
+          "id": "42a4e192eed59b32",
+          "kind": "track"
+        },
+        {
+          "id": "54f913969ce55c7d",
+          "kind": "track"
+        },
+        {
+          "id": "12f386f63d42af43",
+          "kind": "track"
+        },
+        {
+          "id": "f91b5a0a3d261905",
+          "kind": "track"
+        },
+        {
+          "id": "a844a1161f4da9e0",
+          "kind": "track"
+        },
+        {
+          "id": "5ca5060fc87a0c81",
+          "kind": "track"
+        },
+        {
+          "id": "97d554f3c50502e2",
+          "kind": "track"
+        },
+        {
+          "id": "59fd0fc7004f37f6",
+          "kind": "track"
+        },
+        {
+          "id": "401cc773474a17b3",
+          "kind": "track"
+        },
+        {
+          "id": "815a0c23031014bd",
+          "kind": "track"
+        },
+        {
+          "id": "cae584b2c9258740",
+          "kind": "track"
+        },
+        {
+          "id": "39e1b5a9dcd0666a",
+          "kind": "track"
+        },
+        {
+          "id": "58c46a80638ba006",
+          "kind": "track"
+        },
+        {
+          "id": "de75690bd69c7e79",
+          "kind": "track"
+        },
+        {
+          "id": "093623647de0cac9",
+          "kind": "track"
+        },
+        {
+          "id": "d9846f725fcdf006",
+          "kind": "track"
+        },
+        {
+          "id": "e0acf3aeffde4055",
+          "kind": "track"
+        },
+        {
+          "id": "0154d3f9342de7d9",
+          "kind": "track"
+        },
+        {
+          "id": "c3d98d07d5d47e7c",
+          "kind": "track"
+        },
+        {
+          "id": "70e2cc97fb19b6a6",
+          "kind": "track"
+        },
+        {
+          "id": "87ea0521b290ff54",
+          "kind": "track"
+        },
+        {
+          "id": "4c6bd3c05054b5de",
+          "kind": "via"
+        },
+        {
+          "id": "a62df005f848e05a",
+          "kind": "via"
+        },
+        {
+          "id": "a86d97fa832b2961",
+          "kind": "via"
+        },
+        {
+          "id": "ec5afa0905442d85",
+          "kind": "via"
+        },
+        {
+          "id": "048ba92c9bb5b72a",
+          "kind": "via"
+        },
+        {
+          "id": "dd10f17c5d6aff1c",
+          "kind": "via"
+        },
+        {
+          "id": "7c34c15b13fd2e01",
+          "kind": "via"
+        },
+        {
+          "id": "e8404c8b8b04e9a7",
+          "kind": "via"
+        },
+        {
+          "id": "332c35a0e7154107",
+          "kind": "via"
+        },
+        {
+          "id": "b88bb8367c8c73f4",
+          "kind": "via"
+        },
+        {
+          "id": "2fe10ce487f8112d",
+          "kind": "via"
+        },
+        {
+          "id": "5e14184237817eb5",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_55"
+      ],
+      "copper": [
+        {
+          "id": "06de7f351d41eb2d",
+          "kind": "track"
+        },
+        {
+          "id": "70d5aa310c1e82fa",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R58_2"
+      ],
+      "copper": []
+    }
+  ],
+  "MATRIX_COL7": [
+    {
+      "pads": [
+        "SW7_4",
+        "SW16_4",
+        "SW25_4",
+        "ENC08_D",
+        "SW42_1",
+        "R59_2"
+      ],
+      "copper": [
+        {
+          "id": "80bfe7f178a8dd20",
+          "kind": "track"
+        },
+        {
+          "id": "c4cffff0b5be7777",
+          "kind": "track"
+        },
+        {
+          "id": "5ca7c71b7326e344",
+          "kind": "track"
+        },
+        {
+          "id": "c0b664a98d935430",
+          "kind": "track"
+        },
+        {
+          "id": "846c6ec56182a2a8",
+          "kind": "track"
+        },
+        {
+          "id": "ad7924bf5aa2f6be",
+          "kind": "track"
+        },
+        {
+          "id": "aaa5a00733b39919",
+          "kind": "track"
+        },
+        {
+          "id": "74b31c7a30722bb6",
+          "kind": "track"
+        },
+        {
+          "id": "fe5afbd5a8a35296",
+          "kind": "track"
+        },
+        {
+          "id": "5f2fb0af0fc96058",
+          "kind": "track"
+        },
+        {
+          "id": "826cbe9e38f18676",
+          "kind": "track"
+        },
+        {
+          "id": "66ed700c0a1117c3",
+          "kind": "track"
+        },
+        {
+          "id": "f6b450c19fadcbdc",
+          "kind": "track"
+        },
+        {
+          "id": "f1f11ac5f06ada00",
+          "kind": "track"
+        },
+        {
+          "id": "eaa14221fecfc758",
+          "kind": "track"
+        },
+        {
+          "id": "066768ec5976ae0c",
+          "kind": "track"
+        },
+        {
+          "id": "ccaaae45c3fd299c",
+          "kind": "track"
+        },
+        {
+          "id": "a53a4f7919ea1d4b",
+          "kind": "track"
+        },
+        {
+          "id": "666bd3022831785a",
+          "kind": "track"
+        },
+        {
+          "id": "f8e7be795a62b187",
+          "kind": "track"
+        },
+        {
+          "id": "f3d38111d6946d09",
+          "kind": "track"
+        },
+        {
+          "id": "092d0bf52b86e2bf",
+          "kind": "track"
+        },
+        {
+          "id": "bf8ca415713fcf87",
+          "kind": "track"
+        },
+        {
+          "id": "0fd1cc482fa976da",
+          "kind": "track"
+        },
+        {
+          "id": "bc5e803d94f12f62",
+          "kind": "track"
+        },
+        {
+          "id": "da288ed6cf1f1829",
+          "kind": "track"
+        },
+        {
+          "id": "e8d92a2386f99709",
+          "kind": "track"
+        },
+        {
+          "id": "1674ff34d27c9f6d",
+          "kind": "track"
+        },
+        {
+          "id": "598e2f8e1657c818",
+          "kind": "track"
+        },
+        {
+          "id": "0a73838c072fd327",
+          "kind": "track"
+        },
+        {
+          "id": "7bd00b8cf024ee9d",
+          "kind": "track"
+        },
+        {
+          "id": "107de25ab7cab4b7",
+          "kind": "track"
+        },
+        {
+          "id": "606ee9e7dcc3fae3",
+          "kind": "track"
+        },
+        {
+          "id": "1b17d8525bdd04e2",
+          "kind": "track"
+        },
+        {
+          "id": "08bf03bd9b9c0457",
+          "kind": "track"
+        },
+        {
+          "id": "c15df5081acf0fce",
+          "kind": "track"
+        },
+        {
+          "id": "5fef670eb420b783",
+          "kind": "track"
+        },
+        {
+          "id": "4de6e19fe325919c",
+          "kind": "track"
+        },
+        {
+          "id": "1be7cf8e2c049665",
+          "kind": "track"
+        },
+        {
+          "id": "8ada015ef1f40bfc",
+          "kind": "track"
+        },
+        {
+          "id": "708bc7c5f61305ec",
+          "kind": "track"
+        },
+        {
+          "id": "3e4184e589e7f0aa",
+          "kind": "track"
+        },
+        {
+          "id": "cc1332542a686641",
+          "kind": "track"
+        },
+        {
+          "id": "fd1b615a7bf4f2b8",
+          "kind": "track"
+        },
+        {
+          "id": "9c145b7a6fe6bc8a",
+          "kind": "track"
+        },
+        {
+          "id": "b9549266b5985e03",
+          "kind": "track"
+        },
+        {
+          "id": "3543ae76b54e6d45",
+          "kind": "track"
+        },
+        {
+          "id": "0a7ff646a068fd7e",
+          "kind": "track"
+        },
+        {
+          "id": "f1772254f0c868dd",
+          "kind": "track"
+        },
+        {
+          "id": "b61c3ecc0c6a48a5",
+          "kind": "track"
+        },
+        {
+          "id": "cd80c01cc41c0856",
+          "kind": "track"
+        },
+        {
+          "id": "21cbbe80eecc40eb",
+          "kind": "track"
+        },
+        {
+          "id": "5a81e7f07d5ec239",
+          "kind": "track"
+        },
+        {
+          "id": "f5c9197b287cd655",
+          "kind": "track"
+        },
+        {
+          "id": "c20e7340fcfa24b9",
+          "kind": "via"
+        },
+        {
+          "id": "7358a56cb0a00eb6",
+          "kind": "via"
+        },
+        {
+          "id": "3e7aade75a455fa9",
+          "kind": "via"
+        },
+        {
+          "id": "a42fb2c004d862eb",
+          "kind": "via"
+        },
+        {
+          "id": "ee087662422e0e16",
+          "kind": "via"
+        },
+        {
+          "id": "29d6b748186a16a9",
+          "kind": "via"
+        },
+        {
+          "id": "77f4fcd4fabab3ec",
+          "kind": "via"
+        },
+        {
+          "id": "d300e669d1b9c3b0",
+          "kind": "via"
+        },
+        {
+          "id": "0405cabead85c0a7",
+          "kind": "via"
+        },
+        {
+          "id": "9627d8169b379bc3",
+          "kind": "via"
+        },
+        {
+          "id": "ab8c402d5979e502",
+          "kind": "via"
+        },
+        {
+          "id": "2eaefa6c3ec69bfb",
+          "kind": "via"
+        },
+        {
+          "id": "fb7286ee528b6399",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_56"
+      ],
+      "copper": [
+        {
+          "id": "70405ee7652fcdd0",
+          "kind": "track"
+        },
+        {
+          "id": "c6a8a0269b046918",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "MATRIX_COL8": [
+    {
+      "pads": [
+        "SW8_4",
+        "SW17_4",
+        "SW44_1",
+        "R60_2"
+      ],
+      "copper": [
+        {
+          "id": "5cb03b664ac94031",
+          "kind": "track"
+        },
+        {
+          "id": "2425e25f0351c3c0",
+          "kind": "track"
+        },
+        {
+          "id": "ee56553359fff432",
+          "kind": "track"
+        },
+        {
+          "id": "07f7fda81e825b97",
+          "kind": "track"
+        },
+        {
+          "id": "da102f94090b6fe4",
+          "kind": "track"
+        },
+        {
+          "id": "f3ebbbe54a3f09db",
+          "kind": "track"
+        },
+        {
+          "id": "86057161f89a0760",
+          "kind": "track"
+        },
+        {
+          "id": "218981cbd314064c",
+          "kind": "track"
+        },
+        {
+          "id": "2965b27b33175c11",
+          "kind": "track"
+        },
+        {
+          "id": "d5c1253c38351632",
+          "kind": "track"
+        },
+        {
+          "id": "49b3cc1ed6a11635",
+          "kind": "track"
+        },
+        {
+          "id": "4745eb66307ab3db",
+          "kind": "track"
+        },
+        {
+          "id": "a3b2200ece3ee819",
+          "kind": "track"
+        },
+        {
+          "id": "9e079abf2c45309e",
+          "kind": "track"
+        },
+        {
+          "id": "597be5d4a6a140fc",
+          "kind": "track"
+        },
+        {
+          "id": "723e3b5acccaa3c0",
+          "kind": "track"
+        },
+        {
+          "id": "39bd727cdb868e3a",
+          "kind": "track"
+        },
+        {
+          "id": "0bdcf189189a6a19",
+          "kind": "track"
+        },
+        {
+          "id": "251650bc53eb00af",
+          "kind": "track"
+        },
+        {
+          "id": "1819738fd3dbb2ba",
+          "kind": "track"
+        },
+        {
+          "id": "b349c6a84638d16b",
+          "kind": "track"
+        },
+        {
+          "id": "503afe072e5a2366",
+          "kind": "track"
+        },
+        {
+          "id": "844225a8d5231b21",
+          "kind": "track"
+        },
+        {
+          "id": "88286c98fb52562b",
+          "kind": "track"
+        },
+        {
+          "id": "cfa8db1a1f4d41b0",
+          "kind": "track"
+        },
+        {
+          "id": "7e1ce1a66de74bd6",
+          "kind": "track"
+        },
+        {
+          "id": "a5198e2793356a09",
+          "kind": "track"
+        },
+        {
+          "id": "4332a291c48a5f13",
+          "kind": "track"
+        },
+        {
+          "id": "d84c637a2767ad3d",
+          "kind": "track"
+        },
+        {
+          "id": "9e50032829f36ea0",
+          "kind": "track"
+        },
+        {
+          "id": "e283d6acf15a624c",
+          "kind": "track"
+        },
+        {
+          "id": "1f3d2cdf915a1612",
+          "kind": "track"
+        },
+        {
+          "id": "f8f3e6682b5f66d0",
+          "kind": "track"
+        },
+        {
+          "id": "ef1bc42bfedc47fc",
+          "kind": "track"
+        },
+        {
+          "id": "9cbeec8e79c41f8c",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_40"
+      ],
+      "copper": [
+        {
+          "id": "9ec0e3c6aa5eb65f",
+          "kind": "track"
+        },
+        {
+          "id": "bc2da31f16e58035",
+          "kind": "track"
+        },
+        {
+          "id": "b40b3da240c413dc",
+          "kind": "track"
+        },
+        {
+          "id": "23afdca63b608c29",
+          "kind": "track"
+        },
+        {
+          "id": "cbd496f387ef5e84",
+          "kind": "track"
+        },
+        {
+          "id": "3976eb2176a9111e",
+          "kind": "track"
+        },
+        {
+          "id": "254f39a34b5d1f83",
+          "kind": "via"
+        },
+        {
+          "id": "b488d8d14df8abb3",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "SW26_4"
+      ],
+      "copper": [
+        {
+          "id": "308a504a3392cab5",
+          "kind": "track"
+        },
+        {
+          "id": "f511aa985b80b494",
+          "kind": "track"
+        },
+        {
+          "id": "39906876e5ec6b42",
+          "kind": "track"
+        },
+        {
+          "id": "a53e0239a7b31bbc",
+          "kind": "track"
+        }
+      ]
+    }
+  ],
+  "MATRIX_COL9": [
+    {
+      "pads": [
+        "SW9_4",
+        "SW18_4",
+        "SW27_4",
+        "ENC01_D",
+        "R61_2"
+      ],
+      "copper": [
+        {
+          "id": "da370dcec7ae97ec",
+          "kind": "track"
+        },
+        {
+          "id": "bd92a7f068cc9b06",
+          "kind": "track"
+        },
+        {
+          "id": "f46bfc21349d70e6",
+          "kind": "track"
+        },
+        {
+          "id": "de7063e2cc390aee",
+          "kind": "track"
+        },
+        {
+          "id": "9f01691c8546501f",
+          "kind": "track"
+        },
+        {
+          "id": "4ec6c00c1041a2ff",
+          "kind": "track"
+        },
+        {
+          "id": "b160b244638cdc9a",
+          "kind": "track"
+        },
+        {
+          "id": "bac06bf0dac78a65",
+          "kind": "track"
+        },
+        {
+          "id": "cd1ea48084bc002c",
+          "kind": "track"
+        },
+        {
+          "id": "75b37c3f33d290c9",
+          "kind": "track"
+        },
+        {
+          "id": "46bd2f559e5c11ae",
+          "kind": "track"
+        },
+        {
+          "id": "86a7a294e0fcd32f",
+          "kind": "track"
+        },
+        {
+          "id": "d6990ce3d439bf48",
+          "kind": "track"
+        },
+        {
+          "id": "000423b80fe2804f",
+          "kind": "track"
+        },
+        {
+          "id": "62a7213c152cccaf",
+          "kind": "track"
+        },
+        {
+          "id": "9d07e9b759812640",
+          "kind": "track"
+        },
+        {
+          "id": "409948c34783f3f0",
+          "kind": "track"
+        },
+        {
+          "id": "d783d4d3bebe3d48",
+          "kind": "track"
+        },
+        {
+          "id": "552ec692ac56982e",
+          "kind": "track"
+        },
+        {
+          "id": "4c48ba56d1d5369e",
+          "kind": "track"
+        },
+        {
+          "id": "a20b605b9d717ff0",
+          "kind": "track"
+        },
+        {
+          "id": "c5527ab2001c3b7a",
+          "kind": "track"
+        },
+        {
+          "id": "bb46e30dc73aebba",
+          "kind": "track"
+        },
+        {
+          "id": "7a8edfa63ec83e8e",
+          "kind": "track"
+        },
+        {
+          "id": "2316456aff6de13c",
+          "kind": "track"
+        },
+        {
+          "id": "b59c0a9b192a26ce",
+          "kind": "track"
+        },
+        {
+          "id": "5cd1cb8cdf0a60a3",
+          "kind": "track"
+        },
+        {
+          "id": "b638b087fa2aa2b7",
+          "kind": "track"
+        },
+        {
+          "id": "b3eb02482c986ab4",
+          "kind": "track"
+        },
+        {
+          "id": "568ba57e3db6757b",
+          "kind": "track"
+        },
+        {
+          "id": "1dec5857b9f5bad1",
+          "kind": "track"
+        },
+        {
+          "id": "e04a8acaf70f7d1a",
+          "kind": "track"
+        },
+        {
+          "id": "583b7340c91ceab0",
+          "kind": "track"
+        },
+        {
+          "id": "4097bd8ac62e4a66",
+          "kind": "track"
+        },
+        {
+          "id": "2fb1ee887cef0c66",
+          "kind": "track"
+        },
+        {
+          "id": "650d29913639c9f2",
+          "kind": "track"
+        },
+        {
+          "id": "4a19e229cdb0c1c9",
+          "kind": "track"
+        },
+        {
+          "id": "8e850b2ae934f0f5",
+          "kind": "track"
+        },
+        {
+          "id": "40b7b7fa4c63f285",
+          "kind": "track"
+        },
+        {
+          "id": "8001174e24cf2843",
+          "kind": "track"
+        },
+        {
+          "id": "8bb8871de2be4dd7",
+          "kind": "track"
+        },
+        {
+          "id": "1fcb5fc157c29d11",
+          "kind": "track"
+        },
+        {
+          "id": "5f4e267cdf6d7003",
+          "kind": "track"
+        },
+        {
+          "id": "f9054e3a094e3d5a",
+          "kind": "track"
+        },
+        {
+          "id": "27a015a2ef867bc1",
+          "kind": "track"
+        },
+        {
+          "id": "33b3d3be78a630f9",
+          "kind": "track"
+        },
+        {
+          "id": "e82b7732f9fba44e",
+          "kind": "track"
+        },
+        {
+          "id": "0ef981b26c4d1a5d",
+          "kind": "track"
+        },
+        {
+          "id": "0aaae71dc3f11f3c",
+          "kind": "track"
+        },
+        {
+          "id": "3a9c771d0d4e8de6",
+          "kind": "track"
+        },
+        {
+          "id": "63c6dfeb53e3ec01",
+          "kind": "track"
+        },
+        {
+          "id": "6c181430ddb4233c",
+          "kind": "track"
+        },
+        {
+          "id": "8cca397175789175",
+          "kind": "track"
+        },
+        {
+          "id": "1d4ee2903da57fc3",
+          "kind": "track"
+        },
+        {
+          "id": "4cbb90a3ae3367f1",
+          "kind": "track"
+        },
+        {
+          "id": "c46e3c94036a1ffb",
+          "kind": "via"
+        },
+        {
+          "id": "9d9d13b3b7d0426c",
+          "kind": "via"
+        },
+        {
+          "id": "16c83cc96d35682e",
+          "kind": "via"
+        },
+        {
+          "id": "2762c6c7d2b6bdad",
+          "kind": "via"
+        },
+        {
+          "id": "c3dad36aecb949c2",
+          "kind": "via"
+        },
+        {
+          "id": "22b5ca1abb459818",
+          "kind": "via"
+        },
+        {
+          "id": "01a20ec6a846622e",
+          "kind": "via"
+        },
+        {
+          "id": "1fdc749d8cb04e53",
+          "kind": "via"
+        },
+        {
+          "id": "aa7573c0b7e6dba3",
+          "kind": "via"
+        },
+        {
+          "id": "aacb000796eb302e",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_41"
+      ],
+      "copper": [
+        {
+          "id": "45d8cf057b062da6",
+          "kind": "track"
+        },
+        {
+          "id": "66a2747e3e971384",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "MATRIX_ROW1": [
+    {
+      "pads": [
+        "U3_13",
+        "D1_1",
+        "D2_1",
+        "D3_1",
+        "D4_1",
+        "D5_1",
+        "D6_1",
+        "D7_1",
+        "D8_1",
+        "D9_1"
+      ],
+      "copper": [
+        {
+          "id": "76b3c5f3ba1c58c2",
+          "kind": "track"
+        },
+        {
+          "id": "a61c37dd030ae2ab",
+          "kind": "track"
+        },
+        {
+          "id": "35ea970fd7ad9b5e",
+          "kind": "track"
+        },
+        {
+          "id": "3a31efde5760cf7e",
+          "kind": "track"
+        },
+        {
+          "id": "66e427ee36bb9964",
+          "kind": "track"
+        },
+        {
+          "id": "f2b6109f657ce16a",
+          "kind": "track"
+        },
+        {
+          "id": "128d75d5cd90c160",
+          "kind": "track"
+        },
+        {
+          "id": "143d61f22b7fcad6",
+          "kind": "track"
+        },
+        {
+          "id": "4df04898e1b54866",
+          "kind": "track"
+        },
+        {
+          "id": "5491ca0ca1cbd332",
+          "kind": "track"
+        },
+        {
+          "id": "0641979dbc474d4f",
+          "kind": "track"
+        },
+        {
+          "id": "cbdc6b77a7be878b",
+          "kind": "track"
+        },
+        {
+          "id": "2cd0f0bf7016791e",
+          "kind": "track"
+        },
+        {
+          "id": "6730dddc57aa3854",
+          "kind": "track"
+        },
+        {
+          "id": "085683f469c7071b",
+          "kind": "track"
+        },
+        {
+          "id": "a35ce25a192e79dd",
+          "kind": "track"
+        },
+        {
+          "id": "27887f3e326dfc6f",
+          "kind": "track"
+        },
+        {
+          "id": "65c5386bdcb3fd1d",
+          "kind": "track"
+        },
+        {
+          "id": "70fb5c04e125d0fb",
+          "kind": "track"
+        },
+        {
+          "id": "9447e4a36162e2af",
+          "kind": "track"
+        },
+        {
+          "id": "19450b93eb2edfe2",
+          "kind": "track"
+        },
+        {
+          "id": "8073d2bf926e754a",
+          "kind": "track"
+        },
+        {
+          "id": "d8d923ee69571e05",
+          "kind": "track"
+        },
+        {
+          "id": "60bab537434d0094",
+          "kind": "track"
+        },
+        {
+          "id": "a07b1553ef2f5038",
+          "kind": "via"
+        },
+        {
+          "id": "6f64ec16f21455da",
+          "kind": "via"
+        },
+        {
+          "id": "43a33fcdde0ebb88",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "MATRIX_ROW2": [
+    {
+      "pads": [
+        "U3_16",
+        "D10_1",
+        "D11_1",
+        "D12_1",
+        "D13_1",
+        "D14_1",
+        "D15_1",
+        "D16_1"
+      ],
+      "copper": [
+        {
+          "id": "828ab6e5f034a715",
+          "kind": "track"
+        },
+        {
+          "id": "f635cc979b66eb04",
+          "kind": "track"
+        },
+        {
+          "id": "5f643f01e901b6d6",
+          "kind": "track"
+        },
+        {
+          "id": "89b52fa0030e6422",
+          "kind": "track"
+        },
+        {
+          "id": "555392a48396d2ac",
+          "kind": "track"
+        },
+        {
+          "id": "d01c77ac4eda22a4",
+          "kind": "track"
+        },
+        {
+          "id": "c41886055318e7ca",
+          "kind": "track"
+        },
+        {
+          "id": "27622705c89458df",
+          "kind": "track"
+        },
+        {
+          "id": "0fc353370c926e45",
+          "kind": "track"
+        },
+        {
+          "id": "502d565168259947",
+          "kind": "track"
+        },
+        {
+          "id": "f977d7748a03f8fb",
+          "kind": "track"
+        },
+        {
+          "id": "253bb68cbad9c344",
+          "kind": "track"
+        },
+        {
+          "id": "0205165dcab9c488",
+          "kind": "track"
+        },
+        {
+          "id": "fad1570499bfe6a5",
+          "kind": "track"
+        },
+        {
+          "id": "22fb7f7ec8edee4c",
+          "kind": "track"
+        },
+        {
+          "id": "a9f061a0a481e502",
+          "kind": "track"
+        },
+        {
+          "id": "4831b3047cb7f989",
+          "kind": "track"
+        },
+        {
+          "id": "c2b00d88d8ade596",
+          "kind": "track"
+        },
+        {
+          "id": "c09c717f2d9c977b",
+          "kind": "track"
+        },
+        {
+          "id": "9618984b2fd3c761",
+          "kind": "track"
+        },
+        {
+          "id": "83b986a0eac98ad4",
+          "kind": "track"
+        },
+        {
+          "id": "37b55366e032de61",
+          "kind": "via"
+        },
+        {
+          "id": "fe18cc1adef2acca",
+          "kind": "via"
+        },
+        {
+          "id": "41ba509dad633cae",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "D17_1",
+        "D18_1"
+      ],
+      "copper": [
+        {
+          "id": "38ce8898d76085de",
+          "kind": "track"
+        },
+        {
+          "id": "bbdfa93e1bbde4e4",
+          "kind": "track"
+        },
+        {
+          "id": "f1436e3f34267315",
+          "kind": "track"
+        },
+        {
+          "id": "66f66d1b4ec8d8ec",
+          "kind": "track"
+        },
+        {
+          "id": "368c1e8577715f50",
+          "kind": "track"
+        },
+        {
+          "id": "3600764d5d042d86",
+          "kind": "track"
+        }
+      ]
+    }
+  ],
+  "MATRIX_ROW3": [
+    {
+      "pads": [
+        "U3_25",
+        "D19_1",
+        "D20_1",
+        "D21_1",
+        "D22_1",
+        "D23_1",
+        "D24_1",
+        "D25_1",
+        "D26_1",
+        "D27_1"
+      ],
+      "copper": [
+        {
+          "id": "5b0962897d15cfb3",
+          "kind": "track"
+        },
+        {
+          "id": "f2918ad75925fe4e",
+          "kind": "track"
+        },
+        {
+          "id": "64324384a23a1248",
+          "kind": "track"
+        },
+        {
+          "id": "8893debf10740e1e",
+          "kind": "track"
+        },
+        {
+          "id": "984633d96581d76f",
+          "kind": "track"
+        },
+        {
+          "id": "a7986ee926a7850e",
+          "kind": "track"
+        },
+        {
+          "id": "1b0be2324e120bb9",
+          "kind": "track"
+        },
+        {
+          "id": "0c9e22fc430a7955",
+          "kind": "track"
+        },
+        {
+          "id": "b98b0ebd5ba63162",
+          "kind": "track"
+        },
+        {
+          "id": "75a925ad2c13b5ff",
+          "kind": "track"
+        },
+        {
+          "id": "64749e7eff67d2c9",
+          "kind": "track"
+        },
+        {
+          "id": "3c73d21527cb557a",
+          "kind": "track"
+        },
+        {
+          "id": "634d831e7d2e046a",
+          "kind": "track"
+        },
+        {
+          "id": "65cc5c1814d566a5",
+          "kind": "track"
+        },
+        {
+          "id": "10d29da5703d4590",
+          "kind": "track"
+        },
+        {
+          "id": "ea8ca86ff26a3c30",
+          "kind": "track"
+        },
+        {
+          "id": "a8fd8472b036c867",
+          "kind": "track"
+        },
+        {
+          "id": "feea7daa237ae703",
+          "kind": "track"
+        },
+        {
+          "id": "6675cf35565f448b",
+          "kind": "track"
+        },
+        {
+          "id": "89fdcc2370ca1d77",
+          "kind": "track"
+        },
+        {
+          "id": "25cb78ef09bc8b94",
+          "kind": "track"
+        },
+        {
+          "id": "a3428ce069c0a5b6",
+          "kind": "track"
+        },
+        {
+          "id": "b535ea66bb5e863c",
+          "kind": "track"
+        },
+        {
+          "id": "0cdd7d13b3083477",
+          "kind": "track"
+        },
+        {
+          "id": "097aeff6af8ac330",
+          "kind": "track"
+        },
+        {
+          "id": "ca75b9bcb729008d",
+          "kind": "track"
+        },
+        {
+          "id": "af21864c59d6a973",
+          "kind": "track"
+        },
+        {
+          "id": "8562348ce7b28360",
+          "kind": "track"
+        },
+        {
+          "id": "6d9530313ede168d",
+          "kind": "track"
+        },
+        {
+          "id": "5bc12eefa071d405",
+          "kind": "track"
+        },
+        {
+          "id": "2d0b235409d5bc3d",
+          "kind": "track"
+        },
+        {
+          "id": "69d5405e7fd3e5e3",
+          "kind": "track"
+        },
+        {
+          "id": "b263d6413e6db23a",
+          "kind": "track"
+        },
+        {
+          "id": "6887f2c2b9ba1584",
+          "kind": "track"
+        },
+        {
+          "id": "b01de419f33f05de",
+          "kind": "track"
+        },
+        {
+          "id": "041ac7d06a4a7120",
+          "kind": "track"
+        },
+        {
+          "id": "e684a3729503964e",
+          "kind": "track"
+        },
+        {
+          "id": "2a3521d9e7218946",
+          "kind": "track"
+        },
+        {
+          "id": "c2b8eea813daf535",
+          "kind": "track"
+        },
+        {
+          "id": "0a2500f5ef9faf07",
+          "kind": "track"
+        },
+        {
+          "id": "d378bea11e86a6ca",
+          "kind": "track"
+        },
+        {
+          "id": "bbb38b1b2dc83a29",
+          "kind": "track"
+        },
+        {
+          "id": "909921d55230e78a",
+          "kind": "track"
+        },
+        {
+          "id": "9cdd2b4c38bc1593",
+          "kind": "via"
+        },
+        {
+          "id": "c92c410f05fc1969",
+          "kind": "via"
+        },
+        {
+          "id": "2a8b4171e95879a6",
+          "kind": "via"
+        },
+        {
+          "id": "724639de4e6a6bfa",
+          "kind": "via"
+        },
+        {
+          "id": "0627c6c02d2ec606",
+          "kind": "via"
+        },
+        {
+          "id": "03a21a89f5e17382",
+          "kind": "via"
+        },
+        {
+          "id": "deefd598903ab003",
+          "kind": "via"
+        },
+        {
+          "id": "ada10e7961e24308",
+          "kind": "via"
+        },
+        {
+          "id": "277fd1cf5321593a",
+          "kind": "via"
+        },
+        {
+          "id": "75c7a9fde70d4b4d",
+          "kind": "via"
+        },
+        {
+          "id": "aac4543e5b42a4de",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "MATRIX_ROW4": [
+    {
+      "pads": [
+        "U3_26",
+        "D32_1",
+        "D33_1",
+        "D34_1",
+        "D35_1",
+        "D36_1",
+        "D37_1",
+        "D42_1",
+        "D43_1",
+        "D44_1"
+      ],
+      "copper": [
+        {
+          "id": "83fa08b61084d706",
+          "kind": "track"
+        },
+        {
+          "id": "449e56e5f6c70340",
+          "kind": "track"
+        },
+        {
+          "id": "0ff2acfd9b13b236",
+          "kind": "track"
+        },
+        {
+          "id": "7192af5125bb821c",
+          "kind": "track"
+        },
+        {
+          "id": "160f78cd5df1f426",
+          "kind": "track"
+        },
+        {
+          "id": "6567f28f3f6b0a8f",
+          "kind": "track"
+        },
+        {
+          "id": "0e37904d23cc66cd",
+          "kind": "track"
+        },
+        {
+          "id": "5c1ef2c9ec47c211",
+          "kind": "track"
+        },
+        {
+          "id": "375d97b2b5fb6ec6",
+          "kind": "track"
+        },
+        {
+          "id": "bbfc5a9c0cad5788",
+          "kind": "track"
+        },
+        {
+          "id": "cef46e34f0feea59",
+          "kind": "track"
+        },
+        {
+          "id": "075bc915b9c75506",
+          "kind": "track"
+        },
+        {
+          "id": "1cd36a590af92b98",
+          "kind": "track"
+        },
+        {
+          "id": "aa7744e3b5c8ca16",
+          "kind": "track"
+        },
+        {
+          "id": "5eb5481591fcd312",
+          "kind": "track"
+        },
+        {
+          "id": "3163eeaf90933ddb",
+          "kind": "track"
+        },
+        {
+          "id": "7a23e5f162e5b578",
+          "kind": "track"
+        },
+        {
+          "id": "61de9a24412fc562",
+          "kind": "track"
+        },
+        {
+          "id": "1bd0188d0cffb6b3",
+          "kind": "track"
+        },
+        {
+          "id": "da4963170e76ed17",
+          "kind": "track"
+        },
+        {
+          "id": "13b83a90f062bc96",
+          "kind": "track"
+        },
+        {
+          "id": "4165540d7a228d22",
+          "kind": "track"
+        },
+        {
+          "id": "7716d5b4e1e60c3c",
+          "kind": "track"
+        },
+        {
+          "id": "bbc78e23d56f407d",
+          "kind": "track"
+        },
+        {
+          "id": "3fed8ed87b0e5106",
+          "kind": "track"
+        },
+        {
+          "id": "b612b1a57d9f4515",
+          "kind": "track"
+        },
+        {
+          "id": "829f8b61ead7adea",
+          "kind": "track"
+        },
+        {
+          "id": "3aa60c5ec6b50728",
+          "kind": "track"
+        },
+        {
+          "id": "c9b5896e77b664b9",
+          "kind": "track"
+        },
+        {
+          "id": "62a8ec9cc4c1f952",
+          "kind": "track"
+        },
+        {
+          "id": "27108501b47f7f8a",
+          "kind": "track"
+        },
+        {
+          "id": "4727e1057efdeb79",
+          "kind": "track"
+        },
+        {
+          "id": "770fb7c51d4a92bb",
+          "kind": "track"
+        },
+        {
+          "id": "332f0d8fd86a936e",
+          "kind": "track"
+        },
+        {
+          "id": "18e68321322aa5da",
+          "kind": "track"
+        },
+        {
+          "id": "76c58a6fd6b5394b",
+          "kind": "track"
+        },
+        {
+          "id": "ada8b756bf7be7b7",
+          "kind": "track"
+        },
+        {
+          "id": "fd00b8e8bccd61da",
+          "kind": "track"
+        },
+        {
+          "id": "bb18afedd0abe16e",
+          "kind": "track"
+        },
+        {
+          "id": "a49a96f3a1d99599",
+          "kind": "track"
+        },
+        {
+          "id": "f14756980d116f70",
+          "kind": "track"
+        },
+        {
+          "id": "37ced5ba62b5a7fe",
+          "kind": "track"
+        },
+        {
+          "id": "399743a7e5ec9c0f",
+          "kind": "track"
+        },
+        {
+          "id": "c93d65a5f8167801",
+          "kind": "track"
+        },
+        {
+          "id": "9fa25f11d413f769",
+          "kind": "track"
+        },
+        {
+          "id": "5d26bb9d7f914d53",
+          "kind": "track"
+        },
+        {
+          "id": "e11167a267733bf2",
+          "kind": "track"
+        },
+        {
+          "id": "64574a1f009b2885",
+          "kind": "track"
+        },
+        {
+          "id": "1c2c665a85f38161",
+          "kind": "track"
+        },
+        {
+          "id": "e025dcc8393e9dbd",
+          "kind": "track"
+        },
+        {
+          "id": "6c3858218c8839c7",
+          "kind": "track"
+        },
+        {
+          "id": "9c8defe50b19f9cc",
+          "kind": "track"
+        },
+        {
+          "id": "5c3e43fa761dbc8e",
+          "kind": "track"
+        },
+        {
+          "id": "a3b8440ef4fd91c6",
+          "kind": "track"
+        },
+        {
+          "id": "46629336e9c25382",
+          "kind": "track"
+        },
+        {
+          "id": "5abaa148b23a0e46",
+          "kind": "track"
+        },
+        {
+          "id": "8bdf5f82122f73f3",
+          "kind": "track"
+        },
+        {
+          "id": "63980d0706ca9065",
+          "kind": "track"
+        },
+        {
+          "id": "6856cf5573754587",
+          "kind": "track"
+        },
+        {
+          "id": "bdbb487aad799a3a",
+          "kind": "track"
+        },
+        {
+          "id": "b32ef89753c40135",
+          "kind": "track"
+        },
+        {
+          "id": "efa8985853f6e562",
+          "kind": "track"
+        },
+        {
+          "id": "ac33f4ba3c1467d9",
+          "kind": "track"
+        },
+        {
+          "id": "993029d7820fa1f1",
+          "kind": "via"
+        },
+        {
+          "id": "13a18ca5d3c5dd1f",
+          "kind": "via"
+        },
+        {
+          "id": "d44ea900d301d906",
+          "kind": "via"
+        },
+        {
+          "id": "e068703baa7d0814",
+          "kind": "via"
+        },
+        {
+          "id": "2e6530a25257839d",
+          "kind": "via"
+        },
+        {
+          "id": "f47b38a0d9ff4874",
+          "kind": "via"
+        },
+        {
+          "id": "0dc0303727605fe4",
+          "kind": "via"
+        },
+        {
+          "id": "fa92b3cb084877d4",
+          "kind": "via"
+        },
+        {
+          "id": "0cd0a53f22e61958",
+          "kind": "via"
+        },
+        {
+          "id": "4901f5c4f2f1f38c",
+          "kind": "via"
+        },
+        {
+          "id": "8444b30ccc637229",
+          "kind": "via"
+        },
+        {
+          "id": "3be7932d499da1c3",
+          "kind": "via"
+        },
+        {
+          "id": "274710e67f345d82",
+          "kind": "via"
+        },
+        {
+          "id": "d1a967171ac1032a",
+          "kind": "via"
+        },
+        {
+          "id": "0cb1907961fc3f22",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "MATRIX_ROW5": [
+    {
+      "pads": [
+        "D28_1",
+        "D29_1",
+        "D30_1",
+        "D31_1",
+        "D38_1",
+        "D39_1",
+        "D40_1"
+      ],
+      "copper": [
+        {
+          "id": "609f713769da115b",
+          "kind": "track"
+        },
+        {
+          "id": "b5e39063e4de206a",
+          "kind": "track"
+        },
+        {
+          "id": "57c1ce17b05d544f",
+          "kind": "track"
+        },
+        {
+          "id": "662cc3b929d01962",
+          "kind": "track"
+        },
+        {
+          "id": "283c0ae23fd3ae2a",
+          "kind": "track"
+        },
+        {
+          "id": "861129c8a7742f48",
+          "kind": "track"
+        },
+        {
+          "id": "7644cc30d5326c70",
+          "kind": "track"
+        },
+        {
+          "id": "6035dd2d2f38d453",
+          "kind": "track"
+        },
+        {
+          "id": "ef260dcc6863220c",
+          "kind": "track"
+        },
+        {
+          "id": "5b90d6021a7d3196",
+          "kind": "track"
+        },
+        {
+          "id": "f1ba8a54ff27c5d4",
+          "kind": "track"
+        },
+        {
+          "id": "a431feff4a2344b7",
+          "kind": "track"
+        },
+        {
+          "id": "710ce4f006ee8d7f",
+          "kind": "track"
+        },
+        {
+          "id": "0929ea4459e537e6",
+          "kind": "track"
+        },
+        {
+          "id": "f08ca6ac0c2a7ec3",
+          "kind": "track"
+        },
+        {
+          "id": "28d70a62b2931610",
+          "kind": "track"
+        },
+        {
+          "id": "a34d6b88230318f0",
+          "kind": "track"
+        },
+        {
+          "id": "2fb69ffeeae02de4",
+          "kind": "track"
+        },
+        {
+          "id": "45153286d1beedc5",
+          "kind": "track"
+        },
+        {
+          "id": "504f803559821ebb",
+          "kind": "track"
+        },
+        {
+          "id": "b5612594e8155851",
+          "kind": "track"
+        },
+        {
+          "id": "0f9a2e1c8ad71c77",
+          "kind": "track"
+        },
+        {
+          "id": "2de23f3efb293428",
+          "kind": "track"
+        },
+        {
+          "id": "4e1d1e06ce765f6a",
+          "kind": "track"
+        },
+        {
+          "id": "f3e66899e6db49c7",
+          "kind": "track"
+        },
+        {
+          "id": "f66412fcc3e7e119",
+          "kind": "track"
+        },
+        {
+          "id": "ca698f8ae816dcef",
+          "kind": "track"
+        },
+        {
+          "id": "640e20b586263158",
+          "kind": "track"
+        },
+        {
+          "id": "f1066c4d0c793b72",
+          "kind": "track"
+        },
+        {
+          "id": "0c1bcba5dcda6c55",
+          "kind": "track"
+        },
+        {
+          "id": "f4b66a75839325f1",
+          "kind": "via"
+        },
+        {
+          "id": "f6826297e0f99e00",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_49"
+      ],
+      "copper": [
+        {
+          "id": "d7427fe5004fda70",
+          "kind": "track"
+        },
+        {
+          "id": "7bed13caf552f95d",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "MCU_LED": [
+    {
+      "pads": [
+        "R2_2",
+        "U1_2"
+      ],
+      "copper": [
+        {
+          "id": "e14c6154fe629d2e",
+          "kind": "track"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_36"
+      ],
+      "copper": [
+        {
+          "id": "eb61a964304cb3ef",
+          "kind": "track"
+        },
+        {
+          "id": "18b6ebfd942e7442",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "NRST": [
+    {
+      "pads": [
+        "R19_2",
+        "NRST_1"
+      ],
+      "copper": [
+        {
+          "id": "a3f456fac257a9d3",
+          "kind": "track"
+        },
+        {
+          "id": "ddba08a0956b70f4",
+          "kind": "track"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_12"
+      ],
+      "copper": [
+        {
+          "id": "4678f5c9d407c999",
+          "kind": "track"
+        },
+        {
+          "id": "8772762cec2bfb5a",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "C32_1"
+      ],
+      "copper": []
+    }
+  ],
+  "OLED_SCL": [
+    {
+      "pads": [
+        "OLED1_3",
+        "U3_60"
+      ],
+      "copper": [
+        {
+          "id": "e60894c35d3cff48",
+          "kind": "track"
+        },
+        {
+          "id": "bc92dda82b1282a3",
+          "kind": "track"
+        },
+        {
+          "id": "d15f47d8db1c99d1",
+          "kind": "track"
+        },
+        {
+          "id": "53f7d32f75cd6388",
+          "kind": "track"
+        },
+        {
+          "id": "90b7016fb8fd8176",
+          "kind": "track"
+        },
+        {
+          "id": "5fe86e46ac9b622e",
+          "kind": "track"
+        },
+        {
+          "id": "0ed81d56908852f1",
+          "kind": "track"
+        },
+        {
+          "id": "6b95d2771760c27a",
+          "kind": "track"
+        },
+        {
+          "id": "97f6b6a801bfb87a",
+          "kind": "via"
+        },
+        {
+          "id": "bef3f79da01ada57",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "OLED_SDA": [
+    {
+      "pads": [
+        "OLED1_4",
+        "U3_61"
+      ],
+      "copper": [
+        {
+          "id": "30ddba39dfe27e70",
+          "kind": "track"
+        },
+        {
+          "id": "9da4eb1aa872d8c2",
+          "kind": "track"
+        },
+        {
+          "id": "607c40051a7dd333",
+          "kind": "track"
+        },
+        {
+          "id": "998527cb32dda62d",
+          "kind": "track"
+        },
+        {
+          "id": "f5a6aab2dd6ab5e2",
+          "kind": "track"
+        },
+        {
+          "id": "7ab586296d415549",
+          "kind": "track"
+        },
+        {
+          "id": "bbb5fcee0f3bf543",
+          "kind": "track"
+        },
+        {
+          "id": "0c20567587db39d1",
+          "kind": "track"
+        },
+        {
+          "id": "56bf682fd1c5313c",
+          "kind": "track"
+        },
+        {
+          "id": "3153dd1debeeb83a",
+          "kind": "track"
+        },
+        {
+          "id": "d72d65504e0d573f",
+          "kind": "track"
+        },
+        {
+          "id": "c208718ff4fe83e0",
+          "kind": "track"
+        },
+        {
+          "id": "25801a7af77f105d",
+          "kind": "track"
+        },
+        {
+          "id": "ac18fa88dc704834",
+          "kind": "track"
+        },
+        {
+          "id": "855312195f0d953f",
+          "kind": "track"
+        },
+        {
+          "id": "f03268c44a15a2f9",
+          "kind": "track"
+        },
+        {
+          "id": "7f8181f089b371c9",
+          "kind": "track"
+        },
+        {
+          "id": "2026fdb312dcaeef",
+          "kind": "via"
+        },
+        {
+          "id": "b991de59d0d26225",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "PANEL_MAIN_RX": [
+    {
+      "pads": [
+        "U3_20"
+      ],
+      "copper": [
+        {
+          "id": "ea13d7e93b4c07fd",
+          "kind": "track"
+        },
+        {
+          "id": "d7070f22677ff2f9",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "TX_1"
+      ],
+      "copper": []
+    },
+    {
+      "pads": [
+        "U5_14"
+      ],
+      "copper": []
+    }
+  ],
+  "PANEL_MAIN_TX": [
+    {
+      "pads": [
+        "R20_2",
+        "U5_15"
+      ],
+      "copper": [
+        {
+          "id": "a607fb35252f161b",
+          "kind": "track"
+        },
+        {
+          "id": "27df253621f8ac73",
+          "kind": "track"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U3_19"
+      ],
+      "copper": [
+        {
+          "id": "f507c10ffedb9055",
+          "kind": "track"
+        },
+        {
+          "id": "f8cac66024b57840",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "RX_1"
+      ],
+      "copper": []
+    }
+  ],
+  "POWER_RED": [
+    {
+      "pads": [
+        "U3_33"
+      ],
+      "copper": [
+        {
+          "id": "e821cd1fb70c5f17",
+          "kind": "track"
+        },
+        {
+          "id": "df229ee7836ed85d",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R42_1"
+      ],
+      "copper": []
+    }
+  ],
+  "SEED3V3_SENSE": [
+    {
+      "pads": [
+        "U3_21",
+        "C61_1",
+        "R40_2",
+        "R41_1"
+      ],
+      "copper": [
+        {
+          "id": "683fccb5853f3eaf",
+          "kind": "track"
+        },
+        {
+          "id": "9b23b947f65608ab",
+          "kind": "track"
+        },
+        {
+          "id": "b323be279ba70d73",
+          "kind": "track"
+        },
+        {
+          "id": "10402cd0d502839b",
+          "kind": "track"
+        },
+        {
+          "id": "f328538731c33270",
+          "kind": "track"
+        },
+        {
+          "id": "166c7c09cb35e6d7",
+          "kind": "track"
+        },
+        {
+          "id": "a4d7b032420a04a0",
+          "kind": "track"
+        },
+        {
+          "id": "40a564156bcbad60",
+          "kind": "track"
+        },
+        {
+          "id": "13868fa91fcc5035",
+          "kind": "track"
+        },
+        {
+          "id": "3b1e66d6998bf0a3",
+          "kind": "track"
+        },
+        {
+          "id": "8b1d5522ce7defbe",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "SWCLK_BOOT0": [
+    {
+      "pads": [
+        "U3_46",
+        "SWCLK_1"
+      ],
+      "copper": [
+        {
+          "id": "6907d4434c49e380",
+          "kind": "track"
+        },
+        {
+          "id": "40ddad815c961959",
+          "kind": "track"
+        },
+        {
+          "id": "0c740ba97a1c9711",
+          "kind": "track"
+        },
+        {
+          "id": "0d77f655c9a95df0",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "SWDIO": [
+    {
+      "pads": [
+        "U3_45",
+        "SWDIO_1"
+      ],
+      "copper": [
+        {
+          "id": "b44f8c6bdaae2009",
+          "kind": "track"
+        },
+        {
+          "id": "a5157d906aa2e5ae",
+          "kind": "track"
+        },
+        {
+          "id": "2b0a5323db6d886f",
+          "kind": "track"
+        },
+        {
+          "id": "5690795f9c68fffb",
+          "kind": "track"
+        },
+        {
+          "id": "eb2ce14b502bd528",
+          "kind": "track"
+        },
+        {
+          "id": "5213664989dc5c85",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "USB_CC1": [
+    {
+      "pads": [
+        "D47_1",
+        "J1_A5"
+      ],
+      "copper": [
+        {
+          "id": "869da81af8b5ffbd",
+          "kind": "track"
+        },
+        {
+          "id": "617f2f4c44b553ef",
+          "kind": "track"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "U6_1"
+      ],
+      "copper": [
+        {
+          "id": "df66093ff6ffb3ab",
+          "kind": "track"
+        },
+        {
+          "id": "582883dae7ea7e38",
+          "kind": "via"
+        }
+      ]
+    }
+  ],
+  "VBUS_SENSE": [
+    {
+      "pads": [
+        "U3_18",
+        "C60_1"
+      ],
+      "copper": [
+        {
+          "id": "663b95dd575c245f",
+          "kind": "track"
+        },
+        {
+          "id": "65081f849b3062b6",
+          "kind": "track"
+        },
+        {
+          "id": "4095e0039437c38e",
+          "kind": "track"
+        },
+        {
+          "id": "bf7a7882fa497a6d",
+          "kind": "track"
+        },
+        {
+          "id": "e99e29bd2427bd06",
+          "kind": "via"
+        }
+      ]
+    },
+    {
+      "pads": [
+        "R38_2",
+        "R39_1"
+      ],
+      "copper": [
+        {
+          "id": "32cd4f6a75f18312",
+          "kind": "track"
+        },
+        {
+          "id": "a26c7170af038f52",
+          "kind": "track"
+        },
+        {
+          "id": "36f168b199ff8e7b",
+          "kind": "track"
+        },
+        {
+          "id": "6ebec88fdd4562aa",
+          "kind": "track"
+        }
+      ]
+    }
+  ],
+  "VOLUME": [
+    {
+      "pads": [
+        "U3_17",
+        "C50_1",
+        "R21_2"
+      ],
+      "copper": [
+        {
+          "id": "92305d7869e86398",
+          "kind": "track"
+        },
+        {
+          "id": "5ce5e36b96aeae30",
+          "kind": "track"
+        },
+        {
+          "id": "bac8e50e6ee6ebb1",
+          "kind": "track"
+        },
+        {
+          "id": "89b125fc03db4307",
+          "kind": "track"
+        },
+        {
+          "id": "acfb770e67d99c3a",
+          "kind": "track"
+        },
+        {
+          "id": "dea102eda528adaa",
+          "kind": "track"
+        },
+        {
+          "id": "b77360f0ab0b15ba",
+          "kind": "track"
+        },
+        {
+          "id": "241b0dc8a41ad5af",
+          "kind": "track"
+        },
+        {
+          "id": "469032504a6c77e8",
+          "kind": "track"
+        },
+        {
+          "id": "dab9d806c4ae341d",
+          "kind": "via"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+﻿No.,Quantity,Comment,Designator,Footprint,Value,Manufacturer Part,Manufacturer,Supplier Part,Supplier
+1,18,Test-Point,"3V3_P,3V3_S,EFUSE_EN,GND,GND1,GND2,GND3,GND4,GND5,GND6,GND7,LED_END,NRST,RX,SWCLK,SWDIO,TX,VBUS",Test-Point-0.5mm,,,,,
+2,1,Test-Point,5V_M,TESTPOINT-TH_BD1.8-D0.5_PD-1,,,,,

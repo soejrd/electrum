@@ -1,0 +1,146 @@
+{
+  "copper": {
+    "resistivity_ohm_mm2_per_m_20C": 0.01724,
+    "thickness_mm": 0.035,
+    "temperature_coefficient_per_C": 0.00393,
+    "example_60C_resistance_factor": 1.1572
+  },
+  "via_model": {
+    "length_mm": 1.6,
+    "plating_mm_assumed_not_verified": 0.02
+  },
+  "loads_A": {
+    "source_envelope": 3,
+    "operating_total": 2.1,
+    "downstream": 2,
+    "LED": 1.12,
+    "Seed": 0.5,
+    "headphones": 0.15,
+    "panel": 0.1
+  },
+  "net_geometry": {
+    "VBUS_PORT": {
+      "length_mm_by_width_mm": {
+        "0.254": 6.476273821111796,
+        "0.449999": 6.175443500095964,
+        "0.539976": 5.806942599178193,
+        "0.540022": 37.138137793409356
+      },
+      "vias": 0,
+      "open_objects": [],
+      "note": "Includes low-current taps. Net-wide minimum width is not a trunk-current determination."
+    },
+    "PWR_IN": {
+      "length_mm_by_width_mm": {
+        "0.254": 1.5554208202729083,
+        "0.269999": 13.121419613021395,
+        "0.539999": 108.56581949897783,
+        "0.720001": 23.684826407935212,
+        "1.0": 1.8906378965012236,
+        "2.000001": 22.136165503612663
+      },
+      "vias": 6,
+      "open_objects": [],
+      "note": "Includes low-current taps. Net-wide minimum width is not a trunk-current determination."
+    },
+    "5V_MAIN": {
+      "length_mm_by_width_mm": {
+        "0.254": 55.04694911799695,
+        "0.449999": 1.5450473328680872,
+        "0.539999": 14.346040557382349,
+        "0.720001": 449.6954430723953,
+        "2.000001": 17.465859653296874
+      },
+      "vias": 3,
+      "open_objects": [],
+      "note": "Includes low-current taps. Net-wide minimum width is not a trunk-current determination."
+    },
+    "3V3_PANEL": {
+      "length_mm_by_width_mm": {
+        "0.254": 13.125817962950821,
+        "0.269999": 3.7147240056833377,
+        "0.449999": 4.309186566879715,
+        "0.499999": 284.48467899142184
+      },
+      "vias": 12,
+      "open_objects": [],
+      "note": "Includes low-current taps. Net-wide minimum width is not a trunk-current determination."
+    }
+  },
+  "VBUS_lowest_resistance_single_path": {
+    "resistance_ohm_20C": 0.03690650445950922,
+    "drop_at_3A_V": 0.11071951337852767,
+    "drop_at_2_1A_V": 0.07750365936496936,
+    "copper_and_via_dissipation_3A_W": 0.332158540135583,
+    "segments": [
+      {
+        "id": "399d899d9f5039c9",
+        "length_mm": 3.5044212075605254,
+        "width_mm": 0.54002178
+      },
+      {
+        "id": "f8462d1419a122b1",
+        "length_mm": 4.395,
+        "width_mm": 0.54002178
+      },
+      {
+        "id": "2c252fcacf8cea67",
+        "length_mm": 2.0675802281894584,
+        "width_mm": 0.54002178
+      },
+      {
+        "id": "0d18597631f0443e",
+        "length_mm": 19.065,
+        "width_mm": 0.54002178
+      },
+      {
+        "id": "9a2a20ec212d0b3c",
+        "length_mm": 1.6164461017924385,
+        "width_mm": 0.54002178
+      },
+      {
+        "id": "0e4b0e23178c1e6f",
+        "length_mm": 3.1750000000000114,
+        "width_mm": 0.54002178
+      },
+      {
+        "id": "b80712886e6411c7",
+        "length_mm": 0.7891311678041818,
+        "width_mm": 0.54002178
+      },
+      {
+        "id": "2a8c6afa3a37446a",
+        "length_mm": 2.5260000000000034,
+        "width_mm": 0.54002178
+      },
+      {
+        "id": "82c7cadd85855d7e",
+        "length_mm": 0.7551900423072363,
+        "width_mm": 0.4499991
+      },
+      {
+        "id": "c666b86154415cce",
+        "length_mm": 0.8380000000000081,
+        "width_mm": 0.53997606
+      },
+      {
+        "id": "dacbb340ffa0c68e",
+        "length_mm": 0.8287291475506317,
+        "width_mm": 0.53997606
+      },
+      {
+        "id": "ce75d1f37869cef5",
+        "length_mm": 0.75,
+        "width_mm": 0.53997606
+      }
+    ],
+    "method": "Endpoint graph with ideal contact within pad bounding boxes; one route, not a parallel-network solution."
+  },
+  "return_and_external_resistance": {
+    "GND": "All GND objects now report connected: the previous complete-return blocker is closed. The continuous bottom plane carries the return, but its resistance is not modelled separately, so the quoted figure is the supply path alone.",
+    "switch_contacts_USB_contacts_pigtail_cable": "Actual contact/harness resistances unavailable; excluded rather than assigned zero to a system drop claim.",
+    "eFuse": "Input and output pads are connected (PWR_IN and 5V_MAIN report no open objects), so the supply path is continuous end to end on this revision."
+  },
+  "thermal": "Long 0.54 mm VBUS sections still do not meet the intended 2 mm trunk. The assessed single-path figure is 0.0369 ohm, i.e. 0.11 V drop and 0.33 W copper dissipation at the 3 A envelope; the owner accepts the narrower sections on that assessment. Router bottleneck estimates are not thermal validation, so local pad/via current sharing and temperature rise remain unproven.",
+  "status": "ASSESSED with caveats: the VBUS path is continuous and its lowest-resistance single route is quantified; return-plane, connector, pigtail and thermal performance are excluded rather than proven."
+}

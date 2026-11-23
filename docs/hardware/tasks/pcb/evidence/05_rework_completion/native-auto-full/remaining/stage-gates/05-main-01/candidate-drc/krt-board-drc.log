@@ -1,0 +1,407 @@
+CMD: python.exe -c "import fnmatch,importlib,importlib.util,json,os,runpy,sys;sys.dont_write_bytecode=True;script=sys.argv[1];scope=json.load(open(sys.argv[2],encoding='utf-8'));expected=scope['expected'];expected_set=set(expected);sentinel=\"__COPILOT_ROUTER_EXACT_DRC_SCOPE_V1__\";tool_args=sys.argv[3:];sys.path[:0]=[os.path.dirname(script),*[\"C:\\Users\\Sjoerd\\AppData\\Roaming\\npm\\node_modules\\easyeda-copilot-mcp\\node_modules\\eda-copilot-router\\assets\\krt-patches\",\"C:\\Users\\Sjoerd\\AppData\\Local\\eda-copilot\\router\\runtimes\\krt\\0.22.0\\cpython-310-win32-x64\"]];importlib.import_module('copilot_router_krt_patch') if importlib.util.find_spec('copilot_router_krt_patch') else None;from kicad_parser import parse_kicad_pcb;pcb=parse_kicad_pcb(tool_args[0]);names=sorted(set(str(net.name) for net in pcb.nets.values() if getattr(net,'name',None)));selected=sorted(name for name in names if name in expected_set);scope_ok=set(selected)==set(expected);scope_result={'scopeId':scope.get('scopeId'),'scopeOk':scope_ok,'expectedCount':len(expected_set),'selectedCount':len(selected)};json.dump(scope_result,open(scope['resultPath'],'w',encoding='utf-8'),sort_keys=True);scope_ok or sys.exit(3);original_fnmatch=fnmatch.fnmatch;fnmatch.fnmatch=lambda name,pattern: (name in expected_set) if pattern==sentinel else original_fnmatch(name,pattern);sys.argv=[script,*tool_args];runpy.run_path(script,run_name='__main__')" C:\Users\Sjoerd\AppData\Local\eda-copilot\router\backends\krt\0.22.0\plugins\py_router\check_drc.py A:\dev\md\md-controller\docs\hardware\tasks\pcb\evidence\05_rework_completion\native-auto-full\remaining\stage-gates\05-main-01\candidate-drc\krt-board-drc-scope.json A:\dev\md\md-controller\docs\hardware\tasks\pcb\evidence\05_rework_completion\native-auto-full\remaining\05-main-01.kicad_pcb --quiet --json A:\dev\md\md-controller\docs\hardware\tasks\pcb\evidence\05_rework_completion\native-auto-full\remaining\stage-gates\05-main-01\candidate-drc\krt-board-drc.json --hole-to-hole-clearance 0.17 --board-edge-clearance 0.4 --fab-overrides A:\dev\md\md-controller\docs\hardware\tasks\pcb\evidence\05_rework_completion\native-auto-full\remaining\native-auto-fab.txt --nets __COPILOT_ROUTER_EXACT_DRC_SCOPE_V1__
+ENV KNOBS: KICAD_IMPEDANCE_NECKDOWN=1 KICAD_PLANE_FINALIZE=0
+Checking __COPILOT_ROUTER_EXACT_DRC_SCOPE_V1__ for DRC... FAILED (389 violations)
+============================================================
+FOUND 389 DRC VIOLATIONS:
+
+
+SEGMENT-SEGMENT violations (16):
+----------------------------------------
+  PWR_IN <-> ENC1_A
+    Layer: B.Cu, Overlap: 0.011mm
+    Seg1: (117.60,-65.30)-(119.30,-63.60)
+    Seg2: (116.31,-55.00)-(116.31,-74.85)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  GND <-> SEED3V3_SENSE
+    Layer: F.Cu, Overlap: 0.026mm
+    Seg1: (119.98,-50.92)-(120.45,-50.44)
+    Seg2: (120.66,-50.80)-(120.66,-53.41)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  GND <-> SEED3V3_SENSE
+    Layer: F.Cu, Overlap: 0.068mm
+    Seg1: (120.45,-50.44)-(121.66,-50.44)
+    Seg2: (120.66,-50.80)-(120.66,-53.41)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  ENC1_A <-> MATRIX_ROW1
+    Layer: F.Cu, Overlap: 0.043mm
+    Seg1: (112.25,-50.93)-(112.25,-49.80)
+    Seg2: (111.75,-49.80)-(112.05,-51.70)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  MATRIX_ROW2 <-> ENC1_B
+    Layer: F.Cu, Overlap: 0.043mm
+    Seg1: (113.25,-49.80)-(113.25,-50.93)
+    Seg2: (112.75,-49.80)-(113.05,-51.70)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  MATRIX_COL8 <-> MATRIX_COL1
+    Layer: B.Cu, Overlap: 0.010mm
+    Seg1: (64.81,-37.29)-(64.81,-37.04)
+    Seg2: (50.42,-36.63)-(85.08,-36.63)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  MATRIX_COL8 <-> MATRIX_COL1
+    Layer: B.Cu, Overlap: 0.010mm
+    Seg1: (64.81,-37.04)-(50.61,-37.04)
+    Seg2: (50.42,-36.63)-(85.08,-36.63)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  MATRIX_COL8 <-> MATRIX_COL1
+    Layer: B.Cu, Overlap: 0.010mm
+    Seg1: (50.61,-37.04)-(50.61,-37.29)
+    Seg2: (50.42,-36.63)-(85.08,-36.63)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  MATRIX_COL2 <-> MATRIX_COL5
+    Layer: F.Cu, Overlap: 0.015mm
+    Seg1: (105.95,-42.50)-(117.55,-42.50)
+    Seg2: (117.12,-41.50)-(124.99,-49.37)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  MATRIX_COL2 <-> MATRIX_COL5
+    Layer: F.Cu, Overlap: 0.015mm
+    Seg1: (117.55,-42.50)-(130.25,-55.20)
+    Seg2: (117.12,-41.50)-(124.99,-49.37)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  MATRIX_COL2 <-> MATRIX_COL5
+    Layer: F.Cu, Overlap: 0.015mm
+    Seg1: (117.55,-42.50)-(130.25,-55.20)
+    Seg2: (124.99,-49.37)-(128.80,-49.37)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  MATRIX_COL3 <-> MATRIX_COL2
+    Layer: F.Cu, Overlap: 0.043mm
+    Seg1: (103.80,-57.75)-(104.93,-57.75)
+    Seg2: (103.80,-58.25)-(105.70,-57.95)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  MATRIX_COL3 <-> MATRIX_COL2
+    Layer: F.Cu, Overlap: 0.043mm
+    Seg1: (104.93,-57.75)-(105.19,-57.50)
+    Seg2: (103.80,-58.25)-(105.70,-57.95)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  MATRIX_COL5 <-> MATRIX_ROW4
+    Layer: F.Cu, Overlap: 0.016mm
+    Seg1: (109.25,-41.50)-(117.12,-41.50)
+    Seg2: (116.70,-40.50)-(120.50,-44.30)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  MATRIX_COL5 <-> MATRIX_ROW4
+    Layer: F.Cu, Overlap: 0.016mm
+    Seg1: (117.12,-41.50)-(124.99,-49.37)
+    Seg2: (116.70,-40.50)-(120.50,-44.30)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  MATRIX_COL5 <-> MATRIX_ROW4
+    Layer: F.Cu, Overlap: 0.016mm
+    Seg1: (117.12,-41.50)-(124.99,-49.37)
+    Seg2: (120.50,-44.30)-(120.80,-44.30)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+
+VIA-SEGMENT violations (13):
+----------------------------------------
+  Via:3V3_PANEL <-> Seg:ENC1_B
+    Layer: F.Cu, Overlap: 0.009mm
+    Via: (120.25,-65.00)
+    Seg: (118.59,-62.50)-(127.48,-71.39)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Via:GND <-> Seg:MATRIX_COL2
+    Layer: B.Cu, Overlap: 0.015mm
+    Via: (101.55,-48.55)
+    Seg: (102.14,-49.11)-(102.14,-48.09)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Via:$1N188 <-> Seg:ENC1_B
+    Layer: F.Cu, Overlap: 0.014mm
+    Via: (122.95,-66.03)
+    Seg: (118.59,-62.50)-(127.48,-71.39)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Via:POT_WIPER <-> Seg:MATRIX_ROW4
+    Layer: F.Cu, Overlap: 0.014mm
+    Via: (103.31,-71.74)
+    Seg: (102.50,-71.77)-(105.74,-75.00)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Via:MIDI_RX <-> Seg:MATRIX_ROW4
+    Layer: B.Cu, Overlap: 0.013mm
+    Via: (108.73,-88.98)
+    Seg: (105.74,-85.15)-(111.83,-91.25)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Via:ENC9_A <-> Seg:MATRIX_ROW5
+    Layer: B.Cu, Overlap: 0.013mm
+    Via: (112.89,-64.90)
+    Seg: (112.30,-63.57)-(112.30,-65.20)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Via:MATRIX_ROW4 <-> Seg:MATRIX_COL1
+    Layer: F.Cu, Overlap: 0.013mm
+    Via: (103.45,-80.83)
+    Seg: (103.29,-79.84)-(106.84,-83.39)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Via:MATRIX_COL4 <-> Seg:MATRIX_ROW2
+    Layer: F.Cu, Overlap: 0.015mm
+    Via: (70.94,-34.19)
+    Seg: (87.34,-33.61)-(25.64,-33.61)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Via:MATRIX_COL7 <-> Seg:MATRIX_COL1
+    Layer: B.Cu, Overlap: 0.014mm
+    Via: (87.39,-34.38)
+    Seg: (86.80,-38.35)-(86.80,-27.75)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Via:MATRIX_COL6 <-> Seg:MATRIX_COL4
+    Layer: F.Cu, Overlap: 0.014mm
+    Via: (93.66,-66.47)
+    Seg: (92.66,-64.63)-(95.96,-67.93)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Via:MATRIX_ROW4 <-> Seg:MATRIX_ROW2
+    Layer: F.Cu, Overlap: 0.010mm
+    Via: (88.90,-35.80)
+    Seg: (105.63,-51.69)-(87.34,-33.41)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Via:MATRIX_ROW4 <-> Seg:ENC1_A
+    Layer: B.Cu, Overlap: 0.016mm
+    Via: (116.90,-58.80)
+    Seg: (116.31,-55.00)-(116.31,-74.85)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Via:ENC7_A <-> Seg:MATRIX_COL5
+    Layer: B.Cu, Overlap: 0.017mm
+    Via: (142.38,-57.94)
+    Seg: (136.68,-51.40)-(147.96,-62.69)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+
+PAD-SEGMENT violations (30) -- 3 in CONTACT:
+----------------------------------------
+  Pad:ENC9_B (R22.2) <-> Seg:3V3_PANEL
+    Layer: F.Cu, Overlap: 0.017mm
+    Pad: (114.25,-64.00)
+    Seg: (113.25,-63.76)-(113.77,-63.25)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:VOLUME (R21.2) <-> Seg:3V3_PANEL
+    Layer: F.Cu, Overlap: 0.018mm
+    Pad: (120.25,-49.00)
+    Seg: (120.41,-50.07)-(121.07,-49.41)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:SEED3V3_SENSE (R40.2) <-> Seg:GND
+    Layer: F.Cu, Overlap: 0.018mm
+    Pad: (121.17,-51.18)
+    Seg: (121.85,-50.63)-(121.85,-51.73)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:SEED3V3_SENSE (R41.1) <-> Seg:GND
+    Layer: F.Cu, Overlap: 0.018mm
+    Pad: (121.50,-53.75)
+    Seg: (122.21,-54.27)-(121.50,-54.98)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:SEED3V3_SENSE (R40.2) <-> Seg:GND
+    Layer: F.Cu, Overlap: 0.018mm
+    Pad: (121.17,-51.18)
+    Seg: (121.66,-50.44)-(121.85,-50.63)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:SEED3V3_SENSE (R41.1) <-> Seg:GND
+    Layer: F.Cu, Overlap: 0.018mm
+    Pad: (121.50,-53.75)
+    Seg: (122.21,-52.09)-(122.21,-54.27)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:EFUSE_EN (U2.1) <-> Seg:GND
+    Layer: F.Cu, Overlap: 0.186mm
+    Pad: (19.59,-87.90)
+    Seg: (20.02,-89.09)-(19.13,-88.20)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:EFUSE_EN (U2.1) <-> Seg:GND
+    Layer: F.Cu, Overlap: 0.141mm
+    Pad: (19.59,-87.90)
+    Seg: (19.13,-88.20)-(18.50,-88.20)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:GND (C60.2) <-> Seg:SEED3V3_SENSE
+    Layer: F.Cu, Overlap: 0.009mm
+    Pad: (119.20,-53.50)
+    Seg: (118.56,-54.24)-(119.83,-54.24)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:3V3_PANEL (R6.2) <-> Seg:VOLUME
+    Layer: F.Cu, Overlap: 0.009mm
+    Pad: (119.25,-50.50)
+    Seg: (118.56,-51.24)-(118.56,-49.86)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:PWR_IN (R38.1) <-> Seg:VOLUME
+    Layer: F.Cu, Overlap: 0.015mm
+    Pad: (119.25,-49.00)
+    Seg: (118.71,-49.71)-(119.83,-49.71)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:ENC5_A (U3.44) <-> Seg:SWDIO
+    Layer: F.Cu, Overlap: 0.041mm
+    Pad: (107.75,-61.20)
+    Seg: (107.25,-61.96)-(108.01,-62.72)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:MATRIX_ROW2 (U3.16) <-> Seg:ENC1_B
+    Layer: F.Cu, Overlap: 0.040mm
+    Pad: (113.25,-49.80)
+    Seg: (112.75,-49.04)-(113.26,-48.53)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:GND (C57.2) <-> Seg:ENC9_A
+    Layer: F.Cu, Overlap: 0.009mm
+    Pad: (112.50,-67.20)
+    Seg: (113.24,-65.25)-(113.24,-67.79)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:PWR_IN (C57.1) <-> Seg:ENC9_A
+    Layer: F.Cu, Overlap: 0.009mm
+    Pad: (112.50,-65.80)
+    Seg: (113.24,-65.25)-(113.24,-67.79)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:3V3_PANEL (U4.3) <-> Seg:ENC9_A
+    Layer: F.Cu, Overlap: 0.014mm
+    Pad: (111.30,-66.95)
+    Seg: (112.10,-68.04)-(111.59,-67.53)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:GND (C57.2) <-> Seg:ENC9_A
+    Layer: F.Cu, Overlap: 0.017mm
+    Pad: (112.50,-67.20)
+    Seg: (112.10,-68.04)-(111.59,-67.53)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:net_0 (U4.4) <-> Seg:ENC9_A
+    Layer: F.Cu, Overlap: 0.014mm
+    Pad: (108.70,-66.95)
+    Seg: (111.59,-67.53)-(108.16,-67.53)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:3V3_PANEL (U4.3) <-> Seg:ENC9_A
+    Layer: F.Cu, Overlap: 0.014mm
+    Pad: (111.30,-66.95)
+    Seg: (111.59,-67.53)-(108.16,-67.53)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:net_0 (U4.4) <-> Seg:ENC9_A
+    Layer: F.Cu, Overlap: 0.014mm
+    Pad: (108.70,-66.95)
+    Seg: (108.16,-67.53)-(107.90,-67.79)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  ... and 10 more (use --max-print 0 to show all)
+
+PAD-VIA violations (2):
+----------------------------------------
+  Pad:3V3_PANEL (R7.1) <-> Via:ENC9_A
+    Overlap: 0.012mm
+    Pad: (113.25,-64.00)
+    Via: (112.89,-64.90)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+  Pad:GND (CN5.5) <-> Via:MATRIX_ROW4
+    Overlap: 0.051mm
+    Pad: (112.73,-92.39)
+    Via: (111.83,-91.25)
+    Required clearance: 0.1700mm (local/netclass override; global 0.1520mm)
+
+VIA-SIZE violations (164):
+----------------------------------------
+  Via:OLED_SCL diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (102.16,-56.54)
+  Via:ENC9_B diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (115.08,-64.90)
+  Via:ENC9_A diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (112.89,-64.90)
+  Via:ENC9_A diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (107.90,-67.79)
+  Via:ENC9_A diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (96.73,-63.98)
+  Via:MATRIX_ROW1 diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (109.97,-48.42)
+  Via:MATRIX_ROW1 diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (114.50,-21.79)
+  Via:MATRIX_ROW2 diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (113.76,-49.29)
+  Via:MATRIX_ROW2 diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (123.41,-18.56)
+  Via:MATRIX_COL1 diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (96.94,-50.37)
+  Via:MATRIX_COL1 diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (86.80,-40.49)
+  Via:MATRIX_COL1 diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (88.55,-69.68)
+  Via:MATRIX_COL1 diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (109.64,-83.39)
+  Via:MATRIX_COL8 diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (107.76,-66.25)
+  Via:MATRIX_COL8 diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (108.90,-62.50)
+  Via:MATRIX_ROW5 diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (129.06,-81.86)
+  Via:MATRIX_ROW5 diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (136.17,-81.35)
+  Via:MATRIX_ROW4 diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (103.45,-78.56)
+  Via:MATRIX_ROW4 diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (103.45,-80.83)
+  Via:MATRIX_ROW4 diameter too small for fab
+    Size: 0.6096mm < min 0.6100mm (short 0.0004mm)
+    Via: (101.48,-69.73)
+  ... and 144 more (use --max-print 0 to show all)
+
+VIA-DRILL-SIZE violations (164):
+----------------------------------------
+  Via:OLED_SCL drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (102.16,-56.54)
+  Via:ENC9_B drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (115.08,-64.90)
+  Via:ENC9_A drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (112.89,-64.90)
+  Via:ENC9_A drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (107.90,-67.79)
+  Via:ENC9_A drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (96.73,-63.98)
+  Via:MATRIX_ROW1 drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (109.97,-48.42)
+  Via:MATRIX_ROW1 drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (114.50,-21.79)
+  Via:MATRIX_ROW2 drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (113.76,-49.29)
+  Via:MATRIX_ROW2 drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (123.41,-18.56)
+  Via:MATRIX_COL1 drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (96.94,-50.37)
+  Via:MATRIX_COL1 drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (86.80,-40.49)
+  Via:MATRIX_COL1 drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (88.55,-69.68)
+  Via:MATRIX_COL1 drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (109.64,-83.39)
+  Via:MATRIX_COL8 drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (107.76,-66.25)
+  Via:MATRIX_COL8 drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (108.90,-62.50)
+  Via:MATRIX_ROW5 drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (129.06,-81.86)
+  Via:MATRIX_ROW5 drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (136.17,-81.35)
+  Via:MATRIX_ROW4 drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (103.45,-78.56)
+  Via:MATRIX_ROW4 drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (103.45,-80.83)
+  Via:MATRIX_ROW4 drill hole too small for fab
+    Drill: 0.3048mm < min 0.3050mm (short 0.0002mm)
+    Via: (101.48,-69.73)
+  ... and 144 more (use --max-print 0 to show all)
+
+LISTING: 91 of 389 violation(s) shown TRUNCATED (use --max-print 0 to list all)
+============================================================
+  JSON -> A:\dev\md\md-controller\docs\hardware\tasks\pcb\evidence\05_rework_completion\native-auto-full\remaining\stage-gates\05-main-01\candidate-drc\krt-board-drc.json
+EXIT=1

@@ -4,7 +4,7 @@
 
 ## Switches
 
-- 32 tactile switches with approximately 8 mm round caps.
+- 33 tactile switches with approximately 8 mm round caps.
 - 3 tactile switches with rectangular caps.
 - Target switch body: 12×12 mm, through-hole.
 - Target actuator: square stem compatible with the chosen caps.
@@ -15,11 +15,13 @@ Candidate: [Multicomp Pro MCDTS2-4N at Farnell](https://nl.farnell.com/multicomp
 
 ### Matrix
 
-Use a **5×9 diode matrix** with one diode per switch to support simultaneous presses without ghosting. Select **ST (Semtech) 1N4148W, C81598, SOD-123**: 43 populated matrix positions. [JLCPCB](https://jlcpcb.com/partdetail/C81598) showed SMT assembly, Economic and Standard, with 4,057,297 stock / 3,666,495 available order quantity on 26 October 2026; recheck at ordering. This manufacturer is distinct from STMicroelectronics.
+Use a **5×9 diode matrix** with one diode per switch to support simultaneous presses without ghosting. Select **ST (Semtech) 1N4148W, C81598, SOD-123**: 44 populated matrix positions. [JLCPCB](https://jlcpcb.com/partdetail/C81598) showed SMT assembly, Economic and Standard, with 4,057,297 stock / 3,666,495 available order quantity on 26 October 2026; recheck at ordering. This manufacturer is distinct from STMicroelectronics.
 
-The matrix holds 45 switches: 35 panel buttons plus 8 encoder push switches uses 43 positions, leaving two spare. The ninth encoder push switch is wired directly to a dedicated G0B1 input; G0 PC8. Keep encoder A/B contacts outside the button matrix. Scan one matrix line at a time, leave inactive driven lines high-impedance, and debounce in firmware. Diode anode faces the pulled-up column; cathode faces the row driven low.
+The matrix holds 45 switches: 36 panel buttons plus 8 encoder push switches uses 44 positions, leaving one spare. The ninth encoder push switch is wired directly to a dedicated G0B1 input; G0 PC8. Keep encoder A/B contacts outside the button matrix. Scan one matrix line at a time, leave inactive driven lines high-impedance, and debounce in firmware. Diode anode faces the pulled-up column; cathode faces the row driven low.
 
-The [matrix connection CSV](matrix-map.csv) assigns all 45 intersections: 35 buttons, eight encoder pushes and two unpopulated positions. BUTTON_01–35 are stable electrical IDs; map musical labels in firmware without changing panel positions. Fit one 10 kΩ pull-up to 3V3_PANEL on each of the nine column inputs. Each occupied position connects column → switch → diode anode → diode cathode/bar → row. Encoder 9 push remains direct on PC8.
+The [matrix connection CSV](matrix-map.csv) assigns all 45 intersections: 36 buttons, eight encoder pushes and one unpopulated position. BUTTON_01–36 are stable electrical IDs; map musical labels in firmware without changing panel positions. Fit one 10 kΩ pull-up to 3V3_PANEL on each of the nine column inputs. Each occupied position connects column → switch → diode anode → diode cathode/bar → row. Encoder 9 push remains direct on PC8.
+
+The fixed panel's six-button navigation array holds **yes / no / up / down / left / right**. Five switches (SW32–SW36) were populated and the sixth was missing from every saved revision; [A1](../tasks/completed/A1.md) had already flagged the resulting 36-switch ambiguity. Owner decision, 9 November 2026: restore it as **SW37** (B3F-4055) with matrix diode **D41** (1N4148W) on row 5 / column 9 = **BUTTON_36**. `SW53`, the extra 36th switch in the 31 October A1 netlist, was also on `MATRIX_COL9`, so this reconstructs that position. Applied 9 November 2026 to **Schematic1** (`cf41a4c7d7486dde`): pre-edit checkpoint `8o3tviuq5zgicqs3`, apply operation `mutation:448637e4` (reported complete, document saved). The same edit was first applied by mistake to `Schematic1_1` and has been reverted there. Read-back, the exported Protel2 netlist and native DRC all confirm `SW37.4 → MATRIX_COL9`, `SW37.2 → $1N242 → D41.2`, `D41.1 → MATRIX_ROW5` (279 components, no duplicate designators; 0 DRC errors, 6 unattributed grouped warnings). The linked PCB has not been re-imported, so it still lacks SW37/D41.
 
 See [direct MCU scanning](controller.md#matrix-scanning) for scan polarity. The [pin/clock plan](pin-clock-plan.md) assigns G0B1 row/column pins; verify those nets in the schematic. No expander is used.
 

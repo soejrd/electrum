@@ -1,0 +1,756 @@
+{
+  "moves": {
+    "R28": [
+      3.5,
+      2.0
+    ],
+    "C56": [
+      1.6000000000000014,
+      -0.7999999999999972
+    ]
+  },
+  "delete_nets": [
+    "EFUSE_DVDT"
+  ],
+  "failures": [
+    {
+      "target": "(GND): R29_2",
+      "reason": "no clear via site"
+    },
+    {
+      "target": "(GND): U2_8",
+      "reason": "no clear via site"
+    },
+    {
+      "target": "(GND): C56_2",
+      "reason": "no clear via site"
+    },
+    {
+      "target": "(GND): U6_3",
+      "reason": "no clear via site"
+    },
+    {
+      "target": "(GND): U6_11",
+      "reason": "no clear via site"
+    },
+    {
+      "target": "(GND): GND3_1",
+      "reason": "no clear via site"
+    },
+    {
+      "target": "(GND): U6_5",
+      "reason": "no clear via site"
+    },
+    {
+      "target": "(GND): U6_10",
+      "reason": "no clear via site"
+    },
+    {
+      "target": "(GND): C57_2",
+      "reason": "no clear via site"
+    },
+    {
+      "target": "(GND): C50_2",
+      "reason": "no clear via site"
+    },
+    {
+      "target": "(GND): C60_2",
+      "reason": "no clear via site"
+    },
+    {
+      "target": "e389",
+      "reason": "no maze path to connected GND copper"
+    },
+    {
+      "target": "e390",
+      "reason": "no connected GND copper in the window"
+    },
+    {
+      "target": "e397",
+      "reason": "no connected GND copper in the window"
+    },
+    {
+      "target": "U7_6",
+      "reason": "no 5V_MAIN route found at .4/.254 mm"
+    }
+  ],
+  "u7_supply": [
+    {
+      "pad": "U7_6",
+      "routed": false
+    },
+    {
+      "pad": "U7_14",
+      "routed": true
+    }
+  ],
+  "steps": [
+    {
+      "target": "U2 pad 7 (dVdt)",
+      "method": "top-only",
+      "segments": 1
+    },
+    {
+      "target": "U2 pad 5 (PWR_IN)",
+      "method": "via r=1.509 + bottom route",
+      "via": [
+        20.2641,
+        88.5091
+      ],
+      "bottom_segments": 1
+    },
+    {
+      "target": "U2 pad 6 (5V_MAIN)",
+      "method": "top-only",
+      "segments": 4
+    },
+    {
+      "target": "(GND): R29_2",
+      "method": "gnd stitch",
+      "result": "no clear via site"
+    },
+    {
+      "target": "(GND): C54_2",
+      "method": "chain to solved ground",
+      "segments": 2
+    },
+    {
+      "target": "(GND): U2_8",
+      "method": "gnd stitch",
+      "result": "no clear via site"
+    },
+    {
+      "target": "(GND): C56_2",
+      "method": "gnd stitch",
+      "result": "no clear via site"
+    },
+    {
+      "target": "(GND): R26_2",
+      "method": "chain to solved ground",
+      "segments": 1
+    },
+    {
+      "target": "(GND): D48_2",
+      "method": "gnd stitch",
+      "result": "via (29.0088, 94.3508) r=0.51 straight"
+    },
+    {
+      "target": "(GND): D49_2",
+      "method": "chain to solved ground",
+      "segments": 2
+    },
+    {
+      "target": "(GND): D47_2",
+      "method": "gnd stitch",
+      "result": "via (31.2461, 93.9092) r=0.51 straight"
+    },
+    {
+      "target": "(GND): U6_3",
+      "method": "gnd stitch",
+      "result": "no clear via site"
+    },
+    {
+      "target": "(GND): C59_2",
+      "method": "chain to solved ground",
+      "segments": 1
+    },
+    {
+      "target": "(GND): U6_11",
+      "method": "gnd stitch",
+      "result": "no clear via site"
+    },
+    {
+      "target": "(GND): GND3_1",
+      "method": "gnd stitch",
+      "result": "no clear via site"
+    },
+    {
+      "target": "(GND): U6_5",
+      "method": "gnd stitch",
+      "result": "no clear via site"
+    },
+    {
+      "target": "(GND): U6_10",
+      "method": "gnd stitch",
+      "result": "no clear via site"
+    },
+    {
+      "target": "(GND): e35",
+      "method": "gnd stitch",
+      "result": "via (33.68, 97.7159) r=0.876 straight"
+    },
+    {
+      "target": "(GND): GND2_1",
+      "method": "chain to solved ground",
+      "segments": 4
+    },
+    {
+      "target": "(GND): U7_15",
+      "method": "chain to solved ground",
+      "segments": 1
+    },
+    {
+      "target": "(GND): LED26_2",
+      "method": "gnd stitch",
+      "result": "via (98.0613, 93.3501) r=0.726 straight"
+    },
+    {
+      "target": "(GND): C26_2",
+      "method": "chain to solved ground",
+      "segments": 1
+    },
+    {
+      "target": "(GND): GND1_1",
+      "method": "gnd stitch",
+      "result": "via (104.2175, 47.9664) r=0.514 straight"
+    },
+    {
+      "target": "(GND): C30_2",
+      "method": "chain to solved ground",
+      "segments": 1
+    },
+    {
+      "target": "(GND): C58_2",
+      "method": "gnd stitch",
+      "result": "via (111.7625, 69.7001) r=0.762 straight"
+    },
+    {
+      "target": "(GND): U4_1",
+      "method": "gnd stitch",
+      "result": "via (110.795, 64.4473) r=0.786 straight"
+    },
+    {
+      "target": "(GND): C57_2",
+      "method": "gnd stitch",
+      "result": "no clear via site"
+    },
+    {
+      "target": "(GND): C28_2",
+      "method": "chain to solved ground",
+      "segments": 1
+    },
+    {
+      "target": "(GND): R39_2",
+      "method": "gnd stitch",
+      "result": "via (119.5036, 47.5005) r=0.751 straight"
+    },
+    {
+      "target": "(GND): C50_2",
+      "method": "gnd stitch",
+      "result": "no clear via site"
+    },
+    {
+      "target": "(GND): C60_2",
+      "method": "gnd stitch",
+      "result": "no clear via site"
+    },
+    {
+      "target": "(GND): C61_2",
+      "method": "chain to solved ground",
+      "segments": 1
+    },
+    {
+      "target": "U7_14 (5V_MAIN) w=0.4",
+      "method": "top-only",
+      "segments": 1
+    }
+  ],
+  "counts": {
+    "vias": 9,
+    "tracks": 31,
+    "track_length_mm": 33.85
+  },
+  "verified_violations": [],
+  "vias": [
+    {
+      "net": "PWR_IN",
+      "x": 20.2641,
+      "y": 88.5091,
+      "why": "U2 pad 5 (PWR_IN) escape via"
+    },
+    {
+      "net": "GND",
+      "x": 29.0088,
+      "y": 94.3508,
+      "why": "return stitch for (GND): D48_2 (D48_2)"
+    },
+    {
+      "net": "GND",
+      "x": 31.2461,
+      "y": 93.9092,
+      "why": "return stitch for (GND): D47_2 (D47_2)"
+    },
+    {
+      "net": "GND",
+      "x": 33.68,
+      "y": 97.7159,
+      "why": "return stitch for (GND): e35 (J1_A1B12)"
+    },
+    {
+      "net": "GND",
+      "x": 98.0613,
+      "y": 93.3501,
+      "why": "return stitch for (GND): LED26_2 (LED26_2)"
+    },
+    {
+      "net": "GND",
+      "x": 104.2175,
+      "y": 47.9664,
+      "why": "return stitch for (GND): GND1_1 (GND1_1)"
+    },
+    {
+      "net": "GND",
+      "x": 111.7625,
+      "y": 69.7001,
+      "why": "return stitch for (GND): C58_2 (C58_2)"
+    },
+    {
+      "net": "GND",
+      "x": 110.795,
+      "y": 64.4473,
+      "why": "return stitch for (GND): U4_1 (U4_1)"
+    },
+    {
+      "net": "GND",
+      "x": 119.5036,
+      "y": 47.5005,
+      "why": "return stitch for (GND): R39_2 (R39_2)"
+    }
+  ],
+  "tracks": [
+    {
+      "net": "EFUSE_DVDT",
+      "layer": 1,
+      "width": 0.254,
+      "a": [
+        21.41474,
+        86.10092
+      ],
+      "b": [
+        22.5,
+        84.7
+      ],
+      "why": "U2 pad 7 (dVdt) top route"
+    },
+    {
+      "net": "PWR_IN",
+      "layer": 1,
+      "width": 0.254,
+      "a": [
+        20.26412,
+        87.00008
+      ],
+      "b": [
+        20.2641,
+        88.5091
+      ],
+      "why": "U2 pad 5 (PWR_IN) pad escape"
+    },
+    {
+      "net": "PWR_IN",
+      "layer": 2,
+      "width": 1.0,
+      "a": [
+        20.2641,
+        88.5091
+      ],
+      "b": [
+        18.9,
+        87.2
+      ],
+      "why": "U2 pad 5 (PWR_IN) bottom route"
+    },
+    {
+      "net": "5V_MAIN",
+      "layer": 1,
+      "width": 0.254,
+      "a": [
+        20.764499999999998,
+        87.00008
+      ],
+      "b": [
+        20.8,
+        85.6
+      ],
+      "why": "U2 pad 6 (5V_MAIN) top route"
+    },
+    {
+      "net": "5V_MAIN",
+      "layer": 1,
+      "width": 0.254,
+      "a": [
+        20.8,
+        85.6
+      ],
+      "b": [
+        20.9,
+        85.5
+      ],
+      "why": "U2 pad 6 (5V_MAIN) top route"
+    },
+    {
+      "net": "5V_MAIN",
+      "layer": 1,
+      "width": 0.254,
+      "a": [
+        20.9,
+        85.5
+      ],
+      "b": [
+        22.0,
+        85.5
+      ],
+      "why": "U2 pad 6 (5V_MAIN) top route"
+    },
+    {
+      "net": "5V_MAIN",
+      "layer": 1,
+      "width": 0.254,
+      "a": [
+        22.0,
+        85.5
+      ],
+      "b": [
+        22.9,
+        86.6
+      ],
+      "why": "U2 pad 6 (5V_MAIN) top route"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        18.49882,
+        88.19896
+      ],
+      "b": [
+        19.999,
+        89.199
+      ],
+      "why": "(GND): C54_2 return tie to solved ground"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        19.999,
+        89.199
+      ],
+      "b": [
+        22.099,
+        89.299
+      ],
+      "why": "(GND): C54_2 return tie to solved ground"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        26.499819999999996,
+        93.74632
+      ],
+      "b": [
+        25.4,
+        92.646
+      ],
+      "why": "(GND): R26_2 return tie to solved ground"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        28.4988,
+        94.35083999999999
+      ],
+      "b": [
+        29.0088,
+        94.3508
+      ],
+      "why": "return stitch for (GND): D48_2 (D48_2)"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        29.499560000000002,
+        93.14942
+      ],
+      "b": [
+        29.0,
+        94.049
+      ],
+      "why": "(GND): D49_2 return tie to solved ground"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        29.0,
+        94.049
+      ],
+      "b": [
+        28.7,
+        94.049
+      ],
+      "why": "(GND): D49_2 return tie to solved ground"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        31.501079999999998,
+        94.35083999999999
+      ],
+      "b": [
+        31.2461,
+        93.9092
+      ],
+      "why": "return stitch for (GND): D47_2 (D47_2)"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        31.99892,
+        91.20124
+      ],
+      "b": [
+        33.299,
+        91.201
+      ],
+      "why": "(GND): C59_2 return tie to solved ground"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        33.6799555,
+        96.839913
+      ],
+      "b": [
+        33.68,
+        97.7159
+      ],
+      "why": "return stitch for (GND): e35 (J1_A1B12)"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        39.499539999999996,
+        83.49996
+      ],
+      "b": [
+        38.1,
+        82.2
+      ],
+      "why": "(GND): GND2_1 return tie to solved ground"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        38.1,
+        82.2
+      ],
+      "b": [
+        38.3,
+        81.5
+      ],
+      "why": "(GND): GND2_1 return tie to solved ground"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        38.3,
+        81.5
+      ],
+      "b": [
+        38.6,
+        81.3
+      ],
+      "why": "(GND): GND2_1 return tie to solved ground"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        38.6,
+        81.3
+      ],
+      "b": [
+        40.0,
+        81.4
+      ],
+      "why": "(GND): GND2_1 return tie to solved ground"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        41.549319999999994,
+        83.74887999999999
+      ],
+      "b": [
+        42.149,
+        83.749
+      ],
+      "why": "(GND): U7_15 return tie to solved ground"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        97.33533999999999,
+        93.35007999999999
+      ],
+      "b": [
+        98.0613,
+        93.3501
+      ],
+      "why": "return stitch for (GND): LED26_2 (LED26_2)"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        100.50017999999999,
+        95.69958
+      ],
+      "b": [
+        99.3,
+        96.8
+      ],
+      "why": "(GND): C26_2 return tie to solved ground"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        104.0003,
+        47.500539999999994
+      ],
+      "b": [
+        104.2175,
+        47.9664
+      ],
+      "why": "return stitch for (GND): GND1_1 (GND1_1)"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        105.00105999999998,
+        45.798739999999995
+      ],
+      "b": [
+        106.001,
+        45.399
+      ],
+      "why": "(GND): C30_2 return tie to solved ground"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        111.00054,
+        69.70013999999999
+      ],
+      "b": [
+        111.7625,
+        69.7001
+      ],
+      "why": "return stitch for (GND): C58_2 (C58_2)"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        111.30025999999998,
+        65.04939999999999
+      ],
+      "b": [
+        110.795,
+        64.4473
+      ],
+      "why": "return stitch for (GND): U4_1 (U4_1)"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        112.99952,
+        45.798739999999995
+      ],
+      "b": [
+        112.0,
+        45.399
+      ],
+      "why": "(GND): C28_2 return tie to solved ground"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        118.75262,
+        47.500539999999994
+      ],
+      "b": [
+        119.5036,
+        47.5005
+      ],
+      "why": "return stitch for (GND): R39_2 (R39_2)"
+    },
+    {
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        119.19965999999998,
+        55.00116
+      ],
+      "b": [
+        121.1,
+        54.801
+      ],
+      "why": "(GND): C61_2 return tie to solved ground"
+    },
+    {
+      "net": "5V_MAIN",
+      "layer": 1,
+      "width": 0.4,
+      "a": [
+        41.549319999999994,
+        84.24925999999999
+      ],
+      "b": [
+        41.149,
+        84.249
+      ],
+      "why": "U7_14 (5V_MAIN) w=0.4 top route"
+    }
+  ]
+}

@@ -1,0 +1,1425 @@
+{
+  "checkpoints": {
+    "baseline_05_2_resume": "b5c9iso6qgec8wjd",
+    "candidate_05_2_ground": "xujkc70bgs1vzo79",
+    "live_05_2_postcleanup": "oc0qg7pacwbojgyn"
+  },
+  "drc": {
+    "baseline_05_2_resume": {
+      "Connection Error": 409
+    },
+    "candidate_05_2_ground": {
+      "Clearance Error": 2,
+      "Connection Error": 391
+    },
+    "live_05_2_postcleanup": {
+      "Connection Error": 409
+    }
+  },
+  "track_via_pour_counts": {
+    "baseline_05_2_resume": {
+      "tracks": 724,
+      "vias": 73,
+      "gnd_tracks": 0,
+      "gnd_vias": 25,
+      "pours": 2
+    },
+    "candidate_05_2_ground": {
+      "tracks": 1223,
+      "vias": 108,
+      "gnd_tracks": 499,
+      "gnd_vias": 60,
+      "pours": 2
+    },
+    "live_05_2_postcleanup": {
+      "tracks": 724,
+      "vias": 73,
+      "gnd_tracks": 0,
+      "gnd_vias": 25,
+      "pours": 2
+    }
+  },
+  "live_vs_baseline": {
+    "tracks_added": [],
+    "tracks_removed": [],
+    "tracks_geometry_changed": [],
+    "vias_added": [],
+    "vias_removed": [],
+    "vias_geometry_changed": [],
+    "pours_added": [],
+    "pours_removed": [],
+    "pad_records_added": [],
+    "pad_records_removed": [],
+    "pad_net_changes": [],
+    "component_pose_changes": []
+  },
+  "live_vs_candidate": {
+    "tracks_retained_from_candidate": 724,
+    "candidate_tracks_removed": 499,
+    "candidate_vias_removed": 35,
+    "candidate_added_tracks_not_in_baseline": 499,
+    "candidate_vias_added_not_in_baseline": 35,
+    "removed_all_router_additions": true,
+    "conflicting_gnd_via_60ce98541a44195a_present": false
+  },
+  "remaining_opens": {
+    "baseline": {
+      "GND": [
+        "(GND): U6_3",
+        "(GND): U6_5",
+        "(GND): C60_2",
+        "(GND): C61_2",
+        "(GND): U6_10",
+        "(GND): D47_2",
+        "(GND): GND3_1",
+        "(GND): e35",
+        "(GND): GND1_1",
+        "(GND): C30_2",
+        "(GND): GND2_1",
+        "(GND): U7_15",
+        "(GND): R26_2",
+        "(GND): D48_2",
+        "(GND): C56_2",
+        "(GND): U2_8",
+        "(GND): D49_2",
+        "(GND): C57_2",
+        "(GND): U4_1",
+        "(GND): C59_2",
+        "(GND): U6_11",
+        "(GND): C58_2",
+        "(GND): C54_2",
+        "(GND): R29_2",
+        "(GND): LED26_2",
+        "(GND): C26_2",
+        "(GND): C50_2",
+        "(GND): R39_2",
+        "(GND): C28_2",
+        "(GND): e389",
+        "(GND): e390",
+        "(GND): e397"
+      ],
+      "PWR_IN": [
+        "(PWR_IN): e326",
+        "(PWR_IN): U2_5"
+      ],
+      "3V3_PANEL": [
+        "(3V3_PANEL): R7_1",
+        "(3V3_PANEL): e360",
+        "(3V3_PANEL): R3_1",
+        "(3V3_PANEL): R6_2"
+      ],
+      "5V_MAIN": [
+        "(5V_MAIN): 5V_M_1",
+        "(5V_MAIN): U2_6",
+        "(5V_MAIN): U7_14",
+        "(5V_MAIN): U7_6"
+      ],
+      "$1N239": [
+        "($1N239): R1_2",
+        "($1N239): LED1_3"
+      ],
+      "$1N156": [
+        "($1N156): LED1_1",
+        "($1N156): LED2_3"
+      ],
+      "$1N157": [
+        "($1N157): LED2_1",
+        "($1N157): LED3_3"
+      ],
+      "$1N158": [
+        "($1N158): LED3_1",
+        "($1N158): LED4_3"
+      ],
+      "$1N201": [
+        "($1N201): LED4_1",
+        "($1N201): LED5_3"
+      ],
+      "$1N163": [
+        "($1N163): LED5_1",
+        "($1N163): LED6_3"
+      ],
+      "$1N162": [
+        "($1N162): LED6_1",
+        "($1N162): LED7_3"
+      ],
+      "$1N161": [
+        "($1N161): LED7_1",
+        "($1N161): LED8_3"
+      ],
+      "$1N200": [
+        "($1N200): LED8_1",
+        "($1N200): LED9_3"
+      ],
+      "$1N168": [
+        "($1N168): LED9_1",
+        "($1N168): LED10_3"
+      ],
+      "$1N167": [
+        "($1N167): LED10_1",
+        "($1N167): LED11_3"
+      ],
+      "$1N166": [
+        "($1N166): LED11_1",
+        "($1N166): LED12_3"
+      ],
+      "$1N199": [
+        "($1N199): LED12_1",
+        "($1N199): LED13_3"
+      ],
+      "$1N173": [
+        "($1N173): LED13_1",
+        "($1N173): LED14_3"
+      ],
+      "$1N172": [
+        "($1N172): LED14_1",
+        "($1N172): LED15_3"
+      ],
+      "$1N171": [
+        "($1N171): LED15_1",
+        "($1N171): LED16_3"
+      ],
+      "$1N198": [
+        "($1N198): LED16_1",
+        "($1N198): LED17_3"
+      ],
+      "$1N178": [
+        "($1N178): LED18_3",
+        "($1N178): LED17_1"
+      ],
+      "$1N177": [
+        "($1N177): LED19_3",
+        "($1N177): LED18_1"
+      ],
+      "$1N176": [
+        "($1N176): LED20_3",
+        "($1N176): LED19_1"
+      ],
+      "$1N197": [
+        "($1N197): LED21_3",
+        "($1N197): LED20_1"
+      ],
+      "$1N183": [
+        "($1N183): LED22_3",
+        "($1N183): LED21_1"
+      ],
+      "$1N182": [
+        "($1N182): LED23_3",
+        "($1N182): LED22_1"
+      ],
+      "$1N181": [
+        "($1N181): LED24_3",
+        "($1N181): LED23_1"
+      ],
+      "$1N196": [
+        "($1N196): LED25_3",
+        "($1N196): LED24_1"
+      ],
+      "$1N188": [
+        "($1N188): LED26_3",
+        "($1N188): LED25_1"
+      ],
+      "MCU_LED": [
+        "(MCU_LED): U1_2",
+        "(MCU_LED): R2_2",
+        "(MCU_LED): U3_36"
+      ],
+      "$1N153": [
+        "($1N153): SW1_2",
+        "($1N153): D1_2"
+      ],
+      "$1N21": [
+        "($1N21): SW2_2",
+        "($1N21): D2_2"
+      ],
+      "MATRIX_COL2": [
+        "(MATRIX_COL2): R54_2",
+        "(MATRIX_COL2): U3_51",
+        "(MATRIX_COL2): SW33_4",
+        "(MATRIX_COL2): SW2_4",
+        "(MATRIX_COL2): SW20_4",
+        "(MATRIX_COL2): SW11_4",
+        "(MATRIX_COL2): ENC03_D"
+      ],
+      "$1N24": [
+        "($1N24): D3_2",
+        "($1N24): SW3_2"
+      ],
+      "MATRIX_COL3": [
+        "(MATRIX_COL3): R55_2",
+        "(MATRIX_COL3): U3_52",
+        "(MATRIX_COL3): SW34_4",
+        "(MATRIX_COL3): SW21_4",
+        "(MATRIX_COL3): SW12_4",
+        "(MATRIX_COL3): SW3_4",
+        "(MATRIX_COL3): ENC04_D"
+      ],
+      "$1N27": [
+        "($1N27): SW4_2",
+        "($1N27): D4_2"
+      ],
+      "MATRIX_COL4": [
+        "(MATRIX_COL4): R56_2",
+        "(MATRIX_COL4): U3_53",
+        "(MATRIX_COL4): SW35_4",
+        "(MATRIX_COL4): ENC05_D",
+        "(MATRIX_COL4): SW22_4",
+        "(MATRIX_COL4): SW13_4",
+        "(MATRIX_COL4): SW4_4"
+      ],
+      "$1N30": [
+        "($1N30): D5_2",
+        "($1N30): SW5_2"
+      ],
+      "MATRIX_COL5": [
+        "(MATRIX_COL5): R57_2",
+        "(MATRIX_COL5): SW36_4",
+        "(MATRIX_COL5): U3_54",
+        "(MATRIX_COL5): SW23_4",
+        "(MATRIX_COL5): ENC06_D",
+        "(MATRIX_COL5): SW14_4",
+        "(MATRIX_COL5): SW5_4"
+      ],
+      "$1N33": [
+        "($1N33): SW6_2",
+        "($1N33): D6_2"
+      ],
+      "MATRIX_COL6": [
+        "(MATRIX_COL6): R58_2",
+        "(MATRIX_COL6): U3_55",
+        "(MATRIX_COL6): SW43_1",
+        "(MATRIX_COL6): SW24_4",
+        "(MATRIX_COL6): SW15_4",
+        "(MATRIX_COL6): ENC07_D",
+        "(MATRIX_COL6): SW6_4"
+      ],
+      "$1N36": [
+        "($1N36): SW7_2",
+        "($1N36): D7_2"
+      ],
+      "MATRIX_COL7": [
+        "(MATRIX_COL7): R59_2",
+        "(MATRIX_COL7): U3_56",
+        "(MATRIX_COL7): SW42_1",
+        "(MATRIX_COL7): SW25_4",
+        "(MATRIX_COL7): SW16_4",
+        "(MATRIX_COL7): ENC08_D",
+        "(MATRIX_COL7): SW7_4"
+      ],
+      "$1N39": [
+        "($1N39): D8_2",
+        "($1N39): SW8_2"
+      ],
+      "$1N42": [
+        "($1N42): SW9_2",
+        "($1N42): D9_2"
+      ],
+      "MATRIX_COL9": [
+        "(MATRIX_COL9): U3_41",
+        "(MATRIX_COL9): R61_2",
+        "(MATRIX_COL9): ENC01_D",
+        "(MATRIX_COL9): SW9_4",
+        "(MATRIX_COL9): SW27_4",
+        "(MATRIX_COL9): SW18_4"
+      ],
+      "$1N45": [
+        "($1N45): D10_2",
+        "($1N45): SW10_2"
+      ],
+      "$1N48": [
+        "($1N48): SW11_2",
+        "($1N48): D11_2"
+      ],
+      "$1N51": [
+        "($1N51): SW12_2",
+        "($1N51): D12_2"
+      ],
+      "$1N54": [
+        "($1N54): D13_2",
+        "($1N54): SW13_2"
+      ],
+      "$1N57": [
+        "($1N57): SW14_2",
+        "($1N57): D14_2"
+      ],
+      "$1N60": [
+        "($1N60): D15_2",
+        "($1N60): SW15_2"
+      ],
+      "$1N63": [
+        "($1N63): D16_2",
+        "($1N63): SW16_2"
+      ],
+      "$1N66": [
+        "($1N66): SW17_2",
+        "($1N66): D17_2"
+      ],
+      "$1N69": [
+        "($1N69): SW18_2",
+        "($1N69): D18_2"
+      ],
+      "$1N72": [
+        "($1N72): D19_2",
+        "($1N72): SW19_2"
+      ],
+      "$1N75": [
+        "($1N75): SW20_2",
+        "($1N75): D20_2"
+      ],
+      "$1N78": [
+        "($1N78): SW21_2",
+        "($1N78): D21_2"
+      ],
+      "$1N81": [
+        "($1N81): SW22_2",
+        "($1N81): D22_2"
+      ],
+      "$1N84": [
+        "($1N84): SW23_2",
+        "($1N84): D23_2"
+      ],
+      "$1N87": [
+        "($1N87): D24_2",
+        "($1N87): SW24_2"
+      ],
+      "$1N90": [
+        "($1N90): SW25_2",
+        "($1N90): D25_2"
+      ],
+      "$1N93": [
+        "($1N93): D26_2",
+        "($1N93): SW26_2"
+      ],
+      "$1N96": [
+        "($1N96): SW27_2",
+        "($1N96): D27_2"
+      ],
+      "$1N111": [
+        "($1N111): D32_2",
+        "($1N111): SW32_2"
+      ],
+      "$1N114": [
+        "($1N114): SW33_2",
+        "($1N114): D33_2"
+      ],
+      "$1N117": [
+        "($1N117): D34_2",
+        "($1N117): SW34_2"
+      ],
+      "$1N120": [
+        "($1N120): D35_2",
+        "($1N120): SW35_2"
+      ],
+      "$1N123": [
+        "($1N123): SW36_2",
+        "($1N123): D36_2"
+      ],
+      "ENC2_B": [
+        "(ENC2_B): U3_23",
+        "(ENC2_B): R5_2",
+        "(ENC2_B): ENC02_B"
+      ],
+      "ENC2_A": [
+        "(ENC2_A): U3_22",
+        "(ENC2_A): R6_1",
+        "(ENC2_A): ENC02_A"
+      ],
+      "ENC3_B": [
+        "(ENC3_B): U3_37",
+        "(ENC3_B): R7_2",
+        "(ENC3_B): ENC03_B"
+      ],
+      "ENC3_A": [
+        "(ENC3_A): U3_24",
+        "(ENC3_A): R8_1",
+        "(ENC3_A): ENC03_A"
+      ],
+      "ENC4_B": [
+        "(ENC4_B): R9_2",
+        "(ENC4_B): U3_43",
+        "(ENC4_B): ENC04_B"
+      ],
+      "ENC4_A": [
+        "(ENC4_A): R10_1",
+        "(ENC4_A): U3_42",
+        "(ENC4_A): ENC04_A"
+      ],
+      "ENC5_B": [
+        "(ENC5_B): R11_2",
+        "(ENC5_B): U3_47",
+        "(ENC5_B): ENC05_B"
+      ],
+      "ENC5_A": [
+        "(ENC5_A): R12_1",
+        "(ENC5_A): U3_44",
+        "(ENC5_A): ENC05_A"
+      ],
+      "ENC6_B": [
+        "(ENC6_B): U3_28",
+        "(ENC6_B): R13_2",
+        "(ENC6_B): ENC06_B"
+      ],
+      "ENC6_A": [
+        "(ENC6_A): U3_27",
+        "(ENC6_A): R14_1",
+        "(ENC6_A): ENC06_A"
+      ],
+      "ENC7_B": [
+        "(ENC7_B): R15_2",
+        "(ENC7_B): U3_57",
+        "(ENC7_B): ENC07_B"
+      ],
+      "ENC7_A": [
+        "(ENC7_A): U3_29",
+        "(ENC7_A): R16_1",
+        "(ENC7_A): ENC07_A"
+      ],
+      "ENC8_B": [
+        "(ENC8_B): R17_2",
+        "(ENC8_B): U3_59",
+        "(ENC8_B): ENC08_B"
+      ],
+      "ENC8_A": [
+        "(ENC8_A): R18_1",
+        "(ENC8_A): U3_58",
+        "(ENC8_A): ENC08_A"
+      ],
+      "ENC1_SW_E": [
+        "(ENC1_SW_E): ENC01_E",
+        "(ENC1_SW_E): D37_2"
+      ],
+      "ENC2_SW_E": [
+        "(ENC2_SW_E): ENC02_E",
+        "(ENC2_SW_E): D38_2"
+      ],
+      "ENC3_SW_E": [
+        "(ENC3_SW_E): ENC03_E",
+        "(ENC3_SW_E): D39_2"
+      ],
+      "ENC4_SW_E": [
+        "(ENC4_SW_E): ENC04_E",
+        "(ENC4_SW_E): D40_2"
+      ],
+      "ENC5_SW_E": [
+        "(ENC5_SW_E): D28_2",
+        "(ENC5_SW_E): ENC05_E"
+      ],
+      "ENC6_SW_E": [
+        "(ENC6_SW_E): D29_2",
+        "(ENC6_SW_E): ENC06_E"
+      ],
+      "ENC7_SW_E": [
+        "(ENC7_SW_E): D30_2",
+        "(ENC7_SW_E): ENC07_E"
+      ],
+      "ENC8_SW_E": [
+        "(ENC8_SW_E): D31_2",
+        "(ENC8_SW_E): ENC08_E"
+      ],
+      "$1N144": [
+        "($1N144): SW42_3",
+        "($1N144): D43_2"
+      ],
+      "$1N141": [
+        "($1N141): SW43_3",
+        "($1N141): D42_2"
+      ],
+      "$1N147": [
+        "($1N147): SW44_3",
+        "($1N147): D44_2"
+      ],
+      "ENC9_SW_D": [
+        "(ENC9_SW_D): R24_1",
+        "(ENC9_SW_D): U3_48",
+        "(ENC9_SW_D): ENC09_D"
+      ],
+      "$1N241": [
+        "($1N241): R1_1",
+        "($1N241): U1_4"
+      ],
+      "POT_WIPER": [
+        "(POT_WIPER): R25_2",
+        "(POT_WIPER): R21_1"
+      ],
+      "EFUSE_FLT": [
+        "(EFUSE_FLT): R33_1",
+        "(EFUSE_FLT): U3_10",
+        "(EFUSE_FLT): e5"
+      ],
+      "CC_INT_N": [
+        "(CC_INT_N): U6_6",
+        "(CC_INT_N): R35_1",
+        "(CC_INT_N): U3_11"
+      ],
+      "NRST": [
+        "(NRST): R19_2",
+        "(NRST): NRST_1",
+        "(NRST): U3_12",
+        "(NRST): C32_1"
+      ],
+      "PANEL_MAIN_TX": [
+        "(PANEL_MAIN_TX): R20_2",
+        "(PANEL_MAIN_TX): U5_15",
+        "(PANEL_MAIN_TX): U3_19",
+        "(PANEL_MAIN_TX): RX_1"
+      ],
+      "PANEL_MAIN_RX": [
+        "(PANEL_MAIN_RX): U3_20",
+        "(PANEL_MAIN_RX): TX_1",
+        "(PANEL_MAIN_RX): U5_14"
+      ],
+      "MATRIX_ROW3": [
+        "(MATRIX_ROW3): D26_1",
+        "(MATRIX_ROW3): D27_1",
+        "(MATRIX_ROW3): D23_1",
+        "(MATRIX_ROW3): D24_1",
+        "(MATRIX_ROW3): D25_1",
+        "(MATRIX_ROW3): D19_1",
+        "(MATRIX_ROW3): D20_1",
+        "(MATRIX_ROW3): D22_1",
+        "(MATRIX_ROW3): D21_1",
+        "(MATRIX_ROW3): U3_25"
+      ],
+      "MATRIX_ROW4": [
+        "(MATRIX_ROW4): D35_1",
+        "(MATRIX_ROW4): D32_1",
+        "(MATRIX_ROW4): D42_1",
+        "(MATRIX_ROW4): D43_1",
+        "(MATRIX_ROW4): D44_1",
+        "(MATRIX_ROW4): D36_1",
+        "(MATRIX_ROW4): D34_1",
+        "(MATRIX_ROW4): U3_26",
+        "(MATRIX_ROW4): D33_1",
+        "(MATRIX_ROW4): D37_1"
+      ],
+      "CC_SCL": [
+        "(CC_SCL): U6_8",
+        "(CC_SCL): R37_1",
+        "(CC_SCL): U3_30"
+      ],
+      "CC_SDA": [
+        "(CC_SDA): U6_7",
+        "(CC_SDA): R36_1",
+        "(CC_SDA): U3_31"
+      ],
+      "G0_PB12_EFUSE_EN": [
+        "(G0_PB12_EFUSE_EN): R28_1",
+        "(G0_PB12_EFUSE_EN): U3_32"
+      ],
+      "POWER_RED": [
+        "(POWER_RED): U3_33",
+        "(POWER_RED): R42_1"
+      ],
+      "MATRIX_ROW5": [
+        "(MATRIX_ROW5): D40_1",
+        "(MATRIX_ROW5): D31_1",
+        "(MATRIX_ROW5): D38_1",
+        "(MATRIX_ROW5): D29_1",
+        "(MATRIX_ROW5): D39_1",
+        "(MATRIX_ROW5): D30_1",
+        "(MATRIX_ROW5): D28_1",
+        "(MATRIX_ROW5): U3_49"
+      ],
+      "USB_CC1": [
+        "(USB_CC1): D47_1",
+        "(USB_CC1): J1_A5",
+        "(USB_CC1): U6_1"
+      ],
+      "USB_CC2": [
+        "(USB_CC2): D48_1",
+        "(USB_CC2): J1_B5",
+        "(USB_CC2): U6_2"
+      ],
+      "POWER_RED_A": [
+        "(POWER_RED_A): R42_2",
+        "(POWER_RED_A): D50_1"
+      ],
+      "USB_SHIELD": [
+        "(USB_SHIELD): R27_1",
+        "(USB_SHIELD): R26_1",
+        "(USB_SHIELD): J1_1",
+        "(USB_SHIELD): C53_1",
+        "(USB_SHIELD): J1_4",
+        "(USB_SHIELD): J1_3",
+        "(USB_SHIELD): J1_2"
+      ],
+      "EFUSE_EN": [
+        "(EFUSE_EN): e4",
+        "(EFUSE_EN): R28_2",
+        "(EFUSE_EN): EFUSE_EN_1",
+        "(EFUSE_EN): R29_1"
+      ],
+      "CC_VBUS_DET": [
+        "(CC_VBUS_DET): U6_4",
+        "(CC_VBUS_DET): R34_2"
+      ],
+      "3V3_SEED": [
+        "(3V3_SEED): 3V3_S_1",
+        "(3V3_SEED): U5_38",
+        "(3V3_SEED): R20_1",
+        "(3V3_SEED): R48_2",
+        "(3V3_SEED): R40_1"
+      ],
+      "AUDIO_IN": [
+        "(AUDIO_IN): R44_1",
+        "(AUDIO_IN): R43_2",
+        "(AUDIO_IN): C62_1",
+        "(AUDIO_IN): U5_16"
+      ],
+      "AUDIO_OUT_L": [
+        "(AUDIO_OUT_L): CN2_4",
+        "(AUDIO_OUT_L): D54_1",
+        "(AUDIO_OUT_L): U5_18",
+        "(AUDIO_OUT_L): C64_1"
+      ],
+      "AUDIO_OUT_R": [
+        "(AUDIO_OUT_R): CN2_2",
+        "(AUDIO_OUT_R): D55_1",
+        "(AUDIO_OUT_R): C65_1",
+        "(AUDIO_OUT_R): U5_19"
+      ],
+      "AUDIO_IN_TIP": [
+        "(AUDIO_IN_TIP): CN1_4",
+        "(AUDIO_IN_TIP): D51_1",
+        "(AUDIO_IN_TIP): R43_1"
+      ],
+      "MIDI_IN_CATHODE": [
+        "(MIDI_IN_CATHODE): U8_2",
+        "(MIDI_IN_CATHODE): D52_2",
+        "(MIDI_IN_CATHODE): CN4_4"
+      ],
+      "MIDI_IN_ANODE": [
+        "(MIDI_IN_ANODE): D52_1",
+        "(MIDI_IN_ANODE): U8_1",
+        "(MIDI_IN_ANODE): R47_2"
+      ],
+      "HEADPHONE_L": [
+        "(HEADPHONE_L): CN3_4",
+        "(HEADPHONE_L): D56_1",
+        "(HEADPHONE_L): U7_16"
+      ],
+      "HEADPHONE_R": [
+        "(HEADPHONE_R): CN3_2",
+        "(HEADPHONE_R): D57_1",
+        "(HEADPHONE_R): U7_5"
+      ],
+      "MIDI_TX_GATE": [
+        "(MIDI_TX_GATE): R51_2",
+        "(MIDI_TX_GATE): Q1_1",
+        "(MIDI_TX_GATE): R52_1"
+      ],
+      "MIDI_OUT_DRAIN": [
+        "(MIDI_OUT_DRAIN): R50_1",
+        "(MIDI_OUT_DRAIN): Q1_3"
+      ],
+      "HEADPHONE_EN": [
+        "(HEADPHONE_EN): R46_1",
+        "(HEADPHONE_EN): R45_2",
+        "(HEADPHONE_EN): U7_13"
+      ],
+      "HEADPHONE_SEED_EN": [
+        "(HEADPHONE_SEED_EN): R45_1",
+        "(HEADPHONE_SEED_EN): U5_8"
+      ],
+      "MIDI_IN_RING": [
+        "(MIDI_IN_RING): CN4_2",
+        "(MIDI_IN_RING): R47_1"
+      ],
+      "MIDI_RX": [
+        "(MIDI_RX): U8_4",
+        "(MIDI_RX): R48_1",
+        "(MIDI_RX): U5_31"
+      ],
+      "MIDI_OUT_RING": [
+        "(MIDI_OUT_RING): R49_2",
+        "(MIDI_OUT_RING): CN5_2"
+      ],
+      "MIDI_OUT_TIP": [
+        "(MIDI_OUT_TIP): R50_2",
+        "(MIDI_OUT_TIP): CN5_4"
+      ],
+      "MIDI_TX_SEED": [
+        "(MIDI_TX_SEED): U5_32",
+        "(MIDI_TX_SEED): R51_1"
+      ]
+    },
+    "live": {
+      "GND": [
+        "(GND): U6_3",
+        "(GND): U6_5",
+        "(GND): C60_2",
+        "(GND): C61_2",
+        "(GND): U6_10",
+        "(GND): D47_2",
+        "(GND): GND3_1",
+        "(GND): e35",
+        "(GND): GND1_1",
+        "(GND): C30_2",
+        "(GND): GND2_1",
+        "(GND): U7_15",
+        "(GND): R26_2",
+        "(GND): D48_2",
+        "(GND): C56_2",
+        "(GND): U2_8",
+        "(GND): D49_2",
+        "(GND): C57_2",
+        "(GND): U4_1",
+        "(GND): C59_2",
+        "(GND): U6_11",
+        "(GND): C58_2",
+        "(GND): C54_2",
+        "(GND): R29_2",
+        "(GND): LED26_2",
+        "(GND): C26_2",
+        "(GND): C50_2",
+        "(GND): R39_2",
+        "(GND): C28_2",
+        "(GND): e389",
+        "(GND): e390",
+        "(GND): e397"
+      ],
+      "PWR_IN": [
+        "(PWR_IN): e326",
+        "(PWR_IN): U2_5"
+      ],
+      "3V3_PANEL": [
+        "(3V3_PANEL): R7_1",
+        "(3V3_PANEL): e360",
+        "(3V3_PANEL): R3_1",
+        "(3V3_PANEL): R6_2"
+      ],
+      "5V_MAIN": [
+        "(5V_MAIN): U2_6",
+        "(5V_MAIN): 5V_M_1",
+        "(5V_MAIN): U7_14",
+        "(5V_MAIN): U7_6"
+      ],
+      "$1N239": [
+        "($1N239): R1_2",
+        "($1N239): LED1_3"
+      ],
+      "$1N156": [
+        "($1N156): LED1_1",
+        "($1N156): LED2_3"
+      ],
+      "$1N157": [
+        "($1N157): LED2_1",
+        "($1N157): LED3_3"
+      ],
+      "$1N158": [
+        "($1N158): LED3_1",
+        "($1N158): LED4_3"
+      ],
+      "$1N201": [
+        "($1N201): LED4_1",
+        "($1N201): LED5_3"
+      ],
+      "$1N163": [
+        "($1N163): LED5_1",
+        "($1N163): LED6_3"
+      ],
+      "$1N162": [
+        "($1N162): LED6_1",
+        "($1N162): LED7_3"
+      ],
+      "$1N161": [
+        "($1N161): LED7_1",
+        "($1N161): LED8_3"
+      ],
+      "$1N200": [
+        "($1N200): LED8_1",
+        "($1N200): LED9_3"
+      ],
+      "$1N168": [
+        "($1N168): LED9_1",
+        "($1N168): LED10_3"
+      ],
+      "$1N167": [
+        "($1N167): LED10_1",
+        "($1N167): LED11_3"
+      ],
+      "$1N166": [
+        "($1N166): LED11_1",
+        "($1N166): LED12_3"
+      ],
+      "$1N199": [
+        "($1N199): LED12_1",
+        "($1N199): LED13_3"
+      ],
+      "$1N173": [
+        "($1N173): LED13_1",
+        "($1N173): LED14_3"
+      ],
+      "$1N172": [
+        "($1N172): LED14_1",
+        "($1N172): LED15_3"
+      ],
+      "$1N171": [
+        "($1N171): LED15_1",
+        "($1N171): LED16_3"
+      ],
+      "$1N198": [
+        "($1N198): LED16_1",
+        "($1N198): LED17_3"
+      ],
+      "$1N178": [
+        "($1N178): LED18_3",
+        "($1N178): LED17_1"
+      ],
+      "$1N177": [
+        "($1N177): LED19_3",
+        "($1N177): LED18_1"
+      ],
+      "$1N176": [
+        "($1N176): LED20_3",
+        "($1N176): LED19_1"
+      ],
+      "$1N197": [
+        "($1N197): LED21_3",
+        "($1N197): LED20_1"
+      ],
+      "$1N183": [
+        "($1N183): LED22_3",
+        "($1N183): LED21_1"
+      ],
+      "$1N182": [
+        "($1N182): LED23_3",
+        "($1N182): LED22_1"
+      ],
+      "$1N181": [
+        "($1N181): LED24_3",
+        "($1N181): LED23_1"
+      ],
+      "$1N196": [
+        "($1N196): LED25_3",
+        "($1N196): LED24_1"
+      ],
+      "$1N188": [
+        "($1N188): LED26_3",
+        "($1N188): LED25_1"
+      ],
+      "MCU_LED": [
+        "(MCU_LED): U1_2",
+        "(MCU_LED): R2_2",
+        "(MCU_LED): U3_36"
+      ],
+      "$1N153": [
+        "($1N153): SW1_2",
+        "($1N153): D1_2"
+      ],
+      "$1N21": [
+        "($1N21): SW2_2",
+        "($1N21): D2_2"
+      ],
+      "MATRIX_COL2": [
+        "(MATRIX_COL2): R54_2",
+        "(MATRIX_COL2): U3_51",
+        "(MATRIX_COL2): SW33_4",
+        "(MATRIX_COL2): SW2_4",
+        "(MATRIX_COL2): SW20_4",
+        "(MATRIX_COL2): SW11_4",
+        "(MATRIX_COL2): ENC03_D"
+      ],
+      "$1N24": [
+        "($1N24): D3_2",
+        "($1N24): SW3_2"
+      ],
+      "MATRIX_COL3": [
+        "(MATRIX_COL3): R55_2",
+        "(MATRIX_COL3): U3_52",
+        "(MATRIX_COL3): SW34_4",
+        "(MATRIX_COL3): SW21_4",
+        "(MATRIX_COL3): SW12_4",
+        "(MATRIX_COL3): SW3_4",
+        "(MATRIX_COL3): ENC04_D"
+      ],
+      "$1N27": [
+        "($1N27): SW4_2",
+        "($1N27): D4_2"
+      ],
+      "MATRIX_COL4": [
+        "(MATRIX_COL4): R56_2",
+        "(MATRIX_COL4): U3_53",
+        "(MATRIX_COL4): SW35_4",
+        "(MATRIX_COL4): ENC05_D",
+        "(MATRIX_COL4): SW22_4",
+        "(MATRIX_COL4): SW13_4",
+        "(MATRIX_COL4): SW4_4"
+      ],
+      "$1N30": [
+        "($1N30): D5_2",
+        "($1N30): SW5_2"
+      ],
+      "MATRIX_COL5": [
+        "(MATRIX_COL5): R57_2",
+        "(MATRIX_COL5): SW36_4",
+        "(MATRIX_COL5): U3_54",
+        "(MATRIX_COL5): SW23_4",
+        "(MATRIX_COL5): ENC06_D",
+        "(MATRIX_COL5): SW14_4",
+        "(MATRIX_COL5): SW5_4"
+      ],
+      "$1N33": [
+        "($1N33): SW6_2",
+        "($1N33): D6_2"
+      ],
+      "MATRIX_COL6": [
+        "(MATRIX_COL6): R58_2",
+        "(MATRIX_COL6): U3_55",
+        "(MATRIX_COL6): SW43_1",
+        "(MATRIX_COL6): SW24_4",
+        "(MATRIX_COL6): SW15_4",
+        "(MATRIX_COL6): ENC07_D",
+        "(MATRIX_COL6): SW6_4"
+      ],
+      "$1N36": [
+        "($1N36): SW7_2",
+        "($1N36): D7_2"
+      ],
+      "MATRIX_COL7": [
+        "(MATRIX_COL7): R59_2",
+        "(MATRIX_COL7): U3_56",
+        "(MATRIX_COL7): SW42_1",
+        "(MATRIX_COL7): SW25_4",
+        "(MATRIX_COL7): SW16_4",
+        "(MATRIX_COL7): ENC08_D",
+        "(MATRIX_COL7): SW7_4"
+      ],
+      "$1N39": [
+        "($1N39): D8_2",
+        "($1N39): SW8_2"
+      ],
+      "$1N42": [
+        "($1N42): SW9_2",
+        "($1N42): D9_2"
+      ],
+      "MATRIX_COL9": [
+        "(MATRIX_COL9): U3_41",
+        "(MATRIX_COL9): R61_2",
+        "(MATRIX_COL9): ENC01_D",
+        "(MATRIX_COL9): SW9_4",
+        "(MATRIX_COL9): SW27_4",
+        "(MATRIX_COL9): SW18_4"
+      ],
+      "$1N45": [
+        "($1N45): D10_2",
+        "($1N45): SW10_2"
+      ],
+      "$1N48": [
+        "($1N48): SW11_2",
+        "($1N48): D11_2"
+      ],
+      "$1N51": [
+        "($1N51): SW12_2",
+        "($1N51): D12_2"
+      ],
+      "$1N54": [
+        "($1N54): D13_2",
+        "($1N54): SW13_2"
+      ],
+      "$1N57": [
+        "($1N57): SW14_2",
+        "($1N57): D14_2"
+      ],
+      "$1N60": [
+        "($1N60): D15_2",
+        "($1N60): SW15_2"
+      ],
+      "$1N63": [
+        "($1N63): D16_2",
+        "($1N63): SW16_2"
+      ],
+      "$1N66": [
+        "($1N66): SW17_2",
+        "($1N66): D17_2"
+      ],
+      "$1N69": [
+        "($1N69): SW18_2",
+        "($1N69): D18_2"
+      ],
+      "$1N72": [
+        "($1N72): D19_2",
+        "($1N72): SW19_2"
+      ],
+      "$1N75": [
+        "($1N75): SW20_2",
+        "($1N75): D20_2"
+      ],
+      "$1N78": [
+        "($1N78): SW21_2",
+        "($1N78): D21_2"
+      ],
+      "$1N81": [
+        "($1N81): SW22_2",
+        "($1N81): D22_2"
+      ],
+      "$1N84": [
+        "($1N84): SW23_2",
+        "($1N84): D23_2"
+      ],
+      "$1N87": [
+        "($1N87): D24_2",
+        "($1N87): SW24_2"
+      ],
+      "$1N90": [
+        "($1N90): SW25_2",
+        "($1N90): D25_2"
+      ],
+      "$1N93": [
+        "($1N93): D26_2",
+        "($1N93): SW26_2"
+      ],
+      "$1N96": [
+        "($1N96): SW27_2",
+        "($1N96): D27_2"
+      ],
+      "$1N111": [
+        "($1N111): D32_2",
+        "($1N111): SW32_2"
+      ],
+      "$1N114": [
+        "($1N114): SW33_2",
+        "($1N114): D33_2"
+      ],
+      "$1N117": [
+        "($1N117): D34_2",
+        "($1N117): SW34_2"
+      ],
+      "$1N120": [
+        "($1N120): D35_2",
+        "($1N120): SW35_2"
+      ],
+      "$1N123": [
+        "($1N123): SW36_2",
+        "($1N123): D36_2"
+      ],
+      "ENC2_B": [
+        "(ENC2_B): U3_23",
+        "(ENC2_B): R5_2",
+        "(ENC2_B): ENC02_B"
+      ],
+      "ENC2_A": [
+        "(ENC2_A): U3_22",
+        "(ENC2_A): R6_1",
+        "(ENC2_A): ENC02_A"
+      ],
+      "ENC3_B": [
+        "(ENC3_B): U3_37",
+        "(ENC3_B): R7_2",
+        "(ENC3_B): ENC03_B"
+      ],
+      "ENC3_A": [
+        "(ENC3_A): U3_24",
+        "(ENC3_A): R8_1",
+        "(ENC3_A): ENC03_A"
+      ],
+      "ENC4_B": [
+        "(ENC4_B): R9_2",
+        "(ENC4_B): U3_43",
+        "(ENC4_B): ENC04_B"
+      ],
+      "ENC4_A": [
+        "(ENC4_A): R10_1",
+        "(ENC4_A): U3_42",
+        "(ENC4_A): ENC04_A"
+      ],
+      "ENC5_B": [
+        "(ENC5_B): R11_2",
+        "(ENC5_B): U3_47",
+        "(ENC5_B): ENC05_B"
+      ],
+      "ENC5_A": [
+        "(ENC5_A): R12_1",
+        "(ENC5_A): U3_44",
+        "(ENC5_A): ENC05_A"
+      ],
+      "ENC6_B": [
+        "(ENC6_B): U3_28",
+        "(ENC6_B): R13_2",
+        "(ENC6_B): ENC06_B"
+      ],
+      "ENC6_A": [
+        "(ENC6_A): U3_27",
+        "(ENC6_A): R14_1",
+        "(ENC6_A): ENC06_A"
+      ],
+      "ENC7_B": [
+        "(ENC7_B): R15_2",
+        "(ENC7_B): U3_57",
+        "(ENC7_B): ENC07_B"
+      ],
+      "ENC7_A": [
+        "(ENC7_A): U3_29",
+        "(ENC7_A): R16_1",
+        "(ENC7_A): ENC07_A"
+      ],
+      "ENC8_B": [
+        "(ENC8_B): R17_2",
+        "(ENC8_B): U3_59",
+        "(ENC8_B): ENC08_B"
+      ],
+      "ENC8_A": [
+        "(ENC8_A): R18_1",
+        "(ENC8_A): U3_58",
+        "(ENC8_A): ENC08_A"
+      ],
+      "ENC1_SW_E": [
+        "(ENC1_SW_E): ENC01_E",
+        "(ENC1_SW_E): D37_2"
+      ],
+      "ENC2_SW_E": [
+        "(ENC2_SW_E): ENC02_E",
+        "(ENC2_SW_E): D38_2"
+      ],
+      "ENC3_SW_E": [
+        "(ENC3_SW_E): ENC03_E",
+        "(ENC3_SW_E): D39_2"
+      ],
+      "ENC4_SW_E": [
+        "(ENC4_SW_E): ENC04_E",
+        "(ENC4_SW_E): D40_2"
+      ],
+      "ENC5_SW_E": [
+        "(ENC5_SW_E): D28_2",
+        "(ENC5_SW_E): ENC05_E"
+      ],
+      "ENC6_SW_E": [
+        "(ENC6_SW_E): D29_2",
+        "(ENC6_SW_E): ENC06_E"
+      ],
+      "ENC7_SW_E": [
+        "(ENC7_SW_E): D30_2",
+        "(ENC7_SW_E): ENC07_E"
+      ],
+      "ENC8_SW_E": [
+        "(ENC8_SW_E): D31_2",
+        "(ENC8_SW_E): ENC08_E"
+      ],
+      "$1N144": [
+        "($1N144): SW42_3",
+        "($1N144): D43_2"
+      ],
+      "$1N141": [
+        "($1N141): SW43_3",
+        "($1N141): D42_2"
+      ],
+      "$1N147": [
+        "($1N147): SW44_3",
+        "($1N147): D44_2"
+      ],
+      "ENC9_SW_D": [
+        "(ENC9_SW_D): R24_1",
+        "(ENC9_SW_D): U3_48",
+        "(ENC9_SW_D): ENC09_D"
+      ],
+      "$1N241": [
+        "($1N241): R1_1",
+        "($1N241): U1_4"
+      ],
+      "POT_WIPER": [
+        "(POT_WIPER): R25_2",
+        "(POT_WIPER): R21_1"
+      ],
+      "EFUSE_FLT": [
+        "(EFUSE_FLT): R33_1",
+        "(EFUSE_FLT): U3_10",
+        "(EFUSE_FLT): e5"
+      ],
+      "CC_INT_N": [
+        "(CC_INT_N): U6_6",
+        "(CC_INT_N): R35_1",
+        "(CC_INT_N): U3_11"
+      ],
+      "NRST": [
+        "(NRST): R19_2",
+        "(NRST): NRST_1",
+        "(NRST): U3_12",
+        "(NRST): C32_1"
+      ],
+      "PANEL_MAIN_TX": [
+        "(PANEL_MAIN_TX): R20_2",
+        "(PANEL_MAIN_TX): U5_15",
+        "(PANEL_MAIN_TX): U3_19",
+        "(PANEL_MAIN_TX): RX_1"
+      ],
+      "PANEL_MAIN_RX": [
+        "(PANEL_MAIN_RX): U3_20",
+        "(PANEL_MAIN_RX): TX_1",
+        "(PANEL_MAIN_RX): U5_14"
+      ],
+      "MATRIX_ROW3": [
+        "(MATRIX_ROW3): D26_1",
+        "(MATRIX_ROW3): D27_1",
+        "(MATRIX_ROW3): D23_1",
+        "(MATRIX_ROW3): D24_1",
+        "(MATRIX_ROW3): D25_1",
+        "(MATRIX_ROW3): D19_1",
+        "(MATRIX_ROW3): D20_1",
+        "(MATRIX_ROW3): D22_1",
+        "(MATRIX_ROW3): D21_1",
+        "(MATRIX_ROW3): U3_25"
+      ],
+      "MATRIX_ROW4": [
+        "(MATRIX_ROW4): D35_1",
+        "(MATRIX_ROW4): D32_1",
+        "(MATRIX_ROW4): D42_1",
+        "(MATRIX_ROW4): D43_1",
+        "(MATRIX_ROW4): D44_1",
+        "(MATRIX_ROW4): D36_1",
+        "(MATRIX_ROW4): D34_1",
+        "(MATRIX_ROW4): U3_26",
+        "(MATRIX_ROW4): D33_1",
+        "(MATRIX_ROW4): D37_1"
+      ],
+      "CC_SCL": [
+        "(CC_SCL): U6_8",
+        "(CC_SCL): R37_1",
+        "(CC_SCL): U3_30"
+      ],
+      "CC_SDA": [
+        "(CC_SDA): U6_7",
+        "(CC_SDA): R36_1",
+        "(CC_SDA): U3_31"
+      ],
+      "G0_PB12_EFUSE_EN": [
+        "(G0_PB12_EFUSE_EN): R28_1",
+        "(G0_PB12_EFUSE_EN): U3_32"
+      ],
+      "POWER_RED": [
+        "(POWER_RED): U3_33",
+        "(POWER_RED): R42_1"
+      ],
+      "MATRIX_ROW5": [
+        "(MATRIX_ROW5): D40_1",
+        "(MATRIX_ROW5): D31_1",
+        "(MATRIX_ROW5): D38_1",
+        "(MATRIX_ROW5): D29_1",
+        "(MATRIX_ROW5): D39_1",
+        "(MATRIX_ROW5): D30_1",
+        "(MATRIX_ROW5): D28_1",
+        "(MATRIX_ROW5): U3_49"
+      ],
+      "USB_CC1": [
+        "(USB_CC1): D47_1",
+        "(USB_CC1): J1_A5",
+        "(USB_CC1): U6_1"
+      ],
+      "USB_CC2": [
+        "(USB_CC2): D48_1",
+        "(USB_CC2): J1_B5",
+        "(USB_CC2): U6_2"
+      ],
+      "POWER_RED_A": [
+        "(POWER_RED_A): R42_2",
+        "(POWER_RED_A): D50_1"
+      ],
+      "USB_SHIELD": [
+        "(USB_SHIELD): R27_1",
+        "(USB_SHIELD): R26_1",
+        "(USB_SHIELD): J1_1",
+        "(USB_SHIELD): C53_1",
+        "(USB_SHIELD): J1_4",
+        "(USB_SHIELD): J1_3",
+        "(USB_SHIELD): J1_2"
+      ],
+      "EFUSE_EN": [
+        "(EFUSE_EN): e4",
+        "(EFUSE_EN): R28_2",
+        "(EFUSE_EN): EFUSE_EN_1",
+        "(EFUSE_EN): R29_1"
+      ],
+      "CC_VBUS_DET": [
+        "(CC_VBUS_DET): U6_4",
+        "(CC_VBUS_DET): R34_2"
+      ],
+      "3V3_SEED": [
+        "(3V3_SEED): 3V3_S_1",
+        "(3V3_SEED): U5_38",
+        "(3V3_SEED): R20_1",
+        "(3V3_SEED): R48_2",
+        "(3V3_SEED): R40_1"
+      ],
+      "AUDIO_IN": [
+        "(AUDIO_IN): R44_1",
+        "(AUDIO_IN): R43_2",
+        "(AUDIO_IN): C62_1",
+        "(AUDIO_IN): U5_16"
+      ],
+      "AUDIO_OUT_L": [
+        "(AUDIO_OUT_L): CN2_4",
+        "(AUDIO_OUT_L): D54_1",
+        "(AUDIO_OUT_L): U5_18",
+        "(AUDIO_OUT_L): C64_1"
+      ],
+      "AUDIO_OUT_R": [
+        "(AUDIO_OUT_R): CN2_2",
+        "(AUDIO_OUT_R): D55_1",
+        "(AUDIO_OUT_R): C65_1",
+        "(AUDIO_OUT_R): U5_19"
+      ],
+      "AUDIO_IN_TIP": [
+        "(AUDIO_IN_TIP): CN1_4",
+        "(AUDIO_IN_TIP): D51_1",
+        "(AUDIO_IN_TIP): R43_1"
+      ],
+      "MIDI_IN_CATHODE": [
+        "(MIDI_IN_CATHODE): U8_2",
+        "(MIDI_IN_CATHODE): D52_2",
+        "(MIDI_IN_CATHODE): CN4_4"
+      ],
+      "MIDI_IN_ANODE": [
+        "(MIDI_IN_ANODE): D52_1",
+        "(MIDI_IN_ANODE): U8_1",
+        "(MIDI_IN_ANODE): R47_2"
+      ],
+      "HEADPHONE_L": [
+        "(HEADPHONE_L): CN3_4",
+        "(HEADPHONE_L): D56_1",
+        "(HEADPHONE_L): U7_16"
+      ],
+      "HEADPHONE_R": [
+        "(HEADPHONE_R): CN3_2",
+        "(HEADPHONE_R): D57_1",
+        "(HEADPHONE_R): U7_5"
+      ],
+      "MIDI_TX_GATE": [
+        "(MIDI_TX_GATE): R51_2",
+        "(MIDI_TX_GATE): Q1_1",
+        "(MIDI_TX_GATE): R52_1"
+      ],
+      "MIDI_OUT_DRAIN": [
+        "(MIDI_OUT_DRAIN): R50_1",
+        "(MIDI_OUT_DRAIN): Q1_3"
+      ],
+      "HEADPHONE_EN": [
+        "(HEADPHONE_EN): R46_1",
+        "(HEADPHONE_EN): R45_2",
+        "(HEADPHONE_EN): U7_13"
+      ],
+      "HEADPHONE_SEED_EN": [
+        "(HEADPHONE_SEED_EN): R45_1",
+        "(HEADPHONE_SEED_EN): U5_8"
+      ],
+      "MIDI_IN_RING": [
+        "(MIDI_IN_RING): CN4_2",
+        "(MIDI_IN_RING): R47_1"
+      ],
+      "MIDI_RX": [
+        "(MIDI_RX): U8_4",
+        "(MIDI_RX): R48_1",
+        "(MIDI_RX): U5_31"
+      ],
+      "MIDI_OUT_RING": [
+        "(MIDI_OUT_RING): R49_2",
+        "(MIDI_OUT_RING): CN5_2"
+      ],
+      "MIDI_OUT_TIP": [
+        "(MIDI_OUT_TIP): R50_2",
+        "(MIDI_OUT_TIP): CN5_4"
+      ],
+      "MIDI_TX_SEED": [
+        "(MIDI_TX_SEED): U5_32",
+        "(MIDI_TX_SEED): R51_1"
+      ]
+    }
+  }
+}

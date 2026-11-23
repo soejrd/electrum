@@ -1,0 +1,296 @@
+CMD: python.exe -c "import importlib,importlib.util,json,os,runpy,sys;sys.dont_write_bytecode=True;script=sys.argv[1];sys.path[:0]=[os.path.dirname(script),*[\"C:\\Users\\Sjoerd\\AppData\\Roaming\\npm\\node_modules\\easyeda-copilot-mcp\\node_modules\\eda-copilot-router\\assets\\krt-patches\",\"C:\\Users\\Sjoerd\\AppData\\Local\\eda-copilot\\router\\runtimes\\krt\\0.22.0\\cpython-310-win32-x64\"]];importlib.import_module('copilot_router_krt_patch') if importlib.util.find_spec('copilot_router_krt_patch') else None;tool_args=json.load(open(sys.argv[2],encoding='utf-8'));isinstance(tool_args,list) or (_ for _ in ()).throw(RuntimeError('KRT args sidecar must contain a JSON array'));sys.argv=[script,*[str(value) for value in tool_args]];runpy.run_path(script,run_name='__main__')" C:\Users\Sjoerd\AppData\Local\eda-copilot\router\backends\krt\0.22.0\plugins\py_router\route.py A:\dev\md\md-controller\docs\hardware\tasks\pcb\evidence\05_rework_completion\native-auto-full\remaining\main\ordinary-01\krt-remaining-args.json
+ENV KNOBS: KICAD_BARE_PAD_ESCAPE=0 KICAD_DYNAMIC_ITERATIONS=0 KICAD_DYNAMIC_ITERATIONS_CLAMP=200000 KICAD_FINALIZE_RIP=1 KICAD_IMPEDANCE_NECKDOWN=1 KICAD_NET_RESCUE=0 KICAD_PLANE_FINALIZE=0 KICAD_RESCUE_CAP_MOVE=0 KICAD_RIP_PREEXISTING=1 KICAD_TERMINAL_ESCALATION=0
+--track-width not given; using the board Default net-class 0.254mm.
+--clearance not given; honoring net classes with base = the board Default net-class clearance 0.152mm.
+  WARNING: --clearance 0.152 is below the floor 0.17 (the selected --fab-tier, or the board's own minimum under --escalation board); pinning up to 0.17. Pass --fab-overrides to declare a smaller fab capability, or raise the value to silence this.
+Loading A:\dev\md\md-controller\docs\hardware\tasks\pcb\evidence\05_rework_completion\native-auto-full\remaining\routing-board.kicad_pcb to expand net patterns...
+Routing 1 nets: ['3V3_SEED']
+Netclass clearances for 164 net(s), honored in full (--clearance omitted) (mm: [0.152, 0.17]); cross-class max(A,B) respected.
+Loading A:\dev\md\md-controller\docs\hardware\tasks\pcb\evidence\05_rework_completion\native-auto-full\remaining\routing-board.kicad_pcb...
+Auto-read netclass track widths for 1 non-Default net(s) (#435 single-ended companion).
+Using 2 routing layers: ['F.Cu', 'B.Cu']
+  Layer costs: F.Cu=1.0x, B.Cu=3.0x
+No BGA components detected - no exclusion zones needed
+
+Analyzing layer swaps for 1 multi-point net(s) spanning layers...
+
+Using MPS ordering strategy...
+MPS: Using segment intersection method (no nets on BGA chips)
+MPS: 1 nets with 0 crossing conflicts detected
+MPS Round 1: 1 units: 3V3_SEED
+
+Routing 1 single-ended net(s)...
+============================================================
+Building base obstacle map...
+  29 PROTECTED net(s) excluded from pre-existing rip candidacy (locked: $1N239, $1N157, $1N201, $1N162...) -- name a net exactly (no glob) to override
+115 unprotected pre-existing net(s) registered as main-pass rip candidates (<=30 seg/<=6 via, custody-backed; KICAD_RIP_PREEXISTING=0 disables)
+Base obstacle map built in 0.61s
+Found 163 unrouted nets in PCB for stub proximity
+Pre-computing net obstacle cache...
+Net obstacle cache built in 0.37s (163 nets)
+History congestion (#590) armed: +0.1mm-equiv per contest, cap 0.5, escalate 0.0, rip weight 1.0 (radius +0.25mm), frontier weight 0.25
+
+[1/1] Routing 3V3_SEED (id=138)
+  Detected multi-point net with 3 pads (Phase 1: main route only)
+  Existing copper joins 3 terminals into 2 group(s)
+  Multi-point net Phase 1: routing longest MST edge (pads 1 and 2, length=53.49mm)
+  Wide route blocked - retrying at default track width (neck-down)
+  Phase 1 edge (pads 1,2) failed after 820000 iterations
+  Phase 1 exhausted from the pads; deferring 1 edge(s) to Phase 3's island-copper sources (base component: 2 terminal(s))
+  SUCCESS: 0 segments, 0 vias, 820000 iterations, length=114.41mm (stubs=114.41mm) (0.55s)
+
+Sync pcb_data: 1928 -> 1928 (kept stubs) -> 1928 (after adding 0)
+
+============================================================
+Multi-point Phase 3: Routing 1 tap connections
+============================================================
+
+3V3_SEED (net 138):
+  Seeding tap sources from the base island's existing copper (1088 cell(s) across 1 island(s))
+  Multi-point net Phase 3: routing 1 remaining MST edges (longest first)
+    [1/1] Routing MST edge: pad 1 -> pad 2 (length=53.49mm) target=(122.67, -51.18)
+      Wide route blocked - retrying at default track width (neck-down)
+      Wide route blocked - retrying at default track width (neck-down)
+      Probe: forward=5000, backward=5000 iters, trying forward with full iterations...  [x4]
+      No route found after 200000 iterations (forward), trying backward...  [x2]
+      No route found after 5000 iterations (forward), trying backward...  [x2]
+      Failed to route MST edge after 820000 iterations (0.60s)
+    Fallback: attempting orphaned pad 2 directly from connected copper
+    [2/1] (1 failed) Routing MST edge: pad 1 -> pad 2 (length=53.49mm) target=(122.67, -51.18)
+      Wide route blocked - retrying at default track width (neck-down)
+      Wide route blocked - retrying at default track width (neck-down)
+      Probe: forward=5000, backward=5000 iters, trying forward with full iterations...  [x4]
+      No route found after 200000 iterations (forward), trying backward...  [x2]
+      No route found after 5000 iterations (forward), trying backward...  [x2]
+      Failed to route MST edge after 820000 iterations (0.48s)
+  Warning: 1 pad(s) not connected (1 MST edge(s) failed)
+  Phase 3 routing complete: 0 edges, 0 total segments, 0 total vias
+    Ripping OLED_SDA (net 103) to retry tap route...
+      PRE-EXISTING rip: 'OLED_SDA' (earlier-step copper) removed -- queued for reroute this run; original restored if the reroute fails
+  Seeding tap sources from the base island's existing copper (1088 cell(s) across 1 island(s))
+  Multi-point net Phase 3: routing 1 remaining MST edges (longest first)
+    [1/1] (1 failed) Routing MST edge: pad 1 -> pad 2 (length=53.49mm) target=(122.67, -51.18)
+      Wide route blocked - retrying at default track width (neck-down)
+      Wide route blocked - retrying at default track width (neck-down)
+      Probe: forward=5000, backward=5000 iters, trying forward with full iterations...  [x4]
+      No route found after 200000 iterations (forward), trying backward...  [x2]
+      No route found after 5000 iterations (forward), trying backward...  [x2]
+      Failed to route MST edge after 820000 iterations (0.52s)
+    Fallback: attempting orphaned pad 2 directly from connected copper
+    [2/1] (2 failed) Routing MST edge: pad 0 -> pad 2 (length=99.82mm) target=(122.67, -51.18)
+      Wide route blocked - retrying at default track width (neck-down)
+      Wide route blocked - retrying at default track width (neck-down)
+      Probe: forward=5000, backward=5000 iters, trying forward with full iterations...  [x4]
+      No route found after 200000 iterations (forward), trying backward...  [x2]
+      No route found after 5000 iterations (forward), trying backward...  [x2]
+      Failed to route MST edge after 820000 iterations (0.48s)
+  Warning: 1 pad(s) not connected (2 MST edge(s) failed)
+  Phase 3 routing complete: 0 edges, 0 total segments, 0 total vias
+    3V3_SEED: Retry FAILED (N=1): still 2 failed edges
+      Retry had 40000 blocked cells
+    Re-analyzing 40000 blocked cells from N=1 retry:
+      Frontier blocked by 9 nets (308 cells, 308 unique)
+      Coverage: 308/20000 frontier cells attributed to routed nets; 19692 static/unrippable
+      Top blockers:
+        1. MATRIX_ROW2: 92 (29.9%), 92 uniq (100%)
+        2. ENC1_B: 79 (25.6%), 79 uniq (100%)
+        3. OLED_SCL: 42 (13.6%), 42 uniq (100%)
+        4. ENC7_A: 28 (9.1%), 28 uniq (100%)
+        5. MIDI_OUT_RING: 22 (7.1%), 22 uniq (100%)
+        6. MIDI_OUT_TIP: 15 (4.9%), 15 uniq (100%)
+        7. ENC1_A: 12 (3.9%), 12 uniq (100%)
+        8. MIDI_TX_GATE: 11 (3.6%), 11 uniq (100%)
+        9. MIDI_OUT_DRAIN: 7 (2.3%), 7 uniq (100%)
+    Extending to N=2: ripping OLED_SCL (net 102)...
+      PRE-EXISTING rip: 'OLED_SCL' (earlier-step copper) removed -- queued for reroute this run; original restored if the reroute fails
+  Seeding tap sources from the base island's existing copper (1088 cell(s) across 1 island(s))
+  Multi-point net Phase 3: routing 1 remaining MST edges (longest first)
+    [1/1] (1 failed) Routing MST edge: pad 1 -> pad 2 (length=53.49mm) target=(122.67, -51.18)
+      Wide route blocked - retrying at default track width (neck-down)
+      Wide route blocked - retrying at default track width (neck-down)
+      Probe: forward=5000, backward=5000 iters, trying forward with full iterations...  [x4]
+      No route found after 200000 iterations (forward), trying backward...  [x2]
+      No route found after 5000 iterations (forward), trying backward...  [x2]
+      Failed to route MST edge after 820000 iterations (0.47s)
+    Fallback: attempting orphaned pad 2 directly from connected copper
+    [2/1] (2 failed) Routing MST edge: pad 0 -> pad 2 (length=99.82mm) target=(122.67, -51.18)
+      Wide route blocked - retrying at default track width (neck-down)
+      Wide route blocked - retrying at default track width (neck-down)
+      Probe: forward=5000, backward=5000 iters, trying forward with full iterations...  [x4]
+      No route found after 200000 iterations (forward), trying backward...  [x2]
+      No route found after 5000 iterations (forward), trying backward...  [x2]
+      Failed to route MST edge after 820000 iterations (0.46s)
+  Warning: 1 pad(s) not connected (2 MST edge(s) failed)
+  Phase 3 routing complete: 0 edges, 0 total segments, 0 total vias
+    3V3_SEED: Retry FAILED (N=2): still 2 failed edges
+      Retry had 40000 blocked cells
+    Re-analyzing 40000 blocked cells from N=2 retry:
+      Frontier blocked by 9 nets (274 cells, 274 unique)
+      Coverage: 274/20000 frontier cells attributed to routed nets; 19726 static/unrippable
+      Top blockers:
+        1. MATRIX_ROW2: 92 (33.6%), 92 uniq (100%)
+        2. ENC1_B: 79 (28.8%), 79 uniq (100%)
+        3. ENC7_A: 28 (10.2%), 28 uniq (100%)
+        4. MIDI_OUT_RING: 23 (8.4%), 23 uniq (100%)
+        5. MIDI_OUT_TIP: 15 (5.5%), 15 uniq (100%)
+        6. MIDI_TX_GATE: 14 (5.1%), 14 uniq (100%)
+        7. ENC1_A: 12 (4.4%), 12 uniq (100%)
+        8. MIDI_OUT_DRAIN: 10 (3.6%), 10 uniq (100%)
+        9. $1N123: 1 (0.4%), 1 uniq (100%)
+    Extending to N=3: ripping MIDI_OUT_RING (net 161)...
+      PRE-EXISTING rip: 'MIDI_OUT_RING' (earlier-step copper) removed -- queued for reroute this run; original restored if the reroute fails
+  Seeding tap sources from the base island's existing copper (1088 cell(s) across 1 island(s))
+  Multi-point net Phase 3: routing 1 remaining MST edges (longest first)
+    [1/1] (1 failed) Routing MST edge: pad 1 -> pad 2 (length=53.49mm) target=(122.67, -51.18)
+      Wide route blocked - retrying at default track width (neck-down)
+      Wide route blocked - retrying at default track width (neck-down)
+      Probe: forward=5000, backward=5000 iters, trying forward with full iterations...  [x4]
+      No route found after 200000 iterations (forward), trying backward...  [x2]
+      No route found after 5000 iterations (forward), trying backward...  [x2]
+      Failed to route MST edge after 820000 iterations (0.47s)
+    Fallback: attempting orphaned pad 2 directly from connected copper
+    [2/1] (2 failed) Routing MST edge: pad 0 -> pad 2 (length=99.82mm) target=(122.67, -51.18)
+      Wide route blocked - retrying at default track width (neck-down)
+      Wide route blocked - retrying at default track width (neck-down)
+      Probe: forward=5000, backward=5000 iters, trying forward with full iterations...  [x4]
+      No route found after 200000 iterations (forward), trying backward...  [x2]
+      No route found after 5000 iterations (forward), trying backward...  [x2]
+      Failed to route MST edge after 820000 iterations (0.49s)
+  Warning: 1 pad(s) not connected (2 MST edge(s) failed)
+  Phase 3 routing complete: 0 edges, 0 total segments, 0 total vias
+    3V3_SEED: Retry FAILED (N=3): still 2 failed edges
+      Retry had 40000 blocked cells
+    3V3_SEED: All rip-up attempts failed, restoring 3 net(s)...
+      restore skipped (net 103): saved copper would short other-net copper; left ripped (#134)
+    Hint: the blocking copper belongs to 6 pre-existing net(s) committed by an earlier run/step, which this run is not allowed to rip. Retry with --rip-existing-nets 'MATRIX_COL4' 'MATRIX_COL9' 'MATRIX_COL1' 'MATRIX_COL8' 'MATRIX_COL3' 'MATRIX_ROW4' to rip and re-route them in this run (issue #103) -- the decisive blocker may be any of them, so start with the full set (each ripped net is re-routed and the run reports honestly if one cannot be), then bisect if you want a minimal rip.
+Hint: the box also includes PROTECTED net(s) 'AUDIO_OUT_L' (locked), 'AUDIO_IN_TIP' (locked), 'GND' (locked), 'HEADPHONE_SEED_EN' (locked) within 3mm of the failing endpoint(s). The router will NEVER rip these (#521). If one is the decisive wall, the fixes are plan-level: reorder so this net routes BEFORE them, or override deliberately by naming the net EXACTLY (no glob) in --rip-existing-nets.
+  NOT CONNECTED (so far): 3V3_SEED - R40 pad 1 at (122.67, -51.18) - may still be recovered; final verdict in the end-of-run summary
+  Net total time: 5.29s, 2540000 iterations
+Issue #134 recovery: re-routing 1 net(s) left ripped to avoid a short: OLED_SDA
+
+[REROUTE 2/2] Re-routing ripped net OLED_SDA
+Probe: forward=5000, backward=5000 iters, trying forward with full iterations...
+Route found in 111641 iterations, path length: 996
+  REROUTE SUCCESS: 27 segments, 4 vias, length=113.26mm (stubs=0.00mm) (0.04s)
+
+Pre-existing rip outcome(s) (3 net(s)):
+  'OLED_SCL' (was blocking '3V3_SEED'): original copper restored
+  'OLED_SDA' (was blocking '3V3_SEED'): rerouted
+  'MIDI_OUT_RING' (was blocking '3V3_SEED'): original copper restored
+Closed 1 stub gap(s) to same-net copper
+Cycle prune: removed 2 redundant loop segment(s) across 1 net(s)
+Octolinear smoothing: collapsed 2 staircase span(s) on 1 net(s), -0.18 mm of copper (#536)
+Stripped 17 stale input segment(s) of ripped/re-routed nets not on the final board (#220)
+Stripping 2 stale input via(s) of ripped/re-routed nets not on the final board
+
+WARNING: 2 stacked-copper finding(s) on the write model (same-net duplicates KiCad will not flag):
+  GND F.Cu: 2 duplicate segments stacked on (109.751, -49.803)-(109.751, -49.799)
+  GND F.Cu: 2 duplicate segments stacked on (110.500, -46.500)-(110.501, -46.495)
+
+============================================================
+Routing complete
+============================================================
+  Single-ended:  0/1 routed
+  Multi-point:   4/5 pads connected (1 FAILED)
+  Total vias:    4
+  Total time:    0.55s
+  Iterations:    820,000
+  History congestion (#590): 3 contest + 3 rip + 3 blocked-frontier event(s) over 36800 cell(s), peak 0.38mm-equiv (inc 0.1mm, cap 0.5, escalate 0.0, rip weight 1.0, frontier weight 0.25), 0.00s of field upkeep
+
+Failed multi-point connections:
+  3V3_SEED: R40 pad ? at (122.67, -51.18) not connected
+JSON_SUMMARY: {"routed_single": [], "failed_single": [], "open_single": [], "failed_multipoint": [{"net_name": "3V3_SEED", "failed_pads": [{"component_ref": "R40", "pad_number": "?", "x": 122.6736, "y": -51.1811}]}], "multipoint_nets": 1, "multipoint_pads_connected": 4, "multipoint_pads_total": 5, "multipoint_edges_routed": 0, "multipoint_edges_failed": 1, "ripup_success_pairs": [], "rerouted_pairs": [], "single_ended_target_swaps": [], "layer_swaps": 0, "successful": 0, "failed": 1, "total_time": 0.55, "total_iterations": 820000, "total_vias": 4, "cleanup_disconnected": [], "min_clearance_used": 0.17, "design_rules": {"escalation_policy": "fab", "fab_tier": "auto", "board_floors": {"clearance": 0.152, "track_width": 0.127, "via_diameter": 0.508, "via_drill": 0.3048, "board_edge": 0.3}, "count": 0, "nets": [], "narrowed": [], "min_delivered": {}, "fab_tier_escalations": 0, "fab_tier_contexts": [], "unsupported_rules": []}, "preexisting_rips": {"OLED_SCL": "original copper restored [was blocking '3V3_SEED']", "OLED_SDA": "rerouted [was blocking '3V3_SEED']", "MIDI_OUT_RING": "original copper restored [was blocking '3V3_SEED']"}, "stacked_copper": [{"category": "stacked-copper", "net": "GND", "layer": "F.Cu", "x": 109.751, "y": -49.803, "detail": "2 duplicate segments stacked on (109.751, -49.803)-(109.751, -49.799)", "size": 0.003999999999997783}, {"category": "stacked-copper", "net": "GND", "layer": "F.Cu", "x": 110.5, "y": -46.5, "detail": "2 duplicate segments stacked on (110.500, -46.500)-(110.501, -46.495)", "size": 0.0050990195135962296}], "oracle_check": "disabled", "protected_skipped": {"pre-existing rip candidacy": {"$1N239": "locked", "$1N157": "locked", "$1N201": "locked", "$1N162": "locked", "$1N161": "locked", "$1N168": "locked", "$1N167": "locked", "$1N166": "locked", "$1N173": "locked", "$1N171": "locked", "$1N198": "locked", "$1N182": "locked", "$1N188": "locked", "ENC2_SW_E": "locked", "POT_WIPER": "locked", "USB_CC2": "locked", "USB_DN": "locked", "USB_SHIELD": "locked", "AUDIO_OUT_L": "locked", "HEADPHONE_INR": "locked", "AUDIO_OUT_R": "locked", "AUDIO_IN_TIP": "locked", "MIDI_IN_CATHODE": "locked", "MIDI_IN_ANODE": "locked", "HEADPHONE_L": "locked", "HEADPHONE_EN": "locked", "HEADPHONE_SEED_EN": "locked", "MIDI_RX": "locked", "MIDI_TX_SEED": "locked"}}, "blockers": [{"net": "3V3_SEED", "stage": "phase3", "blocked_by": [{"net": "MATRIX_ROW2", "blocked_count": 92, "unique_cells": 92, "track_cells": 92, "via_cells": 0, "near_target_cells": 0, "near_source_cells": 0}, {"net": "ENC1_B", "blocked_count": 79, "unique_cells": 79, "track_cells": 79, "via_cells": 0, "near_target_cells": 0, "near_source_cells": 0}, {"net": "ENC7_A", "blocked_count": 28, "unique_cells": 28, "track_cells": 28, "via_cells": 0, "near_target_cells": 0, "near_source_cells": 0}, {"net": "MIDI_OUT_RING", "blocked_count": 23, "unique_cells": 23, "track_cells": 23, "via_cells": 0, "near_target_cells": 0, "near_source_cells": 0}, {"net": "MIDI_OUT_TIP", "blocked_count": 15, "unique_cells": 15, "track_cells": 15, "via_cells": 0, "near_target_cells": 0, "near_source_cells": 0}, {"net": "MIDI_TX_GATE", "blocked_count": 14, "unique_cells": 14, "track_cells": 14, "via_cells": 0, "near_target_cells": 0, "near_source_cells": 0}, {"net": "ENC1_A", "blocked_count": 12, "unique_cells": 12, "track_cells": 12, "via_cells": 0, "near_target_cells": 0, "near_source_cells": 0}, {"net": "MIDI_OUT_DRAIN", "blocked_count": 10, "unique_cells": 10, "track_cells": 10, "via_cells": 0, "near_target_cells": 0, "near_source_cells": 0}, {"net": "$1N123", "blocked_count": 1, "unique_cells": 1, "track_cells": 1, "via_cells": 0, "near_target_cells": 0, "near_source_cells": 0}]}, {"net": "3V3_SEED", "stage": "preexisting", "blocked_by": [{"net": "MATRIX_COL4", "preexisting": true}, {"net": "MATRIX_COL9", "preexisting": true}, {"net": "MATRIX_COL1", "preexisting": true}, {"net": "MATRIX_COL8", "preexisting": true}, {"net": "MATRIX_COL3", "preexisting": true}, {"net": "MATRIX_ROW4", "preexisting": true}]}], "pad_pairs_connected": 6, "pad_pairs_total": 7, "pad_pairs_open": [{"net": "3V3_SEED", "pairs_connected": 3, "pairs_total": 4, "outcome": "open", "open_subtype": "partial"}], "scope": "run", "env_knobs": {"KICAD_BARE_PAD_ESCAPE": "0", "KICAD_DYNAMIC_ITERATIONS": "0", "KICAD_DYNAMIC_ITERATIONS_CLAMP": "200000", "KICAD_FINALIZE_RIP": "1", "KICAD_IMPEDANCE_NECKDOWN": "1", "KICAD_NET_RESCUE": "0", "KICAD_PLANE_FINALIZE": "0", "KICAD_RESCUE_CAP_MOVE": "0", "KICAD_RIP_PREEXISTING": "1", "KICAD_TERMINAL_ESCALATION": "0"}}
+
+Writing output to A:\dev\md\md-controller\docs\hardware\tasks\pcb\evidence\05_rework_completion\native-auto-full\remaining\05-main-01.kicad_pcb...
+Removed 17 dead-end input segment(s) from the output
+Removed 2 stale input via(s) from the output
+Successfully wrote A:\dev\md\md-controller\docs\hardware\tasks\pcb\evidence\05_rework_completion\native-auto-full\remaining\05-main-01.kicad_pcb
+  In-run DRC floors (#650): lowered 1 value(s) in 05-main-01.kicad_pro to the routed floors so the in-run audit grades what ships
+      rules.min_hole_clearance: None -> 0.17 mm
+
+Final reconciliation: retrying 1 incomplete/custody net(s) against the finished board: 3V3_SEED
+Loading A:\dev\md\md-controller\docs\hardware\tasks\pcb\evidence\05_rework_completion\native-auto-full\remaining\05-main-01.kicad_pcb...
+Auto-read netclass track widths for 1 non-Default net(s) (#435 single-ended companion).
+Using 2 routing layers: ['F.Cu', 'B.Cu']
+  Layer costs: F.Cu=1.0x, B.Cu=3.0x
+No BGA components detected - no exclusion zones needed
+
+Analyzing layer swaps for 1 multi-point net(s) spanning layers...
+
+Using MPS ordering strategy...
+MPS: Using segment intersection method (no nets on BGA chips)
+MPS: 1 nets with 0 crossing conflicts detected
+MPS Round 1: 1 units: 3V3_SEED
+
+Routing 1 single-ended net(s)...
+============================================================
+Building base obstacle map...
+Base obstacle map built in 0.14s
+Found 163 unrouted nets in PCB for stub proximity
+Pre-computing net obstacle cache...
+Net obstacle cache built in 0.10s (163 nets)
+History congestion (#590) armed: +0.1mm-equiv per contest, cap 0.5, escalate 0.0, rip weight 1.0 (radius +0.25mm), frontier weight 0.25
+
+[1/1] Routing 3V3_SEED (id=138)
+  Detected multi-point net with 3 pads (Phase 1: main route only)
+  Existing copper joins 3 terminals into 2 group(s)
+  Multi-point net Phase 1: routing longest MST edge (pads 1 and 2, length=53.49mm)
+  Wide route blocked - retrying at default track width (neck-down)
+  Phase 1 edge (pads 1,2) failed after 820000 iterations
+  Phase 1 exhausted from the pads; deferring 1 edge(s) to Phase 3's island-copper sources (base component: 2 terminal(s))
+  SUCCESS: 0 segments, 0 vias, 820000 iterations, length=114.77mm (stubs=114.77mm) (0.48s)
+
+Sync pcb_data: 1933 -> 1933 (kept stubs) -> 1933 (after adding 0)
+
+============================================================
+Multi-point Phase 3: Routing 1 tap connections
+============================================================
+
+3V3_SEED (net 138):
+  Seeding tap sources from the base island's existing copper (1091 cell(s) across 1 island(s))
+  Multi-point net Phase 3: routing 1 remaining MST edges (longest first)
+    [1/1] Routing MST edge: pad 1 -> pad 2 (length=53.49mm) target=(122.67, -51.18)
+      Wide route blocked - retrying at default track width (neck-down)
+      Wide route blocked - retrying at default track width (neck-down)
+      Probe: forward=5000, backward=5000 iters, trying forward with full iterations...  [x4]
+      No route found after 200000 iterations (forward), trying backward...  [x2]
+      No route found after 5000 iterations (forward), trying backward...  [x2]
+      Failed to route MST edge after 820000 iterations (0.49s)
+    Fallback: attempting orphaned pad 2 directly from connected copper
+    [2/1] (1 failed) Routing MST edge: pad 1 -> pad 2 (length=53.49mm) target=(122.67, -51.18)
+      Wide route blocked - retrying at default track width (neck-down)
+      Wide route blocked - retrying at default track width (neck-down)
+      Probe: forward=5000, backward=5000 iters, trying forward with full iterations...  [x4]
+      No route found after 200000 iterations (forward), trying backward...  [x2]
+      No route found after 5000 iterations (forward), trying backward...  [x2]
+      Failed to route MST edge after 820000 iterations (0.48s)
+  Warning: 1 pad(s) not connected (1 MST edge(s) failed)
+  Phase 3 routing complete: 0 edges, 0 total segments, 0 total vias
+  NOT CONNECTED (so far): 3V3_SEED - R40 pad 1 at (122.67, -51.18) - may still be recovered; final verdict in the end-of-run summary
+  Net total time: 1.02s, 2540000 iterations
+
+WARNING: 2 stacked-copper finding(s) on the write model (same-net duplicates KiCad will not flag):
+  GND F.Cu: 2 duplicate segments stacked on (109.751, -49.803)-(109.751, -49.799)
+  GND F.Cu: 2 duplicate segments stacked on (110.500, -46.500)-(110.501, -46.495)
+
+============================================================
+Routing complete
+============================================================
+  Single-ended:  0/1 routed
+  Multi-point:   4/5 pads connected (1 FAILED)
+  Total vias:    0
+  Total time:    0.48s
+  Iterations:    820,000
+  History congestion (#590): 0 contest + 0 rip + 1 blocked-frontier event(s) over 10000 cell(s), peak 0.03mm-equiv (inc 0.1mm, cap 0.5, escalate 0.0, rip weight 1.0, frontier weight 0.25), 0.00s of field upkeep
+
+Failed multi-point connections:
+  3V3_SEED: R40 pad ? at (122.67, -51.18) not connected
+JSON_SUMMARY: {"routed_single": [], "failed_single": [], "open_single": [], "failed_multipoint": [{"net_name": "3V3_SEED", "failed_pads": [{"component_ref": "R40", "pad_number": "?", "x": 122.6736, "y": -51.1811}]}], "multipoint_nets": 1, "multipoint_pads_connected": 4, "multipoint_pads_total": 5, "multipoint_edges_routed": 0, "multipoint_edges_failed": 1, "ripup_success_pairs": [], "rerouted_pairs": [], "single_ended_target_swaps": [], "layer_swaps": 0, "successful": 0, "failed": 1, "total_time": 0.48, "total_iterations": 820000, "total_vias": 0, "cleanup_disconnected": [], "min_clearance_used": 0.17, "design_rules": {"escalation_policy": "fab", "fab_tier": "auto", "board_floors": {"clearance": 0.152, "track_width": 0.127, "via_diameter": 0.508, "via_drill": 0.3048, "board_edge": 0.3}, "count": 0, "nets": [], "narrowed": [], "min_delivered": {}, "fab_tier_escalations": 0, "fab_tier_contexts": [], "unsupported_rules": []}, "stacked_copper": [{"category": "stacked-copper", "net": "GND", "layer": "F.Cu", "x": 109.751, "y": -49.803, "detail": "2 duplicate segments stacked on (109.751, -49.803)-(109.751, -49.799)", "size": 0.003999999999997783}, {"category": "stacked-copper", "net": "GND", "layer": "F.Cu", "x": 110.5, "y": -46.5, "detail": "2 duplicate segments stacked on (110.500, -46.500)-(110.501, -46.495)", "size": 0.0050990195135962296}], "oracle_check": "skipped", "protected_skipped": {"pre-existing rip candidacy": {"$1N239": "locked", "$1N157": "locked", "$1N201": "locked", "$1N162": "locked", "$1N161": "locked", "$1N168": "locked", "$1N167": "locked", "$1N166": "locked", "$1N173": "locked", "$1N171": "locked", "$1N198": "locked", "$1N182": "locked", "$1N188": "locked", "ENC2_SW_E": "locked", "POT_WIPER": "locked", "USB_CC2": "locked", "USB_DN": "locked", "USB_SHIELD": "locked", "AUDIO_OUT_L": "locked", "HEADPHONE_INR": "locked", "AUDIO_OUT_R": "locked", "AUDIO_IN_TIP": "locked", "MIDI_IN_CATHODE": "locked", "MIDI_IN_ANODE": "locked", "HEADPHONE_L": "locked", "HEADPHONE_EN": "locked", "HEADPHONE_SEED_EN": "locked", "MIDI_RX": "locked", "MIDI_TX_SEED": "locked"}}, "pad_pairs_connected": 3, "pad_pairs_total": 4, "pad_pairs_open": [{"net": "3V3_SEED", "pairs_connected": 3, "pairs_total": 4, "outcome": "open", "open_subtype": "partial"}], "scope": "reconciliation-subset", "board_scoped_keys": ["stacked_copper", "min_clearance_used"], "env_knobs": {"KICAD_BARE_PAD_ESCAPE": "0", "KICAD_DYNAMIC_ITERATIONS": "0", "KICAD_DYNAMIC_ITERATIONS_CLAMP": "200000", "KICAD_FINALIZE_RIP": "1", "KICAD_IMPEDANCE_NECKDOWN": "1", "KICAD_NET_RESCUE": "0", "KICAD_PLANE_FINALIZE": "0", "KICAD_RESCUE_CAP_MOVE": "0", "KICAD_RIP_PREEXISTING": "1", "KICAD_TERMINAL_ESCALATION": "0"}}
+
+Writing output to A:\dev\md\md-controller\docs\hardware\tasks\pcb\evidence\05_rework_completion\native-auto-full\remaining\05-main-01.kicad_pcb...
+Successfully wrote A:\dev\md\md-controller\docs\hardware\tasks\pcb\evidence\05_rework_completion\native-auto-full\remaining\05-main-01.kicad_pcb
+Note: the JSON_SUMMARY above covers only the reconciliation subset (it carries scope="reconciliation-subset"); the run's full tally is the earlier JSON_SUMMARY, the one with scope="run", plus these recoveries. Never scrape the LAST JSON_SUMMARY of a route log -- count them, or read the scope.
+  route summary written to A:\dev\md\md-controller\docs\hardware\tasks\pcb\evidence\05_rework_completion\native-auto-full\remaining\main\ordinary-01\krt-remaining-summary.json
+JSON_IMPROVEMENT_GATE: {"lost": [], "gained": [], "disconnected_pads_before": 211, "disconnected_pads_after": 211, "nets_compared": 163, "verdict": "accept"}
+JSON_SUMMARY_MIN: {"escalations": 0, "failed": 1, "failed_single": [], "main_loop_time_s": 1.03, "min_clearance_used": 0.17, "multipoint_deficit": 1, "open_single": [], "pad_pairs_open": {"count": 1, "nets": ["3V3_SEED"]}, "routed": 0, "scope": "merged", "terminal_restores_broken": [], "vias": 4}
+EXIT=0

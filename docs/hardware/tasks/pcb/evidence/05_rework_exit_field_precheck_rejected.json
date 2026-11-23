@@ -1,0 +1,6 @@
+{
+  "checkpoint": "7rjj6kph31ufns8w",
+  "status": "failed",
+  "batches": [],
+  "error": "SdkError: execute: Error: Escape identity changed ENC1_A"
+}

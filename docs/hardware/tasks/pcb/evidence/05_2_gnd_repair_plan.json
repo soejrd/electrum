@@ -1,0 +1,469 @@
+{
+  "opens_before": 21,
+  "vias": [
+    {
+      "x": 31.4091,
+      "y": 87.2147,
+      "d": 0.61,
+      "drill": 0.305,
+      "why": "(GND): U6_3 beside-pad"
+    },
+    {
+      "x": 32.5231,
+      "y": 88.9317,
+      "d": 0.61,
+      "drill": 0.305,
+      "why": "(GND): U6_5 beside-pad"
+    },
+    {
+      "x": 120.8217,
+      "y": 55.0012,
+      "d": 0.61,
+      "drill": 0.305,
+      "why": "(GND): C61_2 beside-pad"
+    },
+    {
+      "x": 32.4782,
+      "y": 88.2012,
+      "d": 0.61,
+      "drill": 0.305,
+      "why": "(GND): U6_10 beside-pad"
+    },
+    {
+      "x": 112.138,
+      "y": 64.9317,
+      "d": 0.5,
+      "drill": 0.3,
+      "why": "(GND): U4_1 beside-pad"
+    },
+    {
+      "x": 32.8209,
+      "y": 91.2012,
+      "d": 0.61,
+      "drill": 0.305,
+      "why": "(GND): C59_2 beside-pad"
+    },
+    {
+      "x": 24.129,
+      "y": 85.09,
+      "d": 0.61,
+      "drill": 0.305,
+      "why": "(GND): C56_2 beside-pad"
+    },
+    {
+      "x": 31.7699,
+      "y": 93.5234,
+      "d": 0.61,
+      "drill": 0.305,
+      "why": "(GND): D47_2 beside-pad"
+    },
+    {
+      "x": 110.5998,
+      "y": 45.9345,
+      "d": 0.61,
+      "drill": 0.305,
+      "why": "(GND): GND_1 beside-pad"
+    },
+    {
+      "x": 109.7922,
+      "y": 50.9835,
+      "d": 0.61,
+      "drill": 0.305,
+      "why": "(GND): U3_9 beside-pad"
+    },
+    {
+      "x": 19.2784,
+      "y": 84.0232,
+      "d": 0.5,
+      "drill": 0.3,
+      "why": "(GND): R29_2 beside-pad"
+    },
+    {
+      "x": 98.1213,
+      "y": 93.3501,
+      "d": 0.61,
+      "drill": 0.305,
+      "why": "(GND): LED26_2 beside-pad"
+    },
+    {
+      "x": 101.3222,
+      "y": 95.6996,
+      "d": 0.61,
+      "drill": 0.305,
+      "why": "(GND): C26_2 beside-pad"
+    }
+  ],
+  "tracks": [
+    {
+      "layer": 1,
+      "width": 0.2,
+      "a": [
+        31.899860000000004,
+        87.249
+      ],
+      "b": [
+        31.4091,
+        87.2147
+      ],
+      "why": "(GND): U6_3 beside-pad"
+    },
+    {
+      "layer": 1,
+      "width": 0.2,
+      "a": [
+        32.699960000000004,
+        87.249
+      ],
+      "b": [
+        32.5231,
+        88.9317
+      ],
+      "why": "(GND): U6_5 beside-pad"
+    },
+    {
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        119.19965999999998,
+        55.00116
+      ],
+      "b": [
+        120.8217,
+        55.0012
+      ],
+      "why": "(GND): C61_2 beside-pad"
+    },
+    {
+      "layer": 1,
+      "width": 0.2,
+      "a": [
+        32.699960000000004,
+        88.75013999999999
+      ],
+      "b": [
+        32.4782,
+        88.2012
+      ],
+      "why": "(GND): U6_10 beside-pad"
+    },
+    {
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        111.30025999999998,
+        65.04939999999999
+      ],
+      "b": [
+        112.138,
+        64.9317
+      ],
+      "why": "(GND): U4_1 beside-pad"
+    },
+    {
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        31.99892,
+        91.20124
+      ],
+      "b": [
+        32.8209,
+        91.2012
+      ],
+      "why": "(GND): C59_2 beside-pad"
+    },
+    {
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        23.30704,
+        85.09
+      ],
+      "b": [
+        24.129,
+        85.09
+      ],
+      "why": "(GND): C56_2 beside-pad"
+    },
+    {
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        31.501079999999998,
+        94.35083999999999
+      ],
+      "b": [
+        31.7699,
+        93.5234
+      ],
+      "why": "(GND): D47_2 beside-pad"
+    },
+    {
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        110.50015999999998,
+        46.49978
+      ],
+      "b": [
+        110.5998,
+        45.9345
+      ],
+      "why": "(GND): GND_1 beside-pad"
+    },
+    {
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        109.75085999999999,
+        49.79924
+      ],
+      "b": [
+        109.7922,
+        50.9835
+      ],
+      "why": "(GND): U3_9 beside-pad"
+    },
+    {
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        18.49882,
+        84.24672
+      ],
+      "b": [
+        19.2784,
+        84.0232
+      ],
+      "why": "(GND): R29_2 beside-pad"
+    },
+    {
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        97.33533999999999,
+        93.35007999999999
+      ],
+      "b": [
+        98.1213,
+        93.3501
+      ],
+      "why": "(GND): LED26_2 beside-pad"
+    },
+    {
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        100.50017999999999,
+        95.69958
+      ],
+      "b": [
+        101.3222,
+        95.6996
+      ],
+      "why": "(GND): C26_2 beside-pad"
+    },
+    {
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        111.889499995,
+        69.700099995
+      ],
+      "b": [
+        111.389,
+        69.65
+      ],
+      "why": "(GND): e454 tie"
+    },
+    {
+      "layer": 1,
+      "width": 0.3,
+      "a": [
+        119.5036000068,
+        47.500499995
+      ],
+      "b": [
+        119.154,
+        47.45
+      ],
+      "why": "(GND): e456 tie"
+    }
+  ],
+  "by_method": {
+    "beside-pad": 13,
+    "maze-escape": 0,
+    "on-pad": 0,
+    "maze tie": 2
+  },
+  "failures": [
+    {
+      "obj": "(GND): C60_2",
+      "reason": "no beside-pad site, no maze escape, pad blocked"
+    },
+    {
+      "obj": "(GND): C57_2",
+      "reason": "no beside-pad site, no maze escape, pad blocked"
+    },
+    {
+      "obj": "(GND): U6_11",
+      "reason": "no beside-pad site, no maze escape, pad blocked"
+    },
+    {
+      "obj": "(GND): U2_8",
+      "reason": "no beside-pad site, no maze escape, pad blocked"
+    },
+    {
+      "obj": "(GND): e35",
+      "reason": "no beside-pad site, no maze escape, pad blocked"
+    },
+    {
+      "obj": "(GND): C50_2",
+      "reason": "no beside-pad site, no maze escape, pad blocked"
+    }
+  ],
+  "violations": 0,
+  "notes": [
+    {
+      "obj": "(GND): U6_3",
+      "method": "beside-pad",
+      "via": [
+        31.409,
+        87.215
+      ],
+      "d": 0.61,
+      "track_width": 0.2
+    },
+    {
+      "obj": "(GND): U6_5",
+      "method": "beside-pad",
+      "via": [
+        32.523,
+        88.932
+      ],
+      "d": 0.61,
+      "track_width": 0.2
+    },
+    {
+      "obj": "(GND): C61_2",
+      "method": "beside-pad",
+      "via": [
+        120.822,
+        55.001
+      ],
+      "d": 0.61,
+      "track_width": 0.3
+    },
+    {
+      "obj": "(GND): U6_10",
+      "method": "beside-pad",
+      "via": [
+        32.478,
+        88.201
+      ],
+      "d": 0.61,
+      "track_width": 0.2
+    },
+    {
+      "obj": "(GND): U4_1",
+      "method": "beside-pad",
+      "via": [
+        112.138,
+        64.932
+      ],
+      "d": 0.5,
+      "track_width": 0.3
+    },
+    {
+      "obj": "(GND): C59_2",
+      "method": "beside-pad",
+      "via": [
+        32.821,
+        91.201
+      ],
+      "d": 0.61,
+      "track_width": 0.3
+    },
+    {
+      "obj": "(GND): C56_2",
+      "method": "beside-pad",
+      "via": [
+        24.129,
+        85.09
+      ],
+      "d": 0.61,
+      "track_width": 0.3
+    },
+    {
+      "obj": "(GND): D47_2",
+      "method": "beside-pad",
+      "via": [
+        31.77,
+        93.523
+      ],
+      "d": 0.61,
+      "track_width": 0.3
+    },
+    {
+      "obj": "(GND): GND_1",
+      "method": "beside-pad",
+      "via": [
+        110.6,
+        45.934
+      ],
+      "d": 0.61,
+      "track_width": 0.3
+    },
+    {
+      "obj": "(GND): U3_9",
+      "method": "beside-pad",
+      "via": [
+        109.792,
+        50.983
+      ],
+      "d": 0.61,
+      "track_width": 0.3
+    },
+    {
+      "obj": "(GND): R29_2",
+      "method": "beside-pad",
+      "via": [
+        19.278,
+        84.023
+      ],
+      "d": 0.5,
+      "track_width": 0.3
+    },
+    {
+      "obj": "(GND): LED26_2",
+      "method": "beside-pad",
+      "via": [
+        98.121,
+        93.35
+      ],
+      "d": 0.61,
+      "track_width": 0.3
+    },
+    {
+      "obj": "(GND): C26_2",
+      "method": "beside-pad",
+      "via": [
+        101.322,
+        95.7
+      ],
+      "d": 0.61,
+      "track_width": 0.3
+    },
+    {
+      "obj": "(GND): e454",
+      "method": "maze tie",
+      "segments": 1
+    },
+    {
+      "obj": "(GND): e456",
+      "method": "maze tie",
+      "segments": 1
+    }
+  ],
+  "violation_detail": []
+}

@@ -19,7 +19,7 @@ Audited the [current schematic BOM](tasks/schematic/evidence/04_MD-01_bom.csv), 
 
 [Every exported group, designator and classification](jlc-assembly.md) · [Applied Basic substitutions](jlc-assembly.md#applied-basic-substitutions) · [Applied first-part selections](jlc-assembly.md#applied-first-part-selections). Every JLCPCB-populated row now has a selected part; the only part-less row is the owner-installed Seed module (U5). Classification is not approval of a substitution, and the audit does not certify current assembly stock/service eligibility.
 
-**Owner-installed (52):** CN1–CN5 (3.5 mm jacks), OLED1, ENC01–09, R25 (master pot), all 35 push buttons and U5 (Seed). Keep their symbols/footprints in the project and this complete hardware list; exclude them from JLCPCB assembly BOM/placement. [Assembly policy](sourcing/assembly-policy.json).
+**Historical owner-installed (52), superseded by factory jack assembly below:** CN1–CN5 (3.5 mm jacks), OLED1, ENC01–09, R25 (master pot), all 35 push buttons and U5 (Seed). Keep their symbols/footprints in the project and this complete hardware list; exclude them from JLCPCB assembly BOM/placement. [Assembly policy](sourcing/assembly-policy.json).
 
 [Requirement/substitution review](jlc-assembly.md#requirement--substitution-review) records the reasoning behind each choice. **33 instances across 11 Extended part types are now sourced as Basic**, and **77 instances are first selections** for rows that previously had no catalogue part, so every JLCPCB-populated row is now assigned. Six of those first selections had to stay Extended — the Basic catalogue contains **no 0.1% resistor of any value**, and no 1.4 kΩ or 900 kΩ 0603 part — which adds **$18.42** of one-off feeder fees on Economic PCBA. A 1 MΩ Basic part was considered for the TUSB320 VBUS_DET resistor and rejected: TI requires 900 kΩ on that pin. The **only remaining open sourcing item** is that the four 0.1% values and both odd-value 1% parts are Extended, so reconfirm their stock in the assembly quote.
 
@@ -49,6 +49,8 @@ Manual placement: [which part goes next to which IC/pin](pcb-placement.md). This
 | 1 | SSD1309 OLED module | 2.42 inch, 128×64, four-pin I²C, 3.3 V supply |
 
 ## Power support
+
+19 November 2026: **SW29 omitted**, with VBUS_PORT directly connected to PWR_IN. No replacement component or extra standby-control parts are required. Owner reports schematic/PCB edits complete; final assembly contents and final-file consistency are owner-confirmed complete the same day. Saved dated exports and counts remain historical evidence; see the [release result](tasks/pcb/06-check-release.md#result).
 
 Wiring: [Power connections](power-connections.md).
 
@@ -87,10 +89,10 @@ Wiring: [Controller](controller.md), [controls](controls.md), [matrix map](matri
 | 1 | 100 nF | G0 reset capacitor |
 | 1 | 10 kΩ | G0 reset pull-up |
 | 1 | 4.7 kΩ | Panel UART TX pull-up to 3V3_SEED |
-| 43 | 1N4148W | SOD-123; C81598; matrix diodes |
+| 44 | 1N4148W | SOD-123; C81598; matrix diodes |
 | 9 | 10 kΩ | Matrix column pull-ups |
 | 19 | 10 kΩ | 18 encoder A/B pull-ups + encoder-9 push pull-up |
-| 35 | Momentary tactile switch | Generic mechanical part; existing cap/panel geometry |
+| 36 | Momentary tactile switch | Generic mechanical part; existing cap/panel geometry |
 | 9 | PEC16-4020F-S0024 encoder | Existing Bourns selection; includes push switch; match exact drawing |
 | 1 | B10K linear pot | **9 mm, single-gang**; shaft/knob per fixed panel |
 | 1 | 1 kΩ | Pot wiper-to-ADC series |
@@ -108,6 +110,17 @@ Wiring: [LEDs](leds.md), [display](display.md).
 | 1 | 330 Ω | First LED data series |
 | 1 | 100 kΩ | Buffer input pull-down |
 | 2 footprints, DNP initially | 2.2 kΩ | OLED I²C pull-ups; populate only if module pull-ups are insufficient |
+
+### Internal PCB status additions — 14 November 2026
+
+Additional to the existing red indicator and RGB chain; [exact wiring and pin assignments](leds.md#internal-pcb-status-indicators--14-november-2026). Included in this circuit reference BOM, **not yet in CAD exports or the historical assembly-audit totals above**. Exact LED MPN/C-code, CAD designators and selected A/K footprint mapping remain for schematic entry/sourcing.
+
+| Qty | Part / value | Rating / role |
+| ---: | --- | --- |
+| 2 | Low-current yellow-green LED, 0603 | Nominal Vf 2.1 V; visible near 1 mA; 3V3 PANEL and 5V MAIN |
+| 2 | Low-current amber LED, 0603 | Nominal Vf 2.0 V; visible near 1 mA; PANEL RUN and SEED LINK |
+| 3 | 1.5 kΩ | 0603, 1%, ≥0.1 W; 3V3 PANEL and two GPIO LED branches |
+| 1 | 3.3 kΩ | 0603, 1%, ≥0.1 W; 5V MAIN LED branch |
 
 Package check, 5 November 2026: PCB1_1 uses an **8 mm through-hole, 3.50 mm-pitch footprint for C73**, while its selected catalogue device's default footprint is 6.3 mm SMD. The owner confirmed C73 is suitable for the current layout, closing the placement fit check. Retain the actual through-hole CAD geometry; the final supplier/assembly BOM must identify the owner-confirmed fitted part rather than infer its package from the catalogue default.
 
@@ -136,7 +149,7 @@ Wiring: [I/O](io.md).
 | 1 | 1 nF, ≥1 kV | USB shield coupling; 1206 X7R; C9196 (2 kV) |
 | 1 | 1 MΩ | USB shield bleed |
 | 1 footprint, DNP | 0 Ω | Optional shield bond |
-| 1 | 1N4148W | SOD-123; C81598; MIDI IN reverse protection; additional to 43 matrix diodes |
+| 1 | 1N4148W | SOD-123; C81598; MIDI IN reverse protection; additional to 44 matrix diodes |
 | 1 | 220 Ω | ≥0.25 W, 1206; MIDI IN loop |
 | 1 | 100 nF | MIDI optocoupler bypass |
 | 1 | 1 kΩ | MIDI receiver pull-up to 3V3_SEED |
@@ -153,9 +166,8 @@ Wiring: [I/O](io.md).
 | 1 | Internal micro-USB male pigtail | Short, shielded, strain-relieved; power conductors rated for Seed branch ≥500 mA; D+/D− preserved as USB pair |
 | 1 set | Pigtail PCB termination | Solder pads + strain relief; no additional breakout module |
 | 2 | 1×20 female socket strip | 2.54 mm pitch; Seed landing pattern/row spacing, correct insertion height |
-| 5 | 3.5 mm stereo jack, XKB **PJ-320A** (C2884926), right-angle through-hole | CN1 mono line input, CN2 stereo line output, CN3 headphones, CN4 MIDI IN, CN5 MIDI OUT. Pads: 4=tip, 2=ring, 5=sleeve, 3=switch left No-Connect. CN4 sleeve stays isolated from board ground; owner-installed, see [assembly](jlc-assembly.md) |
-| 1 | Rear SPST power switch | On-carrier slide switch **SW29** (SK12D07VG5, footprint SW-TH_SK12D07VG5-1); ≥3 A DC at ≥5 V; pole to PWR_IN, one throw to VBUS_PORT, other contacts open; cuts VBUS, not ground |
-| 1 set | PCB probe points (test pads) | 19 x Test-Point-0.5mm: VBUS_PORT, EFUSE_EN, 5V_MAIN, 3V3_PANEL, 3V3_SEED, GND x8, SWDIO, SWCLK_BOOT0, NRST, PANEL UART TX/RX, LED_END chain; not fitted parts |
+| 5 | 3.5 mm TRS jack, XKB **PJ-3200** (C2689690), right-angle through-hole | CN1 mono line input, CN2 stereo line output, CN3 headphones, CN4 MIDI IN, CN5 MIDI OUT. Pads: **4=tip, 2=ring, 3=sleeve**; no switch contact/pad 5. CN4.3 stays on MIDI_IN_SLEEVE_ISO, separate from board ground. Factory assembly retained. Selected 20 November 2026; owner schematic/PCB replacement and affected checks/exports pending. See [audio pin map](audio.md#jacks) and [assembly](jlc-assembly.md) |
+| 1 set | PCB probe points (test pads) | 19 pads at 1 mm (18 `Test-Point-0.5mm` fixtures + `5V_M` through-hole `TESTPOINT-TH_BD1.8-D0.5_PD-1`): VBUS_PORT, EFUSE_EN, 5V_MAIN, 3V3_PANEL, 3V3_SEED, GND x8, SWDIO, SWCLK_BOOT0, NRST, PANEL UART TX/RX, LED_END chain; plus 6 standalone GND copper pads; not fitted parts |
 | 1 | OLED four-pin connector | Actual module pin order/pitch; 3.3 V, GND, SCL, SDA |
 | 1 set | G0 SWD test pads | SWDIO, SWCLK, NRST, GND, 3V3_PANEL reference; no probe power feed. Realised as SWDIO/SWCLK/NRST/GND/3V3_PANEL probe points |
 | 1 set | Seed recovery access | Retain access to onboard BOOT/RESET/debug contacts and micro-USB; no extra recovery MCU |
@@ -169,3 +181,6 @@ G0 and Seed UART are direct PCB traces on the same carrier; no separate inter-MC
 ## Completion boundary
 
 All documented populated electrical parts are listed above. DNP means footprint only, not a fitted part. Selected IC identifiers are recorded; live assembly stock and exact generic footprints are checked against the captured BOM/actual parts before ordering. CAD reference designators, ERC and physical validation follow schematic capture.
+
+
+Assembly update, 14 November 2026: **C62 is owner-installed after PCBA** (220 pF C0G/NP0, 0603), excluded from factory assembly BOM/placement, retained in the complete hardware list and CAD footprint. Historical audit totals above are unchanged. The 98 other references in the owner’s replacement list were checked live and already match the requested supplier codes/MPNs, including R62–R65; no replacement was necessary.

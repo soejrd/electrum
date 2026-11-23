@@ -1,7 +1,20 @@
 {
   "owner_population": {
-    "designator_pattern": "^(?:OLED1|ENC[0-9]+|R25|SW[0-9]+|U5|CN[0-9]+)$",
-    "items": "Display, all nine encoders, master pot, all push buttons, Daisy Seed, all five PJ-320A 3.5 mm jacks",
+    "designator_pattern": "^(?:C62|OLED1|ENC[0-9]+|R25|SW[0-9]+|U5)$",
+    "items": "Display, all nine encoders, master pot, all push buttons, Daisy Seed, C62 (220 pF C0G/NP0, hand-fitted after PCBA)",
     "instruction": "Keep in schematic and complete hardware BOM; omit from JLCPCB assembly BOM and placement file. Owner installs these after PCBA."
+  },
+  "jlc_population": {
+    "designators": [
+      "CN1",
+      "CN2",
+      "CN3",
+      "CN4",
+      "CN5"
+    ],
+    "manufacturer": "XKB Connection",
+    "manufacturer_part": "PJ-3200",
+    "supplier_part": "C2689690",
+    "instruction": "Factory-populate CN1-CN5 with exact XKB PJ-3200 / C2689690, selected 20 November 2026; no substitutions. Pins/pads: 4 tip, 2 ring, 3 sleeve; no switch contact or pad 5. Owner schematic/PCB replacement and affected release checks/exports pending."
   }
 }

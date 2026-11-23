@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-12",
+  "project": "MD-01",
+  "board": "Board1",
+  "pcb_uuid": "5d6a947680556033",
+  "schematic_page_uuid": "cf41a4c7d7486dde",
+  "status": "PROVISIONAL; review evidence only, not manufacturing release",
+  "cad_edits": "none; inspection scripts only; disconnect before checkpoint/refill",
+  "components": 279,
+  "component_layers": {
+    "TOP": 279
+  },
+  "netted_pads_schematic": 743,
+  "netted_pads_pcb": 743,
+  "nets": 166,
+  "net_mismatches": [],
+  "native_drc": {
+    "tool": "check_pcb_drc",
+    "result": [],
+    "scope": "before any refill; no violations returned"
+  },
+  "bom": {
+    "raw_quantity": 278,
+    "assembly_draft_quantity": 205,
+    "owner_quantity": 54,
+    "fixture_quantity": 19,
+    "assembly_draft_groups": 49,
+    "missing_board_refs_from_full_bom": [
+      "R27"
+    ],
+    "placement_export": "not obtained",
+    "names": "owner says JLCPCB part-name cleanup only; deferred to end"
+  },
+  "operations": {
+    "probe_readback": "mutation:9cfc56b9",
+    "power_geometry": "mutation:d9dc1ca9",
+    "bom_export": "mutation:3d90d6ce"
+  },
+  "checkpoints": {
+    "pcb_probes": "4xv6vua33zkbi324",
+    "pcb_power": "jldjc3prmhecbtey",
+    "schematic_bom": "bu1kjy15lqkz5n1k"
+  },
+  "files": {
+    "06_JLCPCB_bom_DRAFT.csv": "238ef4ffbc519bc7f77eea96ebc388cad124f197b1092046039cf7d151c2d2c1",
+    "06_JLCPCB_placement_DRAFT.csv": "ae6f3cb1d7240c83632dea0c01369f5bf2ec7770f594ec80a372c24dc7f530ca",
+    "06_offline_polarity_checks.json": "a96b870b612c9d9a088b262acefdd8f376ea9fd47e47d3d4746075198c2929a8",
+    "06_owner_population.csv": "7b0d91416c23598945b45b1c969b167dba5ac194650102ddd735984c3aa47d8a",
+    "06_PCB1_after_owner_fixes.json": "0c653ac1499af07ab07ca9f0f0dd3031708b8c83946dcc1bca747fc8019334d9",
+    "06_PCB1_baseline.json": "30a7f2b1ff09543accff4df6fd9a236e3aa202f20f617cab909798311960c753",
+    "06_PCB1_bottom.png": "c8d4e7afa303ce795115ea3ccddb4192dc2fb95dff981034317fa2ec92ed4f51",
+    "06_PCB1_critical_pad_readback.json": "784af43b30c9d67e81338494657a5043a300dc9059fed7d4514f410a366cb2f1",
+    "06_PCB1_placement_native.json": "a0b3abaf4deaf61f6201e126984c3e22d7c7e439d2e56b7c4fd70e7c434b26a0",
+    "06_PCB1_placement_raw.tsv": "fffe6d5b7522d6db0675c0d8f9b0feec51d10b95e2de82ab0105bbbb64aad2bc",
+    "06_PCB1_power_geometry.json": "9a060ee3e5535727f1281dcdb52973d07ac172db1a283ab2cdadfa2598642b84",
+    "06_PCB1_probe_readback.json": "33e48efa6058653aeba176daba0e98f7f41e6d3342bc73c253db30ab52c952e7",
+    "06_PCB1_refill_check.js": "b3f0bec41d2eebe43a7262ce9ce0c5afe0ad750b2c365aa71cf7156fc41febb9",
+    "06_PCB1_REVIEW_ONLY.zip": "10f83bd5a282cbd668a18ca755cbf3a93aa34dba1b12c961e5be2961c4ccf8ea",
+    "06_PCB1_U2_top.png": "660f5cb016615dd7f2886df9fc59413043fc7128dc66f06919e73181a02d31bf",
+    "06_PJ320A_A0_drawing.png": "9bee6b8df8af1a8d559ee67689c29fd2146548cc76d965dd6bf0e26acad17950",
+    "06_PJ320A_datasheet.png": "f1e284f662f94e7e258a5dbcd90d5a5c177043c9eb092e18d3d37d5331633032",
+    "06_PJ320A_XKB_A0.pdf": "337dd3cf756ef9a494c45bac6ff8d9787568fb59363a770f41ac907289a0f7d7",
+    "06_probe_fixtures.csv": "d5355d662c91f968774b992d3dc235e6b9971e63cb65ed67c07d143c921979cc",
+    "06_Q1_AOS.pdf": "9c60d0b6c1ddc7609a4b788a91181468d8ffe6c3e9ba425c3d8ffc5ba88c5033",
+    "06_Q1_AOS_pinpage.png": "c73a763f179f35270099d4c61508a5df0337fc1b04b9935aeb74c1325acf73c6",
+    "06_Schematic1_after_owner_fixes.json": "b533e131770841f78d3c63a2ae36f7424fe19429b5d7e69406939063b9e8171d",
+    "06_Schematic1_baseline.json": "4ad270b94826ae448979d31401a9d79c7a6d1b1e753ed3061ae8f3eee4fa6932",
+    "06_Schematic1_full_bom_raw.tsv": "2c88352cd21117fbb8e6d4a724dbb2f45690cf2b0dee0334abc9bbd39487059c",
+    "06_U1_TI.pdf": "564b239f73ff629f960832fa7e1c64f6a651eea28f64115ecefcdb7af22ca416",
+    "06_U1_TI_pinpage.png": "c4cf6cbe8cf237c01255854ef7c44dd0ec66f4e365bcbc539491d2332ce6f616",
+    "06_U2_TI.pdf": "8f96de389903091650d4f462dcfad3210071c3ae7093623a7978f34baf8a65b4",
+    "06_U2_TI_pinpage.png": "ce8e597268b6c49f589ef4954e82219bb26664990450008c45dcc1b34ff0a583",
+    "06_U4_TI.pdf": "4e3d09609c7cbe65cc991e6fd37e3ab07b0a2bbd0fedfd6c913e51541dfa7158",
+    "06_U4_TI_pinpage.png": "0707401e11fad1b14e45f823cb53f5a0f23ea84a170ff725e68877e090803047",
+    "06_U6_TI.pdf": "62f7b3f65338e25ebd6fd46ef04474ba806b06b1cc04bc0b3d7b8191b01ca87d",
+    "06_U6_TI_pinpage.png": "c518c3e16d8e85f665704206dffbfd555f0c42beb6a4700d1b5e462a7491f06d"
+  },
+  "continuation": {
+    "reconnected": true,
+    "drc": [],
+    "placement_count": 279,
+    "assembly_placement_count": 205,
+    "actual_exported_probe_drill_mm": 0.70002,
+    "cad_corrections": false
+  },
+  "latest_review": {
+    "led_ground_net": "$1N159",
+    "led_ground_has_board_ground_connection": false,
+    "u2_touching_width_mm": 0.254,
+    "rotation_mismatches": [],
+    "led_pcba_type": "Standard Only",
+    "stock_verified": false
+  },
+  "offline_review": {
+    "no_easyeda_access": true,
+    "jlc_instances": 210,
+    "owner_instances": 49,
+    "fixture_instances": 19,
+    "jlc_groups": 50,
+    "jack_factory_assembly_requested": true,
+    "jack_approved": false,
+    "reason": "A0 footprint vs A1 drawing; contact identities need supplied-revision confirmation",
+    "physical_fit": "owner confirmed"
+  }
+}

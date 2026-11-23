@@ -1,0 +1,7 @@
+Feature,X_mm,Y_mm,Hole_type,Hole_width_mm,Hole_overall_length_mm,Notes
+Pad5,0,0,PTH slot,0.50002,1.49999,"Datum; intended sleeve, UNCONFIRMED"
+Pad4,4.8001,1.0,PTH slot,0.50002,1.49999,"Intended tip, UNCONFIRMED"
+Pad3,4.8001,4.99998,PTH slot,0.50002,1.49999,Unused; contact role UNCONFIRMED
+Pad2,4.8001,7.99998,PTH slot,0.50002,1.49999,"Intended ring, UNCONFIRMED"
+Locating hole near Pad4,2.40005,2.59995,NPTH round,1.2,1.2,No electrical connection
+Locating hole beyond Pad2,2.40005,9.59994,NPTH round,1.2,1.2,No electrical connection

@@ -1,0 +1,8 @@
+track_width = 0.127
+clearance = 0.17
+via_diameter = 0.508
+via_drill = 0.3048
+hole_to_hole = 0.3
+pad_hole_to_hole = 0.3
+annular = 0.1016
+board_edge = 0.4

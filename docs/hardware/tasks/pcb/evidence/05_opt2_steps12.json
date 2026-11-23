@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-15",
+  "source": {
+    "board": "Board1",
+    "schematic_page": "cf41a4c7d7486dde",
+    "pcb": "5d6a947680556033"
+  },
+  "iteration": {
+    "board": "Board1_optimization",
+    "schematic": "6809a399ade05716",
+    "schematic_page": "d2f66a184ba9864e",
+    "pcb": "b67fc9a76806b00b",
+    "schematic_name": "Schematic1_2",
+    "pcb_name": "PCB1_2"
+  },
+  "copy": {
+    "operation_id": "mutation:9ce4ff6e",
+    "checkpoint": "o1kn8ototjbaoeue",
+    "status": "completed",
+    "requested_board_rename": "Matrix_Optimization",
+    "rename_returned": true,
+    "observed_board_name": "Board1_1"
+  },
+  "baseline": {
+    "source_pcb_native_drc": [],
+    "copied_pcb_native_drc": [],
+    "source_schematic_pcb_netted_pins": 761,
+    "source_net_mismatches": 0,
+    "source_matrix_positions_match_plan": 44,
+    "copy_pcb_overview_equals_source": true,
+    "source_pcb_overview_equals_research": true,
+    "matrix_top_mm": 2842.6952307029874,
+    "matrix_bottom_mm": 1605.1076346875652,
+    "matrix_total_mm": 4447.8029,
+    "matrix_vias": 133
+  },
+  "interruption": {
+    "operation_id": "mutation:9c3d4342",
+    "operation_status": "failed",
+    "phase": "copied schematic automatic checkpoint/read; no matrix edit issued",
+    "checkpoint": null,
+    "connected_instances": [],
+    "resume": "Owner must reopen; verify saved source and iteration identities and connectivity before proceeding.",
+    "additional_operations": [
+      {
+        "operation_id": "mutation:45a567f6",
+        "status": "completed",
+        "checkpoint": "1v1a2hvkh7w4uo8f",
+        "action": "source-only read"
+      },
+      {
+        "operation_id": "mutation:284cd415",
+        "status": "failed",
+        "action": "focused matrix pin read"
+      },
+      {
+        "operation_id": "mutation:66e9d49c",
+        "status": "completed",
+        "checkpoint": "g4yhm1mir2hvw17q",
+        "action": "schematic export with symbols"
+      },
+      {
+        "operation_id": "mutation:b18e3591",
+        "status": "failed",
+        "action": "schematic DRC read"
+      }
+    ]
+  },
+  "lookup_status": "Prepared only, pending live copied-schematic validation and application",
+  "step2": "Columns completed and netlist-verified by script; unfinished rows remain manual. No PCB import.",
+  "copy_schematic_equals_source_before_manual_edits": true,
+  "columns": {
+    "operation_id": "mutation:b4119fcd",
+    "checkpoint": "mikyph1gpxalq0ji",
+    "saved": true,
+    "verified_correct_columns": 44,
+    "changes_outside_column_contacts": 0,
+    "remaining_row_note": "D12 pin 1 disconnected before and after script; no row change issued."
+  }
+}

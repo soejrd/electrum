@@ -1,0 +1,271 @@
+{
+  "scope": "saved Board1 exports only; no EasyEDA connection",
+  "matrix_diodes": [
+    {
+      "ref": "D1",
+      "k": "MATRIX_ROW1",
+      "a": "$1N153",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D2",
+      "k": "MATRIX_ROW1",
+      "a": "$1N21",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D3",
+      "k": "MATRIX_ROW1",
+      "a": "$1N24",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D4",
+      "k": "MATRIX_ROW1",
+      "a": "$1N27",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D5",
+      "k": "MATRIX_ROW1",
+      "a": "$1N30",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D6",
+      "k": "MATRIX_ROW1",
+      "a": "$1N33",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D7",
+      "k": "MATRIX_ROW1",
+      "a": "$1N36",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D8",
+      "k": "MATRIX_ROW1",
+      "a": "$1N39",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D9",
+      "k": "MATRIX_ROW1",
+      "a": "$1N42",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D10",
+      "k": "MATRIX_ROW2",
+      "a": "$1N45",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D11",
+      "k": "MATRIX_ROW2",
+      "a": "$1N48",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D12",
+      "k": "MATRIX_ROW2",
+      "a": "$1N51",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D13",
+      "k": "MATRIX_ROW2",
+      "a": "$1N54",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D14",
+      "k": "MATRIX_ROW2",
+      "a": "$1N57",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D15",
+      "k": "MATRIX_ROW2",
+      "a": "$1N60",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D16",
+      "k": "MATRIX_ROW2",
+      "a": "$1N63",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D17",
+      "k": "MATRIX_ROW2",
+      "a": "$1N66",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D18",
+      "k": "MATRIX_ROW2",
+      "a": "$1N69",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D19",
+      "k": "MATRIX_ROW3",
+      "a": "$1N72",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D20",
+      "k": "MATRIX_ROW3",
+      "a": "$1N75",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D21",
+      "k": "MATRIX_ROW3",
+      "a": "$1N78",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D22",
+      "k": "MATRIX_ROW3",
+      "a": "$1N81",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D23",
+      "k": "MATRIX_ROW3",
+      "a": "$1N84",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D24",
+      "k": "MATRIX_ROW3",
+      "a": "$1N87",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D25",
+      "k": "MATRIX_ROW3",
+      "a": "$1N90",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D26",
+      "k": "MATRIX_ROW3",
+      "a": "$1N93",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D27",
+      "k": "MATRIX_ROW3",
+      "a": "$1N96",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D28",
+      "k": "MATRIX_ROW5",
+      "a": "ENC5_SW_E",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D29",
+      "k": "MATRIX_ROW5",
+      "a": "ENC6_SW_E",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D30",
+      "k": "MATRIX_ROW5",
+      "a": "ENC7_SW_E",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D31",
+      "k": "MATRIX_ROW5",
+      "a": "ENC8_SW_E",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D32",
+      "k": "MATRIX_ROW4",
+      "a": "$1N111",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D33",
+      "k": "MATRIX_ROW4",
+      "a": "$1N114",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D34",
+      "k": "MATRIX_ROW4",
+      "a": "$1N117",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D35",
+      "k": "MATRIX_ROW4",
+      "a": "$1N120",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D36",
+      "k": "MATRIX_ROW4",
+      "a": "$1N123",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D37",
+      "k": "MATRIX_ROW4",
+      "a": "ENC1_SW_E",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D38",
+      "k": "MATRIX_ROW5",
+      "a": "ENC2_SW_E",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D39",
+      "k": "MATRIX_ROW5",
+      "a": "ENC3_SW_E",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D40",
+      "k": "MATRIX_ROW5",
+      "a": "ENC4_SW_E",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D42",
+      "k": "MATRIX_ROW4",
+      "a": "$1N141",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D43",
+      "k": "MATRIX_ROW4",
+      "a": "$1N144",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D44",
+      "k": "MATRIX_ROW4",
+      "a": "$1N147",
+      "cathode_on_row": true
+    },
+    {
+      "ref": "D41",
+      "k": "MATRIX_ROW5",
+      "a": "$1N242",
+      "cathode_on_row": true
+    }
+  ],
+  "jack_issue": "A0 vs A1 drawing revision and contact identity need supplier confirmation",
+  "pcb_physical_fit": "owner confirmed"
+}

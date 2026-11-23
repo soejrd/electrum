@@ -1,0 +1,28 @@
+ENV KNOBS: KICAD_BARE_PAD_ESCAPE=0 KICAD_DYNAMIC_ITERATIONS=0 KICAD_DYNAMIC_ITERATIONS_CLAMP=200000 KICAD_FINALIZE_RIP=1 KICAD_IMPEDANCE_NECKDOWN=1 KICAD_NET_RESCUE=0 KICAD_PLANE_FINALIZE=0 KICAD_RESCUE_CAP_MOVE=0 KICAD_RIP_PREEXISTING=1 KICAD_TERMINAL_ESCALATION=0
+Parsing A:\dev\md\md-controller\docs\hardware\tasks\pcb\evidence\05_rework_krt_U3_fanout\native-auto-full\remaining\routing-board.kicad_pcb...
+
+Found U3: copilot-router:generated
+  Position: (109.50, -55.50)
+  Rotation: 0.0deg
+  Pads: 64
+QFN/QFP Layout Analysis for U3:
+  Center: (0.00, 0.00)
+  Bounding box: X[-5.70, 5.70], Y[-5.70, 5.70]
+  Size: 11.40 x 11.40 mm
+  Detected pad pitch: 0.50 mm
+  Edge tolerance: 1.14 mm
+  Stub length: pad_width / 2 + extension (clears pad before bend)
+  Layer: F.Cu
+  Found 50 pads to fanout:
+    bottom: 7 pads
+    left: 13 pads
+    right: 16 pads
+    top: 14 pads
+  Sample pad geometry: 0.30 x 1.50 mm
+  Escape method: underpad (via-drop), via 0.61/0.30 mm
+  Underpad via-drop: 22 vias placed, 28 dropped (pitch 0.50, via 0.61, stagger 0.649 mm)
+    dropped (no clear via offset): ['CC_INT_N', 'NRST', 'MATRIX_ROW1', 'ENC1_A', 'MATRIX_ROW2', 'CC_SDA', 'ENC7_A', 'ENC6_A', 'MATRIX_ROW3', 'ENC2_B', 'SEED3V3_SENSE', 'PANEL_MAIN_TX', 'VOLUME', 'ENC5_B', 'SWDIO', 'ENC4_B', 'MATRIX_COL9', 'ENC9_B', 'ENC9_A', 'ENC3_B', 'MCU_LED', 'POWER_RED', 'MATRIX_COL1', 'MATRIX_COL3', 'MATRIX_COL5', 'MATRIX_COL7', 'ENC8_A', 'OLED_SCL']
+
+Writing 22 tracks and 22 vias to A:\dev\md\md-controller\docs\hardware\tasks\pcb\evidence\05_rework_krt_U3_fanout\native-auto-full\remaining\01-fanout-01-U3.kicad_pcb...
+Done!
+JSON_SUMMARY: {"component": "U3", "requested": 50, "escaped": 22, "failed": 28, "unescaped_nets": ["CC_INT_N", "CC_SDA", "ENC1_A", "ENC2_B", "ENC3_B", "ENC4_B", "ENC5_B", "ENC6_A", "ENC7_A", "ENC8_A", "ENC9_A", "ENC9_B", "MATRIX_COL1", "MATRIX_COL3", "MATRIX_COL5", "MATRIX_COL7", "MATRIX_COL9", "MATRIX_ROW1", "MATRIX_ROW2", "MATRIX_ROW3", "MCU_LED", "NRST", "OLED_SCL", "PANEL_MAIN_TX", "POWER_RED", "SEED3V3_SENSE", "SWDIO", "VOLUME"], "clearance": 0.17, "track_width": 0.127, "escape_method": "underpad", "via_size": 0.61, "via_drill": 0.305, "layer": "F.Cu", "drc_grazes": {"pad_via": 5, "via_segment": 26, "pad_segment": 61, "segment_segment": 28, "total": 120}, "min_clearance_used": 0.17, "env_knobs": {"KICAD_BARE_PAD_ESCAPE": "0", "KICAD_DYNAMIC_ITERATIONS": "0", "KICAD_DYNAMIC_ITERATIONS_CLAMP": "200000", "KICAD_FINALIZE_RIP": "1", "KICAD_IMPEDANCE_NECKDOWN": "1", "KICAD_NET_RESCUE": "0", "KICAD_PLANE_FINALIZE": "0", "KICAD_RESCUE_CAP_MOVE": "0", "KICAD_RIP_PREEXISTING": "1", "KICAD_TERMINAL_ESCALATION": "0"}}

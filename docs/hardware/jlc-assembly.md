@@ -20,7 +20,7 @@ Only JLCPCB-populated references are counted below; owner-installed items are li
 | 1 | C62 | CC0603CG100V221JN | [C54916667](https://jlcpcb.com/partdetail/C54916667) | Extended | JLCPCB |
 | 4 | C67,C68,C69,C70 | CL10A225KO8NNNC | [C23630](https://jlcpcb.com/partdetail/C23630) | Basic | JLCPCB |
 | 1 | C73 | RST470UF10V029 | [C4747954](https://jlcpcb.com/partdetail/C4747954) | Extended | JLCPCB |
-| 44 | D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,D11,D12,D13,D14,D15,D16,D17,D18,D19,D20,D21,D22,D23,D24,D25,D26,D27,D28,D29,D30,D31,D32,D33,D34,D35,D36,D37,D38,D39,D40,D42,D43,D44,D52 | 1N4148W | [C81598](https://jlcpcb.com/partdetail/C81598) | Basic | JLCPCB |
+| 45 | D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,D11,D12,D13,D14,D15,D16,D17,D18,D19,D20,D21,D22,D23,D24,D25,D26,D27,D28,D29,D30,D31,D32,D33,D34,D35,D36,D37,D38,D39,D40,D41,D42,D43,D44,D52 | 1N4148W | [C81598](https://jlcpcb.com/partdetail/C81598) | Basic | JLCPCB |
 | 1 | D46 | SMF6.0A | [C2857264](https://jlcpcb.com/partdetail/C2857264) | Extended | JLCPCB |
 | 2 | D47,D48 | TPD1E05U06DYAR | [C3702980](https://jlcpcb.com/partdetail/C3702980) | Extended | JLCPCB |
 | 1 | D49 | USBLC6-2SC6 | [C2827654](https://jlcpcb.com/partdetail/C2827654) | Extended | JLCPCB |
@@ -69,7 +69,7 @@ Only JLCPCB-populated references are counted below; owner-installed items are li
 
 Normalized exact-ID evidence and lookup dates are in `sourcing/jlc-classification.json`. Keep the original schematic export unchanged.
 
-## Owner-installed — excluded from JLCPCB BOM/placement
+## Historical owner-installed — superseded by current assembly policy
 
 | Qty | Designators | Part |
 | ---: | --- | --- |
@@ -77,14 +77,17 @@ Normalized exact-ID evidence and lookup dates are in `sourcing/jlc-classificatio
 | 9 | ENC01,ENC02,ENC03,ENC04,ENC05,ENC06,ENC07,ENC08,ENC09 | PEC16-4020F-S0024 |
 | 1 | OLED1 | HS242L03B2C01 |
 | 1 | R25 | RK09D1130C2P |
-| 32 | SW1,SW2,SW3,SW4,SW5,SW6,SW7,SW8,SW9,SW10,SW11,SW12,SW13,SW14,SW15,SW16,SW17,SW18,SW19,SW20,SW21,SW22,SW23,SW24,SW25,SW26,SW27,SW32,SW33,SW34,SW35,SW36 | B3F-4055 |
+| 33 | SW1,SW2,SW3,SW4,SW5,SW6,SW7,SW8,SW9,SW10,SW11,SW12,SW13,SW14,SW15,SW16,SW17,SW18,SW19,SW20,SW21,SW22,SW23,SW24,SW25,SW26,SW27,SW32,SW33,SW34,SW35,SW36,SW37 | B3F-4055 |
 | 3 | SW42,SW43,SW44 | TS665CJ |
-| 1 | SW29 | SK12D07VG5 (rear slide power switch; owner-supplied) |
 | 1 | U5 | Daisy_Seed |
 
 **53 owner-installed instances**. Keep these in the schematic and complete hardware BOM; exclude them from JLCPCB placement and parts charges.
 
-Live-board reconciliation (5 November 2026, Board2/PCB1_1): the rear-switch connector **J3** from this older export is retired and replaced on the board by the owner-supplied slide switch **SW29** (SK12D07VG5). The J3 row in the JLCPCB table below belongs to the superseded Board1 copy. The board also carries 19 `Test-Point-0.5mm` probe pads (see [controller](controller.md#pcb-probe-points)); they are machine test fixtures, not parts, and are not in the assembly BOM.
+Task-6 reconciliation, 12 November 2026: the fresh Board1/Schematic1 export has **54 owner-installed instances**, **205 JLCPCB instances in 49 groups** and **19 non-populated probe fixtures**, with R27 DNP absent. The 53-instance total and classification table above belong to the older export; use the [task-6 draft and findings](tasks/pcb/06-check-release.md#bom-and-assembly-preparation) for the captured current population. Names, current stock and assembly eligibility remain unchecked; this is not a final quote or release.
+
+19 November 2026 decision: **SW29 is omitted**, with VBUS_PORT directly connected to PWR_IN; the owner reports schematic and PCB edits complete. No replacement part is needed. Final assembly contents, assembly orientation and final-file consistency are owner-confirmed complete the same day; see the [release result](tasks/pcb/06-check-release.md#result). The saved audit and draft counts are historical evidence. The 20 November PJ-3200 replacement below supersedes that pre-order status; affected checks/exports must follow the owner CAD edit.
+
+Historical reconciliation (9 November 2026): the rear-switch connector **J3** is retired on **both** schematic revisions and replaced by the owner-supplied slide switch **SW29** (SK12D07VG5, C431548). Board1/Schematic1 still carried J3 until 9 November 2026, when J3 was removed and SW29 added on the same two nets, so the J3 row above is obsolete and this export needs refreshing. The board also carries 19 probe pads at 1 mm (18 `Test-Point-0.5mm` fixtures plus a through-hole `5V_M`) and six standalone `GND` copper pads (see [controller](controller.md#pcb-probe-points)); they are machine test fixtures, not parts, and are not in the assembly BOM.
 
 ## Applied Basic substitutions
 
@@ -160,12 +163,19 @@ Rows that had no catalogue part at all, so JLCPCB would not have populated them.
 | C73 470 µF bulk | Keep Extended | The JLCPCB catalogue contains no Basic electrolytic capacitor of any value or size. Match voltage, ripple, ESR and package; do not remove bulk merely for classification. |
 | D50 status LED | Applied — Basic KT-0603R | Optical brand is not critical here. The existing symbol has pad 1 as anode and pad 2 as cathode and the Basic part has the same order on the same land pattern, so no rotation change was needed. |
 | D46–D49, D51, D54–D57 protection devices | Keep Extended | No Basic equivalent exists. The catalogue has no Basic SOD-523 or SOD-323 parts at all, so D47/D48 and D51/D54–D57 cannot be substituted. Preserve standoff/clamp/leakage/capacitance and bidirectionality. ST USBLC6 C7519 is also Extended, so that vendor change alone provides no Basic saving. |
-| J1 USB-C; J2/J3 headers | Keep Extended | The catalogue contains no Basic part in any connector family — no USB, Type-C, header or wire-to-board family. Note that J2/J3 are 2.5 mm XH wire-to-board connectors despite their '2.54mm-…-WZ' BOM comments, so do not search for them as 2.54 mm pin headers. |
+| J1 USB-C; J2 header | Keep Extended | The catalogue contains no Basic part in any connector family — no USB, Type-C, header or wire-to-board family. Note that J2 is a 2.5 mm XH wire-to-board connector despite its '2.54mm-…-WZ' BOM comment, so do not search for it as a 2.54 mm pin header. J3 and SW29 are retired; VBUS_PORT connects directly to PWR_IN without a replacement part. |
 | LED1–LED26 (WS2812B-2020) | Keep Extended | Addressable-LED package, current and timing constrain substitution, and no Basic addressable or 2020 LED exists. These remain JLC-populated. |
 | U1, U2, U3, U4, U6, U7, U8 | Keep selected ICs Extended | No verified Basic functional/pin equivalent exists; the catalogue has no Basic STM32, LQFP-64, QFN-10/16, X2QFN, SOT-23-5/6, 74LVC1G125, TLV704, TUSB320 or PAM8908. AHCT cannot be casually replaced with HC; generic LDO/eFuse/CC or optocoupler substitutions require block-level voltage/startup/stability/threshold/timing review. |
 | U4 panel 3.3 V LDO | Applied — TI TLV70433DBVRM3 (still Extended) | The selected part was effectively unobtainable at JLCPCB (stock 2, 105-piece minimum purchase, negative pre-order figure). The replacement is TI's own newer-chip revision of the same TLV704 3.3 V/150 mA SOT-23-5 regulator, so package, pinout, temperature grade and protection are unchanged and no PCB change follows. Because it is still Extended it saves no feeder fee: this was a stock fix, not a Basic substitution. Third-party clones were rejected as +85 °C parts with no overcurrent protection listed and unverified pinouts. |
-| PJ-320A 3.5 mm jack (CN1–CN5) | Owner-installed | Fixed in the schematic but excluded from JLCPCB placement, so it carries no assembly charge. |
+| PJ-3200 C2689690 3.5 mm TRS jack (CN1–CN5) | Factory assembly — selected 20 November 2026 | Replaces PJ-320A; owner CAD replacement pending. Include all five in the regenerated JLCPCB BOM/placement; pin map and footprint requirements are in audio.md. |
 | R1 supplier-footprint attribute | No PCB action — the actual footprint is R0603 | R1's stored 'Supplier Footprint' attribute reads 0805, while the library footprint and the exported BOM both read R0603, and every other part checked has an attribute that matches its footprint. The 0603 Basic part C23138 is therefore the right land pattern and no board change follows; the stale attribute is cosmetic and can be tidied in a later schematic pass. |
 | R34 VBUS_DET series resistor value | Keep 900 kΩ — 1 MΩ rejected | The TUSB320 datasheet states that VBUS_DET must be connected through a 900 kΩ resistor to VBUS, and the value is doing two jobs: protecting the pin from high VBUS and dividing with an internal resistance. Substituting the readily available Basic 1 MΩ would drop the pin voltage about 9% and shift the VBUS detection threshold on the pin that confirms a valid attach, so the Basic saving was declined. TI answers the equivalent question on its forum by advising that the datasheet value be kept at ±1%. |
 
 Requirements checked against: [PAM8908 capacitor requirements](https://www.diodes.com/datasheet/download/PAM8908.pdf), [Murata DC-bias FAQ](https://www.murata.com/en-global/support/faqs/capacitor/ceramiccapacitor/char/0005), [TLV704 capacitor requirements](https://www.ti.com/lit/ds/symlink/tlv704.pdf).
+
+## Current population policy — updated 20 November 2026
+
+Owner selection, **20 November 2026:** factory-populate **CN1–CN5 with XKB PJ-3200 / C2689690**, replacing PJ-320A / C2884926. This supersedes the historical owner-installed jack rows and 12 November jack selection. The [JLCPCB listing](https://jlcpcb.com/partdetail/XKBConnection-PJ3200/C2689690) specifies TRS and wave soldering with Economic/Standard; final stock and quote acceptance must be confirmed for the replacement. Selected LEDs still require Standard. Pins/pads: **4 tip, 2 ring, 3 sleeve**, no switch/pad 5; [wiring and drawing](audio.md#jacks). Owner schematic/PCB replacement is pending; regenerate BOM/CPL/fabrication files and verify affected orientation, fit, isolation and connectivity after that edit. Earlier draft totals and files remain historical evidence. The retired PJ-320A mapping enquiry is no longer a release requirement; see [current release result](tasks/pcb/06-check-release.md#result).
+
+
+14 November 2026 assembly update: **C62 is owner-installed**, excluded from JLCPCB BOM/placement; retain 220 pF C0G/NP0, 0603 for hand fitting. The table/totals above describe the earlier audit. All 98 other references in the owner’s supplied replacement list already matched the requested codes/MPNs in live Schematic1; no sourcing edits were required for them. Refresh manufacturing exports before ordering.

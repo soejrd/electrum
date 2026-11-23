@@ -1,0 +1,2650 @@
+{
+  "efuse_window_components": [
+    {
+      "designator": "5V_M",
+      "x": 22.5,
+      "y": 86.0,
+      "rot": 0,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "C53",
+      "x": 26.5,
+      "y": 89.5,
+      "rot": -90.00000000000001,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "C54",
+      "x": 18.5,
+      "y": 87.5,
+      "rot": 90,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "C55",
+      "x": 24.0,
+      "y": 87.0,
+      "rot": 0,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "C56",
+      "x": 22.0,
+      "y": 85.0,
+      "rot": 0,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "D48",
+      "x": 28.5,
+      "y": 95.0,
+      "rot": -90.00000000000001,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "D49",
+      "x": 29.5,
+      "y": 92.0,
+      "rot": 180,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "EFUSE_EN",
+      "x": 17.5,
+      "y": 88.0,
+      "rot": 0,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "R26",
+      "x": 26.5,
+      "y": 94.5,
+      "rot": -90.00000000000001,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "R27",
+      "x": 25.0,
+      "y": 93.0,
+      "rot": -90.00000000000001,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "R28",
+      "x": 20.5,
+      "y": 89.0,
+      "rot": 180,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "R29",
+      "x": 18.5,
+      "y": 85.0,
+      "rot": -90.00000000000001,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "R30",
+      "x": 20.0,
+      "y": 84.0,
+      "rot": 90,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "R31",
+      "x": 20.0,
+      "y": 91.0,
+      "rot": 90,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "R32",
+      "x": 22.5,
+      "y": 89.0,
+      "rot": 90,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "U2",
+      "x": 20.5,
+      "y": 87.0,
+      "rot": 0,
+      "layer": 1,
+      "locked": false
+    }
+  ],
+  "efuse_window_pads": {
+    "U2": [
+      {
+        "n": "1",
+        "net": "EFUSE_EN",
+        "x": 19.5859,
+        "y": 87.8992,
+        "w": 0.6,
+        "h": 0.6,
+        "layer": 1,
+        "rot": 0
+      },
+      {
+        "n": "4",
+        "net": "EFUSE_FLT",
+        "x": 19.5936,
+        "y": 86.1009,
+        "w": 0.6,
+        "h": 0.6,
+        "layer": 1,
+        "rot": 0
+      },
+      {
+        "n": "7",
+        "net": "EFUSE_DVDT",
+        "x": 21.4147,
+        "y": 86.1009,
+        "w": 0.6,
+        "h": 0.6,
+        "layer": 1,
+        "rot": 0
+      },
+      {
+        "n": "10",
+        "net": "",
+        "x": 21.4147,
+        "y": 87.8992,
+        "w": 0.6,
+        "h": 0.6,
+        "layer": 1,
+        "rot": 0
+      },
+      {
+        "n": "5",
+        "net": "PWR_IN",
+        "x": 20.2641,
+        "y": 87.0001,
+        "w": 0.2997,
+        "h": 2.4003,
+        "layer": 1,
+        "rot": 0
+      },
+      {
+        "n": "6",
+        "net": "5V_MAIN",
+        "x": 20.7645,
+        "y": 87.0001,
+        "w": 0.2997,
+        "h": 2.4003,
+        "layer": 1,
+        "rot": 0
+      },
+      {
+        "n": "2",
+        "net": "EFUSE_OVLO",
+        "x": 19.5961,
+        "y": 87.2261,
+        "w": 0.5994,
+        "h": 0.2489,
+        "layer": 1,
+        "rot": -90.0
+      },
+      {
+        "n": "3",
+        "net": "",
+        "x": 19.5936,
+        "y": 86.774,
+        "w": 0.5994,
+        "h": 0.2489,
+        "layer": 1,
+        "rot": -90.0
+      },
+      {
+        "n": "9",
+        "net": "EFUSE_ILM",
+        "x": 21.4046,
+        "y": 87.2261,
+        "w": 0.5994,
+        "h": 0.2489,
+        "layer": 1,
+        "rot": -90.0
+      },
+      {
+        "n": "8",
+        "net": "GND",
+        "x": 21.4046,
+        "y": 86.774,
+        "w": 0.5994,
+        "h": 0.2489,
+        "layer": 1,
+        "rot": -90.0
+      }
+    ],
+    "R28": [
+      {
+        "n": "2",
+        "net": "EFUSE_EN",
+        "x": 19.746,
+        "y": 88.9991,
+        "w": 0.8077,
+        "h": 0.8636,
+        "layer": 1,
+        "rot": 180
+      },
+      {
+        "n": "1",
+        "net": "G0_PB12_EFUSE_EN",
+        "x": 21.2522,
+        "y": 88.9991,
+        "w": 0.8077,
+        "h": 0.8636,
+        "layer": 1,
+        "rot": 180
+      }
+    ],
+    "C56": [
+      {
+        "n": "2",
+        "net": "GND",
+        "x": 22.7,
+        "y": 85.0011,
+        "w": 0.8001,
+        "h": 0.8992,
+        "layer": 1,
+        "rot": 0
+      },
+      {
+        "n": "1",
+        "net": "EFUSE_DVDT",
+        "x": 21.3004,
+        "y": 85.0011,
+        "w": 0.8001,
+        "h": 0.8992,
+        "layer": 1,
+        "rot": 0
+      }
+    ]
+  },
+  "efuse_window_copper": {
+    "EFUSE_DVDT": [
+      {
+        "id": "4091edb30625cb7d",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          21.3,
+          85.0002
+        ],
+        "b": [
+          21.3,
+          85.9854
+        ]
+      },
+      {
+        "id": "fe6485f913ddb547",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          21.3,
+          85.9854
+        ],
+        "b": [
+          21.4149,
+          86.1003
+        ]
+      }
+    ],
+    "EFUSE_OVLO": [
+      {
+        "id": "6baf5032d62309e7",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          20.0,
+          84.7536
+        ],
+        "b": [
+          19.746,
+          85.0076
+        ]
+      },
+      {
+        "id": "1e84e3ad641439cb",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          19.746,
+          85.0076
+        ],
+        "b": [
+          17.968,
+          85.0076
+        ]
+      },
+      {
+        "id": "1ce13b9dfa4ed0c3",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          17.968,
+          85.0076
+        ],
+        "b": [
+          16.952,
+          86.0236
+        ]
+      },
+      {
+        "id": "d8a97247ee3c4e03",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          16.952,
+          88.3096
+        ],
+        "b": [
+          18.8892,
+          90.2468
+        ]
+      },
+      {
+        "id": "b813b04b6c17d1a1",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          18.8892,
+          90.2468
+        ],
+        "b": [
+          20.0,
+          90.2468
+        ]
+      },
+      {
+        "id": "fdec8b89d90d95ba",
+        "l": 1,
+        "w": 0.127,
+        "a": [
+          19.5961,
+          87.2261
+        ],
+        "b": [
+          19.2,
+          87.2261
+        ]
+      },
+      {
+        "id": "e6d728bddc3c9ffc",
+        "l": 1,
+        "w": 0.127,
+        "a": [
+          19.2,
+          87.2261
+        ],
+        "b": [
+          19.2,
+          87.35
+        ]
+      },
+      {
+        "id": "b239c0b2a589ff3a",
+        "l": 1,
+        "w": 0.127,
+        "a": [
+          19.2,
+          87.35
+        ],
+        "b": [
+          19.05,
+          87.5
+        ]
+      },
+      {
+        "id": "33ca9684a307bb89",
+        "l": 1,
+        "w": 0.127,
+        "a": [
+          19.05,
+          87.5
+        ],
+        "b": [
+          16.952,
+          87.5
+        ]
+      },
+      {
+        "id": "cc1d79371d8f5dea",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          16.952,
+          86.0236
+        ],
+        "b": [
+          16.952,
+          87.5
+        ]
+      },
+      {
+        "id": "c707f3197f3699e7",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          16.952,
+          87.5
+        ],
+        "b": [
+          16.952,
+          88.3096
+        ]
+      }
+    ],
+    "VBUS_PORT": [
+      {
+        "id": "78bbe29d52d4e150",
+        "l": 1,
+        "w": 0.45,
+        "a": [
+          29.5001,
+          90.8511
+        ],
+        "b": [
+          29.5001,
+          91.6401
+        ]
+      },
+      {
+        "id": "7827f9ad15f47ace",
+        "l": 1,
+        "w": 0.45,
+        "a": [
+          29.5001,
+          91.6401
+        ],
+        "b": [
+          29.9501,
+          92.0901
+        ]
+      },
+      {
+        "id": "d528925f54d5d5dd",
+        "l": 1,
+        "w": 0.45,
+        "a": [
+          29.9501,
+          92.0901
+        ],
+        "b": [
+          31.5001,
+          92.0901
+        ]
+      },
+      {
+        "id": "c2e6a1ca0f358e24",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          32.0,
+          95.0
+        ],
+        "b": [
+          28.2,
+          95.0
+        ]
+      },
+      {
+        "id": "8b4c9d61932e3e5c",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          28.2,
+          95.0
+        ],
+        "b": [
+          28.0,
+          95.2
+        ]
+      },
+      {
+        "id": "af0c9b559efdd5fe",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          28.0,
+          95.2
+        ],
+        "b": [
+          28.0,
+          96.1
+        ]
+      },
+      {
+        "id": "a451368c7d7c6fdd",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          28.0,
+          96.1
+        ],
+        "b": [
+          28.1,
+          96.2
+        ]
+      },
+      {
+        "id": "38a00a8c37f7f4cc",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          28.1,
+          96.2
+        ],
+        "b": [
+          28.1,
+          96.8
+        ]
+      },
+      {
+        "id": "30458785168aece7",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          28.1,
+          96.8
+        ],
+        "b": [
+          28.0798,
+          96.8401
+        ]
+      }
+    ],
+    "PWR_IN": [
+      {
+        "id": "76aa9102ed1954cf",
+        "l": 1,
+        "w": 0.27,
+        "a": [
+          20.0,
+          83.2468
+        ],
+        "b": [
+          31.0001,
+          83.2468
+        ]
+      },
+      {
+        "id": "ed5292a45382051d",
+        "l": 1,
+        "w": 0.72,
+        "a": [
+          20.0,
+          83.2468
+        ],
+        "b": [
+          16.72,
+          83.2468
+        ]
+      },
+      {
+        "id": "8b52cf13f67adf77",
+        "l": 2,
+        "w": 2.0,
+        "a": [
+          18.5,
+          86.8
+        ],
+        "b": [
+          16.2,
+          84.5
+        ]
+      },
+      {
+        "id": "a47bce3b2e4bb4ce",
+        "l": 2,
+        "w": 2.0,
+        "a": [
+          16.2,
+          84.5
+        ],
+        "b": [
+          16.2,
+          84.4
+        ]
+      },
+      {
+        "id": "976c01c22a8a9ce2",
+        "l": 1,
+        "w": 2.0,
+        "a": [
+          16.2,
+          84.4
+        ],
+        "b": [
+          15.9,
+          84.1
+        ]
+      },
+      {
+        "id": "b5afc823f9d02191",
+        "l": 1,
+        "w": 2.0,
+        "a": [
+          15.9,
+          84.1
+        ],
+        "b": [
+          15.8677,
+          84.0991
+        ]
+      },
+      {
+        "id": "f790519dc31c21fe",
+        "l": 1,
+        "w": 0.72,
+        "a": [
+          16.72,
+          83.2468
+        ],
+        "b": [
+          15.8677,
+          84.0991
+        ]
+      },
+      {
+        "id": "01636949154b52dd",
+        "l": 1,
+        "w": 0.72,
+        "a": [
+          15.8677,
+          84.0991
+        ],
+        "b": [
+          10.541,
+          89.4258
+        ]
+      }
+    ],
+    "EFUSE_ILM": [
+      {
+        "id": "07f8f3816cff23eb",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          21.4046,
+          87.2261
+        ],
+        "b": [
+          22.4993,
+          87.2261
+        ]
+      },
+      {
+        "id": "7fdd15f27f6168b3",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          22.4993,
+          87.2261
+        ],
+        "b": [
+          22.4993,
+          88.2472
+        ]
+      }
+    ],
+    "3V3_PANEL": [
+      {
+        "id": "f585f14e86643502",
+        "l": 1,
+        "w": 0.5,
+        "a": [
+          31.2535,
+          88.8968
+        ],
+        "b": [
+          26.2535,
+          83.8968
+        ]
+      },
+      {
+        "id": "ee55690d8470a5c3",
+        "l": 1,
+        "w": 0.5,
+        "a": [
+          26.2535,
+          83.8968
+        ],
+        "b": [
+          23.2535,
+          83.8968
+        ]
+      },
+      {
+        "id": "2b227c16f5695d11",
+        "l": 2,
+        "w": 0.5,
+        "a": [
+          21.7535,
+          82.3968
+        ],
+        "b": [
+          10.1475,
+          82.3968
+        ]
+      },
+      {
+        "id": "e2459be8fd7a7437",
+        "l": 2,
+        "w": 0.5,
+        "a": [
+          21.2535,
+          81.8968
+        ],
+        "b": [
+          21.7535,
+          82.3968
+        ]
+      },
+      {
+        "id": "6f096377122133e0",
+        "l": 2,
+        "w": 0.5,
+        "a": [
+          21.7535,
+          82.3968
+        ],
+        "b": [
+          23.2535,
+          83.8968
+        ]
+      }
+    ],
+    "5V_MAIN": [
+      {
+        "id": "64ab3e3fde01a76d",
+        "l": 1,
+        "w": 0.45,
+        "a": [
+          22.5,
+          86.0002
+        ],
+        "b": [
+          22.5,
+          86.2002
+        ]
+      },
+      {
+        "id": "336c7094088910bd",
+        "l": 1,
+        "w": 0.45,
+        "a": [
+          22.5,
+          86.2002
+        ],
+        "b": [
+          23.3,
+          87.0002
+        ]
+      },
+      {
+        "id": "a0bdf7d1c7b201c5",
+        "l": 2,
+        "w": 2.0,
+        "a": [
+          23.3,
+          87.0
+        ],
+        "b": [
+          29.5,
+          87.0
+        ]
+      },
+      {
+        "id": "19d2933c5b8bbd51",
+        "l": 2,
+        "w": 2.0,
+        "a": [
+          29.5,
+          87.0
+        ],
+        "b": [
+          34.5,
+          82.0
+        ]
+      }
+    ]
+  },
+  "efuse_window_vias": {
+    "PWR_IN": [
+      {
+        "id": "494fab7fdb3c69ef",
+        "x": 18.5,
+        "y": 86.8,
+        "d": 0.6096,
+        "drill": 0.3048
+      },
+      {
+        "id": "e11bfe45de5c25b9",
+        "x": 16.2,
+        "y": 84.4,
+        "d": 0.6096,
+        "drill": 0.3048
+      }
+    ],
+    "3V3_PANEL": [
+      {
+        "id": "b265944a2c9d843e",
+        "x": 23.2535,
+        "y": 83.8968,
+        "d": 0.6096,
+        "drill": 0.3048
+      }
+    ],
+    "5V_MAIN": [
+      {
+        "id": "2dbcd2db7f81254e",
+        "x": 23.3,
+        "y": 87.0,
+        "d": 0.6096,
+        "drill": 0.3048
+      }
+    ]
+  },
+  "U7_pads": [
+    {
+      "n": "1",
+      "net": "HEADPHONE_INL_MINUS",
+      "x": 42.2504,
+      "y": 82.55,
+      "w": 0.2794,
+      "h": 0.6655,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "n": "2",
+      "net": "HEADPHONE_INL",
+      "x": 42.7507,
+      "y": 82.55,
+      "w": 0.2794,
+      "h": 0.6655,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "n": "3",
+      "net": "HEADPHONE_INR",
+      "x": 43.2511,
+      "y": 82.55,
+      "w": 0.2794,
+      "h": 0.6655,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "n": "4",
+      "net": "HEADPHONE_INR_MINUS",
+      "x": 43.749,
+      "y": 82.55,
+      "w": 0.2794,
+      "h": 0.6655,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "n": "5",
+      "net": "HEADPHONE_R",
+      "x": 44.45,
+      "y": 83.251,
+      "w": 0.6655,
+      "h": 0.2794,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "n": "6",
+      "net": "5V_MAIN",
+      "x": 44.45,
+      "y": 83.7489,
+      "w": 0.6655,
+      "h": 0.2794,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "n": "7",
+      "net": "GND",
+      "x": 44.45,
+      "y": 84.2493,
+      "w": 0.6655,
+      "h": 0.2794,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "n": "8",
+      "net": "HEADPHONE_HPVSS",
+      "x": 44.45,
+      "y": 84.7496,
+      "w": 0.6655,
+      "h": 0.2794,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "n": "9",
+      "net": "HEADPHONE_CAP_MINUS",
+      "x": 43.749,
+      "y": 85.4507,
+      "w": 0.2794,
+      "h": 0.6655,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "n": "10",
+      "net": "GND",
+      "x": 43.2511,
+      "y": 85.4507,
+      "w": 0.2794,
+      "h": 0.6655,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "n": "11",
+      "net": "HEADPHONE_CAP_PLUS",
+      "x": 42.7507,
+      "y": 85.4507,
+      "w": 0.2794,
+      "h": 0.6655,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "n": "12",
+      "net": "HEADPHONE_HPVDD",
+      "x": 42.2504,
+      "y": 85.4507,
+      "w": 0.2794,
+      "h": 0.6655,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "n": "13",
+      "net": "HEADPHONE_EN",
+      "x": 41.5493,
+      "y": 84.7496,
+      "w": 0.6655,
+      "h": 0.2794,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "n": "14",
+      "net": "5V_MAIN",
+      "x": 41.5493,
+      "y": 84.2493,
+      "w": 0.6655,
+      "h": 0.2794,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "n": "15",
+      "net": "GND",
+      "x": 41.5493,
+      "y": 83.7489,
+      "w": 0.6655,
+      "h": 0.2794,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "n": "16",
+      "net": "HEADPHONE_L",
+      "x": 41.5493,
+      "y": 83.251,
+      "w": 0.6655,
+      "h": 0.2794,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "n": "17",
+      "net": "GND",
+      "x": 42.9997,
+      "y": 84.0003,
+      "w": 1.6993,
+      "h": 1.6993,
+      "layer": 1,
+      "rot": 0
+    }
+  ],
+  "U7_components": [
+    {
+      "designator": "C65",
+      "x": 46.5,
+      "y": 83.0,
+      "rot": 180,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "C66",
+      "x": 46.0,
+      "y": 81.0,
+      "rot": -90.00000000000001,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "C67",
+      "x": 45.5,
+      "y": 85.5,
+      "rot": 90,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "C68",
+      "x": 43.0,
+      "y": 86.5,
+      "rot": 180,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "C69",
+      "x": 42.0,
+      "y": 88.5,
+      "rot": 90,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "C70",
+      "x": 40.5,
+      "y": 82.5,
+      "rot": -90.00000000000001,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "C71",
+      "x": 40.5,
+      "y": 85.0,
+      "rot": 90,
+      "layer": 1,
+      "locked": false
+    },
+    {
+      "designator": "U7",
+      "x": 43.0,
+      "y": 84.0,
+      "rot": 0,
+      "layer": 1,
+      "locked": false
+    }
+  ],
+  "U7_copper": {
+    "HEADPHONE_CAP_MINUS": [
+      {
+        "id": "54d1821cbc49c7c7",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          43.7502,
+          85.4503
+        ],
+        "b": [
+          43.7502,
+          86.4501
+        ]
+      },
+      {
+        "id": "7cccda46b07a68f9",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          43.7502,
+          86.4501
+        ],
+        "b": [
+          43.7001,
+          86.5002
+        ]
+      }
+    ],
+    "HEADPHONE_CAP_PLUS": [
+      {
+        "id": "ed405b49d2b4d1e0",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          42.7502,
+          85.4503
+        ],
+        "b": [
+          42.7502,
+          86.0501
+        ]
+      },
+      {
+        "id": "4b3479f28b68992a",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          42.7502,
+          86.0501
+        ],
+        "b": [
+          42.3001,
+          86.5002
+        ]
+      }
+    ],
+    "HEADPHONE_HPVSS": [
+      {
+        "id": "42e602600919add5",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          44.4502,
+          84.7503
+        ],
+        "b": [
+          45.4502,
+          84.7503
+        ]
+      },
+      {
+        "id": "97f9dcdf75615d18",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          45.4502,
+          84.7503
+        ],
+        "b": [
+          45.5001,
+          84.8002
+        ]
+      }
+    ],
+    "HEADPHONE_HPVDD": [
+      {
+        "id": "aa0c926d74b7e8f5",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          42.25,
+          85.4503
+        ],
+        "b": [
+          41.996,
+          85.4503
+        ]
+      },
+      {
+        "id": "4e96b3640d1c76b1",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          41.996,
+          85.4503
+        ],
+        "b": [
+          41.488,
+          85.9583
+        ]
+      },
+      {
+        "id": "e39363ac6ec14bef",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          41.488,
+          85.9583
+        ],
+        "b": [
+          41.488,
+          87.2881
+        ]
+      },
+      {
+        "id": "74d78bb22a28c7b2",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          41.488,
+          87.2881
+        ],
+        "b": [
+          42.0001,
+          87.8002
+        ]
+      }
+    ],
+    "5V_MAIN": [
+      {
+        "id": "f59fea0b6e3965b4",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          40.5001,
+          84.3002
+        ],
+        "b": [
+          41.55,
+          84.2501
+        ]
+      },
+      {
+        "id": "5221a2522e199b74",
+        "l": 1,
+        "w": 0.254,
+        "a": [
+          40.5001,
+          83.7002
+        ],
+        "b": [
+          38.8001,
+          82.0002
+        ]
+      },
+      {
+        "id": "3adb87b97c3c3fe7",
+        "l": 1,
+        "w": 0.72,
+        "a": [
+          40.5001,
+          84.3002
+        ],
+        "b": [
+          40.5001,
+          83.7002
+        ]
+      },
+      {
+        "id": "02343d89c851a956",
+        "l": 1,
+        "w": 0.72,
+        "a": [
+          40.5001,
+          83.7002
+        ],
+        "b": [
+          40.5001,
+          83.2002
+        ]
+      },
+      {
+        "id": "40d198f995991098",
+        "l": 2,
+        "w": 0.254,
+        "a": [
+          38.8001,
+          82.0002
+        ],
+        "b": [
+          41.3859,
+          84.586
+        ]
+      },
+      {
+        "id": "8108a9a228b528d9",
+        "l": 2,
+        "w": 0.254,
+        "a": [
+          41.3859,
+          84.586
+        ],
+        "b": [
+          75.4144,
+          84.586
+        ]
+      }
+    ]
+  },
+  "U7_vias": {},
+  "selftest_notes": [
+    "R28 and C56 must still be at their script precondition poses for the prepared eFuse script to run.",
+    "U2 pad geometry decides whether the prepared 0.254 mm escapes are the only option at the pads."
+  ],
+  "open_counts": {
+    "GND": 32,
+    "PWR_IN": 2,
+    "3V3_PANEL": 4,
+    "5V_MAIN": 4,
+    "$1N239": 2,
+    "$1N156": 2,
+    "$1N157": 2,
+    "$1N158": 2,
+    "$1N201": 2,
+    "$1N163": 2,
+    "$1N162": 2,
+    "$1N161": 2,
+    "$1N200": 2,
+    "$1N168": 2,
+    "$1N167": 2,
+    "$1N166": 2,
+    "$1N199": 2,
+    "$1N173": 2,
+    "$1N172": 2,
+    "$1N171": 2,
+    "$1N198": 2,
+    "$1N178": 2,
+    "$1N177": 2,
+    "$1N176": 2,
+    "$1N197": 2,
+    "$1N183": 2,
+    "$1N182": 2,
+    "$1N181": 2,
+    "$1N196": 2,
+    "$1N188": 2,
+    "MCU_LED": 3,
+    "$1N153": 2,
+    "$1N21": 2,
+    "MATRIX_COL2": 7,
+    "$1N24": 2,
+    "MATRIX_COL3": 7,
+    "$1N27": 2,
+    "MATRIX_COL4": 7,
+    "$1N30": 2,
+    "MATRIX_COL5": 7,
+    "$1N33": 2,
+    "MATRIX_COL6": 7,
+    "$1N36": 2,
+    "MATRIX_COL7": 7,
+    "$1N39": 2,
+    "$1N42": 2,
+    "MATRIX_COL9": 6,
+    "$1N45": 2,
+    "$1N48": 2,
+    "$1N51": 2,
+    "$1N54": 2,
+    "$1N57": 2,
+    "$1N60": 2,
+    "$1N63": 2,
+    "$1N66": 2,
+    "$1N69": 2,
+    "$1N72": 2,
+    "$1N75": 2,
+    "$1N78": 2,
+    "$1N81": 2,
+    "$1N84": 2,
+    "$1N87": 2,
+    "$1N90": 2,
+    "$1N93": 2,
+    "$1N96": 2,
+    "$1N111": 2,
+    "$1N114": 2,
+    "$1N117": 2,
+    "$1N120": 2,
+    "$1N123": 2,
+    "ENC2_B": 3,
+    "ENC2_A": 3,
+    "ENC3_B": 3,
+    "ENC3_A": 3,
+    "ENC4_B": 3,
+    "ENC4_A": 3,
+    "ENC5_B": 3,
+    "ENC5_A": 3,
+    "ENC6_B": 3,
+    "ENC6_A": 3,
+    "ENC7_B": 3,
+    "ENC7_A": 3,
+    "ENC8_B": 3,
+    "ENC8_A": 3,
+    "ENC1_SW_E": 2,
+    "ENC2_SW_E": 2,
+    "ENC3_SW_E": 2,
+    "ENC4_SW_E": 2,
+    "ENC5_SW_E": 2,
+    "ENC6_SW_E": 2,
+    "ENC7_SW_E": 2,
+    "ENC8_SW_E": 2,
+    "$1N144": 2,
+    "$1N141": 2,
+    "$1N147": 2,
+    "ENC9_SW_D": 3,
+    "$1N241": 2,
+    "POT_WIPER": 2,
+    "EFUSE_FLT": 3,
+    "CC_INT_N": 3,
+    "NRST": 4,
+    "PANEL_MAIN_TX": 4,
+    "PANEL_MAIN_RX": 3,
+    "MATRIX_ROW3": 10,
+    "MATRIX_ROW4": 10,
+    "CC_SCL": 3,
+    "CC_SDA": 3,
+    "G0_PB12_EFUSE_EN": 2,
+    "POWER_RED": 2,
+    "MATRIX_ROW5": 8,
+    "USB_CC1": 3,
+    "USB_CC2": 3,
+    "POWER_RED_A": 2,
+    "USB_SHIELD": 7,
+    "EFUSE_EN": 4,
+    "CC_VBUS_DET": 2,
+    "3V3_SEED": 5,
+    "AUDIO_IN": 4,
+    "AUDIO_OUT_L": 4,
+    "AUDIO_OUT_R": 4,
+    "AUDIO_IN_TIP": 3,
+    "MIDI_IN_CATHODE": 3,
+    "MIDI_IN_ANODE": 3,
+    "HEADPHONE_L": 3,
+    "HEADPHONE_R": 3,
+    "MIDI_TX_GATE": 3,
+    "MIDI_OUT_DRAIN": 2,
+    "HEADPHONE_EN": 3,
+    "HEADPHONE_SEED_EN": 2,
+    "MIDI_IN_RING": 2,
+    "MIDI_RX": 3,
+    "MIDI_OUT_RING": 2,
+    "MIDI_OUT_TIP": 2,
+    "MIDI_TX_SEED": 2
+  },
+  "gnd_open_objects": [
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): U6_3"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2406",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "e6ed5eb0393eaa17e22",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): U6_3"
+        }
+      },
+      "objs": [
+        "e6ed5eb0393eaa17e22"
+      ],
+      "globalIndex": "err2406",
+      "pos": {
+        "x": 125.59055999999998,
+        "y": 343.50379
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): U6_5"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2407",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "e6ed5eb0393eaa17e20",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): U6_5"
+        }
+      },
+      "objs": [
+        "e6ed5eb0393eaa17e20"
+      ],
+      "globalIndex": "err2407",
+      "pos": {
+        "x": 128.73955999999998,
+        "y": 343.50379
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): C60_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2408",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "46bf82156fa40502e14",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): C60_2"
+        }
+      },
+      "objs": [
+        "46bf82156fa40502e14"
+      ],
+      "globalIndex": "err2408",
+      "pos": {
+        "x": 469.29143,
+        "y": 210.62992
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): C61_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2409",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "b16a7422fd9cb890e14",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): C61_2"
+        }
+      },
+      "objs": [
+        "b16a7422fd9cb890e14"
+      ],
+      "globalIndex": "err2409",
+      "pos": {
+        "x": 469.29143,
+        "y": 216.53543
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): U6_10"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2410",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "e6ed5eb0393eaa17e15",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): U6_10"
+        }
+      },
+      "objs": [
+        "e6ed5eb0393eaa17e15"
+      ],
+      "globalIndex": "err2410",
+      "pos": {
+        "x": 128.73955999999998,
+        "y": 349.40959
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): D47_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2411",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "9895c9d28e4ed402e8",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): D47_2"
+        }
+      },
+      "objs": [
+        "9895c9d28e4ed402e8"
+      ],
+      "globalIndex": "err2411",
+      "pos": {
+        "x": 124.01575,
+        "y": 371.45674999999994
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): GND3_1"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2412",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "7fe1c4697577cdfae1",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): GND3_1"
+        }
+      },
+      "objs": [
+        "7fe1c4697577cdfae1"
+      ],
+      "globalIndex": "err2412",
+      "pos": {
+        "x": 127.95275999999998,
+        "y": 375.98425000000003
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): e35"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2413",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "f0c31b57217bb128e35",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): e35"
+        }
+      },
+      "objs": [
+        "f0c31b57217bb128e35"
+      ],
+      "globalIndex": "err2413",
+      "pos": {
+        "x": 132.59825,
+        "y": 381.2595
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): GND1_1"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2414",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "44f958bec3f2db5fe1",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): GND1_1"
+        }
+      },
+      "objs": [
+        "44f958bec3f2db5fe1"
+      ],
+      "globalIndex": "err2414",
+      "pos": {
+        "x": 409.44881999999996,
+        "y": 187.00787
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): C30_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2415",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "134d71864cd77688e14",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): C30_2"
+        }
+      },
+      "objs": [
+        "134d71864cd77688e14"
+      ],
+      "globalIndex": "err2415",
+      "pos": {
+        "x": 413.38583,
+        "y": 180.31487000000004
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): GND2_1"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2416",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "658c56471b6ce6c4e1",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): GND2_1"
+        }
+      },
+      "objs": [
+        "658c56471b6ce6c4e1"
+      ],
+      "globalIndex": "err2416",
+      "pos": {
+        "x": 155.51181,
+        "y": 328.74016
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): U7_15"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2417",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "c7bdf16c1fedcf09e52",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): U7_15"
+        }
+      },
+      "objs": [
+        "c7bdf16c1fedcf09e52"
+      ],
+      "globalIndex": "err2417",
+      "pos": {
+        "x": 163.58234,
+        "y": 329.72466000000003
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): R26_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2418",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "9f24c18b7d401f7fe7",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): R26_2"
+        }
+      },
+      "objs": [
+        "9f24c18b7d401f7fe7"
+      ],
+      "globalIndex": "err2418",
+      "pos": {
+        "x": 104.33071000000001,
+        "y": 369.08124
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): D48_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2419",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "6d9ce3dda0483b58e8",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): D48_2"
+        }
+      },
+      "objs": [
+        "6d9ce3dda0483b58e8"
+      ],
+      "globalIndex": "err2419",
+      "pos": {
+        "x": 112.20472000000001,
+        "y": 371.45674999999994
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): C56_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2420",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "f3c8b6290922268de14",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): C56_2"
+        }
+      },
+      "objs": [
+        "f3c8b6290922268de14"
+      ],
+      "globalIndex": "err2420",
+      "pos": {
+        "x": 89.37017,
+        "y": 334.64567
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): U2_8"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2421",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "4af5d68385fed8f5e13",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): U2_8"
+        }
+      },
+      "objs": [
+        "4af5d68385fed8f5e13"
+      ],
+      "globalIndex": "err2421",
+      "pos": {
+        "x": 84.27166,
+        "y": 341.63368999999994
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): D49_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2422",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "08c5c7c6235b93bfe8",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): D49_2"
+        }
+      },
+      "objs": [
+        "08c5c7c6235b93bfe8"
+      ],
+      "globalIndex": "err2422",
+      "pos": {
+        "x": 116.14173,
+        "y": 366.72872
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): C57_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2423",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "7cc2b3c8264b34dfe14",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): C57_2"
+        }
+      },
+      "objs": [
+        "7cc2b3c8264b34dfe14"
+      ],
+      "globalIndex": "err2423",
+      "pos": {
+        "x": 442.91338999999994,
+        "y": 264.56701999999996
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): U4_1"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2424",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "de6f926ce8ce3a04e18",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): U4_1"
+        }
+      },
+      "objs": [
+        "de6f926ce8ce3a04e18"
+      ],
+      "globalIndex": "err2424",
+      "pos": {
+        "x": 438.18937,
+        "y": 256.10252
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): C59_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2425",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "3a7c0c93901cb90fe14",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): C59_2"
+        }
+      },
+      "objs": [
+        "3a7c0c93901cb90fe14"
+      ],
+      "globalIndex": "err2425",
+      "pos": {
+        "x": 125.98424999999997,
+        "y": 359.05521
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): U6_11"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2426",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "e6ed5eb0393eaa17e14",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): U6_11"
+        }
+      },
+      "objs": [
+        "e6ed5eb0393eaa17e14"
+      ],
+      "globalIndex": "err2426",
+      "pos": {
+        "x": 127.16575999999998,
+        "y": 349.40959
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): C58_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2427",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "8b8ed86cbc6610ade14",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): C58_2"
+        }
+      },
+      "objs": [
+        "8b8ed86cbc6610ade14"
+      ],
+      "globalIndex": "err2427",
+      "pos": {
+        "x": 437.00787,
+        "y": 274.40954
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): C54_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2428",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "9ab2c8d2f61350ece14",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): C54_2"
+        }
+      },
+      "objs": [
+        "9ab2c8d2f61350ece14"
+      ],
+      "globalIndex": "err2428",
+      "pos": {
+        "x": 72.83465000000001,
+        "y": 347.24419
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): R29_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2429",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "f09521b1d95a767ae7",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): R29_2"
+        }
+      },
+      "objs": [
+        "f09521b1d95a767ae7"
+      ],
+      "globalIndex": "err2429",
+      "pos": {
+        "x": 72.83464999999998,
+        "y": 331.67967
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): LED26_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2430",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "cc4f28a4e760b5ade7",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): LED26_2"
+        }
+      },
+      "objs": [
+        "cc4f28a4e760b5ade7"
+      ],
+      "globalIndex": "err2430",
+      "pos": {
+        "x": 383.20856999999995,
+        "y": 367.51964000000004
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): C26_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2431",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "b363b8805c90a7fae14",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): C26_2"
+        }
+      },
+      "objs": [
+        "b363b8805c90a7fae14"
+      ],
+      "globalIndex": "err2431",
+      "pos": {
+        "x": 395.66929,
+        "y": 376.77174999999994
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): C50_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2432",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "8980b99e9ce380f1e14",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): C50_2"
+        }
+      },
+      "objs": [
+        "8980b99e9ce380f1e14"
+      ],
+      "globalIndex": "err2432",
+      "pos": {
+        "x": 469.29143,
+        "y": 204.72440999999998
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): R39_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2433",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "e83161dd9a10bf0ee7",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): R39_2"
+        }
+      },
+      "objs": [
+        "e83161dd9a10bf0ee7"
+      ],
+      "globalIndex": "err2433",
+      "pos": {
+        "x": 467.53292999999996,
+        "y": 187.00787
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "SMD Pad",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "SMD Pad",
+        "suffix": "(GND): C28_2"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2434",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "fbd3d0e6581061cde14",
+          "obj1Type": "SMD Pad",
+          "net": "GND",
+          "obj1Suffix": "(GND): C28_2"
+        }
+      },
+      "objs": [
+        "fbd3d0e6581061cde14"
+      ],
+      "globalIndex": "err2434",
+      "pos": {
+        "x": 444.88189,
+        "y": 180.31486999999998
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "Via",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "Via",
+        "suffix": "(GND): e389"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2435",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "086b25f250aa5637",
+          "obj1Type": "Via",
+          "net": "GND",
+          "obj1Suffix": "(GND): e389"
+        }
+      },
+      "objs": [
+        "086b25f250aa5637"
+      ],
+      "globalIndex": "err2435",
+      "pos": {
+        "x": 399.80308,
+        "y": 207.55929999999998
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "Via",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "Via",
+        "suffix": "(GND): e390"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2436",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "6ee22a9bbc80d32a",
+          "obj1Type": "Via",
+          "net": "GND",
+          "obj1Suffix": "(GND): e390"
+        }
+      },
+      "objs": [
+        "6ee22a9bbc80d32a"
+      ],
+      "globalIndex": "err2436",
+      "pos": {
+        "x": 399.80308,
+        "y": 234.92186999999998
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    },
+    {
+      "visible": true,
+      "errorType": "Connection Error",
+      "errorObjType": "Via",
+      "ruleName": "Common",
+      "obj1": {
+        "typeName": "Via",
+        "suffix": "(GND): e397"
+      },
+      "isFree": false,
+      "net": "GND",
+      "explanation": {
+        "str": "{obj1} is disconnected from other objects of the same network",
+        "param": {
+          "obj1": "Object 1",
+          "type": "ConnectError"
+        },
+        "errData": {
+          "globalIndex": "err2437",
+          "errorType": "No Connection",
+          "name": "Common",
+          "obj1": "db0dbffc9d12b0df",
+          "obj1Type": "Via",
+          "net": "GND",
+          "obj1Suffix": "(GND): e397"
+        }
+      },
+      "objs": [
+        "db0dbffc9d12b0df"
+      ],
+      "globalIndex": "err2437",
+      "pos": {
+        "x": 440.70128000000005,
+        "y": 303.69439
+      },
+      "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+    }
+  ]
+}

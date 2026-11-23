@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "netSelection": [
+    "3V3_SEED"
+  ],
+  "ripSelection": [],
+  "ripAuthorization": [],
+  "diffPairs": [],
+  "selectorTokens": [
+    [
+      "__COPILOT_ROUTER_EXACT_NAME_V1_0_0__",
+      "3V3_SEED"
+    ]
+  ],
+  "netSentinel": "__COPILOT_ROUTER_EXACT_NET_SCOPE_V1__",
+  "ripSentinel": "__COPILOT_ROUTER_EXACT_RIP_SCOPE_V1__"
+}

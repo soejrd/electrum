@@ -2,7 +2,7 @@
 
 30 October 2026 · [Architecture](../../hardware.md)
 
-Reservations only, not a released schematic map. The [package-pad CSV](pin-map.csv) contains **G0B1 only**. Power source/fault/indicator assignments follow power.md. Direct cutoff needs no MCU rocker/hold handshake. No Seed physical pin number is an MCU package pad number.
+Reservations only, not a released schematic map. The [package-pad CSV](pin-map.csv) contains **G0B1 only**. Power source/fault/indicator assignments follow power.md. Software standby uses existing G0 PB12 eFuse control, panel UART and encoder push inputs; no extra GPIO is allocated. See [power behavior](power.md#software-standby-and-wake). No Seed physical pin number is an MCU package pad number.
 
 ## Seed header reservations
 
@@ -36,7 +36,8 @@ Rev5 codec control uses internal I²C2 PH4/PB11. D24/D25 reservation consumes pa
 | Source-status red LED | PB13 → 1 kΩ → LED anode; cathode GND |
 | Main power enable | PB12 → 1 kΩ → eFuse EN; 100 kΩ EN pull-down |
 | Recovery | PA13 SWDIO, PA14 SWCLK/BOOT0, PF2 NRST |
-| Unallocated GPIOs | PC11, PC12, PC14, PC15, PB8, PB9, PB14, PB15 |
+| PCB status outputs | PB14 pad 34 PANEL_RUN; PB15 pad 35 SEED_LINK; active high; [circuits](leds.md#internal-pcb-status-indicators--14-november-2026) |
+| Unallocated GPIOs | PC11, PC12, PC14, PC15, PB8, PB9 |
 
 Recheck the exact package/alternate functions, reset/boot options, timer/DMA use and all power-off states before entry. PA9–PA12 remap and unused UCPD behavior need explicit configuration. Preserve SWD recovery.
 

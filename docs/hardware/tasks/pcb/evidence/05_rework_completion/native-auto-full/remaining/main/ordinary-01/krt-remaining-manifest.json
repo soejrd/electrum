@@ -1,0 +1,53 @@
+{
+  "schema": "copilot-router-krt-stage-manifest",
+  "version": 1,
+  "stage": "remaining",
+  "script": "route.py",
+  "inputBoard": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\routing-board.kicad_pcb",
+  "outputBoard": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\05-main-01.kicad_pcb",
+  "authoritativeProject": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\routing-board.kicad_pro",
+  "layers": [
+    "F.Cu",
+    "B.Cu"
+  ],
+  "rules": {
+    "trackWidth": 0.254,
+    "hardTrackWidth": 0.254,
+    "clearance": 0.17,
+    "viaSize": 0.61,
+    "viaDrill": 0.305,
+    "hardViaSize": 0.61,
+    "hardViaDrill": 0.305,
+    "hardViaAnnular": 0.1525,
+    "gridStep": 0.1,
+    "holeToHoleClearance": 0.17,
+    "boardEdgeClearance": 0.3
+  },
+  "protectedNets": [],
+  "recovery": {
+    "ripPreexisting": true,
+    "netRescue": false,
+    "terminalEscalation": false,
+    "dynamicIterations": false,
+    "planeFinalize": false,
+    "finalizeRip": true,
+    "forceReroute": false
+  },
+  "files": [
+    {
+      "path": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\routing-board.kicad_pcb",
+      "bytes": 1175972,
+      "sha256": "da8b43e052272057bcdffe7a3e257e676f6d842ba4769e47f08f2817213aa550"
+    },
+    {
+      "path": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\routing-board.kicad_pro",
+      "bytes": 6220,
+      "sha256": "6637b53d75e7e49a48c4bab01648402b609ed9726568fb989789af5c460ae33c"
+    },
+    {
+      "path": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\05-main-01-fab.txt",
+      "bytes": 153,
+      "sha256": "fb02340e3fa7839c7ee130cfbbf3f725451b3134c13059fd5617e78b967db8f1"
+    }
+  ]
+}

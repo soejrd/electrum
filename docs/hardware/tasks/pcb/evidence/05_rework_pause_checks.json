@@ -1,0 +1,321 @@
+{
+  "date": "2026-11-09",
+  "status": "PROVISIONAL: paused at owner request; task 5 routing gate unpassed",
+  "pcb_uuid": "4f1e3261a2e5879a",
+  "saved_checkpoint": "etonvfu0rz73i636",
+  "saved_checkpoint_name": "5 routing paused by owner 2026-11-09",
+  "baseline_checkpoint": "2frftjmww9vizyf0",
+  "all_routing_operations_terminal": true,
+  "no_background_work_left": true,
+  "applied": {
+    "U3": "50 staggered .508/.3048 mm vias, short .127 mm Top escapes and explicit Bottom exits widening to .254 mm coarse-grid terminals. Initial Top-only field superseded by jointly planned two-layer field.",
+    "CC": "Four local escape vias; .5 mm 3V3_PANEL branch detour. No components moved.",
+    "CC_branch_old_length_mm": 7.599911620800511,
+    "CC_branch_new_length_mm": 7.998633085524935,
+    "removed_loose_signal_fragments": 3,
+    "application_records": [
+      "05_rework_manual_fanout_apply.json",
+      "05_rework_CC_apply.json",
+      "05_rework_exit_field_apply.json"
+    ]
+  },
+  "preservation": {
+    "fixed_transforms_checked": 82,
+    "fixed_transform_errors": [],
+    "top_components": 277,
+    "all_component_poses_unchanged": true,
+    "pad_net_records": 885,
+    "pad_net_changes": [],
+    "outline_changes": [],
+    "device_footprint_changes": [],
+    "global_rules_unchanged": true,
+    "net_rules_unchanged": true,
+    "unchanged_critical_copper": {
+      "VBUS_PORT": true,
+      "PWR_IN": true,
+      "5V_MAIN": true,
+      "USB_DP": true,
+      "USB_DN": true
+    }
+  },
+  "actual_native_DRC": {
+    "Clearance Error": 21,
+    "Connection Error": 140
+  },
+  "GND_error_objects": 17,
+  "open_objects_by_net": {
+    "GND": [
+      "(GND): C71_2",
+      "(GND): U7_15",
+      "(GND): e392",
+      "(GND): e-1",
+      "(GND): C57_2",
+      "(GND): e454",
+      "(GND): LED8_2",
+      "(GND): C8_2",
+      "(GND): C11_2",
+      "(GND): LED11_2",
+      "(GND): LED7_2",
+      "(GND): e-1",
+      "(GND): LED10_2",
+      "(GND): C10_2",
+      "(GND): C28_2",
+      "(GND): R39_2",
+      "(GND): e397"
+    ],
+    "VBUS_SENSE": [
+      "(VBUS_SENSE): U3_18",
+      "(VBUS_SENSE): e-1"
+    ],
+    "ENC1_A": [
+      "(ENC1_A): e813",
+      "(ENC1_A): e-1"
+    ],
+    "ENC1_B": [
+      "(ENC1_B): e814",
+      "(ENC1_B): e-1"
+    ],
+    "ENC9_B": [
+      "(ENC9_B): U3_39",
+      "(ENC9_B): R22_2",
+      "(ENC9_B): e-1"
+    ],
+    "ENC9_A": [
+      "(ENC9_A): U3_38",
+      "(ENC9_A): e-1"
+    ],
+    "MATRIX_ROW2": [
+      "(MATRIX_ROW2): U3_16",
+      "(MATRIX_ROW2): e-1"
+    ],
+    "MATRIX_COL8": [
+      "(MATRIX_COL8): e379",
+      "(MATRIX_COL8): e378",
+      "(MATRIX_COL8): e837",
+      "(MATRIX_COL8): e-1"
+    ],
+    "MATRIX_ROW5": [
+      "(MATRIX_ROW5): e846",
+      "(MATRIX_ROW5): e-1"
+    ],
+    "MATRIX_COL9": [
+      "(MATRIX_COL9): U3_41",
+      "(MATRIX_COL9): R61_2"
+    ],
+    "MATRIX_COL4": [
+      "(MATRIX_COL4): U3_53",
+      "(MATRIX_COL4): R56_2"
+    ],
+    "MATRIX_COL3": [
+      "(MATRIX_COL3): e-1",
+      "(MATRIX_COL3): e-1",
+      "(MATRIX_COL3): U3_52",
+      "(MATRIX_COL3): R55_2",
+      "(MATRIX_COL3): e13881"
+    ],
+    "MATRIX_COL7": [
+      "(MATRIX_COL7): U3_56",
+      "(MATRIX_COL7): R59_2"
+    ],
+    "MATRIX_COL5": [
+      "(MATRIX_COL5): SW36_4",
+      "(MATRIX_COL5): R57_2",
+      "(MATRIX_COL5): U3_54"
+    ],
+    "MATRIX_COL6": [
+      "(MATRIX_COL6): U3_55",
+      "(MATRIX_COL6): R58_2",
+      "(MATRIX_COL6): SW43_1"
+    ],
+    "ENC9_SW_D": [
+      "(ENC9_SW_D): R24_1",
+      "(ENC9_SW_D): ENC09_D"
+    ],
+    "ENC5_B": [
+      "(ENC5_B): e844",
+      "(ENC5_B): ENC05_B"
+    ],
+    "ENC7_A": [
+      "(ENC7_A): U3_29",
+      "(ENC7_A): R16_1"
+    ],
+    "HEADPHONE_R": [
+      "(HEADPHONE_R): CN3_2",
+      "(HEADPHONE_R): U7_5"
+    ],
+    "CC_INT_N": [
+      "(CC_INT_N): e810",
+      "(CC_INT_N): e861"
+    ],
+    "USB_CC1": [
+      "(USB_CC1): e862",
+      "(USB_CC1): D47_1"
+    ],
+    "CC_SDA": [
+      "(CC_SDA): e830",
+      "(CC_SDA): e860"
+    ],
+    "CC_SCL": [
+      "(CC_SCL): e829",
+      "(CC_SCL): R37_1"
+    ],
+    "NRST": [
+      "(NRST): C32_1",
+      "(NRST): U3_12",
+      "(NRST): R19_2"
+    ],
+    "MCU_LED": [
+      "(MCU_LED): e833",
+      "(MCU_LED): R2_2"
+    ],
+    "PANEL_MAIN_TX": [
+      "(PANEL_MAIN_TX): U3_19",
+      "(PANEL_MAIN_TX): RX_1",
+      "(PANEL_MAIN_TX): e818",
+      "(PANEL_MAIN_TX): U5_15"
+    ],
+    "3V3_SEED": [
+      "(3V3_SEED): R48_2",
+      "(3V3_SEED): R40_1"
+    ],
+    "MATRIX_COL2": [
+      "(MATRIX_COL2): U3_51",
+      "(MATRIX_COL2): e808",
+      "(MATRIX_COL2): e848",
+      "(MATRIX_COL2): e13719"
+    ],
+    "ENC2_B": [
+      "(ENC2_B): R5_2",
+      "(ENC2_B): U3_23",
+      "(ENC2_B): ENC02_B"
+    ],
+    "ENC2_A": [
+      "(ENC2_A): U3_22",
+      "(ENC2_A): R6_1",
+      "(ENC2_A): ENC02_A"
+    ],
+    "ENC3_B": [
+      "(ENC3_B): R7_2",
+      "(ENC3_B): U3_37",
+      "(ENC3_B): ENC03_B"
+    ],
+    "ENC3_A": [
+      "(ENC3_A): R8_1",
+      "(ENC3_A): U3_24",
+      "(ENC3_A): ENC03_A"
+    ],
+    "ENC4_B": [
+      "(ENC4_B): U3_43",
+      "(ENC4_B): R9_2",
+      "(ENC4_B): ENC04_B"
+    ],
+    "ENC4_A": [
+      "(ENC4_A): U3_42",
+      "(ENC4_A): R10_1",
+      "(ENC4_A): ENC04_A"
+    ],
+    "ENC5_A": [
+      "(ENC5_A): U3_44",
+      "(ENC5_A): R12_1",
+      "(ENC5_A): e841",
+      "(ENC5_A): ENC05_A"
+    ],
+    "ENC6_B": [
+      "(ENC6_B): R13_2",
+      "(ENC6_B): U3_28",
+      "(ENC6_B): ENC06_B"
+    ],
+    "ENC6_A": [
+      "(ENC6_A): R14_1",
+      "(ENC6_A): U3_27",
+      "(ENC6_A): ENC06_A"
+    ],
+    "ENC7_B": [
+      "(ENC7_B): U3_57",
+      "(ENC7_B): R15_2",
+      "(ENC7_B): e854",
+      "(ENC7_B): ENC07_B"
+    ],
+    "ENC8_B": [
+      "(ENC8_B): U3_59",
+      "(ENC8_B): R17_2",
+      "(ENC8_B): e856",
+      "(ENC8_B): ENC08_B"
+    ],
+    "ENC8_A": [
+      "(ENC8_A): U3_58",
+      "(ENC8_A): R18_1",
+      "(ENC8_A): e855",
+      "(ENC8_A): ENC08_A"
+    ],
+    "EFUSE_FLT": [
+      "(EFUSE_FLT): U3_10",
+      "(EFUSE_FLT): R33_1",
+      "(EFUSE_FLT): e809",
+      "(EFUSE_FLT): e5"
+    ],
+    "PANEL_MAIN_RX": [
+      "(PANEL_MAIN_RX): U3_20",
+      "(PANEL_MAIN_RX): TX_1",
+      "(PANEL_MAIN_RX): e819",
+      "(PANEL_MAIN_RX): U5_14"
+    ],
+    "G0_PB12_EFUSE_EN": [
+      "(G0_PB12_EFUSE_EN): e831",
+      "(G0_PB12_EFUSE_EN): R28_1"
+    ],
+    "POWER_RED": [
+      "(POWER_RED): U3_33",
+      "(POWER_RED): R42_1"
+    ],
+    "EFUSE_EN": [
+      "(EFUSE_EN): e4",
+      "(EFUSE_EN): EFUSE_EN_1",
+      "(EFUSE_EN): R29_1",
+      "(EFUSE_EN): R28_2"
+    ]
+  },
+  "copper_counts": {
+    "tracks": 2027,
+    "vias": 349
+  },
+  "findings": [
+    "Dedicated Hybrid runs without a candidate were cancelled and terminal state/readback confirmed; do not keep repeating broad trials.",
+    "Nominal .61 mm vias obstructed the .5 mm-pitch U3 escape channels; native DRC already permits .5/.3 mm minimum. Retained .508/.3048 mm geometry meets those limits without changing global rules.",
+    "Clearance-clean Top fan-out alone did not prove routability: Bottom exits must be reserved jointly. The retained field explicitly does this.",
+    "EasyEDA split three new Top escape primitives at same-net intersections. Returned creation IDs were reconciled against live geometry; stale IDs must not be blindly replayed.",
+    "Ordinary KRT candidates changed fixed copper. A higher-budget offline run connected 17 nets but broke five previously connected nets; the whole candidate was not applied.",
+    "Use actual circular/capsule pad geometry for candidate collision checks. Bounding rectangles can produce false clearance findings."
+  ],
+  "unapplied_candidate": {
+    "file": "05_rework_safe_batch_plan.json",
+    "nets": [
+      "3V3_SEED",
+      "CC_INT_N",
+      "ENC1_A",
+      "ENC1_B",
+      "ENC9_SW_D",
+      "MATRIX_COL7",
+      "MATRIX_ROW2",
+      "MATRIX_ROW5",
+      "POWER_RED",
+      "USB_CC1",
+      "VBUS_SENSE"
+    ],
+    "tracks": 445,
+    "vias": 101,
+    "geometry_only_checked": true,
+    "native_CAD_applied": false,
+    "off_pad_via_relocations": 4,
+    "ENC3_A": "Deferred: R8-pad via has no straight off-pad relocation in the tested local window. Needs a curved local escape or movable R8 placement study; physical infeasibility is not established.",
+    "resume_requirement": "Re-read actual board/source before applying. Plan is tied to 05_rework_after_exit_field_snapshot.json; paused source matches it except DOCHEAD. Run native DRC/refill and preservation checks after any application."
+  },
+  "paused_source_matches_candidate_basis": true,
+  "remaining": [
+    "All intended connections are not yet routed; 5.3 gate remains unpassed.",
+    "Switch-slot clearance failures, ground islands/returns and remaining control/matrix/encoder/interface routes require work.",
+    "USB ground-reference continuity, current-return/contact/thermal review and physical measurements/tests are not signed off.",
+    "No task-6 release/manufacturing checks or ordering performed."
+  ],
+  "efficiency_notes": "On resumption use the saved geometry and candidate evidence, small batches that preserve completed nets, explicit both-layer local escape planning and native checks. Avoid repeating broad rejected runs. No GPU optimization research or implementation was performed."
+}

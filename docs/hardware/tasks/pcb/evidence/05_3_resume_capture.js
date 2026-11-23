@@ -1,0 +1,14 @@
+if ((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== '4f1e3261a2e5879a') throw Error('Wrong board');
+
+    const components=[];
+    for(const c of await eda.pcb_PrimitiveComponent.getAll()) components.push({
+      designator:c.getState_Designator(),id:c.getState_PrimitiveId(),x:c.getState_X(),y:c.getState_Y(),rotation:c.getState_Rotation(),layer:c.getState_Layer(),locked:c.getState_PrimitiveLock(),footprint:c.getState_Footprint(),
+      pads:(await c.getAllPins()).map(p=>({id:p.getState_PrimitiveId(),n:p.getState_PadNumber(),net:p.getState_Net(),x:p.getState_X(),y:p.getState_Y(),rot:p.getState_Rotation(),shape:p.getState_Pad(),layer:p.getState_Layer()}))
+    });
+    const tracks=(await eda.pcb_PrimitiveLine.getAll()).filter(p=>[1,2].includes(p.getState_Layer())).map(p=>({id:p.getState_PrimitiveId(),net:p.getState_Net(),layer:p.getState_Layer(),x1:p.getState_StartX(),y1:p.getState_StartY(),x2:p.getState_EndX(),y2:p.getState_EndY(),width:p.getState_LineWidth()}));
+    const vias=(await eda.pcb_PrimitiveVia.getAll()).map(p=>({id:p.getState_PrimitiveId(),net:p.getState_Net(),x:p.getState_X(),y:p.getState_Y(),diameter:p.getState_Diameter(),drill:p.getState_HoleDiameter()}));
+    const pours=(await eda.pcb_PrimitivePour.getAll()).map(p=>({id:p.getState_PrimitiveId(),net:p.getState_Net(),layer:p.getState_Layer(),polygon:p.getState_ComplexPolygon()}));
+    const filled=(await eda.pcb_PrimitivePoured.getAll()).map(p=>({pour:p.getState_PourPrimitiveId(),fills:p.getState_PourFills()}));
+    const drc=await eda.pcb_Drc.check(true,false,true);
+    return {components,tracks,vias,pours,filled,drc,source:await eda.sys_FileManager.getDocumentSource()};
+  

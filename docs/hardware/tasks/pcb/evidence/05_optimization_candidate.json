@@ -1,0 +1,1006 @@
+{
+  "model": "Manhattan minimum spanning tree, obstacles ignored; fixed component pads, pullups and diode locations; not a routed length prediction",
+  "seed": 20261115,
+  "iterations": 42000,
+  "matrix_baseline_proxy": 4211.843239999999,
+  "matrix_candidate_proxy": 3185.688320000001,
+  "matrix_candidate_permuted_pins_proxy": 3152.4651199999994,
+  "matrix_assignments": [
+    {
+      "designator": "SW1",
+      "diode": "D1",
+      "control": "BUTTON_01",
+      "row": 0,
+      "column": 0,
+      "rowPoint": [
+        6.1468,
+        2.92862
+      ],
+      "columnPoint": [
+        5.00126,
+        5.95122
+      ],
+      "new_row": 1,
+      "new_column": 1
+    },
+    {
+      "designator": "SW2",
+      "diode": "D2",
+      "control": "BUTTON_02",
+      "row": 0,
+      "column": 1,
+      "rowPoint": [
+        18.94586,
+        2.92862
+      ],
+      "columnPoint": [
+        17.80032,
+        5.95122
+      ],
+      "new_row": 1,
+      "new_column": 2
+    },
+    {
+      "designator": "SW3",
+      "diode": "D3",
+      "control": "BUTTON_03",
+      "row": 0,
+      "column": 2,
+      "rowPoint": [
+        31.74746,
+        2.92862
+      ],
+      "columnPoint": [
+        30.59938,
+        5.95122
+      ],
+      "new_row": 1,
+      "new_column": 3
+    },
+    {
+      "designator": "SW4",
+      "diode": "D4",
+      "control": "BUTTON_04",
+      "row": 0,
+      "column": 3,
+      "rowPoint": [
+        44.546519999999994,
+        2.92862
+      ],
+      "columnPoint": [
+        43.398439999999994,
+        5.95122
+      ],
+      "new_row": 1,
+      "new_column": 4
+    },
+    {
+      "designator": "SW6",
+      "diode": "D6",
+      "control": "BUTTON_06",
+      "row": 0,
+      "column": 5,
+      "rowPoint": [
+        70.14464,
+        2.92862
+      ],
+      "columnPoint": [
+        68.9991,
+        5.95122
+      ],
+      "new_row": 1,
+      "new_column": 5
+    },
+    {
+      "designator": "SW5",
+      "diode": "D5",
+      "control": "BUTTON_05",
+      "row": 0,
+      "column": 4,
+      "rowPoint": [
+        57.34557999999999,
+        2.92862
+      ],
+      "columnPoint": [
+        56.200039999999994,
+        5.95122
+      ],
+      "new_row": 1,
+      "new_column": 6
+    },
+    {
+      "designator": "SW7",
+      "diode": "D7",
+      "control": "BUTTON_07",
+      "row": 0,
+      "column": 6,
+      "rowPoint": [
+        82.94623999999999,
+        2.92862
+      ],
+      "columnPoint": [
+        81.80069999999999,
+        5.95122
+      ],
+      "new_row": 1,
+      "new_column": 7
+    },
+    {
+      "designator": "SW8",
+      "diode": "D8",
+      "control": "BUTTON_08",
+      "row": 0,
+      "column": 7,
+      "rowPoint": [
+        95.7453,
+        2.92862
+      ],
+      "columnPoint": [
+        94.59976,
+        5.95122
+      ],
+      "new_row": 1,
+      "new_column": 8
+    },
+    {
+      "designator": "SW9",
+      "diode": "D9",
+      "control": "BUTTON_09",
+      "row": 0,
+      "column": 8,
+      "rowPoint": [
+        108.5469,
+        2.92862
+      ],
+      "columnPoint": [
+        107.40135999999998,
+        5.95122
+      ],
+      "new_row": 1,
+      "new_column": 9
+    },
+    {
+      "designator": "SW17",
+      "diode": "D17",
+      "control": "BUTTON_17",
+      "row": 1,
+      "column": 7,
+      "rowPoint": [
+        6.1468,
+        33.72866
+      ],
+      "columnPoint": [
+        5.00126,
+        36.75126
+      ],
+      "new_row": 2,
+      "new_column": 1
+    },
+    {
+      "designator": "SW18",
+      "diode": "D18",
+      "control": "BUTTON_18",
+      "row": 1,
+      "column": 8,
+      "rowPoint": [
+        18.94586,
+        33.72866
+      ],
+      "columnPoint": [
+        17.80032,
+        36.75126
+      ],
+      "new_row": 2,
+      "new_column": 2
+    },
+    {
+      "designator": "SW19",
+      "diode": "D19",
+      "control": "BUTTON_19",
+      "row": 2,
+      "column": 0,
+      "rowPoint": [
+        31.74746,
+        33.72866
+      ],
+      "columnPoint": [
+        30.59938,
+        36.75126
+      ],
+      "new_row": 2,
+      "new_column": 3
+    },
+    {
+      "designator": "SW33",
+      "diode": "D33",
+      "control": "BUTTON_29",
+      "row": 3,
+      "column": 1,
+      "rowPoint": [
+        76.28382,
+        31.115
+      ],
+      "columnPoint": [
+        90.85072,
+        34.5948
+      ],
+      "new_row": 2,
+      "new_column": 4
+    },
+    {
+      "designator": "SW13",
+      "diode": "D13",
+      "control": "BUTTON_13",
+      "row": 1,
+      "column": 3,
+      "rowPoint": [
+        159.74568,
+        2.92862
+      ],
+      "columnPoint": [
+        158.60014,
+        5.95122
+      ],
+      "new_row": 2,
+      "new_column": 5
+    },
+    {
+      "designator": "SW23",
+      "diode": "D23",
+      "control": "BUTTON_23",
+      "row": 2,
+      "column": 4,
+      "rowPoint": [
+        146.94662,
+        33.72866
+      ],
+      "columnPoint": [
+        145.80107999999998,
+        36.75126
+      ],
+      "new_row": 2,
+      "new_column": 6
+    },
+    {
+      "designator": "SW14",
+      "diode": "D14",
+      "control": "BUTTON_14",
+      "row": 1,
+      "column": 4,
+      "rowPoint": [
+        172.54728,
+        2.92862
+      ],
+      "columnPoint": [
+        171.39919999999998,
+        5.95122
+      ],
+      "new_row": 2,
+      "new_column": 7
+    },
+    {
+      "designator": "SW34",
+      "diode": "D34",
+      "control": "BUTTON_30",
+      "row": 3,
+      "column": 2,
+      "rowPoint": [
+        118.02618,
+        31.115
+      ],
+      "columnPoint": [
+        112.395,
+        38.35146
+      ],
+      "new_row": 2,
+      "new_column": 8
+    },
+    {
+      "designator": "SW22",
+      "diode": "D22",
+      "control": "BUTTON_22",
+      "row": 2,
+      "column": 3,
+      "rowPoint": [
+        134.14502,
+        33.72866
+      ],
+      "columnPoint": [
+        132.99947999999998,
+        36.75126
+      ],
+      "new_row": 2,
+      "new_column": 9
+    },
+    {
+      "designator": "SW44",
+      "diode": "D44",
+      "control": "BUTTON_35",
+      "row": 3,
+      "column": 7,
+      "rowPoint": [
+        103.67518,
+        70.55104
+      ],
+      "columnPoint": [
+        95.95103999999999,
+        84.44992
+      ],
+      "new_row": 3,
+      "new_column": 1
+    },
+    {
+      "designator": "ENC07",
+      "diode": "D30",
+      "control": "ENCODER_7_PUSH",
+      "row": 4,
+      "column": 5,
+      "rowPoint": [
+        183.05017999999998,
+        75.946
+      ],
+      "columnPoint": [
+        170.95978,
+        75.45577999999999
+      ],
+      "new_row": 3,
+      "new_column": 2
+    },
+    {
+      "designator": "ENC08",
+      "diode": "D31",
+      "control": "ENCODER_8_PUSH",
+      "row": 4,
+      "column": 6,
+      "rowPoint": [
+        183.05017999999998,
+        73.152
+      ],
+      "columnPoint": [
+        193.95947999999999,
+        75.45577999999999
+      ],
+      "new_row": 3,
+      "new_column": 3
+    },
+    {
+      "designator": "SW43",
+      "diode": "D42",
+      "control": "BUTTON_33",
+      "row": 3,
+      "column": 5,
+      "rowPoint": [
+        103.67518,
+        65.532
+      ],
+      "columnPoint": [
+        95.95103999999999,
+        65.45072
+      ],
+      "new_row": 3,
+      "new_column": 4
+    },
+    {
+      "designator": "SW26",
+      "diode": "D26",
+      "control": "BUTTON_26",
+      "row": 2,
+      "column": 7,
+      "rowPoint": [
+        185.34634,
+        33.72866
+      ],
+      "columnPoint": [
+        184.20587999999998,
+        36.75126
+      ],
+      "new_row": 3,
+      "new_column": 5
+    },
+    {
+      "designator": "SW27",
+      "diode": "D27",
+      "control": "BUTTON_27",
+      "row": 2,
+      "column": 8,
+      "rowPoint": [
+        198.1454,
+        33.72866
+      ],
+      "columnPoint": [
+        193.25082,
+        45.493939999999995
+      ],
+      "new_row": 3,
+      "new_column": 6
+    },
+    {
+      "designator": "SW16",
+      "diode": "D16",
+      "control": "BUTTON_16",
+      "row": 1,
+      "column": 6,
+      "rowPoint": [
+        198.1454,
+        2.92862
+      ],
+      "columnPoint": [
+        196.99985999999998,
+        5.95122
+      ],
+      "new_row": 3,
+      "new_column": 7
+    },
+    {
+      "designator": "ENC05",
+      "diode": "D28",
+      "control": "ENCODER_5_PUSH",
+      "row": 4,
+      "column": 3,
+      "rowPoint": [
+        137.58418,
+        75.946
+      ],
+      "columnPoint": [
+        124.96037999999999,
+        75.45577999999999
+      ],
+      "new_row": 3,
+      "new_column": 8
+    },
+    {
+      "designator": "ENC06",
+      "diode": "D29",
+      "control": "ENCODER_6_PUSH",
+      "row": 4,
+      "column": 4,
+      "rowPoint": [
+        160.19018,
+        75.946
+      ],
+      "columnPoint": [
+        147.96007999999998,
+        75.45577999999999
+      ],
+      "new_row": 3,
+      "new_column": 9
+    },
+    {
+      "designator": "SW35",
+      "diode": "D35",
+      "control": "BUTTON_31",
+      "row": 3,
+      "column": 3,
+      "rowPoint": [
+        76.28382,
+        37.1348
+      ],
+      "columnPoint": [
+        78.04912,
+        47.40148
+      ],
+      "new_row": 4,
+      "new_column": 1
+    },
+    {
+      "designator": "SW21",
+      "diode": "D21",
+      "control": "BUTTON_21",
+      "row": 2,
+      "column": 2,
+      "rowPoint": [
+        57.34557999999999,
+        33.72866
+      ],
+      "columnPoint": [
+        64.95034,
+        40.500299999999996
+      ],
+      "new_row": 4,
+      "new_column": 2
+    },
+    {
+      "designator": "SW20",
+      "diode": "D20",
+      "control": "BUTTON_20",
+      "row": 2,
+      "column": 1,
+      "rowPoint": [
+        44.546519999999994,
+        33.72866
+      ],
+      "columnPoint": [
+        43.40098,
+        36.75126
+      ],
+      "new_row": 4,
+      "new_column": 3
+    },
+    {
+      "designator": "SW36",
+      "diode": "D36",
+      "control": "BUTTON_32",
+      "row": 3,
+      "column": 4,
+      "rowPoint": [
+        118.02618,
+        37.1348
+      ],
+      "columnPoint": [
+        99.5934,
+        51.15052
+      ],
+      "new_row": 4,
+      "new_column": 4
+    },
+    {
+      "designator": "SW12",
+      "diode": "D12",
+      "control": "BUTTON_12",
+      "row": 1,
+      "column": 2,
+      "rowPoint": [
+        146.94662,
+        2.92862
+      ],
+      "columnPoint": [
+        145.80107999999998,
+        5.95122
+      ],
+      "new_row": 4,
+      "new_column": 5
+    },
+    {
+      "designator": "SW32",
+      "diode": "D32",
+      "control": "BUTTON_28",
+      "row": 3,
+      "column": 0,
+      "rowPoint": [
+        76.28382,
+        34.1249
+      ],
+      "columnPoint": [
+        86.79942,
+        38.35146
+      ],
+      "new_row": 4,
+      "new_column": 6
+    },
+    {
+      "designator": "SW10",
+      "diode": "D10",
+      "control": "BUTTON_10",
+      "row": 1,
+      "column": 0,
+      "rowPoint": [
+        121.34595999999999,
+        2.92862
+      ],
+      "columnPoint": [
+        120.20042,
+        5.95122
+      ],
+      "new_row": 4,
+      "new_column": 7
+    },
+    {
+      "designator": "SW37",
+      "diode": "D41",
+      "control": "BUTTON_36",
+      "row": 4,
+      "column": 8,
+      "rowPoint": [
+        121.49582,
+        44.89958
+      ],
+      "columnPoint": [
+        116.14404,
+        42.40022
+      ],
+      "new_row": 4,
+      "new_column": 8
+    },
+    {
+      "designator": "SW11",
+      "diode": "D11",
+      "control": "BUTTON_11",
+      "row": 1,
+      "column": 1,
+      "rowPoint": [
+        134.14502,
+        2.92862
+      ],
+      "columnPoint": [
+        132.99947999999998,
+        5.95122
+      ],
+      "new_row": 4,
+      "new_column": 9
+    },
+    {
+      "designator": "ENC03",
+      "diode": "D39",
+      "control": "ENCODER_3_PUSH",
+      "row": 4,
+      "column": 1,
+      "rowPoint": [
+        183.17718,
+        99.06
+      ],
+      "columnPoint": [
+        170.95978,
+        98.45548
+      ],
+      "new_row": 5,
+      "new_column": 2
+    },
+    {
+      "designator": "ENC04",
+      "diode": "D40",
+      "control": "ENCODER_4_PUSH",
+      "row": 4,
+      "column": 2,
+      "rowPoint": [
+        183.30417999999997,
+        96.393
+      ],
+      "columnPoint": [
+        193.95947999999999,
+        98.45548
+      ],
+      "new_row": 5,
+      "new_column": 3
+    },
+    {
+      "designator": "SW42",
+      "diode": "D43",
+      "control": "BUTTON_34",
+      "row": 3,
+      "column": 6,
+      "rowPoint": [
+        103.67518,
+        68.04152
+      ],
+      "columnPoint": [
+        95.95103999999999,
+        74.95032
+      ],
+      "new_row": 5,
+      "new_column": 4
+    },
+    {
+      "designator": "SW24",
+      "diode": "D24",
+      "control": "BUTTON_24",
+      "row": 2,
+      "column": 5,
+      "rowPoint": [
+        159.74568,
+        33.72866
+      ],
+      "columnPoint": [
+        158.60014,
+        36.75126
+      ],
+      "new_row": 5,
+      "new_column": 5
+    },
+    {
+      "designator": "SW25",
+      "diode": "D25",
+      "control": "BUTTON_25",
+      "row": 2,
+      "column": 6,
+      "rowPoint": [
+        172.54474,
+        33.72866
+      ],
+      "columnPoint": [
+        171.39919999999998,
+        36.75126
+      ],
+      "new_row": 5,
+      "new_column": 6
+    },
+    {
+      "designator": "SW15",
+      "diode": "D15",
+      "control": "BUTTON_15",
+      "row": 1,
+      "column": 5,
+      "rowPoint": [
+        185.34634,
+        2.92862
+      ],
+      "columnPoint": [
+        184.2008,
+        5.95122
+      ],
+      "new_row": 5,
+      "new_column": 7
+    },
+    {
+      "designator": "ENC01",
+      "diode": "D37",
+      "control": "ENCODER_1_PUSH",
+      "row": 3,
+      "column": 8,
+      "rowPoint": [
+        137.07618,
+        98.93299999999999
+      ],
+      "columnPoint": [
+        124.96037999999999,
+        98.45548
+      ],
+      "new_row": 5,
+      "new_column": 8
+    },
+    {
+      "designator": "ENC02",
+      "diode": "D38",
+      "control": "ENCODER_2_PUSH",
+      "row": 4,
+      "column": 0,
+      "rowPoint": [
+        160.06318,
+        98.93299999999999
+      ],
+      "columnPoint": [
+        147.96007999999998,
+        98.45548
+      ],
+      "new_row": 5,
+      "new_column": 9
+    }
+  ],
+  "matrix_pin_assignments": [
+    {
+      "net": "MATRIX_ROW1",
+      "old_net_on_pad": "MATRIX_ROW1",
+      "pad": "13"
+    },
+    {
+      "net": "MATRIX_ROW2",
+      "old_net_on_pad": "MATRIX_ROW5",
+      "pad": "49"
+    },
+    {
+      "net": "MATRIX_ROW3",
+      "old_net_on_pad": "MATRIX_ROW3",
+      "pad": "25"
+    },
+    {
+      "net": "MATRIX_ROW4",
+      "old_net_on_pad": "MATRIX_ROW2",
+      "pad": "16"
+    },
+    {
+      "net": "MATRIX_ROW5",
+      "old_net_on_pad": "MATRIX_ROW4",
+      "pad": "26"
+    },
+    {
+      "net": "MATRIX_COL1",
+      "old_net_on_pad": "MATRIX_COL7",
+      "pad": "56"
+    },
+    {
+      "net": "MATRIX_COL2",
+      "old_net_on_pad": "MATRIX_COL2",
+      "pad": "51"
+    },
+    {
+      "net": "MATRIX_COL3",
+      "old_net_on_pad": "MATRIX_COL1",
+      "pad": "50"
+    },
+    {
+      "net": "MATRIX_COL4",
+      "old_net_on_pad": "MATRIX_COL3",
+      "pad": "52"
+    },
+    {
+      "net": "MATRIX_COL5",
+      "old_net_on_pad": "MATRIX_COL4",
+      "pad": "53"
+    },
+    {
+      "net": "MATRIX_COL6",
+      "old_net_on_pad": "MATRIX_COL6",
+      "pad": "55"
+    },
+    {
+      "net": "MATRIX_COL7",
+      "old_net_on_pad": "MATRIX_COL5",
+      "pad": "54"
+    },
+    {
+      "net": "MATRIX_COL8",
+      "old_net_on_pad": "MATRIX_COL8",
+      "pad": "40"
+    },
+    {
+      "net": "MATRIX_COL9",
+      "old_net_on_pad": "MATRIX_COL9",
+      "pad": "41"
+    }
+  ],
+  "encoder_status_assignments": [
+    {
+      "net": "ENC1_A",
+      "old_net_on_pad": "ENC1_B",
+      "pad": "15",
+      "before_proxy": 56.438800000000015,
+      "after_proxy": 55.93842000000001
+    },
+    {
+      "net": "ENC1_B",
+      "old_net_on_pad": "ENC7_A",
+      "pad": "29",
+      "before_proxy": 67.94753999999999,
+      "after_proxy": 73.44917999999998
+    },
+    {
+      "net": "ENC2_A",
+      "old_net_on_pad": "ENC3_A",
+      "pad": "24",
+      "before_proxy": 65.51675999999999,
+      "after_proxy": 66.51751999999999
+    },
+    {
+      "net": "ENC2_B",
+      "old_net_on_pad": "ENC2_A",
+      "pad": "22",
+      "before_proxy": 71.09714,
+      "after_proxy": 70.59676
+    },
+    {
+      "net": "ENC3_A",
+      "old_net_on_pad": "ENC1_A",
+      "pad": "14",
+      "before_proxy": 89.51721999999998,
+      "after_proxy": 87.01531999999999
+    },
+    {
+      "net": "ENC6_A",
+      "old_net_on_pad": "ENC6_B",
+      "pad": "28",
+      "before_proxy": 91.01581999999998,
+      "after_proxy": 91.51619999999998
+    },
+    {
+      "net": "ENC6_B",
+      "old_net_on_pad": "ENC2_B",
+      "pad": "23",
+      "before_proxy": 96.59620000000001,
+      "after_proxy": 94.09683999999999
+    },
+    {
+      "net": "ENC7_A",
+      "old_net_on_pad": "ENC9_A",
+      "pad": "38",
+      "before_proxy": 115.01627999999997,
+      "after_proxy": 122.91567999999998
+    },
+    {
+      "net": "POWER_RED",
+      "old_net_on_pad": "POWER_RED",
+      "pad": "33",
+      "before_proxy": 6.052819999999997,
+      "after_proxy": 6.052819999999997
+    },
+    {
+      "net": "PANEL_RUN_LED",
+      "old_net_on_pad": "ENC5_B",
+      "pad": "47",
+      "before_proxy": 12.392660000000006,
+      "after_proxy": 18.895060000000015
+    },
+    {
+      "net": "SEED_LINK_LED",
+      "old_net_on_pad": "SEED_LINK_LED",
+      "pad": "35",
+      "before_proxy": 12.89304,
+      "after_proxy": 12.89304
+    },
+    {
+      "net": "ENC3_B",
+      "old_net_on_pad": "ENC6_A",
+      "pad": "27",
+      "before_proxy": 104.4956,
+      "after_proxy": 96.09581999999999
+    },
+    {
+      "net": "ENC9_A",
+      "old_net_on_pad": "ENC8_B",
+      "pad": "59",
+      "before_proxy": 118.82881999999998,
+      "after_proxy": 104.92993999999999
+    },
+    {
+      "net": "ENC9_B",
+      "old_net_on_pad": "ENC7_B",
+      "pad": "57",
+      "before_proxy": 115.54459999999999,
+      "after_proxy": 103.14685999999999
+    },
+    {
+      "net": "ENC4_A",
+      "old_net_on_pad": "ENC9_B",
+      "pad": "39",
+      "before_proxy": 124.91466,
+      "after_proxy": 123.41606
+    },
+    {
+      "net": "ENC4_B",
+      "old_net_on_pad": "ENC3_B",
+      "pad": "37",
+      "before_proxy": 130.49503999999996,
+      "after_proxy": 127.49529999999999
+    },
+    {
+      "net": "ENC5_A",
+      "old_net_on_pad": "ENC9_SW_D",
+      "pad": "48",
+      "before_proxy": 79.91602,
+      "after_proxy": 81.91499999999999
+    },
+    {
+      "net": "ENC5_B",
+      "old_net_on_pad": "ENC4_B",
+      "pad": "43",
+      "before_proxy": 86.49716000000001,
+      "after_proxy": 84.49563999999998
+    },
+    {
+      "net": "ENC9_SW_D",
+      "old_net_on_pad": "ENC8_A",
+      "pad": "58",
+      "before_proxy": 90.36812,
+      "after_proxy": 81.96833999999998
+    },
+    {
+      "net": "ENC7_B",
+      "old_net_on_pad": "ENC4_A",
+      "pad": "42",
+      "before_proxy": 128.99644,
+      "after_proxy": 129.99465999999998
+    },
+    {
+      "net": "ENC8_A",
+      "old_net_on_pad": "PANEL_RUN_LED",
+      "pad": "34",
+      "before_proxy": 146.41576,
+      "after_proxy": 143.91385999999997
+    },
+    {
+      "net": "ENC8_B",
+      "old_net_on_pad": "ENC5_A",
+      "pad": "44",
+      "before_proxy": 150.99537999999998,
+      "after_proxy": 153.99512
+    }
+  ],
+  "encoder_status_baseline_proxy": 1961.9518799999998,
+  "encoder_status_candidate_proxy": 1931.2534399999997,
+  "actual_matrix": {
+    "overview_length": 4447.8029,
+    "vias": 133,
+    "top_lines": 2842.6952307029874,
+    "bottom_lines": 1605.1076346875652
+  },
+  "actual_encoder": {
+    "overview_length": 2081.5541,
+    "vias": 74,
+    "top_lines": 1161.685096089244,
+    "bottom_lines": 919.8693075078216
+  },
+  "actual_status": {
+    "overview_length": 32.8908,
+    "vias": 4,
+    "top_lines": 14.120468117897367,
+    "bottom_lines": 18.770300061402693
+  }
+}

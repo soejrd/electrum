@@ -12,7 +12,7 @@ Keep one external USB-C port, operating as power sink and USB device. Accepted s
 | --- | --- |
 | USB-C D+ | Join A6/B6 locally; route through USB data ESD protection to micro-USB pin 3 D+ |
 | USB-C D− | Join A7/B7 locally; route through USB data ESD protection to micro-USB pin 2 D− |
-| Micro-USB pin 1 VBUS | **5V_MAIN after switch/eFuse**, never raw connector VBUS |
+| Micro-USB pin 1 VBUS | **5V_MAIN after the eFuse**, never raw connector VBUS |
 | Micro-USB pin 5 GND | Common ground |
 | Micro-USB pin 4 ID | NC, device only |
 | Seed physical pin 39 VIN | **NC in this selected route**; module receives protected power through micro-USB |
@@ -22,9 +22,17 @@ Keep one external USB-C port, operating as power sink and USB device. Accepted s
 
 Use a USB 2.0 receptacle rated for ≥3 A, with all required VBUS/GND contacts connected. Keep D+/D− together over continuous ground; target 90 Ω differential on PCB and use a short shielded USB pigtail with strain relief. Terminate it to PCB pads or a secured connector; do not add a breakout module. Check the pigtail plug's contact numbering, continuity and color coding before assembly.
 
+Owner decision, 6 November 2026: retain the personal build's two-layer, nominal 1.6 mm, 1 oz board. For phase 5.2, use a compact USB Full Speed pair with 0.254 mm nominal traces, short process-compatible pad escapes and a continuous ground reference; record impedance as **unverified**. The nominal FR-4 Dk ≈ 4.5 is a calculation assumption, not a fabrication guarantee. This accepts departure from the 90 Ω layout target; it does not establish USB signal integrity or replace host/cable testing.
+
+Measured on the 5.2 revision ([snapshot](tasks/pcb/evidence/05_2_handcheck2_snapshot.json)), not assumed: both nets are 0.254 mm wide throughout; the closest DP–DN centre spacing is 0.500 mm, i.e. a **0.246 mm edge gap**, not the 0.152 mm first recorded; the pair runs mainly on the bottom layer (≈64 mm DP / ≈61 mm DN) with ≈9 mm / ≈7 mm on top and **8 transition vias**; net lengths differ by ≈4.3 mm (≈29 ps, negligible at 12 Mbit/s), which shows the pair is not closely coupled end to end.
+
+No controlled-impedance stackup is specified, so this geometry is **estimated at roughly 130–150 Ω differential** on 1.6 mm FR-4 — well above the 90 Ω target and accepted for Full Speed, whose slow edges tolerate the mismatch. At Full Speed the practical risk is the **return path**, not the impedance number: the pair's corridor holds seven foreign bottom-layer tracks, including a 34 mm 5V_MAIN run, so stretches of the pair have no uninterrupted ground directly beneath them. That is the remaining USB item — keep the pair short with a continuous reference, and settle common-mode/EMI behaviour by host and cable testing rather than by calculation. Do not add a four-layer stackup or an impedance coupon for this build.
+
+**Open, does not block 5.2:** the reference-continuity review above is measured but not resolved; no impedance coupon, TDR or eye-diagram measurement exists, and no host/cable test has been run.
+
 USBLC6-2SC6 sits next to USB-C, pinout per manufacturer: pins 1/6 one data line, 3/4 the other, pin 2 GND and pin 5 connector VBUS. Verify symbol/footprint orientation. Connect shield tabs to a shield net with 1 nF / 1 kV and 1 MΩ to ground, plus an unpopulated 0 Ω bonding option; final chassis bonding follows enclosure construction.
 
-Do not connect raw USB-C VBUS directly to the pigtail: that would bypass the rear switch and protection. Any separate service cable must be disconnected during normal operation; it can independently power Seed. Firmware still needs stereo audio/MIDI descriptors, routing and host validation; the physical interface is specified here.
+Do not connect raw USB-C VBUS directly to the pigtail: that would bypass the eFuse and its protection. Any separate service cable must be disconnected during normal operation; it can independently power Seed. Firmware still needs stereo audio/MIDI descriptors, routing and host validation; the physical interface is specified here.
 
 ## Pigtail layout exception
 
@@ -34,9 +42,9 @@ Owner decision, 5 November 2026: the pigtail termination currently uses footprin
 
 3.5 mm **Type A**: tip=current return (DIN 5), ring=current source (DIN 4), sleeve=shield (DIN 2).
 
-Both MIDI sockets are **XKB PJ-320A**, LCSC [C2884926](https://www.lcsc.com/product-detail/C2884926.html) — the same part as the audio jacks, so one outline covers every panel opening. Pads are numbered 2, 3, 4, 5: **pad 4 = tip, pad 2 = ring, pad 5 = sleeve, pad 3 = switch (unused, No-Connect)**. CN4 is MIDI IN and CN5 is MIDI OUT. The mapping follows the manufacturer drawing by contact, not by number; confirm it on the physical parts with a plug before ordering the PCB ([audio.md](audio.md#jacks)).
+Both MIDI sockets use **XKB PJ-3200 / C2689690**, selected for all five jacks on 20 November 2026. **Pad 4 = tip, pad 2 = ring, pad 3 = sleeve**; there is no switch contact or pad 5. The manufacturer's diagram/top-view footprint and replacement checks are in [audio](audio.md#jacks). Owner schematic/PCB replacement is pending. Transfer the old sleeve nets from pad 5 to new pad 3 and remove old pad-3 NC flags; retain the Type A signal roles below.
 
-| Ref | tip (4) | ring (2) | sleeve (5) |
+| Ref | tip (4) | ring (2) | sleeve (3) |
 | --- | --- | --- | --- |
 | CN4 MIDI IN | `MIDI_IN_CATHODE` | `MIDI_IN_RING` | `MIDI_IN_SLEEVE_ISO` |
 | CN5 MIDI OUT | `MIDI_OUT_TIP` | `MIDI_OUT_RING` | GND |
@@ -57,4 +65,4 @@ Sources: [Everlight H11LX](https://en.everlight.com/wp-content/plugins/ItemRelat
 
 ## Programming
 
-Provide access to Seed BOOT/RESET and micro-USB/SWD recovery. Provide panel SWD. A panel update protocol/bootloader is later firmware work, not an extra external connector requirement.
+Provide access to Seed BOOT/RESET and micro-USB/SWD recovery. Provide panel SWD; the net-level gap list is recorded in [controller recovery access](controller.md#recovery-access-additions--documented-9-november-2026). A panel update protocol/bootloader is later firmware work, not an extra external connector requirement.

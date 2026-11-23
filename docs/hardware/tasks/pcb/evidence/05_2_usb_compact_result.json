@@ -1,0 +1,6113 @@
+{
+  "status": "partial",
+  "operation": "route",
+  "rules": {
+    "default": {
+      "clearanceMm": 0.152,
+      "edgeClearanceMm": 0.3,
+      "minTrackWidthMm": 0.127,
+      "preferredTrackWidthMm": 0.254,
+      "via": {
+        "minDiameterMm": 0.61,
+        "preferredDiameterMm": 0.61,
+        "minDrillMm": 0.305,
+        "preferredDrillMm": 0.305
+      }
+    },
+    "nets": [
+      {
+        "net": "$1N111",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N114",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N117",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N120",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N123",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N141",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N144",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N147",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N153",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N156",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N157",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N158",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N161",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N162",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N163",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N166",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N167",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N168",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N171",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N172",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N173",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N176",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N177",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N178",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N181",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N182",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N183",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N188",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N196",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N197",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N198",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N199",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N200",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N201",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N21",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N239",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N24",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N241",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N27",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N30",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N33",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N36",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N39",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N42",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N45",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N48",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N51",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N54",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N57",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N60",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N63",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N66",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N69",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N72",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N75",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N78",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N81",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N84",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N87",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N90",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N93",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N96",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "3V3_PANEL",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "3V3_SEED",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "5V_MAIN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "AUDIO_IN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "AUDIO_IN_TIP",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "AUDIO_OUT_L",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "AUDIO_OUT_R",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "CC_INT_N",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "CC_SCL",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "CC_SDA",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "CC_VBUS_DET",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "EFUSE_DVDT",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "EFUSE_EN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "EFUSE_FLT",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "EFUSE_ILM",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "EFUSE_OVLO",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC1_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC1_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC1_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC2_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC2_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC2_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC3_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC3_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC3_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC4_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC4_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC4_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC5_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC5_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC5_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC6_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC6_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC6_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC7_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC7_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC7_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC8_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC8_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC8_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC9_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC9_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC9_SW_D",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "G0_PB12_EFUSE_EN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "GND",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_CAP_MINUS",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_CAP_PLUS",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_EN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_HPVDD",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_HPVSS",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_INL",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_INL_MINUS",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_INR",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_INR_MINUS",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_L",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_R",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_SEED_EN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL1",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL2",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL3",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL4",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL5",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL6",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL7",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL8",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL9",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_ROW3",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_ROW4",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_ROW5",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MCU_LED",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_IN_ANODE",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_IN_CATHODE",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_IN_RING",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_IN_SLEEVE_ISO",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_OUT_DRAIN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_OUT_RING",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_OUT_TIP",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_RX",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_TX_GATE",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_TX_SEED",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "NRST",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "OLED_SCL",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "OLED_SDA",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "PANEL_MAIN_RX",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "PANEL_MAIN_TX",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "POT_WIPER",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "POWER_RED",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "POWER_RED_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "PWR_IN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "SEED3V3_SENSE",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "SWCLK_BOOT0",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "SWDIO",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "USB_CC1",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "USB_CC2",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "USB_DN",
+        "values": {
+          "clearanceMm": 0.16,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ],
+          "differential": {
+            "trackWidthMm": 0.254,
+            "gapMm": 0.152,
+            "maxSkewMm": 1,
+            "maxUncoupledLengthMm": 5
+          }
+        }
+      },
+      {
+        "net": "USB_DP",
+        "values": {
+          "clearanceMm": 0.16,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ],
+          "differential": {
+            "trackWidthMm": 0.254,
+            "gapMm": 0.152,
+            "maxSkewMm": 1,
+            "maxUncoupledLengthMm": 5
+          }
+        }
+      },
+      {
+        "net": "USB_SHIELD",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "VBUS_PORT",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "VBUS_SENSE",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "VOLUME",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      }
+    ],
+    "differentialPairs": [
+      {
+        "id": "USB_FS",
+        "positive": "USB_DP",
+        "negative": "USB_DN"
+      }
+    ],
+    "netClasses": [
+      {
+        "name": "GND",
+        "nets": [
+          "GND"
+        ],
+        "values": {
+          "clearanceMm": 0.10199878,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.49999899999999997,
+            "preferredDiameterMm": 0.61000132,
+            "minDrillMm": 0.29999939999999997,
+            "preferredDrillMm": 0.30499812
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "name": "5V_MAIN",
+        "nets": [
+          "5V_MAIN"
+        ],
+        "values": {
+          "clearanceMm": 0.10199878,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.49999899999999997,
+            "preferredDiameterMm": 0.61000132,
+            "minDrillMm": 0.29999939999999997,
+            "preferredDrillMm": 0.30499812
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "name": "3V3_PANEL",
+        "nets": [
+          "3V3_PANEL"
+        ],
+        "values": {
+          "clearanceMm": 0.10199878,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.49999899999999997,
+            "preferredDiameterMm": 0.61000132,
+            "minDrillMm": 0.29999939999999997,
+            "preferredDrillMm": 0.30499812
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "name": "VBUSPORT",
+        "nets": [
+          "VBUS_PORT"
+        ],
+        "values": {
+          "clearanceMm": 0.10199878,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.49999899999999997,
+            "preferredDiameterMm": 0.61000132,
+            "minDrillMm": 0.29999939999999997,
+            "preferredDrillMm": 0.30499812
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      }
+    ]
+  },
+  "clearRouting": {
+    "tracks": [
+      "USB_DP",
+      "USB_DN"
+    ],
+    "vias": [
+      "USB_DP",
+      "USB_DN"
+    ]
+  },
+  "copper": {
+    "tracks": [
+      {
+        "id": "easyeda-wasm-track-0",
+        "net": "USB_DN",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 28.5501,
+            "y": -90.8511
+          },
+          {
+            "x": 28.5501,
+            "y": -93.14930000000001
+          }
+        ]
+      },
+      {
+        "id": "easyeda-wasm-track-1",
+        "net": "USB_DN",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 31.230199999999996,
+            "y": -96.8401
+          },
+          {
+            "x": 31.230199999999996,
+            "y": -97.8561
+          }
+        ]
+      },
+      {
+        "id": "easyeda-wasm-track-2",
+        "net": "USB_DN",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 31.230199999999996,
+            "y": -97.8561
+          },
+          {
+            "x": 31.230199999999996,
+            "y": -97.60210000000006
+          },
+          {
+            "x": 27.788099999999986,
+            "y": -94.16000000000005
+          }
+        ]
+      },
+      {
+        "id": "easyeda-wasm-track-3",
+        "net": "USB_DN",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 27.788099999999986,
+            "y": -94.16000000000005
+          },
+          {
+            "x": 27.788099999999986,
+            "y": -93.91130000000003
+          },
+          {
+            "x": 28.5501,
+            "y": -93.14930000000001
+          }
+        ]
+      },
+      {
+        "id": "easyeda-wasm-track-4",
+        "net": "USB_DN",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 30.230199999999996,
+            "y": -96.8401
+          },
+          {
+            "x": 30.230199999999996,
+            "y": -97.6021
+          },
+          {
+            "x": 30.4842,
+            "y": -97.8561
+          },
+          {
+            "x": 30.97619999999999,
+            "y": -97.8561
+          },
+          {
+            "x": 31.230199999999996,
+            "y": -97.60210000000001
+          },
+          {
+            "x": 31.230199999999996,
+            "y": -96.8401
+          }
+        ]
+      },
+      {
+        "id": "easyeda-wasm-track-5",
+        "net": "USB_DN",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 78.50030000000001,
+            "y": -84.0002
+          },
+          {
+            "x": 78.27725000000001,
+            "y": -84.22325000000001
+          },
+          {
+            "x": 78.27725000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 78.02325,
+            "y": -86.9972
+          },
+          {
+            "x": 77.76925,
+            "y": -86.9972
+          },
+          {
+            "x": 77.51525000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 77.26125,
+            "y": -86.9972
+          },
+          {
+            "x": 77.00725,
+            "y": -86.9972
+          },
+          {
+            "x": 76.75325000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 76.49925,
+            "y": -86.9972
+          },
+          {
+            "x": 76.24525,
+            "y": -86.9972
+          },
+          {
+            "x": 75.99125000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 75.73725,
+            "y": -86.9972
+          },
+          {
+            "x": 75.48325,
+            "y": -86.9972
+          },
+          {
+            "x": 75.22925000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 74.97525,
+            "y": -86.9972
+          },
+          {
+            "x": 74.72125,
+            "y": -86.9972
+          },
+          {
+            "x": 74.46725,
+            "y": -86.9972
+          },
+          {
+            "x": 74.21325000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 73.95925000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 73.70525,
+            "y": -86.9972
+          },
+          {
+            "x": 73.45125000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 73.19725000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 72.94325,
+            "y": -86.9972
+          },
+          {
+            "x": 72.68925000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 72.43525000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 72.18125,
+            "y": -86.9972
+          },
+          {
+            "x": 71.92725000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 71.67325000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 71.41925,
+            "y": -86.9972
+          },
+          {
+            "x": 71.16525000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 70.91125000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 70.65725,
+            "y": -86.9972
+          },
+          {
+            "x": 70.40325000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 70.14925000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 69.89525000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 69.64125000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 69.38725000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 69.13325000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 68.87925000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 68.62525000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 68.37125000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 68.11725000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 67.86325000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 67.60925000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 67.35525000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 67.10125000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 66.84725000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 66.59325000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 66.33925000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 66.08525000000003,
+            "y": -86.9972
+          },
+          {
+            "x": 65.83125000000003,
+            "y": -86.9972
+          },
+          {
+            "x": 65.57725000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 65.32325000000003,
+            "y": -86.9972
+          },
+          {
+            "x": 65.06925000000003,
+            "y": -86.9972
+          },
+          {
+            "x": 64.81525000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 64.56125000000003,
+            "y": -86.9972
+          },
+          {
+            "x": 64.30725000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 64.05325000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 63.79925000000003,
+            "y": -86.9972
+          },
+          {
+            "x": 63.545250000000024,
+            "y": -86.9972
+          },
+          {
+            "x": 63.29125000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 63.03725000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 62.783250000000024,
+            "y": -86.9972
+          },
+          {
+            "x": 62.52925000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 62.275250000000014,
+            "y": -86.9972
+          },
+          {
+            "x": 62.021250000000016,
+            "y": -86.9972
+          },
+          {
+            "x": 61.76725000000002,
+            "y": -86.9972
+          },
+          {
+            "x": 61.51325000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 61.25925000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 61.00525000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 60.75125000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 60.49725000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 60.24325,
+            "y": -86.9972
+          },
+          {
+            "x": 59.989250000000006,
+            "y": -86.9972
+          },
+          {
+            "x": 59.73525000000001,
+            "y": -86.9972
+          },
+          {
+            "x": 59.48125,
+            "y": -86.9972
+          },
+          {
+            "x": 59.22725,
+            "y": -86.9972
+          },
+          {
+            "x": 58.97325,
+            "y": -86.9972
+          },
+          {
+            "x": 58.71925,
+            "y": -86.9972
+          },
+          {
+            "x": 58.46525,
+            "y": -86.9972
+          },
+          {
+            "x": 58.21124999999999,
+            "y": -86.9972
+          },
+          {
+            "x": 57.957249999999995,
+            "y": -86.9972
+          },
+          {
+            "x": 57.70325,
+            "y": -86.9972
+          },
+          {
+            "x": 57.44924999999999,
+            "y": -86.9972
+          },
+          {
+            "x": 57.19524999999999,
+            "y": -86.9972
+          },
+          {
+            "x": 56.94124999999999,
+            "y": -86.9972
+          },
+          {
+            "x": 56.68724999999999,
+            "y": -86.9972
+          },
+          {
+            "x": 56.43324999999999,
+            "y": -86.9972
+          },
+          {
+            "x": 56.17924999999998,
+            "y": -86.9972
+          },
+          {
+            "x": 55.925249999999984,
+            "y": -86.9972
+          },
+          {
+            "x": 55.671249999999986,
+            "y": -86.9972
+          },
+          {
+            "x": 55.41724999999998,
+            "y": -86.9972
+          },
+          {
+            "x": 55.16324999999998,
+            "y": -86.9972
+          },
+          {
+            "x": 54.90924999999998,
+            "y": -86.9972
+          },
+          {
+            "x": 54.65524999999998,
+            "y": -86.9972
+          },
+          {
+            "x": 54.401249999999976,
+            "y": -86.9972
+          },
+          {
+            "x": 54.14724999999997,
+            "y": -86.9972
+          },
+          {
+            "x": 53.89324999999997,
+            "y": -86.9972
+          },
+          {
+            "x": 53.639249999999976,
+            "y": -86.9972
+          },
+          {
+            "x": 53.38524999999997,
+            "y": -86.9972
+          },
+          {
+            "x": 53.131249999999966,
+            "y": -86.9972
+          },
+          {
+            "x": 52.87724999999997,
+            "y": -86.9972
+          },
+          {
+            "x": 52.62324999999997,
+            "y": -86.9972
+          },
+          {
+            "x": 52.369249999999965,
+            "y": -86.9972
+          },
+          {
+            "x": 52.11524999999996,
+            "y": -86.9972
+          },
+          {
+            "x": 51.86124999999996,
+            "y": -86.9972
+          },
+          {
+            "x": 51.607249999999965,
+            "y": -86.9972
+          },
+          {
+            "x": 51.35324999999996,
+            "y": -86.9972
+          },
+          {
+            "x": 51.099249999999955,
+            "y": -86.9972
+          },
+          {
+            "x": 50.84524999999996,
+            "y": -86.9972
+          },
+          {
+            "x": 50.59124999999996,
+            "y": -86.9972
+          },
+          {
+            "x": 50.337249999999955,
+            "y": -86.9972
+          },
+          {
+            "x": 50.08324999999995,
+            "y": -86.9972
+          },
+          {
+            "x": 49.82924999999995,
+            "y": -86.9972
+          },
+          {
+            "x": 49.575249999999954,
+            "y": -86.9972
+          },
+          {
+            "x": 49.32124999999995,
+            "y": -86.9972
+          },
+          {
+            "x": 49.067249999999945,
+            "y": -86.9972
+          },
+          {
+            "x": 48.81324999999995,
+            "y": -86.9972
+          },
+          {
+            "x": 48.55924999999995,
+            "y": -86.9972
+          },
+          {
+            "x": 48.305249999999944,
+            "y": -86.9972
+          },
+          {
+            "x": 48.05124999999994,
+            "y": -86.9972
+          },
+          {
+            "x": 47.79724999999994,
+            "y": -86.9972
+          },
+          {
+            "x": 47.543249999999944,
+            "y": -86.9972
+          },
+          {
+            "x": 47.289249999999946,
+            "y": -86.9972
+          },
+          {
+            "x": 47.03524999999995,
+            "y": -86.9972
+          },
+          {
+            "x": 46.78124999999995,
+            "y": -86.9972
+          },
+          {
+            "x": 46.52724999999995,
+            "y": -86.9972
+          },
+          {
+            "x": 46.273249999999955,
+            "y": -86.9972
+          },
+          {
+            "x": 46.01924999999996,
+            "y": -86.9972
+          },
+          {
+            "x": 45.76524999999996,
+            "y": -86.9972
+          },
+          {
+            "x": 45.51124999999996,
+            "y": -86.9972
+          },
+          {
+            "x": 45.257249999999964,
+            "y": -86.9972
+          },
+          {
+            "x": 45.003249999999966,
+            "y": -86.9972
+          },
+          {
+            "x": 44.74924999999997,
+            "y": -86.9972
+          },
+          {
+            "x": 44.49524999999997,
+            "y": -86.9972
+          },
+          {
+            "x": 44.24124999999997,
+            "y": -86.9972
+          },
+          {
+            "x": 43.987249999999975,
+            "y": -86.9972
+          },
+          {
+            "x": 43.73324999999998,
+            "y": -86.9972
+          },
+          {
+            "x": 43.47924999999998,
+            "y": -86.9972
+          },
+          {
+            "x": 43.22524999999998,
+            "y": -86.9972
+          },
+          {
+            "x": 42.97124999999998,
+            "y": -86.9972
+          },
+          {
+            "x": 42.717249999999986,
+            "y": -86.9972
+          },
+          {
+            "x": 42.70616464683842,
+            "y": -86.9972
+          },
+          {
+            "x": 42.52655952441703,
+            "y": -87.1768051224214
+          },
+          {
+            "x": 42.34695440199565,
+            "y": -87.35641024484278
+          },
+          {
+            "x": 42.16734927957427,
+            "y": -87.53601536726416
+          },
+          {
+            "x": 41.98774415715288,
+            "y": -87.71562048968553
+          },
+          {
+            "x": 41.808139034731504,
+            "y": -87.89522561210691
+          },
+          {
+            "x": 41.62853391231012,
+            "y": -88.0748307345283
+          },
+          {
+            "x": 41.44892878988873,
+            "y": -88.2544358569497
+          },
+          {
+            "x": 41.269323667467354,
+            "y": -88.43404097937108
+          },
+          {
+            "x": 41.08971854504597,
+            "y": -88.61364610179245
+          },
+          {
+            "x": 40.91011342262458,
+            "y": -88.79325122421383
+          },
+          {
+            "x": 40.730508300203205,
+            "y": -88.97285634663521
+          },
+          {
+            "x": 40.55090317778182,
+            "y": -89.1524614690566
+          },
+          {
+            "x": 40.371298055360434,
+            "y": -89.332066591478
+          },
+          {
+            "x": 40.191692932939056,
+            "y": -89.51167171389937
+          },
+          {
+            "x": 40.01208781051767,
+            "y": -89.69127683632075
+          },
+          {
+            "x": 39.83248268809629,
+            "y": -89.87088195874213
+          },
+          {
+            "x": 39.6528775656749,
+            "y": -90.05048708116351
+          },
+          {
+            "x": 39.47327244325352,
+            "y": -90.2300922035849
+          },
+          {
+            "x": 39.29366732083214,
+            "y": -90.40969732600628
+          },
+          {
+            "x": 39.11406219841075,
+            "y": -90.58930244842767
+          },
+          {
+            "x": 38.93445707598937,
+            "y": -90.76890757084905
+          },
+          {
+            "x": 38.75485195356799,
+            "y": -90.94851269327043
+          },
+          {
+            "x": 38.575246831146615,
+            "y": -91.12811781569181
+          },
+          {
+            "x": 38.39564170872522,
+            "y": -91.3077229381132
+          },
+          {
+            "x": 38.216036586303844,
+            "y": -91.48732806053458
+          },
+          {
+            "x": 38.036431463882465,
+            "y": -91.66693318295597
+          },
+          {
+            "x": 37.85682634146107,
+            "y": -91.84653830537735
+          },
+          {
+            "x": 37.677221219039694,
+            "y": -92.02614342779873
+          },
+          {
+            "x": 37.497616096618316,
+            "y": -92.20574855022011
+          },
+          {
+            "x": 37.31801097419692,
+            "y": -92.38535367264149
+          },
+          {
+            "x": 37.138405851775545,
+            "y": -92.56495879506288
+          },
+          {
+            "x": 36.95880072935417,
+            "y": -92.74456391748426
+          },
+          {
+            "x": 36.779195606932774,
+            "y": -92.92416903990565
+          },
+          {
+            "x": 36.599590484511396,
+            "y": -93.10377416232703
+          },
+          {
+            "x": 36.41998536209002,
+            "y": -93.2833792847484
+          },
+          {
+            "x": 36.24038023966864,
+            "y": -93.46298440716978
+          },
+          {
+            "x": 36.060775117247246,
+            "y": -93.64258952959116
+          },
+          {
+            "x": 35.88116999482587,
+            "y": -93.82219465201256
+          },
+          {
+            "x": 35.70156487240449,
+            "y": -94.00179977443395
+          },
+          {
+            "x": 35.5219597499831,
+            "y": -94.18140489685533
+          },
+          {
+            "x": 35.34235462756172,
+            "y": -94.3610100192767
+          },
+          {
+            "x": 35.16274950514034,
+            "y": -94.54061514169808
+          },
+          {
+            "x": 34.98314438271895,
+            "y": -94.72022026411946
+          },
+          {
+            "x": 34.80353926029757,
+            "y": -94.89982538654085
+          },
+          {
+            "x": 34.62393413787619,
+            "y": -95.07943050896223
+          },
+          {
+            "x": 34.4443290154548,
+            "y": -95.25903563138363
+          },
+          {
+            "x": 34.26472389303342,
+            "y": -95.438640753805
+          },
+          {
+            "x": 34.08511877061204,
+            "y": -95.61824587622638
+          },
+          {
+            "x": 33.90551364819066,
+            "y": -95.79785099864776
+          },
+          {
+            "x": 33.72590852576927,
+            "y": -95.97745612106915
+          },
+          {
+            "x": 33.54630340334789,
+            "y": -96.15706124349053
+          },
+          {
+            "x": 33.366698280926514,
+            "y": -96.33666636591191
+          },
+          {
+            "x": 33.18709315850512,
+            "y": -96.5162714883333
+          },
+          {
+            "x": 33.00748803608374,
+            "y": -96.69587661075468
+          },
+          {
+            "x": 32.827882913662364,
+            "y": -96.87548173317606
+          },
+          {
+            "x": 32.648277791240986,
+            "y": -97.05508685559744
+          },
+          {
+            "x": 32.46867266881959,
+            "y": -97.23469197801883
+          },
+          {
+            "x": 32.289067546398215,
+            "y": -97.41429710044021
+          },
+          {
+            "x": 32.10946242397682,
+            "y": -97.5939022228616
+          },
+          {
+            "x": 32.02725000000021,
+            "y": -97.67611464683822
+          },
+          {
+            "x": 32.02725000000021,
+            "y": -97.9301146468382
+          },
+          {
+            "x": 32.02725000000021,
+            "y": -98.10586464683806
+          },
+          {
+            "x": 31.84764487757883,
+            "y": -98.28546976925944
+          },
+          {
+            "x": 31.668039755157437,
+            "y": -98.46507489168081
+          },
+          {
+            "x": 31.48843463273606,
+            "y": -98.64468001410219
+          },
+          {
+            "x": 31.48616464683849,
+            "y": -98.64694999999978
+          },
+          {
+            "x": 31.232164646838484,
+            "y": -98.64694999999978
+          },
+          {
+            "x": 30.723828336105257,
+            "y": -98.13861368926655
+          },
+          {
+            "x": 30.61569904242826,
+            "y": -98.13861368926655
+          }
+        ]
+      },
+      {
+        "id": "easyeda-wasm-track-6",
+        "net": "USB_DN",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 30.61569904242826,
+            "y": -98.13861368926655
+          },
+          {
+            "x": 30.976200000000006,
+            "y": -98.13861368926655
+          },
+          {
+            "x": 31.230199999999996,
+            "y": -97.88461368926654
+          },
+          {
+            "x": 31.230199999999996,
+            "y": -96.8401
+          }
+        ]
+      },
+      {
+        "id": "easyeda-wasm-track-7",
+        "net": "USB_DP",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 30.450099999999992,
+            "y": -90.8511
+          },
+          {
+            "x": 30.450099999999992,
+            "y": -90.59710000000001
+          },
+          {
+            "x": 30.9581,
+            "y": -90.0891
+          }
+        ]
+      },
+      {
+        "id": "easyeda-wasm-track-8",
+        "net": "USB_DP",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 30.9581,
+            "y": -90.0891
+          },
+          {
+            "x": 30.9581,
+            "y": -92.64129999999999
+          },
+          {
+            "x": 31.212100000000007,
+            "y": -92.89529999999999
+          }
+        ]
+      },
+      {
+        "id": "easyeda-wasm-track-9",
+        "net": "USB_DP",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 31.212100000000007,
+            "y": -92.89529999999999
+          },
+          {
+            "x": 30.70410000000001,
+            "y": -92.89529999999999
+          },
+          {
+            "x": 30.450099999999992,
+            "y": -93.14930000000001
+          }
+        ]
+      },
+      {
+        "id": "easyeda-wasm-track-10",
+        "net": "USB_DP",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 30.730000000000004,
+            "y": -96.8401
+          },
+          {
+            "x": 30.730000000000004,
+            "y": -95.8241
+          },
+          {
+            "x": 30.704099999999997,
+            "y": -95.79820000000001
+          }
+        ]
+      },
+      {
+        "id": "easyeda-wasm-track-11",
+        "net": "USB_DP",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 30.704099999999997,
+            "y": -95.79820000000001
+          },
+          {
+            "x": 30.704099999999997,
+            "y": -94.27420000000002
+          },
+          {
+            "x": 30.450099999999992,
+            "y": -94.02020000000002
+          }
+        ]
+      },
+      {
+        "id": "easyeda-wasm-track-12",
+        "net": "USB_DP",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 30.450099999999992,
+            "y": -94.02020000000002
+          },
+          {
+            "x": 30.450099999999992,
+            "y": -93.14930000000001
+          }
+        ]
+      },
+      {
+        "id": "easyeda-wasm-track-13",
+        "net": "USB_DP",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 29.730000000000004,
+            "y": -96.8401
+          },
+          {
+            "x": 29.730000000000004,
+            "y": -96.07810000000002
+          },
+          {
+            "x": 29.98400000000001,
+            "y": -95.82410000000002
+          },
+          {
+            "x": 30.49200000000002,
+            "y": -95.82410000000002
+          },
+          {
+            "x": 30.730000000000004,
+            "y": -96.0621
+          },
+          {
+            "x": 30.730000000000004,
+            "y": -96.8401
+          }
+        ]
+      },
+      {
+        "id": "easyeda-wasm-track-14",
+        "net": "USB_DP",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 81.0002,
+            "y": -84.0002
+          },
+          {
+            "x": 79.29325,
+            "y": -85.70715000000001
+          },
+          {
+            "x": 79.29325,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 79.03925000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 78.78525,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 78.53125,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 78.27725000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 78.02325,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 77.76925,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 77.51525000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 77.26125,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 77.00725,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 76.75325000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 76.49925,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 76.24525,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 75.99125000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 75.73725,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 75.48325,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 75.22925000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 74.97525,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 74.72125,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 74.46725,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 74.21325000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 73.95925000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 73.70525,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 73.45125000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 73.19725000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 72.94325,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 72.68925000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 72.43525000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 72.18125,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 71.92725000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 71.67325000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 71.41925,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 71.16525000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 70.91125000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 70.65725,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 70.40325000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 70.14925000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 69.89525000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 69.64125000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 69.38725000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 69.13325000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 68.87925000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 68.62525000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 68.37125000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 68.11725000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 67.86325000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 67.60925000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 67.35525000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 67.10125000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 66.84725000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 66.59325000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 66.33925000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 66.08525000000003,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 65.83125000000003,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 65.57725000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 65.32325000000003,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 65.06925000000003,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 64.81525000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 64.56125000000003,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 64.30725000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 64.05325000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 63.79925000000003,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 63.545250000000024,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 63.29125000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 63.03725000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 62.783250000000024,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 62.52925000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 62.275250000000014,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 62.021250000000016,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 61.76725000000002,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 61.51325000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 61.25925000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 61.00525000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 60.75125000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 60.49725000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 60.24325,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 59.989250000000006,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 59.73525000000001,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 59.48125,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 59.22725,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 58.97325,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 58.71925,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 58.46525,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 58.21124999999999,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 57.957249999999995,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 57.70325,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 57.44924999999999,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 57.19524999999999,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 56.94124999999999,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 56.68724999999999,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 56.43324999999999,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 56.17924999999998,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 55.925249999999984,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 55.671249999999986,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 55.41724999999998,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 55.16324999999998,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 54.90924999999998,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 54.65524999999998,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 54.401249999999976,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 54.14724999999997,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 53.89324999999997,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 53.639249999999976,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 53.38524999999997,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 53.131249999999966,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 52.87724999999997,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 52.62324999999997,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 52.369249999999965,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 52.11524999999996,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 51.86124999999996,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 51.607249999999965,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 51.35324999999996,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 51.099249999999955,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 50.84524999999996,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 50.59124999999996,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 50.337249999999955,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 50.08324999999995,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 49.82924999999995,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 49.575249999999954,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 49.32124999999995,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 49.067249999999945,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 48.81324999999995,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 48.55924999999995,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 48.305249999999944,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 48.05124999999994,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 47.79724999999994,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 47.543249999999944,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 47.289249999999946,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 47.03524999999995,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 46.78124999999995,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 46.52724999999995,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 46.273249999999955,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 46.01924999999996,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 45.76524999999996,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 45.51124999999996,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 45.257249999999964,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 45.003249999999966,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 44.74924999999997,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 44.49524999999997,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 44.24124999999997,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 43.987249999999975,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 43.73324999999998,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 43.47924999999998,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 43.22524999999998,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 42.97124999999998,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 42.8743353531619,
+            "y": -87.40320000000001
+          },
+          {
+            "x": 42.69473023074051,
+            "y": -87.5828051224214
+          },
+          {
+            "x": 42.51512510831913,
+            "y": -87.76241024484278
+          },
+          {
+            "x": 42.33551998589775,
+            "y": -87.94201536726416
+          },
+          {
+            "x": 42.15591486347636,
+            "y": -88.12162048968554
+          },
+          {
+            "x": 41.97630974105498,
+            "y": -88.30122561210692
+          },
+          {
+            "x": 41.7967046186336,
+            "y": -88.48083073452831
+          },
+          {
+            "x": 41.61709949621221,
+            "y": -88.6604358569497
+          },
+          {
+            "x": 41.437494373790834,
+            "y": -88.84004097937108
+          },
+          {
+            "x": 41.25788925136945,
+            "y": -89.01964610179246
+          },
+          {
+            "x": 41.07828412894806,
+            "y": -89.19925122421384
+          },
+          {
+            "x": 40.898679006526685,
+            "y": -89.37885634663522
+          },
+          {
+            "x": 40.7190738841053,
+            "y": -89.55846146905661
+          },
+          {
+            "x": 40.539468761683914,
+            "y": -89.738066591478
+          },
+          {
+            "x": 40.359863639262535,
+            "y": -89.91767171389938
+          },
+          {
+            "x": 40.18025851684115,
+            "y": -90.09727683632076
+          },
+          {
+            "x": 40.00065339441977,
+            "y": -90.27688195874214
+          },
+          {
+            "x": 39.82104827199838,
+            "y": -90.45648708116352
+          },
+          {
+            "x": 39.641443149577,
+            "y": -90.63609220358491
+          },
+          {
+            "x": 39.46183802715562,
+            "y": -90.81569732600629
+          },
+          {
+            "x": 39.28223290473423,
+            "y": -90.99530244842768
+          },
+          {
+            "x": 39.10262778231285,
+            "y": -91.17490757084906
+          },
+          {
+            "x": 38.92302265989147,
+            "y": -91.35451269327044
+          },
+          {
+            "x": 38.743417537470094,
+            "y": -91.53411781569181
+          },
+          {
+            "x": 38.5638124150487,
+            "y": -91.71372293811321
+          },
+          {
+            "x": 38.38420729262732,
+            "y": -91.89332806053459
+          },
+          {
+            "x": 38.204602170205945,
+            "y": -92.07293318295598
+          },
+          {
+            "x": 38.02499704778455,
+            "y": -92.25253830537736
+          },
+          {
+            "x": 37.845391925363174,
+            "y": -92.43214342779874
+          },
+          {
+            "x": 37.665786802941795,
+            "y": -92.61174855022011
+          },
+          {
+            "x": 37.4861816805204,
+            "y": -92.79135367264149
+          },
+          {
+            "x": 37.306576558099025,
+            "y": -92.97095879506288
+          },
+          {
+            "x": 37.126971435677646,
+            "y": -93.15056391748426
+          },
+          {
+            "x": 36.94736631325625,
+            "y": -93.33016903990566
+          },
+          {
+            "x": 36.767761190834875,
+            "y": -93.50977416232703
+          },
+          {
+            "x": 36.5881560684135,
+            "y": -93.68937928474841
+          },
+          {
+            "x": 36.40855094599212,
+            "y": -93.86898440716979
+          },
+          {
+            "x": 36.228945823570726,
+            "y": -94.04858952959117
+          },
+          {
+            "x": 36.04934070114935,
+            "y": -94.22819465201256
+          },
+          {
+            "x": 35.86973557872797,
+            "y": -94.40779977443395
+          },
+          {
+            "x": 35.690130456306576,
+            "y": -94.58740489685533
+          },
+          {
+            "x": 35.5105253338852,
+            "y": -94.76701001927671
+          },
+          {
+            "x": 35.33092021146382,
+            "y": -94.94661514169809
+          },
+          {
+            "x": 35.15131508904243,
+            "y": -95.12622026411947
+          },
+          {
+            "x": 34.97170996662105,
+            "y": -95.30582538654086
+          },
+          {
+            "x": 34.79210484419967,
+            "y": -95.48543050896224
+          },
+          {
+            "x": 34.61249972177828,
+            "y": -95.66503563138363
+          },
+          {
+            "x": 34.4328945993569,
+            "y": -95.84464075380501
+          },
+          {
+            "x": 34.25328947693552,
+            "y": -96.02424587622639
+          },
+          {
+            "x": 34.07368435451414,
+            "y": -96.20385099864777
+          },
+          {
+            "x": 33.89407923209275,
+            "y": -96.38345612106916
+          },
+          {
+            "x": 33.71447410967137,
+            "y": -96.56306124349054
+          },
+          {
+            "x": 33.53486898724999,
+            "y": -96.74266636591192
+          },
+          {
+            "x": 33.3552638648286,
+            "y": -96.92227148833331
+          },
+          {
+            "x": 33.17565874240722,
+            "y": -97.10187661075469
+          },
+          {
+            "x": 32.996053619985844,
+            "y": -97.28148173317607
+          },
+          {
+            "x": 32.816448497564465,
+            "y": -97.46108685559744
+          },
+          {
+            "x": 32.63684337514307,
+            "y": -97.64069197801884
+          },
+          {
+            "x": 32.457238252721694,
+            "y": -97.82029710044021
+          },
+          {
+            "x": 32.433250000000214,
+            "y": -97.8442853531617
+          },
+          {
+            "x": 32.433250000000214,
+            "y": -98.09828535316169
+          },
+          {
+            "x": 32.433250000000214,
+            "y": -98.27403535316151
+          },
+          {
+            "x": 32.253644877578836,
+            "y": -98.4536404755829
+          },
+          {
+            "x": 32.07403975515744,
+            "y": -98.63324559800428
+          },
+          {
+            "x": 31.894434632736065,
+            "y": -98.81285072042567
+          },
+          {
+            "x": 31.714829510314686,
+            "y": -98.99245584284705
+          },
+          {
+            "x": 31.65433535316194,
+            "y": -99.05294999999978
+          },
+          {
+            "x": 31.400335353161935,
+            "y": -99.05294999999978
+          },
+          {
+            "x": 31.146335353161945,
+            "y": -99.05294999999978
+          },
+          {
+            "x": 30.95586464683805,
+            "y": -99.05294999999978
+          },
+          {
+            "x": 30.776259524416645,
+            "y": -98.87334487757842
+          },
+          {
+            "x": 30.522259524416626,
+            "y": -98.87334487757842
+          },
+          {
+            "x": 29.719057323419094,
+            "y": -98.0701426765809
+          }
+        ]
+      },
+      {
+        "id": "easyeda-wasm-track-15",
+        "net": "USB_DP",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 29.719057323419094,
+            "y": -98.0701426765809
+          },
+          {
+            "x": 29.719057323419094,
+            "y": -96.07810000000002
+          },
+          {
+            "x": 29.9730573234191,
+            "y": -95.82410000000002
+          },
+          {
+            "x": 30.481057323419122,
+            "y": -95.82410000000002
+          },
+          {
+            "x": 30.735057323419113,
+            "y": -96.07810000000002
+          },
+          {
+            "x": 30.730000000000004,
+            "y": -96.8401
+          }
+        ]
+      }
+    ],
+    "vias": [
+      {
+        "id": "easyeda-wasm-via-0",
+        "net": "USB_DN",
+        "at": {
+          "x": 31.230199999999996,
+          "y": -97.8561
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      },
+      {
+        "id": "easyeda-wasm-via-1",
+        "net": "USB_DN",
+        "at": {
+          "x": 27.788099999999986,
+          "y": -94.16000000000005
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      },
+      {
+        "id": "easyeda-wasm-via-2",
+        "net": "USB_DN",
+        "at": {
+          "x": 30.61569904242826,
+          "y": -98.13861368926655
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      },
+      {
+        "id": "easyeda-wasm-via-3",
+        "net": "USB_DP",
+        "at": {
+          "x": 30.9581,
+          "y": -90.0891
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      },
+      {
+        "id": "easyeda-wasm-via-4",
+        "net": "USB_DP",
+        "at": {
+          "x": 31.212100000000007,
+          "y": -92.89529999999999
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      },
+      {
+        "id": "easyeda-wasm-via-5",
+        "net": "USB_DP",
+        "at": {
+          "x": 30.704099999999997,
+          "y": -95.79820000000001
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      },
+      {
+        "id": "easyeda-wasm-via-6",
+        "net": "USB_DP",
+        "at": {
+          "x": 30.450099999999992,
+          "y": -94.02020000000002
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      },
+      {
+        "id": "easyeda-wasm-via-7",
+        "net": "USB_DP",
+        "at": {
+          "x": 29.719057323419094,
+          "y": -98.0701426765809
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      }
+    ],
+    "zones": []
+  },
+  "diagnostics": [
+    {
+      "code": "HYBRID_ROUTE_MODE_SELECTED",
+      "severity": "info",
+      "message": "Hybrid routing selected hybrid.",
+      "details": {
+        "mode": "hybrid",
+        "fallback": false,
+        "krtNets": [],
+        "easyedaNets": [
+          "USB_DN",
+          "USB_DP"
+        ]
+      }
+    },
+    {
+      "code": "HYBRID_ROUTE_MODE_SELECTED",
+      "severity": "info",
+      "message": "Hybrid routing selected hybrid.",
+      "details": {
+        "mode": "hybrid",
+        "fallback": false
+      }
+    },
+    {
+      "code": "KRT_FINAL_DRC_VIOLATIONS",
+      "severity": "error",
+      "message": "The last promoted KRT checkpoint contains 495 native DRC violation(s); it remains applicable only as a partial result.",
+      "details": {
+        "violationCount": 495,
+        "byType": {
+          "segment-segment": 495
+        },
+        "contactsByType": {}
+      }
+    },
+    {
+      "code": "ROUTING_CANDIDATE_AUDITED",
+      "severity": "info",
+      "message": "Selected hybrid after semantic candidate audit.",
+      "details": {
+        "selected": {
+          "label": "hybrid",
+          "status": "partial",
+          "structurallyUsable": true,
+          "criticalRegressionCount": 0,
+          "priorityOpenPenalty": 0,
+          "openNetCount": 0,
+          "connectivityComponentCount": 2,
+          "differentialViolationCount": 1,
+          "matchedViolationCount": 0,
+          "impedanceViolationCount": 0,
+          "drcViolationCount": 495,
+          "errorCount": 1,
+          "forbiddenViaCount": 0,
+          "shortAvoidViaPenalty": 0,
+          "avoidViaPenalty": 0,
+          "viaCount": 8,
+          "trackLengthMm": 144.75037306157782,
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            495,
+            1,
+            0,
+            0,
+            0,
+            8,
+            144.75037306157782,
+            0
+          ]
+        },
+        "attempted": {
+          "label": "hybrid",
+          "status": "partial",
+          "structurallyUsable": true,
+          "criticalRegressionCount": 0,
+          "priorityOpenPenalty": 0,
+          "openNetCount": 0,
+          "connectivityComponentCount": 2,
+          "differentialViolationCount": 1,
+          "matchedViolationCount": 0,
+          "impedanceViolationCount": 0,
+          "drcViolationCount": 495,
+          "errorCount": 1,
+          "forbiddenViaCount": 0,
+          "shortAvoidViaPenalty": 0,
+          "avoidViaPenalty": 0,
+          "viaCount": 8,
+          "trackLengthMm": 144.75037306157782,
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            495,
+            1,
+            0,
+            0,
+            0,
+            8,
+            144.75037306157782,
+            0
+          ]
+        },
+        "baseline": {
+          "label": "pre-route-checkpoint",
+          "status": "partial",
+          "structurallyUsable": true,
+          "criticalRegressionCount": 0,
+          "priorityOpenPenalty": 8,
+          "openNetCount": 2,
+          "connectivityComponentCount": 10,
+          "differentialViolationCount": 1,
+          "matchedViolationCount": 0,
+          "impedanceViolationCount": 0,
+          "drcViolationCount": 0,
+          "errorCount": 0,
+          "forbiddenViaCount": 0,
+          "shortAvoidViaPenalty": 0,
+          "avoidViaPenalty": 0,
+          "viaCount": 0,
+          "trackLengthMm": 0,
+          "score": [
+            0,
+            0,
+            8,
+            2,
+            10,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1
+          ]
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "elapsedMs": 10271.857799999882,
+    "routedNetCount": 2,
+    "openNetCount": 0,
+    "openNets": [],
+    "connectivityComponentCount": 2,
+    "viaCount": 8,
+    "trackLengthMm": 144.75037306157782,
+    "backend": "hybrid",
+    "details": {
+      "artifactsDirectory": "C:\\Users\\Sjoerd\\AppData\\Local\\Temp\\easyeda-copilot-mcp\\copilot-router\\pcb-dsl-06c26dcc\\krt\\native-auto-post-easy\\special",
+      "runtime": {
+        "version": "0.22.0",
+        "source": "cache",
+        "cacheDirectory": "C:\\Users\\Sjoerd\\AppData\\Local\\eda-copilot\\router"
+      },
+      "policy": "native-auto",
+      "workflowMode": "post-easy",
+      "preRouteConnectivity": {
+        "openNets": [
+          "USB_DN",
+          "USB_DP"
+        ],
+        "componentsByNet": {
+          "USB_DN": 5,
+          "USB_DP": 5
+        },
+        "connectivityComponentCount": 10
+      },
+      "initialConnectivity": {
+        "openNets": [],
+        "componentsByNet": {
+          "USB_DN": 1,
+          "USB_DP": 1
+        },
+        "connectivityComponentCount": 2
+      },
+      "finalConnectivity": {
+        "openNets": [],
+        "componentsByNet": {
+          "USB_DN": 1,
+          "USB_DP": 1
+        },
+        "connectivityComponentCount": 2
+      },
+      "protectedNets": [],
+      "specialBatches": [],
+      "specialConstraintsDeferred": false,
+      "deferredSpecialNets": [],
+      "verifiedSpecialNets": [],
+      "ordinaryFallbackSpecialNets": [],
+      "rejectedSpecialNets": [],
+      "critical": [],
+      "early": [],
+      "main": [],
+      "recovery": [],
+      "impedance": {
+        "stackupPresent": true,
+        "verifiedNets": [],
+        "reports": [],
+        "planeFillFieldSolverVerificationRequired": false
+      },
+      "repairs": [],
+      "repairBudgetMs": 15000,
+      "repairElapsedMs": 1027.8588000000454,
+      "phaseTimings": {
+        "fanoutMs": 0,
+        "specialMs": 0,
+        "mainMs": 0,
+        "rescueMs": 0,
+        "targetedRepairMs": 1027.8588000000454,
+        "auditMs": 3191.523299999768
+      },
+      "routingSubprocessCount": 0,
+      "expensiveRescueCount": 0,
+      "ordinaryRouteBatchCount": 0,
+      "ordinaryRouteBatchLimit": 32,
+      "finalConnectivityAuditMs": 1160.4923000000417,
+      "finalDrc": {
+        "drcViolationCount": 495,
+        "shortViolationCount": 0,
+        "byType": {
+          "segment-segment": 495
+        },
+        "contactsByType": {},
+        "fingerprintCount": 495,
+        "fingerprintSamples": [
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[30.7238,-98.1386,31.2322,-98.647]},{\"net\":\"USB_DP\",\"loc\":[31.1463,-99.0529,31.4003,-99.0529]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[31.2322,-98.647,31.4862,-98.647]},{\"net\":\"USB_DP\",\"loc\":[31.1463,-99.0529,31.4003,-99.0529]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[31.2322,-98.647,31.4862,-98.647]},{\"net\":\"USB_DP\",\"loc\":[31.4003,-99.0529,31.6543,-99.0529]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[31.4862,-98.647,31.4884,-98.6447]},{\"net\":\"USB_DP\",\"loc\":[31.4003,-99.0529,31.6543,-99.0529]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[31.8476,-98.2855,32.0273,-98.1059]},{\"net\":\"USB_DP\",\"loc\":[32.074,-98.6332,32.2536,-98.4536]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[31.8476,-98.2855,32.0273,-98.1059]},{\"net\":\"USB_DP\",\"loc\":[32.2536,-98.4536,32.4333,-98.274]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[31.8476,-98.2855,32.0273,-98.1059]},{\"net\":\"USB_DP\",\"loc\":[32.4333,-98.0983,32.4333,-98.274]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.0273,-97.6761,32.0273,-97.9301]},{\"net\":\"USB_DP\",\"loc\":[32.4333,-97.8443,32.4333,-98.0983]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.0273,-97.6761,32.0273,-97.9301]},{\"net\":\"USB_DP\",\"loc\":[32.4333,-97.8443,32.4572,-97.8203]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.0273,-97.9301,32.0273,-98.1059]},{\"net\":\"USB_DP\",\"loc\":[32.2536,-98.4536,32.4333,-98.274]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.0273,-97.9301,32.0273,-98.1059]},{\"net\":\"USB_DP\",\"loc\":[32.4333,-97.8443,32.4333,-98.0983]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.0273,-97.9301,32.0273,-98.1059]},{\"net\":\"USB_DP\",\"loc\":[32.4333,-98.0983,32.4333,-98.274]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.1095,-97.5939,32.2891,-97.4143]},{\"net\":\"USB_DP\",\"loc\":[32.4333,-97.8443,32.4572,-97.8203]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.1095,-97.5939,32.2891,-97.4143]},{\"net\":\"USB_DP\",\"loc\":[32.4572,-97.8203,32.6368,-97.6407]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.2891,-97.4143,32.4687,-97.2347]},{\"net\":\"USB_DP\",\"loc\":[32.4572,-97.8203,32.6368,-97.6407]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.2891,-97.4143,32.4687,-97.2347]},{\"net\":\"USB_DP\",\"loc\":[32.6368,-97.6407,32.8164,-97.4611]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.4687,-97.2347,32.6483,-97.0551]},{\"net\":\"USB_DP\",\"loc\":[32.6368,-97.6407,32.8164,-97.4611]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.4687,-97.2347,32.6483,-97.0551]},{\"net\":\"USB_DP\",\"loc\":[32.8164,-97.4611,32.9961,-97.2815]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.6483,-97.0551,32.8279,-96.8755]},{\"net\":\"USB_DP\",\"loc\":[32.8164,-97.4611,32.9961,-97.2815]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.8279,-96.8755,33.0075,-96.6959]},{\"net\":\"USB_DP\",\"loc\":[33.1757,-97.1019,33.3553,-96.9223]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[33.0075,-96.6959,33.1871,-96.5163]},{\"net\":\"USB_DP\",\"loc\":[33.1757,-97.1019,33.3553,-96.9223]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[33.0075,-96.6959,33.1871,-96.5163]},{\"net\":\"USB_DP\",\"loc\":[33.3553,-96.9223,33.5349,-96.7427]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[33.5463,-96.1571,33.7259,-95.9775]},{\"net\":\"USB_DP\",\"loc\":[33.7145,-96.5631,33.8941,-96.3835]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[33.5463,-96.1571,33.7259,-95.9775]},{\"net\":\"USB_DP\",\"loc\":[33.8941,-96.3835,34.0737,-96.2039]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[33.9055,-95.7979,34.0851,-95.6182]},{\"net\":\"USB_DP\",\"loc\":[34.2533,-96.0242,34.4329,-95.8446]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[34.0851,-95.6182,34.2647,-95.4386]},{\"net\":\"USB_DP\",\"loc\":[34.2533,-96.0242,34.4329,-95.8446]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[34.4443,-95.259,34.6239,-95.0794]},{\"net\":\"USB_DP\",\"loc\":[34.7921,-95.4854,34.9717,-95.3058]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[34.6239,-95.0794,34.8035,-94.8998]},{\"net\":\"USB_DP\",\"loc\":[34.7921,-95.4854,34.9717,-95.3058]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[34.6239,-95.0794,34.8035,-94.8998]},{\"net\":\"USB_DP\",\"loc\":[34.9717,-95.3058,35.1513,-95.1262]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[34.9831,-94.7202,35.1628,-94.5406]},{\"net\":\"USB_DP\",\"loc\":[35.1513,-95.1262,35.3309,-94.9466]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[34.9831,-94.7202,35.1628,-94.5406]},{\"net\":\"USB_DP\",\"loc\":[35.3309,-94.9466,35.5105,-94.767]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[35.1628,-94.5406,35.3424,-94.361]},{\"net\":\"USB_DP\",\"loc\":[35.3309,-94.9466,35.5105,-94.767]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[35.1628,-94.5406,35.3424,-94.361]},{\"net\":\"USB_DP\",\"loc\":[35.5105,-94.767,35.6901,-94.5874]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[35.3424,-94.361,35.522,-94.1814]},{\"net\":\"USB_DP\",\"loc\":[35.5105,-94.767,35.6901,-94.5874]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[35.3424,-94.361,35.522,-94.1814]},{\"net\":\"USB_DP\",\"loc\":[35.6901,-94.5874,35.8697,-94.4078]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[35.522,-94.1814,35.7016,-94.0018]},{\"net\":\"USB_DP\",\"loc\":[35.6901,-94.5874,35.8697,-94.4078]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[35.8812,-93.8222,36.0608,-93.6426]},{\"net\":\"USB_DP\",\"loc\":[36.2289,-94.0486,36.4086,-93.869]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[36.0608,-93.6426,36.2404,-93.463]},{\"net\":\"USB_DP\",\"loc\":[36.2289,-94.0486,36.4086,-93.869]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[36.0608,-93.6426,36.2404,-93.463]},{\"net\":\"USB_DP\",\"loc\":[36.4086,-93.869,36.5882,-93.6894]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[36.5996,-93.1038,36.7792,-92.9242]},{\"net\":\"USB_DP\",\"loc\":[36.7678,-93.5098,36.9474,-93.3302]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[36.5996,-93.1038,36.7792,-92.9242]},{\"net\":\"USB_DP\",\"loc\":[36.9474,-93.3302,37.127,-93.1506]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[36.7792,-92.9242,36.9588,-92.7446]},{\"net\":\"USB_DP\",\"loc\":[36.9474,-93.3302,37.127,-93.1506]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[36.7792,-92.9242,36.9588,-92.7446]},{\"net\":\"USB_DP\",\"loc\":[37.127,-93.1506,37.3066,-92.971]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[36.9588,-92.7446,37.1384,-92.565]},{\"net\":\"USB_DP\",\"loc\":[37.127,-93.1506,37.3066,-92.971]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[37.318,-92.3854,37.4976,-92.2057]},{\"net\":\"USB_DP\",\"loc\":[37.6658,-92.6117,37.8454,-92.4321]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[37.4976,-92.2057,37.6772,-92.0261]},{\"net\":\"USB_DP\",\"loc\":[37.6658,-92.6117,37.8454,-92.4321]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[37.4976,-92.2057,37.6772,-92.0261]},{\"net\":\"USB_DP\",\"loc\":[37.8454,-92.4321,38.025,-92.2525]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[38.0364,-91.6669,38.216,-91.4873]},{\"net\":\"USB_DP\",\"loc\":[38.2046,-92.0729,38.3842,-91.8933]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[38.0364,-91.6669,38.216,-91.4873]},{\"net\":\"USB_DP\",\"loc\":[38.3842,-91.8933,38.5638,-91.7137]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[38.216,-91.4873,38.3956,-91.3077]},{\"net\":\"USB_DP\",\"loc\":[38.3842,-91.8933,38.5638,-91.7137]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[38.216,-91.4873,38.3956,-91.3077]},{\"net\":\"USB_DP\",\"loc\":[38.5638,-91.7137,38.7434,-91.5341]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[38.3956,-91.3077,38.5752,-91.1281]},{\"net\":\"USB_DP\",\"loc\":[38.5638,-91.7137,38.7434,-91.5341]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[38.7549,-90.9485,38.9345,-90.7689]},{\"net\":\"USB_DP\",\"loc\":[39.1026,-91.1749,39.2822,-90.9953]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[38.9345,-90.7689,39.1141,-90.5893]},{\"net\":\"USB_DP\",\"loc\":[39.1026,-91.1749,39.2822,-90.9953]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[38.9345,-90.7689,39.1141,-90.5893]},{\"net\":\"USB_DP\",\"loc\":[39.2822,-90.9953,39.4618,-90.8157]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[39.4733,-90.2301,39.6529,-90.0505]},{\"net\":\"USB_DP\",\"loc\":[39.6414,-90.6361,39.821,-90.4565]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[39.4733,-90.2301,39.6529,-90.0505]},{\"net\":\"USB_DP\",\"loc\":[39.821,-90.4565,40.0007,-90.2769]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[39.6529,-90.0505,39.8325,-89.8709]},{\"net\":\"USB_DP\",\"loc\":[39.821,-90.4565,40.0007,-90.2769]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[40.1917,-89.5117,40.3713,-89.3321]},{\"net\":\"USB_DP\",\"loc\":[40.5395,-89.7381,40.7191,-89.5585]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[40.3713,-89.3321,40.5509,-89.1525]},{\"net\":\"USB_DP\",\"loc\":[40.5395,-89.7381,40.7191,-89.5585]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[40.3713,-89.3321,40.5509,-89.1525]},{\"net\":\"USB_DP\",\"loc\":[40.7191,-89.5585,40.8987,-89.3789]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[40.9101,-88.7933,41.0897,-88.6136]},{\"net\":\"USB_DP\",\"loc\":[41.0783,-89.1993,41.2579,-89.0196]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[40.9101,-88.7933,41.0897,-88.6136]},{\"net\":\"USB_DP\",\"loc\":[41.2579,-89.0196,41.4375,-88.84]}]}",
+          "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[41.0897,-88.6136,41.2693,-88.434]},{\"net\":\"USB_DP\",\"loc\":[41.2579,-89.0196,41.4375,-88.84]}]}"
+        ],
+        "shortFingerprintSamples": []
+      },
+      "stageGateElapsedMs": 0,
+      "fanout": [],
+      "hybrid": {
+        "mode": "hybrid",
+        "krtNets": [],
+        "easyedaNets": [
+          "USB_DN",
+          "USB_DP"
+        ],
+        "reasons": {},
+        "stages": {
+          "easyedaBulk": {
+            "status": "complete",
+            "metrics": {
+              "elapsedMs": 1591.3633999999147,
+              "routedNetCount": 2,
+              "openNetCount": 0,
+              "openNets": [],
+              "connectivityComponentCount": 2,
+              "trackLengthMm": 144.75037306157782,
+              "viaCount": 8,
+              "details": {
+                "progress": 1,
+                "routability": 1,
+                "connectivityEvidence": "easyeda-wasm-routability",
+                "routeNets": [
+                  "USB_DN",
+                  "USB_DP"
+                ]
+              }
+            }
+          },
+          "krtPostEasy": {
+            "status": "partial",
+            "metrics": {
+              "elapsedMs": 3365.3614000000525,
+              "routedNetCount": 2,
+              "openNetCount": 0,
+              "openNets": [],
+              "connectivityComponentCount": 2,
+              "viaCount": 8,
+              "trackLengthMm": 144.75037306157782,
+              "backend": "krt",
+              "details": {
+                "artifactsDirectory": "C:\\Users\\Sjoerd\\AppData\\Local\\Temp\\easyeda-copilot-mcp\\copilot-router\\pcb-dsl-06c26dcc\\krt\\native-auto-post-easy\\special",
+                "runtime": {
+                  "version": "0.22.0",
+                  "source": "cache",
+                  "cacheDirectory": "C:\\Users\\Sjoerd\\AppData\\Local\\eda-copilot\\router"
+                },
+                "policy": "native-auto",
+                "workflowMode": "post-easy",
+                "preRouteConnectivity": {
+                  "openNets": [
+                    "USB_DN",
+                    "USB_DP"
+                  ],
+                  "componentsByNet": {
+                    "USB_DN": 5,
+                    "USB_DP": 5
+                  },
+                  "connectivityComponentCount": 10
+                },
+                "initialConnectivity": {
+                  "openNets": [],
+                  "componentsByNet": {
+                    "USB_DN": 1,
+                    "USB_DP": 1
+                  },
+                  "connectivityComponentCount": 2
+                },
+                "finalConnectivity": {
+                  "openNets": [],
+                  "componentsByNet": {
+                    "USB_DN": 1,
+                    "USB_DP": 1
+                  },
+                  "connectivityComponentCount": 2
+                },
+                "protectedNets": [],
+                "specialBatches": [],
+                "specialConstraintsDeferred": false,
+                "deferredSpecialNets": [],
+                "verifiedSpecialNets": [],
+                "ordinaryFallbackSpecialNets": [],
+                "rejectedSpecialNets": [],
+                "critical": [],
+                "early": [],
+                "main": [],
+                "recovery": [],
+                "impedance": {
+                  "stackupPresent": true,
+                  "verifiedNets": [],
+                  "reports": [],
+                  "planeFillFieldSolverVerificationRequired": false
+                },
+                "repairs": [],
+                "repairBudgetMs": 15000,
+                "repairElapsedMs": 1027.8588000000454,
+                "phaseTimings": {
+                  "fanoutMs": 0,
+                  "specialMs": 0,
+                  "mainMs": 0,
+                  "rescueMs": 0,
+                  "targetedRepairMs": 1027.8588000000454,
+                  "auditMs": 3191.523299999768
+                },
+                "routingSubprocessCount": 0,
+                "expensiveRescueCount": 0,
+                "ordinaryRouteBatchCount": 0,
+                "ordinaryRouteBatchLimit": 32,
+                "finalConnectivityAuditMs": 1160.4923000000417,
+                "finalDrc": {
+                  "drcViolationCount": 495,
+                  "shortViolationCount": 0,
+                  "byType": {
+                    "segment-segment": 495
+                  },
+                  "contactsByType": {},
+                  "fingerprintCount": 495,
+                  "fingerprintSamples": [
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[30.7238,-98.1386,31.2322,-98.647]},{\"net\":\"USB_DP\",\"loc\":[31.1463,-99.0529,31.4003,-99.0529]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[31.2322,-98.647,31.4862,-98.647]},{\"net\":\"USB_DP\",\"loc\":[31.1463,-99.0529,31.4003,-99.0529]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[31.2322,-98.647,31.4862,-98.647]},{\"net\":\"USB_DP\",\"loc\":[31.4003,-99.0529,31.6543,-99.0529]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[31.4862,-98.647,31.4884,-98.6447]},{\"net\":\"USB_DP\",\"loc\":[31.4003,-99.0529,31.6543,-99.0529]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[31.8476,-98.2855,32.0273,-98.1059]},{\"net\":\"USB_DP\",\"loc\":[32.074,-98.6332,32.2536,-98.4536]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[31.8476,-98.2855,32.0273,-98.1059]},{\"net\":\"USB_DP\",\"loc\":[32.2536,-98.4536,32.4333,-98.274]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[31.8476,-98.2855,32.0273,-98.1059]},{\"net\":\"USB_DP\",\"loc\":[32.4333,-98.0983,32.4333,-98.274]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.0273,-97.6761,32.0273,-97.9301]},{\"net\":\"USB_DP\",\"loc\":[32.4333,-97.8443,32.4333,-98.0983]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.0273,-97.6761,32.0273,-97.9301]},{\"net\":\"USB_DP\",\"loc\":[32.4333,-97.8443,32.4572,-97.8203]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.0273,-97.9301,32.0273,-98.1059]},{\"net\":\"USB_DP\",\"loc\":[32.2536,-98.4536,32.4333,-98.274]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.0273,-97.9301,32.0273,-98.1059]},{\"net\":\"USB_DP\",\"loc\":[32.4333,-97.8443,32.4333,-98.0983]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.0273,-97.9301,32.0273,-98.1059]},{\"net\":\"USB_DP\",\"loc\":[32.4333,-98.0983,32.4333,-98.274]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.1095,-97.5939,32.2891,-97.4143]},{\"net\":\"USB_DP\",\"loc\":[32.4333,-97.8443,32.4572,-97.8203]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.1095,-97.5939,32.2891,-97.4143]},{\"net\":\"USB_DP\",\"loc\":[32.4572,-97.8203,32.6368,-97.6407]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.2891,-97.4143,32.4687,-97.2347]},{\"net\":\"USB_DP\",\"loc\":[32.4572,-97.8203,32.6368,-97.6407]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.2891,-97.4143,32.4687,-97.2347]},{\"net\":\"USB_DP\",\"loc\":[32.6368,-97.6407,32.8164,-97.4611]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.4687,-97.2347,32.6483,-97.0551]},{\"net\":\"USB_DP\",\"loc\":[32.6368,-97.6407,32.8164,-97.4611]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.4687,-97.2347,32.6483,-97.0551]},{\"net\":\"USB_DP\",\"loc\":[32.8164,-97.4611,32.9961,-97.2815]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.6483,-97.0551,32.8279,-96.8755]},{\"net\":\"USB_DP\",\"loc\":[32.8164,-97.4611,32.9961,-97.2815]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[32.8279,-96.8755,33.0075,-96.6959]},{\"net\":\"USB_DP\",\"loc\":[33.1757,-97.1019,33.3553,-96.9223]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[33.0075,-96.6959,33.1871,-96.5163]},{\"net\":\"USB_DP\",\"loc\":[33.1757,-97.1019,33.3553,-96.9223]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[33.0075,-96.6959,33.1871,-96.5163]},{\"net\":\"USB_DP\",\"loc\":[33.3553,-96.9223,33.5349,-96.7427]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[33.5463,-96.1571,33.7259,-95.9775]},{\"net\":\"USB_DP\",\"loc\":[33.7145,-96.5631,33.8941,-96.3835]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[33.5463,-96.1571,33.7259,-95.9775]},{\"net\":\"USB_DP\",\"loc\":[33.8941,-96.3835,34.0737,-96.2039]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[33.9055,-95.7979,34.0851,-95.6182]},{\"net\":\"USB_DP\",\"loc\":[34.2533,-96.0242,34.4329,-95.8446]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[34.0851,-95.6182,34.2647,-95.4386]},{\"net\":\"USB_DP\",\"loc\":[34.2533,-96.0242,34.4329,-95.8446]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[34.4443,-95.259,34.6239,-95.0794]},{\"net\":\"USB_DP\",\"loc\":[34.7921,-95.4854,34.9717,-95.3058]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[34.6239,-95.0794,34.8035,-94.8998]},{\"net\":\"USB_DP\",\"loc\":[34.7921,-95.4854,34.9717,-95.3058]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[34.6239,-95.0794,34.8035,-94.8998]},{\"net\":\"USB_DP\",\"loc\":[34.9717,-95.3058,35.1513,-95.1262]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[34.9831,-94.7202,35.1628,-94.5406]},{\"net\":\"USB_DP\",\"loc\":[35.1513,-95.1262,35.3309,-94.9466]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[34.9831,-94.7202,35.1628,-94.5406]},{\"net\":\"USB_DP\",\"loc\":[35.3309,-94.9466,35.5105,-94.767]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[35.1628,-94.5406,35.3424,-94.361]},{\"net\":\"USB_DP\",\"loc\":[35.3309,-94.9466,35.5105,-94.767]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[35.1628,-94.5406,35.3424,-94.361]},{\"net\":\"USB_DP\",\"loc\":[35.5105,-94.767,35.6901,-94.5874]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[35.3424,-94.361,35.522,-94.1814]},{\"net\":\"USB_DP\",\"loc\":[35.5105,-94.767,35.6901,-94.5874]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[35.3424,-94.361,35.522,-94.1814]},{\"net\":\"USB_DP\",\"loc\":[35.6901,-94.5874,35.8697,-94.4078]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[35.522,-94.1814,35.7016,-94.0018]},{\"net\":\"USB_DP\",\"loc\":[35.6901,-94.5874,35.8697,-94.4078]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[35.8812,-93.8222,36.0608,-93.6426]},{\"net\":\"USB_DP\",\"loc\":[36.2289,-94.0486,36.4086,-93.869]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[36.0608,-93.6426,36.2404,-93.463]},{\"net\":\"USB_DP\",\"loc\":[36.2289,-94.0486,36.4086,-93.869]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[36.0608,-93.6426,36.2404,-93.463]},{\"net\":\"USB_DP\",\"loc\":[36.4086,-93.869,36.5882,-93.6894]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[36.5996,-93.1038,36.7792,-92.9242]},{\"net\":\"USB_DP\",\"loc\":[36.7678,-93.5098,36.9474,-93.3302]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[36.5996,-93.1038,36.7792,-92.9242]},{\"net\":\"USB_DP\",\"loc\":[36.9474,-93.3302,37.127,-93.1506]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[36.7792,-92.9242,36.9588,-92.7446]},{\"net\":\"USB_DP\",\"loc\":[36.9474,-93.3302,37.127,-93.1506]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[36.7792,-92.9242,36.9588,-92.7446]},{\"net\":\"USB_DP\",\"loc\":[37.127,-93.1506,37.3066,-92.971]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[36.9588,-92.7446,37.1384,-92.565]},{\"net\":\"USB_DP\",\"loc\":[37.127,-93.1506,37.3066,-92.971]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[37.318,-92.3854,37.4976,-92.2057]},{\"net\":\"USB_DP\",\"loc\":[37.6658,-92.6117,37.8454,-92.4321]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[37.4976,-92.2057,37.6772,-92.0261]},{\"net\":\"USB_DP\",\"loc\":[37.6658,-92.6117,37.8454,-92.4321]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[37.4976,-92.2057,37.6772,-92.0261]},{\"net\":\"USB_DP\",\"loc\":[37.8454,-92.4321,38.025,-92.2525]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[38.0364,-91.6669,38.216,-91.4873]},{\"net\":\"USB_DP\",\"loc\":[38.2046,-92.0729,38.3842,-91.8933]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[38.0364,-91.6669,38.216,-91.4873]},{\"net\":\"USB_DP\",\"loc\":[38.3842,-91.8933,38.5638,-91.7137]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[38.216,-91.4873,38.3956,-91.3077]},{\"net\":\"USB_DP\",\"loc\":[38.3842,-91.8933,38.5638,-91.7137]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[38.216,-91.4873,38.3956,-91.3077]},{\"net\":\"USB_DP\",\"loc\":[38.5638,-91.7137,38.7434,-91.5341]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[38.3956,-91.3077,38.5752,-91.1281]},{\"net\":\"USB_DP\",\"loc\":[38.5638,-91.7137,38.7434,-91.5341]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[38.7549,-90.9485,38.9345,-90.7689]},{\"net\":\"USB_DP\",\"loc\":[39.1026,-91.1749,39.2822,-90.9953]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[38.9345,-90.7689,39.1141,-90.5893]},{\"net\":\"USB_DP\",\"loc\":[39.1026,-91.1749,39.2822,-90.9953]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[38.9345,-90.7689,39.1141,-90.5893]},{\"net\":\"USB_DP\",\"loc\":[39.2822,-90.9953,39.4618,-90.8157]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[39.4733,-90.2301,39.6529,-90.0505]},{\"net\":\"USB_DP\",\"loc\":[39.6414,-90.6361,39.821,-90.4565]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[39.4733,-90.2301,39.6529,-90.0505]},{\"net\":\"USB_DP\",\"loc\":[39.821,-90.4565,40.0007,-90.2769]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[39.6529,-90.0505,39.8325,-89.8709]},{\"net\":\"USB_DP\",\"loc\":[39.821,-90.4565,40.0007,-90.2769]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[40.1917,-89.5117,40.3713,-89.3321]},{\"net\":\"USB_DP\",\"loc\":[40.5395,-89.7381,40.7191,-89.5585]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[40.3713,-89.3321,40.5509,-89.1525]},{\"net\":\"USB_DP\",\"loc\":[40.5395,-89.7381,40.7191,-89.5585]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[40.3713,-89.3321,40.5509,-89.1525]},{\"net\":\"USB_DP\",\"loc\":[40.7191,-89.5585,40.8987,-89.3789]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[40.9101,-88.7933,41.0897,-88.6136]},{\"net\":\"USB_DP\",\"loc\":[41.0783,-89.1993,41.2579,-89.0196]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[40.9101,-88.7933,41.0897,-88.6136]},{\"net\":\"USB_DP\",\"loc\":[41.2579,-89.0196,41.4375,-88.84]}]}",
+                    "{\"type\":\"segment-segment\",\"short\":false,\"layer\":\"B.Cu\",\"participants\":[{\"net\":\"USB_DN\",\"loc\":[41.0897,-88.6136,41.2693,-88.434]},{\"net\":\"USB_DP\",\"loc\":[41.2579,-89.0196,41.4375,-88.84]}]}"
+                  ],
+                  "shortFingerprintSamples": []
+                },
+                "stageGateElapsedMs": 0,
+                "fanout": []
+              }
+            }
+          }
+        },
+        "provisionalKrtCustody": {
+          "nets": [],
+          "removed": {
+            "tracks": 0,
+            "vias": 0,
+            "zones": 0
+          },
+          "restoredIncoming": {
+            "tracks": 0,
+            "vias": 0,
+            "zones": 0
+          },
+          "retainedCompliantNets": []
+        }
+      },
+      "hybridInput": {
+        "openNets": [
+          "USB_DN",
+          "USB_DP"
+        ],
+        "connectivityComponentCount": 10
+      },
+      "copperPlanning": {
+        "compactPlans": 0,
+        "compactReady": 0,
+        "planeZones": 0,
+        "stitchingVias": 0
+      },
+      "planePlanning": {
+        "compactPlans": 0,
+        "compactReady": 0,
+        "planeZones": 0,
+        "stitchingVias": 0
+      },
+      "routePlan": {
+        "schemaVersion": 1,
+        "scopeNets": [
+          "USB_DN",
+          "USB_DP"
+        ],
+        "netPolicies": [
+          {
+            "net": "USB_DN",
+            "priority": "normal",
+            "viaPreference": "auto",
+            "priorityWeight": 4,
+            "viaPenalty": 1,
+            "protectOnSuccess": false
+          },
+          {
+            "net": "USB_DP",
+            "priority": "normal",
+            "viaPreference": "auto",
+            "priorityWeight": 4,
+            "viaPenalty": 1,
+            "protectOnSuccess": false
+          }
+        ],
+        "fanout": {
+          "enabled": false,
+          "targets": []
+        },
+        "groups": [
+          {
+            "id": "differential:0:USB_FS",
+            "kind": "differential",
+            "nets": [
+              "USB_DP",
+              "USB_DN"
+            ],
+            "constraintSignature": "{\"positive\":\"{\\\"allowedLayers\\\":[\\\"BOTTOM\\\",\\\"TOP\\\"],\\\"minTrackWidthMm\\\":0.127,\\\"preferredTrackWidthMm\\\":0.254,\\\"clearanceMm\\\":0.16,\\\"via\\\":{\\\"minDiameterMm\\\":0.61,\\\"preferredDiameterMm\\\":0.61,\\\"minDrillMm\\\":0.305,\\\"preferredDrillMm\\\":0.305},\\\"differential\\\":{\\\"trackWidthMm\\\":0.254,\\\"gapMm\\\":0.152,\\\"maxSkewMm\\\":1,\\\"maxUncoupledLengthMm\\\":5}}\",\"negative\":\"{\\\"allowedLayers\\\":[\\\"BOTTOM\\\",\\\"TOP\\\"],\\\"minTrackWidthMm\\\":0.127,\\\"preferredTrackWidthMm\\\":0.254,\\\"clearanceMm\\\":0.16,\\\"via\\\":{\\\"minDiameterMm\\\":0.61,\\\"preferredDiameterMm\\\":0.61,\\\"minDrillMm\\\":0.305,\\\"preferredDrillMm\\\":0.305},\\\"differential\\\":{\\\"trackWidthMm\\\":0.254,\\\"gapMm\\\":0.152,\\\"maxSkewMm\\\":1,\\\"maxUncoupledLengthMm\\\":5}}\",\"maxSkewMm\":1,\"maxUncoupledLengthMm\":5}"
+          }
+        ],
+        "mainNets": []
+      },
+      "candidateAudit": {
+        "selected": {
+          "label": "hybrid",
+          "status": "partial",
+          "structurallyUsable": true,
+          "criticalRegressionCount": 0,
+          "priorityOpenPenalty": 0,
+          "openNetCount": 0,
+          "connectivityComponentCount": 2,
+          "differentialViolationCount": 1,
+          "matchedViolationCount": 0,
+          "impedanceViolationCount": 0,
+          "drcViolationCount": 495,
+          "errorCount": 1,
+          "forbiddenViaCount": 0,
+          "shortAvoidViaPenalty": 0,
+          "avoidViaPenalty": 0,
+          "viaCount": 8,
+          "trackLengthMm": 144.75037306157782,
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            495,
+            1,
+            0,
+            0,
+            0,
+            8,
+            144.75037306157782,
+            0
+          ]
+        },
+        "attempted": {
+          "label": "hybrid",
+          "status": "partial",
+          "structurallyUsable": true,
+          "criticalRegressionCount": 0,
+          "priorityOpenPenalty": 0,
+          "openNetCount": 0,
+          "connectivityComponentCount": 2,
+          "differentialViolationCount": 1,
+          "matchedViolationCount": 0,
+          "impedanceViolationCount": 0,
+          "drcViolationCount": 495,
+          "errorCount": 1,
+          "forbiddenViaCount": 0,
+          "shortAvoidViaPenalty": 0,
+          "avoidViaPenalty": 0,
+          "viaCount": 8,
+          "trackLengthMm": 144.75037306157782,
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            495,
+            1,
+            0,
+            0,
+            0,
+            8,
+            144.75037306157782,
+            0
+          ]
+        },
+        "baseline": {
+          "label": "pre-route-checkpoint",
+          "status": "partial",
+          "structurallyUsable": true,
+          "criticalRegressionCount": 0,
+          "priorityOpenPenalty": 8,
+          "openNetCount": 2,
+          "connectivityComponentCount": 10,
+          "differentialViolationCount": 1,
+          "matchedViolationCount": 0,
+          "impedanceViolationCount": 0,
+          "drcViolationCount": 0,
+          "errorCount": 0,
+          "forbiddenViaCount": 0,
+          "shortAvoidViaPenalty": 0,
+          "avoidViaPenalty": 0,
+          "viaCount": 0,
+          "trackLengthMm": 0,
+          "score": [
+            0,
+            0,
+            8,
+            2,
+            10,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1
+          ]
+        }
+      }
+    },
+    "candidateCount": 1
+  },
+  "requiresNativeVerification": true
+}

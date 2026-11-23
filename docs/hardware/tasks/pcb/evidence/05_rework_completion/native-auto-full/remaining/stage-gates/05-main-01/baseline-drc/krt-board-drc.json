@@ -1,0 +1,5478 @@
+{
+ "accepted": 0,
+ "board": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\routing-board.kicad_pcb",
+ "by_type": {
+  "pad-segment": 30,
+  "pad-via": 2,
+  "segment-segment": 16,
+  "via-drill-size": 166,
+  "via-segment": 13,
+  "via-size": 166
+ },
+ "contacts_by_type": {
+  "pad-segment": 3
+ },
+ "graded_at": {
+  "board_declares_no_floor": false,
+  "board_edge_clearance": 0.4,
+  "clearance": 0.152,
+  "clearance_margin": 0.05,
+  "hole_to_hole_clearance": 0.17,
+  "per_net_clearances": true,
+  "size_checks": true
+ },
+ "items": [
+  {
+   "closest_pt1": [
+    117.600001,
+    -65.299999
+   ],
+   "closest_pt2": [
+    116.314299,
+    -65.299999
+   ],
+   "layer": "B.Cu",
+   "loc1": [
+    117.600001,
+    -65.299999,
+    119.3,
+    -63.6
+   ],
+   "loc2": [
+    116.314299,
+    -54.995201,
+    116.314299,
+    -74.849401
+   ],
+   "net1": "PWR_IN",
+   "net2": "ENC1_A",
+   "overlap_mm": 0.011298499999999434,
+   "required_mm": 0.17,
+   "short": false,
+   "type": "segment-segment"
+  },
+  {
+   "closest_pt1": [
+    120.377218,
+    -50.518582
+   ],
+   "closest_pt2": [
+    120.658636,
+    -50.8
+   ],
+   "layer": "F.Cu",
+   "loc1": [
+    119.976397,
+    -50.919403,
+    120.451799,
+    -50.444001
+   ],
+   "loc2": [
+    120.658636,
+    -50.8,
+    120.658636,
+    -53.411664
+   ],
+   "net1": "GND",
+   "net2": "SEED3V3_SENSE",
+   "overlap_mm": 0.02601484770409035,
+   "required_mm": 0.17,
+   "short": false,
+   "type": "segment-segment"
+  },
+  {
+   "closest_pt1": [
+    120.658636,
+    -50.444001
+   ],
+   "closest_pt2": [
+    120.658636,
+    -50.8
+   ],
+   "layer": "F.Cu",
+   "loc1": [
+    120.451799,
+    -50.444001,
+    121.659444,
+    -50.444001
+   ],
+   "loc2": [
+    120.658636,
+    -50.8,
+    120.658636,
+    -53.411664
+   ],
+   "net1": "GND",
+   "net2": "SEED3V3_SENSE",
+   "overlap_mm": 0.06800100000000298,
+   "required_mm": 0.17,
+   "short": false,
+   "type": "segment-segment"
+  },
+  {
+   "closest_pt1": [
+    112.250299,
+    -50.931201
+   ],
+   "closest_pt2": [
+    111.93637521314284,
+    -50.980762348189266
+   ],
+   "layer": "F.Cu",
+   "loc1": [
+    112.250299,
+    -50.931201,
+    112.250299,
+    -49.8002
+   ],
+   "loc2": [
+    111.74984,
+    -49.79924,
+    112.0498,
+    -51.6992
+   ],
+   "net1": "ENC1_A",
+   "net2": "MATRIX_ROW1",
+   "overlap_mm": 0.04268799395070516,
+   "required_mm": 0.17,
+   "short": false,
+   "type": "segment-segment"
+  },
+  {
+   "closest_pt1": [
+    113.250299,
+    -50.931201
+   ],
+   "closest_pt2": [
+    112.93714201366369,
+    -50.98064788093481
+   ],
+   "layer": "F.Cu",
+   "loc1": [
+    113.250299,
+    -49.8002,
+    113.250299,
+    -50.931201
+   ],
+   "loc2": [
+    112.7506,
+    -49.79924,
+    113.0506,
+    -51.6992
+   ],
+   "net1": "MATRIX_ROW2",
+   "net2": "ENC1_B",
+   "overlap_mm": 0.043463263760458115,
+   "required_mm": 0.17,
+   "short": false,
+   "type": "segment-segment"
+  },
+  {
+   "closest_pt1": [
+    64.8062,
+    -37.040701
+   ],
+   "closest_pt2": [
+    64.8062,
+    -36.6263
+   ],
+   "layer": "B.Cu",
+   "loc1": [
+    64.8062,
+    -37.2907,
+    64.8062,
+    -37.040701
+   ],
+   "loc2": [
+    50.4244,
+    -36.6263,
+    85.076401,
+    -36.6263
+   ],
+   "net1": "MATRIX_COL8",
+   "net2": "MATRIX_COL1",
+   "overlap_mm": 0.009599000000002023,
+   "required_mm": 0.17,
+   "short": false,
+   "type": "segment-segment"
+  },
+  {
+   "closest_pt1": [
+    64.8062,
+    -37.040701
+   ],
+   "closest_pt2": [
+    64.8062,
+    -36.6263
+   ],
+   "layer": "B.Cu",
+   "loc1": [
+    64.8062,
+    -37.040701,
+    50.6122,
+    -37.040701
+   ],
+   "loc2": [
+    50.4244,
+    -36.6263,
+    85.076401,
+    -36.6263
+   ],
+   "net1": "MATRIX_COL8",
+   "net2": "MATRIX_COL1",
+   "overlap_mm": 0.009599000000002023,
+   "required_mm": 0.17,
+   "short": false,
+   "type": "segment-segment"
+  },
+  {
+   "closest_pt1": [
+    50.6122,
+    -37.040701
+   ],
+   "closest_pt2": [
+    50.6122,
+    -36.6263
+   ],
+   "layer": "B.Cu",
+   "loc1": [
+    50.6122,
+    -37.040701,
+    50.6122,
+    -37.2907
+   ],
+   "loc2": [
+    50.4244,
+    -36.6263,
+    85.076401,
+    -36.6263
+   ],
+   "net1": "MATRIX_COL8",
+   "net2": "MATRIX_COL1",
+   "overlap_mm": 0.009599000000002023,
+   "required_mm": 0.17,
+   "short": false,
+   "type": "segment-segment"
+  },
+  {
+   "closest_pt1": [
+    117.546699,
+    -42.502
+   ],
+   "closest_pt2": [
+    117.8358005,
+    -42.2128985
+   ],
+   "layer": "F.Cu",
+   "loc1": [
+    105.9472,
+    -42.502,
+    117.546699,
+    -42.502
+   ],
+   "loc2": [
+    117.120901,
+    -41.497999,
+    124.994901,
+    -49.371999
+   ],
+   "net1": "MATRIX_COL2",
+   "net2": "MATRIX_COL5",
+   "overlap_mm": 0.015148737797593237,
+   "required_mm": 0.17,
+   "short": false,
+   "type": "segment-segment"
+  },
+  {
+   "closest_pt1": [
+    124.7057995,
+    -49.661100499999996
+   ],
+   "closest_pt2": [
+    124.994901,
+    -49.371999
+   ],
+   "layer": "F.Cu",
+   "loc1": [
+    117.546699,
+    -42.502,
+    130.246699,
+    -55.202
+   ],
+   "loc2": [
+    117.120901,
+    -41.497999,
+    124.994901,
+    -49.371999
+   ],
+   "net1": "MATRIX_COL2",
+   "net2": "MATRIX_COL5",
+   "overlap_mm": 0.015148737797598344,
+   "required_mm": 0.17,
+   "short": false,
+   "type": "segment-segment"
+  },
+  {
+   "closest_pt1": [
+    124.7057995,
+    -49.661100499999996
+   ],
+   "closest_pt2": [
+    124.994901,
+    -49.371999
+   ],
+   "layer": "F.Cu",
+   "loc1": [
+    117.546699,
+    -42.502,
+    130.246699,
+    -55.202
+   ],
+   "loc2": [
+    124.994901,
+    -49.371999,
+    128.804901,
+    -49.371999
+   ],
+   "net1": "MATRIX_COL2",
+   "net2": "MATRIX_COL5",
+   "overlap_mm": 0.015148737797598344,
+   "required_mm": 0.17,
+   "short": false,
+   "type": "segment-segment"
+  },
+  {
+   "closest_pt1": [
+    104.9312,
+    -57.7499
+   ],
+   "closest_pt2": [
+    104.98069198570985,
+    -58.063321749114365
+   ],
+   "layer": "F.Cu",
+   "loc1": [
+    103.800199,
+    -57.7499,
+    104.9312,
+    -57.7499
+   ],
+   "loc2": [
+    103.79964,
+    -58.24982,
+    105.6996,
+    -57.9498
+   ],
+   "net1": "MATRIX_COL3",
+   "net2": "MATRIX_COL2",
+   "overlap_mm": 0.043194706209596645,
+   "required_mm": 0.17,
+   "short": false,
+   "type": "segment-segment"
+  },
+  {
+   "closest_pt1": [
+    104.9312,
+    -57.7499
+   ],
+   "closest_pt2": [
+    104.98069198570985,
+    -58.063321749114365
+   ],
+   "layer": "F.Cu",
+   "loc1": [
+    104.9312,
+    -57.7499,
+    105.1852,
+    -57.4959
+   ],
+   "loc2": [
+    103.79964,
+    -58.24982,
+    105.6996,
+    -57.9498
+   ],
+   "net1": "MATRIX_COL3",
+   "net2": "MATRIX_COL2",
+   "overlap_mm": 0.043194706209596645,
+   "required_mm": 0.17,
+   "short": false,
+   "type": "segment-segment"
+  },
+  {
+   "closest_pt1": [
+    117.120901,
+    -41.497999
+   ],
+   "closest_pt2": [
+    117.40945,
+    -41.209450000000004
+   ],
+   "layer": "F.Cu",
+   "loc1": [
+    109.246901,
+    -41.497999,
+    117.120901,
+    -41.497999
+   ],
+   "loc2": [
+    116.7,
+    -40.5,
+    120.5,
+    -44.3
+   ],
+   "net1": "MATRIX_COL5",
+   "net2": "MATRIX_ROW4",
+   "overlap_mm": 0.015930090790806206,
+   "required_mm": 0.17,
+   "short": false,
+   "type": "segment-segment"
+  },
+  {
+   "closest_pt1": [
+    117.120901,
+    -41.497999
+   ],
+   "closest_pt2": [
+    117.40945,
+    -41.209450000000004
+   ],
+   "layer": "F.Cu",
+   "loc1": [
+    117.120901,
+    -41.497999,
+    124.994901,
+    -49.371999
+   ],
+   "loc2": [
+    116.7,
+    -40.5,
+    120.5,
+    -44.3
+   ],
+   "net1": "MATRIX_COL5",
+   "net2": "MATRIX_ROW4",
+   "overlap_mm": 0.015930090790806206,
+   "required_mm": 0.17,
+   "short": false,
+   "type": "segment-segment"
+  },
+  {
+   "closest_pt1": [
+    120.211451,
+    -44.588549
+   ],
+   "closest_pt2": [
+    120.5,
+    -44.3
+   ],
+   "layer": "F.Cu",
+   "loc1": [
+    117.120901,
+    -41.497999,
+    124.994901,
+    -49.371999
+   ],
+   "loc2": [
+    120.5,
+    -44.3,
+    120.8,
+    -44.3
+   ],
+   "net1": "MATRIX_COL5",
+   "net2": "MATRIX_ROW4",
+   "overlap_mm": 0.01593009079080121,
+   "required_mm": 0.17,
+   "short": false,
+   "type": "segment-segment"
+  },
+  {
+   "layer": "F.Cu",
+   "net1": "3V3_PANEL",
+   "net2": "ENC1_B",
+   "overlap_mm": 0.008960967546414067,
+   "required_mm": 0.17,
+   "seg_loc": [
+    118.5921,
+    -62.5002,
+    127.4821,
+    -71.3902
+   ],
+   "short": false,
+   "type": "via-segment",
+   "via_loc": [
+    120.2536,
+    -65.000101
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "net1": "GND",
+   "net2": "MATRIX_COL2",
+   "overlap_mm": 0.014581999999992878,
+   "required_mm": 0.17,
+   "seg_loc": [
+    102.1372,
+    -49.106,
+    102.1372,
+    -48.09
+   ],
+   "short": false,
+   "type": "via-segment",
+   "via_loc": [
+    101.549982,
+    -48.550007
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "net1": "$1N188",
+   "net2": "ENC1_B",
+   "overlap_mm": 0.01398142569284444,
+   "required_mm": 0.17,
+   "seg_loc": [
+    118.5921,
+    -62.5002,
+    127.4821,
+    -71.3902
+   ],
+   "short": false,
+   "type": "via-segment",
+   "via_loc": [
+    122.951301,
+    -66.0281
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "net1": "POT_WIPER",
+   "net2": "MATRIX_ROW4",
+   "overlap_mm": 0.014407103975109248,
+   "required_mm": 0.17,
+   "seg_loc": [
+    102.500199,
+    -71.765099,
+    105.735199,
+    -75.000099
+   ],
+   "short": false,
+   "type": "via-segment",
+   "via_loc": [
+    103.309999,
+    -71.7442
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "net1": "MIDI_RX",
+   "net2": "MATRIX_ROW4",
+   "overlap_mm": 0.013487158052796988,
+   "required_mm": 0.17,
+   "seg_loc": [
+    105.735199,
+    -85.150201,
+    111.831199,
+    -91.246201
+   ],
+   "short": false,
+   "type": "via-segment",
+   "via_loc": [
+    108.730199,
+    -88.977201
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "net1": "ENC9_A",
+   "net2": "MATRIX_ROW5",
+   "overlap_mm": 0.012500000000005618,
+   "required_mm": 0.17,
+   "seg_loc": [
+    112.2972,
+    -63.568001,
+    112.2972,
+    -65.199481
+   ],
+   "short": false,
+   "type": "via-segment",
+   "via_loc": [
+    112.8865,
+    -64.895001
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "net1": "MATRIX_ROW4",
+   "net2": "MATRIX_COL1",
+   "overlap_mm": 0.013131483341853767,
+   "required_mm": 0.17,
+   "seg_loc": [
+    103.2856,
+    -79.836099,
+    106.8416,
+    -83.392099
+   ],
+   "short": false,
+   "type": "via-segment",
+   "via_loc": [
+    103.449199,
+    -80.832201
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "net1": "MATRIX_COL4",
+   "net2": "MATRIX_ROW2",
+   "overlap_mm": 0.014500999999998432,
+   "required_mm": 0.17,
+   "seg_loc": [
+    87.342299,
+    -33.605201,
+    25.640101,
+    -33.605201
+   ],
+   "short": false,
+   "type": "via-segment",
+   "via_loc": [
+    70.938499,
+    -34.1925
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "net1": "MATRIX_COL7",
+   "net2": "MATRIX_COL1",
+   "overlap_mm": 0.014299999999994317,
+   "required_mm": 0.17,
+   "seg_loc": [
+    86.8004,
+    -38.350299,
+    86.8004,
+    -27.7463
+   ],
+   "short": false,
+   "type": "via-segment",
+   "via_loc": [
+    87.3879,
+    -34.383901
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "net1": "MATRIX_COL6",
+   "net2": "MATRIX_COL4",
+   "overlap_mm": 0.013912836335061685,
+   "required_mm": 0.17,
+   "seg_loc": [
+    92.6576,
+    -64.6281,
+    95.9596,
+    -67.9301
+   ],
+   "short": false,
+   "type": "via-segment",
+   "via_loc": [
+    93.664301,
+    -66.466199
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "net1": "MATRIX_ROW4",
+   "net2": "MATRIX_ROW2",
+   "overlap_mm": 0.009882327682310232,
+   "required_mm": 0.17,
+   "seg_loc": [
+    105.630299,
+    -51.693201,
+    87.342299,
+    -33.405201
+   ],
+   "short": false,
+   "type": "via-segment",
+   "via_loc": [
+    88.9,
+    -35.8
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "net1": "MATRIX_ROW4",
+   "net2": "ENC1_A",
+   "overlap_mm": 0.016098999999999752,
+   "required_mm": 0.17,
+   "seg_loc": [
+    116.314299,
+    -54.995201,
+    116.314299,
+    -74.849401
+   ],
+   "short": false,
+   "type": "via-segment",
+   "via_loc": [
+    116.9,
+    -58.799999
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "net1": "ENC7_A",
+   "net2": "MATRIX_COL5",
+   "overlap_mm": 0.016739849246247496,
+   "required_mm": 0.17,
+   "seg_loc": [
+    136.678901,
+    -51.403999,
+    147.960601,
+    -62.685699
+   ],
+   "short": false,
+   "type": "via-segment",
+   "via_loc": [
+    142.384201,
+    -57.936699
+   ]
+  },
+  {
+   "closest_pt": [
+    113.66010178571429,
+    -63.35672721428571
+   ],
+   "layer": "F.Cu",
+   "net1": "ENC9_B",
+   "net2": "3V3_PANEL",
+   "overlap_mm": 0.017117470462827744,
+   "pad_loc": [
+    114.2468,
+    -64.0001
+   ],
+   "pad_ref": "R22.2",
+   "required_mm": 0.17,
+   "seg_loc": [
+    113.253365,
+    -63.763464,
+    113.77103,
+    -63.245799
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    120.849531,
+    -49.626912
+   ],
+   "layer": "F.Cu",
+   "net1": "VOLUME",
+   "net2": "3V3_PANEL",
+   "overlap_mm": 0.01816776653290264,
+   "pad_loc": [
+    120.2468,
+    -49.0001
+   ],
+   "pad_ref": "R21.2",
+   "required_mm": 0.17,
+   "seg_loc": [
+    120.406345,
+    -50.070098,
+    121.071124,
+    -49.405319
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    121.848875,
+    -50.78988
+   ],
+   "layer": "F.Cu",
+   "net1": "SEED3V3_SENSE",
+   "net2": "GND",
+   "overlap_mm": 0.018163499999988286,
+   "pad_loc": [
+    121.1668,
+    -51.1811
+   ],
+   "pad_ref": "R40.2",
+   "required_mm": 0.17,
+   "seg_loc": [
+    121.848875,
+    -50.633432,
+    121.848875,
+    -51.728568
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    122.1399046,
+    -54.3365394
+   ],
+   "layer": "F.Cu",
+   "net1": "SEED3V3_SENSE",
+   "net2": "GND",
+   "overlap_mm": 0.017787831351916694,
+   "pad_loc": [
+    121.5002,
+    -53.7467
+   ],
+   "pad_ref": "R41.1",
+   "required_mm": 0.17,
+   "seg_loc": [
+    122.211005,
+    -54.265439,
+    121.500001,
+    -54.976443
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    121.7731026,
+    -50.5576596
+   ],
+   "layer": "F.Cu",
+   "net1": "SEED3V3_SENSE",
+   "net2": "GND",
+   "overlap_mm": 0.017924877579938103,
+   "pad_loc": [
+    121.1668,
+    -51.1811
+   ],
+   "pad_ref": "R40.2",
+   "required_mm": 0.17,
+   "seg_loc": [
+    121.659444,
+    -50.444001,
+    121.848875,
+    -50.633432
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    122.211005,
+    -53.355082302325584
+   ],
+   "layer": "F.Cu",
+   "net1": "SEED3V3_SENSE",
+   "net2": "GND",
+   "overlap_mm": 0.01819900000000657,
+   "pad_loc": [
+    121.5002,
+    -53.7467
+   ],
+   "pad_ref": "R41.1",
+   "required_mm": 0.17,
+   "seg_loc": [
+    122.211005,
+    -52.090698,
+    122.211005,
+    -54.265439
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    19.200567160000002,
+    -88.27147015999999
+   ],
+   "layer": "F.Cu",
+   "net1": "EFUSE_EN",
+   "net2": "GND",
+   "overlap_mm": 0.18636772271669116,
+   "pad_loc": [
+    19.5851,
+    -87.9001
+   ],
+   "pad_ref": "U2.1",
+   "required_mm": 0.17,
+   "seg_loc": [
+    20.022198,
+    -89.093101,
+    19.129121,
+    -88.200024
+   ],
+   "short": true,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    19.129121,
+    -88.200024
+   ],
+   "layer": "F.Cu",
+   "net1": "EFUSE_EN",
+   "net2": "GND",
+   "overlap_mm": 0.1410210000000015,
+   "pad_loc": [
+    19.5851,
+    -87.9001
+   ],
+   "pad_ref": "U2.1",
+   "required_mm": 0.17,
+   "seg_loc": [
+    19.129121,
+    -88.200024,
+    18.500418,
+    -88.200024
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    118.81619900000001,
+    -54.238101
+   ],
+   "layer": "F.Cu",
+   "net1": "GND",
+   "net2": "SEED3V3_SENSE",
+   "overlap_mm": 0.008999000000003032,
+   "pad_loc": [
+    119.2002,
+    -53.5001
+   ],
+   "pad_ref": "C60.2",
+   "required_mm": 0.17,
+   "seg_loc": [
+    118.562199,
+    -54.238101,
+    119.832199,
+    -54.238101
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    118.562199,
+    -50.93199233333333
+   ],
+   "layer": "F.Cu",
+   "net1": "3V3_PANEL",
+   "net2": "VOLUME",
+   "overlap_mm": 0.008837500000000997,
+   "pad_loc": [
+    119.2536,
+    -50.5001
+   ],
+   "pad_ref": "R6.2",
+   "required_mm": 0.17,
+   "seg_loc": [
+    118.562199,
+    -51.238099,
+    118.562199,
+    -49.860619
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    118.86192254545455,
+    -49.714099
+   ],
+   "layer": "F.Cu",
+   "net1": "PWR_IN",
+   "net2": "VOLUME",
+   "overlap_mm": 0.015005000000005986,
+   "pad_loc": [
+    119.2536,
+    -49.0001
+   ],
+   "pad_ref": "R38.1",
+   "required_mm": 0.17,
+   "seg_loc": [
+    118.708721,
+    -49.714099,
+    119.832199,
+    -49.714099
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    107.43172957142856,
+    -62.14342857142857
+   ],
+   "layer": "F.Cu",
+   "net1": "ENC5_A",
+   "net2": "SWDIO",
+   "overlap_mm": 0.040556607684608115,
+   "pad_loc": [
+    107.7501,
+    -61.2
+   ],
+   "pad_ref": "U3.44",
+   "required_mm": 0.17,
+   "seg_loc": [
+    107.250301,
+    -61.962,
+    108.012301,
+    -62.724
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    112.93152857142857,
+    -48.856771428571435
+   ],
+   "layer": "F.Cu",
+   "net1": "MATRIX_ROW2",
+   "net2": "ENC1_B",
+   "overlap_mm": 0.040293149006631335,
+   "pad_loc": [
+    113.2503,
+    -49.8002
+   ],
+   "pad_ref": "U3.16",
+   "required_mm": 0.17,
+   "seg_loc": [
+    112.7501,
+    -49.0382,
+    113.2581,
+    -48.5302
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    113.238201,
+    -66.8215
+   ],
+   "layer": "F.Cu",
+   "net1": "GND",
+   "net2": "ENC9_A",
+   "overlap_mm": 0.008999000000003032,
+   "pad_loc": [
+    112.5002,
+    -67.2001
+   ],
+   "pad_ref": "C57.2",
+   "required_mm": 0.17,
+   "seg_loc": [
+    113.238201,
+    -65.2467,
+    113.238201,
+    -67.7867
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    113.238201,
+    -65.4499
+   ],
+   "layer": "F.Cu",
+   "net1": "PWR_IN",
+   "net2": "ENC9_A",
+   "overlap_mm": 0.008999000000003032,
+   "pad_loc": [
+    112.5002,
+    -65.8001
+   ],
+   "pad_ref": "C57.1",
+   "required_mm": 0.17,
+   "seg_loc": [
+    113.238201,
+    -65.2467,
+    113.238201,
+    -67.7867
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    111.587201,
+    -67.5327
+   ],
+   "layer": "F.Cu",
+   "net1": "3V3_PANEL",
+   "net2": "ENC9_A",
+   "overlap_mm": 0.01440000000000069,
+   "pad_loc": [
+    111.3003,
+    -66.9501
+   ],
+   "pad_ref": "U4.3",
+   "required_mm": 0.17,
+   "seg_loc": [
+    112.095201,
+    -68.0407,
+    111.587201,
+    -67.5327
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    111.841201,
+    -67.7867
+   ],
+   "layer": "F.Cu",
+   "net1": "GND",
+   "net2": "ENC9_A",
+   "overlap_mm": 0.016821232066025704,
+   "pad_loc": [
+    112.5002,
+    -67.2001
+   ],
+   "pad_ref": "C57.2",
+   "required_mm": 0.17,
+   "seg_loc": [
+    112.095201,
+    -68.0407,
+    111.587201,
+    -67.5327
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    109.21715688235294,
+    -67.5327
+   ],
+   "layer": "F.Cu",
+   "net1": "net_0",
+   "net2": "ENC9_A",
+   "overlap_mm": 0.01440000000000069,
+   "pad_loc": [
+    108.7001,
+    -66.9501
+   ],
+   "pad_ref": "U4.4",
+   "required_mm": 0.17,
+   "seg_loc": [
+    111.587201,
+    -67.5327,
+    108.158201,
+    -67.5327
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    111.587201,
+    -67.5327
+   ],
+   "layer": "F.Cu",
+   "net1": "3V3_PANEL",
+   "net2": "ENC9_A",
+   "overlap_mm": 0.01440000000000069,
+   "pad_loc": [
+    111.3003,
+    -66.9501
+   ],
+   "pad_ref": "U4.3",
+   "required_mm": 0.17,
+   "seg_loc": [
+    111.587201,
+    -67.5327,
+    108.158201,
+    -67.5327
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    108.158201,
+    -67.5327
+   ],
+   "layer": "F.Cu",
+   "net1": "net_0",
+   "net2": "ENC9_A",
+   "overlap_mm": 0.01440000000000069,
+   "pad_loc": [
+    108.7001,
+    -66.9501
+   ],
+   "pad_ref": "U4.4",
+   "required_mm": 0.17,
+   "seg_loc": [
+    108.158201,
+    -67.5327,
+    107.904201,
+    -67.7867
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    113.34874672791518,
+    -91.23974865371024
+   ],
+   "layer": "F.Cu",
+   "net1": "GND",
+   "net2": "MATRIX_ROW4",
+   "overlap_mm": 0.10319530707544311,
+   "pad_loc": [
+    112.7291,
+    -92.3932
+   ],
+   "pad_ref": "CN5.5",
+   "required_mm": 0.17,
+   "seg_loc": [
+    113.101199,
+    -90.992201,
+    123.1092,
+    -101.000199
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    104.71655211267606,
+    -51.43135211267606
+   ],
+   "layer": "F.Cu",
+   "net1": "net_0",
+   "net2": "MATRIX_COL2",
+   "overlap_mm": 0.0601848490633487,
+   "pad_loc": [
+    103.8002,
+    -51.7499
+   ],
+   "pad_ref": "U3.64",
+   "required_mm": 0.17,
+   "seg_loc": [
+    104.9312,
+    -51.646,
+    102.3912,
+    -49.106
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    164.5300893345725,
+    -92.78739033457249
+   ],
+   "layer": "B.Cu",
+   "net1": "net_0",
+   "net2": "MATRIX_COL2",
+   "overlap_mm": 0.29700000000000004,
+   "pad_loc": [
+    166.1,
+    -91.4554
+   ],
+   "pad_ref": "ENC03.6",
+   "required_mm": 0.17,
+   "seg_loc": [
+    151.074699,
+    -79.332,
+    170.124699,
+    -98.382
+   ],
+   "short": true,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    48.37686414522822,
+    -35.463401
+   ],
+   "layer": "B.Cu",
+   "net1": "$1N75",
+   "net2": "MATRIX_COL9",
+   "overlap_mm": 0.009594890407036982,
+   "pad_loc": [
+    48.3999,
+    -36.7506
+   ],
+   "pad_ref": "SW20.2",
+   "required_mm": 0.17,
+   "seg_loc": [
+    70.604499,
+    -35.463401,
+    46.474499,
+    -35.463401
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    43.41218914084507,
+    -35.463401
+   ],
+   "layer": "F.Cu",
+   "net1": "MATRIX_COL2",
+   "net2": "MATRIX_COL9",
+   "overlap_mm": 0.009742337919982469,
+   "pad_loc": [
+    43.3999,
+    -36.7506
+   ],
+   "pad_ref": "SW20.4",
+   "required_mm": 0.17,
+   "seg_loc": [
+    45.966499,
+    -35.463401,
+    38.854499,
+    -35.463401
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    94.588,
+    -52.4361
+   ],
+   "layer": "B.Cu",
+   "net1": "$1N123",
+   "net2": "MATRIX_COL4",
+   "overlap_mm": 0.010881490686020734,
+   "pad_loc": [
+    94.5949,
+    -51.15
+   ],
+   "pad_ref": "SW36.2",
+   "required_mm": 0.17,
+   "seg_loc": [
+    93.9276,
+    -52.4361,
+    96.2136,
+    -52.4361
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    89.65491428571428,
+    -48.31561428571429
+   ],
+   "layer": "F.Cu",
+   "net1": "net_0",
+   "net2": "MATRIX_COL3",
+   "overlap_mm": 0.016707168939346873,
+   "pad_loc": [
+    90.5503,
+    -47.4005
+   ],
+   "pad_ref": "SW35.3",
+   "required_mm": 0.17,
+   "seg_loc": [
+    90.1992,
+    -48.8599,
+    89.4372,
+    -48.0979
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    187.5346333210024,
+    -69.76063512887828
+   ],
+   "layer": "B.Cu",
+   "net1": "net_0",
+   "net2": "MATRIX_COL7",
+   "overlap_mm": 0.29700000000000004,
+   "pad_loc": [
+    189.1006,
+    -68.4555
+   ],
+   "pad_ref": "ENC08.6",
+   "required_mm": 0.17,
+   "seg_loc": [
+    163.5879,
+    -45.813901,
+    193.229499,
+    -75.455501
+   ],
+   "short": true,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    33.35687957142857,
+    -88.30687857142858
+   ],
+   "layer": "F.Cu",
+   "net1": "net_0",
+   "net2": "CC_SCL",
+   "overlap_mm": 0.012971146924218385,
+   "pad_loc": [
+    33.1,
+    -88.7502
+   ],
+   "pad_ref": "U6.9",
+   "required_mm": 0.17,
+   "seg_loc": [
+    34.246701,
+    -89.1967,
+    33.250101,
+    -88.2001
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "closest_pt": [
+    106.56875995196506,
+    -94.50615795196506
+   ],
+   "layer": "B.Cu",
+   "net1": "MIDI_IN_CATHODE",
+   "net2": "3V3_SEED",
+   "overlap_mm": 0.14244276138387293,
+   "pad_loc": [
+    107.1753,
+    -93.3932
+   ],
+   "pad_ref": "CN4.4",
+   "required_mm": 0.17,
+   "seg_loc": [
+    106.888201,
+    -94.825599,
+    98.760201,
+    -86.697599
+   ],
+   "short": false,
+   "type": "pad-segment"
+  },
+  {
+   "net1": "3V3_PANEL",
+   "net2": "ENC9_A",
+   "overlap_mm": 0.011903000000009822,
+   "pad_loc": [
+    113.2536,
+    -64.0001
+   ],
+   "pad_ref": "R7.1",
+   "required_mm": 0.17,
+   "short": false,
+   "type": "pad-via",
+   "via_loc": [
+    112.8865,
+    -64.895001
+   ]
+  },
+  {
+   "net1": "GND",
+   "net2": "MATRIX_ROW4",
+   "overlap_mm": 0.050955368193426054,
+   "pad_loc": [
+    112.7291,
+    -92.3932
+   ],
+   "pad_ref": "CN5.5",
+   "required_mm": 0.17,
+   "short": false,
+   "type": "pad-via",
+   "via_loc": [
+    111.831199,
+    -91.246201
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "OLED_SCL",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    102.1612,
+    -56.5439
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "OLED_SCL",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    102.1612,
+    -56.5439
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "OLED_SDA",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    42.2172,
+    -62.648
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "OLED_SDA",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    42.2172,
+    -62.648
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC9_B",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    115.0763,
+    -64.895001
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC9_B",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    115.0763,
+    -64.895001
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC9_A",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    112.8865,
+    -64.895001
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC9_A",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    112.8865,
+    -64.895001
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC9_A",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    107.904201,
+    -67.7867
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC9_A",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    107.904201,
+    -67.7867
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC9_A",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    96.728201,
+    -63.9767
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC9_A",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    96.728201,
+    -63.9767
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW1",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    109.972099,
+    -48.415199
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW1",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    109.972099,
+    -48.415199
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW1",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    114.5002,
+    -21.7891
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW1",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    114.5002,
+    -21.7891
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW2",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    113.758299,
+    -49.2922
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW2",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.758299,
+    -49.2922
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW2",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    123.410299,
+    -18.5582
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW2",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    123.410299,
+    -18.5582
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL1",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    96.9356,
+    -50.372099
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL1",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    96.9356,
+    -50.372099
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL1",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    86.8004,
+    -40.490899
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL1",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    86.8004,
+    -40.490899
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL1",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    88.5536,
+    -69.676099
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL1",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    88.5536,
+    -69.676099
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL1",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    109.6356,
+    -83.392099
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL1",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    109.6356,
+    -83.392099
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL8",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    107.7622,
+    -66.2467
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL8",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    107.7622,
+    -66.2467
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL8",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    108.900001,
+    -62.499999
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL8",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    108.900001,
+    -62.499999
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW5",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    129.0612,
+    -81.856001
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW5",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    129.0612,
+    -81.856001
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW5",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    136.1732,
+    -81.348001
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW5",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    136.1732,
+    -81.348001
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    103.449199,
+    -78.556099
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    103.449199,
+    -78.556099
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    103.449199,
+    -80.832201
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    103.449199,
+    -80.832201
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    101.484199,
+    -69.7271
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    101.484199,
+    -69.7271
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    99.706199,
+    -67.9491
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    99.706199,
+    -67.9491
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    97.928199,
+    -64.1391
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    97.928199,
+    -64.1391
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    97.674199,
+    -62.6151
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    97.674199,
+    -62.6151
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    87.380201,
+    -50.385101
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    87.380201,
+    -50.385101
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    73.918201,
+    -42.511101
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    73.918201,
+    -42.511101
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    111.831199,
+    -91.246201
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    111.831199,
+    -91.246201
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL2",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    102.1372,
+    -49.106
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL2",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    102.1372,
+    -49.106
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL2",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    100.3592,
+    -45.55
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL2",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    100.3592,
+    -45.55
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL2",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    47.416001,
+    -32.8171
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL2",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    47.416001,
+    -32.8171
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL2",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    98.3272,
+    -34.12
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL2",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    98.3272,
+    -34.12
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL2",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    130.246699,
+    -56.472
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL2",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    130.246699,
+    -56.472
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    119.118499,
+    -81.945401
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    119.118499,
+    -81.945401
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    118.102499,
+    -79.913401
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    118.102499,
+    -79.913401
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    118.864499,
+    -75.087401
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    118.864499,
+    -75.087401
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    121.404499,
+    -43.591401
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    121.404499,
+    -43.591401
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    118.864499,
+    -39.781401
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    118.864499,
+    -39.781401
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    113.784499,
+    -21.493401
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.784499,
+    -21.493401
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    164.330499,
+    -45.369401
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    164.330499,
+    -45.369401
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    90.162499,
+    -16.159401
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    90.162499,
+    -16.159401
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    46.220499,
+    -35.717401
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    46.220499,
+    -35.717401
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    96.2136,
+    -52.4361
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    96.2136,
+    -52.4361
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    92.6576,
+    -64.6281
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    92.6576,
+    -64.6281
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    98.7536,
+    -67.9301
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    98.7536,
+    -67.9301
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    104.5956,
+    -70.9781
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    104.5956,
+    -70.9781
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    117.0416,
+    -74.5341
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    117.0416,
+    -74.5341
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    132.834499,
+    -38.879501
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    132.834499,
+    -38.879501
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    70.938499,
+    -34.1925
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    70.938499,
+    -34.1925
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    106.4552,
+    -54.9559
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    106.4552,
+    -54.9559
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    98.3272,
+    -47.5899
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    98.3272,
+    -47.5899
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    65.8152,
+    -42.7639
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    65.8152,
+    -42.7639
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    128.142601,
+    -23.618299
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    128.142601,
+    -23.618299
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    58.854401,
+    -34.404501
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    58.854401,
+    -34.404501
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    136.524601,
+    -32.254299
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    136.524601,
+    -32.254299
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    149.478601,
+    -44.700299
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    149.478601,
+    -44.700299
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    92.648301,
+    -67.5843
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    92.648301,
+    -67.5843
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    89.854301,
+    -64.7903
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    89.854301,
+    -64.7903
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    79.0059,
+    -44.543901
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    79.0059,
+    -44.543901
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    87.3879,
+    -34.383901
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    87.3879,
+    -34.383901
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    91.9599,
+    -15.6021
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    91.9599,
+    -15.6021
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    93.9919,
+    -25.239901
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    93.9919,
+    -25.239901
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    116.8519,
+    -31.843901
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    116.8519,
+    -31.843901
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    122.6939,
+    -37.177901
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    122.6939,
+    -37.177901
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    142.2519,
+    -38.701901
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    142.2519,
+    -38.701901
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    169.4299,
+    -38.701901
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    169.4299,
+    -38.701901
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    123.4432,
+    -50.415901
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    123.4432,
+    -50.415901
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    125.2212,
+    -48.637901
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    125.2212,
+    -48.637901
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    124.4592,
+    -38.731901
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    124.4592,
+    -38.731901
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    126.9992,
+    -36.191901
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    126.9992,
+    -36.191901
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    161.1363,
+    -31.249099
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    161.1363,
+    -31.249099
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    162.9143,
+    -30.233099
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    162.9143,
+    -30.233099
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    108.4572,
+    -40.255901
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    108.4572,
+    -40.255901
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    98.2972,
+    -45.335901
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    98.2972,
+    -45.335901
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    51.6931,
+    -34.3241
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    51.6931,
+    -34.3241
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    49.6611,
+    -32.292099
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    49.6611,
+    -32.292099
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL5",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    98.578901,
+    -48.863999
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL5",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    98.578901,
+    -48.863999
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL5",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    99.594901,
+    -46.577999
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL5",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    99.594901,
+    -46.577999
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL5",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    109.246901,
+    -41.497999
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL5",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    109.246901,
+    -41.497999
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL5",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    133.884901,
+    -45.053999
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL5",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    133.884901,
+    -45.053999
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL5",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    145.314901,
+    -39.465999
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL5",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    145.314901,
+    -39.465999
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL5",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    95.530901,
+    -32.353999
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL5",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    95.530901,
+    -32.353999
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL5",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    74.448901,
+    -21.685999
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL5",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    74.448901,
+    -21.685999
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    93.664301,
+    -66.466199
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    93.664301,
+    -66.466199
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    91.378301,
+    -65.450199
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    91.378301,
+    -65.450199
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    69.026301,
+    -40.558199
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    69.026301,
+    -40.558199
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    68.010301,
+    -34.208199
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    68.010301,
+    -34.208199
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    68.010301,
+    -32.176199
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    68.010301,
+    -32.176199
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    68.010301,
+    -23.794199
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    68.010301,
+    -23.794199
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    63.946301,
+    -16.174199
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    63.946301,
+    -16.174199
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    115.000301,
+    -14.650199
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    115.000301,
+    -14.650199
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    134.304301,
+    -30.652199
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    134.304301,
+    -30.652199
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    152.592301,
+    -31.160199
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    152.592301,
+    -31.160199
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    162.918099,
+    -44.6246
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    162.918099,
+    -44.6246
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    170.792099,
+    -64.9446
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    170.792099,
+    -64.9446
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    86.899999,
+    -45.5
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    86.899999,
+    -45.5
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    88.9,
+    -35.8
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    88.9,
+    -35.8
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    89.499999,
+    -33.800001
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    89.499999,
+    -33.800001
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    120.8,
+    -44.3
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    120.8,
+    -44.3
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    116.9,
+    -58.799999
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    116.9,
+    -58.799999
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL2",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    101.999999,
+    -62.1
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL2",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    101.999999,
+    -62.1
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.11215999999999998,
+   "size": 0.49784,
+   "type": "via-size",
+   "via_loc": [
+    93.299999,
+    -55.500001
+   ]
+  },
+  {
+   "drill": 0.29972,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.005280000000000007,
+   "type": "via-drill-size",
+   "via_loc": [
+    93.299999,
+    -55.500001
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.11215999999999998,
+   "size": 0.49784,
+   "type": "via-size",
+   "via_loc": [
+    97.500001,
+    -60.700001
+   ]
+  },
+  {
+   "drill": 0.29972,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.005280000000000007,
+   "type": "via-drill-size",
+   "via_loc": [
+    97.500001,
+    -60.700001
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.11215999999999998,
+   "size": 0.49784,
+   "type": "via-size",
+   "via_loc": [
+    98.500001,
+    -59.7
+   ]
+  },
+  {
+   "drill": 0.29972,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.005280000000000007,
+   "type": "via-drill-size",
+   "via_loc": [
+    98.500001,
+    -59.7
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    110.000001,
+    -68.8
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    110.000001,
+    -68.8
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC9_SW_D",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    104.734101,
+    -61.2
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC9_SW_D",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    104.734101,
+    -61.2
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC9_SW_D",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    103.0102,
+    -61.000099
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC9_SW_D",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    103.0102,
+    -61.000099
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC7_A",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    129.430201,
+    -56.412699
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC7_A",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    129.430201,
+    -56.412699
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC7_A",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    142.384201,
+    -57.936699
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC7_A",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    142.384201,
+    -57.936699
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "3V3_SEED",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    114.254201,
+    -91.015599
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "3V3_SEED",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    114.254201,
+    -91.015599
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "3V3_SEED",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    98.760201,
+    -86.697599
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "3V3_SEED",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    98.760201,
+    -86.697599
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "3V3_SEED",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    86.314201,
+    -71.965599
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "3V3_SEED",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    86.314201,
+    -71.965599
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "3V3_SEED",
+   "short": false,
+   "shortfall_mm": 0.00039999999999995595,
+   "size": 0.6096,
+   "type": "via-size",
+   "via_loc": [
+    40.594201,
+    -68.917599
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "3V3_SEED",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    40.594201,
+    -68.917599
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "EFUSE_FLT",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    110.4512,
+    -51.2992
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "EFUSE_FLT",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    110.4512,
+    -51.2992
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "CC_INT_N",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    111.0491,
+    -51.6992
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "CC_INT_N",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    111.0491,
+    -51.6992
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "NRST",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    111.4495,
+    -51.0992
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "NRST",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    111.4495,
+    -51.0992
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW1",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    112.0498,
+    -51.6992
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW1",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    112.0498,
+    -51.6992
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC1_A",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    112.4502,
+    -51.0992
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC1_A",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    112.4502,
+    -51.0992
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC1_B",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.0506,
+    -51.6992
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC1_B",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.0506,
+    -51.6992
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW2",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.451,
+    -50.9992
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW2",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.451,
+    -50.9992
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "VOLUME",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.9992,
+    -51.75
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "VOLUME",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.9992,
+    -51.75
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "VBUS_SENSE",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.8992,
+    -52.4503
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "VBUS_SENSE",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.8992,
+    -52.4503
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "PANEL_MAIN_TX",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.2992,
+    -53.0507
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "PANEL_MAIN_TX",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.2992,
+    -53.0507
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "PANEL_MAIN_RX",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.8992,
+    -53.4511
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "PANEL_MAIN_RX",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.8992,
+    -53.4511
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "SEED3V3_SENSE",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.2992,
+    -54.0489
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "SEED3V3_SENSE",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.2992,
+    -54.0489
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC2_A",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.8992,
+    -54.4493
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC2_A",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.8992,
+    -54.4493
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC2_B",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.2992,
+    -55.0497
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC2_B",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.2992,
+    -55.0497
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC3_A",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.8992,
+    -55.4501
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC3_A",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.8992,
+    -55.4501
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.2992,
+    -56.0505
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.2992,
+    -56.0505
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.8992,
+    -56.4508
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.8992,
+    -56.4508
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC6_A",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.2992,
+    -57.0487
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC6_A",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.2992,
+    -57.0487
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC6_B",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.8992,
+    -57.4491
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC6_B",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.8992,
+    -57.4491
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC7_A",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.2992,
+    -58.0494
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC7_A",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.2992,
+    -58.0494
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "CC_SCL",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.8992,
+    -58.4498
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "CC_SCL",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.8992,
+    -58.4498
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "CC_SDA",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.2992,
+    -59.0502
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "CC_SDA",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.2992,
+    -59.0502
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "G0_PB12_EFUSE_EN",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.9992,
+    -59.4506
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "G0_PB12_EFUSE_EN",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.9992,
+    -59.4506
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "POWER_RED",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    113.251,
+    -59.9988
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "POWER_RED",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    113.251,
+    -59.9988
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MCU_LED",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    111.7498,
+    -59.9988
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MCU_LED",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    111.7498,
+    -59.9988
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC3_B",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    111.0495,
+    -59.8988
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC3_B",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    111.0495,
+    -59.8988
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC9_A",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    110.4491,
+    -59.2988
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC9_A",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    110.4491,
+    -59.2988
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC9_B",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    110.0512,
+    -59.8988
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC9_B",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    110.0512,
+    -59.8988
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL8",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    109.4509,
+    -59.2988
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL8",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    109.4509,
+    -59.2988
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    109.0505,
+    -59.8988
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL9",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    109.0505,
+    -59.8988
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC4_A",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    108.4501,
+    -59.2988
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC4_A",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    108.4501,
+    -59.2988
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC4_B",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    108.0497,
+    -59.8988
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC4_B",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    108.0497,
+    -59.8988
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC5_A",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    107.4493,
+    -59.2988
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC5_A",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    107.4493,
+    -59.2988
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "SWDIO",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    107.049,
+    -59.8988
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "SWDIO",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    107.049,
+    -59.8988
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "SWCLK_BOOT0",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    106.4511,
+    -59.2988
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "SWCLK_BOOT0",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    106.4511,
+    -59.2988
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC5_B",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    106.0507,
+    -59.8988
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC5_B",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    106.0507,
+    -59.8988
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC9_SW_D",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    105.4504,
+    -59.5988
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC9_SW_D",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    105.4504,
+    -59.5988
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_ROW5",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    105.6996,
+    -58.9506
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_ROW5",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    105.6996,
+    -58.9506
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL1",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    105.0996,
+    -58.5502
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL1",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    105.0996,
+    -58.5502
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL2",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    105.6996,
+    -57.9498
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL2",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    105.6996,
+    -57.9498
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL3",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    105.0996,
+    -57.5494
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL3",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    105.0996,
+    -57.5494
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL4",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    105.6996,
+    -56.9491
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL4",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    105.6996,
+    -56.9491
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL5",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    105.0996,
+    -56.5487
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL5",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    105.0996,
+    -56.5487
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    105.6996,
+    -55.9508
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL6",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    105.6996,
+    -55.9508
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    105.0996,
+    -55.5505
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "MATRIX_COL7",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    105.0996,
+    -55.5505
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC7_B",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    105.6996,
+    -54.9501
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC7_B",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    105.6996,
+    -54.9501
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC8_A",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    105.0996,
+    -54.5497
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC8_A",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    105.0996,
+    -54.5497
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "ENC8_B",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    105.6996,
+    -53.9493
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "ENC8_B",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    105.6996,
+    -53.9493
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "OLED_SCL",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    105.0996,
+    -53.5489
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "OLED_SCL",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    105.0996,
+    -53.5489
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "OLED_SDA",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    105.6996,
+    -52.9511
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "OLED_SDA",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    105.6996,
+    -52.9511
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "CC_SCL",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    33.4468,
+    -89.4994
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "CC_SCL",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    33.4468,
+    -89.4994
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "CC_SDA",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    34.9425,
+    -88.5718
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "CC_SDA",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    34.9425,
+    -88.5718
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "CC_INT_N",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    34.766,
+    -86.9859
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "CC_INT_N",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    34.766,
+    -86.9859
+   ]
+  },
+  {
+   "min_size": 0.61,
+   "net1": "USB_CC1",
+   "short": false,
+   "shortfall_mm": 0.10199999999999998,
+   "size": 0.508,
+   "type": "via-size",
+   "via_loc": [
+    30.6553,
+    -88.3068
+   ]
+  },
+  {
+   "drill": 0.3048,
+   "min_drill": 0.305,
+   "net1": "USB_CC1",
+   "short": false,
+   "shortfall_mm": 0.00019999999999997797,
+   "type": "via-drill-size",
+   "via_loc": [
+    30.6553,
+    -88.3068
+   ]
+  }
+ ],
+ "schema": 1,
+ "tool": "check_drc.py",
+ "violations": 393
+}

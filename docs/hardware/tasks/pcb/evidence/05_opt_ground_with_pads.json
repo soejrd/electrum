@@ -1,0 +1,5438 @@
+{
+  "document": "b67fc9a76806b00b",
+  "checkpoint": "8gh9ita6c59yebg6",
+  "physical_copper_groups": 1,
+  "numerical_residuals": [
+    {
+      "area_mm2": 1.0097419586828951e-28,
+      "bounds_mm": [
+        83.15942274387777,
+        68.18623503622807,
+        83.15942274387778,
+        68.18623503622808
+      ],
+      "captured_vias": 0,
+      "layers": [
+        1
+      ],
+      "distance_to_main_mm": 0.0
+    },
+    {
+      "area_mm2": 1.0097419586828951e-28,
+      "bounds_mm": [
+        92.36411259162963,
+        80.25784827965556,
+        92.36411259162965,
+        80.25784827965558
+      ],
+      "captured_vias": 0,
+      "layers": [
+        1
+      ],
+      "distance_to_main_mm": 0.0
+    }
+  ],
+  "pad_checkpoint": "tw4li9g1l8g5hynr",
+  "gnd_pads": 155,
+  "plated_pad_bridges": 28,
+  "cross_layer_groups_after_expansion_mm": {
+    "0.002": 1,
+    "0.005": 1
+  },
+  "native_drc": [],
+  "gnd_vias": 485,
+  "layer_area_mm2": {
+    "2": 16707.82602367245,
+    "1": 11150.598550769155
+  },
+  "cross_layer_groups": 3,
+  "isolation_candidates": [],
+  "via_disks_contact_captured_copper_both_layers": 485,
+  "bottleneck_lobes": [
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.770745820285787,
+      "bounds_mm": [
+        52.99062296645212,
+        84.46720724000001,
+        56.70282531174489,
+        85.30390863999999
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 384.03531605693234,
+      "bounds_mm": [
+        24.126284858354055,
+        73.53397131487169,
+        80.75824849877183,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 72.01331413050025,
+      "bounds_mm": [
+        92.26817088608992,
+        91.09114878000001,
+        116.8654287603742,
+        99.00523759999999
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 37.28338994416312,
+      "bounds_mm": [
+        136.7556930147822,
+        59.27716566590545,
+        147.17509345423235,
+        72.15885999999999
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 38.55484091909914,
+      "bounds_mm": [
+        72.4619963,
+        87.5932047139632,
+        82.29233172409977,
+        97.45686122
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 36.53929187476453,
+      "bounds_mm": [
+        101.68043385044263,
+        68.35964345162287,
+        113.45852252010653,
+        84.1176951485295
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 12.88282989197214,
+      "bounds_mm": [
+        22.044291862101588,
+        72.31199025,
+        28.607442935019986,
+        76.8001661688863
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 12.143520885581443,
+      "bounds_mm": [
+        98.26054516,
+        76.93731172869423,
+        101.49586,
+        82.34484258503326
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 10.025236754810459,
+      "bounds_mm": [
+        78.75586520225914,
+        99.29173457772345,
+        84.64474990152735,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 11.789757239824082,
+      "bounds_mm": [
+        91.22319624410606,
+        100.94214000000001,
+        104.46698661216658,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 8.861114872020128,
+      "bounds_mm": [
+        194.78515417602893,
+        26.76415417602892,
+        198.91484582397106,
+        30.893845823971073
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 8.861114872020147,
+      "bounds_mm": [
+        12.413154176028904,
+        51.14815417602891,
+        16.54284582397109,
+        55.27784582397109
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 8.861114872020138,
+      "bounds_mm": [
+        1.1101541760289197,
+        92.42315417602892,
+        5.23984582397108,
+        96.55284582397108
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 8.861114872020122,
+      "bounds_mm": [
+        1.2371541760289204,
+        23.462154176028914,
+        5.366845823971082,
+        27.59184582397108
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 8.861114872020135,
+      "bounds_mm": [
+        102.83715417602892,
+        56.609154176028916,
+        106.96684582397108,
+        60.73884582397108
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 8.861004722511737,
+      "bounds_mm": [
+        202.65915417602892,
+        97.88415417602891,
+        206.78884582397106,
+        102.01384582397108
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 4.812398098448593,
+      "bounds_mm": [
+        103.36166358200566,
+        97.76714000000001,
+        106.61659193554362,
+        100.68897947697134
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 4.892308808738043,
+      "bounds_mm": [
+        137.33612609309858,
+        63.891546080000005,
+        141.58523142635312,
+        66.44386
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 4.752910034043181,
+      "bounds_mm": [
+        20.907342217740766,
+        73.1860920421016,
+        22.76291501813643,
+        78.56585140130926
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 4.4758122752335066,
+      "bounds_mm": [
+        85.09572262,
+        95.89780212925483,
+        89.13726669389862,
+        98.44191159095416
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 3.138297263885768,
+      "bounds_mm": [
+        96.6850287385023,
+        84.72922485196601,
+        99.91455243283566,
+        86.38286
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.8502468902482856,
+      "bounds_mm": [
+        96.36582235870162,
+        94.10265152000001,
+        100.32517168927131,
+        94.89186
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.0252650690959397,
+      "bounds_mm": [
+        116.55700592195733,
+        90.05864747503642,
+        118.45172667192459,
+        91.64158352508355
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.9929478595743957,
+      "bounds_mm": [
+        177.2668681488837,
+        56.64226814888369,
+        179.8926918511163,
+        59.268091851116296
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.9929478463976413,
+      "bounds_mm": [
+        154.26716814888368,
+        56.64226814888369,
+        156.89299185111628,
+        59.268091851116296
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.992893562448411,
+      "bounds_mm": [
+        154.26716814888368,
+        79.64196814888369,
+        156.89299185111628,
+        82.26779185111629
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.992895778986332,
+      "bounds_mm": [
+        131.26746814888372,
+        79.64196814888368,
+        133.89329185111626,
+        82.2677918511163
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.9928377056255453,
+      "bounds_mm": [
+        121.1074681488837,
+        56.642268148883716,
+        123.73329185111629,
+        59.26809185111626
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.992842495785208,
+      "bounds_mm": [
+        177.26686814888373,
+        79.64196814888369,
+        179.89269185111627,
+        82.26779185111629
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.992837687170976,
+      "bounds_mm": [
+        200.2665681488837,
+        56.642268148883694,
+        202.8923918511163,
+        59.26809185111629
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.9928443587498874,
+      "bounds_mm": [
+        200.26656814888372,
+        79.6419681488837,
+        202.89239185111626,
+        82.26779185111627
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.9928114138842554,
+      "bounds_mm": [
+        14.366508148883714,
+        56.6422681488837,
+        16.992331851116287,
+        59.26809185111628
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.9927823812746617,
+      "bounds_mm": [
+        11.826508148883715,
+        74.14286814888372,
+        14.45233185111628,
+        76.76869185111626
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 7.279493475456369,
+      "bounds_mm": [
+        53.09766544684843,
+        96.22804732000002,
+        57.4850672315388,
+        99.7303016931516
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 4.67451337038095,
+      "bounds_mm": [
+        55.921564187744465,
+        94.08728152148787,
+        58.95086,
+        98.6516189503671
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 186.8501877442706,
+      "bounds_mm": [
+        5.35873560006389,
+        2.39813592,
+        30.115294100000003,
+        17.317140904629564
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 85.61987582620384,
+      "bounds_mm": [
+        0.35813999999999935,
+        0.35814000000000623,
+        7.79085945,
+        33.339123860143964
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 52.84003882027904,
+      "bounds_mm": [
+        6.305336256156325,
+        16.004141219999998,
+        24.69541426687288,
+        23.839007436824932
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 8.795556513262666,
+      "bounds_mm": [
+        159.15047669784423,
+        2.39813592,
+        163.11443882,
+        6.7439362200000055
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 8.835414732121372,
+      "bounds_mm": [
+        1.2371541760289204,
+        23.462154176028914,
+        5.301964330462781,
+        27.59184582397108
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 4.82075567894243,
+      "bounds_mm": [
+        28.73847804270767,
+        15.867789502005651,
+        33.79563639799436,
+        18.912166405757553
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 689.7338868200271,
+      "bounds_mm": [
+        129.89814,
+        30.389332830660237,
+        203.80858313799436,
+        51.0648712
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 486.7431067031466,
+      "bounds_mm": [
+        147.05236360200564,
+        21.467890769999993,
+        201.46585945,
+        37.54432928
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 118.55462096357287,
+      "bounds_mm": [
+        124.185350933224,
+        23.85314,
+        139.31593723828178,
+        45.615860000000005
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 112.16480626217535,
+      "bounds_mm": [
+        23.2855135,
+        31.529030159999998,
+        53.571730957994355,
+        38.24986
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 102.76595842708899,
+      "bounds_mm": [
+        106.53936360200565,
+        47.856139999999996,
+        133.89985745296778,
+        63.39586
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 91.55067975297928,
+      "bounds_mm": [
+        0.3581400000000037,
+        52.8051395,
+        9.547860000000002,
+        75.07063639799435
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 87.32015535203621,
+      "bounds_mm": [
+        136.30799342200564,
+        24.99614,
+        157.7479398259678,
+        36.39865028887207
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 38.34726451960833,
+      "bounds_mm": [
+        129.47285246980988,
+        50.75841437594591,
+        138.98887516884054,
+        62.046429933111476
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 27.728107742410234,
+      "bounds_mm": [
+        135.05757006688853,
+        53.296140550000004,
+        144.474055576833,
+        64.01837843999999
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 30.972920356102073,
+      "bounds_mm": [
+        108.66002401539384,
+        26.141243800729292,
+        124.04925406,
+        38.006492012351934
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 20.062970124776186,
+      "bounds_mm": [
+        137.4317989274091,
+        47.84431884,
+        146.71882012212305,
+        51.0648712
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 15.443454818574722,
+      "bounds_mm": [
+        164.12776133193458,
+        47.85614000000001,
+        170.71594997707766,
+        50.65631728000001
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 15.372524955514901,
+      "bounds_mm": [
+        151.3282568319346,
+        47.93703138,
+        157.91701773683187,
+        50.65631728000001
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 15.310059494194588,
+      "bounds_mm": [
+        114.3595376,
+        54.20614,
+        121.42784461019012,
+        61.01823879799434
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 15.308031357569988,
+      "bounds_mm": [
+        120.62861152200564,
+        37.56510716021904,
+        124.04925406,
+        46.07286188
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 8.861114872020128,
+      "bounds_mm": [
+        194.78515417602893,
+        26.76415417602892,
+        198.91484582397106,
+        30.893845823971073
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 4.986590597794557,
+      "bounds_mm": [
+        146.60842863324726,
+        47.93703138,
+        150.27222200806543,
+        50.04930018424153
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 4.986723321226266,
+      "bounds_mm": [
+        133.8065047677109,
+        47.93703138,
+        137.47156180806542,
+        50.0488698191666
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 4.986372525496732,
+      "bounds_mm": [
+        159.40793313324727,
+        47.93703138,
+        163.0717265080654,
+        50.048977410435306
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.70492309240443,
+      "bounds_mm": [
+        123.30336360200563,
+        45.30978374035045,
+        126.41172592359344,
+        46.88586
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.39637022110782,
+      "bounds_mm": [
+        198.94563292192888,
+        35.41284399628909,
+        200.831040218088,
+        37.878800595321515
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 9.07147673483853,
+      "bounds_mm": [
+        8.494776000000002,
+        74.25614054,
+        12.395232178291446,
+        78.59832585335867
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 8.83535965736719,
+      "bounds_mm": [
+        12.413154176028904,
+        51.21303566953722,
+        16.54284582397109,
+        55.27784582397109
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.9928114138842554,
+      "bounds_mm": [
+        14.366508148883714,
+        56.6422681488837,
+        16.992331851116287,
+        59.26809185111628
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 15.132104480099608,
+      "bounds_mm": [
+        8.17148218615453,
+        84.82260722727742,
+        15.89727239799434,
+        88.92286
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 25.897758521351275,
+      "bounds_mm": [
+        2.322908083113326,
+        91.53802454200566,
+        10.046636397994336,
+        98.57486
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 8.83535965736719,
+      "bounds_mm": [
+        1.1750356695372195,
+        92.42315417602892,
+        5.23984582397108,
+        96.55284582397108
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 1.6963047502722945,
+      "bounds_mm": [
+        26.530299999999997,
+        92.44794300350792,
+        27.799466996492068,
+        93.91776999999999
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.619566319830378,
+      "bounds_mm": [
+        16.77118300350793,
+        100.28511300350792,
+        18.415493088065404,
+        102.15288699649207
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.957371239582581,
+      "bounds_mm": [
+        21.662148158002946,
+        101.51084211418956,
+        26.417026754177694,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 11.579810073880305,
+      "bounds_mm": [
+        28.71213841,
+        74.7468770120032,
+        32.25803469799435,
+        79.95000256425276
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 16.121834946530814,
+      "bounds_mm": [
+        36.351816523818464,
+        53.70091213454765,
+        41.81985794,
+        59.235999997148056
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 4.230738758157132,
+      "bounds_mm": [
+        33.81327248,
+        75.12933710575733,
+        35.128989940000004,
+        79.19767665799436
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 1.8075311455420384,
+      "bounds_mm": [
+        36.09926994,
+        75.12913417019456,
+        37.810201291275504,
+        76.95443677092018
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 9.241686414616366,
+      "bounds_mm": [
+        40.34932072200566,
+        75.72394882309858,
+        49.49268145799434,
+        78.9598546725568
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 6.870405332932253,
+      "bounds_mm": [
+        40.20643048200567,
+        79.24818288000002,
+        47.567146457828805,
+        80.70054729467861
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 6.4149447104610715,
+      "bounds_mm": [
+        33.7528774415344,
+        84.2291432,
+        38.302320445806615,
+        88.08536818579937
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 38.49645637336673,
+      "bounds_mm": [
+        46.35514732,
+        93.7651541,
+        54.703810012006365,
+        101.73214096
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.290199628576301,
+      "bounds_mm": [
+        44.69521039541461,
+        91.67905972000001,
+        46.41382297502993,
+        93.86798883149622
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 228.67855171395607,
+      "bounds_mm": [
+        19.73051283209093,
+        39.533364754848456,
+        51.838860000000004,
+        59.23577335659411
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 27.59036308715083,
+      "bounds_mm": [
+        61.301503,
+        33.793725502005636,
+        66.31685999999999,
+        44.761434837001865
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 13.9113009903276,
+      "bounds_mm": [
+        44.26759251505505,
+        59.890972918641744,
+        53.12463761799437,
+        62.40486122
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 6.74045922637129,
+      "bounds_mm": [
+        57.37985210350793,
+        75.58942773483112,
+        60.72893874,
+        79.0684533709202
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.928911865263924,
+      "bounds_mm": [
+        54.850863003507925,
+        82.7146630035079,
+        56.76760316416189,
+        84.48420999999999
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.6505834977818292,
+      "bounds_mm": [
+        50.09336270200566,
+        80.26571017311176,
+        52.662993762561136,
+        81.71385047466464
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 3.086055556348008,
+      "bounds_mm": [
+        58.66052071424244,
+        86.06517455787693,
+        60.4779842,
+        89.13767709799437
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 7.560594038744922,
+      "bounds_mm": [
+        53.435363908884305,
+        90.99916522000001,
+        58.826027340030876,
+        92.9565543844045
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.914002264241831,
+      "bounds_mm": [
+        69.92290917456874,
+        92.26895948,
+        73.12650857744374,
+        94.32377122
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 10.224208751299466,
+      "bounds_mm": [
+        62.72865670690266,
+        75.13042955596342,
+        67.2325768082249,
+        78.54480095654667
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 4.3187244758513454,
+      "bounds_mm": [
+        63.572249702166324,
+        79.98714000000001,
+        65.80886,
+        83.29517441166024
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 6.303472965827879,
+      "bounds_mm": [
+        63.80652861968314,
+        96.22830789868391,
+        67.8364333404579,
+        99.73030185692927
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 10.786662882688725,
+      "bounds_mm": [
+        58.316197820000006,
+        94.7906316775433,
+        65.26635696688318,
+        100.24912987692926
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 1.8869436782745128,
+      "bounds_mm": [
+        80.27356762389803,
+        12.02368960982026,
+        82.56363639799436,
+        13.611860000000002
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 6.951127090508748,
+      "bounds_mm": [
+        79.86773298078528,
+        31.258512539999998,
+        84.07886155999999,
+        33.63976254
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 6.0842381662110245,
+      "bounds_mm": [
+        75.13972565097936,
+        31.258512539999998,
+        79.73277585921464,
+        33.63976254
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 25.257053733390162,
+      "bounds_mm": [
+        73.46578167149708,
+        35.38904276,
+        81.44200488197103,
+        41.83508570562702
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 8.19829509681294,
+      "bounds_mm": [
+        78.53543602,
+        48.451702655970294,
+        80.49979100489989,
+        55.46547039530868
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 9.63373595453755,
+      "bounds_mm": [
+        78.04635484904918,
+        68.15201948840601,
+        80.03286,
+        73.59782073549755
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 6.211713608426611,
+      "bounds_mm": [
+        70.51103706993231,
+        75.13097291864172,
+        79.88507308906391,
+        76.47685999999999
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 8.326239992593505,
+      "bounds_mm": [
+        74.36802259988224,
+        77.44714,
+        82.13925827799434,
+        79.14565782575754
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.56135431174903,
+      "bounds_mm": [
+        96.5571688436636,
+        73.61406918000002,
+        98.70186,
+        75.98995012699405
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 6.291575544679034,
+      "bounds_mm": [
+        71.33876886953409,
+        96.34256158103977,
+        76.48137456428283,
+        97.9769014762174
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 97.83213085781917,
+      "bounds_mm": [
+        96.43520718,
+        53.82514,
+        114.31363639799436,
+        65.21081623357843
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 8.861114872020135,
+      "bounds_mm": [
+        102.83715417602892,
+        56.609154176028916,
+        106.96684582397108,
+        60.73884582397108
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.6869524987866855,
+      "bounds_mm": [
+        96.43520718,
+        65.70613424072567,
+        97.44770451999999,
+        68.97714361041305
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 7.656698647757282,
+      "bounds_mm": [
+        97.8283538358381,
+        86.23738998200564,
+        101.27085897981948,
+        90.64638136020925
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 9.006230895081684,
+      "bounds_mm": [
+        96.83294318348402,
+        70.78631201768154,
+        103.13875252268726,
+        74.22004482773042
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 3.718029739072294,
+      "bounds_mm": [
+        105.13651300350791,
+        75.65727300350792,
+        106.69948699649207,
+        78.32851999999998
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 5.992466671466598,
+      "bounds_mm": [
+        104.1434913580633,
+        73.88427857333687,
+        108.10317310089545,
+        80.05558705799432
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.1303774722494855,
+      "bounds_mm": [
+        112.8776495141513,
+        89.97653414200565,
+        114.5808605,
+        92.31509189692926
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 16.233784592020847,
+      "bounds_mm": [
+        105.76261890200564,
+        1.8781395,
+        112.0338822169755,
+        7.51586
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.33345116328393,
+      "bounds_mm": [
+        120.56586963092404,
+        5.831075585548415,
+        123.24271863692927,
+        7.51586
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 90.26272754375546,
+      "bounds_mm": [
+        125.38424337200121,
+        74.01814,
+        143.04496565832872,
+        88.92286
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 35.51781996606885,
+      "bounds_mm": [
+        138.02258373222602,
+        67.45331222973279,
+        145.31298343999998,
+        77.34992644212277
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 16.902332487334576,
+      "bounds_mm": [
+        156.14536040200565,
+        81.91714972736828,
+        161.829496,
+        88.21186319999998
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 14.745509541272341,
+      "bounds_mm": [
+        158.74709874194377,
+        76.80413899999999,
+        163.389876484877,
+        83.5475956368419
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 10.082515992704785,
+      "bounds_mm": [
+        145.00713950000002,
+        70.11026115161692,
+        147.0230339713156,
+        77.11950143312754
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 5.961368189839455,
+      "bounds_mm": [
+        136.04641660200568,
+        73.51014,
+        140.32950923022753,
+        76.98486
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.992893562448411,
+      "bounds_mm": [
+        154.26716814888368,
+        79.64196814888369,
+        156.89299185111628,
+        82.26779185111629
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.864454423028272,
+      "bounds_mm": [
+        111.81432846053976,
+        99.92614,
+        114.33719235799434,
+        101.39084878
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.9929478463976413,
+      "bounds_mm": [
+        154.26716814888368,
+        56.64226814888369,
+        156.89299185111628,
+        59.268091851116296
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 40.66221472488242,
+      "bounds_mm": [
+        130.2088254352808,
+        94.59214000000001,
+        145.89086135660915,
+        99.20169049799435
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 18.12837630462069,
+      "bounds_mm": [
+        135.72821099361732,
+        89.89313999999997,
+        142.27202294638263,
+        93.62186
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 16.477938063281403,
+      "bounds_mm": [
+        143.92790757361732,
+        89.88836788416127,
+        150.76743220010437,
+        94.3299530193491
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 8.861004722511737,
+      "bounds_mm": [
+        202.65915417602892,
+        97.88415417602891,
+        206.78884582397106,
+        102.01384582397108
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 6.388422572748897,
+      "bounds_mm": [
+        142.09208142200563,
+        97.72988135287804,
+        146.50292295342211,
+        102.1247301322907
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 227.05246154289358,
+      "bounds_mm": [
+        183.7421395,
+        73.63714,
+        200.80986000000001,
+        99.49225408946329
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 117.40722007206101,
+      "bounds_mm": [
+        187.35441943116808,
+        60.94636360200566,
+        206.39786,
+        81.44209194782954
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 15.239509923912033,
+      "bounds_mm": [
+        199.74814,
+        81.31616763229216,
+        202.06693666725425,
+        95.51763639799435
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.9928927920539277,
+      "bounds_mm": [
+        177.33057232731625,
+        56.64226814888369,
+        179.8926918511163,
+        59.268091851116296
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.992837687170976,
+      "bounds_mm": [
+        200.2665681488837,
+        56.642268148883694,
+        202.8923918511163,
+        59.26809185111629
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.9928443587498874,
+      "bounds_mm": [
+        200.26656814888372,
+        79.6419681488837,
+        202.89239185111626,
+        82.26779185111627
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 42.37122978525016,
+      "bounds_mm": [
+        174.59813950000003,
+        65.1241395,
+        184.17686049999998,
+        72.66686
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.638245986534308,
+      "bounds_mm": [
+        165.9621395,
+        79.0941395,
+        168.17416417628613,
+        82.5148302979944
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.3,
+      "lobe_area_mm2": 2.992842495785208,
+      "bounds_mm": [
+        177.26686814888373,
+        79.64196814888369,
+        179.89269185111627,
+        82.26779185111629
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 4.9574629729513155,
+      "bounds_mm": [
+        33.79641247158476,
+        80.74914000000001,
+        38.17977065594753,
+        82.02085704000001
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 4.3018709024734685,
+      "bounds_mm": [
+        29.083674890938955,
+        83.165604974282,
+        32.61931401071607,
+        85.36685999999999
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 223.24445898094197,
+      "bounds_mm": [
+        11.89914054,
+        93.01714188000001,
+        54.837550901,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 183.66706753406754,
+      "bounds_mm": [
+        58.31424120425511,
+        83.48822202139974,
+        80.70881689786859,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 184.34426168569092,
+      "bounds_mm": [
+        24.813875101874793,
+        73.56130965861037,
+        74.21761128,
+        86.86770411946912
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 71.06407701633536,
+      "bounds_mm": [
+        92.3183632366951,
+        91.09114878000001,
+        116.83309941560906,
+        99.00523759999999
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 36.37566573474886,
+      "bounds_mm": [
+        101.84278599824299,
+        68.44452421918167,
+        113.41135689027452,
+        84.09685999999999
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 31.866172729840336,
+      "bounds_mm": [
+        83.94647431824299,
+        85.5478026350663,
+        97.1184181612496,
+        90.48577788
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 36.768254544064064,
+      "bounds_mm": [
+        72.4619963,
+        87.68685312401287,
+        82.12044217370143,
+        97.45686122
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 19.926009144302537,
+      "bounds_mm": [
+        141.40837240498024,
+        59.3444601235184,
+        147.0879985104662,
+        69.1946932209182
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 17.015599283945832,
+      "bounds_mm": [
+        137.03941084544846,
+        66.62387993087522,
+        143.6892842629699,
+        72.15885999999999
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 14.93383299347185,
+      "bounds_mm": [
+        94.08777317773085,
+        75.34352628296037,
+        97.70751964765745,
+        82.26368458741715
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 12.040866993541659,
+      "bounds_mm": [
+        98.26054516,
+        76.9874280378886,
+        101.49586,
+        82.28192884462777
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 12.657277981352127,
+      "bounds_mm": [
+        22.190296956093345,
+        72.31199025,
+        28.496343150093583,
+        76.68834437491536
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 11.626894446433772,
+      "bounds_mm": [
+        100.34197186604764,
+        70.84309936000001,
+        105.64314666362901,
+        75.20685999999999
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 9.873723255817385,
+      "bounds_mm": [
+        78.907533487365,
+        99.43315582566818,
+        84.50332872576473,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 9.485582240201667,
+      "bounds_mm": [
+        78.08214000000001,
+        60.61025447599563,
+        79.77886,
+        66.8746627775883
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 11.640455195943161,
+      "bounds_mm": [
+        91.36461652685426,
+        100.94214000000001,
+        104.22906774740296,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 8.80776933457178,
+      "bounds_mm": [
+        1.2724858176708236,
+        23.497485817670817,
+        5.331514182329177,
+        27.556514182329177
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 8.807754072291292,
+      "bounds_mm": [
+        194.8204858176708,
+        26.799485817670814,
+        198.8795141823292,
+        30.85851418232918
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 8.807754072291281,
+      "bounds_mm": [
+        1.145485817670823,
+        92.45848581767082,
+        5.204514182329176,
+        96.51751418232918
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 8.80775407229127,
+      "bounds_mm": [
+        102.8724858176708,
+        56.64448581767082,
+        106.9315141823292,
+        60.70351418232918
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 8.807754072291274,
+      "bounds_mm": [
+        12.448485817670822,
+        51.18348581767082,
+        16.507514182329178,
+        55.24251418232918
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 8.807699206757402,
+      "bounds_mm": [
+        202.6944858176708,
+        97.91948581767082,
+        206.75351418232918,
+        101.97851418232918
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 9.907895597481641,
+      "bounds_mm": [
+        24.178014661606422,
+        79.09814,
+        38.88577466051421,
+        79.79924683628283
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 4.690959495669863,
+      "bounds_mm": [
+        103.50308493824298,
+        97.76714000000001,
+        106.57491933496155,
+        100.53480518175704
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 4.820421931983074,
+      "bounds_mm": [
+        137.4046751965497,
+        63.89154608,
+        141.44381026110875,
+        66.44386
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 4.562955071570612,
+      "bounds_mm": [
+        20.95449718314832,
+        73.33209713609337,
+        22.46392566026335,
+        78.49958897262533
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 3.5562743414358096,
+      "bounds_mm": [
+        95.84268367600423,
+        82.0163366952804,
+        99.32446126642671,
+        84.2113569943946
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 3.0031490668018423,
+      "bounds_mm": [
+        96.7437965099809,
+        84.86488700573277,
+        99.67571876175704,
+        86.38286
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 2.5497667164921425,
+      "bounds_mm": [
+        87.05655761132513,
+        96.00796394000001,
+        89.03332876087339,
+        98.18669746136312
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 7.084407393018428,
+      "bounds_mm": [
+        53.23908680308574,
+        96.22804732000002,
+        57.23396657675128,
+        99.59117892430318
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 4.101863877087378,
+      "bounds_mm": [
+        55.96329875599111,
+        94.25639662273343,
+        58.95086,
+        98.08253108211707
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 186.34489720625075,
+      "bounds_mm": [
+        5.435292791217503,
+        2.39813592,
+        30.115294100000003,
+        17.2747292862267
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 85.2009689372017,
+      "bounds_mm": [
+        0.35813999999999935,
+        0.35814000000000623,
+        7.79085945,
+        33.197702503906655
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 52.47831850495218,
+      "bounds_mm": [
+        6.305577300259862,
+        16.004141219999998,
+        24.548922404809396,
+        23.355396033399344
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 15.44276431131197,
+      "bounds_mm": [
+        138.48498591999999,
+        2.39014,
+        146.3106725038861,
+        5.515702076183201
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 8.700927840247187,
+      "bounds_mm": [
+        159.3240674889703,
+        2.39813592,
+        163.11443882,
+        6.743936220000004
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 8.795320499826127,
+      "bounds_mm": [
+        1.2724858176708236,
+        23.497485817670817,
+        5.301773884104635,
+        27.556514182329177
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 4.297600096473656,
+      "bounds_mm": [
+        29.463959392916504,
+        15.909210858242961,
+        33.65421504175705,
+        18.903204706345917
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 633.0443198743556,
+      "bounds_mm": [
+        133.3069524447,
+        30.581055628480737,
+        203.66716178175704,
+        51.0648712
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 477.9482799315152,
+      "bounds_mm": [
+        147.19378495824296,
+        21.467890769999993,
+        201.46585945,
+        33.96640868466501
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 461.629048519824,
+      "bounds_mm": [
+        1.6071405500000007,
+        21.46789077,
+        37.80888542175704,
+        55.09894140390666
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 118.35540144289749,
+      "bounds_mm": [
+        124.34917949343034,
+        23.85314,
+        139.14325570161347,
+        45.615860000000005
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 102.6011151516381,
+      "bounds_mm": [
+        106.68078495824297,
+        47.856139999999996,
+        133.89624042026597,
+        63.39586
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 100.10226013921036,
+      "bounds_mm": [
+        23.2855135,
+        31.529030159999998,
+        47.91470732,
+        38.24986
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 85.23372227473877,
+      "bounds_mm": [
+        138.92667198175673,
+        24.99614,
+        155.34796717137533,
+        36.349132388451295
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 91.29268770279927,
+      "bounds_mm": [
+        0.3581400000000037,
+        52.8051395,
+        9.547860000000002,
+        74.92921504175703
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 49.59196992670403,
+      "bounds_mm": [
+        164.08488391999998,
+        32.36214,
+        187.69920540175704,
+        36.913362686955445
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 37.51957644874168,
+      "bounds_mm": [
+        129.8691192717966,
+        52.152115838171866,
+        138.84499753273678,
+        61.96532638194182
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 27.070410182521808,
+      "bounds_mm": [
+        135.13867361805816,
+        53.99041330244084,
+        144.31827424131663,
+        64.01837843999999
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 19.594570572568152,
+      "bounds_mm": [
+        138.11784367714623,
+        47.84431884,
+        146.67683897999999,
+        51.0648712
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 15.207444108808351,
+      "bounds_mm": [
+        164.2691826881719,
+        47.85614000000001,
+        170.53314967889176,
+        50.65631728000001
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 15.147643109992948,
+      "bounds_mm": [
+        151.4696781881719,
+        47.93703138,
+        157.7322723100288,
+        50.65631728000001
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 16.363231297962397,
+      "bounds_mm": [
+        15.541313941687946,
+        33.30478226,
+        22.315233500000005,
+        38.46789987564606
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 15.1280876313771,
+      "bounds_mm": [
+        114.3595376,
+        54.20614,
+        121.03157780820341,
+        60.876817441757034
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 15.027924634020122,
+      "bounds_mm": [
+        120.77003287824297,
+        37.77239089824296,
+        124.04925406,
+        45.9032640692896
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 15.23266332742076,
+      "bounds_mm": [
+        111.90773668612685,
+        31.648796928379962,
+        122.83185999999999,
+        34.87657349499728
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 10.937247190271842,
+      "bounds_mm": [
+        48.674320979880086,
+        32.48914,
+        53.43030960175704,
+        36.31609513618323
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 12.529307214842182,
+      "bounds_mm": [
+        115.53117659666901,
+        27.507868831319655,
+        122.83185999999999,
+        32.94222774000001
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 7.135781055405056,
+      "bounds_mm": [
+        159.24922470150057,
+        34.1446682444837,
+        163.11460392,
+        37.54432928
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 8.807754072291292,
+      "bounds_mm": [
+        194.8204858176708,
+        26.799485817670814,
+        198.8795141823292,
+        30.85851418232918
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 4.840738158362877,
+      "bounds_mm": [
+        146.75504820526763,
+        47.93703138,
+        150.1308006518281,
+        49.97149374910886
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 4.840091115067201,
+      "bounds_mm": [
+        133.95545976993577,
+        47.93703138,
+        137.3301404518281,
+        49.97108693574159
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 4.840508138535145,
+      "bounds_mm": [
+        159.55455270526764,
+        47.93703138,
+        162.9303051518281,
+        49.97118406601314
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 4.14691958544616,
+      "bounds_mm": [
+        13.072961130157049,
+        24.402116550000002,
+        15.248421674995809,
+        27.954224000000004
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 4.084032893511315,
+      "bounds_mm": [
+        129.89814,
+        31.966115998242955,
+        133.37052034068208,
+        35.469544822640366
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 2.5160883146598354,
+      "bounds_mm": [
+        123.44478495824296,
+        45.35120504481304,
+        126.01545908928998,
+        46.88586
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 25.63740051419424,
+      "bounds_mm": [
+        14.096654596104626,
+        71.66754887737082,
+        24.357838,
+        77.1158605
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 8.923127633248317,
+      "bounds_mm": [
+        8.494776000000002,
+        74.25614054,
+        12.183811003895379,
+        78.56908375925221
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 8.79529306705919,
+      "bounds_mm": [
+        12.448485817670822,
+        51.21322611589537,
+        16.507514182329178,
+        55.24251418232918
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 15.015762034575086,
+      "bounds_mm": [
+        8.269763398339148,
+        84.94184304225676,
+        15.755851041757035,
+        88.92286
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 25.65547126088082,
+      "bounds_mm": [
+        2.535006517396509,
+        91.66507103593307,
+        9.90521504175703,
+        98.57486
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 8.795293067059205,
+      "bounds_mm": [
+        1.1752261158953652,
+        92.45848581767082,
+        5.204514182329176,
+        96.51751418232918
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 2.5379028282022134,
+      "bounds_mm": [
+        16.806766664124797,
+        100.32069666412478,
+        18.3620733358752,
+        102.1173033358752
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 11.290760408792512,
+      "bounds_mm": [
+        28.71213841,
+        75.29561127388614,
+        32.123257349086366,
+        79.88256473289107
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 15.913508193761407,
+      "bounds_mm": [
+        36.45597767672961,
+        53.8621147109299,
+        41.81985794,
+        59.10038449802643
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 4.136832523220872,
+      "bounds_mm": [
+        33.81327248,
+        75.26756559949227,
+        35.128989940000004,
+        79.05625530175705
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 9.09260727089366,
+      "bounds_mm": [
+        40.49074207824297,
+        75.75551726889694,
+        49.35126010175703,
+        78.83434638826712
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 5.916615492661195,
+      "bounds_mm": [
+        40.34785183824298,
+        79.24818288000002,
+        45.904691087148294,
+        80.62860786224242
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 5.524286228259077,
+      "bounds_mm": [
+        33.837630154149544,
+        84.68614000000001,
+        37.09899183688161,
+        88.02326302175705
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 38.244662498070504,
+      "bounds_mm": [
+        46.35514732,
+        93.7651541,
+        54.61044147055582,
+        101.73214096
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 227.92730325037255,
+      "bounds_mm": [
+        19.939784958242964,
+        39.60114,
+        51.838860000000004,
+        59.10047219062274
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 97.80206506637313,
+      "bounds_mm": [
+        45.31614,
+        39.60114,
+        54.37886,
+        58.45764121644927
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 27.467438601887487,
+      "bounds_mm": [
+        61.301503,
+        33.93514685824295,
+        66.31685999999999,
+        44.593883007505724
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 13.722805134128718,
+      "bounds_mm": [
+        44.30455949450791,
+        60.025527809377266,
+        52.98321626175705,
+        62.40486122
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 6.629843815543483,
+      "bounds_mm": [
+        57.43023130805288,
+        75.6308988764102,
+        60.72893874,
+        79.05949147434596
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 2.858355536667081,
+      "bounds_mm": [
+        54.886446664124804,
+        82.75024666412477,
+        56.67893439990167,
+        84.48420999999999
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 2.570378086275584,
+      "bounds_mm": [
+        50.23478405824297,
+        80.31078693473373,
+        52.662836,
+        81.69589854680223
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 2.9844710722995895,
+      "bounds_mm": [
+        58.679178741804094,
+        86.0942095100893,
+        60.4779842,
+        88.99842298933288
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 7.658182663814257,
+      "bounds_mm": [
+        63.73192837953288,
+        90.88413878,
+        69.40417938379423,
+        93.16963245362108
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 6.142962759424439,
+      "bounds_mm": [
+        60.60819694924467,
+        91.39706760178326,
+        63.79660509362108,
+        94.85722136493366
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 9.94698254060363,
+      "bounds_mm": [
+        63.09614,
+        75.2662229739294,
+        67.09115549186295,
+        78.54480094970513
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 4.231593931792054,
+      "bounds_mm": [
+        63.746718977348465,
+        79.98714000000001,
+        65.80886,
+        83.24811890175702
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 6.0790152975081835,
+      "bounds_mm": [
+        63.95305318308573,
+        96.36992256308572,
+        67.58826330492037,
+        99.59438711133124
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 5.936108524113058,
+      "bounds_mm": [
+        68.03587997507965,
+        96.73906584308574,
+        71.7364958410226,
+        99.75266301407443
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 10.656350537483684,
+      "bounds_mm": [
+        58.316197820000006,
+        94.8572970588805,
+        65.18339848441298,
+        100.10770852069193
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 14.40564549457231,
+      "bounds_mm": [
+        67.50345665824297,
+        3.4141333800000004,
+        71.16765536842603,
+        13.611860000000002
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 2.9184233827634913,
+      "bounds_mm": [
+        69.94285594274052,
+        17.03747294997064,
+        72.47391142996446,
+        18.926291155875198
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 6.737963626214466,
+      "bounds_mm": [
+        80.33189693640347,
+        31.258512539999998,
+        84.07886155999999,
+        33.63976254
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 5.82295087165657,
+      "bounds_mm": [
+        75.34915033496789,
+        31.258512539999998,
+        79.2686119035965,
+        33.63976254
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 25.06891177737632,
+      "bounds_mm": [
+        73.61851141792876,
+        35.38904276,
+        81.36562805200163,
+        41.77323020249737
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 8.099648095663328,
+      "bounds_mm": [
+        78.53543602,
+        48.54737924965324,
+        80.41211990260224,
+        55.3590736992794
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 9.569197124537435,
+      "bounds_mm": [
+        78.08214000000001,
+        68.2139716843428,
+        80.03286,
+        73.594860049
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 17.879985840862297,
+      "bounds_mm": [
+        66.74745768600074,
+        79.51507940879854,
+        74.23091448821346,
+        83.96986
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 8.12832223117729,
+      "bounds_mm": [
+        74.74676897382989,
+        77.44714,
+        81.99783692175703,
+        79.13669612634591
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 6.219299485029016,
+      "bounds_mm": [
+        71.3848257690613,
+        96.3428026350663,
+        76.37740884,
+        97.86369153361773
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 19.266934775659223,
+      "bounds_mm": [
+        80.0226393672678,
+        40.508264196198695,
+        85.22219271963523,
+        50.05602573922873
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 97.63308792047738,
+      "bounds_mm": [
+        96.43520718,
+        53.82514,
+        114.17221504175704,
+        65.02142220840366
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 8.80775407229127,
+      "bounds_mm": [
+        102.8724858176708,
+        56.64448581767082,
+        106.9315141823292,
+        60.70351418232918
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 2.554782295605569,
+      "bounds_mm": [
+        96.43520718,
+        66.04563338270509,
+        97.44770451999999,
+        68.94195419486294
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 7.530704702733305,
+      "bounds_mm": [
+        97.89942301442954,
+        86.37881133824297,
+        101.2708589483019,
+        90.50496013263704
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 3.3270687713428027,
+      "bounds_mm": [
+        95.73815507824295,
+        51.635063099999996,
+        99.16198252233453,
+        52.85486
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 6.812413552504743,
+      "bounds_mm": [
+        96.93952164745023,
+        70.84309936000001,
+        101.33535730175703,
+        74.17268923312469
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 3.6636071370480234,
+      "bounds_mm": [
+        105.1720966641248,
+        75.6928566641248,
+        106.66390333587519,
+        78.32851999999998
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 15.976249692449791,
+      "bounds_mm": [
+        105.90404025824296,
+        1.8781394999999996,
+        111.9152321,
+        7.51586
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 59.992376943707335,
+      "bounds_mm": [
+        117.70614,
+        66.05900936000002,
+        130.00534568175703,
+        75.25254847059828
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 89.1452762836189,
+      "bounds_mm": [
+        125.5256648315751,
+        74.01814,
+        142.92697524728683,
+        88.92286
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 34.457110203256796,
+      "bounds_mm": [
+        138.02614,
+        67.68272321495066,
+        144.14635726885578,
+        77.09579996466564
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 16.744352619658883,
+      "bounds_mm": [
+        156.28678175824297,
+        82.16706883306355,
+        161.829496,
+        88.21186319999998
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 14.209055154618914,
+      "bounds_mm": [
+        158.87303686970665,
+        76.80413899999999,
+        163.32224004177635,
+        82.59039798775417
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 9.921462348963477,
+      "bounds_mm": [
+        145.00713950000002,
+        70.27873251930808,
+        146.86381436010805,
+        76.98486
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 5.870027162849446,
+      "bounds_mm": [
+        136.18783795824297,
+        73.51014,
+        140.22074026816304,
+        76.98486
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 4.172615503468391,
+      "bounds_mm": [
+        156.36381107876275,
+        79.16164,
+        159.12528210258796,
+        81.84711781737545
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 2.8031603106426735,
+      "bounds_mm": [
+        111.8171373,
+        99.92614,
+        114.19577100175702,
+        101.39084878
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 40.53693048885387,
+      "bounds_mm": [
+        130.30617931095597,
+        94.59214000000001,
+        145.7595261732646,
+        99.06026914175705
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 17.89505272808157,
+      "bounds_mm": [
+        135.97198884720459,
+        89.89313999999997,
+        142.02824509279537,
+        93.62186
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 16.26526852204267,
+      "bounds_mm": [
+        144.17168542720458,
+        89.89314,
+        150.62121504175707,
+        94.19784724995853
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 85.47775971628703,
+      "bounds_mm": [
+        201.78014,
+        78.89378439824297,
+        207.64186056,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 8.807699206757402,
+      "bounds_mm": [
+        202.6944858176708,
+        97.91948581767082,
+        206.75351418232918,
+        101.97851418232918
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 6.241818195293338,
+      "bounds_mm": [
+        142.23018870448553,
+        97.95069615128571,
+        146.48369762927084,
+        102.1081593099223
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 3.9198002142447397,
+      "bounds_mm": [
+        172.33978495824297,
+        98.37891803497338,
+        175.74112032679895,
+        100.47985999999999
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 225.80684007184763,
+      "bounds_mm": [
+        183.7421395,
+        73.63714,
+        200.80986000000001,
+        99.17010394953597
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 113.87894520560776,
+      "bounds_mm": [
+        194.70425500599939,
+        61.087784958242956,
+        206.39786,
+        81.27221223992788
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 14.999765085546853,
+      "bounds_mm": [
+        199.74814,
+        81.67645969705542,
+        201.8971155685794,
+        95.37621504175705
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 2.516525833448959,
+      "bounds_mm": [
+        160.9330385662065,
+        74.78014,
+        162.75180810000003,
+        76.60386
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 0.5,
+      "lobe_area_mm2": 42.28127290053034,
+      "bounds_mm": [
+        174.59813950000003,
+        65.1241395,
+        184.17686049999998,
+        72.66686
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 7.4245475115662085,
+      "bounds_mm": [
+        52.65588766577356,
+        85.54476648537647,
+        58.39787629596448,
+        88.06881575116377
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 178.27480156304009,
+      "bounds_mm": [
+        58.316197820000006,
+        84.19411478883623,
+        80.61655124282876,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 87.29852241164996,
+      "bounds_mm": [
+        25.167428710766274,
+        73.62888168882928,
+        55.666631067844705,
+        80.10159748
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 71.39707409666937,
+      "bounds_mm": [
+        11.89914054,
+        95.94414136,
+        26.812748000000003,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 59.30984086456533,
+      "bounds_mm": [
+        34.7784787562065,
+        94.59214000000001,
+        46.68665763036683,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 73.82854515281149,
+      "bounds_mm": [
+        60.67933834883624,
+        75.44307018687655,
+        74.21761128,
+        85.59198709116374
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 50.785309153052324,
+      "bounds_mm": [
+        26.757313533980017,
+        93.01714188000001,
+        35.462972,
+        101.30294699999999
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 39.03031024738959,
+      "bounds_mm": [
+        45.50465287930331,
+        96.09113878000001,
+        54.68157201201106,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 37.31398421095356,
+      "bounds_mm": [
+        106.80309959674258,
+        96.87814,
+        116.67622867788502,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 34.470193255019446,
+      "bounds_mm": [
+        107.40749224599186,
+        91.09114878000001,
+        116.67091982000001,
+        97.81286
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 31.360431206193205,
+      "bounds_mm": [
+        84.17266684887187,
+        85.59286515407933,
+        96.74742579116375,
+        90.48577788
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 29.58591615317739,
+      "bounds_mm": [
+        102.19509378795011,
+        73.77114214231969,
+        108.23491615428271,
+        84.09685999999999
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 30.018500978969183,
+      "bounds_mm": [
+        72.4619963,
+        88.08002629179128,
+        81.89000307169103,
+        97.45686122
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 16.920887007116253,
+      "bounds_mm": [
+        142.27868123159817,
+        61.92508847068982,
+        146.93985730211145,
+        68.81336939116377
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 15.887709291593879,
+      "bounds_mm": [
+        137.37799424820187,
+        67.48206033632306,
+        143.3250882614851,
+        72.15885999999999
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 17.306197428207454,
+      "bounds_mm": [
+        92.40153295252567,
+        95.86214000000001,
+        101.82438959576423,
+        98.01145652576677
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 13.415406909276877,
+      "bounds_mm": [
+        94.107,
+        75.80966005877342,
+        97.55989841673423,
+        80.81713891425629
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 15.136740425440838,
+      "bounds_mm": [
+        97.1612187773567,
+        68.93814,
+        100.88182511022187,
+        75.69150723999999
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 11.234529977671363,
+      "bounds_mm": [
+        98.26054516,
+        77.01778602000002,
+        101.49586,
+        81.4700941753869
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 10.987195610429485,
+      "bounds_mm": [
+        23.839633299491155,
+        72.31199025,
+        28.19690351380556,
+        76.48240871332881
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 11.029943575127241,
+      "bounds_mm": [
+        100.86497866300898,
+        70.84309936000001,
+        105.4430185844948,
+        75.20685999999999
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 9.285641029321733,
+      "bounds_mm": [
+        79.26108714868992,
+        99.66792644452747,
+        84.14977578635819,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 9.026232012070718,
+      "bounds_mm": [
+        78.08214000000001,
+        60.71921295097593,
+        79.77886,
+        66.42428643606529
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 5.5804865335983465,
+      "bounds_mm": [
+        89.9104518212062,
+        30.56850883324856,
+        92.47886,
+        33.288802116785305
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 4.5444054547037585,
+      "bounds_mm": [
+        101.11322578142301,
+        93.4959090045143,
+        103.90300207474257,
+        96.04244395053861
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 2,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 6.578171392873382,
+      "bounds_mm": [
+        53.59264019367902,
+        96.22804732000002,
+        57.04091283615909,
+        99.34721564272961
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 19.705403224264074,
+      "bounds_mm": [
+        4.812146840000001,
+        2.39813592,
+        10.175015046524086,
+        9.415654811163769
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 5.640359911992226,
+      "bounds_mm": [
+        2.8737227492959394,
+        1.7511394999999998,
+        5.556918627189633,
+        4.6398250159955445
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 182.89123278959255,
+      "bounds_mm": [
+        6.05110042,
+        2.39813592,
+        30.115294100000003,
+        16.766814355810745
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 140.84617588450308,
+      "bounds_mm": [
+        132.8445563965468,
+        0.35814000000000057,
+        186.52390105116376,
+        7.00786
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 60.18887664093627,
+      "bounds_mm": [
+        0.35813999999999957,
+        0.35814000000000634,
+        4.114779056581768,
+        24.54832927736116
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 32.46909069627347,
+      "bounds_mm": [
+        189.14987059119136,
+        1.1201400000000001,
+        197.81204280880866,
+        5.490711081160021
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 46.14544843565028,
+      "bounds_mm": [
+        6.306213677090026,
+        16.004141219999998,
+        20.956660431163773,
+        22.96583545
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 21.790219256049667,
+      "bounds_mm": [
+        164.08471881999998,
+        2.3981359199999996,
+        171.95737842322828,
+        5.490711081160027
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 19.107318403456567,
+      "bounds_mm": [
+        0.35813999999999935,
+        26.5082433490591,
+        6.281744599250485,
+        32.84414911331338
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 15.167544028632522,
+      "bounds_mm": [
+        138.48498591999999,
+        2.39014,
+        146.07948354220972,
+        5.361723145014589
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 8.874689911363108,
+      "bounds_mm": [
+        184.52773177532123,
+        1.7381197983748677,
+        188.71503278,
+        5.490711081160021
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 8.119953172508028,
+      "bounds_mm": [
+        159.63862734883622,
+        2.39813592,
+        163.11443882,
+        6.3914950385711125
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 474.80800225428544,
+      "bounds_mm": [
+        147.54733834883623,
+        21.467890769999993,
+        201.46585945,
+        33.5551158699635
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 428.8779589095016,
+      "bounds_mm": [
+        30.07614,
+        21.46789077,
+        86.89959653304216,
+        32.8989216833649
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 271.9870604429246,
+      "bounds_mm": [
+        1.607140550000001,
+        32.12695344137697,
+        35.302409368179724,
+        54.78658823414684
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 228.57936610290758,
+      "bounds_mm": [
+        87.48613986350853,
+        21.287257399999998,
+        123.93971583116377,
+        30.428999340000004
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 151.6552636802234,
+      "bounds_mm": [
+        8.241772293197892,
+        21.46789077,
+        29.690593609073012,
+        33.244282000000005
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 114.00566344756206,
+      "bounds_mm": [
+        123.80170727996962,
+        21.467890769999997,
+        145.92312539331337,
+        32.83619825116377
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 117.78822299549334,
+      "bounds_mm": [
+        124.57371010791458,
+        23.85314,
+        138.91285265703777,
+        45.615860000000005
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 102.03554733907386,
+      "bounds_mm": [
+        107.03433834883624,
+        47.856139999999996,
+        133.88135294537415,
+        63.39586
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 64.26972436272368,
+      "bounds_mm": [
+        142.21714,
+        24.99614,
+        154.87813249116377,
+        36.29110414116003
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 73.70948562090291,
+      "bounds_mm": [
+        0.3581400000000038,
+        52.8051395,
+        9.547860000000002,
+        69.91397619402055
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 58.08754582863817,
+      "bounds_mm": [
+        185.5690168988194,
+        34.1980335434232,
+        199.38739585203393,
+        41.998236283332425
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 47.28563441740429,
+      "bounds_mm": [
+        33.97555435222007,
+        31.529030159999998,
+        45.35307849116377,
+        37.86886
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 34.58041502545752,
+      "bounds_mm": [
+        130.22403542883623,
+        53.296140550000004,
+        138.83386000000002,
+        61.824561374145155
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 24.77326282518643,
+      "bounds_mm": [
+        23.2855135,
+        34.21023884954574,
+        31.15751592444072,
+        38.24986
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 22.825206178717337,
+      "bounds_mm": [
+        176.84049757736287,
+        32.36214,
+        184.52147745691104,
+        36.65492733201155
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 26.63366693794831,
+      "bounds_mm": [
+        135.27943862585482,
+        54.18649619168451,
+        144.1408100312437,
+        64.01837843999999
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 20.234762282281313,
+      "bounds_mm": [
+        139.2923383488362,
+        32.10814,
+        146.3563783588629,
+        36.265330060000004
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 18.74206374760746,
+      "bounds_mm": [
+        5.047694988961629,
+        27.672772293197887,
+        11.510303911163772,
+        33.244282000000005
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 17.880728926847674,
+      "bounds_mm": [
+        138.8119831339865,
+        47.84431884,
+        145.27852372123482,
+        51.0648712
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 14.449637888948057,
+      "bounds_mm": [
+        164.62273607876517,
+        47.93703138,
+        170.27948998598865,
+        50.65631728000001
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 14.446999812823124,
+      "bounds_mm": [
+        151.82323157876516,
+        47.93703138,
+        157.4788115282458,
+        50.65631728000001
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 14.305182653328645,
+      "bounds_mm": [
+        85.54654159314912,
+        21.46789077,
+        89.7964338427762,
+        26.157455614783636
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 14.274873725759182,
+      "bounds_mm": [
+        121.12358626883623,
+        38.12594428883624,
+        124.04925406,
+        45.493715751163755
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 13.886566055660847,
+      "bounds_mm": [
+        43.72739200780058,
+        32.538515398374884,
+        47.91470732,
+        38.24986
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 14.201691366738132,
+      "bounds_mm": [
+        164.08488391999998,
+        34.21023545120604,
+        171.9558699588629,
+        36.29110414116003
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 14.654927559790666,
+      "bounds_mm": [
+        114.3595376,
+        54.20614,
+        120.67666165116376,
+        60.52326405116376
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 12.990805646241284,
+      "bounds_mm": [
+        5.48536622,
+        34.19805894342319,
+        9.91054750761987,
+        39.01186
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 12.98318024269081,
+      "bounds_mm": [
+        0.35814000000000423,
+        68.84496122612224,
+        4.509259438079647,
+        74.57566165116376
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 12.524042085711327,
+      "bounds_mm": [
+        30.926096106577063,
+        32.53851125222008,
+        35.115350140000004,
+        37.86886
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 11.632345212744665,
+      "bounds_mm": [
+        18.12550664781131,
+        33.43556178,
+        22.315233500000005,
+        38.26430723227678
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 10.488074426348316,
+      "bounds_mm": [
+        48.88498732,
+        32.48914,
+        53.07675621116376,
+        36.16211620501461
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 8.356305730306325,
+      "bounds_mm": [
+        118.95786330427435,
+        31.923444355628156,
+        122.83185999999999,
+        34.87280046000001
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 8.874347794426674,
+      "bounds_mm": [
+        171.72749041837233,
+        32.538515398374884,
+        175.91459356,
+        36.29110414116002
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 7.6916515302540445,
+      "bounds_mm": [
+        199.45527694175246,
+        46.89947813292977,
+        203.42278027066246,
+        49.96084083769481
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 6.523719529639999,
+      "bounds_mm": [
+        159.63879498883622,
+        34.198033543423186,
+        163.11460392,
+        37.191888098571056
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 4.561754017957345,
+      "bounds_mm": [
+        120.25506589837487,
+        27.81643003673894,
+        122.83185999999999,
+        30.306597283298544
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 4.3372717873552284,
+      "bounds_mm": [
+        146.9695066197277,
+        47.93703138,
+        149.77724726123483,
+        49.86443602302337
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 4.3372604317765875,
+      "bounds_mm": [
+        134.1684219420366,
+        47.93703138,
+        136.97658706123482,
+        49.86415480356644
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 4.337109684367475,
+      "bounds_mm": [
+        159.7690111197277,
+        47.93703138,
+        162.57675176123482,
+        49.86422510843067
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 4.490830806639742,
+      "bounds_mm": [
+        199.07375218127748,
+        30.764726807949287,
+        201.46585945,
+        33.70987414823754
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 19.55834740842023,
+      "bounds_mm": [
+        14.398501495805101,
+        73.94885988355564,
+        22.263048781828363,
+        77.1158605
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 8.423079600422392,
+      "bounds_mm": [
+        8.494776000000002,
+        74.25614054,
+        11.881964104194905,
+        78.4670555005336
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 14.604883937496615,
+      "bounds_mm": [
+        8.455918540504976,
+        85.10613830316775,
+        15.40229765116376,
+        88.92286
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 24.903775273648108,
+      "bounds_mm": [
+        2.9080002804702723,
+        91.90687225495364,
+        9.551661651163759,
+        98.57486
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 10.76864137954435,
+      "bounds_mm": [
+        28.71213841,
+        75.60582719001384,
+        31.833403200592446,
+        79.81622703572222
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 15.44814420989652,
+      "bounds_mm": [
+        36.580660145357385,
+        54.05518507305016,
+        41.81985794,
+        58.922929813123424
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 4.547987769613216,
+      "bounds_mm": [
+        33.98999641867263,
+        84.68614000000001,
+        36.73420317116375,
+        87.23447783087983
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 37.5169159812129,
+      "bounds_mm": [
+        46.36034374419019,
+        93.7651541,
+        54.46490352195495,
+        101.73214096
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 225.98216642528433,
+      "bounds_mm": [
+        20.293338348836237,
+        39.60114,
+        51.838860000000004,
+        58.923059188340574
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 87.30770003058446,
+      "bounds_mm": [
+        45.31614,
+        39.60114,
+        54.37886,
+        58.37971991648364
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 27.135971246658855,
+      "bounds_mm": [
+        61.301503,
+        34.167447406187264,
+        66.31685999999999,
+        44.358843865252034
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 12.464481372961531,
+      "bounds_mm": [
+        45.153120292758516,
+        60.20294081165944,
+        52.629662871163774,
+        62.40486122
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 7.7160231909006045,
+      "bounds_mm": [
+        51.512476218836234,
+        41.21838862299749,
+        54.37886,
+        44.8148110300424
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 5.512199441158884,
+      "bounds_mm": [
+        60.62300042,
+        91.75171865618478,
+        63.31945066497743,
+        94.79267627221681
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 5.657542641433702,
+      "bounds_mm": [
+        63.86434004905744,
+        90.90114154000001,
+        67.37680409284741,
+        92.74095415430598
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 9.558499467464108,
+      "bounds_mm": [
+        63.09614,
+        75.44317286457678,
+        66.87887071420482,
+        78.54480093260129
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 5.420731282828625,
+      "bounds_mm": [
+        64.306606573679,
+        96.7229131488639,
+        67.39468327036684,
+        99.44645956847506
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 5.311234417033343,
+      "bounds_mm": [
+        68.22946000963319,
+        97.07789936247471,
+        71.299451906321,
+        99.7218605
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 6.927277723533147,
+      "bounds_mm": [
+        60.787692793101925,
+        94.98552100914762,
+        65.02869199784094,
+        98.12082665553852
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 9.442654194999287,
+      "bounds_mm": [
+        69.18833834883624,
+        6.681454573688231,
+        70.88886,
+        13.611860000000002
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 6.334266260589447,
+      "bounds_mm": [
+        80.71622040054879,
+        31.258512539999998,
+        84.07886155999999,
+        33.63976254
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 5.36066144822622,
+      "bounds_mm": [
+        75.52538180883626,
+        31.258512539999998,
+        78.88428843945118,
+        33.63976254
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 21.39477198323596,
+      "bounds_mm": [
+        75.0430658983749,
+        35.38904276,
+        81.2118443328507,
+        41.64579577052618
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 7.507138231901428,
+      "bounds_mm": [
+        78.53543602,
+        49.17974872262686,
+        80.26439736561119,
+        55.14466165116376
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 9.379918313325204,
+      "bounds_mm": [
+        78.08214000000001,
+        68.32608373052113,
+        80.03286,
+        73.594860049
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 7.544956939908716,
+      "bounds_mm": [
+        70.97014,
+        79.51507944626344,
+        73.94294394434434,
+        83.06772821046943
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 8.878944387655594,
+      "bounds_mm": [
+        66.94323996883624,
+        79.51508002920795,
+        70.47917513086347,
+        83.96986
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 5.971289815377126,
+      "bounds_mm": [
+        71.570856713679,
+        96.44779172122973,
+        76.37740884,
+        97.81537834208567
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 20.523711487884714,
+      "bounds_mm": [
+        91.33496592,
+        33.63214,
+        96.85101316448922,
+        39.746862322464004
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 15.757283772295697,
+      "bounds_mm": [
+        80.19327181614071,
+        40.7085491953158,
+        84.71418827073751,
+        47.86639339775796
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 97.16830047137076,
+      "bounds_mm": [
+        96.43520718,
+        53.82514,
+        113.81866165116377,
+        64.85319976667016
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 7.139036964331948,
+      "bounds_mm": [
+        97.94228845854956,
+        86.59923184647148,
+        101.26560173643364,
+        90.15140706370651
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 14.05213220273875,
+      "bounds_mm": [
+        94.92534315539885,
+        2.39813592,
+        99.11507736,
+        8.02386
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 5.6240790021580125,
+      "bounds_mm": [
+        97.0983335380345,
+        70.84309936000001,
+        100.03493681604265,
+        74.07675915696659
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 13.667823410523068,
+      "bounds_mm": [
+        107.72547295029392,
+        1.8781394999999996,
+        111.9152321,
+        7.51586
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 52.060722483517125,
+      "bounds_mm": [
+        118.9969783544698,
+        66.05900936000002,
+        129.69870686806595,
+        72.87444590044069
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 13.496113188031206,
+      "bounds_mm": [
+        118.08714,
+        75.5885360958197,
+        121.93509268,
+        80.88939032304137
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 85.70636164459421,
+      "bounds_mm": [
+        140.06510573501458,
+        77.95514000000001,
+        156.00644857566965,
+        88.92286
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 33.71876614822182,
+      "bounds_mm": [
+        138.02614,
+        67.87417295441168,
+        143.83986273650876,
+        76.88460273202148
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 16.30131276560696,
+      "bounds_mm": [
+        156.64033514883624,
+        82.37514483996611,
+        161.829496,
+        88.21186319999998
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 13.663132842328233,
+      "bounds_mm": [
+        158.99797484883624,
+        76.83919834883623,
+        163.2259707937695,
+        82.19184402686439
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 10.335378691886426,
+      "bounds_mm": [
+        139.09445530990135,
+        79.9392456864559,
+        143.90590950973942,
+        84.96942181121194
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 9.313026699923572,
+      "bounds_mm": [
+        145.00713950000002,
+        70.63228590990136,
+        146.70786,
+        76.8450673285928
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 7.359892017856929,
+      "bounds_mm": [
+        142.82733889883625,
+        53.296140550000004,
+        146.7913516885996,
+        55.56066951962747
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 40.12413809624783,
+      "bounds_mm": [
+        130.50088956534026,
+        94.59214000000001,
+        145.56235843744858,
+        98.7316145248353
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 17.215730964312787,
+      "bounds_mm": [
+        136.33228803054524,
+        89.89313999999997,
+        141.66794590945472,
+        93.62186
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 15.595149918310064,
+      "bounds_mm": [
+        144.53198461054524,
+        89.89314,
+        150.2676616511638,
+        94.00176210096899
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 92.80311656347263,
+      "bounds_mm": [
+        145.16644902883627,
+        98.01132932424781,
+        193.4847626396402,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 6.73660527636113,
+      "bounds_mm": [
+        199.58066068028853,
+        99.85551928216888,
+        203.39184260676066,
+        102.64185974
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 125.70672690338391,
+      "bounds_mm": [
+        184.2121919,
+        81.58712043033094,
+        199.8768104602164,
+        97.58388120162509
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 106.06855761523654,
+      "bounds_mm": [
+        195.17233834883623,
+        61.44133834883623,
+        206.39786,
+        80.97220512978541
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 88.95315250840864,
+      "bounds_mm": [
+        183.7421395,
+        73.63714,
+        198.2676538825637,
+        87.12837794
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 68.814770597291,
+      "bounds_mm": [
+        175.97190184876519,
+        52.268151749999994,
+        192.31111470874438,
+        62.294734440000006
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 14.32436725147159,
+      "bounds_mm": [
+        199.74814,
+        82.08855509918128,
+        201.5970589833793,
+        95.02266165116377
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 102.66940724812052,
+      "bounds_mm": [
+        143.40185323023064,
+        53.77913806,
+        173.69149513925967,
+        64.03273198
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 103.94506486417833,
+      "bounds_mm": [
+        150.99598870263844,
+        84.6078080061182,
+        171.43232157478874,
+        97.90237622116376
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 39.851012621336686,
+      "bounds_mm": [
+        174.59813950000003,
+        65.1241395,
+        183.63618927344075,
+        72.66686
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 23.469301070270458,
+      "bounds_mm": [
+        163.92853494883624,
+        79.09086980970841,
+        172.39332168860267,
+        86.89085999999999
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 4.82032480072753,
+      "bounds_mm": [
+        171.05240703034124,
+        95.87978467267531,
+        174.5017444138628,
+        98.03252716422504
+      ],
+      "connected_with_thermal_and_pad_paths": true,
+      "connected_to_main_after_screen": true
+    },
+    {
+      "layer": 1,
+      "screen_width_mm": 1.0,
+      "lobe_area_mm2": 6.686932538981262,
+      "bounds_mm": [
+        202.26714055,
+        34.85635810668658,
+        203.98616302000002,
+        39.41766110116378
+      ],
+      "connected_with_thermal_and_pad_paths": false,
+      "connected_to_main_after_screen": false
+    }
+  ],
+  "eroded_lobes_over_1mm2": {
+    "2:0.3": 40,
+    "1:0.3": 204,
+    "2:0.5": 38,
+    "1:0.5": 196,
+    "2:1.0": 31,
+    "1:1.0": 191
+  },
+  "geometry_repairs": [
+    {
+      "ring": 0,
+      "reason": "Self-intersection[83.1594227438778 68.1862350362281]",
+      "area_before_mm2": 3.238493753793499,
+      "area_after_mm2": 3.2384937537935015,
+      "discarded_non_area_types": []
+    },
+    {
+      "ring": 0,
+      "reason": "Self-intersection[92.3641125916296 80.2578482796556]",
+      "area_before_mm2": 0.895530839449585,
+      "area_after_mm2": 0.895530839449585,
+      "discarded_non_area_types": []
+    },
+    {
+      "ring": 0,
+      "reason": "Self-intersection[124.858977789783 15.26286]",
+      "area_before_mm2": 23.446931665719422,
+      "area_after_mm2": 23.446931665719443,
+      "discarded_non_area_types": [
+        "LineString"
+      ]
+    }
+  ],
+  "limitations": [
+    "Pads captured separately from pours; no atomic revision comparison.",
+    "Fill flags absent: width=0 interpreted as filled, width>0 as stroked.",
+    "Arc approximation 0.002 mm; exact touching and sub-tolerance gaps are uncertain.",
+    "Opening screen includes via/other-layer bypasses but also removes ordinary thermal spokes; findings are not defects.",
+    "Three invalid contours were repaired offline; any discarded zero-area paths may affect exact touching connectivity.",
+    "No impedance, return-current, current-capacity or EMC simulation.",
+    "Nonzero pad-hole offsets use observed 0.254 mm/unit convention (max offset 0.00127 mm), not independently checked. Slot orientation follows captured hole rotation; polygon pads use native absolute coordinates."
+  ]
+}

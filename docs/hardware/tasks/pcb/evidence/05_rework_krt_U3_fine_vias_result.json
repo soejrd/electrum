@@ -1,0 +1,4865 @@
+{
+  "started": "2026-11-08T22:20:19.205Z",
+  "finished": "2026-11-08T22:20:19.217Z",
+  "status": "error",
+  "operation": "route",
+  "rules": {
+    "default": {
+      "clearanceMm": 0.152,
+      "edgeClearanceMm": 0.3,
+      "minTrackWidthMm": 0.127,
+      "preferredTrackWidthMm": 0.254,
+      "via": {
+        "minDiameterMm": 0.61,
+        "preferredDiameterMm": 0.61,
+        "minDrillMm": 0.305,
+        "preferredDrillMm": 0.305
+      }
+    },
+    "nets": [
+      {
+        "net": "$1N111",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N114",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N117",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N120",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N123",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N141",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N144",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N147",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N153",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N156",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N157",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N158",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N161",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N162",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N163",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N166",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N167",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N168",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N171",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N172",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N173",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N176",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N177",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N178",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N181",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N182",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N183",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N188",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N196",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N197",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N198",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N199",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N200",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N201",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N21",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N239",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N24",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N241",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N27",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N30",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N33",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N36",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N39",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N42",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N45",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N48",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N51",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N54",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N57",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N60",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N63",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N66",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N69",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N72",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N75",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N78",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N81",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N84",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N87",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N90",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N93",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N96",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "3V3_PANEL",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "3V3_SEED",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "5V_MAIN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "AUDIO_IN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "AUDIO_IN_TIP",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "AUDIO_OUT_L",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "AUDIO_OUT_R",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "CC_INT_N",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "CC_SCL",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "CC_SDA",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "CC_VBUS_DET",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "EFUSE_DVDT",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "EFUSE_EN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "EFUSE_FLT",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "EFUSE_ILM",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "EFUSE_OVLO",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC1_A",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC1_B",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC1_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC2_A",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC2_B",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC2_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC3_A",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC3_B",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC3_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC4_A",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC4_B",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC4_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC5_A",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC5_B",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC5_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC6_A",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC6_B",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC6_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC7_A",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC7_B",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC7_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC8_A",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC8_B",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC8_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC9_A",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC9_B",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC9_SW_D",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "G0_PB12_EFUSE_EN",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "GND",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_CAP_MINUS",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_CAP_PLUS",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_EN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_HPVDD",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_HPVSS",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_INL",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_INL_MINUS",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_INR",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_INR_MINUS",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_L",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_R",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_SEED_EN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL1",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL2",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL3",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL4",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL5",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL6",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL7",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL8",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL9",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_ROW3",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_ROW4",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_ROW5",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MCU_LED",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_IN_ANODE",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_IN_CATHODE",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_IN_RING",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_IN_SLEEVE_ISO",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_OUT_DRAIN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_OUT_RING",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_OUT_TIP",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_RX",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_TX_GATE",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_TX_SEED",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "NRST",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "OLED_SCL",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "OLED_SDA",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "PANEL_MAIN_RX",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "PANEL_MAIN_TX",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "POT_WIPER",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "POWER_RED",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "POWER_RED_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "PWR_IN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "SEED3V3_SENSE",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "SWCLK_BOOT0",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "SWDIO",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "USB_CC1",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "USB_CC2",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "USB_DN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "USB_DP",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "USB_SHIELD",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "VBUS_PORT",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "VBUS_SENSE",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "VOLUME",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.5,
+            "preferredDiameterMm": 0.5,
+            "minDrillMm": 0.3,
+            "preferredDrillMm": 0.3
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      }
+    ],
+    "netClasses": [
+      {
+        "name": "GND",
+        "nets": [
+          "GND"
+        ],
+        "values": {
+          "clearanceMm": 0.10199878,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.49999899999999997,
+            "preferredDiameterMm": 0.61000132,
+            "minDrillMm": 0.29999939999999997,
+            "preferredDrillMm": 0.30499812
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "name": "5V_MAIN",
+        "nets": [
+          "5V_MAIN"
+        ],
+        "values": {
+          "clearanceMm": 0.10199878,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.49999899999999997,
+            "preferredDiameterMm": 0.61000132,
+            "minDrillMm": 0.29999939999999997,
+            "preferredDrillMm": 0.30499812
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "name": "3V3_PANEL",
+        "nets": [
+          "3V3_PANEL"
+        ],
+        "values": {
+          "clearanceMm": 0.10199878,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.49999899999999997,
+            "preferredDiameterMm": 0.61000132,
+            "minDrillMm": 0.29999939999999997,
+            "preferredDrillMm": 0.30499812
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "name": "VBUSPORT",
+        "nets": [
+          "VBUS_PORT"
+        ],
+        "values": {
+          "clearanceMm": 0.10199878,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.49999899999999997,
+            "preferredDiameterMm": 0.61000132,
+            "minDrillMm": 0.29999939999999997,
+            "preferredDrillMm": 0.30499812
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      }
+    ]
+  },
+  "stackup": {
+    "effective": {
+      "boardThicknessMm": 1.6,
+      "fallbackCopperThicknessOz": 1,
+      "layers": [
+        {
+          "kind": "copper",
+          "layer": "TOP",
+          "thicknessMm": 0.03479
+        },
+        {
+          "kind": "dielectric",
+          "name": "dielectric 1",
+          "thicknessMm": 1.5304200000000001
+        },
+        {
+          "kind": "copper",
+          "layer": "BOTTOM",
+          "thicknessMm": 0.03479
+        }
+      ]
+    },
+    "applyRequested": true
+  },
+  "diagnostics": [
+    {
+      "code": "DRC_APPLY_REQUIRED",
+      "severity": "error",
+      "message": "runRouting() cannot use rules weaker than unchanged source DRC; use runAll().",
+      "details": [
+        {
+          "scope": {
+            "net": "CC_INT_N"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "CC_INT_N"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "CC_INT_N"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "CC_INT_N"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "CC_SCL"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "CC_SCL"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "CC_SCL"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "CC_SCL"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "CC_SDA"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "CC_SDA"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "CC_SDA"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "CC_SDA"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "EFUSE_FLT"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "EFUSE_FLT"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "EFUSE_FLT"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "EFUSE_FLT"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC1_A"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC1_A"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC1_A"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC1_A"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC1_B"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC1_B"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC1_B"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC1_B"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC2_A"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC2_A"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC2_A"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC2_A"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC2_B"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC2_B"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC2_B"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC2_B"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC3_A"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC3_A"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC3_A"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC3_A"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC3_B"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC3_B"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC3_B"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC3_B"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC4_A"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC4_A"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC4_A"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC4_A"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC4_B"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC4_B"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC4_B"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC4_B"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC5_A"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC5_A"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC5_A"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC5_A"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC5_B"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC5_B"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC5_B"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC5_B"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC6_A"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC6_A"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC6_A"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC6_A"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC6_B"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC6_B"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC6_B"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC6_B"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC7_A"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC7_A"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC7_A"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC7_A"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC7_B"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC7_B"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC7_B"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC7_B"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC8_A"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC8_A"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC8_A"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC8_A"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC8_B"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC8_B"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC8_B"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC8_B"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC9_A"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC9_A"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC9_A"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC9_A"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC9_B"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC9_B"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC9_B"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC9_B"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC9_SW_D"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC9_SW_D"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "ENC9_SW_D"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "ENC9_SW_D"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "G0_PB12_EFUSE_EN"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "G0_PB12_EFUSE_EN"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "G0_PB12_EFUSE_EN"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "G0_PB12_EFUSE_EN"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL1"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL1"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL1"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL1"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL2"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL2"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL2"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL2"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL3"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL3"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL3"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL3"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL4"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL4"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL4"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL4"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL5"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL5"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL5"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL5"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL6"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL6"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL6"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL6"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL7"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL7"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL7"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL7"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL8"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL8"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL8"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL8"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL9"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL9"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL9"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_COL9"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW1"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW1"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW1"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW1"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW2"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW2"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW2"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW2"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW3"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW3"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW3"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW3"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW4"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW4"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW4"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW4"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW5"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW5"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW5"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MATRIX_ROW5"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MCU_LED"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MCU_LED"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "MCU_LED"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "MCU_LED"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "NRST"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "NRST"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "NRST"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "NRST"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "OLED_SCL"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "OLED_SCL"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "OLED_SCL"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "OLED_SCL"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "OLED_SDA"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "OLED_SDA"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "OLED_SDA"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "OLED_SDA"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "PANEL_MAIN_RX"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "PANEL_MAIN_RX"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "PANEL_MAIN_RX"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "PANEL_MAIN_RX"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "PANEL_MAIN_TX"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "PANEL_MAIN_TX"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "PANEL_MAIN_TX"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "PANEL_MAIN_TX"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "POWER_RED"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "POWER_RED"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "POWER_RED"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "POWER_RED"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "SEED3V3_SENSE"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "SEED3V3_SENSE"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "SEED3V3_SENSE"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "SEED3V3_SENSE"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "SWCLK_BOOT0"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "SWCLK_BOOT0"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "SWCLK_BOOT0"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "SWCLK_BOOT0"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "SWDIO"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "SWDIO"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "SWDIO"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "SWDIO"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "VBUS_SENSE"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "VBUS_SENSE"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "VBUS_SENSE"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "VBUS_SENSE"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "VOLUME"
+          },
+          "field": "via.minDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "VOLUME"
+          },
+          "field": "via.preferredDiameterMm",
+          "source": 0.61,
+          "effective": 0.5
+        },
+        {
+          "scope": {
+            "net": "VOLUME"
+          },
+          "field": "via.minDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        },
+        {
+          "scope": {
+            "net": "VOLUME"
+          },
+          "field": "via.preferredDrillMm",
+          "source": 0.305,
+          "effective": 0.3
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "elapsedMs": 10.363200000000006
+  },
+  "requiresNativeVerification": true
+}

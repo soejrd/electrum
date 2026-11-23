@@ -1,0 +1,2027 @@
+{
+ "routed_single": [
+  "ENC9_B",
+  "ENC1_B",
+  "ENC2_B"
+ ],
+ "failed_single": [
+  "HEADPHONE_INR_MINUS",
+  "EFUSE_EN",
+  "MATRIX_ROW5",
+  "ENC3_A",
+  "MATRIX_COL9",
+  "ENC6_A",
+  "CC_SDA",
+  "ENC2_A",
+  "OLED_SCL",
+  "CC_INT_N",
+  "ENC5_B",
+  "CC_SCL",
+  "ENC7_B",
+  "G0_PB12_EFUSE_EN"
+ ],
+ "open_single": [],
+ "failed_multipoint": [
+  {
+   "net_name": "ENC1_A",
+   "failed_pads": [
+    {
+     "component_ref": "R4",
+     "pad_number": "?",
+     "x": 114.5002,
+     "y": -44.7535
+    },
+    {
+     "component_ref": "U3",
+     "pad_number": "?",
+     "x": 112.2503,
+     "y": -49.8002
+    }
+   ]
+  },
+  {
+   "net_name": "3V3_SEED",
+   "failed_pads": [
+    {
+     "component_ref": "R40",
+     "pad_number": "?",
+     "x": 122.6736,
+     "y": -51.1811
+    }
+   ]
+  },
+  {
+   "net_name": "ENC8_A",
+   "failed_pads": [
+    {
+     "component_ref": "R18",
+     "pad_number": "?",
+     "x": 101.2536,
+     "y": -57.0001
+    },
+    {
+     "component_ref": "U3",
+     "pad_number": "?",
+     "x": 103.8002,
+     "y": -54.7499
+    }
+   ]
+  },
+  {
+   "net_name": "ENC8_B",
+   "failed_pads": [
+    {
+     "component_ref": "R17",
+     "pad_number": "?",
+     "x": 101.2536,
+     "y": -54.0001
+    },
+    {
+     "component_ref": "U3",
+     "pad_number": "?",
+     "x": 103.8002,
+     "y": -54.25
+    }
+   ]
+  },
+  {
+   "net_name": "MATRIX_ROW4",
+   "failed_pads": [
+    {
+     "component_ref": "U3",
+     "pad_number": "?",
+     "x": 115.2002,
+     "y": -56.25
+    }
+   ]
+  },
+  {
+   "net_name": "MATRIX_COL6",
+   "failed_pads": [
+    {
+     "component_ref": "R58",
+     "pad_number": "?",
+     "x": 98.7536,
+     "y": -53.5001
+    }
+   ]
+  },
+  {
+   "net_name": "MATRIX_ROW1",
+   "failed_pads": [
+    {
+     "component_ref": "U3",
+     "pad_number": "?",
+     "x": 111.7501,
+     "y": -49.8002
+    }
+   ]
+  },
+  {
+   "net_name": "ENC5_A",
+   "failed_pads": [
+    {
+     "component_ref": "R12",
+     "pad_number": "?",
+     "x": 105.5002,
+     "y": -65.2467
+    },
+    {
+     "component_ref": "U3",
+     "pad_number": "?",
+     "x": 107.7501,
+     "y": -61.2
+    }
+   ]
+  },
+  {
+   "net_name": "MATRIX_COL5",
+   "failed_pads": [
+    {
+     "component_ref": "U3",
+     "pad_number": "?",
+     "x": 103.8002,
+     "y": -56.7499
+    }
+   ]
+  },
+  {
+   "net_name": "ENC4_B",
+   "failed_pads": [
+    {
+     "component_ref": "R9",
+     "pad_number": "?",
+     "x": 107.0002,
+     "y": -63.7467
+    },
+    {
+     "component_ref": "U3",
+     "pad_number": "?",
+     "x": 108.2503,
+     "y": -61.2
+    }
+   ]
+  },
+  {
+   "net_name": "MATRIX_COL3",
+   "failed_pads": [
+    {
+     "component_ref": "ENC04",
+     "pad_number": "?",
+     "x": 193.9607,
+     "y": -98.4554
+    },
+    {
+     "component_ref": "U3",
+     "pad_number": "?",
+     "x": 103.8002,
+     "y": -57.7499
+    }
+   ]
+  },
+  {
+   "net_name": "EFUSE_FLT",
+   "failed_pads": [
+    {
+     "component_ref": "R33",
+     "pad_number": "?",
+     "x": 110.2468,
+     "y": -43.5001
+    },
+    {
+     "component_ref": "U2",
+     "pad_number": "?",
+     "x": 19.5947,
+     "y": -86.1003
+    }
+   ]
+  },
+  {
+   "net_name": "PANEL_MAIN_RX",
+   "failed_pads": [
+    {
+     "component_ref": "U3",
+     "pad_number": "?",
+     "x": 115.2002,
+     "y": -53.25
+    },
+    {
+     "component_ref": "TX",
+     "pad_number": "?",
+     "x": 122.8972,
+     "y": -52.8971
+    }
+   ]
+  },
+  {
+   "net_name": "ENC4_A",
+   "failed_pads": [
+    {
+     "component_ref": "R10",
+     "pad_number": "?",
+     "x": 105.7536,
+     "y": -64.0001
+    },
+    {
+     "component_ref": "U3",
+     "pad_number": "?",
+     "x": 108.7501,
+     "y": -61.2
+    }
+   ]
+  },
+  {
+   "net_name": "MATRIX_COL4",
+   "failed_pads": [
+    {
+     "component_ref": "U3",
+     "pad_number": "?",
+     "x": 103.8002,
+     "y": -57.25
+    }
+   ]
+  },
+  {
+   "net_name": "PANEL_MAIN_TX",
+   "failed_pads": [
+    {
+     "component_ref": "U3",
+     "pad_number": "?",
+     "x": 115.2002,
+     "y": -52.7499
+    },
+    {
+     "component_ref": "RX",
+     "pad_number": "?",
+     "x": 121.5002,
+     "y": -52.6271
+    }
+   ]
+  },
+  {
+   "net_name": "MATRIX_COL8",
+   "failed_pads": [
+    {
+     "component_ref": "SW26",
+     "pad_number": "?",
+     "x": 184.2059,
+     "y": -36.7506
+    },
+    {
+     "component_ref": "U3",
+     "pad_number": "?",
+     "x": 109.7501,
+     "y": -61.2
+    }
+   ]
+  },
+  {
+   "net_name": "ENC7_A",
+   "failed_pads": [
+    {
+     "component_ref": "R16",
+     "pad_number": "?",
+     "x": 118.0002,
+     "y": -61.7467
+    },
+    {
+     "component_ref": "U3",
+     "pad_number": "?",
+     "x": 115.2002,
+     "y": -57.7499
+    }
+   ]
+  }
+ ],
+ "multipoint_nets": 16,
+ "multipoint_pads_connected": 48,
+ "multipoint_pads_total": 77,
+ "multipoint_edges_routed": 1,
+ "multipoint_edges_failed": 24,
+ "ripup_success_pairs": [],
+ "rerouted_pairs": [],
+ "single_ended_target_swaps": [],
+ "layer_swaps": 0,
+ "successful": 3,
+ "failed": 29,
+ "total_time": 16.75,
+ "total_iterations": 31276801,
+ "total_vias": 170,
+ "cleanup_disconnected": [],
+ "min_clearance_used": 0.17,
+ "design_rules": {
+  "escalation_policy": "fab",
+  "fab_tier": "auto",
+  "board_floors": {
+   "clearance": 0.152,
+   "track_width": 0.127,
+   "via_diameter": 0.508,
+   "via_drill": 0.3048,
+   "board_edge": 0.3
+  },
+  "count": 14,
+  "nets": [
+   35
+  ],
+  "narrowed": [
+   {
+    "net": 35,
+    "net_name": null,
+    "kind": "track_width",
+    "requested": 0.254,
+    "delivered": 0.2058,
+    "site": "terminal neck",
+    "count": 1
+   },
+   {
+    "net": 35,
+    "net_name": null,
+    "kind": "track_width",
+    "requested": 0.254,
+    "delivered": 0.2058,
+    "site": "terminal neck",
+    "count": 1
+   },
+   {
+    "net": 35,
+    "net_name": null,
+    "kind": "track_width",
+    "requested": 0.254,
+    "delivered": 0.2058,
+    "site": "terminal neck",
+    "count": 1
+   },
+   {
+    "net": 35,
+    "net_name": null,
+    "kind": "track_width",
+    "requested": 0.254,
+    "delivered": 0.2058,
+    "site": "terminal neck",
+    "count": 1
+   },
+   {
+    "net": 35,
+    "net_name": null,
+    "kind": "track_width",
+    "requested": 0.254,
+    "delivered": 0.2058,
+    "site": "terminal neck",
+    "count": 1
+   },
+   {
+    "net": 35,
+    "net_name": null,
+    "kind": "track_width",
+    "requested": 0.254,
+    "delivered": 0.2058,
+    "site": "terminal neck",
+    "count": 1
+   },
+   {
+    "net": 35,
+    "net_name": null,
+    "kind": "track_width",
+    "requested": 0.254,
+    "delivered": 0.2058,
+    "site": "terminal neck",
+    "count": 1
+   },
+   {
+    "net": 35,
+    "net_name": null,
+    "kind": "track_width",
+    "requested": 0.254,
+    "delivered": 0.2058,
+    "site": "terminal neck",
+    "count": 1
+   },
+   {
+    "net": 35,
+    "net_name": null,
+    "kind": "track_width",
+    "requested": 0.254,
+    "delivered": 0.2058,
+    "site": "terminal neck",
+    "count": 1
+   },
+   {
+    "net": 35,
+    "net_name": null,
+    "kind": "track_width",
+    "requested": 0.254,
+    "delivered": 0.2058,
+    "site": "terminal neck",
+    "count": 1
+   },
+   {
+    "net": 35,
+    "net_name": null,
+    "kind": "track_width",
+    "requested": 0.254,
+    "delivered": 0.2058,
+    "site": "terminal neck",
+    "count": 1
+   },
+   {
+    "net": 35,
+    "net_name": null,
+    "kind": "track_width",
+    "requested": 0.254,
+    "delivered": 0.2058,
+    "site": "terminal neck",
+    "count": 1
+   },
+   {
+    "net": 35,
+    "net_name": null,
+    "kind": "track_width",
+    "requested": 0.254,
+    "delivered": 0.2058,
+    "site": "terminal neck",
+    "count": 1
+   },
+   {
+    "net": 35,
+    "net_name": null,
+    "kind": "track_width",
+    "requested": 0.254,
+    "delivered": 0.2058,
+    "site": "terminal neck",
+    "count": 1
+   }
+  ],
+  "min_delivered": {
+   "track_width": 0.2058
+  },
+  "fab_tier_escalations": 0,
+  "fab_tier_contexts": [],
+  "unsupported_rules": []
+ },
+ "preexisting_rips": {
+  "MATRIX_COL1": "original copper restored [was blocking 'MATRIX_ROW5']",
+  "MATRIX_COL3": "original copper restored [was blocking 'CC_SDA']",
+  "MATRIX_COL7": "original copper restored [was blocking 'CC_SDA']",
+  "ENC7_A": "NOT RECOVERED (still open; see terminal_restores/reconciliation) [was blocking 'ENC6_A']",
+  "MATRIX_ROW4": "original copper restored [was blocking 'MATRIX_ROW5']"
+ },
+ "casualty_reconcile": {
+  "attempted": 3,
+  "restored": [],
+  "rerouted": [],
+  "partial": [
+   "ENC3_A",
+   "ENC6_A",
+   "ENC7_A"
+  ],
+  "unrecovered": []
+ },
+ "coverage_gate_nets": [
+  "MATRIX_ROW3",
+  "ENC7_A",
+  "MATRIX_COL3",
+  "MATRIX_ROW4"
+ ],
+ "terminal_restores": {
+  "ENC3_B": "full",
+  "ENC7_A": "stub",
+  "ENC2_B": "full",
+  "ENC3_A": "stub"
+ },
+ "stacked_copper": [
+  {
+   "category": "stacked-copper",
+   "net": "GND",
+   "layer": "F.Cu",
+   "x": 109.751,
+   "y": -49.803,
+   "detail": "2 duplicate segments stacked on (109.751, -49.803)-(109.751, -49.799)",
+   "size": 0.003999999999997783
+  },
+  {
+   "category": "stacked-copper",
+   "net": "GND",
+   "layer": "F.Cu",
+   "x": 110.5,
+   "y": -46.5,
+   "detail": "2 duplicate segments stacked on (110.500, -46.500)-(110.501, -46.495)",
+   "size": 0.0050990195135962296
+  },
+  {
+   "category": "stacked-copper",
+   "net": "ENC6_A",
+   "layer": "B.Cu",
+   "x": 116.962,
+   "y": -58.662,
+   "detail": "2 duplicate segments stacked on (116.962, -58.662)-(117.000, -58.700)",
+   "size": 0.05374011537017798
+  }
+ ],
+ "oracle_check": "disabled",
+ "ripped_open": [
+  "ENC7_A",
+  "MATRIX_COL3",
+  "MATRIX_ROW4"
+ ],
+ "ripped_open_uncounted": [
+  "ENC7_A",
+  "MATRIX_COL3",
+  "MATRIX_ROW4"
+ ],
+ "ripped_open_note": "ripped_open nets are OUTSIDE this run's --nets scope, so they move neither failed_single nor open_single. Those listed in ripped_open_uncounted are additionally not in either scoped term: if they are also outside the multipoint pad deficit, the run's open-net verdict is understated by that many.",
+ "protected_skipped": {
+  "pre-existing rip candidacy": {
+   "$1N239": "locked",
+   "$1N157": "locked",
+   "$1N201": "locked",
+   "$1N162": "locked",
+   "$1N161": "locked",
+   "$1N168": "locked",
+   "$1N167": "locked",
+   "$1N166": "locked",
+   "$1N173": "locked",
+   "$1N171": "locked",
+   "$1N198": "locked",
+   "$1N182": "locked",
+   "$1N188": "locked",
+   "ENC2_SW_E": "locked",
+   "POT_WIPER": "locked",
+   "USB_CC2": "locked",
+   "USB_DN": "locked",
+   "USB_SHIELD": "locked",
+   "AUDIO_OUT_L": "locked",
+   "HEADPHONE_INR": "locked",
+   "AUDIO_OUT_R": "locked",
+   "AUDIO_IN_TIP": "locked",
+   "MIDI_IN_CATHODE": "locked",
+   "MIDI_IN_ANODE": "locked",
+   "HEADPHONE_L": "locked",
+   "HEADPHONE_EN": "locked",
+   "HEADPHONE_SEED_EN": "locked",
+   "MIDI_RX": "locked",
+   "MIDI_TX_SEED": "locked"
+  }
+ },
+ "blockers": [
+  {
+   "net": "HEADPHONE_INR_MINUS",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "HEADPHONE_INR",
+     "preexisting": true
+    },
+    {
+     "net": "HEADPHONE_R",
+     "preexisting": true
+    },
+    {
+     "net": "HEADPHONE_INL",
+     "preexisting": true
+    },
+    {
+     "net": "HEADPHONE_L",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "EFUSE_EN",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "PWR_IN",
+     "preexisting": true
+    },
+    {
+     "net": "GND",
+     "preexisting": true
+    },
+    {
+     "net": "EFUSE_OVLO",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "MATRIX_ROW5",
+   "stage": "single_ended",
+   "blocked_by": [
+    {
+     "net": "MATRIX_COL1",
+     "blocked_count": 167,
+     "unique_cells": 167,
+     "track_cells": 134,
+     "via_cells": 34,
+     "near_target_cells": 21,
+     "near_source_cells": 0
+    },
+    {
+     "net": "MATRIX_COL7",
+     "blocked_count": 113,
+     "unique_cells": 113,
+     "track_cells": 113,
+     "via_cells": 0,
+     "near_target_cells": 0,
+     "near_source_cells": 0
+    },
+    {
+     "net": "ENC7_A",
+     "blocked_count": 46,
+     "unique_cells": 46,
+     "track_cells": 42,
+     "via_cells": 4,
+     "near_target_cells": 0,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "MATRIX_ROW5",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "MATRIX_COL2",
+     "preexisting": true
+    },
+    {
+     "net": "ENC9_SW_D",
+     "preexisting": true
+    },
+    {
+     "net": "MCU_LED",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_COL6",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_COL8",
+     "preexisting": true
+    },
+    {
+     "net": "ENC3_B",
+     "preexisting": true
+    },
+    {
+     "net": "ENC9_A",
+     "preexisting": true
+    },
+    {
+     "net": "PWR_IN",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "ENC3_A",
+   "stage": "reroute",
+   "blocked_by": [
+    {
+     "net": "ENC7_A",
+     "blocked_count": 37,
+     "unique_cells": 37,
+     "track_cells": 23,
+     "via_cells": 15,
+     "near_target_cells": 0,
+     "near_source_cells": 1
+    }
+   ]
+  },
+  {
+   "net": "MATRIX_COL9",
+   "stage": "single_ended",
+   "blocked_by": [
+    {
+     "net": "ENC9_B",
+     "blocked_count": 19,
+     "unique_cells": 19,
+     "track_cells": 19,
+     "via_cells": 0,
+     "near_target_cells": 19,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "MATRIX_COL9",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "MATRIX_COL8",
+     "preexisting": true
+    },
+    {
+     "net": "SWDIO",
+     "preexisting": true
+    },
+    {
+     "net": "ENC4_A",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_COL2",
+     "preexisting": true
+    },
+    {
+     "net": "ENC4_B",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "ENC6_A",
+   "stage": "reroute",
+   "blocked_by": [
+    {
+     "net": "ENC7_A",
+     "blocked_count": 37,
+     "unique_cells": 37,
+     "track_cells": 23,
+     "via_cells": 15,
+     "near_target_cells": 2,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "CC_SDA",
+   "stage": "single_ended",
+   "blocked_by": [
+    {
+     "net": "MATRIX_COL3",
+     "blocked_count": 207,
+     "unique_cells": 207,
+     "track_cells": 172,
+     "via_cells": 40,
+     "near_target_cells": 0,
+     "near_source_cells": 0
+    },
+    {
+     "net": "ENC6_A",
+     "blocked_count": 56,
+     "unique_cells": 56,
+     "track_cells": 30,
+     "via_cells": 27,
+     "near_target_cells": 8,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "CC_SDA",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "ENC9_A",
+     "preexisting": true
+    },
+    {
+     "net": "MCU_LED",
+     "preexisting": true
+    },
+    {
+     "net": "ENC6_B",
+     "preexisting": true
+    },
+    {
+     "net": "ENC3_B",
+     "preexisting": true
+    },
+    {
+     "net": "CC_SCL",
+     "preexisting": true
+    },
+    {
+     "net": "POWER_RED",
+     "preexisting": true
+    },
+    {
+     "net": "USB_CC2",
+     "preexisting": true
+    },
+    {
+     "net": "GND",
+     "preexisting": true
+    },
+    {
+     "net": "CC_INT_N",
+     "preexisting": true
+    },
+    {
+     "net": "G0_PB12_EFUSE_EN",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "ENC2_A",
+   "stage": "single_ended",
+   "blocked_by": [
+    {
+     "net": "ENC1_B",
+     "blocked_count": 481,
+     "unique_cells": 481,
+     "track_cells": 457,
+     "via_cells": 29,
+     "near_target_cells": 0,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "ENC2_A",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "ENC3_B",
+     "preexisting": true
+    },
+    {
+     "net": "ENC2_B",
+     "preexisting": true
+    },
+    {
+     "net": "SEED3V3_SENSE",
+     "preexisting": true
+    },
+    {
+     "net": "MCU_LED",
+     "preexisting": true
+    },
+    {
+     "net": "ENC7_B",
+     "preexisting": true
+    },
+    {
+     "net": "PWR_IN",
+     "preexisting": true
+    },
+    {
+     "net": "ENC3_A",
+     "preexisting": true
+    },
+    {
+     "net": "PANEL_MAIN_RX",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "OLED_SCL",
+   "stage": "single_ended",
+   "blocked_by": [
+    {
+     "net": "ENC6_A",
+     "blocked_count": 8,
+     "unique_cells": 8,
+     "track_cells": 4,
+     "via_cells": 4,
+     "near_target_cells": 0,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "OLED_SCL",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "OLED_SDA",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_COL2",
+     "preexisting": true
+    },
+    {
+     "net": "MCU_LED",
+     "preexisting": true
+    },
+    {
+     "net": "ENC3_B",
+     "preexisting": true
+    },
+    {
+     "net": "ENC7_B",
+     "preexisting": true
+    },
+    {
+     "net": "ENC9_A",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "CC_INT_N",
+   "stage": "single_ended",
+   "blocked_by": [
+    {
+     "net": "ENC6_A",
+     "blocked_count": 8,
+     "unique_cells": 8,
+     "track_cells": 4,
+     "via_cells": 4,
+     "near_target_cells": 0,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "CC_INT_N",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "NRST",
+     "preexisting": true
+    },
+    {
+     "net": "MCU_LED",
+     "preexisting": true
+    },
+    {
+     "net": "ENC3_B",
+     "preexisting": true
+    },
+    {
+     "net": "ENC7_B",
+     "preexisting": true
+    },
+    {
+     "net": "ENC9_A",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_ROW2",
+     "preexisting": true
+    },
+    {
+     "net": "USB_CC2",
+     "preexisting": true
+    },
+    {
+     "net": "GND",
+     "preexisting": true
+    },
+    {
+     "net": "CC_SCL",
+     "preexisting": true
+    },
+    {
+     "net": "CC_SDA",
+     "preexisting": true
+    },
+    {
+     "net": "CC_VBUS_DET",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "ENC5_B",
+   "stage": "single_ended",
+   "blocked_by": [
+    {
+     "net": "ENC9_B",
+     "blocked_count": 310,
+     "unique_cells": 310,
+     "track_cells": 261,
+     "via_cells": 52,
+     "near_target_cells": 0,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "ENC5_B",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "3V3_PANEL",
+     "preexisting": true
+    },
+    {
+     "net": "ENC9_SW_D",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_COL2",
+     "preexisting": true
+    },
+    {
+     "net": "$1N141",
+     "preexisting": true
+    },
+    {
+     "net": "5V_MAIN",
+     "preexisting": true
+    },
+    {
+     "net": "MIDI_RX",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "CC_SCL",
+   "stage": "single_ended",
+   "blocked_by": [
+    {
+     "net": "ENC2_B",
+     "blocked_count": 61,
+     "unique_cells": 61,
+     "track_cells": 52,
+     "via_cells": 9,
+     "near_target_cells": 21,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "CC_SCL",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "ENC6_B",
+     "preexisting": true
+    },
+    {
+     "net": "MCU_LED",
+     "preexisting": true
+    },
+    {
+     "net": "ENC3_B",
+     "preexisting": true
+    },
+    {
+     "net": "ENC9_A",
+     "preexisting": true
+    },
+    {
+     "net": "ENC6_A",
+     "preexisting": true
+    },
+    {
+     "net": "CC_SDA",
+     "preexisting": true
+    },
+    {
+     "net": "GND",
+     "preexisting": true
+    },
+    {
+     "net": "CC_INT_N",
+     "preexisting": true
+    },
+    {
+     "net": "3V3_PANEL",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "ENC7_B",
+   "stage": "single_ended",
+   "blocked_by": [
+    {
+     "net": "ENC9_B",
+     "blocked_count": 59,
+     "unique_cells": 59,
+     "track_cells": 57,
+     "via_cells": 2,
+     "near_target_cells": 2,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "ENC7_B",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "MATRIX_COL2",
+     "preexisting": true
+    },
+    {
+     "net": "OLED_SDA",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "G0_PB12_EFUSE_EN",
+   "stage": "single_ended",
+   "blocked_by": [
+    {
+     "net": "ENC9_B",
+     "blocked_count": 183,
+     "unique_cells": 183,
+     "track_cells": 148,
+     "via_cells": 39,
+     "near_target_cells": 0,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "G0_PB12_EFUSE_EN",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "ENC6_B",
+     "preexisting": true
+    },
+    {
+     "net": "POWER_RED",
+     "preexisting": true
+    },
+    {
+     "net": "CC_SDA",
+     "preexisting": true
+    },
+    {
+     "net": "3V3_PANEL",
+     "preexisting": true
+    },
+    {
+     "net": "ENC3_A",
+     "preexisting": true
+    },
+    {
+     "net": "PWR_IN",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "ENC1_A",
+   "stage": "phase3",
+   "blocked_by": [
+    {
+     "net": "ENC9_B",
+     "blocked_count": 34,
+     "unique_cells": 34,
+     "track_cells": 24,
+     "via_cells": 10,
+     "near_target_cells": 0,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "ENC1_A",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "3V3_PANEL",
+     "preexisting": true
+    },
+    {
+     "net": "NRST",
+     "preexisting": true
+    },
+    {
+     "net": "ENC7_B",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_ROW2",
+     "preexisting": true
+    },
+    {
+     "net": "5V_MAIN",
+     "preexisting": true
+    },
+    {
+     "net": "ENC6_B",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "ENC8_B",
+   "stage": "phase3",
+   "blocked_by": [
+    {
+     "net": "ENC1_B",
+     "blocked_count": 306,
+     "unique_cells": 306,
+     "track_cells": 284,
+     "via_cells": 24,
+     "near_target_cells": 0,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "ENC8_B",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "MATRIX_COL2",
+     "preexisting": true
+    },
+    {
+     "net": "ENC7_B",
+     "preexisting": true
+    },
+    {
+     "net": "MCU_LED",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_ROW2",
+     "preexisting": true
+    },
+    {
+     "net": "5V_MAIN",
+     "preexisting": true
+    },
+    {
+     "net": "ENC6_B",
+     "preexisting": true
+    },
+    {
+     "net": "OLED_SDA",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "MATRIX_ROW1",
+   "stage": "phase3",
+   "blocked_by": [
+    {
+     "net": "MATRIX_COL8",
+     "blocked_count": 1,
+     "unique_cells": 1,
+     "track_cells": 1,
+     "via_cells": 0,
+     "near_target_cells": 1,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "MATRIX_ROW1",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "MATRIX_COL2",
+     "preexisting": true
+    },
+    {
+     "net": "NRST",
+     "preexisting": true
+    },
+    {
+     "net": "3V3_PANEL",
+     "preexisting": true
+    },
+    {
+     "net": "$1N42",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "ENC5_A",
+   "stage": "phase3",
+   "blocked_by": [
+    {
+     "net": "ENC1_B",
+     "blocked_count": 638,
+     "unique_cells": 638,
+     "track_cells": 599,
+     "via_cells": 42,
+     "near_target_cells": 0,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "ENC5_A",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "3V3_PANEL",
+     "preexisting": true
+    },
+    {
+     "net": "POT_WIPER",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_COL9",
+     "preexisting": true
+    },
+    {
+     "net": "ENC6_A",
+     "preexisting": true
+    },
+    {
+     "net": "PWR_IN",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_COL2",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "MATRIX_COL5",
+   "stage": "phase3",
+   "blocked_by": [
+    {
+     "net": "ENC9_B",
+     "blocked_count": 76,
+     "unique_cells": 76,
+     "track_cells": 76,
+     "via_cells": 0,
+     "near_target_cells": 69,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "MATRIX_COL5",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "OLED_SDA",
+     "preexisting": true
+    },
+    {
+     "net": "3V3_PANEL",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_COL2",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "ENC4_B",
+   "stage": "phase3",
+   "blocked_by": [
+    {
+     "net": "3V3_PANEL",
+     "blocked_count": 1,
+     "unique_cells": 1,
+     "track_cells": 1,
+     "via_cells": 0,
+     "near_target_cells": 1,
+     "near_source_cells": 0
+    },
+    {
+     "net": "ENC9_B",
+     "blocked_count": 1,
+     "unique_cells": 1,
+     "track_cells": 1,
+     "via_cells": 0,
+     "near_target_cells": 1,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "ENC4_B",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "3V3_PANEL",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_COL2",
+     "preexisting": true
+    },
+    {
+     "net": "SWCLK_BOOT0",
+     "preexisting": true
+    },
+    {
+     "net": "ENC5_B",
+     "preexisting": true
+    },
+    {
+     "net": "SWDIO",
+     "preexisting": true
+    },
+    {
+     "net": "ENC3_B",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "EFUSE_FLT",
+   "stage": "phase3",
+   "blocked_by": [
+    {
+     "net": "MATRIX_COL8",
+     "blocked_count": 1,
+     "unique_cells": 1,
+     "track_cells": 1,
+     "via_cells": 0,
+     "near_target_cells": 1,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "EFUSE_FLT",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "3V3_PANEL",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_ROW2",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_COL2",
+     "preexisting": true
+    },
+    {
+     "net": "GND",
+     "preexisting": true
+    },
+    {
+     "net": "PWR_IN",
+     "preexisting": true
+    },
+    {
+     "net": "ENC7_B",
+     "preexisting": true
+    },
+    {
+     "net": "CC_INT_N",
+     "preexisting": true
+    },
+    {
+     "net": "NRST",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "PANEL_MAIN_RX",
+   "stage": "phase3",
+   "blocked_by": [
+    {
+     "net": "ENC2_A",
+     "blocked_count": 1,
+     "unique_cells": 1,
+     "track_cells": 1,
+     "via_cells": 0,
+     "near_target_cells": 1,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "ENC4_A",
+   "stage": "phase3",
+   "blocked_by": [
+    {
+     "net": "ENC1_B",
+     "blocked_count": 326,
+     "unique_cells": 326,
+     "track_cells": 302,
+     "via_cells": 26,
+     "near_target_cells": 0,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "ENC4_A",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "3V3_PANEL",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_COL2",
+     "preexisting": true
+    },
+    {
+     "net": "ENC5_B",
+     "preexisting": true
+    },
+    {
+     "net": "SWCLK_BOOT0",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_COL9",
+     "preexisting": true
+    },
+    {
+     "net": "5V_MAIN",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "MATRIX_COL4",
+   "stage": "phase3",
+   "blocked_by": [
+    {
+     "net": "ENC1_B",
+     "blocked_count": 96,
+     "unique_cells": 96,
+     "track_cells": 89,
+     "via_cells": 7,
+     "near_target_cells": 0,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "MATRIX_COL4",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "POT_WIPER",
+     "preexisting": true
+    },
+    {
+     "net": "3V3_PANEL",
+     "preexisting": true
+    },
+    {
+     "net": "PWR_IN",
+     "preexisting": true
+    },
+    {
+     "net": "OLED_SDA",
+     "preexisting": true
+    },
+    {
+     "net": "ENC9_SW_D",
+     "preexisting": true
+    },
+    {
+     "net": "MCU_LED",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "PANEL_MAIN_TX",
+   "stage": "phase3",
+   "blocked_by": [
+    {
+     "net": "ENC9_B",
+     "blocked_count": 261,
+     "unique_cells": 261,
+     "track_cells": 236,
+     "via_cells": 29,
+     "near_target_cells": 0,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "PANEL_MAIN_TX",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "VBUS_SENSE",
+     "preexisting": true
+    },
+    {
+     "net": "POT_WIPER",
+     "preexisting": true
+    },
+    {
+     "net": "MIDI_RX",
+     "preexisting": true
+    },
+    {
+     "net": "PWR_IN",
+     "preexisting": true
+    },
+    {
+     "net": "OLED_SDA",
+     "preexisting": true
+    },
+    {
+     "net": "MIDI_TX_SEED",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "MATRIX_COL8",
+   "stage": "phase3",
+   "blocked_by": [
+    {
+     "net": "ENC2_B",
+     "blocked_count": 6,
+     "unique_cells": 6,
+     "track_cells": 0,
+     "via_cells": 6,
+     "near_target_cells": 0,
+     "near_source_cells": 0
+    }
+   ]
+  },
+  {
+   "net": "MATRIX_COL8",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "SWDIO",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_COL2",
+     "preexisting": true
+    },
+    {
+     "net": "PWR_IN",
+     "preexisting": true
+    },
+    {
+     "net": "MATRIX_COL9",
+     "preexisting": true
+    },
+    {
+     "net": "SWCLK_BOOT0",
+     "preexisting": true
+    },
+    {
+     "net": "MCU_LED",
+     "preexisting": true
+    }
+   ]
+  },
+  {
+   "net": "ENC7_A",
+   "stage": "reroute",
+   "blocked_by": [
+    {
+     "net": "ENC2_B",
+     "blocked_count": 55,
+     "unique_cells": 55,
+     "track_cells": 52,
+     "via_cells": 3,
+     "near_target_cells": 42,
+     "near_source_cells": 27
+    }
+   ]
+  },
+  {
+   "net": "ENC7_A",
+   "stage": "preexisting",
+   "blocked_by": [
+    {
+     "net": "PWR_IN",
+     "preexisting": true
+    },
+    {
+     "net": "ENC6_B",
+     "preexisting": true
+    },
+    {
+     "net": "ENC3_A",
+     "preexisting": true
+    },
+    {
+     "net": "3V3_PANEL",
+     "preexisting": true
+    },
+    {
+     "net": "CC_SCL",
+     "preexisting": true
+    },
+    {
+     "net": "POT_WIPER",
+     "preexisting": true
+    }
+   ]
+  }
+ ],
+ "boxed_in": [
+  {
+   "verdict": "boxed_in_static",
+   "iterations": 5771,
+   "geometry": {
+    "grid_step": 0.1,
+    "clearance": 0.17,
+    "track_width": 0.254,
+    "via_diameter": null
+   },
+   "net": "HEADPHONE_INR_MINUS"
+  },
+  {
+   "verdict": "boxed_in_static",
+   "iterations": 48,
+   "geometry": {
+    "grid_step": 0.1,
+    "clearance": 0.17,
+    "track_width": 0.254,
+    "via_diameter": null
+   },
+   "net": "EFUSE_EN"
+  },
+  {
+   "verdict": "boxed_in_static",
+   "iterations": 5082,
+   "geometry": {
+    "grid_step": 0.1,
+    "clearance": 0.17,
+    "track_width": 0.254,
+    "via_diameter": null
+   },
+   "net": "MATRIX_COL9"
+  },
+  {
+   "verdict": "boxed_in_static",
+   "iterations": 7779,
+   "geometry": {
+    "grid_step": 0.1,
+    "clearance": 0.17,
+    "track_width": 0.254,
+    "via_diameter": null
+   },
+   "net": "ENC7_B"
+  },
+  {
+   "verdict": "boxed_in_static",
+   "iterations": 6884,
+   "geometry": {
+    "grid_step": 0.1,
+    "clearance": 0.17,
+    "track_width": 0.254,
+    "via_diameter": null
+   },
+   "net": "G0_PB12_EFUSE_EN"
+  },
+  {
+   "verdict": "boxed_in_static",
+   "iterations": 6883,
+   "geometry": {
+    "grid_step": 0.1,
+    "clearance": 0.17,
+    "track_width": 0.254,
+    "via_diameter": null
+   },
+   "net": "ENC7_A"
+  }
+ ],
+ "pad_pairs_connected": 109,
+ "pad_pairs_total": 154,
+ "pad_pairs_open": [
+  {
+   "net": "3V3_SEED",
+   "pairs_connected": 3,
+   "pairs_total": 4,
+   "outcome": "open",
+   "open_subtype": "partial"
+  },
+  {
+   "net": "CC_INT_N",
+   "pairs_connected": 1,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "unrouted"
+  },
+  {
+   "net": "CC_SCL",
+   "pairs_connected": 1,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "unrouted"
+  },
+  {
+   "net": "CC_SDA",
+   "pairs_connected": 1,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "unrouted"
+  },
+  {
+   "net": "EFUSE_EN",
+   "pairs_connected": 0,
+   "pairs_total": 3,
+   "outcome": "open",
+   "open_subtype": "unrouted"
+  },
+  {
+   "net": "EFUSE_FLT",
+   "pairs_connected": 0,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "partial"
+  },
+  {
+   "net": "ENC1_A",
+   "pairs_connected": 0,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "partial"
+  },
+  {
+   "net": "ENC2_A",
+   "pairs_connected": 1,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "unrouted"
+  },
+  {
+   "net": "ENC3_A",
+   "pairs_connected": 1,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "collision_refused"
+  },
+  {
+   "net": "ENC4_A",
+   "pairs_connected": 0,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "partial"
+  },
+  {
+   "net": "ENC4_B",
+   "pairs_connected": 0,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "partial"
+  },
+  {
+   "net": "ENC5_A",
+   "pairs_connected": 0,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "partial"
+  },
+  {
+   "net": "ENC5_B",
+   "pairs_connected": 1,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "unrouted"
+  },
+  {
+   "net": "ENC6_A",
+   "pairs_connected": 1,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "collision_refused"
+  },
+  {
+   "net": "ENC7_A",
+   "pairs_connected": 0,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "collision_refused"
+  },
+  {
+   "net": "ENC7_B",
+   "pairs_connected": 1,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "unrouted"
+  },
+  {
+   "net": "ENC8_A",
+   "pairs_connected": 0,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "partial"
+  },
+  {
+   "net": "ENC8_B",
+   "pairs_connected": 0,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "partial"
+  },
+  {
+   "net": "G0_PB12_EFUSE_EN",
+   "pairs_connected": 0,
+   "pairs_total": 1,
+   "outcome": "open",
+   "open_subtype": "unrouted"
+  },
+  {
+   "net": "HEADPHONE_INR_MINUS",
+   "pairs_connected": 0,
+   "pairs_total": 1,
+   "outcome": "open",
+   "open_subtype": "unrouted"
+  },
+  {
+   "net": "MATRIX_COL3",
+   "pairs_connected": 4,
+   "pairs_total": 6,
+   "outcome": "open",
+   "open_subtype": "partial"
+  },
+  {
+   "net": "MATRIX_COL4",
+   "pairs_connected": 5,
+   "pairs_total": 6,
+   "outcome": "open",
+   "open_subtype": "partial"
+  },
+  {
+   "net": "MATRIX_COL5",
+   "pairs_connected": 5,
+   "pairs_total": 6,
+   "outcome": "open",
+   "open_subtype": "partial"
+  },
+  {
+   "net": "MATRIX_COL6",
+   "pairs_connected": 5,
+   "pairs_total": 6,
+   "outcome": "open",
+   "open_subtype": "partial"
+  },
+  {
+   "net": "MATRIX_COL8",
+   "pairs_connected": 4,
+   "pairs_total": 5,
+   "outcome": "open",
+   "open_subtype": "partial"
+  },
+  {
+   "net": "MATRIX_COL9",
+   "pairs_connected": 4,
+   "pairs_total": 5,
+   "outcome": "open",
+   "open_subtype": "unrouted"
+  },
+  {
+   "net": "MATRIX_ROW1",
+   "pairs_connected": 8,
+   "pairs_total": 9,
+   "outcome": "open",
+   "open_subtype": "partial"
+  },
+  {
+   "net": "MATRIX_ROW4",
+   "pairs_connected": 8,
+   "pairs_total": 9,
+   "outcome": "open",
+   "open_subtype": "partial"
+  },
+  {
+   "net": "MATRIX_ROW5",
+   "pairs_connected": 6,
+   "pairs_total": 7,
+   "outcome": "open",
+   "open_subtype": "unrouted"
+  },
+  {
+   "net": "OLED_SCL",
+   "pairs_connected": 0,
+   "pairs_total": 1,
+   "outcome": "open",
+   "open_subtype": "unrouted"
+  },
+  {
+   "net": "PANEL_MAIN_RX",
+   "pairs_connected": 0,
+   "pairs_total": 2,
+   "outcome": "open",
+   "open_subtype": "partial"
+  },
+  {
+   "net": "PANEL_MAIN_TX",
+   "pairs_connected": 1,
+   "pairs_total": 3,
+   "outcome": "open",
+   "open_subtype": "partial"
+  }
+ ],
+ "scope": "reconciliation-subset",
+ "board_scoped_keys": [
+  "stacked_copper",
+  "min_clearance_used"
+ ],
+ "env_knobs": {
+  "KICAD_BARE_PAD_ESCAPE": "0",
+  "KICAD_DYNAMIC_ITERATIONS": "0",
+  "KICAD_DYNAMIC_ITERATIONS_CLAMP": "200000",
+  "KICAD_FINALIZE_RIP": "1",
+  "KICAD_IMPEDANCE_NECKDOWN": "1",
+  "KICAD_NET_RESCUE": "0",
+  "KICAD_PLANE_FINALIZE": "0",
+  "KICAD_RESCUE_CAP_MOVE": "0",
+  "KICAD_RIP_PREEXISTING": "1",
+  "KICAD_TERMINAL_ESCALATION": "0"
+ }
+}

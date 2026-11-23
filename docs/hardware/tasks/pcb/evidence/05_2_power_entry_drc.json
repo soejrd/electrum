@@ -1,0 +1,2289 @@
+[
+  {
+    "name": "Connection Error",
+    "violation_count": 700,
+    "truncated": true,
+    "list": [
+      {
+        "name": "EFUSE_OVLO",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(EFUSE_OVLO): U2_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "4af5d68385fed8f5e10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "PWR_IN",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(PWR_IN): e326",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "494fab7fdb3c69ef"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "GND",
+        "violation_count": 145,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(GND): U6_11",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "e6ed5eb0393eaa17e14"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "5V_MAIN",
+        "violation_count": 66,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(5V_MAIN): C55_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "0ad28d1e991d6901e15"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N239",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N239): R1_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "c1825fc7d616b1d6e7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N156",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N156): LED1_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "67a84524621beb92e10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N157",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N157): LED2_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "7370ec67fb883f7ee10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N158",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N158): LED3_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "67f1a42f81fbf745e10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N201",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N201): LED4_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "5c4d03da6ad0e3c0e10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N163",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N163): LED5_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "482396d5036a1582e10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N162",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N162): LED6_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "c97c8cdb7a41678be10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N161",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N161): LED7_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "19a707022a75ccc8e10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N200",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N200): LED8_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "be79fdd68169c4f2e10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N168",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N168): LED9_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "1cfe6082f7fd4289e10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N167",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N167): LED10_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "890a6c8442fd349ce10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N166",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N166): LED11_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "acc03f770eccd731e10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N199",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N199): LED12_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "ab11c14d837caad7e10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N173",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N173): LED13_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "962ea4c3a5cd9c84e10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N172",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N172): LED14_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "6e63cf11562624ffe10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N171",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N171): LED15_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "9eac657d404b3009e10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N198",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N198): LED16_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "db3f9a28772985bae10"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N178",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N178): LED18_3",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "15683e8d766e6a96e8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N177",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N177): LED19_3",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "2cf15a3d65978e54e8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N176",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N176): LED20_3",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "42c81bc62399763ce8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N197",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N197): LED21_3",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "49c7caea976eb52ee8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N183",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N183): LED22_3",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "63ebf3563d39f362e8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N182",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N182): LED23_3",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "092ed627f049dc23e8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N181",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N181): LED24_3",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "97679a3503846c93e8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N196",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N196): LED25_3",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "3cca21f41fa3ad21e8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N188",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N188): LED26_3",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cc4f28a4e760b5ade8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MCU_LED",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MCU_LED): U1_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "0f96bdad9239c456e17"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N153",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N153): SW1_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "1d3f545210af5675e29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MATRIX_COL1",
+        "violation_count": 7,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MATRIX_COL1): R53_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "41dd9be9959b5488e7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N21",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N21): SW2_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "d7d8a38a99ccb5aae29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MATRIX_COL2",
+        "violation_count": 7,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MATRIX_COL2): R54_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "b203ef81256ecf11e7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N24",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N24): D3_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "747e4c511da43d61e12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MATRIX_COL3",
+        "violation_count": 7,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MATRIX_COL3): R55_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "6771167528c16f10e7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N27",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N27): SW4_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "a123ea7d24b638d9e29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MATRIX_COL4",
+        "violation_count": 7,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MATRIX_COL4): R56_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "f98525007c046579e7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N30",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N30): D5_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "704ebee06743faf3e12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MATRIX_COL5",
+        "violation_count": 7,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MATRIX_COL5): R57_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "2d8023458a78cec8e7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N33",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N33): SW6_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "fc16d18e32e618e8e29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MATRIX_COL6",
+        "violation_count": 7,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MATRIX_COL6): R58_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "966dccd27cff4d1ee7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N36",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N36): SW7_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "2e88f302e13a35d4e29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MATRIX_COL7",
+        "violation_count": 7,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MATRIX_COL7): R59_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "a6cb066bd8850e7fe7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N39",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N39): D8_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "e33f47b0a3b451cde12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MATRIX_COL8",
+        "violation_count": 6,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MATRIX_COL8): R60_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "ac61d174be918205e7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N42",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N42): SW9_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "d2632e4a53d3007de29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MATRIX_COL9",
+        "violation_count": 6,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MATRIX_COL9): U3_41",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e56"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N45",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N45): D10_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "ec86d1b3fb09e17fe12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N48",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N48): SW11_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "9868d32ebf6c2430e29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N51",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N51): SW12_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "736800ceed7584dfe29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N54",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N54): D13_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "bc08bc5a00e041fee12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N57",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N57): SW14_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "d37c9d58d13d0817e29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N60",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N60): D15_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "25797195ff2d2dbbe12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N63",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N63): D16_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "df56229904578482e12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N66",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N66): SW17_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "6903c17970a4b912e29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N69",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N69): SW18_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "c9c9f700dd7fb608e29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N72",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N72): D19_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "97f4c8f612385856e12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N75",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N75): SW20_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "ea8a893a6cffc422e29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N78",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N78): SW21_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "594c09c1be9777dbe29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N81",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N81): SW22_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "30d95af9ea211dd3e29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N84",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N84): SW23_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "ecac10be1466fa15e29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N87",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N87): D24_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "b824c2e4adde935ee12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N90",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N90): SW25_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "0c9544d5932795d0e29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N93",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N93): D26_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "e0baa7f0f8754098e12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N96",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N96): SW27_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "2dfb8392a72675aae29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N111",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N111): D32_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "312676a8fd832927e12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N114",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N114): SW33_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "f59a6221181d94b1e29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N117",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N117): D34_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cdf0380ffb59aa7de12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N120",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N120): D35_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "00c89e5b4b8e6d0ce12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N123",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N123): SW36_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "0210f3cdf88a8c5ce29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC1_B",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC1_B): U3_15",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e30"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "3V3_PANEL",
+        "violation_count": 49,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(3V3_PANEL): U3_6",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e21"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC1_A",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC1_A): U3_14",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e29"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC2_B",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC2_B): U3_23",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e38"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC2_A",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC2_A): U3_22",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e37"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC3_B",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC3_B): U3_37",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e52"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC3_A",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC3_A): U3_24",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e39"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC4_B",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC4_B): R9_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "c2ed261928bfe9e7e7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC4_A",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC4_A): R10_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "f8d7214d8e8dcd81e8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC5_B",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC5_B): R11_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "e21c04d9fa344d0fe7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC5_A",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC5_A): R12_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "e41ae1524664a2cae8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC6_B",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC6_B): U3_28",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e43"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC6_A",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC6_A): U3_27",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e42"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC7_B",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC7_B): R15_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "53c77028f2aa0c47e7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC7_A",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC7_A): U3_29",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e44"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC8_B",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC8_B): R17_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "de1a26cd232ceeb2e7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC8_A",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC8_A): R18_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "c69dca06bd5d4faee8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC1_SW_E",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC1_SW_E): ENC01_E",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "2db3121f8a1357e1e40"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC2_SW_E",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC2_SW_E): ENC02_E",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "297b21a55291ef21e40"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC3_SW_E",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC3_SW_E): ENC03_E",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "d3f40a852b9b35b1e40"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC4_SW_E",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC4_SW_E): ENC04_E",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "89fd112c4e32e142e40"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC5_SW_E",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC5_SW_E): D28_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "51dde53241f1da7be12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC6_SW_E",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC6_SW_E): D29_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "dfe781ea795013f1e12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC7_SW_E",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC7_SW_E): D30_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "26f80c577ae74307e12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC8_SW_E",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC8_SW_E): D31_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "d1ab0437653e628ee12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N144",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N144): SW42_3",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "6574e01d4515029de22"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N141",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N141): SW43_3",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "52c4e2d90d9c2412e22"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N147",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N147): SW44_3",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "363eb9044ee69a70e22"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC9_B",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC9_B): U3_39",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e54"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC9_A",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC9_A): U3_38",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e53"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "ENC9_SW_D",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(ENC9_SW_D): R24_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "019b118e0740463ee8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "OLED_SCL",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(OLED_SCL): OLED1_3",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "98cf2fb284d9ff91e21"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "OLED_SDA",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(OLED_SDA): OLED1_4",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "98cf2fb284d9ff91e22"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "$1N241",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "($1N241): R1_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "c1825fc7d616b1d6e8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "POT_WIPER",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(POT_WIPER): R25_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "aeb934cb63e07b7ae16"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "EFUSE_FLT",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(EFUSE_FLT): R33_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "476962f1a1258446e8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "CC_INT_N",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(CC_INT_N): U6_6",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "e6ed5eb0393eaa17e19"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "NRST",
+        "violation_count": 4,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(NRST): R19_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "5157f8990b5b89a5e7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MATRIX_ROW1",
+        "violation_count": 10,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MATRIX_ROW1): D4_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "79aafc39777ef55fe13"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MATRIX_ROW2",
+        "violation_count": 10,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MATRIX_ROW2): D14_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "f20114c2677dd489e13"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "PANEL_MAIN_TX",
+        "violation_count": 4,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(PANEL_MAIN_TX): R20_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "6d6ac3215de6dc82e7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "PANEL_MAIN_RX",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(PANEL_MAIN_RX): U3_20",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e35"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MATRIX_ROW3",
+        "violation_count": 10,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MATRIX_ROW3): D26_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "e0baa7f0f8754098e13"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MATRIX_ROW4",
+        "violation_count": 10,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MATRIX_ROW4): D35_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "00c89e5b4b8e6d0ce13"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "CC_SCL",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(CC_SCL): U6_8",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "e6ed5eb0393eaa17e17"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "CC_SDA",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(CC_SDA): U6_7",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "e6ed5eb0393eaa17e18"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "G0_PB12_EFUSE_EN",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(G0_PB12_EFUSE_EN): R28_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "fb520e77c81e9b6be8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "POWER_RED",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(POWER_RED): U3_33",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e48"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "SWDIO",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(SWDIO): U3_45",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e60"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "SWCLK_BOOT0",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(SWCLK_BOOT0): U3_46",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "cd4ce10196001304e61"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MATRIX_ROW5",
+        "violation_count": 8,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MATRIX_ROW5): D40_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "15c971547394f2c9e13"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "USB_CC1",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(USB_CC1): D47_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "9895c9d28e4ed402e9"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "USB_CC2",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(USB_CC2): D48_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "6d9ce3dda0483b58e9"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "USB_DP",
+        "violation_count": 5,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(USB_DP): J1_B6",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "f0c31b57217bb128e32"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "USB_DN",
+        "violation_count": 5,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(USB_DN): J1_A7",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "f0c31b57217bb128e31"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "POWER_RED_A",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(POWER_RED_A): R42_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "26b8a916b98bc06ce7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "USB_SHIELD",
+        "violation_count": 7,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(USB_SHIELD): R27_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "8d312659f5cfe125e8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "EFUSE_EN",
+        "violation_count": 4,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(EFUSE_EN): e4",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "4af5d68385fed8f5e4"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "EFUSE_ILM",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(EFUSE_ILM): U2_9",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "4af5d68385fed8f5e12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "CC_VBUS_DET",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(CC_VBUS_DET): U6_4",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "e6ed5eb0393eaa17e21"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "3V3_SEED",
+        "violation_count": 5,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(3V3_SEED): 3V3_S_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "325f19c9cefe2d08e1"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "AUDIO_IN",
+        "violation_count": 4,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(AUDIO_IN): R44_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "a513909283ea2ce9e8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "HEADPHONE_INL",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(HEADPHONE_INL): U7_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "c7bdf16c1fedcf09e39"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "AUDIO_OUT_L",
+        "violation_count": 4,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(AUDIO_OUT_L): CN2_4",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "44a771a8a18e0beae24"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "HEADPHONE_INR",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(HEADPHONE_INR): U7_3",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "c7bdf16c1fedcf09e40"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "AUDIO_OUT_R",
+        "violation_count": 4,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(AUDIO_OUT_R): CN2_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "44a771a8a18e0beae22"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "AUDIO_IN_TIP",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(AUDIO_IN_TIP): CN1_4",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "89d5ebbb17e01978e24"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MIDI_IN_CATHODE",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MIDI_IN_CATHODE): U8_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "679bd4bb4b55b591e22"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MIDI_IN_ANODE",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MIDI_IN_ANODE): D52_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "8b7afcb545bd7ef1e13"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "HEADPHONE_L",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(HEADPHONE_L): CN3_4",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "c37126a923c25129e24"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "HEADPHONE_R",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(HEADPHONE_R): CN3_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "c37126a923c25129e22"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MIDI_TX_GATE",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MIDI_TX_GATE): R51_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "913793097a37f0dfe7"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MIDI_OUT_DRAIN",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MIDI_OUT_DRAIN): R50_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "3a154897b24f4de5e12"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "HEADPHONE_EN",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(HEADPHONE_EN): R46_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "b15c85d9d76a5692e8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "HEADPHONE_SEED_EN",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(HEADPHONE_SEED_EN): R45_1",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "a8205dea4fc227e3e8"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MIDI_IN_RING",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MIDI_IN_RING): CN4_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "bd58b31fc877dfd7e22"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MIDI_RX",
+        "violation_count": 3,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MIDI_RX): U8_4",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "679bd4bb4b55b591e26"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MIDI_OUT_RING",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MIDI_OUT_RING): R49_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "0eb38725ea483af5e11"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MIDI_OUT_TIP",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MIDI_OUT_TIP): R50_2",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "3a154897b24f4de5e11"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      },
+      {
+        "name": "MIDI_TX_SEED",
+        "violation_count": 2,
+        "truncated": true,
+        "list": [
+          {
+            "obj1": "(MIDI_TX_SEED): U5_32",
+            "message": "Object 1 is disconnected from other objects of the same network",
+            "primitive_ids": [
+              "79e0344a045b2c44ie59"
+            ],
+            "rule_name": "Common"
+          }
+        ]
+      }
+    ]
+  }
+]

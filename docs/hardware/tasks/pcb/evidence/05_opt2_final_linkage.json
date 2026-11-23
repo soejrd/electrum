@@ -1,0 +1,14 @@
+{
+  "project": "MD-01",
+  "board": "Board1_optimization",
+  "schematic": "Schematic1_3",
+  "schematicUuid": "7062d159c3b288f6",
+  "pageUuid": "7a7b93f5d8f0067b",
+  "pcb": "PCB1_2",
+  "pcbUuid": "b67fc9a76806b00b",
+  "verified_matrix_positions": 44,
+  "electrical_mismatches": 0,
+  "previous_schematic": "Schematic1_2 retained standalone",
+  "native_schematic_DRC": "pending",
+  "PCB_import": "not performed"
+}

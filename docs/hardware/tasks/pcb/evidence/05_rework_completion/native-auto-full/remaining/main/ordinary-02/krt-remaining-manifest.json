@@ -1,0 +1,58 @@
+{
+  "schema": "copilot-router-krt-stage-manifest",
+  "version": 1,
+  "stage": "remaining",
+  "script": "route.py",
+  "inputBoard": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\05-main-01.kicad_pcb",
+  "outputBoard": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\05-main-02.kicad_pcb",
+  "authoritativeProject": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\routing-board.kicad_pro",
+  "layers": [
+    "F.Cu",
+    "B.Cu"
+  ],
+  "rules": {
+    "trackWidth": 0.127,
+    "hardTrackWidth": 0.127,
+    "clearance": 0.17,
+    "viaSize": 0.508,
+    "viaDrill": 0.3048,
+    "hardViaSize": 0.508,
+    "hardViaDrill": 0.3048,
+    "hardViaAnnular": 0.1016,
+    "gridStep": 0.1,
+    "holeToHoleClearance": 0.17,
+    "boardEdgeClearance": 0.4
+  },
+  "protectedNets": [],
+  "recovery": {
+    "ripPreexisting": true,
+    "netRescue": false,
+    "terminalEscalation": false,
+    "dynamicIterations": false,
+    "planeFinalize": false,
+    "finalizeRip": true,
+    "forceReroute": false
+  },
+  "files": [
+    {
+      "path": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\05-main-01.kicad_pcb",
+      "bytes": 1198157,
+      "sha256": "a8cf224dc219cc568325b59679c32f1e72eb115927ef72aed36e4d3621949784"
+    },
+    {
+      "path": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\05-main-01.kicad_pro",
+      "bytes": 6220,
+      "sha256": "6637b53d75e7e49a48c4bab01648402b609ed9726568fb989789af5c460ae33c"
+    },
+    {
+      "path": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\routing-board.kicad_pro",
+      "bytes": 6220,
+      "sha256": "6637b53d75e7e49a48c4bab01648402b609ed9726568fb989789af5c460ae33c"
+    },
+    {
+      "path": "A:\\dev\\md\\md-controller\\docs\\hardware\\tasks\\pcb\\evidence\\05_rework_completion\\native-auto-full\\remaining\\05-main-02-fab.txt",
+      "bytes": 155,
+      "sha256": "231e8c0908180680fbf0a34b6575bda56544c54b8991e61ad19c9356cd30b9f1"
+    }
+  ]
+}

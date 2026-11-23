@@ -1,0 +1,115 @@
+{
+  "baseline": "05_rework_after_fanout_snapshot.json",
+  "delete_lines": [
+    {
+      "id": "1a90903a6d34149d",
+      "net": "3V3_PANEL",
+      "layer": 1,
+      "x1": 1230.4528,
+      "y1": 3499.874,
+      "x2": 1032.7994,
+      "y2": 3302.2206,
+      "width": 19.685
+    },
+    {
+      "id": "3673175e86715a3b",
+      "net": "3V3_PANEL",
+      "layer": 1,
+      "x1": 1250.1378,
+      "y1": 3499.874,
+      "x2": 1230.4528,
+      "y2": 3499.874,
+      "width": 19.685
+    }
+  ],
+  "power_detour": {
+    "net": "3V3_PANEL",
+    "layer": 1,
+    "width_mm": 0.5,
+    "points_mm": [
+      [
+        26.233104760000003,
+        83.87640324
+      ],
+      [
+        30.3,
+        89.0
+      ],
+      [
+        31.753500119999998,
+        88.8967996
+      ]
+    ]
+  },
+  "plan": [
+    {
+      "net": "CC_SCL",
+      "designator": "R37",
+      "pad": "1",
+      "start_mm": [
+        34.24682,
+        89.49943999999999
+      ],
+      "via_mm": [
+        33.4468,
+        89.4994
+      ],
+      "width_mm": 0.254,
+      "via_diameter_mm": 0.508,
+      "via_drill_mm": 0.3048
+    },
+    {
+      "net": "CC_SDA",
+      "designator": "R36",
+      "pad": "1",
+      "start_mm": [
+        34.24682,
+        88.00084
+      ],
+      "via_mm": [
+        34.9425,
+        88.5718
+      ],
+      "width_mm": 0.254,
+      "via_diameter_mm": 0.508,
+      "via_drill_mm": 0.3048
+    },
+    {
+      "net": "CC_INT_N",
+      "designator": "R35",
+      "pad": "1",
+      "start_mm": [
+        34.00044,
+        86.7537
+      ],
+      "via_mm": [
+        34.766,
+        86.9859
+      ],
+      "width_mm": 0.254,
+      "via_diameter_mm": 0.508,
+      "via_drill_mm": 0.3048
+    },
+    {
+      "net": "USB_CC1",
+      "designator": "U6",
+      "pad": "1",
+      "start_mm": [
+        31.75,
+        88.19896
+      ],
+      "via_mm": [
+        30.6553,
+        88.3068
+      ],
+      "width_mm": 0.127,
+      "via_diameter_mm": 0.508,
+      "via_drill_mm": 0.3048
+    }
+  ],
+  "failed": [],
+  "local_geometry_checked": true,
+  "old_length_mm": 7.599911620800511,
+  "new_length_mm": 7.998633085524935,
+  "added_length_mm": 0.3987214647244235
+}

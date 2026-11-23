@@ -13,7 +13,7 @@ Represent the purchased module with a four-pin connector in EasyEDA, rather than
 | SDA | G0B1 PB7, I²C1 SDA |
 | SCL / SCK | G0B1 PB6, I²C1 SCL |
 
-Use a G0B1 hardware I²C bus; the removed matrix expander no longer occupies it. Power the module from switched 3V3_PANEL, not a GPIO, and include its measured current in the regulator budget. Reuse the shared C renderer with a 1,024-byte framebuffer. Schedule transfers asynchronously; at 400 kHz a full frame needs at least 23 ms, so bound refresh/dirty-page work independently of scanning.
+Use a G0B1 hardware I²C bus; the removed matrix expander no longer occupies it. Power the module from 3V3_PANEL, which remains powered during software standby, not a GPIO, and include its measured current in the regulator budget. Reuse the shared C renderer with a 1,024-byte framebuffer. Schedule transfers asynchronously; at 400 kHz a full frame needs at least 23 ms, so bound refresh/dirty-page work independently of scanning.
 
 Measure header pitch, PCB outline, mounting-hole positions, and screen height before assigning the final footprint or panel cutout. Use a matching connector footprint plus mechanical outlines/holes if the exact display module is absent from EasyEDA. Do not assume a generic OLED footprint shares its dimensions.
 
@@ -21,6 +21,6 @@ For provisional PCB phase 5.1 placement, the owner selected **30 mm height clear
 
 The owner estimates the OLED standoffs at **5 mm diameter** and accepts the current Seed arrangement. The floorplan reserves 6 mm at each CAD mounting centre, including 0.5 mm radial margin around that estimate. At the USB-side corner, the estimated 5 mm hardware envelope leaves approximately 0.51 mm to the nearest USB shield pad in CAD. The owner subsequently confirmed the fitted Seed USB plug is suitable, closing that placement fit check; these are owner confirmations, not agent measurements. Remove the OLED for covered-circuit access; unplug the pigtail before lifting the Seed from its sockets.
 
-Provide footprints for SDA/SCL pull-ups to 3V3_PANEL (2.2 kΩ starting values for 400 kHz; check combined onboard pull-ups), fitting them only if needed after checking the module's onboard pull-ups and bus loading. Determine the I²C address with a scanner during bring-up. No external reset signal is exposed on the four-pin module.
+Provide footprints for SDA/SCL pull-ups to 3V3_PANEL (2.2 kΩ starting values for 400 kHz; check combined onboard pull-ups), fitting them only if needed after checking the module's onboard pull-ups and bus loading. Use display-off/sleep commands during [software standby](power.md#software-standby-and-wake); no OLED power switch is specified. Determine the I²C address with a scanner during bring-up. No external reset signal is exposed on the four-pin module.
 
 The supplied seller description recommends [Adafruit_SSD1305](https://github.com/adafruit/Adafruit_SSD1305). Adafruit documents that library for SSD1305 hardware; compatibility with this SSD1309 module must be tested, including initialization and column offsets. Check a full-screen border and text on the actual module before settling the display library.

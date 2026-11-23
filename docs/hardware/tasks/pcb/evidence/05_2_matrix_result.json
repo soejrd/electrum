@@ -1,0 +1,6379 @@
+{
+  "status": "partial",
+  "operation": "route",
+  "rules": {
+    "default": {
+      "clearanceMm": 0.152,
+      "edgeClearanceMm": 0.3,
+      "minTrackWidthMm": 0.127,
+      "preferredTrackWidthMm": 0.254,
+      "via": {
+        "minDiameterMm": 0.61,
+        "preferredDiameterMm": 0.61,
+        "minDrillMm": 0.305,
+        "preferredDrillMm": 0.305
+      }
+    },
+    "nets": [
+      {
+        "net": "$1N111",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N114",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N117",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N120",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N123",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N141",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N144",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N147",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N153",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N156",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N157",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N158",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N161",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N162",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N163",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N166",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N167",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N168",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N171",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N172",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N173",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N176",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N177",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N178",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N181",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N182",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N183",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N188",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N196",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N197",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N198",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N199",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N200",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N201",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N21",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N239",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N24",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N241",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N27",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N30",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N33",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N36",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N39",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N42",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N45",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N48",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N51",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N54",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N57",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N60",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N63",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N66",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N69",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N72",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N75",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N78",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N81",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N84",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N87",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N90",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N93",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "$1N96",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "3V3_PANEL",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "3V3_SEED",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "5V_MAIN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "AUDIO_IN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "AUDIO_IN_TIP",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "AUDIO_OUT_L",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "AUDIO_OUT_R",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "CC_INT_N",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "CC_SCL",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "CC_SDA",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "CC_VBUS_DET",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "EFUSE_DVDT",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "EFUSE_EN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "EFUSE_FLT",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "EFUSE_ILM",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "EFUSE_OVLO",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC1_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC1_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC1_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC2_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC2_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC2_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC3_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC3_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC3_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC4_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC4_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC4_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC5_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC5_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC5_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC6_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC6_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC6_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC7_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC7_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC7_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC8_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC8_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC8_SW_E",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC9_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC9_B",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "ENC9_SW_D",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "G0_PB12_EFUSE_EN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "GND",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_CAP_MINUS",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_CAP_PLUS",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_EN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_HPVDD",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_HPVSS",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_INL",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_INL_MINUS",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_INR",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_INR_MINUS",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_L",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_R",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "HEADPHONE_SEED_EN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL1",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.254,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL2",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL3",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL4",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL5",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL6",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL7",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL8",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.254,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_COL9",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.254,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "values": {
+          "clearanceMm": 0.17,
+          "edgeClearanceMm": 0.4,
+          "minTrackWidthMm": 0.254,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_ROW3",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_ROW4",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MATRIX_ROW5",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MCU_LED",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_IN_ANODE",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_IN_CATHODE",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_IN_RING",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_IN_SLEEVE_ISO",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_OUT_DRAIN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_OUT_RING",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_OUT_TIP",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_RX",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_TX_GATE",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "MIDI_TX_SEED",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "NRST",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "OLED_SCL",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "OLED_SDA",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "PANEL_MAIN_RX",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "PANEL_MAIN_TX",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "POT_WIPER",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "POWER_RED",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "POWER_RED_A",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "PWR_IN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "SEED3V3_SENSE",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "SWCLK_BOOT0",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "SWDIO",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "USB_CC1",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "USB_CC2",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "USB_DN",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "USB_DP",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "USB_SHIELD",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "VBUS_PORT",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "VBUS_SENSE",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "net": "VOLUME",
+        "values": {
+          "clearanceMm": 0.152,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.61,
+            "preferredDiameterMm": 0.61,
+            "minDrillMm": 0.305,
+            "preferredDrillMm": 0.305
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      }
+    ],
+    "netClasses": [
+      {
+        "name": "GND",
+        "nets": [
+          "GND"
+        ],
+        "values": {
+          "clearanceMm": 0.10199878,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.49999899999999997,
+            "preferredDiameterMm": 0.61000132,
+            "minDrillMm": 0.29999939999999997,
+            "preferredDrillMm": 0.30499812
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "name": "5V_MAIN",
+        "nets": [
+          "5V_MAIN"
+        ],
+        "values": {
+          "clearanceMm": 0.10199878,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.49999899999999997,
+            "preferredDiameterMm": 0.61000132,
+            "minDrillMm": 0.29999939999999997,
+            "preferredDrillMm": 0.30499812
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "name": "3V3_PANEL",
+        "nets": [
+          "3V3_PANEL"
+        ],
+        "values": {
+          "clearanceMm": 0.10199878,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.49999899999999997,
+            "preferredDiameterMm": 0.61000132,
+            "minDrillMm": 0.29999939999999997,
+            "preferredDrillMm": 0.30499812
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      },
+      {
+        "name": "VBUSPORT",
+        "nets": [
+          "VBUS_PORT"
+        ],
+        "values": {
+          "clearanceMm": 0.10199878,
+          "edgeClearanceMm": 0.3,
+          "minTrackWidthMm": 0.127,
+          "preferredTrackWidthMm": 0.254,
+          "via": {
+            "minDiameterMm": 0.49999899999999997,
+            "preferredDiameterMm": 0.61000132,
+            "minDrillMm": 0.29999939999999997,
+            "preferredDrillMm": 0.30499812
+          },
+          "allowedLayers": [
+            "TOP",
+            "BOTTOM"
+          ]
+        }
+      }
+    ]
+  },
+  "copper": {
+    "tracks": [
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 111.7501,
+            "y": -49.8002
+          },
+          {
+            "x": 111.7501,
+            "y": -48.9232
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 111.7501,
+            "y": -48.9232
+          },
+          {
+            "x": 111.4961,
+            "y": -48.6692
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 111.4961,
+            "y": -48.6692
+          },
+          {
+            "x": 110.2261,
+            "y": -48.6692
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 110.2261,
+            "y": -48.6692
+          },
+          {
+            "x": 109.9721,
+            "y": -48.4152
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 109.9721,
+            "y": -48.4152
+          },
+          {
+            "x": 109.9721,
+            "y": -26.3172
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 109.9721,
+            "y": -26.3172
+          },
+          {
+            "x": 114.5002,
+            "y": -21.7891
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 114.5002,
+            "y": -21.7891
+          },
+          {
+            "x": 115.7702,
+            "y": -20.5191
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 115.7702,
+            "y": -20.5191
+          },
+          {
+            "x": 115.7702,
+            "y": -3.035
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 115.7702,
+            "y": -3.035
+          },
+          {
+            "x": 114.5002,
+            "y": -1.765
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 114.5002,
+            "y": -1.765
+          },
+          {
+            "x": 97.5002,
+            "y": -1.765
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 97.5002,
+            "y": -1.765
+          },
+          {
+            "x": 89.0002,
+            "y": -1.765
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 89.0002,
+            "y": -1.765
+          },
+          {
+            "x": 88.5002,
+            "y": -1.265
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 88.5002,
+            "y": -1.265
+          },
+          {
+            "x": 82.9702,
+            "y": -1.265
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 82.9702,
+            "y": -1.265
+          },
+          {
+            "x": 79.2352,
+            "y": -5
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 79.2352,
+            "y": -5
+          },
+          {
+            "x": 75.5002,
+            "y": -1.265
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 75.5002,
+            "y": -1.265
+          },
+          {
+            "x": 59.5001,
+            "y": -1.265
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 59.5001,
+            "y": -1.265
+          },
+          {
+            "x": 51.0001,
+            "y": -1.265
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 51.0001,
+            "y": -1.265
+          },
+          {
+            "x": 50.5001,
+            "y": -1.765
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 50.5001,
+            "y": -1.765
+          },
+          {
+            "x": 33.5001,
+            "y": -1.765
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 33.5001,
+            "y": -1.765
+          },
+          {
+            "x": 25,
+            "y": -1.765
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 25,
+            "y": -1.765
+          },
+          {
+            "x": 24.5,
+            "y": -1.265
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 24.5,
+            "y": -1.265
+          },
+          {
+            "x": 18.97,
+            "y": -1.265
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 18.97,
+            "y": -1.265
+          },
+          {
+            "x": 15.235,
+            "y": -5
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 113.2503,
+            "y": -49.8002
+          },
+          {
+            "x": 113.7583,
+            "y": -49.2922
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 113.7583,
+            "y": -49.2922
+          },
+          {
+            "x": 123.4103,
+            "y": -39.6402
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 123.4103,
+            "y": -39.6402
+          },
+          {
+            "x": 123.4103,
+            "y": -18.5582
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 123.4103,
+            "y": -18.5582
+          },
+          {
+            "x": 122.6483,
+            "y": -17.7962
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 122.6483,
+            "y": -17.7962
+          },
+          {
+            "x": 122.6483,
+            "y": -4.0802
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 122.6483,
+            "y": -4.0802
+          },
+          {
+            "x": 123.4103,
+            "y": -3.3182
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 123.4103,
+            "y": -3.3182
+          },
+          {
+            "x": 123.4103,
+            "y": -1.3549
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 123.4103,
+            "y": -1.3549
+          },
+          {
+            "x": 123.5002,
+            "y": -1.265
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 123.4103,
+            "y": -3.3182
+          },
+          {
+            "x": 141.5535,
+            "y": -3.3182
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 141.5535,
+            "y": -3.3182
+          },
+          {
+            "x": 143.2353,
+            "y": -5
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 143.2353,
+            "y": -5
+          },
+          {
+            "x": 146.9703,
+            "y": -1.265
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 146.9703,
+            "y": -1.265
+          },
+          {
+            "x": 152.5003,
+            "y": -1.265
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 152.5003,
+            "y": -1.265
+          },
+          {
+            "x": 161.0003,
+            "y": -1.265
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 161.0003,
+            "y": -1.265
+          },
+          {
+            "x": 161.5003,
+            "y": -1.765
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 161.5003,
+            "y": -1.765
+          },
+          {
+            "x": 178.5004,
+            "y": -1.765
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 178.5004,
+            "y": -1.765
+          },
+          {
+            "x": 187.0004,
+            "y": -1.765
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 187.0004,
+            "y": -1.765
+          },
+          {
+            "x": 187.5004,
+            "y": -1.265
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 187.5004,
+            "y": -1.265
+          },
+          {
+            "x": 200.0004,
+            "y": -1.265
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 113.2503,
+            "y": -49.8002
+          },
+          {
+            "x": 113.2503,
+            "y": -50.9312
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 113.2503,
+            "y": -50.9312
+          },
+          {
+            "x": 112.4883,
+            "y": -51.6932
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 112.4883,
+            "y": -51.6932
+          },
+          {
+            "x": 105.6303,
+            "y": -51.6932
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 105.6303,
+            "y": -51.6932
+          },
+          {
+            "x": 87.3423,
+            "y": -33.4052
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 87.3423,
+            "y": -33.4052
+          },
+          {
+            "x": 25.6401,
+            "y": -33.4052
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 25.6401,
+            "y": -33.4052
+          },
+          {
+            "x": 24.5,
+            "y": -32.2651
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 24.5,
+            "y": -32.2651
+          },
+          {
+            "x": 12,
+            "y": -32.2651
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 103.8002,
+            "y": -58.7499
+          },
+          {
+            "x": 101.5034,
+            "y": -58.7499
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 101.5034,
+            "y": -58.7499
+          },
+          {
+            "x": 101.2536,
+            "y": -58.5001
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 101.2536,
+            "y": -58.5001
+          },
+          {
+            "x": 100.4916,
+            "y": -57.7381
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 100.4916,
+            "y": -57.7381
+          },
+          {
+            "x": 100.4916,
+            "y": -53.4201
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 100.4916,
+            "y": -53.4201
+          },
+          {
+            "x": 99.7296,
+            "y": -52.6581
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 99.7296,
+            "y": -52.6581
+          },
+          {
+            "x": 99.2216,
+            "y": -52.6581
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 99.2216,
+            "y": -52.6581
+          },
+          {
+            "x": 96.9356,
+            "y": -50.3721
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 96.9356,
+            "y": -50.3721
+          },
+          {
+            "x": 96.1736,
+            "y": -50.3721
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 96.1736,
+            "y": -50.3721
+          },
+          {
+            "x": 86.8004,
+            "y": -40.9989
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 86.8004,
+            "y": -40.9989
+          },
+          {
+            "x": 86.8004,
+            "y": -40.4909
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 86.8004,
+            "y": -40.4909
+          },
+          {
+            "x": 86.8004,
+            "y": -38.3503
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 86.8004,
+            "y": -38.3503
+          },
+          {
+            "x": 86.8004,
+            "y": -27.7463
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 86.8004,
+            "y": -27.7463
+          },
+          {
+            "x": 91.3724,
+            "y": -23.1743
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 91.3724,
+            "y": -23.1743
+          },
+          {
+            "x": 91.3724,
+            "y": -7.1083
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 91.3724,
+            "y": -7.1083
+          },
+          {
+            "x": 93.9124,
+            "y": -4.5683
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 93.9124,
+            "y": -4.5683
+          },
+          {
+            "x": 118.8189,
+            "y": -4.5683
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 118.8189,
+            "y": -4.5683
+          },
+          {
+            "x": 120.2007,
+            "y": -5.9501
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 86.8004,
+            "y": -38.3503
+          },
+          {
+            "x": 85.2764,
+            "y": -36.8263
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 85.2764,
+            "y": -36.8263
+          },
+          {
+            "x": 50.2244,
+            "y": -36.8263
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 50.2244,
+            "y": -36.8263
+          },
+          {
+            "x": 48.9544,
+            "y": -38.0963
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 48.9544,
+            "y": -38.0963
+          },
+          {
+            "x": 31.9463,
+            "y": -38.0963
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 31.9463,
+            "y": -38.0963
+          },
+          {
+            "x": 30.6006,
+            "y": -36.7506
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 30.6006,
+            "y": -36.7506
+          },
+          {
+            "x": 5,
+            "y": -11.15
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 5,
+            "y": -11.15
+          },
+          {
+            "x": 5,
+            "y": -5.9501
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 96.9356,
+            "y": -50.3721
+          },
+          {
+            "x": 96.9356,
+            "y": -61.2941
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 96.9356,
+            "y": -61.2941
+          },
+          {
+            "x": 88.5536,
+            "y": -69.6761
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 88.5536,
+            "y": -69.6761
+          },
+          {
+            "x": 98.7136,
+            "y": -79.8361
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 98.7136,
+            "y": -79.8361
+          },
+          {
+            "x": 103.2856,
+            "y": -79.8361
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 103.2856,
+            "y": -79.8361
+          },
+          {
+            "x": 106.8416,
+            "y": -83.3921
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 106.8416,
+            "y": -83.3921
+          },
+          {
+            "x": 109.6356,
+            "y": -83.3921
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 109.6356,
+            "y": -83.3921
+          },
+          {
+            "x": 131.2556,
+            "y": -83.3921
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 131.2556,
+            "y": -83.3921
+          },
+          {
+            "x": 146.2416,
+            "y": -98.3781
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 146.2416,
+            "y": -98.3781
+          },
+          {
+            "x": 147.8831,
+            "y": -98.3781
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL1",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 147.8831,
+            "y": -98.3781
+          },
+          {
+            "x": 147.9603,
+            "y": -98.4553
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 107.0002,
+            "y": -66.2467
+          },
+          {
+            "x": 107.7622,
+            "y": -66.2467
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 107.7622,
+            "y": -66.2467
+          },
+          {
+            "x": 108.5242,
+            "y": -67.0087
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 108.5242,
+            "y": -67.0087
+          },
+          {
+            "x": 108.5242,
+            "y": -68.0247
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 108.5242,
+            "y": -68.0247
+          },
+          {
+            "x": 101.6662,
+            "y": -74.8827
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 101.6662,
+            "y": -74.8827
+          },
+          {
+            "x": 101.6662,
+            "y": -77.6767
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 101.6662,
+            "y": -77.6767
+          },
+          {
+            "x": 95.9503,
+            "y": -83.3926
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 95.9503,
+            "y": -83.3926
+          },
+          {
+            "x": 95.9503,
+            "y": -84.4503
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 107.7622,
+            "y": -66.2467
+          },
+          {
+            "x": 103.9522,
+            "y": -66.2467
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 103.9522,
+            "y": -66.2467
+          },
+          {
+            "x": 99.8882,
+            "y": -62.1827
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 99.8882,
+            "y": -62.1827
+          },
+          {
+            "x": 99.8882,
+            "y": -60.003324
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 99.8882,
+            "y": -60.003324
+          },
+          {
+            "x": 102.9362,
+            "y": -56.955324
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 102.9362,
+            "y": -56.955324
+          },
+          {
+            "x": 102.9362,
+            "y": -56.3407
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 102.9362,
+            "y": -56.3407
+          },
+          {
+            "x": 97.6022,
+            "y": -51.0067
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 97.6022,
+            "y": -51.0067
+          },
+          {
+            "x": 97.6022,
+            "y": -39.5767
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 97.6022,
+            "y": -39.5767
+          },
+          {
+            "x": 95.5702,
+            "y": -37.5447
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 95.5702,
+            "y": -37.5447
+          },
+          {
+            "x": 94.8082,
+            "y": -36.7827
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 94.8082,
+            "y": -36.7827
+          },
+          {
+            "x": 94.8082,
+            "y": -20.2727
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 94.8082,
+            "y": -20.2727
+          },
+          {
+            "x": 96.0782,
+            "y": -19.0027
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 96.0782,
+            "y": -19.0027
+          },
+          {
+            "x": 96.0782,
+            "y": -7.4279
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 96.0782,
+            "y": -7.4279
+          },
+          {
+            "x": 94.6004,
+            "y": -5.9501
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 102.9362,
+            "y": -56.3407
+          },
+          {
+            "x": 109.2862,
+            "y": -49.9907
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 109.2862,
+            "y": -49.9907
+          },
+          {
+            "x": 114.1122,
+            "y": -49.9907
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 114.1122,
+            "y": -49.9907
+          },
+          {
+            "x": 126.0502,
+            "y": -38.0527
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 126.0502,
+            "y": -38.0527
+          },
+          {
+            "x": 182.9038,
+            "y": -38.0527
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 182.9038,
+            "y": -38.0527
+          },
+          {
+            "x": 184.2059,
+            "y": -36.7506
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 94.8082,
+            "y": -36.7827
+          },
+          {
+            "x": 90.2362,
+            "y": -36.7827
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 90.2362,
+            "y": -36.7827
+          },
+          {
+            "x": 87.1882,
+            "y": -39.8307
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 87.1882,
+            "y": -39.8307
+          },
+          {
+            "x": 86.4262,
+            "y": -39.8307
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 86.4262,
+            "y": -39.8307
+          },
+          {
+            "x": 85.6642,
+            "y": -39.0687
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 85.6642,
+            "y": -39.0687
+          },
+          {
+            "x": 83.1242,
+            "y": -39.0687
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 83.1242,
+            "y": -39.0687
+          },
+          {
+            "x": 82.3622,
+            "y": -39.8307
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 82.3622,
+            "y": -39.8307
+          },
+          {
+            "x": 67.3462,
+            "y": -39.8307
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 67.3462,
+            "y": -39.8307
+          },
+          {
+            "x": 64.8062,
+            "y": -37.2907
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 64.8062,
+            "y": -37.2907
+          },
+          {
+            "x": 50.6122,
+            "y": -37.2907
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 50.6122,
+            "y": -37.2907
+          },
+          {
+            "x": 49.3422,
+            "y": -38.5607
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 49.3422,
+            "y": -38.5607
+          },
+          {
+            "x": 6.8103,
+            "y": -38.5607
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 6.8103,
+            "y": -38.5607
+          },
+          {
+            "x": 5.0002,
+            "y": -36.7506
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 102.9,
+            "y": -57
+          },
+          {
+            "x": 103.4,
+            "y": -57
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "BOTTOM",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 103.4,
+            "y": -57
+          },
+          {
+            "x": 108.9,
+            "y": -62.5
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 108.9,
+            "y": -62.5
+          },
+          {
+            "x": 109.1,
+            "y": -62.3
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 109.1,
+            "y": -62.3
+          },
+          {
+            "x": 109.5,
+            "y": -62.3
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 109.5,
+            "y": -62.3
+          },
+          {
+            "x": 109.8,
+            "y": -62
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 109.8,
+            "y": -62
+          },
+          {
+            "x": 109.8,
+            "y": -61.2
+          }
+        ]
+      },
+      {
+        "net": "MATRIX_COL8",
+        "layer": "TOP",
+        "widthMm": 0.254,
+        "points": [
+          {
+            "x": 109.8,
+            "y": -61.2
+          },
+          {
+            "x": 109.7501,
+            "y": -61.2
+          }
+        ]
+      }
+    ],
+    "vias": [
+      {
+        "net": "MATRIX_ROW1",
+        "at": {
+          "x": 109.9721,
+          "y": -48.4152
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      },
+      {
+        "net": "MATRIX_ROW1",
+        "at": {
+          "x": 114.5002,
+          "y": -21.7891
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "at": {
+          "x": 113.7583,
+          "y": -49.2922
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      },
+      {
+        "net": "MATRIX_ROW2",
+        "at": {
+          "x": 123.4103,
+          "y": -18.5582
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      },
+      {
+        "net": "MATRIX_COL1",
+        "at": {
+          "x": 96.9356,
+          "y": -50.3721
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      },
+      {
+        "net": "MATRIX_COL1",
+        "at": {
+          "x": 86.8004,
+          "y": -40.4909
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      },
+      {
+        "net": "MATRIX_COL1",
+        "at": {
+          "x": 88.5536,
+          "y": -69.6761
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      },
+      {
+        "net": "MATRIX_COL1",
+        "at": {
+          "x": 109.6356,
+          "y": -83.3921
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      },
+      {
+        "net": "MATRIX_COL8",
+        "at": {
+          "x": 107.7622,
+          "y": -66.2467
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      },
+      {
+        "net": "MATRIX_COL8",
+        "at": {
+          "x": 108.9,
+          "y": -62.5
+        },
+        "diameterMm": 0.61,
+        "drillMm": 0.305,
+        "fromLayer": "TOP",
+        "toLayer": "BOTTOM",
+        "type": "through"
+      }
+    ],
+    "zones": []
+  },
+  "diagnostics": [
+    {
+      "code": "HYBRID_ROUTE_MODE_SELECTED",
+      "severity": "info",
+      "message": "Hybrid routing selected hybrid.",
+      "details": {
+        "mode": "hybrid",
+        "fallback": false,
+        "krtNets": [],
+        "easyedaNets": [
+          "MATRIX_COL1",
+          "MATRIX_COL8",
+          "MATRIX_ROW1",
+          "MATRIX_ROW2"
+        ]
+      }
+    },
+    {
+      "code": "HYBRID_ROUTE_MODE_SELECTED",
+      "severity": "info",
+      "message": "Hybrid routing selected hybrid.",
+      "details": {
+        "mode": "hybrid",
+        "fallback": false
+      }
+    },
+    {
+      "code": "EASYEDA_WASM_PARTIAL_ROUTABILITY",
+      "severity": "warning",
+      "message": "EasyEDA WASM routability is 0.9655172413793104."
+    },
+    {
+      "code": "KRT_FINAL_DRC_VIOLATIONS",
+      "severity": "error",
+      "message": "The last promoted KRT checkpoint contains 1 native DRC violation(s); it remains applicable only as a partial result.",
+      "details": {
+        "violationCount": 1,
+        "byType": {
+          "pad-segment": 1
+        },
+        "contactsByType": {}
+      }
+    },
+    {
+      "code": "ROUTING_CANDIDATE_AUDITED",
+      "severity": "info",
+      "message": "Selected hybrid after semantic candidate audit.",
+      "details": {
+        "selected": {
+          "label": "hybrid",
+          "status": "partial",
+          "structurallyUsable": true,
+          "criticalRegressionCount": 0,
+          "priorityOpenPenalty": 0,
+          "openNetCount": 0,
+          "connectivityComponentCount": 4,
+          "differentialViolationCount": 0,
+          "matchedViolationCount": 0,
+          "impedanceViolationCount": 0,
+          "drcViolationCount": 1,
+          "errorCount": 1,
+          "forbiddenViaCount": 0,
+          "shortAvoidViaPenalty": 0,
+          "avoidViaPenalty": 640,
+          "viaCount": 10,
+          "trackLengthMm": 976.6131150523725,
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            640,
+            10,
+            976.6131150523725,
+            0
+          ]
+        },
+        "attempted": {
+          "label": "hybrid",
+          "status": "partial",
+          "structurallyUsable": true,
+          "criticalRegressionCount": 0,
+          "priorityOpenPenalty": 0,
+          "openNetCount": 0,
+          "connectivityComponentCount": 4,
+          "differentialViolationCount": 0,
+          "matchedViolationCount": 0,
+          "impedanceViolationCount": 0,
+          "drcViolationCount": 1,
+          "errorCount": 1,
+          "forbiddenViaCount": 0,
+          "shortAvoidViaPenalty": 0,
+          "avoidViaPenalty": 640,
+          "viaCount": 10,
+          "trackLengthMm": 976.6131150523725,
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            640,
+            10,
+            976.6131150523725,
+            0
+          ]
+        },
+        "baseline": {
+          "label": "pre-route-checkpoint",
+          "status": "partial",
+          "structurallyUsable": true,
+          "criticalRegressionCount": 0,
+          "priorityOpenPenalty": 16,
+          "openNetCount": 4,
+          "connectivityComponentCount": 33,
+          "differentialViolationCount": 0,
+          "matchedViolationCount": 0,
+          "impedanceViolationCount": 0,
+          "drcViolationCount": 0,
+          "errorCount": 0,
+          "forbiddenViaCount": 0,
+          "shortAvoidViaPenalty": 0,
+          "avoidViaPenalty": 0,
+          "viaCount": 0,
+          "trackLengthMm": 0,
+          "score": [
+            0,
+            0,
+            16,
+            4,
+            33,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1
+          ]
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "elapsedMs": 45112.22029999993,
+    "routedNetCount": 4,
+    "openNetCount": 0,
+    "openNets": [],
+    "connectivityComponentCount": 4,
+    "viaCount": 10,
+    "trackLengthMm": 976.6131150523725,
+    "backend": "hybrid",
+    "details": {
+      "artifactsDirectory": "C:\\Users\\Sjoerd\\AppData\\Local\\Temp\\easyeda-copilot-mcp\\copilot-router\\pcb-dsl-930469de\\krt\\native-auto-post-easy\\remaining",
+      "runtime": {
+        "version": "0.22.0",
+        "source": "cache",
+        "cacheDirectory": "C:\\Users\\Sjoerd\\AppData\\Local\\eda-copilot\\router"
+      },
+      "policy": "native-auto",
+      "workflowMode": "post-easy",
+      "preRouteConnectivity": {
+        "openNets": [
+          "MATRIX_COL1",
+          "MATRIX_COL8",
+          "MATRIX_ROW1",
+          "MATRIX_ROW2"
+        ],
+        "componentsByNet": {
+          "MATRIX_COL1": 7,
+          "MATRIX_COL8": 6,
+          "MATRIX_ROW1": 10,
+          "MATRIX_ROW2": 10
+        },
+        "connectivityComponentCount": 33
+      },
+      "initialConnectivity": {
+        "openNets": [
+          "MATRIX_COL8"
+        ],
+        "componentsByNet": {
+          "MATRIX_COL1": 1,
+          "MATRIX_COL8": 2,
+          "MATRIX_ROW1": 1,
+          "MATRIX_ROW2": 1
+        },
+        "connectivityComponentCount": 5
+      },
+      "finalConnectivity": {
+        "openNets": [],
+        "componentsByNet": {
+          "MATRIX_COL1": 1,
+          "MATRIX_COL8": 1,
+          "MATRIX_ROW1": 1,
+          "MATRIX_ROW2": 1
+        },
+        "connectivityComponentCount": 4
+      },
+      "protectedNets": [],
+      "specialBatches": [],
+      "specialConstraintsDeferred": false,
+      "deferredSpecialNets": [],
+      "verifiedSpecialNets": [],
+      "ordinaryFallbackSpecialNets": [],
+      "rejectedSpecialNets": [],
+      "critical": [],
+      "early": [],
+      "main": [
+        {
+          "routed_single": [
+            "MATRIX_COL8"
+          ],
+          "failed_single": [],
+          "open_single": [],
+          "failed_multipoint": [],
+          "multipoint_nets": 0,
+          "multipoint_pads_connected": 0,
+          "multipoint_pads_total": 0,
+          "multipoint_edges_routed": 0,
+          "multipoint_edges_failed": 0,
+          "ripup_success_pairs": [],
+          "rerouted_pairs": [],
+          "single_ended_target_swaps": [],
+          "layer_swaps": 0,
+          "successful": 1,
+          "failed": 0,
+          "total_time": 0.06,
+          "total_iterations": 63829,
+          "total_vias": 1,
+          "cleanup_disconnected": [],
+          "min_clearance_used": 0.17,
+          "design_rules": {
+            "escalation_policy": "fab",
+            "fab_tier": "auto",
+            "board_floors": {
+              "clearance": 0.152,
+              "track_width": 0.127,
+              "via_diameter": 0.61,
+              "via_drill": 0.305,
+              "board_edge": 0.3
+            },
+            "count": 0,
+            "nets": [],
+            "narrowed": [],
+            "min_delivered": {},
+            "fab_tier_escalations": 0,
+            "fab_tier_contexts": [],
+            "unsupported_rules": []
+          },
+          "stacked_copper": [
+            {
+              "category": "stacked-copper",
+              "net": "5V_MAIN",
+              "layer": "F.Cu",
+              "x": 8.43,
+              "y": -20.87,
+              "detail": "2 duplicate segments stacked on (8.430, -20.870)-(8.485, -20.870)",
+              "size": 0.054999999999999716
+            },
+            {
+              "category": "stacked-copper",
+              "net": "5V_MAIN",
+              "layer": "F.Cu",
+              "x": 22.5,
+              "y": -86.2,
+              "detail": "2 duplicate segments stacked on (22.500, -86.200)-(22.500, -86.000)",
+              "size": 0.20000000000000284
+            },
+            {
+              "category": "stacked-copper",
+              "net": "5V_MAIN",
+              "layer": "F.Cu",
+              "x": 60.55,
+              "y": -20.75,
+              "detail": "2 duplicate segments stacked on (60.550, -20.750)-(60.800, -20.500)",
+              "size": 0.3535533905932738
+            },
+            {
+              "category": "stacked-copper",
+              "net": "5V_MAIN",
+              "layer": "F.Cu",
+              "x": 86.051,
+              "y": -20.75,
+              "detail": "2 duplicate segments stacked on (86.051, -20.750)-(86.300, -20.500)",
+              "size": 0.35284699233520134
+            },
+            {
+              "category": "stacked-copper",
+              "net": "5V_MAIN",
+              "layer": "F.Cu",
+              "x": 124.551,
+              "y": -20.75,
+              "detail": "2 duplicate segments stacked on (124.551, -20.750)-(124.801, -20.500)",
+              "size": 0.3535533905932738
+            },
+            {
+              "category": "stacked-copper",
+              "net": "5V_MAIN",
+              "layer": "F.Cu",
+              "x": 175.801,
+              "y": -20.75,
+              "detail": "2 duplicate segments stacked on (175.801, -20.750)-(175.801, -20.500)",
+              "size": 0.25
+            },
+            {
+              "category": "stacked-copper",
+              "net": "5V_MAIN",
+              "layer": "F.Cu",
+              "x": 188.801,
+              "y": -20.75,
+              "detail": "2 duplicate segments stacked on (188.801, -20.750)-(188.801, -20.500)",
+              "size": 0.25
+            },
+            {
+              "category": "stacked-copper",
+              "net": "3V3_PANEL",
+              "layer": "F.Cu",
+              "x": 104.75,
+              "y": -47.2,
+              "detail": "2 duplicate segments stacked on (104.750, -47.200)-(105.000, -47.200)",
+              "size": 0.25
+            },
+            {
+              "category": "stacked-copper",
+              "net": "3V3_PANEL",
+              "layer": "F.Cu",
+              "x": 115.754,
+              "y": -64,
+              "detail": "2 duplicate segments stacked on (115.754, -64.000)-(115.800, -64.000)",
+              "size": 0.04599999999999227
+            },
+            {
+              "category": "stacked-copper",
+              "net": "ENC9_B",
+              "layer": "F.Cu",
+              "x": 115.077,
+              "y": -64.895,
+              "detail": "2 duplicate segments stacked on (115.077, -64.895)-(115.077, -64.830)",
+              "size": 0.06499999999999773
+            },
+            {
+              "category": "stacked-copper",
+              "net": "PWR_IN",
+              "layer": "F.Cu",
+              "x": 32.5,
+              "y": -84.747,
+              "detail": "2 duplicate segments stacked on (32.500, -84.747)-(44.500, -72.747)",
+              "size": 16.97056274847714
+            },
+            {
+              "category": "stacked-copper",
+              "net": "PWR_IN",
+              "layer": "F.Cu",
+              "x": 44.5,
+              "y": -72.747,
+              "detail": "2 duplicate segments stacked on (44.500, -72.747)-(76.500, -72.747)",
+              "size": 32
+            },
+            {
+              "category": "stacked-copper",
+              "net": "PWR_IN",
+              "layer": "F.Cu",
+              "x": 76.5,
+              "y": -72.747,
+              "detail": "2 duplicate segments stacked on (76.500, -72.747)-(80.500, -68.747)",
+              "size": 5.656854249492381
+            },
+            {
+              "category": "stacked-copper",
+              "net": "PWR_IN",
+              "layer": "F.Cu",
+              "x": 80.5,
+              "y": -68.747,
+              "detail": "2 duplicate segments stacked on (80.500, -68.747)-(106.500, -68.747)",
+              "size": 26
+            },
+            {
+              "category": "stacked-copper",
+              "net": "PWR_IN",
+              "layer": "F.Cu",
+              "x": 106.5,
+              "y": -68.747,
+              "detail": "2 duplicate segments stacked on (106.500, -68.747)-(108.500, -70.747)",
+              "size": 2.8284271247461903
+            },
+            {
+              "category": "stacked-copper",
+              "net": "PWR_IN",
+              "layer": "F.Cu",
+              "x": 108.5,
+              "y": -70.747,
+              "detail": "2 duplicate segments stacked on (108.500, -70.747)-(112.500, -70.747)",
+              "size": 4
+            },
+            {
+              "category": "stacked-copper",
+              "net": "PWR_IN",
+              "layer": "F.Cu",
+              "x": 112.5,
+              "y": -70.747,
+              "detail": "2 duplicate segments stacked on (112.500, -70.747)-(116.633, -66.614)",
+              "size": 5.844944653287995
+            },
+            {
+              "category": "stacked-copper",
+              "net": "PWR_IN",
+              "layer": "F.Cu",
+              "x": 116.633,
+              "y": -66.614,
+              "detail": "2 duplicate segments stacked on (116.633, -66.614)-(116.633, -66.000)",
+              "size": 0.6140000000000043
+            },
+            {
+              "category": "stacked-copper",
+              "net": "PWR_IN",
+              "layer": "F.Cu",
+              "x": 116.633,
+              "y": -66,
+              "detail": "2 duplicate segments stacked on (116.633, -66.000)-(116.800, -66.000)",
+              "size": 0.1670000000000016
+            },
+            {
+              "category": "stacked-copper",
+              "net": "USB_DP",
+              "layer": "F.Cu",
+              "x": 30.704,
+              "y": -95.798,
+              "detail": "2 duplicate segments stacked on (30.704, -95.798)-(30.730, -95.824)",
+              "size": 0.036769552621697676
+            },
+            {
+              "category": "stacked-copper",
+              "net": "USB_DP",
+              "layer": "F.Cu",
+              "x": 30.73,
+              "y": -96.073,
+              "detail": "2 duplicate segments stacked on (30.730, -96.073)-(30.735, -96.078)",
+              "size": 0.007071067811871605
+            }
+          ],
+          "oracle_check": "disabled",
+          "protected_skipped": {
+            "pre-existing rip candidacy": {
+              "ENC1_A": "locked",
+              "ENC9_B": "locked",
+              "ENC9_A": "locked",
+              "OLED_SCL": "locked",
+              "OLED_SDA": "locked",
+              "USB_DN": "locked",
+              "HEADPHONE_INR": "locked"
+            }
+          },
+          "pad_pairs_connected": 5,
+          "pad_pairs_total": 5,
+          "scope": "run",
+          "env_knobs": {
+            "KICAD_BARE_PAD_ESCAPE": "0",
+            "KICAD_DYNAMIC_ITERATIONS": "0",
+            "KICAD_DYNAMIC_ITERATIONS_CLAMP": "200000",
+            "KICAD_FINALIZE_RIP": "1",
+            "KICAD_IMPEDANCE_NECKDOWN": "1",
+            "KICAD_NET_RESCUE": "0",
+            "KICAD_PLANE_FINALIZE": "0",
+            "KICAD_RESCUE_CAP_MOVE": "0",
+            "KICAD_RIP_PREEXISTING": "1",
+            "KICAD_TERMINAL_ESCALATION": "0"
+          }
+        }
+      ],
+      "recovery": [],
+      "impedance": {
+        "stackupPresent": true,
+        "verifiedNets": [],
+        "reports": [],
+        "planeFillFieldSolverVerificationRequired": false
+      },
+      "repairs": [],
+      "repairBudgetMs": 15000,
+      "repairElapsedMs": 1092.6765000000596,
+      "phaseTimings": {
+        "fanoutMs": 0,
+        "specialMs": 0,
+        "mainMs": 3933.2027000000235,
+        "rescueMs": 0,
+        "targetedRepairMs": 1092.6765000000596,
+        "auditMs": 8669.289099999703
+      },
+      "routingSubprocessCount": 1,
+      "expensiveRescueCount": 0,
+      "ordinaryRouteBatchCount": 1,
+      "ordinaryRouteBatchLimit": 32,
+      "finalConnectivityAuditMs": 2764.9854999999516,
+      "finalDrc": {
+        "drcViolationCount": 1,
+        "shortViolationCount": 0,
+        "byType": {
+          "pad-segment": 1
+        },
+        "contactsByType": {},
+        "fingerprintCount": 1,
+        "fingerprintSamples": [
+          "{\"type\":\"pad-segment\",\"short\":false,\"layer\":\"F.Cu\",\"seg_loc\":[112.7503,-49.0383,113.2583,-48.5303],\"participants\":[{\"net\":\"ENC1_B\"},{\"net\":\"MATRIX_ROW2\",\"pad_ref\":\"U3.16\",\"pad_loc\":[113.2503,-49.8002]}]}"
+        ],
+        "shortFingerprintSamples": []
+      },
+      "stageGateElapsedMs": 3796.563799999887,
+      "fanout": [],
+      "hybrid": {
+        "mode": "hybrid",
+        "krtNets": [],
+        "easyedaNets": [
+          "MATRIX_COL1",
+          "MATRIX_COL8",
+          "MATRIX_ROW1",
+          "MATRIX_ROW2"
+        ],
+        "reasons": {},
+        "stages": {
+          "easyedaBulk": {
+            "status": "partial",
+            "metrics": {
+              "elapsedMs": 25830.12269999995,
+              "routedNetCount": 3,
+              "openNetCount": 1,
+              "connectivityComponentCount": 5,
+              "trackLengthMm": 966.3779336781345,
+              "viaCount": 9,
+              "details": {
+                "progress": 1,
+                "routability": 0.9655172413793104,
+                "connectivityEvidence": "easyeda-wasm-routability",
+                "routeNets": [
+                  "MATRIX_COL1",
+                  "MATRIX_COL8",
+                  "MATRIX_ROW1",
+                  "MATRIX_ROW2"
+                ]
+              }
+            }
+          },
+          "krtPostEasy": {
+            "status": "partial",
+            "metrics": {
+              "elapsedMs": 14002.849799999967,
+              "routedNetCount": 4,
+              "openNetCount": 0,
+              "openNets": [],
+              "connectivityComponentCount": 4,
+              "viaCount": 10,
+              "trackLengthMm": 976.6131150523725,
+              "backend": "krt",
+              "details": {
+                "artifactsDirectory": "C:\\Users\\Sjoerd\\AppData\\Local\\Temp\\easyeda-copilot-mcp\\copilot-router\\pcb-dsl-930469de\\krt\\native-auto-post-easy\\remaining",
+                "runtime": {
+                  "version": "0.22.0",
+                  "source": "cache",
+                  "cacheDirectory": "C:\\Users\\Sjoerd\\AppData\\Local\\eda-copilot\\router"
+                },
+                "policy": "native-auto",
+                "workflowMode": "post-easy",
+                "preRouteConnectivity": {
+                  "openNets": [
+                    "MATRIX_COL1",
+                    "MATRIX_COL8",
+                    "MATRIX_ROW1",
+                    "MATRIX_ROW2"
+                  ],
+                  "componentsByNet": {
+                    "MATRIX_COL1": 7,
+                    "MATRIX_COL8": 6,
+                    "MATRIX_ROW1": 10,
+                    "MATRIX_ROW2": 10
+                  },
+                  "connectivityComponentCount": 33
+                },
+                "initialConnectivity": {
+                  "openNets": [
+                    "MATRIX_COL8"
+                  ],
+                  "componentsByNet": {
+                    "MATRIX_COL1": 1,
+                    "MATRIX_COL8": 2,
+                    "MATRIX_ROW1": 1,
+                    "MATRIX_ROW2": 1
+                  },
+                  "connectivityComponentCount": 5
+                },
+                "finalConnectivity": {
+                  "openNets": [],
+                  "componentsByNet": {
+                    "MATRIX_COL1": 1,
+                    "MATRIX_COL8": 1,
+                    "MATRIX_ROW1": 1,
+                    "MATRIX_ROW2": 1
+                  },
+                  "connectivityComponentCount": 4
+                },
+                "protectedNets": [],
+                "specialBatches": [],
+                "specialConstraintsDeferred": false,
+                "deferredSpecialNets": [],
+                "verifiedSpecialNets": [],
+                "ordinaryFallbackSpecialNets": [],
+                "rejectedSpecialNets": [],
+                "critical": [],
+                "early": [],
+                "main": [
+                  {
+                    "routed_single": [
+                      "MATRIX_COL8"
+                    ],
+                    "failed_single": [],
+                    "open_single": [],
+                    "failed_multipoint": [],
+                    "multipoint_nets": 0,
+                    "multipoint_pads_connected": 0,
+                    "multipoint_pads_total": 0,
+                    "multipoint_edges_routed": 0,
+                    "multipoint_edges_failed": 0,
+                    "ripup_success_pairs": [],
+                    "rerouted_pairs": [],
+                    "single_ended_target_swaps": [],
+                    "layer_swaps": 0,
+                    "successful": 1,
+                    "failed": 0,
+                    "total_time": 0.06,
+                    "total_iterations": 63829,
+                    "total_vias": 1,
+                    "cleanup_disconnected": [],
+                    "min_clearance_used": 0.17,
+                    "design_rules": {
+                      "escalation_policy": "fab",
+                      "fab_tier": "auto",
+                      "board_floors": {
+                        "clearance": 0.152,
+                        "track_width": 0.127,
+                        "via_diameter": 0.61,
+                        "via_drill": 0.305,
+                        "board_edge": 0.3
+                      },
+                      "count": 0,
+                      "nets": [],
+                      "narrowed": [],
+                      "min_delivered": {},
+                      "fab_tier_escalations": 0,
+                      "fab_tier_contexts": [],
+                      "unsupported_rules": []
+                    },
+                    "stacked_copper": [
+                      {
+                        "category": "stacked-copper",
+                        "net": "5V_MAIN",
+                        "layer": "F.Cu",
+                        "x": 8.43,
+                        "y": -20.87,
+                        "detail": "2 duplicate segments stacked on (8.430, -20.870)-(8.485, -20.870)",
+                        "size": 0.054999999999999716
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "5V_MAIN",
+                        "layer": "F.Cu",
+                        "x": 22.5,
+                        "y": -86.2,
+                        "detail": "2 duplicate segments stacked on (22.500, -86.200)-(22.500, -86.000)",
+                        "size": 0.20000000000000284
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "5V_MAIN",
+                        "layer": "F.Cu",
+                        "x": 60.55,
+                        "y": -20.75,
+                        "detail": "2 duplicate segments stacked on (60.550, -20.750)-(60.800, -20.500)",
+                        "size": 0.3535533905932738
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "5V_MAIN",
+                        "layer": "F.Cu",
+                        "x": 86.051,
+                        "y": -20.75,
+                        "detail": "2 duplicate segments stacked on (86.051, -20.750)-(86.300, -20.500)",
+                        "size": 0.35284699233520134
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "5V_MAIN",
+                        "layer": "F.Cu",
+                        "x": 124.551,
+                        "y": -20.75,
+                        "detail": "2 duplicate segments stacked on (124.551, -20.750)-(124.801, -20.500)",
+                        "size": 0.3535533905932738
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "5V_MAIN",
+                        "layer": "F.Cu",
+                        "x": 175.801,
+                        "y": -20.75,
+                        "detail": "2 duplicate segments stacked on (175.801, -20.750)-(175.801, -20.500)",
+                        "size": 0.25
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "5V_MAIN",
+                        "layer": "F.Cu",
+                        "x": 188.801,
+                        "y": -20.75,
+                        "detail": "2 duplicate segments stacked on (188.801, -20.750)-(188.801, -20.500)",
+                        "size": 0.25
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "3V3_PANEL",
+                        "layer": "F.Cu",
+                        "x": 104.75,
+                        "y": -47.2,
+                        "detail": "2 duplicate segments stacked on (104.750, -47.200)-(105.000, -47.200)",
+                        "size": 0.25
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "3V3_PANEL",
+                        "layer": "F.Cu",
+                        "x": 115.754,
+                        "y": -64,
+                        "detail": "2 duplicate segments stacked on (115.754, -64.000)-(115.800, -64.000)",
+                        "size": 0.04599999999999227
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "ENC9_B",
+                        "layer": "F.Cu",
+                        "x": 115.077,
+                        "y": -64.895,
+                        "detail": "2 duplicate segments stacked on (115.077, -64.895)-(115.077, -64.830)",
+                        "size": 0.06499999999999773
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "PWR_IN",
+                        "layer": "F.Cu",
+                        "x": 32.5,
+                        "y": -84.747,
+                        "detail": "2 duplicate segments stacked on (32.500, -84.747)-(44.500, -72.747)",
+                        "size": 16.97056274847714
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "PWR_IN",
+                        "layer": "F.Cu",
+                        "x": 44.5,
+                        "y": -72.747,
+                        "detail": "2 duplicate segments stacked on (44.500, -72.747)-(76.500, -72.747)",
+                        "size": 32
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "PWR_IN",
+                        "layer": "F.Cu",
+                        "x": 76.5,
+                        "y": -72.747,
+                        "detail": "2 duplicate segments stacked on (76.500, -72.747)-(80.500, -68.747)",
+                        "size": 5.656854249492381
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "PWR_IN",
+                        "layer": "F.Cu",
+                        "x": 80.5,
+                        "y": -68.747,
+                        "detail": "2 duplicate segments stacked on (80.500, -68.747)-(106.500, -68.747)",
+                        "size": 26
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "PWR_IN",
+                        "layer": "F.Cu",
+                        "x": 106.5,
+                        "y": -68.747,
+                        "detail": "2 duplicate segments stacked on (106.500, -68.747)-(108.500, -70.747)",
+                        "size": 2.8284271247461903
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "PWR_IN",
+                        "layer": "F.Cu",
+                        "x": 108.5,
+                        "y": -70.747,
+                        "detail": "2 duplicate segments stacked on (108.500, -70.747)-(112.500, -70.747)",
+                        "size": 4
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "PWR_IN",
+                        "layer": "F.Cu",
+                        "x": 112.5,
+                        "y": -70.747,
+                        "detail": "2 duplicate segments stacked on (112.500, -70.747)-(116.633, -66.614)",
+                        "size": 5.844944653287995
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "PWR_IN",
+                        "layer": "F.Cu",
+                        "x": 116.633,
+                        "y": -66.614,
+                        "detail": "2 duplicate segments stacked on (116.633, -66.614)-(116.633, -66.000)",
+                        "size": 0.6140000000000043
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "PWR_IN",
+                        "layer": "F.Cu",
+                        "x": 116.633,
+                        "y": -66,
+                        "detail": "2 duplicate segments stacked on (116.633, -66.000)-(116.800, -66.000)",
+                        "size": 0.1670000000000016
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "USB_DP",
+                        "layer": "F.Cu",
+                        "x": 30.704,
+                        "y": -95.798,
+                        "detail": "2 duplicate segments stacked on (30.704, -95.798)-(30.730, -95.824)",
+                        "size": 0.036769552621697676
+                      },
+                      {
+                        "category": "stacked-copper",
+                        "net": "USB_DP",
+                        "layer": "F.Cu",
+                        "x": 30.73,
+                        "y": -96.073,
+                        "detail": "2 duplicate segments stacked on (30.730, -96.073)-(30.735, -96.078)",
+                        "size": 0.007071067811871605
+                      }
+                    ],
+                    "oracle_check": "disabled",
+                    "protected_skipped": {
+                      "pre-existing rip candidacy": {
+                        "ENC1_A": "locked",
+                        "ENC9_B": "locked",
+                        "ENC9_A": "locked",
+                        "OLED_SCL": "locked",
+                        "OLED_SDA": "locked",
+                        "USB_DN": "locked",
+                        "HEADPHONE_INR": "locked"
+                      }
+                    },
+                    "pad_pairs_connected": 5,
+                    "pad_pairs_total": 5,
+                    "scope": "run",
+                    "env_knobs": {
+                      "KICAD_BARE_PAD_ESCAPE": "0",
+                      "KICAD_DYNAMIC_ITERATIONS": "0",
+                      "KICAD_DYNAMIC_ITERATIONS_CLAMP": "200000",
+                      "KICAD_FINALIZE_RIP": "1",
+                      "KICAD_IMPEDANCE_NECKDOWN": "1",
+                      "KICAD_NET_RESCUE": "0",
+                      "KICAD_PLANE_FINALIZE": "0",
+                      "KICAD_RESCUE_CAP_MOVE": "0",
+                      "KICAD_RIP_PREEXISTING": "1",
+                      "KICAD_TERMINAL_ESCALATION": "0"
+                    }
+                  }
+                ],
+                "recovery": [],
+                "impedance": {
+                  "stackupPresent": true,
+                  "verifiedNets": [],
+                  "reports": [],
+                  "planeFillFieldSolverVerificationRequired": false
+                },
+                "repairs": [],
+                "repairBudgetMs": 15000,
+                "repairElapsedMs": 1092.6765000000596,
+                "phaseTimings": {
+                  "fanoutMs": 0,
+                  "specialMs": 0,
+                  "mainMs": 3933.2027000000235,
+                  "rescueMs": 0,
+                  "targetedRepairMs": 1092.6765000000596,
+                  "auditMs": 8669.289099999703
+                },
+                "routingSubprocessCount": 1,
+                "expensiveRescueCount": 0,
+                "ordinaryRouteBatchCount": 1,
+                "ordinaryRouteBatchLimit": 32,
+                "finalConnectivityAuditMs": 2764.9854999999516,
+                "finalDrc": {
+                  "drcViolationCount": 1,
+                  "shortViolationCount": 0,
+                  "byType": {
+                    "pad-segment": 1
+                  },
+                  "contactsByType": {},
+                  "fingerprintCount": 1,
+                  "fingerprintSamples": [
+                    "{\"type\":\"pad-segment\",\"short\":false,\"layer\":\"F.Cu\",\"seg_loc\":[112.7503,-49.0383,113.2583,-48.5303],\"participants\":[{\"net\":\"ENC1_B\"},{\"net\":\"MATRIX_ROW2\",\"pad_ref\":\"U3.16\",\"pad_loc\":[113.2503,-49.8002]}]}"
+                  ],
+                  "shortFingerprintSamples": []
+                },
+                "stageGateElapsedMs": 3796.563799999887,
+                "fanout": []
+              }
+            }
+          }
+        },
+        "provisionalKrtCustody": {
+          "nets": [],
+          "removed": {
+            "tracks": 0,
+            "vias": 0,
+            "zones": 0
+          },
+          "restoredIncoming": {
+            "tracks": 0,
+            "vias": 0,
+            "zones": 0
+          },
+          "retainedCompliantNets": []
+        }
+      },
+      "hybridInput": {
+        "openNets": [
+          "MATRIX_COL1",
+          "MATRIX_COL8",
+          "MATRIX_ROW1",
+          "MATRIX_ROW2"
+        ],
+        "connectivityComponentCount": 33
+      },
+      "copperPlanning": {
+        "compactPlans": 0,
+        "compactReady": 0,
+        "planeZones": 0,
+        "stitchingVias": 0
+      },
+      "planePlanning": {
+        "compactPlans": 0,
+        "compactReady": 0,
+        "planeZones": 0,
+        "stitchingVias": 0
+      },
+      "routePlan": {
+        "schemaVersion": 1,
+        "scopeNets": [
+          "MATRIX_COL1",
+          "MATRIX_COL8",
+          "MATRIX_ROW1",
+          "MATRIX_ROW2"
+        ],
+        "netPolicies": [
+          {
+            "net": "MATRIX_COL1",
+            "priority": "normal",
+            "viaPreference": "avoid",
+            "priorityWeight": 4,
+            "viaPenalty": 16,
+            "protectOnSuccess": false
+          },
+          {
+            "net": "MATRIX_COL8",
+            "priority": "normal",
+            "viaPreference": "avoid",
+            "priorityWeight": 4,
+            "viaPenalty": 16,
+            "protectOnSuccess": false
+          },
+          {
+            "net": "MATRIX_ROW1",
+            "priority": "normal",
+            "viaPreference": "avoid",
+            "priorityWeight": 4,
+            "viaPenalty": 16,
+            "protectOnSuccess": false
+          },
+          {
+            "net": "MATRIX_ROW2",
+            "priority": "normal",
+            "viaPreference": "avoid",
+            "priorityWeight": 4,
+            "viaPenalty": 16,
+            "protectOnSuccess": false
+          }
+        ],
+        "fanout": {
+          "enabled": false,
+          "targets": []
+        },
+        "groups": [],
+        "mainNets": [
+          "MATRIX_COL1",
+          "MATRIX_COL8",
+          "MATRIX_ROW1",
+          "MATRIX_ROW2"
+        ]
+      },
+      "candidateAudit": {
+        "selected": {
+          "label": "hybrid",
+          "status": "partial",
+          "structurallyUsable": true,
+          "criticalRegressionCount": 0,
+          "priorityOpenPenalty": 0,
+          "openNetCount": 0,
+          "connectivityComponentCount": 4,
+          "differentialViolationCount": 0,
+          "matchedViolationCount": 0,
+          "impedanceViolationCount": 0,
+          "drcViolationCount": 1,
+          "errorCount": 1,
+          "forbiddenViaCount": 0,
+          "shortAvoidViaPenalty": 0,
+          "avoidViaPenalty": 640,
+          "viaCount": 10,
+          "trackLengthMm": 976.6131150523725,
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            640,
+            10,
+            976.6131150523725,
+            0
+          ]
+        },
+        "attempted": {
+          "label": "hybrid",
+          "status": "partial",
+          "structurallyUsable": true,
+          "criticalRegressionCount": 0,
+          "priorityOpenPenalty": 0,
+          "openNetCount": 0,
+          "connectivityComponentCount": 4,
+          "differentialViolationCount": 0,
+          "matchedViolationCount": 0,
+          "impedanceViolationCount": 0,
+          "drcViolationCount": 1,
+          "errorCount": 1,
+          "forbiddenViaCount": 0,
+          "shortAvoidViaPenalty": 0,
+          "avoidViaPenalty": 640,
+          "viaCount": 10,
+          "trackLengthMm": 976.6131150523725,
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            640,
+            10,
+            976.6131150523725,
+            0
+          ]
+        },
+        "baseline": {
+          "label": "pre-route-checkpoint",
+          "status": "partial",
+          "structurallyUsable": true,
+          "criticalRegressionCount": 0,
+          "priorityOpenPenalty": 16,
+          "openNetCount": 4,
+          "connectivityComponentCount": 33,
+          "differentialViolationCount": 0,
+          "matchedViolationCount": 0,
+          "impedanceViolationCount": 0,
+          "drcViolationCount": 0,
+          "errorCount": 0,
+          "forbiddenViaCount": 0,
+          "shortAvoidViaPenalty": 0,
+          "avoidViaPenalty": 0,
+          "viaCount": 0,
+          "trackLengthMm": 0,
+          "score": [
+            0,
+            0,
+            16,
+            4,
+            33,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1
+          ]
+        }
+      }
+    },
+    "candidateCount": 1
+  },
+  "requiresNativeVerification": true
+}

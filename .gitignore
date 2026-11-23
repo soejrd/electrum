@@ -4,3 +4,14 @@ __pycache__/
 /firmware/build/
 /firmware/vendor/
 /firmware/tests/synthdefs/
+
+# Local agent scratch files and permission-recovery reports
+/.tmp-*/
+/.acl-reports/
+/.dsh-acl-recovery/
+/.mcp-probe.*.log
+
+# Automatic CAD backups and downloaded editor extensions
+/hardware/easyeda/*_backup/
+/hardware/easyeda/*.eext
+/hardware/enclosure/*.bak

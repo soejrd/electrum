@@ -1,0 +1,675 @@
+{
+  "gnd_disconnected_pads": 53,
+  "planned": 44,
+  "skipped": [
+    {
+      "id": "086b25f250aa5637",
+      "reason": "pad not in snapshot"
+    },
+    {
+      "id": "33ae46bb5db73bb8",
+      "reason": "pad not in snapshot"
+    },
+    {
+      "id": "3466d54982ad2cb1",
+      "reason": "pad not in snapshot"
+    },
+    {
+      "id": "3597978af50cb683",
+      "reason": "pad not in snapshot"
+    },
+    {
+      "id": "6ee22a9bbc80d32a",
+      "reason": "pad not in snapshot"
+    },
+    {
+      "id": "7cc2b3c8264b34dfe14",
+      "designator": "C57",
+      "pad": "2",
+      "reason": "no legal via site"
+    },
+    {
+      "id": "c31dcb049ebe1f63",
+      "reason": "pad not in snapshot"
+    },
+    {
+      "id": "d1c72de996e0454a",
+      "reason": "pad not in snapshot"
+    },
+    {
+      "id": "db0dbffc9d12b0df",
+      "reason": "pad not in snapshot"
+    }
+  ],
+  "violation_count": 1,
+  "violations": [
+    {
+      "planned": "via GND",
+      "against": "track MATRIX_COL3 bb70c0529fbae530",
+      "need_mm": 0.16,
+      "got_mm": 0.16,
+      "at": [
+        135.235,
+        19.649
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "id": "18829ec3acc5c38ee14",
+      "designator": "C4",
+      "pad": "2",
+      "pad_center_mm": [
+        49.2,
+        20.5
+      ],
+      "via_mm": [
+        49.317,
+        21.089
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "19a707022a75ccc8e7",
+      "designator": "LED7",
+      "pad": "2",
+      "pad_center_mm": [
+        83.434,
+        19.649
+      ],
+      "via_mm": [
+        83.317,
+        19.061
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "1cfe6082f7fd4289e7",
+      "designator": "LED9",
+      "pad": "2",
+      "pad_center_mm": [
+        109.035,
+        19.649
+      ],
+      "via_mm": [
+        109.835,
+        19.649
+      ],
+      "length_mm": 0.8
+    },
+    {
+      "id": "2027d0afd2154276e14",
+      "designator": "C71",
+      "pad": "2",
+      "pad_center_mm": [
+        40.132,
+        85.664
+      ],
+      "via_mm": [
+        40.631,
+        85.997
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "234e73900dcb7c36e14",
+      "designator": "C62",
+      "pad": "2",
+      "pad_center_mm": [
+        38.001,
+        74.201
+      ],
+      "via_mm": [
+        38.601,
+        74.201
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "2cf15a3d65978e54e7",
+      "designator": "LED19",
+      "pad": "2",
+      "pad_center_mm": [
+        196.934,
+        50.449
+      ],
+      "via_mm": [
+        197.534,
+        50.449
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "3b642ff31e38d8efe14",
+      "designator": "C10",
+      "pad": "2",
+      "pad_center_mm": [
+        126.2,
+        20.5
+      ],
+      "via_mm": [
+        126.8,
+        20.5
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "424dfc2ea943afc3e14",
+      "designator": "C7",
+      "pad": "2",
+      "pad_center_mm": [
+        87.701,
+        20.5
+      ],
+      "via_mm": [
+        87.472,
+        21.055
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "42c81bc62399763ce7",
+      "designator": "LED20",
+      "pad": "2",
+      "pad_center_mm": [
+        193.634,
+        50.449
+      ],
+      "via_mm": [
+        194.234,
+        50.449
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "482396d5036a1582e7",
+      "designator": "LED5",
+      "pad": "2",
+      "pad_center_mm": [
+        57.836,
+        19.649
+      ],
+      "via_mm": [
+        57.719,
+        19.061
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "4a78aa354f6ec9e8e14",
+      "designator": "C6",
+      "pad": "2",
+      "pad_center_mm": [
+        73.5,
+        22.2
+      ],
+      "via_mm": [
+        74.054,
+        22.429
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "5971800f6b46f7afe1",
+      "designator": "GND",
+      "pad": "1",
+      "pad_center_mm": [
+        110.5,
+        46.5
+      ],
+      "via_mm": [
+        110.617,
+        45.911
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "5c4d03da6ad0e3c0e7",
+      "designator": "LED4",
+      "pad": "2",
+      "pad_center_mm": [
+        45.034,
+        19.649
+      ],
+      "via_mm": [
+        45.634,
+        19.649
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "5e7fec4ad7569756e14",
+      "designator": "C24",
+      "pad": "2",
+      "pad_center_mm": [
+        151.699,
+        51.501
+      ],
+      "via_mm": [
+        152.299,
+        51.501
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "63ebf3563d39f362e7",
+      "designator": "LED22",
+      "pad": "2",
+      "pad_center_mm": [
+        173.035,
+        50.449
+      ],
+      "via_mm": [
+        173.635,
+        50.449
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "658c56471b6ce6c4e1",
+      "designator": "GND2",
+      "pad": "1",
+      "pad_center_mm": [
+        38.992,
+        80.706
+      ],
+      "via_mm": [
+        39.592,
+        80.706
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "666535bfb8242507e14",
+      "designator": "C1",
+      "pad": "2",
+      "pad_center_mm": [
+        7.0,
+        23.701
+      ],
+      "via_mm": [
+        7.334,
+        24.2
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "679bd4bb4b55b591e25",
+      "designator": "U8",
+      "pad": "5",
+      "pad_center_mm": [
+        110.0,
+        88.88
+      ],
+      "via_mm": [
+        109.444,
+        89.711
+      ],
+      "length_mm": 1.0
+    },
+    {
+      "id": "69ee5b1be89eabbfe14",
+      "designator": "C22",
+      "pad": "2",
+      "pad_center_mm": [
+        177.201,
+        51.501
+      ],
+      "via_mm": [
+        177.801,
+        51.501
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "6c92ec0fcfbe86cbe1",
+      "designator": "GND5",
+      "pad": "1",
+      "pad_center_mm": [
+        115.001,
+        90.5
+      ],
+      "via_mm": [
+        115.601,
+        90.5
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "6e63cf11562624ffe7",
+      "designator": "LED14",
+      "pad": "2",
+      "pad_center_mm": [
+        173.035,
+        19.649
+      ],
+      "via_mm": [
+        172.918,
+        19.061
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "736f1b20486a5953e14",
+      "designator": "C13",
+      "pad": "2",
+      "pad_center_mm": [
+        163.2,
+        21.999
+      ],
+      "via_mm": [
+        163.8,
+        21.999
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "771018d8405d8a47e14",
+      "designator": "C63",
+      "pad": "2",
+      "pad_center_mm": [
+        41.699,
+        78.999
+      ],
+      "via_mm": [
+        41.855,
+        79.784
+      ],
+      "length_mm": 0.8
+    },
+    {
+      "id": "7e7fc9eca40c00a9e25",
+      "designator": "CN5",
+      "pad": "5",
+      "pad_center_mm": [
+        112.728,
+        92.392
+      ],
+      "via_mm": [
+        112.957,
+        92.947
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "890a6c8442fd349ce7",
+      "designator": "LED10",
+      "pad": "2",
+      "pad_center_mm": [
+        121.836,
+        19.649
+      ],
+      "via_mm": [
+        121.719,
+        19.061
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "91b0f9de5b73c4c5e14",
+      "designator": "C14",
+      "pad": "2",
+      "pad_center_mm": [
+        177.201,
+        20.5
+      ],
+      "via_mm": [
+        177.801,
+        20.5
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "926b89b7e8c747f2e14",
+      "designator": "C21",
+      "pad": "2",
+      "pad_center_mm": [
+        190.2,
+        51.501
+      ],
+      "via_mm": [
+        190.8,
+        51.501
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "962ea4c3a5cd9c84e7",
+      "designator": "LED13",
+      "pad": "2",
+      "pad_center_mm": [
+        160.236,
+        19.649
+      ],
+      "via_mm": [
+        161.036,
+        19.649
+      ],
+      "length_mm": 0.8
+    },
+    {
+      "id": "97679a3503846c93e7",
+      "designator": "LED24",
+      "pad": "2",
+      "pad_center_mm": [
+        147.434,
+        50.449
+      ],
+      "via_mm": [
+        148.034,
+        50.449
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "9d0f8bc643bd7f74e14",
+      "designator": "C33",
+      "pad": "2",
+      "pad_center_mm": [
+        9.299,
+        22.499
+      ],
+      "via_mm": [
+        9.798,
+        22.833
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "a513909283ea2ce9e7",
+      "designator": "R44",
+      "pad": "2",
+      "pad_center_mm": [
+        33.746,
+        73.0
+      ],
+      "via_mm": [
+        34.346,
+        73.0
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "a890289417e667bae14",
+      "designator": "C5",
+      "pad": "2",
+      "pad_center_mm": [
+        62.2,
+        20.5
+      ],
+      "via_mm": [
+        61.866,
+        20.999
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "ab11c14d837caad7e7",
+      "designator": "LED12",
+      "pad": "2",
+      "pad_center_mm": [
+        147.434,
+        19.649
+      ],
+      "via_mm": [
+        147.278,
+        18.865
+      ],
+      "length_mm": 0.8
+    },
+    {
+      "id": "acc03f770eccd731e7",
+      "designator": "LED11",
+      "pad": "2",
+      "pad_center_mm": [
+        134.635,
+        19.649
+      ],
+      "via_mm": [
+        135.235,
+        19.649
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "b13913f3f69f3a9fe14",
+      "designator": "C11",
+      "pad": "2",
+      "pad_center_mm": [
+        137.5,
+        22.2
+      ],
+      "via_mm": [
+        138.1,
+        22.2
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "be79fdd68169c4f2e7",
+      "designator": "LED8",
+      "pad": "2",
+      "pad_center_mm": [
+        96.236,
+        19.649
+      ],
+      "via_mm": [
+        94.176,
+        20.059
+      ],
+      "length_mm": 2.1
+    },
+    {
+      "id": "c7bdf16c1fedcf09e52",
+      "designator": "U7",
+      "pad": "15",
+      "pad_center_mm": [
+        41.549,
+        83.749
+      ],
+      "via_mm": [
+        42.249,
+        83.749
+      ],
+      "length_mm": 0.7
+    },
+    {
+      "id": "c97c8cdb7a41678be7",
+      "designator": "LED6",
+      "pad": "2",
+      "pad_center_mm": [
+        70.635,
+        19.649
+      ],
+      "via_mm": [
+        71.235,
+        19.649
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "cd4ce10196001304e24",
+      "designator": "U3",
+      "pad": "9",
+      "pad_center_mm": [
+        109.751,
+        49.799
+      ],
+      "via_mm": [
+        109.751,
+        50.899
+      ],
+      "length_mm": 1.1
+    },
+    {
+      "id": "d7109b48dc7a7b9de14",
+      "designator": "C20",
+      "pad": "2",
+      "pad_center_mm": [
+        195.501,
+        54.201
+      ],
+      "via_mm": [
+        196.101,
+        54.201
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "e83161dd9a10bf0ee7",
+      "designator": "R39",
+      "pad": "2",
+      "pad_center_mm": [
+        118.753,
+        47.501
+      ],
+      "via_mm": [
+        119.353,
+        47.501
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "f0ec33b5749eac1ee14",
+      "designator": "C9",
+      "pad": "2",
+      "pad_center_mm": [
+        113.2,
+        20.5
+      ],
+      "via_mm": [
+        113.083,
+        21.089
+      ],
+      "length_mm": 0.6
+    },
+    {
+      "id": "fbd3d0e6581061cde14",
+      "designator": "C28",
+      "pad": "2",
+      "pad_center_mm": [
+        113.0,
+        45.799
+      ],
+      "via_mm": [
+        111.8,
+        45.799
+      ],
+      "length_mm": 1.2
+    },
+    {
+      "id": "ff4db946d33bc9dde14",
+      "designator": "C8",
+      "pad": "2",
+      "pad_center_mm": [
+        99.2,
+        21.999
+      ],
+      "via_mm": [
+        99.8,
+        21.999
+      ],
+      "length_mm": 0.6
+    }
+  ]
+}

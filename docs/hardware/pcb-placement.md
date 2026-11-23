@@ -1,6 +1,6 @@
 # PCB placement guide
 
-For placement on the existing board, manually or through the [gated PCB restart](tasks/pcb/05-build-pcb.md). Preserve fixed panel parts; the restart permits moving the Seed/socket assembly and requires all components on top. Use this guide for local component ownership and routing requirements. No PCB was inspected or changed to produce it. This revision includes the remote PJ-320A jack and sourcing updates.
+For placement on the existing board, manually or through the [gated PCB restart](tasks/pcb/05-build-pcb.md). Preserve fixed panel parts; the restart permits moving the Seed/socket assembly and requires all components on top. Use this guide for local component ownership and routing requirements. No PCB was inspected or changed to produce it. 20 November 2026: CN1–CN5 are selected as XKB PJ-3200 / C2689690; owner footprint/routing replacement is pending. Preserve the fixed plug-opening positions; use the replacement drawing in [audio](audio.md#jacks).
 
 Designators/nets are checked against the [task-4 netlist](tasks/schematic/evidence/04_MD-01_netlist_protel2.txt), [BOM](bom.md) and circuit documents. If later substitutions/reannotation changed them, follow the **function and actual connected pins**, not the old reference number alone. Parts sharing a supply net are not physically interchangeable: each bypass capacitor belongs at its assigned IC.
 
@@ -21,7 +21,7 @@ Use a continuous common ground reference. Keep LED/pump/headphone supply-current
 | U5 Seed | Owner position is the starting candidate; task 5 permits shifting the module/socket assembly while preserving the actual socket pattern. Leave underside, USB plug/cable bend, BOOT/RESET and service access clear. VIN 39 and header USB 36/37 remain NC. |
 | U3 panel MCU | Near the control-signal fan-in; leave space at pads 6–9 for reference/supply capacitors. Route ADC/reference away from LED data and power-current loops. |
 | U1 LED buffer | Near LED1 / beginning of the data chain; reserve C33 at pins 5/3 and R1 at output pin 4. |
-| U2 eFuse | In the PWR_IN → 5V_MAIN distribution path, near the SW29 rear-switch return. Keep IN/OUT copper short and capable of the full documented load. |
+| U2 eFuse | In the PWR_IN → 5V_MAIN distribution path, near the direct VBUS_PORT/PWR_IN input path. Keep IN/OUT copper short and capable of the full documented load. |
 | U4 panel LDO | Near U3/U6 supply region and PWR_IN feed; reserve input/output capacitors at its pins and useful thermal copper. |
 | U6 CC controller | Near USB-C J1; short CC routes after their ESD devices. Keep its low-current control wiring away from eFuse/LED load paths. |
 | U7 headphone amp | Near headphone cable terminal CN3; input capacitors on input side, charge-pump cluster at pump pins, output routes toward CN3. Keep pump nodes away from Seed line input. |
@@ -29,10 +29,9 @@ Use a continuous common ground reference. Keep LED/pump/headphone supply-current
 | Q1 MIDI driver | Near CN5/R50. Short gate network and direct source-ground return. |
 | J1 USB-C | Board/enclosure edge; confirm physical fit before routing. D46–D49 form the nearby protection area. |
 | J2 micro-USB pigtail | Accessible cable termination with strain relief and USB-pair path to J1. Protected 5V_MAIN power, not raw VBUS. |
-| SW29 rear switch | Fixed panel/edge part (SK12D07VG5). Route VBUS_PORT out and PWR_IN back without crossing the audio input area; keep the two active contacts on broad short paths. |
-| CN1 / CN2 / CN3 | PJ-320A mono IN / stereo line OUT / headphones. Pads 4=tip, 2=ring, 5=sleeve; pad 3 switch NC. Place at the actual jack openings; keep headphone return out of line-input return. |
-| CN4 / CN5 | PJ-320A MIDI IN / OUT: pads 4=tip, 2=ring, 5=sleeve; pad 3 NC. CN4 sleeve stays isolated; CN5 sleeve is grounded. Verify jack continuity/pad map per io.md before ordering. |
-| SW1–SW27, SW32–SW36, SW42–SW44 | Fixed 35 panel positions; retain cap/shaft clearance and owner soldering access. |
+| CN1 / CN2 / CN3 | PJ-3200 C2689690 mono IN / stereo line OUT / headphones. Pads **4=tip, 2=ring, 3=sleeve**; no switch contact/pad 5. Replace the footprint using the manufacturer top view and verify plug-axis height/position at the fixed openings. Keep headphone return out of line-input return. |
+| CN4 / CN5 | PJ-3200 C2689690 MIDI IN / OUT: pads **4=tip, 2=ring, 3=sleeve**. CN4.3 stays isolated on MIDI_IN_SLEEVE_ISO; CN5.3 is GND. Remove the old pad-3 NC flags and transfer sleeve nets by function. Verify the new footprint/pad map per audio.md/io.md before ordering. |
+| SW1–SW27, SW32–SW36, SW37, SW42–SW44 | Fixed 36 panel positions; retain cap/shaft clearance and owner soldering access. SW37 completes the six-button yes/no/up/down/left/right array; place it at the missing panel slot between SW34/SW36, near (109.9, 44.9) mm on the current floorplan. |
 | ENC01–ENC09, R25, OLED1 | Fixed panel/module positions. Hand-installed; retain footprints and clearance despite exclusion from JLC assembly files. |
 | LED1–LED26 | Fixed optical positions and correct pin-1/chain orientation. Each gets its own local capacitor. |
 
@@ -69,7 +68,7 @@ Use a continuous common ground reference. Keep LED/pump/headphone supply-current
 | C72, 100 nF | U8 VCC pin 6 / GND pin 5 | Board-side optocoupler bypass; keep off isolated MIDI input loop. |
 | C73, 470 µF | 5V_MAIN entry to the distributed LED branch | Broad power/ground path; positive to 5V_MAIN. Space for actual can diameter/height. Does not replace C1–C26. |
 
-For U7: solder exposed pad to its specified ground landing; keep PGND pump loops compact. Run SGND pin 15 as a quiet sense return toward headphone sleeve CN3.5; headphone load current must not flow through a thin SGND sense trace. Both returns remain part of common ground.
+For U7: solder exposed pad to its specified ground landing; keep PGND pump loops compact. Run SGND pin 15 as a quiet sense return toward headphone sleeve CN3.3; headphone load current must not flow through a thin SGND sense trace. Both returns remain part of common ground.
 
 ## Resistors
 
@@ -109,6 +108,7 @@ For U7: solder exposed pad to its specified ground landing; keep PGND pump loops
 | D28–D31 | Beside ENC05–ENC08 push contacts respectively. |
 | D32–D36 | Beside SW32–SW36 respectively. |
 | D37–D40 | Beside ENC01–ENC04 push contacts respectively. |
+| D41 | Beside SW37; matrix anode faces switch, cathode faces row (`MATRIX_ROW5`). Added 9 November 2026 with SW37. |
 | D42 / D43 / D44 | Beside **SW43 / SW42 / SW44**, respectively; numbering is not one-to-one here. |
 | D46 | VBUS TVS at J1 entry; short, wide shunt return to ground, not through sensitive return tracks. |
 | D47 / D48 | CC1 / CC2 ESD near J1. Connector → protection pad → protected route; minimize shunt stubs. |
@@ -127,7 +127,7 @@ Owner-confirmed stack-up. **0.254 mm is a signal default, not a universal width.
 | --- | --- |
 | Buttons, encoders, UART, I²C, reset, control lines, analogue signals | 0.254 mm normally suitable; short narrower escapes may be needed at fine-pitch pads, within fabrication rules. Keep ADC/audio paths short and quiet. |
 | 3V3_PANEL distribution, allocated 100 mA | 0.4–0.5 mm convenient for the trunk; local short branches may use 0.254 mm. |
-| VBUS_PORT and PWR_IN, J1 → SW29 → U2 | 2 mm where space permits, or broad pours. Design the shared path for the documented 3 A source/protection envelope. Include SW29 contact resistance. |
+| VBUS_PORT directly connected to PWR_IN, J1 → U2 | 2 mm where space permits, or broad pours. Design the shared path for the documented 3 A source/protection envelope; SW29 is omitted. |
 | 5V_MAIN shared trunk after U2 | 2 mm or broad pour until the loads branch. All connected USB power contacts must participate; avoid hidden bottlenecks. |
 | LED 5 V branch, allocated 1.12 A | About 1 mm or wider/pour; use broad distributed feeds rather than carrying the entire branch through a thin chain of pad connections. |
 | Seed 5 V branch, allocated 500 mA | About 0.5–0.75 mm; include pigtail conductor/termination resistance. |
@@ -149,7 +149,7 @@ Example, not a thermal rating: 100 mm of 0.254 mm-wide, 35 µm copper has about 
 
 1. Local bypass and U7 flying/reservoir loops; direct quiet ADC/reference paths.
 2. Short J1 → D49 → J2 USB pair over continuous reference copper; protection at connector entry.
-3. Shared 5 V/switch path and LED distribution; check narrow necks, pad escapes, thermal spokes, vias and cable terminations.
+3. Shared 5 V input path and LED distribution; check narrow necks, pad escapes, thermal spokes, vias and cable terminations.
 4. Audio and headphone outputs/returns, away from LED/pump current paths; keep U7 SGND sensing out of the output-current route.
 5. Remaining control wiring. Then refill copper, check ground connectivity/islands and run DRC/unrouted checks. Review actual current paths manually: DRC alone does not calculate voltage drop or validate grounding.
 
@@ -160,7 +160,7 @@ Ground/USB references: [TI mixed-signal grounding](https://www.ti.com/lit/an/sly
 - Confirm every bypass capacitor is physically at its intended pin, not merely on the correct global power net. Route these loops first, followed by USB and U7 pump loops.
 - Keep unprotected connector routes short; place ESD before traces travel across the board. Audio/MIDI cable grounds follow their circuit roles, especially isolated CN4 sleeve.
 - Owner installs OLED, encoders, pot, switches and Seed; keep footprints and soldering clearance while omitting these from PCBA BOM/placement. Confirm top/bottom pad orientation before placing parts on the back.
-- The SWDIO/SWCLK/NRST/GND/3V3_PANEL-reference pads near U3 are realised as Test-Point-0.5mm designators (SWDIO, SWCLK, NRST and the GND/3V3_PANEL probes); keep them accessible with modules fitted. Optional OLED pull-ups, if later fitted, go near the I²C bus with one effective pull-up pair.
+- The SWDIO/SWCLK/NRST/GND/3V3_PANEL-reference pads near U3 are realised as probe-pad designators (SWDIO, SWCLK, NRST and the GND/3V3_PANEL probes), enlarged to 1 mm; keep them accessible with modules fitted. Optional OLED pull-ups, if later fitted, go near the I²C bus with one effective pull-up pair.
 - After Basic substitutions, retain local placement roles and check actual land patterns, capacitor bias requirements and diode pin numbering again.
 
 Sources: [PAM8908 application/layout](https://www.diodes.com/datasheet/download/PAM8908.pdf), [TPS25947 layout](https://www.ti.com/lit/ds/symlink/tps25947.pdf), [AHCT buffer supply bypass](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf), and circuit references linked from [hardware.md](../../hardware.md). These are placement instructions, not verification of your current board.

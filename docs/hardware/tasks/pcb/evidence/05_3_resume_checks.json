@@ -1,0 +1,333 @@
+{
+  "date": "2026-11-08",
+  "phase": "5.3",
+  "status": "BLOCKED: routing gate not passed",
+  "project": "MD-01",
+  "board": "Board2 / PCB1_1",
+  "instance_id": "2711314c-9504-47e7-86f2-af7922c2f919",
+  "pcb_uuid": "4f1e3261a2e5879a",
+  "resume_checkpoint": "br9pxcdzmoresmde",
+  "retained_checkpoint": "luefcb6ediiaa6qj",
+  "retained_checkpoint_name": "5.3 partial shield drill repairs 2026-11-08",
+  "saved": true,
+  "retained_changes": {
+    "redundant_GND_vias_deleted": [
+      "eb023cce117d2494",
+      "25c46c8f0f8b5d73"
+    ],
+    "USB_SHIELD_replaced": {
+      "operation": "pcb-dsl:2e1999ab",
+      "tracks": 7,
+      "vias": 1,
+      "width_mm": 0.254,
+      "native_net_violations": 0,
+      "length_mm": 26.2177
+    }
+  },
+  "preservation": {
+    "fixed_checked": 82,
+    "fixed_transform_errors": [],
+    "all_components": 277,
+    "top_components": 277,
+    "all_poses_unchanged": true,
+    "pad_net_records": 885,
+    "pad_net_changes": [],
+    "outline_changes": [],
+    "device_footprint_changes": [],
+    "changed_copper_nets_only": [
+      "GND",
+      "USB_SHIELD"
+    ],
+    "global_configuration_unchanged_from_5_3_baseline": true,
+    "net_rules_unchanged_from_5_3_baseline": true,
+    "copper_layers": 2
+  },
+  "drc_before": {
+    "Clearance Error": 24,
+    "Connection Error": 113
+  },
+  "drc_retained": {
+    "Clearance Error": 21,
+    "Connection Error": 113
+  },
+  "clearance_types_retained": {
+    "Slot Region to Track": 21
+  },
+  "open_objects_by_net": {
+    "GND": [
+      "(GND): C71_2",
+      "(GND): U7_15",
+      "(GND): e392",
+      "(GND): e-1",
+      "(GND): e454",
+      "(GND): C57_2",
+      "(GND): e388",
+      "(GND): e389",
+      "(GND): GND_1",
+      "(GND): U3_9",
+      "(GND): LED8_2",
+      "(GND): C8_2",
+      "(GND): C11_2",
+      "(GND): LED11_2",
+      "(GND): LED7_2",
+      "(GND): e-1",
+      "(GND): LED10_2",
+      "(GND): C10_2",
+      "(GND): C28_2",
+      "(GND): R39_2",
+      "(GND): e390",
+      "(GND): e397",
+      "(GND): e474"
+    ],
+    "MATRIX_COL9": [
+      "(MATRIX_COL9): R61_2",
+      "(MATRIX_COL9): U3_41"
+    ],
+    "MATRIX_COL4": [
+      "(MATRIX_COL4): R56_2",
+      "(MATRIX_COL4): U3_53"
+    ],
+    "MATRIX_COL3": [
+      "(MATRIX_COL3): U3_52",
+      "(MATRIX_COL3): R55_2"
+    ],
+    "MATRIX_COL7": [
+      "(MATRIX_COL7): R59_2",
+      "(MATRIX_COL7): U3_56"
+    ],
+    "MATRIX_COL5": [
+      "(MATRIX_COL5): SW36_4",
+      "(MATRIX_COL5): R57_2",
+      "(MATRIX_COL5): U3_54"
+    ],
+    "MATRIX_COL6": [
+      "(MATRIX_COL6): U3_55",
+      "(MATRIX_COL6): R58_2",
+      "(MATRIX_COL6): SW43_1"
+    ],
+    "ENC9_SW_D": [
+      "(ENC9_SW_D): R24_1",
+      "(ENC9_SW_D): ENC09_D"
+    ],
+    "ENC5_B": [
+      "(ENC5_B): U3_47",
+      "(ENC5_B): ENC05_B"
+    ],
+    "ENC7_A": [
+      "(ENC7_A): R16_1",
+      "(ENC7_A): U3_29"
+    ],
+    "HEADPHONE_R": [
+      "(HEADPHONE_R): CN3_2",
+      "(HEADPHONE_R): U7_5"
+    ],
+    "CC_INT_N": [
+      "(CC_INT_N): R35_1",
+      "(CC_INT_N): U3_11"
+    ],
+    "USB_CC1": [
+      "(USB_CC1): D47_1",
+      "(USB_CC1): U6_1"
+    ],
+    "CC_SDA": [
+      "(CC_SDA): R36_1",
+      "(CC_SDA): U3_31"
+    ],
+    "CC_SCL": [
+      "(CC_SCL): R37_1",
+      "(CC_SCL): U3_30"
+    ],
+    "NRST": [
+      "(NRST): U3_12",
+      "(NRST): C32_1",
+      "(NRST): R19_2"
+    ],
+    "MCU_LED": [
+      "(MCU_LED): R2_2",
+      "(MCU_LED): U3_36"
+    ],
+    "PANEL_MAIN_TX": [
+      "(PANEL_MAIN_TX): U3_19",
+      "(PANEL_MAIN_TX): RX_1",
+      "(PANEL_MAIN_TX): U5_15"
+    ],
+    "3V3_SEED": [
+      "(3V3_SEED): R48_2",
+      "(3V3_SEED): R40_1"
+    ],
+    "ENC2_B": [
+      "(ENC2_B): R5_2",
+      "(ENC2_B): U3_23",
+      "(ENC2_B): ENC02_B"
+    ],
+    "ENC2_A": [
+      "(ENC2_A): R6_1",
+      "(ENC2_A): U3_22",
+      "(ENC2_A): ENC02_A"
+    ],
+    "ENC3_B": [
+      "(ENC3_B): R7_2",
+      "(ENC3_B): U3_37",
+      "(ENC3_B): ENC03_B"
+    ],
+    "ENC3_A": [
+      "(ENC3_A): R8_1",
+      "(ENC3_A): U3_24",
+      "(ENC3_A): ENC03_A"
+    ],
+    "ENC4_B": [
+      "(ENC4_B): R9_2",
+      "(ENC4_B): U3_43",
+      "(ENC4_B): ENC04_B"
+    ],
+    "ENC4_A": [
+      "(ENC4_A): R10_1",
+      "(ENC4_A): U3_42",
+      "(ENC4_A): ENC04_A"
+    ],
+    "ENC5_A": [
+      "(ENC5_A): R12_1",
+      "(ENC5_A): U3_44",
+      "(ENC5_A): ENC05_A"
+    ],
+    "ENC6_B": [
+      "(ENC6_B): R13_2",
+      "(ENC6_B): U3_28",
+      "(ENC6_B): ENC06_B"
+    ],
+    "ENC6_A": [
+      "(ENC6_A): R14_1",
+      "(ENC6_A): U3_27",
+      "(ENC6_A): ENC06_A"
+    ],
+    "ENC7_B": [
+      "(ENC7_B): R15_2",
+      "(ENC7_B): U3_57",
+      "(ENC7_B): ENC07_B"
+    ],
+    "ENC8_B": [
+      "(ENC8_B): R17_2",
+      "(ENC8_B): U3_59",
+      "(ENC8_B): ENC08_B"
+    ],
+    "ENC8_A": [
+      "(ENC8_A): R18_1",
+      "(ENC8_A): U3_58",
+      "(ENC8_A): ENC08_A"
+    ],
+    "EFUSE_FLT": [
+      "(EFUSE_FLT): U3_10",
+      "(EFUSE_FLT): R33_1",
+      "(EFUSE_FLT): e5"
+    ],
+    "PANEL_MAIN_RX": [
+      "(PANEL_MAIN_RX): U3_20",
+      "(PANEL_MAIN_RX): TX_1",
+      "(PANEL_MAIN_RX): U5_14"
+    ],
+    "G0_PB12_EFUSE_EN": [
+      "(G0_PB12_EFUSE_EN): U3_32",
+      "(G0_PB12_EFUSE_EN): R28_1"
+    ],
+    "POWER_RED": [
+      "(POWER_RED): U3_33",
+      "(POWER_RED): R42_1"
+    ],
+    "EFUSE_EN": [
+      "(EFUSE_EN): e4",
+      "(EFUSE_EN): EFUSE_EN_1",
+      "(EFUSE_EN): R29_1",
+      "(EFUSE_EN): R28_2"
+    ]
+  },
+  "refill": {
+    "confirmed": true,
+    "rebuilds": [
+      {
+        "primitive_id": "d5af4a1dd1866d5f",
+        "status": "rebuilt"
+      },
+      {
+        "primitive_id": "075cdcbe767858a9",
+        "status": "rebuilt"
+      }
+    ],
+    "filled": [
+      {
+        "pour_id": "d5af4a1dd1866d5f",
+        "fill_count": 19
+      },
+      {
+        "pour_id": "075cdcbe767858a9",
+        "fill_count": 57
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "operation": "pcb-dsl:bdbd02f0",
+      "scope": "matrix and shield",
+      "outcome": "cancelled; readback unchanged"
+    },
+    {
+      "operation": "pcb-dsl:2e1999ab",
+      "scope": "shield slot clearance",
+      "outcome": "retained; native shield DRC zero"
+    },
+    {
+      "operation": "pcb-dsl:9cc91a1f",
+      "scope": "matrix replacement",
+      "outcome": "cancelled; readback unchanged"
+    },
+    {
+      "operation": "pcb-dsl:58823149",
+      "scope": "MATRIX_COL2 replacement",
+      "outcome": "partial; restored checkpoint g0e3d686vwwas6qg because original connected net became incomplete"
+    },
+    {
+      "operation": "pcb-dsl:2898f7f4",
+      "scope": "ENC2/3 at .3 mm clearance",
+      "outcome": "zero added copper; candidate safety gates rejected"
+    },
+    {
+      "operation": "pcb-dsl:dc6f2e6b",
+      "scope": "ENC2/3 at .17 mm clearance",
+      "outcome": "zero added copper; KRT_FIXED_COPPER_CHANGED: 20 tracks, ENC1_B and SEED3V3_SENSE"
+    },
+    {
+      "operation": "pcb-dsl:329a7ec2",
+      "scope": "explicit U3 pads 22/23/24/37 fanout",
+      "outcome": "zero added copper; same fixed-copper rejection"
+    },
+    {
+      "operation": "pcb-dsl:d8096fc3",
+      "scope": "CC/headphone interfaces",
+      "outcome": "cancelled; readback unchanged"
+    },
+    {
+      "operation": "pcb-dsl:8ff3c947",
+      "scope": "include ENC1_B/SEED3V3_SENSE in scoped rework",
+      "outcome": "ROUTING_CLEAR_ROLLBACK; backend found no safer candidate; source readback unchanged apart from DOCHEAD"
+    }
+  ],
+  "manual_inspection": {
+    "views": [
+      "05_3_retained_top.png",
+      "05_3_retained_bottom.png",
+      "05_3_retained_midi.png",
+      "05_3_retained_usb.png"
+    ],
+    "power": "VBUS_PORT, PWR_IN, 5V_MAIN and 3V3_PANEL copper geometry unchanged from resume snapshot; these nets have no native connection errors. Prior 5.2 sizing audit retained, no new return/contact/thermal proof claimed.",
+    "ground": "Top and bottom pours rebuilt. 23 GND objects remain disconnected, including U3.9, U7.15 and local bypass pads. Large clearance voids near U3 visible; ground continuity fails.",
+    "MIDI": "Input-loop copper remains distinct from board GND in highlighted view; CN4 sleeve remains unconnected in pad/net records; no input-net native violations. No physical isolation or jack continuity sign-off.",
+    "USB": "USB_DP/DN copper unchanged; shield pads connect only to USB_SHIELD and specified R26/R27/C53 coupling pads. No shield native violations. USB ground-reference continuity unresolved as documented in io.md; no impedance/host test claim."
+  },
+  "gate_failures": [
+    "113 connection-error objects including 23 GND",
+    "21 switch-slot-to-track clearance errors",
+    "U3 scoped routing/fanout candidates rejected; no demonstrated completion under preserved copper",
+    "Ground/reference/current-return review incomplete; USB reference continuity unresolved"
+  ],
+  "scope_boundary": "No component movement, fabrication export, task-6 check or manufacturing order. Prior 5.0\u20135.2 passes remain evidence for their saved revisions, not a 5.3 sign-off.",
+  "all_task_operations_terminal": true
+}

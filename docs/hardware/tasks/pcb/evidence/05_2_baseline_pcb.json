@@ -1,0 +1,5742 @@
+{
+  "layers": [
+    {
+      "layer": "TOP",
+      "type": "SIGNAL"
+    },
+    {
+      "layer": "BOTTOM",
+      "type": "SIGNAL"
+    }
+  ],
+  "board": {
+    "polygon": [
+      {
+        "x": 0,
+        "y": 103
+      },
+      {
+        "x": 208,
+        "y": 103
+      },
+      {
+        "x": 208,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 0
+      }
+    ]
+  },
+  "components": [
+    {
+      "designator": "C1",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 7,
+      "y": 23,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C2",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 23,
+      "y": 20.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C3",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 34.5,
+      "y": 22,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C4",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 48.5,
+      "y": 20.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C5",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 61.5,
+      "y": 20.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C6",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 73.5,
+      "y": 21.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C7",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 87,
+      "y": 20.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C8",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 98.5,
+      "y": 22,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C9",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 112.5,
+      "y": 20.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C10",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 125.5,
+      "y": 20.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C11",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 137.5,
+      "y": 21.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C12",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 151,
+      "y": 20.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C13",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 162.5,
+      "y": 22,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C14",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 176.5,
+      "y": 20.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C15",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 189.5,
+      "y": 20.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C16",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 201.5,
+      "y": 21.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C17",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 205.5,
+      "y": 53.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C18",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 202,
+      "y": 53.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C19",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 198.5,
+      "y": 53.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C20",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 195.5,
+      "y": 53.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C21",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 189.5,
+      "y": 51.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C22",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 176.5,
+      "y": 51.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C23",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 162,
+      "y": 53.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C24",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 151,
+      "y": 51.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C25",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 137.5,
+      "y": 52.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C26",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 100.5,
+      "y": 95,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C33",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 10,
+      "y": 22.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "LED1",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 7.6,
+      "y": 20.3,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N239"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N156"
+        }
+      ]
+    },
+    {
+      "designator": "LED2",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 20.3,
+      "y": 20.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N156"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N157"
+        }
+      ]
+    },
+    {
+      "designator": "LED3",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 33.1,
+      "y": 20.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N157"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N158"
+        }
+      ]
+    },
+    {
+      "designator": "LED4",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 45.9,
+      "y": 20.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N158"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N201"
+        }
+      ]
+    },
+    {
+      "designator": "LED5",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 58.7,
+      "y": 20.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N201"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N163"
+        }
+      ]
+    },
+    {
+      "designator": "LED6",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 71.5,
+      "y": 20.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N163"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N162"
+        }
+      ]
+    },
+    {
+      "designator": "LED7",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 84.3,
+      "y": 20.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N162"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N161"
+        }
+      ]
+    },
+    {
+      "designator": "LED8",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 97.1,
+      "y": 20.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N161"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N200"
+        }
+      ]
+    },
+    {
+      "designator": "LED9",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 109.9,
+      "y": 20.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N200"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N168"
+        }
+      ]
+    },
+    {
+      "designator": "LED10",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 122.7,
+      "y": 20.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N168"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N167"
+        }
+      ]
+    },
+    {
+      "designator": "LED11",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 135.5,
+      "y": 20.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N167"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N166"
+        }
+      ]
+    },
+    {
+      "designator": "LED12",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 148.3,
+      "y": 20.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N166"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N199"
+        }
+      ]
+    },
+    {
+      "designator": "LED13",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 161.1,
+      "y": 20.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N199"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N173"
+        }
+      ]
+    },
+    {
+      "designator": "LED14",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 173.9,
+      "y": 20.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N173"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N172"
+        }
+      ]
+    },
+    {
+      "designator": "LED15",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 186.7,
+      "y": 20.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N172"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N171"
+        }
+      ]
+    },
+    {
+      "designator": "LED16",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 199.5,
+      "y": 20.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N171"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N198"
+        }
+      ]
+    },
+    {
+      "designator": "LED17",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 204.6,
+      "y": 51,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N198"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N178"
+        }
+      ]
+    },
+    {
+      "designator": "LED18",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 201.2,
+      "y": 51,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N178"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N177"
+        }
+      ]
+    },
+    {
+      "designator": "LED19",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 197.8,
+      "y": 51,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N177"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N176"
+        }
+      ]
+    },
+    {
+      "designator": "LED20",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 194.5,
+      "y": 51,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N176"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N197"
+        }
+      ]
+    },
+    {
+      "designator": "LED21",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 186.7,
+      "y": 51,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N197"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N183"
+        }
+      ]
+    },
+    {
+      "designator": "LED22",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 173.9,
+      "y": 51,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N183"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N182"
+        }
+      ]
+    },
+    {
+      "designator": "LED23",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 161.1,
+      "y": 51,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N182"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N181"
+        }
+      ]
+    },
+    {
+      "designator": "LED24",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 148.3,
+      "y": 51,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N181"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N196"
+        }
+      ]
+    },
+    {
+      "designator": "LED25",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 135.5,
+      "y": 51,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N196"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "1",
+          "net": "$1N188"
+        }
+      ]
+    },
+    {
+      "designator": "LED26",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED-SMD_4P-L2.2-W2.0-P1.00_WS2815C-2020-4P",
+      "x": 98.2,
+      "y": 93.9,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "$1N188"
+        },
+        {
+          "pad": "4",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "R2",
+      "value": "100K",
+      "footprint": "R0603",
+      "x": 16,
+      "y": 22.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MCU_LED"
+        },
+        {
+          "pad": "1",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "SW1",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 7.5,
+      "y": 12.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N153"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL1"
+        }
+      ]
+    },
+    {
+      "designator": "SW2",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 20.3,
+      "y": 12.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N21"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL2"
+        }
+      ]
+    },
+    {
+      "designator": "SW3",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 33.1,
+      "y": 12.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N24"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL3"
+        }
+      ]
+    },
+    {
+      "designator": "SW4",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 45.9,
+      "y": 12.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N27"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL4"
+        }
+      ]
+    },
+    {
+      "designator": "SW5",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 58.7,
+      "y": 12.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N30"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL5"
+        }
+      ]
+    },
+    {
+      "designator": "SW6",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 71.5,
+      "y": 12.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N33"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL6"
+        }
+      ]
+    },
+    {
+      "designator": "SW7",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 84.3,
+      "y": 12.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N36"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL7"
+        }
+      ]
+    },
+    {
+      "designator": "SW8",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 97.1,
+      "y": 12.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N39"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL8"
+        }
+      ]
+    },
+    {
+      "designator": "SW9",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 109.9,
+      "y": 12.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N42"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL9"
+        }
+      ]
+    },
+    {
+      "designator": "SW10",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 122.7,
+      "y": 12.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N45"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL1"
+        }
+      ]
+    },
+    {
+      "designator": "SW11",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 135.5,
+      "y": 12.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N48"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL2"
+        }
+      ]
+    },
+    {
+      "designator": "SW12",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 148.3,
+      "y": 12.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N51"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL3"
+        }
+      ]
+    },
+    {
+      "designator": "SW13",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 161.1,
+      "y": 12.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N54"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL4"
+        }
+      ]
+    },
+    {
+      "designator": "SW14",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 173.9,
+      "y": 12.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N57"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL5"
+        }
+      ]
+    },
+    {
+      "designator": "SW15",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 186.7,
+      "y": 12.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N60"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL6"
+        }
+      ]
+    },
+    {
+      "designator": "SW16",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 199.5,
+      "y": 12.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N63"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL7"
+        }
+      ]
+    },
+    {
+      "designator": "SW17",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 7.5,
+      "y": 43,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N66"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL8"
+        }
+      ]
+    },
+    {
+      "designator": "SW18",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 20.3,
+      "y": 43,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N69"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL9"
+        }
+      ]
+    },
+    {
+      "designator": "SW19",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 33.1,
+      "y": 43,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N72"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL1"
+        }
+      ]
+    },
+    {
+      "designator": "SW20",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 45.9,
+      "y": 43,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N75"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL2"
+        }
+      ]
+    },
+    {
+      "designator": "SW21",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 58.7,
+      "y": 43,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N78"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL3"
+        }
+      ]
+    },
+    {
+      "designator": "SW22",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 135.5,
+      "y": 43,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N81"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL4"
+        }
+      ]
+    },
+    {
+      "designator": "SW23",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 148.3,
+      "y": 43,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N84"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL5"
+        }
+      ]
+    },
+    {
+      "designator": "SW24",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 161.1,
+      "y": 43,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N87"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL6"
+        }
+      ]
+    },
+    {
+      "designator": "SW25",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 173.9,
+      "y": 43,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N90"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL7"
+        }
+      ]
+    },
+    {
+      "designator": "SW26",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 186.7,
+      "y": 43,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N93"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL8"
+        }
+      ]
+    },
+    {
+      "designator": "SW27",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 199.5,
+      "y": 43,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N96"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL9"
+        }
+      ]
+    },
+    {
+      "designator": "SW32",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 84.3,
+      "y": 32.1,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N111"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL1"
+        }
+      ]
+    },
+    {
+      "designator": "SW33",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 97.1,
+      "y": 32.1,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N114"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL2"
+        }
+      ]
+    },
+    {
+      "designator": "SW34",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 109.9,
+      "y": 32.1,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N117"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL3"
+        }
+      ]
+    },
+    {
+      "designator": "SW35",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 84.3,
+      "y": 44.9,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N120"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL4"
+        }
+      ]
+    },
+    {
+      "designator": "SW36",
+      "value": "={Manufacturer Part}",
+      "footprint": "KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH",
+      "x": 97.1,
+      "y": 44.9,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N123"
+        },
+        {
+          "pad": "4",
+          "net": "MATRIX_COL5"
+        }
+      ]
+    },
+    {
+      "designator": "R3",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 116,
+      "y": 46.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC1_B"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R4",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 114.5,
+      "y": 44,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "1",
+          "net": "ENC1_A"
+        }
+      ]
+    },
+    {
+      "designator": "R5",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 118.5,
+      "y": 56.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC2_B"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R6",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 118.5,
+      "y": 50.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "1",
+          "net": "ENC2_A"
+        }
+      ]
+    },
+    {
+      "designator": "R7",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 112.5,
+      "y": 64,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC3_B"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R8",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 118.5,
+      "y": 58,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "1",
+          "net": "ENC3_A"
+        }
+      ]
+    },
+    {
+      "designator": "R9",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 107,
+      "y": 64.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC4_B"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R10",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 105,
+      "y": 64,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "1",
+          "net": "ENC4_A"
+        }
+      ]
+    },
+    {
+      "designator": "R11",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 103,
+      "y": 64.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC5_B"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R12",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 105.5,
+      "y": 66,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "1",
+          "net": "ENC5_A"
+        }
+      ]
+    },
+    {
+      "designator": "R13",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 118,
+      "y": 60,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC6_B"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R14",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 120.5,
+      "y": 57.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "1",
+          "net": "ENC6_A"
+        }
+      ]
+    },
+    {
+      "designator": "R15",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 100.5,
+      "y": 55.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC7_B"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R16",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 118,
+      "y": 62.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "1",
+          "net": "ENC7_A"
+        }
+      ]
+    },
+    {
+      "designator": "R17",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 100.5,
+      "y": 54,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC8_B"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R18",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 100.5,
+      "y": 57,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "1",
+          "net": "ENC8_A"
+        }
+      ]
+    },
+    {
+      "designator": "ENC01",
+      "value": "={Manufacturer Part}",
+      "footprint": "SW-TH_PEC16-4020F-S0024",
+      "x": 127.5,
+      "y": 91.4,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "A",
+          "net": "ENC1_A"
+        },
+        {
+          "pad": "B",
+          "net": "ENC1_B"
+        },
+        {
+          "pad": "C",
+          "net": "GND"
+        },
+        {
+          "pad": "D",
+          "net": "MATRIX_COL9"
+        },
+        {
+          "pad": "E",
+          "net": "ENC1_SW_E"
+        }
+      ]
+    },
+    {
+      "designator": "ENC02",
+      "value": "={Manufacturer Part}",
+      "footprint": "SW-TH_PEC16-4020F-S0024",
+      "x": 150.5,
+      "y": 91.4,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "A",
+          "net": "ENC2_A"
+        },
+        {
+          "pad": "B",
+          "net": "ENC2_B"
+        },
+        {
+          "pad": "C",
+          "net": "GND"
+        },
+        {
+          "pad": "D",
+          "net": "MATRIX_COL1"
+        },
+        {
+          "pad": "E",
+          "net": "ENC2_SW_E"
+        }
+      ]
+    },
+    {
+      "designator": "ENC03",
+      "value": "={Manufacturer Part}",
+      "footprint": "SW-TH_PEC16-4020F-S0024",
+      "x": 173.5,
+      "y": 91.4,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "A",
+          "net": "ENC3_A"
+        },
+        {
+          "pad": "B",
+          "net": "ENC3_B"
+        },
+        {
+          "pad": "C",
+          "net": "GND"
+        },
+        {
+          "pad": "D",
+          "net": "MATRIX_COL2"
+        },
+        {
+          "pad": "E",
+          "net": "ENC3_SW_E"
+        }
+      ]
+    },
+    {
+      "designator": "ENC04",
+      "value": "={Manufacturer Part}",
+      "footprint": "SW-TH_PEC16-4020F-S0024",
+      "x": 196.5,
+      "y": 91.4,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "A",
+          "net": "ENC4_A"
+        },
+        {
+          "pad": "B",
+          "net": "ENC4_B"
+        },
+        {
+          "pad": "C",
+          "net": "GND"
+        },
+        {
+          "pad": "D",
+          "net": "MATRIX_COL3"
+        },
+        {
+          "pad": "E",
+          "net": "ENC4_SW_E"
+        }
+      ]
+    },
+    {
+      "designator": "ENC05",
+      "value": "={Manufacturer Part}",
+      "footprint": "SW-TH_PEC16-4020F-S0024",
+      "x": 127.5,
+      "y": 68.4,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "A",
+          "net": "ENC5_A"
+        },
+        {
+          "pad": "B",
+          "net": "ENC5_B"
+        },
+        {
+          "pad": "C",
+          "net": "GND"
+        },
+        {
+          "pad": "D",
+          "net": "MATRIX_COL4"
+        },
+        {
+          "pad": "E",
+          "net": "ENC5_SW_E"
+        }
+      ]
+    },
+    {
+      "designator": "ENC06",
+      "value": "={Manufacturer Part}",
+      "footprint": "SW-TH_PEC16-4020F-S0024",
+      "x": 150.5,
+      "y": 68.4,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "A",
+          "net": "ENC6_A"
+        },
+        {
+          "pad": "B",
+          "net": "ENC6_B"
+        },
+        {
+          "pad": "C",
+          "net": "GND"
+        },
+        {
+          "pad": "D",
+          "net": "MATRIX_COL5"
+        },
+        {
+          "pad": "E",
+          "net": "ENC6_SW_E"
+        }
+      ]
+    },
+    {
+      "designator": "ENC07",
+      "value": "={Manufacturer Part}",
+      "footprint": "SW-TH_PEC16-4020F-S0024",
+      "x": 173.5,
+      "y": 68.4,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "A",
+          "net": "ENC7_A"
+        },
+        {
+          "pad": "B",
+          "net": "ENC7_B"
+        },
+        {
+          "pad": "C",
+          "net": "GND"
+        },
+        {
+          "pad": "D",
+          "net": "MATRIX_COL6"
+        },
+        {
+          "pad": "E",
+          "net": "ENC7_SW_E"
+        }
+      ]
+    },
+    {
+      "designator": "ENC08",
+      "value": "={Manufacturer Part}",
+      "footprint": "SW-TH_PEC16-4020F-S0024",
+      "x": 196.5,
+      "y": 68.4,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "A",
+          "net": "ENC8_A"
+        },
+        {
+          "pad": "B",
+          "net": "ENC8_B"
+        },
+        {
+          "pad": "C",
+          "net": "GND"
+        },
+        {
+          "pad": "D",
+          "net": "MATRIX_COL7"
+        },
+        {
+          "pad": "E",
+          "net": "ENC8_SW_E"
+        }
+      ]
+    },
+    {
+      "designator": "SW42",
+      "value": "={Manufacturer Part}",
+      "footprint": "SW-TH_4P-L6.0-W6.0-P4.50-LS6.5",
+      "x": 98.2,
+      "y": 78.2,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "MATRIX_COL7"
+        },
+        {
+          "pad": "3",
+          "net": "$1N144"
+        }
+      ]
+    },
+    {
+      "designator": "SW43",
+      "value": "={Manufacturer Part}",
+      "footprint": "SW-TH_4P-L6.0-W6.0-P4.50-LS6.5",
+      "x": 98.2,
+      "y": 68.7,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "MATRIX_COL6"
+        },
+        {
+          "pad": "3",
+          "net": "$1N141"
+        }
+      ]
+    },
+    {
+      "designator": "SW44",
+      "value": "={Manufacturer Part}",
+      "footprint": "SW-TH_4P-L6.0-W6.0-P4.50-LS6.5",
+      "x": 98.2,
+      "y": 87.7,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "MATRIX_COL8"
+        },
+        {
+          "pad": "3",
+          "net": "$1N147"
+        }
+      ]
+    },
+    {
+      "designator": "R22",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 115,
+      "y": 64,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC9_B"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R23",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 114,
+      "y": 66,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "1",
+          "net": "ENC9_A"
+        }
+      ]
+    },
+    {
+      "designator": "ENC09",
+      "value": "={Manufacturer Part}",
+      "footprint": "SW-TH_PEC16-4020F-S0024",
+      "x": 10.6,
+      "y": 68.4,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "A",
+          "net": "ENC9_A"
+        },
+        {
+          "pad": "B",
+          "net": "ENC9_B"
+        },
+        {
+          "pad": "C",
+          "net": "GND"
+        },
+        {
+          "pad": "D",
+          "net": "ENC9_SW_D"
+        },
+        {
+          "pad": "E",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "R24",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 100.5,
+      "y": 61,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "1",
+          "net": "ENC9_SW_D"
+        }
+      ]
+    },
+    {
+      "designator": "OLED1",
+      "value": "={Manufacturer Part}",
+      "footprint": "OLED-TH_4P-L72.0-W43.0-P2.54",
+      "x": 56.5,
+      "y": 78,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "GND"
+        },
+        {
+          "pad": "2",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "3",
+          "net": "OLED_SCL"
+        },
+        {
+          "pad": "4",
+          "net": "OLED_SDA"
+        }
+      ]
+    },
+    {
+      "designator": "R1",
+      "value": "330",
+      "footprint": "R0603",
+      "x": 9,
+      "y": 24,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N239"
+        },
+        {
+          "pad": "1",
+          "net": "$1N241"
+        }
+      ]
+    },
+    {
+      "designator": "R25",
+      "value": "10k\u00ce\u00a9",
+      "footprint": "RES-TH_RK09D1130C2P",
+      "x": 10.6,
+      "y": 91.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "2",
+          "net": "POT_WIPER"
+        },
+        {
+          "pad": "3",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "U3",
+      "value": "={Manufacturer Part}",
+      "footprint": "LQFP-64_L10.0-W10.0-P0.50-LS12.0-BL",
+      "x": 109.5,
+      "y": 55.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "6",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "7",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "8",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "9",
+          "net": "GND"
+        },
+        {
+          "pad": "10",
+          "net": "EFUSE_FLT"
+        },
+        {
+          "pad": "11",
+          "net": "CC_INT_N"
+        },
+        {
+          "pad": "12",
+          "net": "NRST"
+        },
+        {
+          "pad": "13",
+          "net": "MATRIX_ROW1"
+        },
+        {
+          "pad": "14",
+          "net": "ENC1_A"
+        },
+        {
+          "pad": "15",
+          "net": "ENC1_B"
+        },
+        {
+          "pad": "16",
+          "net": "MATRIX_ROW2"
+        },
+        {
+          "pad": "17",
+          "net": "VOLUME"
+        },
+        {
+          "pad": "18",
+          "net": "VBUS_SENSE"
+        },
+        {
+          "pad": "19",
+          "net": "PANEL_MAIN_TX"
+        },
+        {
+          "pad": "20",
+          "net": "PANEL_MAIN_RX"
+        },
+        {
+          "pad": "21",
+          "net": "SEED3V3_SENSE"
+        },
+        {
+          "pad": "22",
+          "net": "ENC2_A"
+        },
+        {
+          "pad": "23",
+          "net": "ENC2_B"
+        },
+        {
+          "pad": "24",
+          "net": "ENC3_A"
+        },
+        {
+          "pad": "25",
+          "net": "MATRIX_ROW3"
+        },
+        {
+          "pad": "26",
+          "net": "MATRIX_ROW4"
+        },
+        {
+          "pad": "27",
+          "net": "ENC6_A"
+        },
+        {
+          "pad": "28",
+          "net": "ENC6_B"
+        },
+        {
+          "pad": "29",
+          "net": "ENC7_A"
+        },
+        {
+          "pad": "30",
+          "net": "CC_SCL"
+        },
+        {
+          "pad": "31",
+          "net": "CC_SDA"
+        },
+        {
+          "pad": "32",
+          "net": "G0_PB12_EFUSE_EN"
+        },
+        {
+          "pad": "33",
+          "net": "POWER_RED"
+        },
+        {
+          "pad": "36",
+          "net": "MCU_LED"
+        },
+        {
+          "pad": "37",
+          "net": "ENC3_B"
+        },
+        {
+          "pad": "38",
+          "net": "ENC9_A"
+        },
+        {
+          "pad": "39",
+          "net": "ENC9_B"
+        },
+        {
+          "pad": "40",
+          "net": "MATRIX_COL8"
+        },
+        {
+          "pad": "41",
+          "net": "MATRIX_COL9"
+        },
+        {
+          "pad": "42",
+          "net": "ENC4_A"
+        },
+        {
+          "pad": "43",
+          "net": "ENC4_B"
+        },
+        {
+          "pad": "44",
+          "net": "ENC5_A"
+        },
+        {
+          "pad": "45",
+          "net": "SWDIO"
+        },
+        {
+          "pad": "46",
+          "net": "SWCLK_BOOT0"
+        },
+        {
+          "pad": "47",
+          "net": "ENC5_B"
+        },
+        {
+          "pad": "48",
+          "net": "ENC9_SW_D"
+        },
+        {
+          "pad": "49",
+          "net": "MATRIX_ROW5"
+        },
+        {
+          "pad": "50",
+          "net": "MATRIX_COL1"
+        },
+        {
+          "pad": "51",
+          "net": "MATRIX_COL2"
+        },
+        {
+          "pad": "52",
+          "net": "MATRIX_COL3"
+        },
+        {
+          "pad": "53",
+          "net": "MATRIX_COL4"
+        },
+        {
+          "pad": "54",
+          "net": "MATRIX_COL5"
+        },
+        {
+          "pad": "55",
+          "net": "MATRIX_COL6"
+        },
+        {
+          "pad": "56",
+          "net": "MATRIX_COL7"
+        },
+        {
+          "pad": "57",
+          "net": "ENC7_B"
+        },
+        {
+          "pad": "58",
+          "net": "ENC8_A"
+        },
+        {
+          "pad": "59",
+          "net": "ENC8_B"
+        },
+        {
+          "pad": "60",
+          "net": "OLED_SCL"
+        },
+        {
+          "pad": "61",
+          "net": "OLED_SDA"
+        }
+      ]
+    },
+    {
+      "designator": "C54",
+      "value": "100nF 25V",
+      "footprint": "C0603",
+      "x": 18.5,
+      "y": 87.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "PWR_IN"
+        }
+      ]
+    },
+    {
+      "designator": "C55",
+      "value": "1uF 10V",
+      "footprint": "C0603",
+      "x": 23,
+      "y": 87,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C56",
+      "value": "10nF 25V",
+      "footprint": "C0603",
+      "x": 22,
+      "y": 85,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "EFUSE_DVDT"
+        }
+      ]
+    },
+    {
+      "designator": "C57",
+      "value": "100nF 25V",
+      "footprint": "C0603",
+      "x": 112.5,
+      "y": 66.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "PWR_IN"
+        }
+      ]
+    },
+    {
+      "designator": "C58",
+      "value": "2.2uF 10V",
+      "footprint": "C0603",
+      "x": 111,
+      "y": 69,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "C59",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 32,
+      "y": 90.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "C60",
+      "value": "10nF",
+      "footprint": "C0603",
+      "x": 118.5,
+      "y": 53.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "VBUS_SENSE"
+        }
+      ]
+    },
+    {
+      "designator": "C61",
+      "value": "10nF",
+      "footprint": "C0603",
+      "x": 118.5,
+      "y": 55,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "SEED3V3_SENSE"
+        }
+      ]
+    },
+    {
+      "designator": "D46",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123FL_L2.8-W1.9-LS3.7-RD",
+      "x": 34,
+      "y": 93.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "VBUS_PORT"
+        }
+      ]
+    },
+    {
+      "designator": "D47",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-523_L1.2-W0.8-LS1.6-TPD1E05U06DYAR",
+      "x": 31.5,
+      "y": 95,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "USB_CC1"
+        }
+      ]
+    },
+    {
+      "designator": "D48",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-523_L1.2-W0.8-LS1.6-TPD1E05U06DYAR",
+      "x": 28.5,
+      "y": 95,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "USB_CC2"
+        }
+      ]
+    },
+    {
+      "designator": "D49",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "x": 29.5,
+      "y": 92,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "USB_DP"
+        },
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "USB_DN"
+        },
+        {
+          "pad": "4",
+          "net": "USB_DN"
+        },
+        {
+          "pad": "5",
+          "net": "VBUS_PORT"
+        },
+        {
+          "pad": "6",
+          "net": "USB_DP"
+        }
+      ]
+    },
+    {
+      "designator": "D50",
+      "value": "={Manufacturer Part}",
+      "footprint": "LED0603_RED",
+      "x": 121,
+      "y": 101.6,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "POWER_RED_A"
+        }
+      ]
+    },
+    {
+      "designator": "J1",
+      "value": "={Manufacturer Part}",
+      "footprint": "USB-C_SMD-TYPE-C-31-M-12_1",
+      "x": 30.5,
+      "y": 99.3,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "A5",
+          "net": "USB_CC1"
+        },
+        {
+          "pad": "B7",
+          "net": "USB_DN"
+        },
+        {
+          "pad": "A6",
+          "net": "USB_DP"
+        },
+        {
+          "pad": "A7",
+          "net": "USB_DN"
+        },
+        {
+          "pad": "B6",
+          "net": "USB_DP"
+        },
+        {
+          "pad": "B5",
+          "net": "USB_CC2"
+        },
+        {
+          "pad": "A1B12",
+          "net": "GND"
+        },
+        {
+          "pad": "B1A12",
+          "net": "GND"
+        },
+        {
+          "pad": "B4A9",
+          "net": "VBUS_PORT"
+        },
+        {
+          "pad": "A4B9",
+          "net": "VBUS_PORT"
+        },
+        {
+          "pad": "2",
+          "net": "USB_SHIELD"
+        },
+        {
+          "pad": "1",
+          "net": "USB_SHIELD"
+        },
+        {
+          "pad": "4",
+          "net": "USB_SHIELD"
+        },
+        {
+          "pad": "3",
+          "net": "USB_SHIELD"
+        }
+      ]
+    },
+    {
+      "designator": "J2",
+      "value": "={Manufacturer Part}",
+      "footprint": "CONN-TH_5P-P2.50_HX-2.54MM-5P-WZ-MS",
+      "x": 81,
+      "y": 84,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "5",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "USB_DP"
+        },
+        {
+          "pad": "2",
+          "net": "USB_DN"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "R26",
+      "value": "1M",
+      "footprint": "R0603",
+      "x": 26.5,
+      "y": 94.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "USB_SHIELD"
+        }
+      ]
+    },
+    {
+      "designator": "R27",
+      "value": "0R DNP",
+      "footprint": "R0603",
+      "x": 25,
+      "y": 93,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "USB_SHIELD"
+        }
+      ]
+    },
+    {
+      "designator": "R28",
+      "value": "1K",
+      "footprint": "R0603",
+      "x": 20.5,
+      "y": 89,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "EFUSE_EN"
+        },
+        {
+          "pad": "1",
+          "net": "G0_PB12_EFUSE_EN"
+        }
+      ]
+    },
+    {
+      "designator": "R29",
+      "value": "100K",
+      "footprint": "R0603",
+      "x": 18.5,
+      "y": 85,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "EFUSE_EN"
+        }
+      ]
+    },
+    {
+      "designator": "R30",
+      "value": "34.0K 0.1%",
+      "footprint": "R0603",
+      "x": 20,
+      "y": 84,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "EFUSE_OVLO"
+        },
+        {
+          "pad": "1",
+          "net": "PWR_IN"
+        }
+      ]
+    },
+    {
+      "designator": "R31",
+      "value": "10.0K 0.1%",
+      "footprint": "R0603",
+      "x": 20,
+      "y": 91,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "EFUSE_OVLO"
+        }
+      ]
+    },
+    {
+      "designator": "R32",
+      "value": "1.40K 1%",
+      "footprint": "R0603",
+      "x": 22.5,
+      "y": 89,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "EFUSE_ILM"
+        }
+      ]
+    },
+    {
+      "designator": "R33",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 111,
+      "y": 43.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "1",
+          "net": "EFUSE_FLT"
+        }
+      ]
+    },
+    {
+      "designator": "R34",
+      "value": "900K 1%",
+      "footprint": "R0603",
+      "x": 32.5,
+      "y": 85.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "CC_VBUS_DET"
+        },
+        {
+          "pad": "1",
+          "net": "PWR_IN"
+        }
+      ]
+    },
+    {
+      "designator": "R35",
+      "value": "10K",
+      "footprint": "R0603",
+      "x": 34,
+      "y": 86,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "1",
+          "net": "CC_INT_N"
+        }
+      ]
+    },
+    {
+      "designator": "R36",
+      "value": "4.7K",
+      "footprint": "R0603",
+      "x": 35,
+      "y": 88,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "1",
+          "net": "CC_SDA"
+        }
+      ]
+    },
+    {
+      "designator": "R37",
+      "value": "4.7K",
+      "footprint": "R0603",
+      "x": 35,
+      "y": 89.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "1",
+          "net": "CC_SCL"
+        }
+      ]
+    },
+    {
+      "designator": "R38",
+      "value": "330K 0.1%",
+      "footprint": "R0603",
+      "x": 118.5,
+      "y": 49,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "VBUS_SENSE"
+        },
+        {
+          "pad": "1",
+          "net": "PWR_IN"
+        }
+      ]
+    },
+    {
+      "designator": "R39",
+      "value": "100K 0.1%",
+      "footprint": "R0603",
+      "x": 118,
+      "y": 47.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "VBUS_SENSE"
+        }
+      ]
+    },
+    {
+      "designator": "R40",
+      "value": "100K 0.1%",
+      "footprint": "R0603",
+      "x": 121,
+      "y": 50.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "SEED3V3_SENSE"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_SEED"
+        }
+      ]
+    },
+    {
+      "designator": "R41",
+      "value": "100K 0.1%",
+      "footprint": "R0603",
+      "x": 121.5,
+      "y": 54.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "SEED3V3_SENSE"
+        }
+      ]
+    },
+    {
+      "designator": "R42",
+      "value": "1K",
+      "footprint": "R0603",
+      "x": 119,
+      "y": 101.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "POWER_RED_A"
+        },
+        {
+          "pad": "1",
+          "net": "POWER_RED"
+        }
+      ]
+    },
+    {
+      "designator": "U2",
+      "value": "={Manufacturer Part}",
+      "footprint": "VQFN-10_L2.0-W2.0-P0.45-TL",
+      "x": 20.5,
+      "y": 87,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "EFUSE_EN"
+        },
+        {
+          "pad": "4",
+          "net": "EFUSE_FLT"
+        },
+        {
+          "pad": "7",
+          "net": "EFUSE_DVDT"
+        },
+        {
+          "pad": "5",
+          "net": "PWR_IN"
+        },
+        {
+          "pad": "6",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "2",
+          "net": "EFUSE_OVLO"
+        },
+        {
+          "pad": "9",
+          "net": "EFUSE_ILM"
+        },
+        {
+          "pad": "8",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "U4",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+      "x": 110,
+      "y": 66,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "3",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "2",
+          "net": "PWR_IN"
+        },
+        {
+          "pad": "1",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "U6",
+      "value": "={Manufacturer Part}",
+      "footprint": "X2QFN-12_L1.6-W1.6-P0.40-TL",
+      "x": 32.5,
+      "y": 88,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "12",
+          "net": "3V3_PANEL"
+        },
+        {
+          "pad": "11",
+          "net": "GND"
+        },
+        {
+          "pad": "10",
+          "net": "GND"
+        },
+        {
+          "pad": "8",
+          "net": "CC_SCL"
+        },
+        {
+          "pad": "7",
+          "net": "CC_SDA"
+        },
+        {
+          "pad": "6",
+          "net": "CC_INT_N"
+        },
+        {
+          "pad": "5",
+          "net": "GND"
+        },
+        {
+          "pad": "4",
+          "net": "CC_VBUS_DET"
+        },
+        {
+          "pad": "3",
+          "net": "GND"
+        },
+        {
+          "pad": "2",
+          "net": "USB_CC2"
+        },
+        {
+          "pad": "1",
+          "net": "USB_CC1"
+        }
+      ]
+    },
+    {
+      "designator": "C53",
+      "value": "1nF",
+      "footprint": "C1206",
+      "x": 26.5,
+      "y": 89.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "USB_SHIELD"
+        }
+      ]
+    },
+    {
+      "designator": "C62",
+      "value": "220pF",
+      "footprint": "C0603",
+      "x": 38,
+      "y": 73.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "AUDIO_IN"
+        }
+      ]
+    },
+    {
+      "designator": "C63",
+      "value": "1uF",
+      "footprint": "C0603",
+      "x": 43,
+      "y": 81.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "HEADPHONE_INL_MINUS"
+        }
+      ]
+    },
+    {
+      "designator": "C64",
+      "value": "1uF",
+      "footprint": "C0603",
+      "x": 43,
+      "y": 79.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "HEADPHONE_INL"
+        },
+        {
+          "pad": "1",
+          "net": "AUDIO_OUT_L"
+        }
+      ]
+    },
+    {
+      "designator": "C65",
+      "value": "1uF",
+      "footprint": "C0603",
+      "x": 46.5,
+      "y": 83,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "HEADPHONE_INR"
+        },
+        {
+          "pad": "1",
+          "net": "AUDIO_OUT_R"
+        }
+      ]
+    },
+    {
+      "designator": "C66",
+      "value": "1uF",
+      "footprint": "C0603",
+      "x": 46,
+      "y": 81,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "HEADPHONE_INR_MINUS"
+        }
+      ]
+    },
+    {
+      "designator": "C67",
+      "value": "2.2uF",
+      "footprint": "C0603",
+      "x": 45.5,
+      "y": 85.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "HEADPHONE_HPVSS"
+        }
+      ]
+    },
+    {
+      "designator": "C68",
+      "value": "2.2uF",
+      "footprint": "C0603",
+      "x": 43,
+      "y": 86.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "HEADPHONE_CAP_PLUS"
+        },
+        {
+          "pad": "1",
+          "net": "HEADPHONE_CAP_MINUS"
+        }
+      ]
+    },
+    {
+      "designator": "C69",
+      "value": "2.2uF",
+      "footprint": "C0603",
+      "x": 42,
+      "y": 88.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "HEADPHONE_HPVDD"
+        }
+      ]
+    },
+    {
+      "designator": "C70",
+      "value": "2.2uF",
+      "footprint": "C0603",
+      "x": 40.5,
+      "y": 82.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C71",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 40.5,
+      "y": 85,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "C72",
+      "value": "100nF",
+      "footprint": "C0603",
+      "x": 105,
+      "y": 89,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "D51",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-323_L1.7-W1.3-LS2.5-BI",
+      "x": 70.5,
+      "y": 93.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "AUDIO_IN_TIP"
+        }
+      ]
+    },
+    {
+      "designator": "D52",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 108.5,
+      "y": 77.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MIDI_IN_CATHODE"
+        },
+        {
+          "pad": "1",
+          "net": "MIDI_IN_ANODE"
+        }
+      ]
+    },
+    {
+      "designator": "D54",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-323_L1.7-W1.3-LS2.5-BI",
+      "x": 60,
+      "y": 93.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "AUDIO_OUT_L"
+        }
+      ]
+    },
+    {
+      "designator": "D55",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-323_L1.7-W1.3-LS2.5-BI",
+      "x": 60,
+      "y": 100.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "AUDIO_OUT_R"
+        }
+      ]
+    },
+    {
+      "designator": "D56",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-323_L1.7-W1.3-LS2.5-BI",
+      "x": 50,
+      "y": 93.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "HEADPHONE_L"
+        }
+      ]
+    },
+    {
+      "designator": "D57",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-323_L1.7-W1.3-LS2.5-BI",
+      "x": 50,
+      "y": 100.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "HEADPHONE_R"
+        }
+      ]
+    },
+    {
+      "designator": "Q1",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+      "x": 117.5,
+      "y": 87.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "MIDI_TX_GATE"
+        },
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "3",
+          "net": "MIDI_OUT_DRAIN"
+        }
+      ]
+    },
+    {
+      "designator": "R43",
+      "value": "10k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 36.5,
+      "y": 73.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "AUDIO_IN"
+        },
+        {
+          "pad": "1",
+          "net": "AUDIO_IN_TIP"
+        }
+      ]
+    },
+    {
+      "designator": "R44",
+      "value": "10k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 34.5,
+      "y": 73,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "AUDIO_IN"
+        }
+      ]
+    },
+    {
+      "designator": "R45",
+      "value": "1k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 38.5,
+      "y": 84.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "HEADPHONE_EN"
+        },
+        {
+          "pad": "1",
+          "net": "HEADPHONE_SEED_EN"
+        }
+      ]
+    },
+    {
+      "designator": "R46",
+      "value": "100k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 39,
+      "y": 86.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "HEADPHONE_EN"
+        }
+      ]
+    },
+    {
+      "designator": "R47",
+      "value": "220\u00ce\u00a9",
+      "footprint": "R1206",
+      "x": 109,
+      "y": 99,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MIDI_IN_ANODE"
+        },
+        {
+          "pad": "1",
+          "net": "MIDI_IN_RING"
+        }
+      ]
+    },
+    {
+      "designator": "R48",
+      "value": "1k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 114,
+      "y": 89.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "3V3_SEED"
+        },
+        {
+          "pad": "1",
+          "net": "MIDI_RX"
+        }
+      ]
+    },
+    {
+      "designator": "R49",
+      "value": "33\u00ce\u00a9",
+      "footprint": "R2010",
+      "x": 110,
+      "y": 93.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MIDI_OUT_RING"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R50",
+      "value": "10\u00ce\u00a9",
+      "footprint": "R1206",
+      "x": 115.5,
+      "y": 84.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MIDI_OUT_TIP"
+        },
+        {
+          "pad": "1",
+          "net": "MIDI_OUT_DRAIN"
+        }
+      ]
+    },
+    {
+      "designator": "R51",
+      "value": "220\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 118.5,
+      "y": 84.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MIDI_TX_GATE"
+        },
+        {
+          "pad": "1",
+          "net": "MIDI_TX_SEED"
+        }
+      ]
+    },
+    {
+      "designator": "R52",
+      "value": "100k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 116,
+      "y": 89.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "MIDI_TX_GATE"
+        }
+      ]
+    },
+    {
+      "designator": "U7",
+      "value": "={Manufacturer Part}",
+      "footprint": "QFN-16_L3.0-W3.0-P0.50-BL-EP1.7",
+      "x": 43,
+      "y": 84,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "HEADPHONE_INL_MINUS"
+        },
+        {
+          "pad": "2",
+          "net": "HEADPHONE_INL"
+        },
+        {
+          "pad": "3",
+          "net": "HEADPHONE_INR"
+        },
+        {
+          "pad": "4",
+          "net": "HEADPHONE_INR_MINUS"
+        },
+        {
+          "pad": "5",
+          "net": "HEADPHONE_R"
+        },
+        {
+          "pad": "6",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "7",
+          "net": "GND"
+        },
+        {
+          "pad": "8",
+          "net": "HEADPHONE_HPVSS"
+        },
+        {
+          "pad": "9",
+          "net": "HEADPHONE_CAP_MINUS"
+        },
+        {
+          "pad": "10",
+          "net": "GND"
+        },
+        {
+          "pad": "11",
+          "net": "HEADPHONE_CAP_PLUS"
+        },
+        {
+          "pad": "12",
+          "net": "HEADPHONE_HPVDD"
+        },
+        {
+          "pad": "13",
+          "net": "HEADPHONE_EN"
+        },
+        {
+          "pad": "14",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "15",
+          "net": "GND"
+        },
+        {
+          "pad": "16",
+          "net": "HEADPHONE_L"
+        },
+        {
+          "pad": "17",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "U8",
+      "value": "={Manufacturer Part}",
+      "footprint": "SMD-6_L7.3-W6.5-P2.54-LS10.2-BL",
+      "x": 110,
+      "y": 84.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "MIDI_IN_ANODE"
+        },
+        {
+          "pad": "2",
+          "net": "MIDI_IN_CATHODE"
+        },
+        {
+          "pad": "6",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "5",
+          "net": "GND"
+        },
+        {
+          "pad": "4",
+          "net": "MIDI_RX"
+        }
+      ]
+    },
+    {
+      "designator": "D1",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 13.5,
+      "y": 5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N153"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW1"
+        }
+      ]
+    },
+    {
+      "designator": "D2",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 24.5,
+      "y": 3,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N21"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW1"
+        }
+      ]
+    },
+    {
+      "designator": "D3",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 33.5,
+      "y": 3.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N24"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW1"
+        }
+      ]
+    },
+    {
+      "designator": "D4",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 50.5,
+      "y": 3.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N27"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW1"
+        }
+      ]
+    },
+    {
+      "designator": "D5",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 59.5,
+      "y": 3,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N30"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW1"
+        }
+      ]
+    },
+    {
+      "designator": "D6",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 77.5,
+      "y": 5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N33"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW1"
+        }
+      ]
+    },
+    {
+      "designator": "D7",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 88.5,
+      "y": 3,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N36"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW1"
+        }
+      ]
+    },
+    {
+      "designator": "D8",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 97.5,
+      "y": 3.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N39"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW1"
+        }
+      ]
+    },
+    {
+      "designator": "D9",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 114.5,
+      "y": 3.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N42"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW1"
+        }
+      ]
+    },
+    {
+      "designator": "D10",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 123.5,
+      "y": 3,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N45"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW2"
+        }
+      ]
+    },
+    {
+      "designator": "D11",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 141.5,
+      "y": 5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N48"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW2"
+        }
+      ]
+    },
+    {
+      "designator": "D12",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 152.5,
+      "y": 3,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N51"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW2"
+        }
+      ]
+    },
+    {
+      "designator": "D13",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 161.5,
+      "y": 3.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N54"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW2"
+        }
+      ]
+    },
+    {
+      "designator": "D14",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 178.5,
+      "y": 3.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N57"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW2"
+        }
+      ]
+    },
+    {
+      "designator": "D15",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 187.5,
+      "y": 3,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N60"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW2"
+        }
+      ]
+    },
+    {
+      "designator": "D16",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 200,
+      "y": 3,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N63"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW2"
+        }
+      ]
+    },
+    {
+      "designator": "D17",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 12,
+      "y": 34,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N66"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW2"
+        }
+      ]
+    },
+    {
+      "designator": "D18",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 24.5,
+      "y": 34,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N69"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW2"
+        }
+      ]
+    },
+    {
+      "designator": "D19",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 35.5,
+      "y": 33,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N72"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW3"
+        }
+      ]
+    },
+    {
+      "designator": "D20",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 48.5,
+      "y": 33,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N75"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW3"
+        }
+      ]
+    },
+    {
+      "designator": "D21",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 68.5,
+      "y": 45.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N78"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW3"
+        }
+      ]
+    },
+    {
+      "designator": "D22",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 138,
+      "y": 33,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N81"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW3"
+        }
+      ]
+    },
+    {
+      "designator": "D23",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 152.5,
+      "y": 34,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N84"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW3"
+        }
+      ]
+    },
+    {
+      "designator": "D24",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 163.5,
+      "y": 33,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N87"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW3"
+        }
+      ]
+    },
+    {
+      "designator": "D25",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 176.5,
+      "y": 33,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N90"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW3"
+        }
+      ]
+    },
+    {
+      "designator": "D26",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 187.5,
+      "y": 34,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N93"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW3"
+        }
+      ]
+    },
+    {
+      "designator": "D27",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 193.5,
+      "y": 34,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N96"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW3"
+        }
+      ]
+    },
+    {
+      "designator": "D28",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 130,
+      "y": 79.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC5_SW_E"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW5"
+        }
+      ]
+    },
+    {
+      "designator": "D29",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 153,
+      "y": 79.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC6_SW_E"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW5"
+        }
+      ]
+    },
+    {
+      "designator": "D30",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 176,
+      "y": 79.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC7_SW_E"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW5"
+        }
+      ]
+    },
+    {
+      "designator": "D31",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 199,
+      "y": 79.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC8_SW_E"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW5"
+        }
+      ]
+    },
+    {
+      "designator": "D32",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 75.5,
+      "y": 38.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N111"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW4"
+        }
+      ]
+    },
+    {
+      "designator": "D33",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 91,
+      "y": 23.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N114"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW4"
+        }
+      ]
+    },
+    {
+      "designator": "D34",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 109,
+      "y": 40.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N117"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW4"
+        }
+      ]
+    },
+    {
+      "designator": "D35",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 74.5,
+      "y": 42.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N120"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW4"
+        }
+      ]
+    },
+    {
+      "designator": "D36",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 95,
+      "y": 55,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N123"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW4"
+        }
+      ]
+    },
+    {
+      "designator": "D37",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 128.5,
+      "y": 101,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC1_SW_E"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW4"
+        }
+      ]
+    },
+    {
+      "designator": "D38",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 151.5,
+      "y": 101,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC2_SW_E"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW5"
+        }
+      ]
+    },
+    {
+      "designator": "D39",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 174.5,
+      "y": 101,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC3_SW_E"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW5"
+        }
+      ]
+    },
+    {
+      "designator": "D40",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 197.5,
+      "y": 101,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "ENC4_SW_E"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW5"
+        }
+      ]
+    },
+    {
+      "designator": "D42",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 102.5,
+      "y": 68.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N141"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW4"
+        }
+      ]
+    },
+    {
+      "designator": "D43",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 104,
+      "y": 75,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N144"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW4"
+        }
+      ]
+    },
+    {
+      "designator": "D44",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+      "x": 102.5,
+      "y": 82.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "$1N147"
+        },
+        {
+          "pad": "1",
+          "net": "MATRIX_ROW4"
+        }
+      ]
+    },
+    {
+      "designator": "C27",
+      "value": "100nF 25V",
+      "footprint": "C0603",
+      "x": 109.5,
+      "y": 46.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "C28",
+      "value": "4.7uF",
+      "footprint": "C0603",
+      "x": 113,
+      "y": 46.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "C29",
+      "value": "100nF 25V",
+      "footprint": "C0603",
+      "x": 108,
+      "y": 46.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "C30",
+      "value": "1uF",
+      "footprint": "C0603",
+      "x": 105,
+      "y": 46.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "C31",
+      "value": "100nF 25V",
+      "footprint": "C0603",
+      "x": 106.5,
+      "y": 46.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "C32",
+      "value": "100nF 25V",
+      "footprint": "C0603",
+      "x": 111.5,
+      "y": 46.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "NRST"
+        }
+      ]
+    },
+    {
+      "designator": "C50",
+      "value": "100nF 25V",
+      "footprint": "C0603",
+      "x": 118.5,
+      "y": 52,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "1",
+          "net": "VOLUME"
+        }
+      ]
+    },
+    {
+      "designator": "R19",
+      "value": "10k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 114.5,
+      "y": 46.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "NRST"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R20",
+      "value": "4.7k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 40.5,
+      "y": 73.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "PANEL_MAIN_TX"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_SEED"
+        }
+      ]
+    },
+    {
+      "designator": "R21",
+      "value": "1k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 121,
+      "y": 49,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "VOLUME"
+        },
+        {
+          "pad": "1",
+          "net": "POT_WIPER"
+        }
+      ]
+    },
+    {
+      "designator": "R53",
+      "value": "10k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 100.5,
+      "y": 58.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MATRIX_COL1"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R54",
+      "value": "10k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 100.5,
+      "y": 62.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MATRIX_COL2"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R55",
+      "value": "10k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 98,
+      "y": 58,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MATRIX_COL3"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R56",
+      "value": "10k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 98,
+      "y": 56.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MATRIX_COL4"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R57",
+      "value": "10k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 98,
+      "y": 55,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MATRIX_COL5"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R58",
+      "value": "10k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 98,
+      "y": 53.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MATRIX_COL6"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R59",
+      "value": "10k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 98,
+      "y": 59.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MATRIX_COL7"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R60",
+      "value": "10k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 107,
+      "y": 67,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MATRIX_COL8"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "R61",
+      "value": "10k\u00ce\u00a9",
+      "footprint": "R0603",
+      "x": 109.5,
+      "y": 69,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MATRIX_COL9"
+        },
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "U1",
+      "value": "={Manufacturer Part}",
+      "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+      "x": 12.5,
+      "y": 22.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "5",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "4",
+          "net": "$1N241"
+        },
+        {
+          "pad": "3",
+          "net": "GND"
+        },
+        {
+          "pad": "2",
+          "net": "MCU_LED"
+        },
+        {
+          "pad": "1",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "CN1",
+      "value": "={Manufacturer Part}",
+      "footprint": "AUDIO-TH_XKB_PJ-320A",
+      "x": 65.4,
+      "y": 96.4,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "GND"
+        },
+        {
+          "pad": "4",
+          "net": "AUDIO_IN_TIP"
+        },
+        {
+          "pad": "5",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "CN2",
+      "value": "={Manufacturer Part}",
+      "footprint": "AUDIO-TH_XKB_PJ-320A",
+      "x": 55.1,
+      "y": 96.4,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "AUDIO_OUT_R"
+        },
+        {
+          "pad": "4",
+          "net": "AUDIO_OUT_L"
+        },
+        {
+          "pad": "5",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "CN3",
+      "value": "={Manufacturer Part}",
+      "footprint": "AUDIO-TH_XKB_PJ-320A",
+      "x": 44.8,
+      "y": 96.4,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "HEADPHONE_R"
+        },
+        {
+          "pad": "4",
+          "net": "HEADPHONE_L"
+        },
+        {
+          "pad": "5",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "CN4",
+      "value": "={Manufacturer Part}",
+      "footprint": "AUDIO-TH_XKB_PJ-320A",
+      "x": 104.8,
+      "y": 96.4,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MIDI_IN_RING"
+        },
+        {
+          "pad": "4",
+          "net": "MIDI_IN_CATHODE"
+        },
+        {
+          "pad": "5",
+          "net": "MIDI_IN_SLEEVE_ISO"
+        }
+      ]
+    },
+    {
+      "designator": "CN5",
+      "value": "={Manufacturer Part}",
+      "footprint": "AUDIO-TH_XKB_PJ-320A",
+      "x": 115.1,
+      "y": 96.4,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "MIDI_OUT_RING"
+        },
+        {
+          "pad": "4",
+          "net": "MIDI_OUT_TIP"
+        },
+        {
+          "pad": "5",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "C73",
+      "value": "470uF",
+      "footprint": "CAP-TH_BD8.0-P3.50-D0.6-FD-5",
+      "x": 5.5,
+      "y": 30.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        },
+        {
+          "pad": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "3V3_P",
+      "footprint": "Test-Point-0.5mm",
+      "x": 110.5,
+      "y": 47.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "3V3_PANEL"
+        }
+      ]
+    },
+    {
+      "designator": "3V3_S",
+      "footprint": "Test-Point-0.5mm",
+      "x": 71,
+      "y": 53,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "3V3_SEED"
+        }
+      ]
+    },
+    {
+      "designator": "5V_M",
+      "footprint": "Test-Point-0.5mm",
+      "x": 22.5,
+      "y": 86,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "EFUSE_EN",
+      "footprint": "Test-Point-0.5mm",
+      "x": 17.5,
+      "y": 88,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "EFUSE_EN"
+        }
+      ]
+    },
+    {
+      "designator": "GND",
+      "footprint": "Test-Point-0.5mm",
+      "x": 110.5,
+      "y": 46.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "GND1",
+      "footprint": "Test-Point-0.5mm",
+      "x": 104,
+      "y": 47.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "GND2",
+      "footprint": "Test-Point-0.5mm",
+      "x": 39.5,
+      "y": 83.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "GND3",
+      "footprint": "Test-Point-0.5mm",
+      "x": 32.5,
+      "y": 95.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "GND4",
+      "footprint": "Test-Point-0.5mm",
+      "x": 99,
+      "y": 97,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "GND5",
+      "footprint": "Test-Point-0.5mm",
+      "x": 115,
+      "y": 90.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "GND6",
+      "footprint": "Test-Point-0.5mm",
+      "x": 76,
+      "y": 53,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "GND7",
+      "footprint": "Test-Point-0.5mm",
+      "x": 10.5,
+      "y": 98,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "LED_END",
+      "footprint": "Test-Point-0.5mm",
+      "x": 99.1,
+      "y": 96,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "5V_MAIN"
+        }
+      ]
+    },
+    {
+      "designator": "NRST",
+      "footprint": "Test-Point-0.5mm",
+      "x": 117,
+      "y": 46.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "NRST"
+        }
+      ]
+    },
+    {
+      "designator": "RX",
+      "footprint": "Test-Point-0.5mm",
+      "x": 121.5,
+      "y": 52.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "PANEL_MAIN_TX"
+        }
+      ]
+    },
+    {
+      "designator": "SWCLK",
+      "footprint": "Test-Point-0.5mm",
+      "x": 108,
+      "y": 63.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "SWCLK_BOOT0"
+        }
+      ]
+    },
+    {
+      "designator": "SWDIO",
+      "footprint": "Test-Point-0.5mm",
+      "x": 109,
+      "y": 63.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "SWDIO"
+        }
+      ]
+    },
+    {
+      "designator": "TX",
+      "footprint": "Test-Point-0.5mm",
+      "x": 121.5,
+      "y": 51.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "PANEL_MAIN_RX"
+        }
+      ]
+    },
+    {
+      "designator": "VBUS",
+      "footprint": "Test-Point-0.5mm",
+      "x": 32.5,
+      "y": 94.5,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "1",
+          "net": "VBUS_PORT"
+        }
+      ]
+    },
+    {
+      "designator": "SW29",
+      "value": "={Manufacturer Part}",
+      "footprint": "SW-TH_SK12D07VG5-1",
+      "x": 10.5,
+      "y": 101.1,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "2",
+          "net": "PWR_IN"
+        },
+        {
+          "pad": "3",
+          "net": "VBUS_PORT"
+        }
+      ]
+    },
+    {
+      "designator": "U5",
+      "value": "Daisy_Seed",
+      "footprint": "Daisy_Seed",
+      "x": 76.2,
+      "y": 70.4,
+      "layer": "TOP",
+      "pads": [
+        {
+          "pad": "8",
+          "net": "HEADPHONE_SEED_EN"
+        },
+        {
+          "pad": "14",
+          "net": "PANEL_MAIN_RX"
+        },
+        {
+          "pad": "15",
+          "net": "PANEL_MAIN_TX"
+        },
+        {
+          "pad": "16",
+          "net": "AUDIO_IN"
+        },
+        {
+          "pad": "17",
+          "net": "GND"
+        },
+        {
+          "pad": "18",
+          "net": "AUDIO_OUT_L"
+        },
+        {
+          "pad": "19",
+          "net": "AUDIO_OUT_R"
+        },
+        {
+          "pad": "20",
+          "net": "GND"
+        },
+        {
+          "pad": "31",
+          "net": "MIDI_RX"
+        },
+        {
+          "pad": "32",
+          "net": "MIDI_TX_SEED"
+        },
+        {
+          "pad": "38",
+          "net": "3V3_SEED"
+        },
+        {
+          "pad": "40",
+          "net": "GND"
+        }
+      ]
+    }
+  ],
+  "vias": []
+}

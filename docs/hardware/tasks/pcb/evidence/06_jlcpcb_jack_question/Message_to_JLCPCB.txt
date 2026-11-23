@@ -1,0 +1,24 @@
+Subject: Pre-order PCBA check - XKB PJ-320A C2884926 footprint revision and contact mapping
+
+Hello JLCPCB team,
+
+I am preparing a Standard PCBA order and want five XKB PJ-320A audio jacks, exact part C2884926, supplied and soldered by JLCPCB at CN1-CN5. This is a compatibility enquiry before ordering; please do not substitute another PJ-320A variant.
+
+I found two XKB manufacturer drawings with different dimensions and terminal numbering. My saved PCB footprint uses terminals 2, 3, 4 and 5 and appears to follow the older A0 pattern. The newer A1 drawing is dated 2025-03-03.
+
+Please confirm:
+1. Which manufacturer drawing revision applies to the actual C2884926 parts you would supply? Please provide the applicable drawing.
+2. Will those parts fit the attached PCB footprint, including the plated slots and two non-plated locating holes? Please compare the actual supplied part dimensions and tolerances, not just the PJ-320A name.
+3. With a standard 3.5 mm TRS plug inserted, which numbered PCB pads connect to tip, ring and sleeve? Our intended mapping is pad 4=tip, pad 2=ring, pad 5=sleeve. Pad 3 is unused. Please confirm whether pad 3 is a switch contact or another plug contact, and whether it has any internal connection to the used terminals with and without the plug inserted. Please annotate the attached PCB footprint if the numbering differs.
+4. Can you supply and solder all five C2884926 jacks in a Standard PCBA order, and are there any wave-soldering/layout restrictions I should address before submitting the final files?
+
+Attachments:
+01_PCB_footprint_for_confirmation.pdf - top/component-side view reconstructed from saved Board1/PCB1 pad readback and fabrication drill export, with intended contact roles explicitly unconfirmed.
+02_XKB_PJ320A_A0_manufacturer_drawing.pdf - older XKB A0 drawing, hosted by Oneyac.
+03_XKB_PJ320A_A1_2025-03-03_manufacturer_drawing.pdf - newer XKB A1 drawing from the project references.
+
+04_Footprint_coordinates_mm.csv - local top-view coordinates, with pad 5 as datum and positive Y towards pad 2.
+
+The footprint sheet is for this enquiry only, not a manufacturing instruction or final board release. Please do not start production until I submit and approve the final manufacturing package.
+
+Thank you.

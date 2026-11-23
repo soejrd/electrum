@@ -1,0 +1,76 @@
+{
+  "project": "test 88",
+  "projectUuid": "59559876925e095ee418b4f2facf6ea3d0534a90a9145082224d21cdd5afac48",
+  "pageUuid": "f2b125fca56dfec9",
+  "correct_matrix_positions": 44,
+  "components": 287,
+  "native_schematic_DRC": "not run; known disconnection issue",
+  "association": "Imported Schematic1_2 is standalone; Board1 PCB1 belongs to another schematic.",
+  "anonymous_net_renames_only": [
+    {
+      "pin": [
+        "R64",
+        "2"
+      ],
+      "expected": "$1N1810",
+      "actual": "$1N1806"
+    },
+    {
+      "pin": [
+        "R63",
+        "2"
+      ],
+      "expected": "$1N1807",
+      "actual": "$1N1803"
+    },
+    {
+      "pin": [
+        "D59",
+        "1"
+      ],
+      "expected": "$1N1813",
+      "actual": "$1N1809"
+    },
+    {
+      "pin": [
+        "R65",
+        "2"
+      ],
+      "expected": "$1N1813",
+      "actual": "$1N1809"
+    },
+    {
+      "pin": [
+        "D45",
+        "1"
+      ],
+      "expected": "$1N1804",
+      "actual": "$1N1800"
+    },
+    {
+      "pin": [
+        "D53",
+        "1"
+      ],
+      "expected": "$1N1807",
+      "actual": "$1N1803"
+    },
+    {
+      "pin": [
+        "D58",
+        "1"
+      ],
+      "expected": "$1N1810",
+      "actual": "$1N1806"
+    },
+    {
+      "pin": [
+        "R62",
+        "2"
+      ],
+      "expected": "$1N1804",
+      "actual": "$1N1800"
+    }
+  ],
+  "electrical_connectivity_mismatches": 0
+}

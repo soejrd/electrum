@@ -1,5 +1,7 @@
 # 05 - MD-01 PCB1_1 (Board2) phase-5.0 baseline - 5 November 2026
 
+> Superseded 9 November 2026: the owner's target is **Board1 / Schematic1 / PCB1**, not Board2/PCB1_1. Board1 has since gained the 19 test points, the rear slide switch SW29 (harness connector J3 retired) and SW37/D41, so the "Board1 still carries J3 and lacks the test points" line below is out of date. This file remains the 5 November PCB1_1 baseline record.
+
 Host/editor: EasyEDA Pro desktop v41.2.1-jlc-sa-win-x64.6, editVersion 3.2.209.
 Copilot extension 1.3.2, MCP runtime easyeda-copilot-mcp 1.3.2 (CLI daemon id `sfrp`).
 Instance 2711314c-9504-47e7-86f2-af7922c2f919, project MD-01.

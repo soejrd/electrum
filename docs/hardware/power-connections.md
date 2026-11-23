@@ -6,8 +6,8 @@
 
 | Net | Meaning |
 | --- | --- |
-| VBUS_PORT | USB-C VBUS before rear switch; TVS and USB data ESD rail reference |
-| PWR_IN | VBUS after rear switch; panel regulator and eFuse input |
+| VBUS_PORT | USB-C VBUS; TVS and USB data ESD rail reference; directly connected to PWR_IN |
+| PWR_IN | Same electrical node as VBUS_PORT; panel regulator and eFuse input |
 | 5V_MAIN | eFuse output; Seed micro-USB power, LEDs/buffer, headphone amp |
 | 3V3_PANEL | TLV704 output; G0, OLED, CC, pot and MIDI OUT source |
 | 3V3_SEED | Seed physical pin 38 output; UART/MIDI receiver pull-ups only |
@@ -15,17 +15,13 @@
 
 Do not join 3V3_PANEL and 3V3_SEED. Seed VIN pin 39 is NC. No second normal power feed.
 
-## Rear switch — SW29
+## Direct input connection
 
-The rear switch is now the PCB-mounted slide switch **SW29** (SK12D07VG5, footprint `SW-TH_SK12D07VG5-1`), not the J3 three-pin harness. It is the same owner-supplied switch, moved onto the carrier at the rear-left edge. J3 still exists only in the earlier Board1 copy and is not part of the live board. Do not assume the switch's physical terminal order; check continuity.
+Owner decision, 19 November 2026: omit **SW29** and directly connect **VBUS_PORT to PWR_IN**. The owner reports the schematic and PCB edits complete; final-file consistency was subsequently owner-confirmed complete the same day. No fresh agent CAD readback, ERC, DRC or export reconciliation was performed for this documentation update. The earlier J3 harness remains retired. SW29 is absent from the selected BOM and assembly requirements.
 
-| SW29 pad | Connection |
-| --- | --- |
-| 3 | VBUS_PORT: USB-C VBUS before the switch |
-| 2 | PWR_IN: switched input to the LDO and eFuse |
-| 1, 4, 5 | Unused, no net |
+This is one continuous copper power path, sized for the documented 3 A envelope; no switch, jumper component or extra control wire is required. The two names describe the same electrical node; reconcile the resulting CAD net name in refreshed exports. Retain all connector protection and feed U2 IN and U4 IN from this node. **5V_MAIN remains exclusively after the eFuse**, including Seed micro-USB VBUS. The `VBUS` and `PWR_IN` probes now measure the same supply; see [PCB probe points](controller.md#pcb-probe-points).
 
-The switch stays in series with VBUS and downstream of the input protection: pole to PWR_IN, one throw to VBUS_PORT, other contacts open. Only the two active contacts may carry the switched path. Use the switch contact rating for the 3 A envelope and include the contact resistance in the drop budget. The adjacent `VBUS` probe pad sits on VBUS_PORT; see [PCB probe points](controller.md#pcb-probe-points).
+The existing PB12 → 1 kΩ → eFuse EN/UVLO connection and 100 kΩ EN pull-down provide main-power control. The existing encoder inputs and panel UART provide wake input and shutdown coordination. No additional schematic parts are specified for [software standby](power.md#software-standby-and-wake); 3V3_PANEL stays powered while USB is attached.
 
 ## TUSB320LAIRWBR — X2QFN-12
 
@@ -86,6 +82,8 @@ VBUS scaling is 100/430: 5.5 V becomes 1.279 V; firmware conversion is ADC volta
 
 3V3_SEED sensing confirms the module rail rose; it is not a boot-ready handshake. A separate programming supply is a service-only condition: disconnect normal pigtail/service feeds as appropriate before probing, and avoid injection into an unpowered panel.
 
+Four additional internal PCB indicators are specified in [LED circuits](leds.md#internal-pcb-status-indicators--14-november-2026): passive 3V3_PANEL and 5V_MAIN indicators plus PB14/PB15 firmware status outputs. Each is a separate resistor/LED branch to GND; no rail interconnection. Pending CAD entry.
+
 ## Sequencing connections
 
 | Signal | Before main power / reset |
@@ -97,6 +95,6 @@ VBUS scaling is 100/430: 5.5 V becomes 1.279 V; firmware conversion is ADC volta
 | PAM8908 G0/G1 gain straps | G0 to **5V_MAIN**, G1 to GND; no panel-rail injection while amp is off |
 | Seed D7 headphone EN | 100 kΩ pull-down at amp; enable after codec settles |
 
-On main disable, first stop LED timer/data and release panel TX. No shutdown delay is promised for mechanical switch-off. Keep UART/control traces short; confirm rail decay and powered/unpowered pin behavior during bring-up.
+On commanded main disable, follow the [shutdown sequence](power.md#software-standby-and-wake): first mute audio/disable headphones, stop LED timer/data and release panel TX, then drive PB12 low. Keep PA8 low and G0 RX free of pull-ups throughout standby. No shutdown delay is available on USB removal. Keep UART/control traces short; confirm rail decay and powered/unpowered pin behavior during bring-up.
 
 Sources checked: [TUSB320LAI pin table/dead-battery behavior](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf), [TPS25947 RPW pin table](https://www.ti.com/lit/ds/symlink/tps25947.pdf), [TLV704 DBV pin table](https://www.ti.com/lit/ds/symlink/tlv704.pdf).

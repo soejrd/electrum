@@ -66,3 +66,33 @@ SMD LEDs beneath custom guides are a sensible direction, but **prototype the opt
 - Test red, green, blue, white, and dim mixed colors from several viewing angles under room light and in the dark.
 
 See [EasyEDA workflow](../easyeda.md) and the [system power plan](power.md).
+
+## PCB1 release discrepancy — 12 November 2026
+
+The specified common ground is not implemented in the captured Board1 design: LED1–LED26 pin 2 share `$1N159`, containing only those LED pins, while their bypass capacitors use `GND`. Task 6 confirmed this in schematic and live PCB reads. This is a release blocker; no correction was authorized/applied. The 0.254 mm LED-return network also needs a current-path review. See [task-6 findings](tasks/pcb/06-check-release.md#further-checks-and-release-blockers--12-november-2026). The official selected-part listing now states Standard Only PCBA; final service/stock checks remain required.
+
+Follow-up 12 November: owner corrected the LED ground/return. Fresh schematic/PCB comparison confirms all 26 LED ground pins on GND, 743 netted pads across 165 nets with no mismatches; native PCB DRC clean. The isolated-ground finding above is resolved on the current revision.
+
+
+## Internal PCB status indicators — 14 November 2026
+
+Owner-approved circuit additions: four discrete service LEDs on the carrier, separate from the 26 panel RGB positions and existing POWER_RED indicator. These are documented connections, not yet entered or checked in CAD; firmware and bench behavior remain unvalidated. Keep the fixed panel unchanged. CAD reference designators and exact LED catalogue parts are assigned during schematic entry; do not treat the identifiers below as existing CAD designators.
+
+| Circuit identifier / PCB label | LED selection | Source / MCU package pad | Series resistor | Exact connection |
+| --- | --- | --- | --- | --- |
+| STATUS_PANEL_PWR / `3V3 PANEL` | Low-current yellow-green, nominal Vf 2.1 V | 3V3_PANEL; no GPIO | 1.5 kΩ | 3V3_PANEL → resistor → LED anode A; cathode K → GND |
+| STATUS_MAIN_PWR / `5V MAIN` | Low-current yellow-green, nominal Vf 2.1 V | 5V_MAIN; no GPIO | 3.3 kΩ | 5V_MAIN → resistor → LED anode A; cathode K → GND |
+| PANEL_RUN / `PANEL RUN` | Low-current amber, nominal Vf 2.0 V | U3 STM32G0B1RCT6 PB14, LQFP64 pad 34 | 1.5 kΩ | PB14 → resistor → LED anode A; cathode K → GND |
+| SEED_LINK / `SEED LINK` | Low-current amber, nominal Vf 2.0 V | U3 STM32G0B1RCT6 PB15, LQFP64 pad 35 | 1.5 kΩ | PB15 → resistor → LED anode A; cathode K → GND |
+
+Use one resistor per LED, 0603 imperial, 1%, ≥0.1 W. Select discrete 0603 LEDs specified for visibility at approximately 1 mA; yellow-green here means a low-forward-voltage part, not a roughly 3 V true-green LED. Confirm the selected LED's A/K footprint mapping from its datasheet; numeric LED pad polarity is part-specific. No transistor, external driver or connection to Seed GPIO is needed. Never connect 5V_MAIN to either status GPIO.
+
+Nominal currents from I = (Vsource − Vf) / R: 0.80 mA for 3V3 PANEL, 0.88 mA for 5V MAIN, and approximately 0.87 mA per amber LED at 3.3 V GPIO high (actual GPIO drop and LED Vf change the result). Worst resistor dissipation even with an LED short is below 10 mW at 3.6 V / 1.5 kΩ or 5.5 V / 3.3 kΩ. Brightness is a bring-up check, not a measured result.
+
+Configure PB14/PB15 as low-speed push-pull GPIO outputs, no pull-up/down, active high. Preload both output latches low before enabling output mode; keep both off through initial power admission. Reset leaves no driven LED current; no external pull-down is required for this indicator-only load. Keep alternate peripheral outputs disabled on these pins.
+
+- PANEL RUN: toggle every 500 ms after panel initialization (1 Hz full cycle), from the main service loop after it has serviced its normal work. Do not generate a free-running timer/interrupt blink that continues while that loop is stuck. A frozen LED is not a heartbeat.
+- SEED LINK: illuminate after a valid, version-compatible Seed heartbeat arrives over the existing UART. Specify a 250 ms heartbeat interval; turn off on 1 s without a valid heartbeat, main-power disable, link reset or protocol mismatch. This requires the heartbeat protocol/firmware to be implemented. It proves recent Seed communication, not audio correctness or absence of underruns.
+- The rail indicators work without firmware. They show voltage presence, not a calibrated power-good threshold. 3V3 PANEL can be on while main power is refused; 5V MAIN must be off in that state. They do not connect the two 3.3 V domains.
+
+Allocation checks: PB14/PB15 were unallocated in the pin plan and have empty signal names on U3 pads 34/35 in the saved [12 November schematic readback](tasks/pcb/evidence/06_Schematic1_after_owner_fixes.json). Package pads and GPIO capability checked against ST [DS13560 Rev 6](https://www.st.com/resource/en/datasheet/stm32g0b1rc.pdf), LQFP64 pinout and GPIO/Port B tables. This is an offline allocation check, not a fresh live-CAD/ERC check. Reconfirm the pins are still unused when entering the additions, then update CAD BOM/netlist and assembly exports. Check polarity, rail-only operation, heartbeat stall/timeout behavior and brightness on the assembled board.
