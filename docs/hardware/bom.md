@@ -45,7 +45,7 @@ Manual placement: [which part goes next to which IC/pin](pcb-placement.md). This
 | 1 | SN74AHCT1G125DBVR | SOT-23-5; C7484 |
 | 1 | H11L1S(TA), Everlight | SMD-6; C78589 |
 | 1 | AO3400A | SOT-23; C20917 |
-| 26 | WS2812B-2020-V6 | Exact Worldsemi 2×2 mm footprint; C52917434 |
+| 26 | OPSCO SK6805-EC20 | LED1–LED26; exact selected 2×2 mm package/pin map; C2890036; [wiring](leds.md) |
 | 1 | SSD1309 OLED module | 2.42 inch, 128×64, four-pin I²C, 3.3 V supply |
 
 ## Power support

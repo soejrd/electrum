@@ -17,7 +17,7 @@ Buffer is TI C7484, connections and reset-low data state correct; 26-LED chain p
 
 ## Result
 
-Status: PASS — 2 Nov 2026
-Saved revision/evidence: `save_doc` ok, `P1` `cf41a4c7d7486dde`; 259 components read back (258−1+2)
-Changed/checked: U1 replaced with TI C7484 by remove-then-add (pins verified: OE#/GND→GND, A→MCU_LED, Y→$1N241, VCC→5V_MAIN); R1.1 was re-linked to U1.Y after the removal dropped it; added C73 470 µF/10 V on 5V_MAIN. 26-LED chain, per-LED 100 nF, R2 pull-down and the unconnected final DOUT verified.
-Open: R1 remains 0805 against BOM 0603 — footprint selection belongs to task 5.
+Status: PASS — scoped replacement-LED schematic check, 26 November 2026.
+Schematic1_3/P1 `7a7b93f5d8f0067b`; checkpoint `n0c1224ty6pgiayc`, native netlist `mutation:9e9e8af9`. No CAD edits.
+All 26 are SK6805-EC20/C2890036: 1=GND, 2=DIN, 3=5V_MAIN, 4=DOUT, matching the [current manufacturer sheet](https://datasheet.lcsc.com/datasheet/pdf/07c49d22a06f35d4be5cf08c9e5213a0.pdf?productCode=C2890036). Verified 25 consecutive links without extra branches, buffer→330 Ω→LED1, LED26 DOUT open, C1–C26 bypass, buffer/pull-down and bulk.
+Circuit/BOM documentation now specifies SK6805-EC20/C2890036; no PCB, new DRC or hardware validation claimed.

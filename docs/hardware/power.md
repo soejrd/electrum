@@ -34,13 +34,13 @@ These are **design allocations at the 5 V input**, not measured or guaranteed ma
 | Load | Allocation |
 | --- | ---: |
 | Seed, including onboard codec, memory and regulation | 500 mA |
-| 26 WS2812B-2020-V6 LEDs and buffer | 1,120 mA |
+| 26 SK6805-EC20 LEDs and buffer | 1,120 mA |
 | PAM8908 headphone amplifier | 150 mA |
 | Panel regulator input: G0 30 mA, OLED 50 mA, CC/interfaces 20 mA | 100 mA |
 | Operating margin | 150 mA |
 | **Total** | **2,100 mA / 10.5 W** |
 
-LED estimate: `26 × 3 × 12 mA ≈ 936 mA`, plus allowance. Headphone allocation includes output-drive and charge-pump losses; typical idle current is 4 mA. Confirm actual Seed and panel loads during bring-up.
+LED selection updated 26 November 2026 to SK6805-EC20 / C2890036. The [selected datasheet and calculation](leds.md#power-and-brightness) give a typical full-white estimate of `26 × (3 × 5 + 0.5) mA ≈ 403 mA`, before buffer current. Retain the 1,120 mA LED/buffer allocation and 2,100 mA overall budget; no reduction in power-path capacity is specified. Headphone allocation includes output-drive and charge-pump losses; typical idle current is 4 mA. Confirm actual Seed and panel loads during bring-up.
 
 The four [internal PCB service LEDs](leds.md#internal-pcb-status-indicators--14-november-2026), added to the circuit specification on 14 November, add approximately 2.6 mA to the panel rail with both firmware LEDs continuously on and 0.9 mA to 5V_MAIN. Retain the 100 mA panel and 2,100 mA overall allocations; these small loads must fit within them. During initial source admission only the passive panel indicator needs to be on (approximately 0.8 mA); include it when verifying the <50 mA startup target. These currents are estimates pending fitted-part measurements.
 

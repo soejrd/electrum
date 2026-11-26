@@ -17,8 +17,8 @@ Power/USB electrical paths and all local support parts are connected and checked
 
 ## Result
 
-Status: PASS (schematic block; final-file consistency owner-confirmed 19 November 2026). Original block PASS: 31 October, checkpoints `t6an2c6qbbf0ep53` → `15iu5qtb64wtezwd`; [netlist](evidence/01_MD-01_power_usb_netlist_protel2.txt), 33/33 assertions and [native check](evidence/01_MD-01_schematic_check.txt) describe that dated revision.
+Status: PASS (scoped 5 V connectivity check, 26 November 2026; not full schematic approval). Open Schematic1_3/P1 `7a7b93f5d8f0067b`; checkpoint `ba6w7sxm8coxpk62`, native netlist operation `mutation:27c2c1a8`. No schematic edits.
 
-Owner reports SW29 removed and VBUS_PORT directly connected to PWR_IN in schematic/PCB; J3 remains retired. Documentation specifies standby/wake through the existing PB12-controlled eFuse, with no extra schematic parts. Owner confirms final-file consistency complete. This documentation update performed no editor commands, independent CAD checks or exports.
+MCP connectivity and fresh native Protel2 export agree: 5V_MAIN has 66 pins, including U2.6, J2.1, all 26 LED VDDs, U1.5, U7.6/14, U8.6, bypass/bulk capacitors and R64.1. VBUS_PORT has 12 pins, including both J1 VBUS groups, protection, U2.5, U4.2 and input support. PWR_IN is merged into VBUS_PORT; no eFuse bypass found. Historical comparison accounts for changed LED pin numbering, added indicator/probes and retired J3. No missing 5 V connection found.
 
-PJ-3200 jack replacement and affected release checks/exports remain before ordering; see the [release result](../pcb/06-check-release.md#result). Later validation: shutdown/wake firmware and bench measurements of standby current, back-power, rail decay, audio transients and wake behavior. Circuit requirements remain in [power](../../power.md) and [connections](../../power-connections.md).
+Additional native DRC disconnected (`mutation:ccae49df`); completion/checkpoint unconfirmed, wait returned the same error, no replay. Firmware/bench validation and [release checks](../pcb/06-check-release.md#result) remain. [Original netlist/checks](evidence/01_MD-01_power_usb_netlist_protel2.txt) describe the historical revision.
