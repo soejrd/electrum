@@ -37,6 +37,10 @@ public:
     void controls(const FxValues& filter,const FxValues& reson){filter_=filter;reson_=reson;}
     void trigger(int note);
     float process(float);
+    // Split only for routing SRR between the resonator and filter. Call once
+    // each, in this order, per sample; process() remains the neutral wrapper.
+    float process_resonator(float);
+    float process_filter(float);
     float envelope()const{return envelope_;}
     float high_cutoff()const{return hp_hz_;}
     float low_cutoff()const{return lp_hz_;}

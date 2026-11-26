@@ -12,21 +12,25 @@ int main(){
         for(int s=0;s<16;++s){auto& step=track.steps[s];step.trig=s%2;step.source_locks[s%8]=(t+s)%128;step.trigger_locks={{s,127-s,1+s,s*6}};}
     }
     p.tempo=173;p.name.fill(0);std::strcpy(p.name.data(),"A \"quoted\" \\ name");
+    p.master[0][1]=42;p.master_locks[3][1][0]=23;
+    p.tracks[2].extra[0][1]=70;p.tracks[2].extra[1][3]=38;p.tracks[2].extra[3][0]=83;p.tracks[2].steps[5].extra_locks[2][7]=25;
     std::string json=md::encode_pattern(p),error;md::Pattern decoded;
     assert(md::decode_pattern(json,decoded,error));assert(md::encode_pattern(decoded)==json);
     for(int machine=0;machine<md::machine_count;++machine){p.tracks[0].machine=machine;assert(md::decode_pattern(md::encode_pattern(p),decoded,error));assert(decoded.tracks[0].machine==machine);}
     auto reject=[&](const std::string& bad){auto before=md::encode_pattern(decoded);assert(!md::decode_pattern(bad,decoded,error));assert(!error.empty());assert(md::encode_pattern(decoded)==before);};
-    reject(json+"junk");reject(json.substr(0,json.size()/2));reject(std::string(128*1024+1,' '));
-    for(auto pair:{std::pair<const char*,const char*>{"\"schema_version\":7","\"schema_version\":8"},{"\"schema_version\":7","\"schema_version\":true"},{"\"bpm\":173","\"bpm\":301"},{"\"bpm\":173","\"bpm\":173.0"},{"\"bpm\":173","\"bpm\":0173"},{"\"bpm\":173","\"bpm\":173,\"bpm\":120"},{"\"trig\":false","\"trig\":0"},{"\"source_locks\":[0,","\"source_locks\":[128,"},{"\"source_locks\":[0,","\"source_locks\":[-1,"},{"md:EFM_BD","md:UNKNOWN"}}){auto bad=json;auto pos=bad.find(pair.first);assert(pos!=std::string::npos);bad.replace(pos,std::strlen(pair.first),pair.second);reject(bad);}
-    reject("{\"schema_version\":7}");
+    reject(json+"junk");reject(json.substr(0,json.size()/2));reject(std::string(256*1024+1,' '));
+    for(auto pair:{std::pair<const char*,const char*>{"\"schema_version\":9","\"schema_version\":10"},{"\"schema_version\":9","\"schema_version\":true"},{"\"bpm\":173","\"bpm\":301"},{"\"bpm\":173","\"bpm\":173.0"},{"\"bpm\":173","\"bpm\":0173"},{"\"bpm\":173","\"bpm\":173,\"bpm\":120"},{"\"trig\":false","\"trig\":0"},{"\"source_locks\":[0,","\"source_locks\":[128,"},{"\"source_locks\":[0,","\"source_locks\":[-1,"},{"md:EFM_BD","md:UNKNOWN"}}){auto bad=json;auto pos=bad.find(pair.first);assert(pos!=std::string::npos);bad.replace(pos,std::strlen(pair.first),pair.second);reject(bad);}
+    reject("{\"schema_version\":9}");
     md::Pattern saved,edited=p;edited.tempo=142;
     auto kit=md::merge_pattern(saved,edited,md::PatternPart::Kit);assert(kit.tempo==saved.tempo);assert(kit.tracks[2].source==edited.tracks[2].source);assert(kit.tracks[2].trigger==saved.tracks[2].trigger);
     auto sequence=md::merge_pattern(saved,edited,md::PatternPart::Sequence);assert(sequence.tempo==142);assert(sequence.tracks[2].source==saved.tracks[2].source);assert(sequence.tracks[2].trigger==edited.tracks[2].trigger);
+    assert(kit.master==edited.master&&kit.master_locks==saved.master_locks);assert(kit.tracks[2].extra==edited.tracks[2].extra);
+    assert(sequence.master==saved.master&&sequence.master_locks==edited.master_locks);assert(sequence.tracks[2].extra==saved.tracks[2].extra);
     md::PatternHistory history;assert(!history.restore());history.saved(saved);assert(history.restore()->tempo==120);history.temporary(edited);assert(history.restore()->tempo==142);history.saved(kit);assert(history.restore()->tempo==142);assert(history.permanent()->tempo==120);
     md::Instrument instrument;md::Pattern capture;
     assert(instrument.input({md::CommandKind::SourceBase,0,0,0,1}));
     assert(instrument.begin_pattern());assert(!instrument.begin_pattern());assert(!instrument.finish_pattern(capture));
-    instrument.render(nullptr,0);assert(instrument.finish_pattern(capture));assert(capture.tracks[0].source[0]==65);
+    instrument.render(nullptr,0);assert(instrument.finish_pattern(capture));assert(capture.tracks[0].source[0]==md::machine_defaults[0][0]+1);
     assert(instrument.input({md::CommandKind::Mute,0}));assert(instrument.input({md::CommandKind::Play}));
     assert(instrument.begin_pattern(&p));instrument.render(nullptr,0);assert(instrument.finish_pattern(capture));assert(md::encode_pattern(capture)==md::encode_pattern(p));
     md::InstrumentSnapshot state;instrument.snapshot(state);assert(state.playing);assert(state.tracks[0].muted); // transient/global state excluded

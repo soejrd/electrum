@@ -2,8 +2,8 @@
 #pragma once
 #include "instrument.h"
 namespace md {
-enum class View { Source=0, Trigger=1, Picker=2, Filter=3, Resonator=4, Amp=5 };
-enum class Button { Play, Stop, Record, Track, Shift, Source, Trigger, Step0, Yes=23, No, Up, Down, Left, Right, Setting, Filter, Amp };
+enum class View { Source=0, Trigger=1, Picker=2, Filter=3, Resonator=4, Amp=5, Fx=6, Lfo1=7, Lfo2=8, Mixer1=9, Mixer2=10, Master=11, Compressor=12, Delay=13, Reverb=14 };
+enum class Button { Play, Stop, Record, Track, Shift, Source, Trigger, Step0, Yes=23, No, Up, Down, Left, Right, Setting, Filter, Amp, Fx, Mod };
 enum class Window { None, Mute, Storage, Notice };
 struct StorageRequest { StorageAction action=StorageAction::None; int track=0; };
 struct ControlView { int recording, selected, view, edit_step, page, changed, folder, cursor, family, column, window, pending; };
@@ -11,7 +11,7 @@ struct ControlView { int recording, selected, view, edit_step, page, changed, fo
 // Session lifecycle/sequence deduplication belongs to transport; musical gestures live here.
 class Controller {
     struct Hold { bool down=false, edited=false, selection=false; int track=0; double time=0; unsigned order=0; };
-    std::array<std::array<Hold,32>,16> holds_{};
+    std::array<std::array<Hold,34>,16> holds_{};
     struct EncoderGesture { EncoderDivider divider; int control=-1,track=-1,page=-1; unsigned steps=0; };
     std::array<EncoderGesture,16> encoder_gestures_{};
     Instrument& instrument_;
@@ -31,6 +31,7 @@ class Controller {
         return true;
     }
     std::array<View,16> filter_origin_{};
+    std::array<View,16> fx_origin_{},mod_origin_{};
     View page_=View::Source;
     double changed_until_=0;
     unsigned order_=0;
@@ -74,7 +75,7 @@ public:
     void storage_notice(int session,int code){close_window();window_=Window::Notice;window_owner_=session;notice_=code;}
     void release(int session){ if(session>=0 && session<16){holds_[session]={};pending_[session]=0;encoder_gestures_[session]={};if(window_owner_==session)close_window();} }
     bool button(int session,Button button,bool down,double now) {
-        int id=int(button);if(session<0||session>=16||id<0||id>=32)return false;
+        int id=int(button);if(session<0||session>=16||id<0||id>=34)return false;
         auto& holds=holds_[session];auto& h=holds[id];
         if(down) {
             if(h.down)return true;
@@ -89,6 +90,7 @@ public:
                 return instrument_.input({CommandKind::Mute,track});
             }
             if(has_window(session)){
+                h.edited=true;
                 if(window_==Window::Storage){
                     if(button==Button::No){if(storage_confirm_)storage_confirm_=false;else close_window();}
                     if(!storage_confirm_){if(button==Button::Up)storage_cursor_=std::max(0,storage_cursor_-1);if(button==Button::Down)storage_cursor_=std::min(5,storage_cursor_+1);}
@@ -121,10 +123,31 @@ public:
                     if(holds[int(Button::Track)].down)for(int t=0;t<16;++t)if(holds[7+t].down)return request_storage(StorageAction::ReloadPreset);
                     if(holds[int(Button::Source)].down)return request_storage(StorageAction::ReloadSource);
                     if(holds[int(Button::Trigger)].down)return request_storage(StorageAction::ReloadTrigger);
+                    if(holds[int(Button::Fx)].down){page_=fx_origin_[session];return request_storage(page_==View::Delay?StorageAction::ReloadDelay:page_==View::Reverb?StorageAction::ReloadReverb:StorageAction::ReloadFx);}
+                    if(holds[int(Button::Mod)].down){page_=mod_origin_[session];if(page_==View::Lfo2)return request_storage(StorageAction::ReloadLfo2);if(page_==View::Mixer1||page_==View::Mixer2)return request_storage(StorageAction::ReloadMixer);if(page_==View::Master)return request_storage(StorageAction::ReloadMaster);if(page_==View::Compressor)return request_storage(StorageAction::ReloadCompressor);return request_storage(StorageAction::ReloadLfo1);}
                     if(holds[int(Button::Amp)].down)return request_storage(StorageAction::ReloadAmp);
                     if(holds[int(Button::Filter)].down){page_=filter_origin_[session];if(page_==View::Amp)return request_storage(StorageAction::ReloadAmp);return request_storage(page_==View::Resonator?StorageAction::ReloadResonator:StorageAction::ReloadFilter);}
                 }
             }
+            if(button==Button::No&&(page_==View::Delay||page_==View::Reverb)){page_=View::Fx;changed_=255;encoder_gestures_={};return true;}
+            if((page_==View::Delay||page_==View::Reverb)&&(button==Button::Up||button==Button::Down)){page_=button==Button::Up?View::Delay:View::Reverb;changed_=255;encoder_gestures_={};return true;}
+            if(button==Button::Fx){
+                fx_origin_[session]=(page_==View::Delay||page_==View::Reverb)?page_:View::Fx;
+                if(holds[int(Button::Shift)].down){
+                    page_=page_==View::Delay?View::Reverb:View::Delay;
+                    changed_=255;encoder_gestures_={};
+                }
+                else {page_=View::Fx;changed_=255;encoder_gestures_={};}
+                return true;
+            }
+            if(button==Button::Mod){
+                bool shift=holds[int(Button::Shift)].down;
+                View next_mixer=page_>=View::Mixer1&&page_<View::Compressor?View(int(page_)+1):View::Mixer1;
+                mod_origin_[session]=shift?next_mixer:page_>=View::Lfo1&&page_<=View::Compressor?page_:View::Lfo1;
+                page_=shift?next_mixer:page_==View::Lfo1?View::Lfo2:View::Lfo1;
+                changed_=255;encoder_gestures_={};return true;
+            }
+            if((page_>=View::Mixer1&&page_<=View::Compressor)&&(button==Button::Up||button==Button::Down)){page_=View(std::clamp(int(page_)+(button==Button::Down?1:-1),int(View::Mixer1),int(View::Compressor)));changed_=255;encoder_gestures_={};return true;}
             if(button==Button::Amp){page_=View::Amp;changed_=255;encoder_gestures_={};}
             if(button==Button::Filter){filter_origin_[session]=page_;page_=holds[int(Button::Shift)].down?View::Amp:page_==View::Filter?View::Resonator:View::Filter;changed_=255;encoder_gestures_={};}
             if(button==Button::Source||button==Button::Trigger){page_=button==Button::Source?View::Source:View::Trigger;changed_=255;encoder_gestures_={};}
@@ -153,21 +176,27 @@ public:
         }
         if(page_==View::Picker){if(control==8)move(delta>0?1:-1);return true;}
         int value=delta>0?1:0;
+        bool mixer=page_==View::Mixer1||page_==View::Mixer2;
+        bool send=page_==View::Delay||page_==View::Reverb;
+        bool master=page_==View::Master||page_==View::Compressor||send;
+        if(control==8&&(mixer||master)){changed_=255;return instrument_.input({CommandKind::MasterBase,0,0,send?(page_==View::Delay?23:31):0,value});}
         if(control==8)return instrument_.input({CommandKind::Tempo,0,0,0,value});
         if(page_==View::Trigger && control>=4)return true;
-        bool fx=page_==View::Filter||page_==View::Resonator||page_==View::Amp;
-        int encoded=page_==View::Amp?amp_controls[control]+16:page_==View::Filter?filter_controls[control]:fx?resonator_controls[control]+8:control;
+        bool fx=page_==View::Filter||page_==View::Resonator||page_==View::Amp||page_==View::Fx||page_==View::Lfo1||page_==View::Lfo2||mixer;
+        int encoded=master?(page_==View::Delay?16:page_==View::Reverb?24:page_==View::Compressor?8:0)+control:mixer?48:page_==View::Fx?24+track_fx_controls[control]:page_==View::Lfo1?32+control:page_==View::Lfo2?40+control:page_==View::Amp?amp_controls[control]+16:page_==View::Filter?filter_controls[control]:fx?resonator_controls[control]+8:control;
+        if((page_==View::Fx&&control>=7)||(page_==View::Master&&control>=4))return true;
+        int edit_track=mixer?(page_==View::Mixer2?8:0)+control:selected_;
         auto& holds=holds_[session];if(page_==View::Amp&&control==4&&holds[int(Button::Shift)].down)value+=2;bool edited=false;
         unsigned steps=0;
         if(recording_&&!holds[int(Button::Track)].down)for(int s=0;s<step_count;++s)
             if(holds[7+s].down&&!holds[7+s].selection){steps|=1u<<s;holds[7+s].edited=true;}
         auto& gesture=encoder_gestures_[session];
-        if(gesture.control!=control||gesture.track!=selected_||gesture.page!=int(page_)||gesture.steps!=steps)
-            gesture={EncoderDivider{},control,selected_,int(page_),steps};
-        int divisor=fx?encoder_divisor(fx_min(encoded/8,encoded%8),fx_max(encoded/8,encoded%8)):1;
+        if(gesture.control!=control||gesture.track!=edit_track||gesture.page!=int(page_)||gesture.steps!=steps)
+            gesture={EncoderDivider{},control,edit_track,int(page_),steps};
+        int divisor=master?encoder_divisor(master_min(encoded/8,encoded%8),master_max(encoded/8,encoded%8)):fx?encoder_divisor(fx_min(encoded/8,encoded%8),fx_max(encoded/8,encoded%8)):1;
         if(!gesture.divider.step(delta>0?1:-1,divisor))return true;
-        if(recording_ && !holds[int(Button::Track)].down)for(int s=0;s<step_count;++s){auto& h=holds[7+s];if(h.down && !h.selection){h.edited=true;edited=true;if(!instrument_.input({fx?CommandKind::FxLock:page_==View::Trigger?CommandKind::TriggerLock:CommandKind::SourceLock,h.track,s,encoded,value}))return false;}}
-        if(!edited && !instrument_.input({fx?CommandKind::FxBase:page_==View::Trigger?CommandKind::TriggerBase:CommandKind::SourceBase,selected_,0,encoded,value}))return false;
+        if(recording_ && !holds[int(Button::Track)].down)for(int s=0;s<step_count;++s){auto& h=holds[7+s];if(h.down && !h.selection){h.edited=true;edited=true;if(!instrument_.input({master?CommandKind::MasterLock:fx?CommandKind::FxLock:page_==View::Trigger?CommandKind::TriggerLock:CommandKind::SourceLock,mixer?edit_track:h.track,s,encoded,value}))return false;}}
+        if(!edited && !instrument_.input({master?CommandKind::MasterBase:fx?CommandKind::FxBase:page_==View::Trigger?CommandKind::TriggerBase:CommandKind::SourceBase,edit_track,0,encoded,value}))return false;
         changed_=control;changed_until_=now+2;return true;
     }
     ControlView view(int session,double now) const {

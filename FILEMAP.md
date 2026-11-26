@@ -31,6 +31,7 @@
 | --- | --- |
 | `firmware/README.md` | Development entry point: current runtime, ownership, build and checks |
 | `firmware/requirements.md` | Intended behavior, signal path and open decisions |
+| `docs/firmware/signal/fx-mod-mixer.md` | FX, two LFO pages, mixer/master behavior and checks |
 | `docs/firmware/signal/amp.md` | AMP page layout, audition behavior and checks |
 | `TASKS.md` | Remaining work; hardware details stay in circuit/task documents |
 | `firmware/src/core/`, `firmware/tools/` | Portable runtime and desktop/offline hosts |

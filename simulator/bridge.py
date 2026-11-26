@@ -95,9 +95,11 @@ class Handler(SimpleHTTPRequestHandler):
             sid = body.get('session', '')
             uuid.UUID(sid)
             op = self.path.removeprefix('/api/')
-            if op not in ('snapshot', 'input', 'release'):
+            if op not in ('snapshot', 'input', 'release', 'test_states', 'test_save', 'test_load'):
                 return self.send_json(404, {'error': 'unknown operation'})
             event = body.get('event', {})
+            if op in ('test_save','test_load') and (type(event.get('slot')) is not int or not 0 <= event['slot'] < 8):
+                raise ValueError('Invalid test slot')
             if op == 'input':
                 if event.get('v') != 1 or type(event.get('seq')) is not int or not 0 < event['seq'] < 2**31:
                     raise ValueError('invalid event ordering')

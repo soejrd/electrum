@@ -48,6 +48,7 @@ public:
     Engine& operator=(const Engine&) = delete;
     bool enqueue_hit(std::uint64_t frame, const Hit& hit);
     bool enqueue_base(std::uint64_t frame, const Controls& base);
+    void modulation(const std::array<int,8>& offsets){modulation_=offsets;}
     bool render(float* mono, std::uint32_t frames);
     void reset(std::uint32_t seed = 1); // cancel events, release/reset voice, seek 0
     std::uint64_t position() const { return position_; }
@@ -69,6 +70,8 @@ private:
     Machine& machine_;
     std::array<Event, capacity> events_{};
     Controls base_{};
+    Controls sounding_{},applied_{};
+    std::array<int,8> modulation_{};
     std::size_t head_ = 0, count_ = 0;
     std::uint64_t position_ = 0, release_at_ = 0;
     std::uint32_t random_ = 1;

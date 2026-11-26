@@ -82,7 +82,8 @@ static void sidebar(uint8_t *fb,const uint8_t *s,int machine) {
         rect(fb,xs[i],30,widths[i],33,0);
         int v=s[36+i];
         if(v==255) { rect(fb,xs[i]+1,45,widths[i]-2,1,1); continue; }
-        if(v>127)v=127; int h=(v*31+63)/127;
+        if(v>127)v=127;
+        int h=(v*31+63)/127;
         for(int y=0;y<h;y++) for(int x=0;x<widths[i]-2;x++)
             if(i==0||((x+y)&1)) pixel(fb,xs[i]+1+x,62-y,1);
     }
@@ -101,82 +102,148 @@ static const char *const resonator_labels[]={"TUNE","MIX","EXCT","DEC","TYPE","T
 static const char *const resonator_types[]={"OFF","STRNG","PIPE","CHORD","MODAL"};
 static const struct parameter_format resonator_formats[]={
     {0,0},{0,0},{0,0},{0,0},{resonator_types,5},{0,0},{0,0},{0,0}};
-static const struct parameter_view filter_view={"FILTER",8,filter_labels,0},resonator_view={"RESONATOR",8,resonator_labels,resonator_formats};
+static const struct parameter_view filter_view={"FILTER 1/2",8,filter_labels,0},resonator_view={"RESONATOR 2/2",8,resonator_labels,resonator_formats};
 static const struct parameter_view trigger_view={"TRIG",4,trigger_labels,0};
-/* Exact picker grid: x=29/59/89, 28x9 items, 1px row gaps. */
-static void picker_item(uint8_t *fb,int column,int row,const char* label,int selected,int active){
+static const char *const fx_labels[]={"SRR","DRIVE","CURV","TYPE","SR.RT","DEL","REV"};
+static const char *const drive_types[]={"SOFT","HARD","FOLD"},*const srr_routes[]={"PRE","POST"},*const toggles[]={"OFF","ON"};
+static const struct parameter_format fx_formats[]={{0,0},{0,0},{0,0},{drive_types,3},{srr_routes,2},{0,0},{0,0}};
+static const struct parameter_view fx_view={"FX",7,fx_labels,fx_formats};
+static const char *const delay_labels[]={"TIME","PING","WIDTH","FDBK","HPF","LPF","REV","VOL"};
+static const char *const reverb_labels[]={"PRE","DEC","FREQ","GAIN","HPF","LPF","WIDTH","VOL"};
+static const struct parameter_format delay_formats[]={{0,0},{toggles,2},{0,0},{0,0},{0,0},{0,0},{0,0},{0,0}};
+static const struct parameter_view delay_view={"DELAY 1/2",8,delay_labels,delay_formats},reverb_view={"REVERB 2/2",8,reverb_labels,0};
+static const char *const lfo_labels[]={"SPD","MULT","FADE","DEST","WAVE","SPH","MODE","DEP"};
+static const char *const lfo_waves[]={"TRI","SINE","SQR","SAW","EXPO","RAMP","RAND"};
+static const char *const lfo_modes[]={"FREE","TRIG","HOLD","ONE","HALF"};
+static const char *const lfo_multipliers[]={"B1","B2","B4","B8","B16","B32","B64","B128","B256","B512","B1K","B2K","F1","F2","F4","F8","F16","F32","F64","F128","F256","F512","F1K","F2K"};
+static const char *const lfo_destinations[]={"OFF","SYN A","SYN B","SYN C","SYN D","SYN E","SYN F","SYN G","SYN H","BASE","WIDTH","RES","F.DLY","F.ATK","F.DEC","F.ENV","F.DRV","TYPE","TUNE","R.DEC","R.MIX","TONE","STRCT","POS","EXCT","A.ATK","A.DEC","A.TYP","CURVE","AMF","AMD","PAN","VOL","SRR","DRIVE","D.CRV","DEL","REV","LEVEL"};
+static const struct parameter_format lfo_formats[]={{0,0},{lfo_multipliers,24},{0,0},{lfo_destinations,39},{lfo_waves,7},{0,0},{lfo_modes,5},{0,0}};
+static const struct parameter_view lfo1_view={"LFO 1",8,lfo_labels,lfo_formats},lfo2_view={"LFO 2",8,lfo_labels,lfo_formats};
+static const char *const mixer1_labels[]={"TRK1","TRK2","TRK3","TRK4","TRK5","TRK6","TRK7","TRK8"};
+static const char *const mixer2_labels[]={"TRK9","TRK10","TRK11","TRK12","TRK13","TRK14","TRK15","TRK16"};
+static const struct parameter_view mixer1_view={"MIXER 1/4",8,mixer1_labels,0},mixer2_view={"MIXER 2/4",8,mixer2_labels,0};
+static const char *const master_labels[]={"VOL","DRIVE","D.RET","R.RET"};
+static const struct parameter_view master_view={"MASTER 3/4",4,master_labels,0};
+static const char *const compressor_labels[]={"THR","ATK","REL","MUP","RAT","SCS","SCF","MIX"};
+static const char *const ratios[]={"1.5","2","3","4","6","8","16","20"};
+static const char *const sidechains[]={"MIX","TRK1","TRK2","TRK3","TRK4","TRK5","TRK6","TRK7","TRK8","TRK9","TRK10","TRK11","TRK12","TRK13","TRK14","TRK15","TRK16"};
+static const struct parameter_format compressor_formats[]={{0,0},{0,0},{0,0},{0,0},{ratios,8},{sidechains,17},{0,0},{0,0}};
+static const struct parameter_view compressor_view={"COMP 4/4",8,compressor_labels,compressor_formats};
+static int parameter_symbol(int view,int control){
+    if((view==MD_VIEW_FX&&control==5)||(view==MD_VIEW_MASTER&&control==2))return MD_DIAL_DELAY;
+    if((view==MD_VIEW_FX&&control==6)||(view==MD_VIEW_MASTER&&control==3)||
+       (view==MD_VIEW_DELAY&&control==6)||(view==MD_VIEW_REVERB&&control==1))return MD_DIAL_REVERB;
+    if(view==MD_VIEW_AMP&&control==6)return MD_DIAL_PAN;
+    return -1;
+}
+static void mixer_bars(uint8_t *fb,const uint8_t *s,int view){
+    for(int i=0;i<8;++i){
+        int x=31+i*13,selected=s[6]==i;
+        unsigned value=selected?s[5]:s[28+i];if(value>127)value=127;
+        rect(fb,x,15,5,1,1);
+        for(int y=17;y<57;y+=2)pixel(fb,x+2,y,1);
+        int height=(int)value*40/127;
+        rect(fb,x,57-height,5,height,1);
+        if(s[8]&&(s[9]&(1u<<i)))for(int y=15;y<57;++y)for(int xx=x;xx<x+5;++xx)fb[(y>>3)*128+xx]^=(uint8_t)(1u<<(y&7));
+        if(selected)rect(fb,i==7?116:x-4,58,i==7?12:13,6,1);
+        number(fb,selected&&i==7?122:x+2,59,selected?value:(unsigned)(i+1+(view==MD_VIEW_MIXER2?8:0)),!selected);
+    }
+}
+/* Picker: underlined parent path, filled assignment, outlined navigation cursor. */
+static int same_text(const char* a,const char* b){while(*a&&*a==*b){++a;++b;}return *a==*b;}
+static void picker_item(uint8_t *fb,int column,int row,int width,const char* label,int path,int assigned,int cursor){
     int x=29+column*30,y=12+row*10;
-    if(selected && active){
-        rect(fb,x+1,y,26,9,1);rect(fb,x,y+1,28,7,1);
-        rect(fb,x+24,y+3,3,3,0);
-    }else if(selected)rect(fb,x,y+8,28,1,1);
-    char short_label[5]={0};for(int i=0;i<4 && label[i];i++)short_label[i]=label[i];
-    text(fb,x+2,y+2,short_label,!(selected && active),5);
+    if(assigned){rect(fb,x,y,width,9,1);rect(fb,x+width-4,y+3,3,3,0);}
+    else if(cursor){rect(fb,x,y,width,9,1);rect(fb,x+1,y+1,width-2,7,0);}
+    if(path&&!assigned&&!cursor)rect(fb,x,y+8,width,1,1);
+    char caption[12]={0};int length=(width-5)/5;if(length>11)length=11;
+    for(int i=0;i<length&&label[i];i++)caption[i]=label[i];
+    text(fb,x+2,y+2,caption,!assigned,5);
 }
 static void picker(uint8_t *fb,const uint8_t *s) {
     int machine=0;for(unsigned i=0;i<sizeof machines/sizeof *machines;i++)if(machines[i].id==s[3])machine=(int)i;
     sidebar(fb,s,machine);
     rect(fb,25,0,103,7,1);text(fb,37,1,"MACHINE SELECTION",0,5);
+    char assigned_name[18]={0};int n=0;
+    const char* part=machines[machine].family;while(*part&&n<16)assigned_name[n++]=*part++;
+    if(n&&assigned_name[n-1]!='+')assigned_name[n++]='-';
+    part=machines[machine].role;while(*part&&n<17)assigned_name[n++]=*part++;
     int folder=s[41]==1?1:0,focus=s[44],family=s[43]<3?s[43]:0;
     const char* roots[]={"MD","M2K"},*families[]={"TRX","EFM","PI"};
-    for(int i=0;i<2;i++)picker_item(fb,0,i,roots[i],folder==i,focus==0);
+    for(int i=0;i<2;i++)picker_item(fb,0,i,28,roots[i],folder==i,0,focus==0&&folder==i);
     int count=sizeof m2k_picker_names/sizeof *m2k_picker_names,cursor=s[42],last=folder==0?2:1;
     if(folder==0){
-        for(int i=0;i<3;i++)picker_item(fb,1,i,families[i],family==i,focus==1);
+        for(int i=0;i<3;i++)picker_item(fb,1,i,28,families[i],family==i,0,focus==1&&family==i);
         count=0;for(unsigned i=0;i<sizeof md_picker_names/sizeof *md_picker_names;i++)if(md_picker_names[i][0]==families[family][0])count++;
     }
     if(cursor>=count)cursor=0;
     int first=cursor>=5?cursor-4:0,row=0;
-    if(folder==1){for(int i=first;i<count && i<first+5;i++){
-        int y=12+(i-first)*10,selected=i==cursor,active=focus==1;
-        if(selected && active){rect(fb,60,y,56,9,1);rect(fb,59,y+1,58,7,1);rect(fb,113,y+3,3,3,0);}
-        else if(selected)rect(fb,59,y+8,58,1,1);
-        text(fb,61,y+2,m2k_picker_names[i],!(selected && active),5);
-    }}
-    else for(unsigned i=0;i<sizeof md_picker_names/sizeof *md_picker_names;i++){
+    if(folder==1){
+        for(int i=first;i<count&&i<first+5;i++)picker_item(fb,1,i-first,58,m2k_picker_names[i],0,same_text(assigned_name,m2k_picker_names[i]),focus==1&&i==cursor);
+    }else for(unsigned i=0;i<sizeof md_picker_names/sizeof *md_picker_names;i++){
         const char* name=md_picker_names[i];if(name[0]!=families[family][0])continue;
-        int index=row++;if(index<first||index>=first+5)continue;
-        while(*name && *name!='-')name++;if(*name)name++;
-        picker_item(fb,last,index-first,name,index==cursor,focus==last);
+        int assigned=same_text(assigned_name,name),index=row++;if(index<first||index>=first+5)continue;
+        while(*name&&*name!='-')name++;
+        if(*name)name++;
+        picker_item(fb,last,index-first,28,name,0,assigned,focus==last&&index==cursor);
     }
-    /* 5px scroll rail; proportional outlined thumb, checkerboard remainder. */
-    int total=focus==0?2:folder==0 && focus==1?3:count;
-    int position=focus==0?folder:folder==0 && focus==1?family:cursor;
-    int height=total<=5?55:55*5/total;
-    int top=8+(total<=5?0:(55-height)*position/(total-1));
-    for(int y=8;y<63;y++)for(int x=123;x<126;x++)if((x+y)&1)pixel(fb,x,y,1);
-    rect(fb,122,top,5,height,1);rect(fb,123,top+1,3,height-2,0);
+    /* Five-pixel rail with a solid inset thumb for the visible voice list. */
+    rect(fb,122,8,5,55,1);rect(fb,123,9,3,53,0);
+    if(count>5){int height=53*5/count;if(height<7)height=7;int top=9+(53-height)*cursor/(count-1);rect(fb,123,top,3,height,1);}
 }
 static int render_view(const uint8_t *s,uint8_t *fb) {
     for(int i=0;i<1024;i++) fb[i]=0;
-    if(s[0]!=2 && s[0]!=3 && s[0]!=4 && s[0]!=5) { text(fb,4,25,"STATE VERSION",1,5); return -1; }
+    if(s[0]!=2 && s[0]!=3 && s[0]!=4 && s[0]!=5 && s[0]!=6) { text(fb,4,25,"STATE VERSION",1,5); return -1; }
     if(!s[1]) { text(fb,4,25,"DISCONNECTED",1,5); return 0; }
     if(s[0]>=4 && s[40]==MD_VIEW_PICKER){picker(fb,s);return 0;}
     int machine=-1; for(int m=0;m<(int)(sizeof machines / sizeof machines[0]);m++) if(machines[m].id==s[3])machine=m;
     if(machine<0) { text(fb,4,25,"UNKNOWN MACHINE",1,5); return -2; }
     sidebar(fb,s,machine);
     int view=s[0]>=4?s[40]:(s[0]==3 && s[39]==1?MD_VIEW_TRIGGER:MD_VIEW_SOURCE);
-    if(view!=MD_VIEW_SOURCE && view!=MD_VIEW_TRIGGER && view!=MD_VIEW_FILTER && view!=MD_VIEW_RESONATOR && view!=MD_VIEW_AMP){text(fb,4,25,"UNKNOWN VIEW",1,5);return -3;}
+    if(view<0 || view>MD_VIEW_REVERB || view==MD_VIEW_PICKER){text(fb,4,25,"UNKNOWN VIEW",1,5);return -3;}
     struct parameter_view source_view={"SOURCE",8,machines[machine].labels,0};
     const struct parameter_view *layout=view==MD_VIEW_AMP?&amp_view:view==MD_VIEW_TRIGGER?&trigger_view:view==MD_VIEW_FILTER?&filter_view:view==MD_VIEW_RESONATOR?&resonator_view:&source_view;
+    if(view>=MD_VIEW_FX){const struct parameter_view *extra[]={&fx_view,&lfo1_view,&lfo2_view,&mixer1_view,&mixer2_view,&master_view,&compressor_view,&delay_view,&reverb_view};layout=extra[view-MD_VIEW_FX];}
+    int mixer=view==MD_VIEW_MIXER1||view==MD_VIEW_MIXER2;
+    int paged=(view>=MD_VIEW_MIXER1&&view<=MD_VIEW_REVERB)||view==MD_VIEW_FILTER||view==MD_VIEW_RESONATOR;
+    int title_len=0;while(layout->title[title_len])title_len++;
     text(fb,26,1,layout->title,1,5);
-    if(s[7]!=255) {
-        int title_len=0;while(layout->title[title_len])title_len++;
+    if(s[7]!=255&&paged&&title_len<=10){text(fb,80,1,"S",1,4);number(fb,90,1,(unsigned)s[7]+1,1);}
+    else if(s[7]!=255&&!mixer&&title_len<=10) {
         int step_x=26+title_len*5+4;if(step_x<61)step_x=61;
         text(fb,step_x,1,"S",1,5);number(fb,step_x+14,1,(unsigned)s[7]+1,1);
     }
-    else if(s[4]) { /* Tiny transport triangle in the title's unused space. */
+    else if(s[4]&&!mixer&&title_len<=10) { /* Tiny transport triangle in the title's unused space. */
         for(int x=0;x<3;x++)rect(fb,84+x,1+x,1,5-2*x,1);
     }
     rect(fb,96,0,15,7,1);rect(fb,112,0,16,7,1);
-    char count[4]={(char)(s[0]==2&&s[39]>=1&&s[39]<=8?'0'+s[39]:'-'),':','8',0};
+    char count[4]={(char)((s[0]==2||s[0]>=6)&&s[39]>=1&&s[39]<=8?'0'+s[39]:'-'),':','8',0};
     text(fb,96,1,count,0,4);
     number(fb,119,1,(unsigned)(s[10]|((unsigned)s[11]<<8))/10,0);
+    if(mixer){mixer_bars(fb,s,view);return 0;}
     for(int i=0;i<layout->count;i++) {
         int cx=38+(i%4)*26,cy=i<4?20:48;
         unsigned value=s[6]==i?s[5]:s[28+i]; if(value>127)value=127;
         int dial=(int)value;
-        if(view==MD_VIEW_AMP) {
+        int symbol=parameter_symbol(view,i);
+        if(symbol>=0)draw_dial(fb,cx-12,cy-9,(enum md_dial_kind)symbol,(int)value);
+        else if(view>=MD_VIEW_FX){
+            const struct parameter_format *format=layout->formats?&layout->formats[i]:0;
+            if(format && format->count>1)dial=(int)value*127/(int)(format->count-1);
+            int bipolar=((view==MD_VIEW_LFO1||view==MD_VIEW_LFO2)&&(i==0||i==2||i==7))||(view==MD_VIEW_COMPRESSOR&&i==6)||(view==MD_VIEW_DELAY&&i==2);
+            enum md_dial_kind kind=bipolar?MD_DIAL_BIPOLAR:MD_DIAL_REGULAR;
+            if(view==MD_VIEW_FX&&i==1)kind=MD_DIAL_DRIVE;
+            if(view==MD_VIEW_FX&&i==2)kind=MD_DIAL_CURVE;
+            if(view==MD_VIEW_FX&&i==3){kind=MD_DIAL_SWITCH3;dial=(int)value;}
+            if((view==MD_VIEW_FX&&i==4)||(view==MD_VIEW_DELAY&&i==1)){kind=MD_DIAL_SWITCH2;dial=(int)value;}
+            if((view==MD_VIEW_DELAY||view==MD_VIEW_REVERB)&&i==4){
+                int upper=s[6]==5?s[5]:s[33];if(upper>127)upper=127;
+                draw_frequency_pair(fb,cx-12,cy-9,(int)value,upper);
+            }else if(view==MD_VIEW_REVERB&&i==2){
+                int gain=s[6]==3?s[5]:s[31];if(gain>127)gain=127;
+                draw_shelf(fb,cx-12,cy-9,(int)value,gain);
+            }else if(!((view==MD_VIEW_DELAY||view==MD_VIEW_REVERB)&&i==5)&&!(view==MD_VIEW_REVERB&&i==3))draw_dial(fb,cx-12,cy-9,kind,dial>127?127:dial);
+        } else if(view==MD_VIEW_AMP) {
             static const enum md_dial_kind kinds[]={MD_DIAL_ATTACK,MD_DIAL_DECAY,MD_DIAL_CURVE,MD_DIAL_SWITCH3,MD_DIAL_REGULAR,MD_DIAL_REGULAR,MD_DIAL_BIPOLAR,MD_DIAL_REGULAR};
             draw_dial(fb,cx-12,cy-9,kinds[i],(int)value);
         } else if(view==MD_VIEW_FILTER) {
@@ -200,6 +267,7 @@ static int render_view(const uint8_t *s,uint8_t *fb) {
         } else knob(fb,cx,cy,dial);
         int x=26+(i%4)*26,y=i<4?31:59;
         const char *label=layout->labels[i];
+        if((view==MD_VIEW_LFO1||view==MD_VIEW_LFO2)&&i==5&&s[32]==6)label="SLEW";
         int selected=s[6]==i;
         if(selected)rect(fb,x,y-1,24,6,1);
         const struct parameter_format *format=layout->formats?&layout->formats[i]:0;
@@ -215,16 +283,17 @@ static int render_view(const uint8_t *s,uint8_t *fb) {
             int offset=50+(i-4)*2;unsigned hz=s[offset]|((unsigned)s[offset+1]<<8);
             if(hz)frequency(fb,cx,y,hz,0);else parameter_text(fb,cx,y,"--",0);
         }
-        else if(selected && view==MD_VIEW_FILTER && i==7){
+        else if(selected && ((view==MD_VIEW_FILTER && i==7)||((view==MD_VIEW_LFO1||view==MD_VIEW_LFO2)&&(i==0||i==2||i==7))||(view==MD_VIEW_COMPRESSOR&&i==6)||(view==MD_VIEW_DELAY&&i==2))){
             int depth=(int)s[5]-64;
             number(fb,cx+(depth<0?2:0),y,(unsigned)(depth<0?-depth:depth),0);
             if(depth<0)rect(fb,cx-8,y+2,3,1,0);
         }
+        else if(selected&&view==MD_VIEW_DELAY&&i==0)number(fb,cx,y,s[5],0);
         else if(selected) number(fb,cx,y,s[5]>127?127:s[5],0);
         else parameter_text(fb,cx,y,label,1);
         if(s[8] && (s[9]&(1u<<i))) {
             // Active lock: invert the knob tile, matching the supplied reference.
-            int styled=view==MD_VIEW_FILTER || view==MD_VIEW_RESONATOR || view==MD_VIEW_AMP;
+            int styled=view>=MD_VIEW_FILTER;
             int left=styled?cx-12:cx-10;
             int width=styled?MD_DIAL_WIDTH:21;
             for(int yy=cy-9;yy<=cy+9;yy++) for(int xx=left;xx<left+width;xx++)
@@ -235,7 +304,7 @@ static int render_view(const uint8_t *s,uint8_t *fb) {
 }
 
 /* Overlay composition is independent of the underlying view. */
-int md_source_render(const uint8_t *s,uint8_t *fb){
+int md_source_render(const uint8_t s[MD_DISPLAY_STATE_BYTES],uint8_t fb[MD_DISPLAY_BYTES]){
     int result=render_view(s,fb);
     if(result || !s[1] || s[0]<4 || !s[45])return result;
     if(s[45]==2){

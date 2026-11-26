@@ -5,10 +5,10 @@
 #define MD_DISPLAY_WIDTH 128
 #define MD_DISPLAY_HEIGHT 64
 #define MD_DISPLAY_BYTES 1024
-#define MD_DISPLAY_STATE_BYTES 54
-enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD_VIEW_FILTER=3, MD_VIEW_RESONATOR=4, MD_VIEW_AMP=5 };
+#define MD_DISPLAY_STATE_BYTES 87
+enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD_VIEW_FILTER=3, MD_VIEW_RESONATOR=4, MD_VIEW_AMP=5, MD_VIEW_FX=6, MD_VIEW_LFO1=7, MD_VIEW_LFO2=8, MD_VIEW_MIXER1=9, MD_VIEW_MIXER2=10, MD_VIEW_MASTER=11, MD_VIEW_COMPRESSOR=12, MD_VIEW_DELAY=13, MD_VIEW_REVERB=14 };
 /* Byte ABI, deliberately independent of struct padding/endian on each target.
- 0 version=5 (legacy 2/3/4 accepted); 1 connected; 2 track(1..99); 3 machine ID; 4 playing;
+ 0 version=6 (legacy 2/3/4/5 accepted); 1 connected; 2 track(1..99); 3 machine ID; 4 playing;
  5 transient edited value(0..127); 6 selected parameter(0..7,255 none);
  7 edit step(0..15,255 none); 8 locks enabled; 9 stored lock bitmask;
  10..11 tempo in tenths, little endian; 12..19 base; 20..27 stored lock;
@@ -21,6 +21,7 @@ enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD
  the application: absolute 20..14700 Hz before envelope/resonance compensation.
  AMP reuses 50..51 for AMF Hz, 52..53 for division denominator (0 = Hz),
  byte 41 for fractional Hz tenths below 10 Hz; AMF dial is frequency-projected.
+ 54..86 ASCII pattern name (NUL terminated, v6 only).
  */
 int md_source_render(const uint8_t state[MD_DISPLAY_STATE_BYTES], uint8_t out[MD_DISPLAY_BYTES]);
 /* Wrappers allow a browser adapter to copy state into WASM without libc. */

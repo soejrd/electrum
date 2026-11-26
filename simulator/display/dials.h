@@ -11,7 +11,8 @@
 enum md_dial_kind { MD_DIAL_REGULAR, MD_DIAL_BIPOLAR, MD_DIAL_ATTACK,
     MD_DIAL_DECAY, MD_DIAL_HIGHPASS, MD_DIAL_LOWPASS, MD_DIAL_MODEL,
     MD_DIAL_TONE, MD_DIAL_STRUCTURE, MD_DIAL_POSITION, MD_DIAL_EXCITE,
-    MD_DIAL_RESONANCE, MD_DIAL_DRIVE, MD_DIAL_CURVE, MD_DIAL_SWITCH3 };
+    MD_DIAL_RESONANCE, MD_DIAL_DRIVE, MD_DIAL_CURVE, MD_DIAL_SWITCH3, MD_DIAL_SWITCH2,
+    MD_DIAL_DELAY, MD_DIAL_REVERB, MD_DIAL_PAN };
 static void dial_line(uint8_t *fb,int x,int y,int tx,int ty) {
     int dx=tx>x?tx-x:x-tx, sx=x<tx?1:-1;
     int dy=ty>y?y-ty:ty-y, sy=y<ty?1:-1, error=dx+dy;
@@ -23,13 +24,25 @@ static void dial_line(uint8_t *fb,int x,int y,int tx,int ty) {
         if(twice<=dx){error+=dx;y+=sy;}
     }
 }
+static void dial_ring(uint8_t *fb,int cx,int cy,int radius){
+    int dx=radius,dy=0,error=1-radius;
+    while(dx>=dy){
+        pixel(fb,cx+dx,cy+dy,1);pixel(fb,cx+dy,cy+dx,1);
+        pixel(fb,cx-dy,cy+dx,1);pixel(fb,cx-dx,cy+dy,1);
+        pixel(fb,cx-dx,cy-dy,1);pixel(fb,cx-dy,cy-dx,1);
+        pixel(fb,cx+dy,cy-dx,1);pixel(fb,cx+dx,cy-dy,1);
+        ++dy;if(error<0)error+=2*dy+1;else {--dx;error+=2*(dy-dx)+1;}
+    }
+}
 /* Two adjacent parameter slots with one graph. BASE moves the low edge;
  * WIDTH moves the high edge relative to it, clipping at the guide limit.
  * Dotted guides identify the two independently editable cutoff positions.
  */
 static void draw_base_width(uint8_t *fb,int x,int y,int base,int width) {
-    if(base<0)base=0;if(base>127)base=127;
-    if(width<0)width=0;if(width>127)width=127;
+    if(base<0)base=0;
+    if(base>127)base=127;
+    if(width<0)width=0;
+    if(width>127)width=127;
     /* Reserve both shoulders inside the frame at every value. At 0/127,
      * guides are x=12/38, matching the supplied default artwork. Map the
      * sum before rounding so the high edge follows BASE+WIDTH consistently.
@@ -45,16 +58,62 @@ static void draw_base_width(uint8_t *fb,int x,int y,int base,int width) {
     dial_line(fb,x+low,y+7,x+high,y+7);
     dial_line(fb,x+high,y+7,x+right,y+16);
 }
+/* Paired absolute HP/LP cutoffs; retain independent edges even when crossed. */
+static void draw_frequency_pair(uint8_t *fb,int x,int y,int highpass,int lowpass){
+    int low=12+(highpass*26+63)/127,high=12+(lowpass*26+63)/127;
+    rect(fb,x+1,y+1,48,1,1);rect(fb,x+1,y+17,48,1,1);
+    rect(fb,x+1,y+2,1,15,1);rect(fb,x+48,y+2,1,15,1);
+    for(int j=3;j<17;j+=2){pixel(fb,x+low,y+j,1);pixel(fb,x+high,y+j,1);}
+    dial_line(fb,x+low-10,y+16,x+low,y+7);
+    if(low<=high)dial_line(fb,x+low,y+7,x+high,y+7);
+    dial_line(fb,x+high,y+7,x+high+9,y+16);
+}
+/* Feedback shelf from the supplied FREQ/GAIN reference, in a 50x19 tile. */
+static void draw_shelf(uint8_t *fb,int x,int y,int frequency,int gain){
+    int knee=5+(frequency*35+63)/127,right=3+((127-gain)*12+63)/127;
+    rect(fb,x+1,y+1,48,1,1);rect(fb,x+1,y+17,48,1,1);
+    rect(fb,x+1,y+2,1,15,1);rect(fb,x+48,y+2,1,15,1);
+    for(int j=3;j<17;j+=2)pixel(fb,x+knee+2,y+j,1);
+    dial_line(fb,x+2,y+3,x+knee,y+3);
+    dial_line(fb,x+knee,y+3,x+knee+4,y+right);
+    dial_line(fb,x+knee+4,y+right,x+47,y+right);
+}
 static void draw_dial(uint8_t *fb,int x,int y,enum md_dial_kind kind,int value) {
     if(value<0)value=0;
     if(value>127)value=127;
-    if(kind==MD_DIAL_SWITCH3) {
+    if(kind==MD_DIAL_DELAY){
+        /* Digitone-style concentric echoes, increasing from the centre out. */
+        dial_ring(fb,x+12,y+9,8);
+        if(value>=32)dial_ring(fb,x+12,y+9,6);
+        if(value>=64)dial_ring(fb,x+12,y+9,4);
+        if(value>=96)dial_ring(fb,x+12,y+9,2);
+    }else if(kind==MD_DIAL_REVERB){
+        /* Transparent room/cube, filling from its floor with the parameter. */
+        int height=value*11/127,top=17-height;
+        rect(fb,x+4,y+top,11,height,1);
+        for(int column=16;column<20;++column){
+            int bottom=17-(column-15)*4/5,ceiling=5-(column-15)*4/5;
+            int first=bottom-height;if(first<ceiling+1)first=ceiling+1;
+            rect(fb,x+column,y+first,1,bottom-first,1);
+        }
+        dial_line(fb,x+3,y+5,x+8,y+1);dial_line(fb,x+8,y+1,x+20,y+1);
+        dial_line(fb,x+20,y+1,x+15,y+5);dial_line(fb,x+15,y+5,x+3,y+5);
+        dial_line(fb,x+3,y+5,x+3,y+17);dial_line(fb,x+3,y+17,x+15,y+17);
+        dial_line(fb,x+15,y+5,x+15,y+17);dial_line(fb,x+20,y+1,x+20,y+13);
+        dial_line(fb,x+15,y+17,x+20,y+13);
+        if(height){for(int dot=5;dot<15;dot+=3)pixel(fb,x+dot,y+16,0);}
+        else {dial_line(fb,x+8,y+1,x+8,y+13);dial_line(fb,x+8,y+13,x+20,y+13);}
+    }else if(kind==MD_DIAL_PAN){
+        /* Simple balance line and one moving vertical indicator. */
+        int indicator=value<=64?3+value*9/64:12+(value-64)*9/63;
+        rect(fb,x+3,y+9,19,1,1);rect(fb,x+indicator,y+4,1,11,1);
+    }else if(kind==MD_DIAL_SWITCH3||kind==MD_DIAL_SWITCH2) {
         /* Exact supplied 24x19 SVG outline; three translated thumb positions. */
         rect(fb,x+4,y+4,16,1,1);rect(fb,x+4,y+12,16,1,1);
         rect(fb,x+2,y+6,1,5,1);rect(fb,x+21,y+6,1,5,1);
         pixel(fb,x+3,y+5,1);pixel(fb,x+20,y+5,1);
         pixel(fb,x+3,y+11,1);pixel(fb,x+20,y+11,1);
-        int offset=(value<3?value:2)*6;
+        int offset=(kind==MD_DIAL_SWITCH2?(value?2:0):(value<3?value:2))*6;
         rect(fb,x+4+offset,y+6,4,5,1);
         rect(fb,x+3+offset,y+7,1,3,1);rect(fb,x+8+offset,y+7,1,3,1);
     } else if(kind==MD_DIAL_CURVE) {
@@ -97,7 +156,8 @@ static void draw_dial(uint8_t *fb,int x,int y,enum md_dial_kind kind,int value) 
         for(int i=0;i<20;i++){
             int phase=i%16,triangle=phase<4?phase:phase<12?8-phase:phase-16;
             int sample=triangle*(3+value*9/127)/4;
-            if(sample>6)sample=6;if(sample< -6)sample=-6;
+            if(sample>6)sample=6;
+            if(sample< -6)sample=-6;
             int next=9-sample;
             if(i)dial_line(fb,x+1+i,y+previous,x+2+i,y+next);
             previous=next;

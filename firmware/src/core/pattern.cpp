@@ -71,14 +71,17 @@ template<size_t N>void read_numbers(const Json& v,std::array<int,N>& a,bool lock
 }
 bool valid_pattern(const Pattern& p){
     if(p.tempo<30||p.tempo>300||p.name.back()!=0)return false;
+    for(int page=0;page<global_page_count;++page)for(int c=0;c<8;++c){if(p.master[page][c]<master_min(page,c)||p.master[page][c]>master_max(page,c))return false;for(const auto& s:p.master_locks)if(s[page][c]!=-1&&(s[page][c]<master_min(page,c)||s[page][c]>master_max(page,c)))return false;}
     bool ended=false;for(char c:p.name){if(!c){ended=true;continue;}if(ended||c<32||c>126)return false;}
     for(const auto& t:p.tracks){
         if(t.machine<0||t.machine>=machine_count)return false;
+        for(int page=0;page<4;++page)for(int c=0;c<8;++c)if(t.extra[page][c]<fx_min(page+3,c)||t.extra[page][c]>fx_max(page+3,c))return false;
         for(int page=0;page<3;++page)for(int c=0;c<8;++c){int v=page==2?t.amp[c]:page?t.resonator[c]:t.filter[c];if(v<fx_min(page,c)||v>fx_max(page,c))return false;}
         for(int v:t.source)if(v<0||v>127)return false;
         for(int c=0;c<4;++c)if(t.trigger[c]<(c==2?1:0)||t.trigger[c]>(c==3?100:127))return false;
         for(const auto& step:t.steps){
             if(step.trig!=0&&step.trig!=1)return false;
+            for(int page=0;page<4;++page)for(int c=0;c<8;++c){int v=step.extra_locks[page][c];if(v!=-1&&(v<fx_min(page+3,c)||v>fx_max(page+3,c)))return false;}
             for(int page=0;page<3;++page)for(int c=0;c<8;++c){int v=page==2?step.amp_locks[c]:page?step.resonator_locks[c]:step.filter_locks[c];if(v!=-1&&(v<fx_min(page,c)||v>fx_max(page,c)))return false;}
             for(int v:step.source_locks)if(v< -1||v>127)return false;
             for(int c=0;c<4;++c){int v=step.trigger_locks[c];if(v!= -1&&(v<(c==2?1:0)||v>(c==3?100:127)))return false;}
@@ -87,28 +90,42 @@ bool valid_pattern(const Pattern& p){
 }
 std::string encode_pattern(const Pattern& p){
     if(!valid_pattern(p))throw std::runtime_error("Invalid pattern values");
-    std::ostringstream o;o<<"{\"schema_version\":7,\"name\":\"";
+    std::ostringstream o;o<<"{\"schema_version\":9,\"name\":\"";
     for(char c:p.name){if(!c)break;if(c=='"'||c=='\\')o<<'\\';o<<c;}
     o<<"\",\"kit\":{\"tracks\":[";
-    for(int t=0;t<16;++t){if(t)o<<',';o<<"{\"machine\":\""<<machine_key(p.tracks[t].machine)<<"\",\"source\":";numbers(o,p.tracks[t].source);o<<",\"filter\":";numbers(o,p.tracks[t].filter);o<<",\"resonator\":";numbers(o,p.tracks[t].resonator);o<<",\"amp\":";numbers(o,p.tracks[t].amp);o<<'}';}
-    o<<"]},\"sequence\":{\"bpm\":"<<p.tempo<<",\"tracks\":[";
+    for(int t=0;t<16;++t){if(t)o<<',';o<<"{\"machine\":\""<<machine_key(p.tracks[t].machine)<<"\",\"source\":";numbers(o,p.tracks[t].source);o<<",\"filter\":";numbers(o,p.tracks[t].filter);o<<",\"resonator\":";numbers(o,p.tracks[t].resonator);o<<",\"amp\":";numbers(o,p.tracks[t].amp);for(int page=0;page<4;++page){o<<",\""<<(page==0?"fx":page==1?"lfo1":page==2?"lfo2":"level")<<"\":";numbers(o,p.tracks[t].extra[page]);}o<<'}';}
+    o<<"],\"master\":[";numbers(o,p.master[0]);o<<',';numbers(o,p.master[1]);o<<"],\"send_fx\":[";numbers(o,p.master[2]);o<<',';numbers(o,p.master[3]);o<<"]},\"sequence\":{\"bpm\":"<<p.tempo<<",\"tracks\":[";
     for(int t=0;t<16;++t){if(t)o<<',';o<<"{\"trigger\":";numbers(o,p.tracks[t].trigger);o<<",\"steps\":[";
-        for(int s=0;s<16;++s){if(s)o<<',';const auto& step=p.tracks[t].steps[s];o<<"{\"trig\":"<<(step.trig?"true":"false")<<",\"source_locks\":";numbers(o,step.source_locks,true);o<<",\"trigger_locks\":";numbers(o,step.trigger_locks,true);o<<",\"filter_locks\":";numbers(o,step.filter_locks,true);o<<",\"resonator_locks\":";numbers(o,step.resonator_locks,true);o<<",\"amp_locks\":";numbers(o,step.amp_locks,true);o<<'}';}o<<"]}";
-    }o<<"]}}\n";return o.str();
+        for(int s=0;s<16;++s){if(s)o<<',';const auto& step=p.tracks[t].steps[s];o<<"{\"trig\":"<<(step.trig?"true":"false")<<",\"source_locks\":";numbers(o,step.source_locks,true);o<<",\"trigger_locks\":";numbers(o,step.trigger_locks,true);o<<",\"filter_locks\":";numbers(o,step.filter_locks,true);o<<",\"resonator_locks\":";numbers(o,step.resonator_locks,true);o<<",\"amp_locks\":";numbers(o,step.amp_locks,true);for(int page=0;page<4;++page){o<<",\""<<(page==0?"fx_locks":page==1?"lfo1_locks":page==2?"lfo2_locks":"level_locks")<<"\":";numbers(o,step.extra_locks[page],true);}o<<'}';}o<<"]}";
+    }o<<"],\"master_locks\":[";for(int step=0;step<16;++step){if(step)o<<',';o<<'[';numbers(o,p.master_locks[step][0],true);o<<',';numbers(o,p.master_locks[step][1],true);o<<']';}o<<"],\"send_fx_locks\":[";for(int step=0;step<16;++step){if(step)o<<',';o<<'[';numbers(o,p.master_locks[step][2],true);o<<',';numbers(o,p.master_locks[step][3],true);o<<']';}o<<"]}}\n";return o.str();
 }
 bool decode_pattern(const std::string& text,Pattern& out,std::string& error){
     try{
-        if(text.size()>128*1024)throw std::runtime_error("Pattern file too large");
+        if(text.size()>256*1024)throw std::runtime_error("Pattern file too large");
         Reader reader{text};auto root=reader.value();reader.space();if(reader.pos!=text.size())reader.fail();
-        fields(root,{"schema_version","name","kit","sequence"});int version=root.at("schema_version").number();if(version<1||version>7)throw std::runtime_error("Unsupported pattern version");
+        fields(root,{"schema_version","name","kit","sequence"});int version=root.at("schema_version").number();if(version<1||version>9)throw std::runtime_error("Unsupported pattern version");
         Pattern p;const auto& name=root.at("name");if(name.kind!=Json::String||name.string.size()>32)throw std::runtime_error("Invalid pattern name");for(unsigned char c:name.string)if(c<32||c>126)throw std::runtime_error("Invalid pattern name");p.name.fill(0);std::copy(name.string.begin(),name.string.end(),p.name.begin());
-        auto& kit=root.at("kit");fields(kit,{"tracks"});const auto& kits=array(kit.at("tracks"),16);
-        auto& seq=root.at("sequence");fields(seq,{"bpm","tracks"});p.tempo=seq.at("bpm").number();const auto& tracks=array(seq.at("tracks"),16);
-        for(int t=0;t<16;++t){if(version==1)fields(kits[t],{"machine","source"});else if(version>=5)fields(kits[t],{"machine","source","filter","resonator","amp"});else fields(kits[t],{"machine","source","filter","resonator"});const auto& key=kits[t].at("machine");if(key.kind!=Json::String)throw std::runtime_error("Invalid machine key");int m=0;while(m<machine_count&&machine_key(m)!=key.string)++m;if(m==machine_count)throw std::runtime_error("Unknown machine");p.tracks[t].machine=m;read_numbers(kits[t].at("source"),p.tracks[t].source);if(version>=5)read_numbers(kits[t].at("amp"),p.tracks[t].amp);if(version>=2){read_numbers(kits[t].at("filter"),p.tracks[t].filter);read_numbers(kits[t].at("resonator"),p.tracks[t].resonator);
+        auto& kit=root.at("kit");if(version>=9)fields(kit,{"tracks","master","send_fx"});else if(version>=8)fields(kit,{"tracks","master"});else fields(kit,{"tracks"});const auto& kits=array(kit.at("tracks"),16);
+        auto& seq=root.at("sequence");if(version>=9)fields(seq,{"bpm","tracks","master_locks","send_fx_locks"});else if(version>=8)fields(seq,{"bpm","tracks","master_locks"});else fields(seq,{"bpm","tracks"});p.tempo=seq.at("bpm").number();const auto& tracks=array(seq.at("tracks"),16);
+        for(int t=0;t<16;++t){if(version==1)fields(kits[t],{"machine","source"});else if(version>=8)fields(kits[t],{"machine","source","filter","resonator","amp","fx","lfo1","lfo2","level"});else if(version>=5)fields(kits[t],{"machine","source","filter","resonator","amp"});else fields(kits[t],{"machine","source","filter","resonator"});const auto& key=kits[t].at("machine");if(key.kind!=Json::String)throw std::runtime_error("Invalid machine key");int m=0;while(m<machine_count&&machine_key(m)!=key.string)++m;if(m==machine_count)throw std::runtime_error("Unknown machine");p.tracks[t].machine=m;read_numbers(kits[t].at("source"),p.tracks[t].source);if(version>=5)read_numbers(kits[t].at("amp"),p.tracks[t].amp);if(version>=2){read_numbers(kits[t].at("filter"),p.tracks[t].filter);read_numbers(kits[t].at("resonator"),p.tracks[t].resonator);
                 if(version==2){int keyf=p.tracks[t].resonator[7];if(keyf<0||keyf>127)throw std::runtime_error("Legacy KEYF out of range");p.tracks[t].resonator[7]=0;}}
             fields(tracks[t],{"trigger","steps"});read_numbers(tracks[t].at("trigger"),p.tracks[t].trigger);const auto& steps=array(tracks[t].at("steps"),16);
-            for(int s=0;s<16;++s){if(version==1)fields(steps[s],{"trig","source_locks","trigger_locks"});else if(version>=5)fields(steps[s],{"trig","source_locks","trigger_locks","filter_locks","resonator_locks","amp_locks"});else fields(steps[s],{"trig","source_locks","trigger_locks","filter_locks","resonator_locks"});const auto& trig=steps[s].at("trig");if(trig.kind!=Json::Boolean)throw std::runtime_error("Invalid trig");p.tracks[t].steps[s].trig=trig.integer;if(version>=5)read_numbers(steps[s].at("amp_locks"),p.tracks[t].steps[s].amp_locks,true);read_numbers(steps[s].at("source_locks"),p.tracks[t].steps[s].source_locks,true);read_numbers(steps[s].at("trigger_locks"),p.tracks[t].steps[s].trigger_locks,true);if(version>=2){read_numbers(steps[s].at("filter_locks"),p.tracks[t].steps[s].filter_locks,true);read_numbers(steps[s].at("resonator_locks"),p.tracks[t].steps[s].resonator_locks,true);
+            for(int s=0;s<16;++s){if(version==1)fields(steps[s],{"trig","source_locks","trigger_locks"});else if(version>=8)fields(steps[s],{"trig","source_locks","trigger_locks","filter_locks","resonator_locks","amp_locks","fx_locks","lfo1_locks","lfo2_locks","level_locks"});else if(version>=5)fields(steps[s],{"trig","source_locks","trigger_locks","filter_locks","resonator_locks","amp_locks"});else fields(steps[s],{"trig","source_locks","trigger_locks","filter_locks","resonator_locks"});const auto& trig=steps[s].at("trig");if(trig.kind!=Json::Boolean)throw std::runtime_error("Invalid trig");p.tracks[t].steps[s].trig=trig.integer;if(version>=5)read_numbers(steps[s].at("amp_locks"),p.tracks[t].steps[s].amp_locks,true);read_numbers(steps[s].at("source_locks"),p.tracks[t].steps[s].source_locks,true);read_numbers(steps[s].at("trigger_locks"),p.tracks[t].steps[s].trigger_locks,true);if(version>=2){read_numbers(steps[s].at("filter_locks"),p.tracks[t].steps[s].filter_locks,true);read_numbers(steps[s].at("resonator_locks"),p.tracks[t].steps[s].resonator_locks,true);
                     if(version==2){int keyf=p.tracks[t].steps[s].resonator_locks[7];if(keyf< -1||keyf>127)throw std::runtime_error("Legacy KEYF lock out of range");p.tracks[t].steps[s].resonator_locks[7]=-1;}}}
+        }
+        if(version>=8){
+            const auto& master=array(kit.at("master"),2);for(int page=0;page<2;++page)read_numbers(master[page],p.master[page]);
+            const auto& ml=array(seq.at("master_locks"),16);for(int step=0;step<16;++step){const auto& pages=array(ml[step],2);for(int page=0;page<2;++page)read_numbers(pages[page],p.master_locks[step][page],true);}
+            const char* bases[]={"fx","lfo1","lfo2","level"};const char* locks[]={"fx_locks","lfo1_locks","lfo2_locks","level_locks"};
+            for(int t=0;t<16;++t)for(int page=0;page<4;++page){read_numbers(kits[t].at(bases[page]),p.tracks[t].extra[page]);const auto& steps=array(tracks[t].at("steps"),16);for(int step=0;step<16;++step)read_numbers(steps[step].at(locks[page]),p.tracks[t].steps[step].extra_locks[page],true);}
+        }
+        if(version==8)for(auto& track:p.tracks){
+            for(int c=5;c<8;++c){if(track.extra[0][c]!=0)throw std::runtime_error("Legacy FX reserved value");for(auto& step:track.steps)if(step.extra_locks[0][c]!=-1&&step.extra_locks[0][c]!=0)throw std::runtime_error("Legacy FX reserved lock");}
+            track.extra[0][5]=1;for(auto& step:track.steps)step.extra_locks[0][5]=step.extra_locks[0][6]=-1;
+        }
+        if(version>=9){
+            const auto& send=array(kit.at("send_fx"),2);for(int page=0;page<2;++page)read_numbers(send[page],p.master[page+2]);
+            const auto& locks=array(seq.at("send_fx_locks"),16);for(int step=0;step<16;++step){const auto& pages=array(locks[step],2);for(int page=0;page<2;++page)read_numbers(pages[page],p.master_locks[step][page+2],true);}
         }
         if(!valid_pattern(p))throw std::runtime_error("Pattern values out of range");
         if(version==5)for(auto& track:p.tracks){track.amp[4]=migrate_amp_frequency(track.amp[4]);for(auto& step:track.steps)if(step.amp_locks[4]>=0)step.amp_locks[4]=migrate_amp_frequency(step.amp_locks[4]);}
@@ -130,9 +147,11 @@ bool decode_pattern(const std::string& text,Pattern& out,std::string& error){
 Pattern merge_pattern(const Pattern& saved,const Pattern& current,PatternPart part){
     if(part==PatternPart::Whole)return current;
     Pattern result=saved;
+    if(part==PatternPart::Kit)result.master=current.master;
+    if(part==PatternPart::Sequence)result.master_locks=current.master_locks;
     if(part==PatternPart::Sequence)result.tempo=current.tempo;
     for(int t=0;t<16;++t){
-        if(part==PatternPart::Kit){result.tracks[t].machine=current.tracks[t].machine;result.tracks[t].source=current.tracks[t].source;result.tracks[t].filter=current.tracks[t].filter;result.tracks[t].resonator=current.tracks[t].resonator;result.tracks[t].amp=current.tracks[t].amp;}
+        if(part==PatternPart::Kit){result.tracks[t].extra=current.tracks[t].extra;result.tracks[t].machine=current.tracks[t].machine;result.tracks[t].source=current.tracks[t].source;result.tracks[t].filter=current.tracks[t].filter;result.tracks[t].resonator=current.tracks[t].resonator;result.tracks[t].amp=current.tracks[t].amp;}
         if(part==PatternPart::Sequence){result.tracks[t].trigger=current.tracks[t].trigger;result.tracks[t].steps=current.tracks[t].steps;}
     }return result;
 }
@@ -152,6 +171,14 @@ bool PatternHistory::prepare(StorageAction action,const Pattern& current,Pattern
     case StorageAction::ReloadFilter:
     case StorageAction::ReloadResonator:
     case StorageAction::ReloadAmp:
+    case StorageAction::ReloadFx:
+    case StorageAction::ReloadLfo1:
+    case StorageAction::ReloadLfo2:
+    case StorageAction::ReloadMixer:
+    case StorageAction::ReloadMaster:
+    case StorageAction::ReloadCompressor:
+    case StorageAction::ReloadDelay:
+    case StorageAction::ReloadReverb:
         if(!restore())return false;
         target=*restore();return true;
     case StorageAction::ReloadWhole:

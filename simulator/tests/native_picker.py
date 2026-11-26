@@ -17,6 +17,7 @@ def flush():app.lib.md_live_render_test(app.handle,(C.c_float*2)(),0)
 try:
     def open_picker():
         event('shift',True);tap('source');event('shift',False)
+    assert snap()['tracks'][0]['sourceBase']==[0,64,32,127,35,14,64,24]
     open_picker()
     assert snap()['display']['pickerColumn']==2
     assert snap()['display']['pickerFamily']==1 # current EFM BD
@@ -41,6 +42,7 @@ try:
         app.command(9,track=0,value=index);app.command(1);app.command(0)
         audio=(C.c_float*(22050*2))();app.lib.md_live_render_test(app.handle,audio,22050)
         assert snap()['tracks'][0]['machine']==machine['name']
+        assert snap()['tracks'][0]['sourceBase']==machine['defaults'],machine['name']
         assert all(math.isfinite(v) for v in audio),machine['name']
         if machine['id']>=128:
             tap('step-1');open_picker()
@@ -49,6 +51,18 @@ try:
             expected=[v['id'] for v in catalog if v['id']>=128].index(machine['id'])
             assert display['pickerCursor']==expected
             tap('yes');flush();assert snap()['tracks'][0]['machine']==machine['name']
+    # Reassigning the same voice restores defaults while retaining the sequence and FX.
+    import copy
+    app.command(9,track=0,value=0);flush()
+    app.command(2,track=0,control=0,value=1);flush()
+    before=json.loads(app.pattern_transfer())
+    assert before['kit']['tracks'][0]['source'][0]==1
+    app.command(9,track=0,value=0);flush()
+    after=json.loads(app.pattern_transfer())
+    expected=copy.deepcopy(before)
+    expected['kit']['tracks'][0]['source']=[0,64,32,127,35,14,64,24]
+    for step in expected['sequence']['tracks'][0]['steps']:step['source_locks']=[None]*8
+    assert after==expected
     print(f'PASS all {len(catalog)} catalog assignments and finite mixed audio')
     print('PASS picker folders, back/cancel, assignment and track isolation')
 finally:app.close()

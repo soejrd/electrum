@@ -31,9 +31,9 @@ Implemented envelope behavior:
 
 ## Output and distortion
 
-PAN uses an equal-power law with unity gain per channel at centre (64), hard left at 0 and hard right at 127. VOLUME is linear 0–127, with 127 unity. Defaults are centre pan and unity volume. Routing is machine → resonator → filter → amp envelope → AM → volume → stereo pan → existing mix/output. SRR, track overdrive, sends and separate mixer level remain future stages.
+PAN uses an equal-power law with unity gain per channel at centre (64), hard left at 0 and hard right at 127. VOLUME is linear 0–127, with 127 unity. Defaults are centre pan and unity volume. Routing is machine → resonator → filter → amp envelope → AM → volume → stereo pan → existing mix/output. The [FX/MOD/mixer implementation](fx-mod-mixer.md) now adds post-filter SRR and track drive before AMP, then post-amp sends and a separate track mixer level.
 
-The desired overdrive has variable characteristic curvature and belongs on the FX page, leaving all eight AMP controls available as above. Its routing and controls remain to be designed; it is separate from the existing pre-filter DRIVE.
+The desired overdrive has variable characteristic curvature and belongs on the FX page, leaving all eight AMP controls available as above. Its routing and controls are specified in the [FX design](fx-mod-mixer.md); it is separate from the existing pre-filter DRIVE.
 
 ## Implementation and checks
 
@@ -44,3 +44,5 @@ The envelope and oscillator are portable local DSP: the vendored DaisySP subset 
 Validation: seven CTests (including envelope/gate/loop/polarity/pan tests), native AMP and existing interaction/storage/filter regressions, and native/WASM display parity with sanitizer checks. Browser legibility and sound acceptance require owner audition.
 
 ATK and DEC reuse the FILTER envelope dials. CURV uses a dotted guide without a square handle and a pronounced cubic decay contour (linear at 64). TYPE uses the supplied 24×19 three-position switch outline, with left/centre/right thumb positions for ONE/GATE/LOOP and a persistent type label. All dials support lock inversion. Canonical storage retains TYPE at index 2 and CURV at index 3; physical C/D project to CURV/TYPE.
+
+PAN uses a simple horizontal line and one vertical marker that moves left/centre/right. Delay WIDTH retains its separate bipolar dial. Lock inversion and PAN values are unchanged.

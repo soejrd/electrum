@@ -1,6 +1,6 @@
 # Firmware
 
-Start the macOS emulator with `simulator/start.sh`; see [controls](../simulator/README.md). The portable runtime runs at 44.1 kHz with sixteen tracks, sixteen steps, 30 MD drum machines and twelve M2K synth machines. SOURCE/TRIGGER and both FILTER pages plus AMP, per-hit locks, machine assignment and muting work. The active pattern now has desktop save/reload and working-state recovery.
+Start the macOS emulator with `simulator/start.sh`; see [controls](../simulator/README.md). The portable runtime runs at 44.1 kHz with sixteen tracks, sixteen steps, 30 MD drum machines and twelve M2K synth machines. SOURCE/TRIGGER and both FILTER pages plus AMP, FX, two MOD/LFO pages and the mixer, per-hit locks, machine assignment and muting work. The active pattern now has desktop save/reload and working-state recovery.
 
 Daisy Seed Rev5/STM32H750 runs the instrument; STM32G0B1RCT6 handles the panel. Neither target has been validated on hardware. Intended behavior and routing live in [requirements.md](requirements.md); remaining work lives in [TASKS.md](../TASKS.md).
 
@@ -38,6 +38,8 @@ python3 simulator/tests/native_reconnect.py
 python3 simulator/tests/native_storage.py
 python3 simulator/tests/native_filter.py
 python3 simulator/tests/native_amp.py
+python3 simulator/tests/native_mix_fx.py
+python3 simulator/tests/native_fx_setup.py
 ```
 
 `MDKIT` requires private headers already present in `reference/out`; do not fabricate, regenerate or commit replacements. `PANEL` (EFM-BD/SD) and `EFM_BD` provide builds without private tables or SuperCollider. Default `ALL` is the older SC subset. The generated [dependency audit](docs/dependency-audit.md) lists table requirements.
@@ -60,9 +62,9 @@ Pages and modal windows belong in Controller and the shared display renderer. De
 
 ## Pattern storage
 
-Schema 7 stores sixteen tracks × sixteen steps, stable `md:`/`m2k:` machine keys, eight source bases/locks, four trigger bases/locks, eight filter, eight resonator and eight AMP bases/locks, tempo and an ASCII pattern name (up to 32 characters). Absent locks are JSON `null`. Unknown versions/machines/fields, wrong dimensions, duplicate keys, invalid types/ranges and oversized files are rejected before live state changes. Schemas 1–4 introduce default AMP values; schemas 5/6 migrate the earlier AMF encoding to the half-note–3 kHz range. Schema 1 introduces default filter/resonator values. Schemas 2/3 merge HP/LP resonance by maximum, keep B-ENV as ENV, initialize DELAY/DRIVE to zero and EXCITE to unity (64), and discard obsolete control locks after validation. Filter integers use the absolute base/width mapping. Future field changes require a deliberate schema update.
+Schema 9 stores sixteen tracks × sixteen steps, stable `md:`/`m2k:` machine keys, eight source bases/locks, four trigger bases/locks, eight filter, eight resonator and eight AMP bases/locks, track FX, two LFOs, mixer levels, master/compressor and shared delay/reverb bases and locks, tempo and an ASCII pattern name (up to 32 characters). Absent locks are JSON `null`. Unknown versions/machines/fields, wrong dimensions, duplicate keys, invalid types/ranges and oversized files are rejected before live state changes. Schemas 1–8 introduce default shared delay/reverb settings without shared locks; schema 8 migrates FX switches to POST/SOFT. Schemas 1–7 introduce neutral FX/LFO/mixer/master defaults and no new locks. Schemas 1–4 introduce default AMP values; schemas 5/6 migrate the earlier AMF encoding to the half-note–3 kHz range. Schema 1 introduces default filter/resonator values. Schemas 2/3 merge HP/LP resonance by maximum, keep B-ENV as ENV, initialize DELAY/DRIVE to zero and EXCITE to unity (64), and discard obsolete control locks after validation. Filter integers use the absolute base/width mapping. Future field changes require a deliberate schema update. The codec accepts at most 256 KiB; desktop storage also bounds the checksummed envelope to 256 KiB.
 
-The portable core owns captures, atomic replacement and temporary/permanent restore points. One bounded transfer slot is ordered with normal commands; JSON parsing and file work stay on the control owner. Reload preserves play/stop state, transport phase and current global mutes. Kit reload changes machine/source/filter/resonator settings; sequence reload changes tempo, trigs and locks; page/preset reload changes only its selected track data.
+The portable core owns captures, atomic replacement and temporary/permanent restore points. One bounded transfer slot is ordered with normal commands; JSON parsing and file work stay on the control owner. Reload preserves play/stop state, transport phase and current global mutes. Kit reload changes track sounds, FX/LFOs, mixer and master/compressor bases; sequence reload changes tempo, trigs and locks. Track page/preset reload changes only its selected track sound data; mixer/master page reload scopes are documented in the page design.
 
 Desktop storage defaults to ignored `firmware/state/` (`python3 simulator/native.py --data-dir /path` overrides it). Working state checkpoints every 0.5 seconds and at clean exit; permanent saves change only on explicit save. Each has two checksummed generations, temp-file/fsync/rename commits and directory sync. Startup chooses the newest schema-valid copy; if neither is valid it reports an error and leaves files intact. One process may own a storage directory. Recent edits after the last checkpoint can be lost on abrupt termination; Seed power-loss recovery is unvalidated.
 
@@ -73,4 +75,11 @@ This is one active pattern, not the full project/bank/preset manager. Temporary 
 - MD note pitch uses playback-rate interpolation, including envelope-time changes, without an anti-alias filter. Drum gate release preserves one-shot tails.
 - M2K uses a local attack/release/velocity wrapper; stereo side output, full upstream effects/amp chain, legato and glide are absent. See vendor notes for SID routing, DIGI bank and reserved VOX controls.
 - All 42 machine candidates per track are preallocated for desktop assignment. Seed needs an actual memory/stack/flash budget and measured callback load.
-- Seed flash storage, full effects, MIDI/USB audio and panel firmware remain unimplemented. Qualify the selected 44.1 kHz clock/WM8731 configuration on Seed before expanding DSP; desktop success is not hardware evidence.
+- Seed flash storage, independent effects sequence lengths/rates, MIDI/USB audio and panel firmware remain unimplemented. Qualify the selected 44.1 kHz clock/WM8731 configuration on Seed before expanding DSP; desktop success is not hardware evidence.
+
+FX/MOD/mixer controls, DSP calibration and limits: [page design](../docs/firmware/signal/fx-mod-mixer.md). On Linux, MDKIT also builds a headless `libmd_live.so` for offline Python regressions; set `MD_LIVE_LIBRARY` to override its path. AudioQueue playback remains macOS-only.
+
+MD machine assignment (including initial tracks) loads the per-voice SOURCE defaults in
+`md-defaults.json`, imported from MDKit revision `96157fe4fbda17bf4cae3168f52437d8232e6570`
+(CC0-1.0). `tools/gen_emulator_catalog.py` validates coverage and generates the catalog
+defaults. Unused controls and M2K voices retain 64. Saved pattern loads retain their stored values.

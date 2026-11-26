@@ -126,7 +126,8 @@ float TrackFx::resonator(float input){
     float mix=reson_[3]/127.f;
     return input+(wet-input)*mix;
 }
-float TrackFx::process(float input){
+float TrackFx::process(float input){return process_filter(process_resonator(input));}
+float TrackFx::process_resonator(float input){
     if(clock_%32==0){
         quiet_=peak_<.001f?quiet_+1:0;peak_=0;
         unsigned limit=model_==4?64:(model_==3?338:1352)/32+2;
@@ -138,6 +139,9 @@ float TrackFx::process(float input){
     if(clock_%16==0)coefficients();
     float value=resonator(input);
     if(fade_&&!--fade_){clear_resonator();model_=reson_[0];resonator_coefficients();}
+    return value;
+}
+float TrackFx::process_filter(float value){
     if(drive_amount_>0){
         float boosted=value*drive_gain_;
         float saturated=boosted/(1+std::abs(boosted))*drive_makeup_;

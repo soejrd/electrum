@@ -2,11 +2,11 @@ import {renderDisplay} from './display/browser.js';
 import {connectPanel} from './connection.js';
 import {controls,leds,geometry,pageLed} from './manifest.js';
 const $=s=>document.querySelector(s),panel=$('#panel');
-const held=new Map(),events=[];let seq=0,cancelling=false;
+const held=new Map();let seq=0,cancelling=false;
 const elements=new Map();
-function emit(event){const e={v:1,seq:++seq,...event};events.push(e);if(events.length>150)events.shift();$('#events').textContent=events.map(e=>JSON.stringify(e)).reverse().join('\n');window.dispatchEvent(new CustomEvent('controller-input',{detail:e}));draw();}
+function emit(event){const e={v:1,seq:++seq,...event};window.dispatchEvent(new CustomEvent('controller-input',{detail:e}));draw();}
 function button(id,source,down){let sources=held.get(id);if(down){if(!sources){sources=new Set();held.set(id,sources);}if(sources.has(source))return;const first=!sources.size;sources.add(source);if(first)emit({type:'button',id,down:true});}else if(sources?.delete(source)&&!sources.size){held.delete(id);emit({type:'button',id,down:false,cancelled:cancelling});}refresh();}
-function refresh(){for(const c of controls)elements.get(c.id)?.classList.toggle('down',held.has(c.kind==='encoder'?`${c.id}-push`:c.id));$('#held').textContent=`Held: ${[...held.keys()].join(', ')||'none'}`;}
+function refresh(){for(const c of controls)elements.get(c.id)?.classList.toggle('down',held.has(c.kind==='encoder'?`${c.id}-push`:c.id));}
 function releaseAll(){window.dispatchEvent(new Event('controller-release'));cancelling=true;for(const [id,sources] of [...held])for(const source of [...sources])button(id,source,false);cancelling=false;}
 let master=.5;
 function turn(c,delta){if(c.kind==='analog'){master=Math.max(0,Math.min(1,master+delta*.01));emit({type:'analog',id:c.id,value:Number(master.toFixed(2))});}else emit({type:'encoder',id:c.id,delta});}
@@ -26,26 +26,46 @@ window.addEventListener('keyup',e=>{if(keys[e.code])button(keys[e.code],`key:${e
 window.addEventListener('blur',releaseAll);window.addEventListener('pagehide',releaseAll);document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseAll();});
 // Any future adapter must invoke this same release path when it disconnects.
 window.addEventListener('controller-disconnect',releaseAll);
-$('#release').onclick=releaseAll;$('#clear').onclick=()=>{events.length=0;$('#events').textContent='';};$('#regions').onchange=e=>panel.classList.toggle('identify',e.target.checked);
+
 for(const l of leds){if(l.id==='led-record'){const mask=document.createElement('div');mask.className='led-mask';mask.style.left=`${l.x/21.5}%`;mask.style.top=`${l.y/11.1}%`;panel.append(mask);}const el=document.createElement('div');el.className='led';el.title=l.id;el.dataset.id=l.id;el.style.left=`${l.x/21.5}%`;el.style.top=`${l.y/11.1}%`;panel.append(el);}
 let state=null;
-function draw(){ renderDisplay(state?.display,[$('#display'),$('#preview')]); }
+function draw(){ renderDisplay(state?.display,[$('#display')]); }
 
 function render(snapshot){
  state=snapshot;draw();
  for(const el of document.querySelectorAll('.led')){el.style.setProperty('--led','#202422');el.style.opacity='1';el.style.boxShadow='none';}
  const led=(id,color)=>{const el=document.querySelector(`.led[data-id="${id}"]`);if(el){el.style.setProperty('--led',color);el.style.boxShadow=`0 0 8px ${color}`;}};
- if(!state){$('#source-state').textContent='Disconnected — displayed state is unavailable.';$('#parameters').replaceChildren();return;}
+ if(!state)return;
  const track=state.tracks[state.viewTrack],edit=state.editStep<0?null:state.editStep;
  if(state.recording)track.steps.forEach((step,i)=>{let color=step.trig?'#69e4ac':'#202422';if(Object.keys(step.locks).length&&step.trig)color=state.lockEnabled?'#eebc61':'#8b8070';if(state.playhead===i)color='#f9ffff';led(`led-step-${i+1}`,color);});
  else state.trackHits.forEach((hit,i)=>led(`led-step-${i+1}`,hit?'#f9ffff':'#202422'));
  led('led-record',state.recording?'#ff3f3f':'#202422');
  led(pageLed(state.page),'#69e4ac');led(`led-bank-${state.selectedTrack+1}`,'#69e4ac');
- $('#source-state').textContent=`Track ${state.viewTrack+1} · ${track.machine} · ${state.recording?'RECORD / STEPS':'DEFAULT / TRACKS'} · ${state.transport} · ${state.tempo} BPM · ${state.lockEnabled?'locks enabled':'LOCK BYPASS (stored locks kept)'} · ${({trigger:'TRIGGER · LEN in 1/16 step units',filter:'FILTER · BASE/WIDTH',amp:'AMP',resonator:'RESONATOR',picker:'MACHINE SELECTION'})[state.page]??'SYNTH'} · ${edit===null?'base editing':`editing step ${edit+1}`}`;
- const body=$('#parameters');body.replaceChildren();
- track.controls.forEach((name,i)=>{const row=document.createElement('tr');const stored=edit===null?null:track.steps[edit].locks[String(i)];
-  // The effective column is supplied by the application; no browser lock resolver.
-  for(const value of ['ABCDEFGH'[i],name,track.base[i],stored??'—',state.editValues[i]]){const cell=document.createElement('td');cell.textContent=value;row.append(cell);}body.append(row);});
+
 }
 connectPanel(render,()=>window.dispatchEvent(new Event('controller-disconnect')));
 new ResizeObserver(()=>{const box=$('#display-opening').getBoundingClientRect();const scale=Math.max(1,Math.floor(Math.min(box.width/128,box.height/64)));Object.assign($('#display').style,{width:`${128*scale}px`,height:`${64*scale}px`});}).observe(panel);draw();
+
+const stateSession=crypto.randomUUID(),slots=$('#state-slots'),status=$('#state-status');
+async function stateRequest(op,event={}){
+ const response=await fetch('/api/'+op,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session:stateSession,event})});
+ const result=await response.json();if(!response.ok)throw Error(result.error||'State operation failed');return result;
+}
+async function refreshStates(){
+ try{const data=await stateRequest('test_states');slots.replaceChildren();
+ for(let slot=0;slot<8;slot++){
+  const item=data.slots[slot],group=document.createElement('div');group.className='test-slot';
+  const load=document.createElement('button');load.textContent=item?`${slot+1} · ${item}`:`${slot+1} · Empty`;load.disabled=!item;
+  load.onclick=()=>runState('test_load',slot);
+  const save=document.createElement('button');save.textContent='Save current';save.title=`Save current pattern to slot ${slot+1}`;
+  save.onclick=()=>{if(!item||confirm(`Replace test state ${slot+1}?`))runState('test_save',slot);};
+  group.append(load,save);slots.append(group);
+ }
+ }catch(error){status.textContent=error.message;}
+}
+async function runState(op,slot){
+ for(const button of slots.querySelectorAll('button'))button.disabled=true;
+ releaseAll();try{await stateRequest(op,{slot});status.textContent=op==='test_save'?`Saved state ${slot+1}`:`Loaded state ${slot+1}`;}
+ catch(error){status.textContent=error.message;}finally{await refreshStates();}
+}
+refreshStates();

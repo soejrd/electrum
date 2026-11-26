@@ -4,6 +4,8 @@ import argparse
 import ctypes as C
 import json
 import math
+import os
+import sys
 import pathlib
 import threading
 import time
@@ -20,11 +22,11 @@ def filter_cutoff_hz(encoded):
     return round(20*math.exp2(max(0,min(127,encoded))*math.log2(14700/20)/127))
 
 class StepSnapshot(C.Structure):
-    _fields_ = [('trig', C.c_int), ('source_locks', C.c_int*8), ('trigger_locks', C.c_int*4), ('filter_locks',C.c_int*8), ('resonator_locks',C.c_int*8), ('amp_locks',C.c_int*8)]
+    _fields_ = [('trig', C.c_int), ('source_locks', C.c_int*8), ('trigger_locks', C.c_int*4), ('filter_locks',C.c_int*8), ('resonator_locks',C.c_int*8), ('amp_locks',C.c_int*8), ('extra_locks',(C.c_int*8)*4)]
 class TrackSnapshot(C.Structure):
-    _fields_ = [('muted', C.c_int), ('machine', C.c_int), ('source_base', C.c_int*8), ('trigger_base', C.c_int*4), ('filter_base',C.c_int*8), ('resonator_base',C.c_int*8), ('amp_base',C.c_int*8), ('steps', StepSnapshot*16)]
+    _fields_ = [('muted', C.c_int), ('machine', C.c_int), ('source_base', C.c_int*8), ('trigger_base', C.c_int*4), ('filter_base',C.c_int*8), ('resonator_base',C.c_int*8), ('amp_base',C.c_int*8), ('extra_base',(C.c_int*8)*4), ('steps', StepSnapshot*16)]
 class InstrumentSnapshot(C.Structure):
-    _fields_ = [('playing', C.c_int), ('step', C.c_int), ('tempo', C.c_int), ('tracks', TrackSnapshot*16)]
+    _fields_ = [('playing', C.c_int), ('step', C.c_int), ('tempo', C.c_int), ('tracks', TrackSnapshot*16), ('master_base',(C.c_int*8)*4), ('master_locks',((C.c_int*8)*4)*16), ('pattern_name',C.c_int*33)]
 class ControlView(C.Structure):
     _fields_ = [(name, C.c_int) for name in ('recording','selected','view','edit_step','page','changed','folder','cursor','family','column','window','pending')]
 BUTTONS = {name:i for i,name in enumerate(('play','stop','record','track','shift','source','trigger'))}
@@ -32,11 +34,13 @@ BUTTONS.update({name:23+i for i,name in enumerate(('yes','no','up','down','left'
 BUTTONS['setting']=29
 BUTTONS['filter']=30
 BUTTONS['amp']=31
+BUTTONS['fx']=32
+BUTTONS['mod']=33
 BUTTONS.update({f'step-{i+1}':7+i for i in range(16)})
 
 class Application:
     def __init__(self, audio=True, data_dir=None):
-        self.lib = C.CDLL(str(ROOT / 'firmware/build/live/libmd_live.dylib'))
+        self.lib = C.CDLL(os.environ.get('MD_LIVE_LIBRARY',str(ROOT / ('firmware/build/live/libmd_live.dylib' if sys.platform=='darwin' else 'firmware/build/wsl/libmd_live.so'))))
         lib = self.lib
         lib.md_live_create.restype = C.c_void_p
         lib.md_live_start.argtypes = [C.c_void_p]
@@ -87,7 +91,7 @@ class Application:
             raise
 
     def valid_pattern(self, payload):
-        return isinstance(payload,bytes) and b"\0" not in payload and len(payload)<=128*1024 and bool(self.lib.md_live_pattern_valid(payload))
+        return isinstance(payload,bytes) and b"\0" not in payload and len(payload)<=256*1024 and bool(self.lib.md_live_pattern_valid(payload))
 
     def pattern_transfer(self, payload=None, part=0, track=0):
         # Called under the control-owner lock. Commands before this transfer are
@@ -141,7 +145,7 @@ class Application:
             self.lib.md_live_storage_saved(self.handle,target)
             code=1
         else:
-            part={2:0,6:0,7:1,8:2,9:3,10:4,11:5,12:6,13:7,14:8}[action]
+            part={2:0,6:0,7:1,8:2,9:3,10:4,11:5,12:6,13:7,14:8,15:9,16:10,17:11,18:12,19:13,20:14,21:15,22:16}[action]
             self.pattern_transfer(target,part,track)
             code=2
         self.save_working()
@@ -157,11 +161,28 @@ class Application:
         data=InstrumentSnapshot();self.lib.md_live_snapshot(self.handle,C.byref(data))
         tracks=[]
         for t,track in enumerate(data.tracks):
-            tracks.append(dict(machine=MACHINES[track.machine]['name'],controls=MACHINES[track.machine]['controls'],machineIndex=track.machine,base=list(track.source_base),triggerBase=list(track.trigger_base),filterBase=list(track.filter_base),resonatorBase=list(track.resonator_base),ampBase=list(track.amp_base),muted=bool(track.muted),steps=[dict(trig=bool(step.trig),locks={str(c):v for c,v in enumerate(step.source_locks) if v>=0},triggerLocks={str(c):v for c,v in enumerate(step.trigger_locks) if v>=0},filterLocks={str(c):v for c,v in enumerate(step.filter_locks) if v>=0},ampLocks={str(c):v for c,v in enumerate(step.amp_locks) if v>=0},resonatorLocks={str(c):v for c,v in enumerate(step.resonator_locks) if v>=0}) for step in track.steps]))
-        return dict(tracks=tracks,transport='playing' if data.playing else 'stopped',playhead=data.step,tempo=data.tempo)
+            tracks.append(dict(machine=MACHINES[track.machine]['name'],controls=MACHINES[track.machine]['controls'],machineIndex=track.machine,base=list(track.source_base),triggerBase=list(track.trigger_base),filterBase=list(track.filter_base),resonatorBase=list(track.resonator_base),ampBase=list(track.amp_base),extraBase=[list(p) for p in track.extra_base],muted=bool(track.muted),steps=[dict(trig=bool(step.trig),extraLocks=[{str(c):v for c,v in enumerate(p) if v>=0} for p in step.extra_locks],locks={str(c):v for c,v in enumerate(step.source_locks) if v>=0},triggerLocks={str(c):v for c,v in enumerate(step.trigger_locks) if v>=0},filterLocks={str(c):v for c,v in enumerate(step.filter_locks) if v>=0},ampLocks={str(c):v for c,v in enumerate(step.amp_locks) if v>=0},resonatorLocks={str(c):v for c,v in enumerate(step.resonator_locks) if v>=0}) for step in track.steps]))
+        return dict(patternName=''.join(chr(v) for v in data.pattern_name if v),masterBase=[list(p) for p in data.master_base],masterLocks=[[{str(c):v for c,v in enumerate(p) if v>=0} for p in step] for step in data.master_locks],tracks=tracks,transport='playing' if data.playing else 'stopped',playhead=data.step,tempo=data.tempo)
 
     def call(self,sid,op='snapshot',event=None):
         with self.lock:
+            if op in ('test_states','test_save','test_load'):
+                if not self.files:raise ValueError('Storage is not configured')
+                if op=='test_states':
+                    entries=[]
+                    for slot in range(8):
+                        payload=self.files.load(f'test-{slot+1}',self.valid_pattern)
+                        entries.append(json.loads(payload)['name'] if payload else None)
+                    return dict(slots=entries)
+                slot=event.get('slot')
+                if type(slot) is not int or not 0<=slot<8:raise ValueError('Invalid test slot')
+                kind=f'test-{slot+1}'
+                if op=='test_save':self.files.save(kind,self.pattern_transfer(),self.valid_pattern)
+                else:
+                    payload=self.files.load(kind,self.valid_pattern)
+                    if payload is None:raise ValueError('Empty test slot')
+                    self.pattern_transfer(payload);self.save_working()
+                return dict(ok=True)
             now=time.monotonic()
             for k in list(self.sessions):
                 if now-self.sessions[k]['seen']>2:
@@ -197,7 +218,8 @@ class Application:
     def snapshot(self,session):
         s=self.state();ui=ControlView()
         self.lib.md_live_view(self.handle,session['slot'],time.monotonic(),C.byref(ui))
-        edit=ui.edit_step;view=ui.view;page={0:'source',1:'trigger',2:'picker',3:'filter',4:'resonator',5:'amp'}[ui.page]
+        track_hits=[s['transport']=='playing' and t['steps'][max(s['playhead'],0)]['trig'] and not t['muted'] for t in s['tracks']]
+        edit=ui.edit_step;view=ui.view;page={0:'source',1:'trigger',2:'picker',3:'filter',4:'resonator',5:'amp',6:'fx',7:'lfo1',8:'lfo2',9:'mixer1',10:'mixer2',11:'master',12:'compressor',13:'delay',14:'reverb'}[ui.page]
         track=s['tracks'][view]
         for item in s['tracks']:
             item['sourceBase']=item['base'];item['sourceControls']=item['controls']
@@ -213,11 +235,27 @@ class Application:
                     step['sourceLocks']=step['locks']
                     canonical=step['filterLocks' if page=='filter' else 'ampLocks' if page=='amp' else 'resonatorLocks']
                     step['locks']={str(i):canonical[str(c)] for i,c in enumerate(order) if str(c) in canonical}
+        if page in ('fx','lfo1','lfo2'):
+            index={'fx':0,'lfo1':1,'lfo2':2}[page]
+            labels=['SRR','DRIVE','CURVE','TYPE','SR.RT','DELAY','REVERB'] if page=='fx' else ['SPD','MULT','FADE','DEST','WAVE','SPH','MODE','DEP']
+            for item in s['tracks']:
+                order=[0,1,2,6,5,3,4] if page=='fx' else list(range(8))
+                item['base']=[item['extraBase'][index][c] for c in order];item['controls']=labels
+                for step in item['steps']:step['locks']={str(i):step['extraLocks'][index][str(c)] for i,c in enumerate(order) if str(c) in step['extraLocks'][index]}
+        if page in ('mixer1','mixer2'):
+            first=8 if page=='mixer2' else 0
+            # All eight controls address independent tracks, independent of selection.
+            track=dict(track,base=[s['tracks'][t]['extraBase'][3][0] for t in range(first,first+8)],controls=[f'TRK{t+1}' for t in range(first,first+8)],steps=[dict(trig=False,locks={str(i):s['tracks'][first+i]['steps'][step]['extraLocks'][3]['0'] for i in range(8) if '0' in s['tracks'][first+i]['steps'][step]['extraLocks'][3]}) for step in range(16)])
+            s['tracks'][view]=track
+        if page in ('master','compressor','delay','reverb'):
+            index={'master':0,'compressor':1,'delay':2,'reverb':3}[page]
+            labels={0:['VOL','DRIVE','DELAY RETURN','REVERB RETURN'],1:['THR','ATK','REL','MUP','RAT','SCS','SCF','MIX'],2:['TIME','PING','WIDTH','FDBK','HPF','LPF','REV','VOL'],3:['PRE','DEC','FREQ','GAIN','HPF','LPF','WIDTH','VOL']}[index]
+            track=dict(track,base=s['masterBase'][index][:len(labels)],controls=labels,steps=[dict(trig=False,locks=step[index]) for step in s['masterLocks']]);s['tracks'][view]=track
         stored=track['steps'][edit]['locks'] if edit>=0 else {}
         effective=[stored.get(str(c),v) for c,v in enumerate(track['base'])]
         playing=s['transport']=='playing'
-        s.update(storageError=self.storage_error,page=page,selectedTrack=ui.selected,viewTrack=view,editStep=edit,editValues=effective,recording=bool(ui.recording),lockEnabled=True,audio=True,trackHits=[playing and t['steps'][max(s['playhead'],0)]['trig'] and not t['muted'] for t in s['tracks']])
-        s['display']=dict(v=5,viewId=ui.page,windowId=ui.window,muteMask=sum(1<<i for i,t in enumerate(s['tracks']) if t['muted']),pendingMuteMask=ui.pending,pickerFolder=ui.folder,pickerCursor=ui.cursor,pickerFamily=ui.family,pickerColumn=ui.column,connected=True,track=view+1,machineId=MACHINES[track['machineIndex']]['id'],playing=playing,selectedParameter=ui.changed,selectedValue=effective[ui.changed] if ui.changed<len(effective) else 0,editStep=edit if edit>=0 else 255,locksEnabled=True,lockMask=sum(1<<int(c) for c in stored),bpmTenths=s['tempo']*10,base=track['base']+[0]*(8-len(track['base'])),stored=[stored.get(str(c),255) for c in range(8)],effective=effective+[0]*(8-len(effective)),levels=[255]*3,loopBar=255)
+        s.update(storageError=self.storage_error,page=page,selectedTrack=ui.selected,viewTrack=view,editStep=edit,editValues=effective,recording=bool(ui.recording),lockEnabled=True,audio=True,trackHits=track_hits)
+        s['display']=dict(v=6,patternName=s['patternName'],viewId=ui.page,windowId=ui.window,muteMask=sum(1<<i for i,t in enumerate(s['tracks']) if t['muted']),pendingMuteMask=ui.pending,pickerFolder=ui.folder,pickerCursor=ui.cursor,pickerFamily=ui.family,pickerColumn=ui.column,connected=True,track=view+1,machineId=MACHINES[track['machineIndex']]['id'],playing=playing,selectedParameter=ui.changed,selectedValue=effective[ui.changed] if ui.changed<len(effective) else 0,editStep=edit if edit>=0 else 255,locksEnabled=True,lockMask=sum(1<<int(c) for c in stored),bpmTenths=s['tempo']*10,base=track['base']+[0]*(8-len(track['base'])),stored=[stored.get(str(c),255) for c in range(8)],effective=effective+[0]*(8-len(effective)),levels=[s['tracks'][view]['ampBase'][7],s['tracks'][view]['extraBase'][0][3],s['tracks'][view]['extraBase'][0][4]],loopBar=255)
         if page=='amp':
             encoded=effective[4]
             hz=s['tempo']/120*2**encoded if encoded<9 else .25*12000**((encoded-9)/118)

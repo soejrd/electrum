@@ -10,6 +10,7 @@ void Engine::reset(std::uint32_t seed) {
     machine_.note_off();
     machine_.reset();
     base_.fill(64);
+    sounding_=applied_=base_;modulation_={};
     machine_.set_base(base_);
     head_ = count_ = 0;
     position_ = release_at_ = 0;
@@ -54,11 +55,13 @@ bool Engine::passes(std::uint8_t probability) {
 void Engine::apply(const Event& event) {
     if(event.kind == Kind::base) {
         base_ = event.base;
+        sounding_=applied_=base_;
         machine_.set_base(base_);
     } else if(passes(event.hit.trigger.probability)) {
         // Replace an active gate. Its old expiry can no longer release this hit.
         if(gate_) machine_.note_off();
         machine_.note_on(event.hit, base_);
+        sounding_=base_;for(int c=0;c<8;++c)if(event.hit.lock_mask&(1<<c))sounding_[c]=event.hit.locks[c];applied_=sounding_;
         last_note_=event.hit.trigger.note;++hits_;
         release_at_ = position_ + event.hit.trigger.gate_samples;
         gate_ = true;
@@ -84,6 +87,8 @@ bool Engine::render(float* mono, std::uint32_t frames) {
         if(count_) until = std::min(until, events_[head_].frame);
         if(gate_) until = std::min(until, release_at_);
         const auto n = static_cast<std::uint32_t>(until - position_);
+        Controls adjusted=sounding_;for(int c=0;c<8;++c)adjusted[c]=static_cast<uint8_t>(std::clamp(int(adjusted[c])+modulation_[c],0,127));
+        if(adjusted!=applied_){machine_.set_base(adjusted);applied_=adjusted;}
         machine_.render(mono, n);
         mono += n;
         position_ = until;

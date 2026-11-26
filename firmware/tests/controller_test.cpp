@@ -10,7 +10,7 @@ int main(){
     assert(controller.encoder(0,0,1,1.1));
     assert(controller.button(0,step,false,1.2));
     instrument.render(nullptr,0);md::InstrumentSnapshot s;instrument.snapshot(s);
-    assert(s.tracks[0].steps[4].trig==1);assert(s.tracks[0].steps[4].source_locks[0]==65);
+    assert(s.tracks[0].steps[4].trig==1);assert(s.tracks[0].steps[4].source_locks[0]==md::machine_defaults[0][0]+1);
     controller.button(0,step,true,2);controller.release(0);controller.button(0,step,false,2.1);
     instrument.render(nullptr,0);instrument.snapshot(s);assert(s.tracks[0].steps[4].trig==1);
     controller.button(0,step,true,3);controller.button(0,step,false,3.6);
