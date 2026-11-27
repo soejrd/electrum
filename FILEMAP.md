@@ -30,6 +30,7 @@
 | Path | Purpose |
 | --- | --- |
 | `firmware/README.md` | Development entry point: current runtime, ownership, build and checks |
+| `firmware/CLAUDE.md`, `firmware/scripts/check.sh` | Agent rules and one-command build/test |
 | `firmware/requirements.md` | Intended behavior, signal path and open decisions |
 | `docs/firmware/signal/fx-mod-mixer.md` | FX, two LFO pages, mixer/master behavior and checks |
 | `docs/firmware/signal/amp.md` | AMP page layout, audition behavior and checks |

@@ -17,3 +17,6 @@ __pycache__/
 /hardware/enclosure/*.bak
 
 /firmware/state/
+
+# Claude Code personal settings
+/.claude/settings.local.json
