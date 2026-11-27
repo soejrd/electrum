@@ -2,19 +2,20 @@
 # SPDX-License-Identifier: MIT
 # Launch the two-track sequencer demo (examples/05_two_track.scd).
 #
-#   firmware/scripts/md_sequence.sh
-#   MD_TEMPO=96 firmware/scripts/md_sequence.sh
-#   MD_RECORD=1 firmware/scripts/md_sequence.sh    # 8 s to ~/md_two_track.wav
+#   firmware/legacy-sc/scripts/md_sequence.sh
+#   MD_TEMPO=96 firmware/legacy-sc/scripts/md_sequence.sh
+#   MD_RECORD=1 firmware/legacy-sc/scripts/md_sequence.sh    # 8 s to ~/md_two_track.wav
 #
 # Needs SuperCollider 3.14 in /Applications and the plugin built in
 # firmware/build. Uses its own scsynth on MD_PORT (default 57131) at 44100 Hz,
 # so an open SuperCollider IDE is untouched. Nothing is installed.
 #
-# Stop: Ctrl-C here, or from another terminal: firmware/scripts/md_sequence_stop.sh
+# Stop: Ctrl-C here, or from another terminal: firmware/legacy-sc/scripts/md_sequence_stop.sh
 set -euo pipefail
 
 HERE="${0:A:h}"
-FW="${HERE:h}"
+LEGACY="${HERE:h}"
+FW="${LEGACY:h}"
 SC_APP="${SC_APP:-/Applications/SuperCollider.app}"
 SCLANG="${SC_APP}/Contents/MacOS/sclang"
 PORT="${MD_PORT:-57131}"
@@ -63,8 +64,8 @@ PY
 trap cleanup EXIT INT TERM HUP
 
 export MD_PORT="${PORT}" MD_TEMPO="${MD_TEMPO:-120}"
-"${SCLANG}" --include-path "${FW}/sc" --include-path "${FW}/sc/generated" \
-    "${FW}/examples/05_two_track.scd" &
+"${SCLANG}" --include-path "${LEGACY}/sc" --include-path "${LEGACY}/sc/generated" \
+    "${LEGACY}/examples/05_two_track.scd" &
 SCLANG_PID=$!
 echo "${SCLANG_PID}" > "${PIDFILE}"
 trap 'kill -INT "${SCLANG_PID}" 2>/dev/null || true' INT TERM HUP

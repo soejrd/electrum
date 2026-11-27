@@ -14,8 +14,8 @@
  *   MD_SYNTAX_ONLY=1      parse and stop (no server, no audio)
  *
  * Usage (the launch script supplies the class include path):
- *   firmware/scripts/md_stress.sh
- *   MD_TRACKS=20 firmware/scripts/md_stress.sh
+ *   firmware/legacy-sc/scripts/md_stress.sh
+ *   MD_TRACKS=20 firmware/legacy-sc/scripts/md_stress.sh
  *
  * The MD_* UGens are defined at 44.1 kHz only; this script requests 44100 and
  * refuses to play at any other rate rather than detuning. Node order matters:
@@ -23,7 +23,7 @@
  * buses in the same block, so tracks sit at the head and the master at the
  * tail. Tracks write to shared dry/delay/reverb buses allocated once.
  *
- * Stop: Ctrl-C in the launch script, or firmware/scripts/md_stop.sh.
+ * Stop: Ctrl-C in the launch script, or firmware/legacy-sc/scripts/md_stop.sh.
  * See docs/pi-measurement.md; no Pi measurement has been taken.
  */
 (
@@ -237,7 +237,7 @@ srv.waitForBoot {
 
     "md_stress running: % tracks, % machine types".format(
         nTracks, voices.size).postln;
-    "  stop: Ctrl-C, or firmware/scripts/md_stop.sh".postln;
+    "  stop: Ctrl-C, or firmware/legacy-sc/scripts/md_stop.sh".postln;
     "  voices: %".format(voices).postln;
 
     if(doRecord) {

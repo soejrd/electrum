@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT
  * gen_synthdefs.scd - run under sclang to emit one SynthDef per buildable
- * voice. Requires firmware/sc in the language startup include paths.
- * See firmware/tests/README.md.
+ * voice. Requires firmware/legacy-sc/sc in the language startup include paths.
+ * See firmware/legacy-sc/README.md.
  *
  *   sclang -l /path/to/sclang_conf.yaml -D gen_synthdefs.scd
  */

@@ -13,7 +13,8 @@ import subprocess
 import tempfile
 from sequencer_latch_check import bundle, message
 
-FW = Path(__file__).resolve().parents[1]
+LEGACY = Path(__file__).resolve().parents[1]
+FW = LEGACY.parent
 APP = '/Applications/SuperCollider.app/Contents'
 
 
@@ -46,7 +47,7 @@ SynthDef(\startup_constant, { Out.ar(16, DC.ar(0.5).dup) }).writeDefFile(dir);
 )''')
         core = os.environ.get('SC_CLASS_LIBRARY')
         includes = ['--include-path', core] if core else []
-        run([args.sclang, *includes, '--include-path', str(FW / 'sc'), '-D', str(script)],
+        run([args.sclang, *includes, '--include-path', str(LEGACY / 'sc'), '-D', str(script)],
             env=dict(os.environ, MD_STARTUP_DEFS=d))
 
         def render(messages):

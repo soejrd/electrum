@@ -7,8 +7,8 @@
     "           needs reference/out/trx-b2-sine.h and -sd-data.h.)",
     "blocked:   TU includes headers under reference/out whose private tables",
     "           are absent locally and are NOT to be reconstructed.",
-    "Generated files (md_voice_registry.c, md_voice_voices.inc, sc/generated) are",
-    "produced from this file by firmware/tools/gen_sc_classes.py."
+    "Generated files (src/md_voice_registry.c, src/md_voice_voices.inc, legacy-sc/sc/generated) are",
+    "produced from this file by firmware/legacy-sc/tools/gen_sc_classes.py."
   ],
   "buildable": [
     { "c_symbol": "md_voice_efm_bd", "sc_suffix": "EFM_BD", "display": "EFM-BD", "machine_id": 32,

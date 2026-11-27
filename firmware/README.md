@@ -44,7 +44,7 @@ python3 simulator/tests/native_fx_setup.py
 
 `MDKIT` requires private headers already present in `reference/out`; do not fabricate, regenerate or commit replacements. `PANEL` (EFM-BD/SD) and `EFM_BD` provide builds without private tables or SuperCollider. Default `ALL` is the older SC subset. The generated [dependency audit](docs/dependency-audit.md) lists table requirements.
 
-Optional `-DMD_MONO2K_REFERENCE_DIR=/path/to/mono2k` enables oscillator comparisons against the pinned upstream checkout named in the vendor README. Clear it with `-DMD_MONO2K_REFERENCE_DIR=` if unavailable. These tests establish bounded parity, not full preset equivalence, listening acceptance or Seed capacity. SC remains a comparison reference: [checks](tests/README.md), [examples](examples/README.md).
+Optional `-DMD_MONO2K_REFERENCE_DIR=/path/to/mono2k` enables oscillator comparisons against the pinned upstream checkout named in the vendor README. Clear it with `-DMD_MONO2K_REFERENCE_DIR=` if unavailable. These tests establish bounded parity, not full preset equivalence, listening acceptance or Seed capacity. SC remains a comparison reference in [legacy-sc](legacy-sc/README.md): [checks](legacy-sc/README.md#checks), [examples](legacy-sc/examples/README.md).
 
 ## Adding machines and interactions
 
@@ -56,7 +56,7 @@ sh simulator/display/build.sh
 node simulator/display/test.mjs
 ```
 
-The generator owns `machines.json`, `src/core/catalog.h`, the MDKIT registry and CMake source list; display generation consumes that catalog. `voices.json` and `tools/gen_sc_classes.py` belong to the older SC subset. Keep imported source notices and pinned provenance beside the source. Test duplicate instances, assignment/reset, source/trigger locks, gate release and callback-size independence.
+The generator owns `machines.json`, `src/core/catalog.h`, the MDKIT registry and CMake source list; display generation consumes that catalog. `legacy-sc/voices.json` and `legacy-sc/tools/gen_sc_classes.py` belong to the older SC subset. Keep imported source notices and pinned provenance beside the source. Test duplicate instances, assignment/reset, source/trigger locks, gate release and callback-size independence.
 
 Pages and modal windows belong in Controller and the shared display renderer. Define input consumption and entry/exit transitions; cancel held-step edits on modal entry. MUTE has one session owner: SHIFT-up commits its prepared batch, while NO/cancel/release/expiry discards it. Repeated entry is idempotent; new sessions inherit no window or held modifiers. Run all four interaction regressions after changing this behavior.
 

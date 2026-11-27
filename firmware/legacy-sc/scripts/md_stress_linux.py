@@ -2,7 +2,7 @@
 """Run the same stress graph on Linux, with an already-running JACK server.
 
 Example: MD_SC_PLUGINS=$HOME/.local/lib/SuperCollider/plugins \
-  python3 firmware/scripts/md_stress_linux.py --seconds 60 --tracks 16
+  python3 firmware/legacy-sc/scripts/md_stress_linux.py --seconds 60 --tracks 16
 SC_BIN may name the directory containing installed sclang/scsynth.
 Ctrl-C stops only this launch's private server and language process.
 """
@@ -24,7 +24,8 @@ def main():
     args = ap.parse_args()
     if args.seconds < 1:
         ap.error('--seconds must be positive')
-    fw = Path(__file__).resolve().parents[1]
+    legacy = Path(__file__).resolve().parents[1]
+    fw = legacy.parent
     env = os.environ.copy()
     if env.get('SC_BIN'):
         env['PATH'] = env['SC_BIN'] + os.pathsep + env.get('PATH', '')
@@ -42,10 +43,10 @@ def main():
         probe.bind(('127.0.0.1', args.port))
     env.update(MD_TRACKS=str(args.tracks), MD_BLOCK=str(args.block),
                MD_RUN_SECONDS=str(args.seconds), MD_PORT=str(args.port), MD_RECORD='0')
-    command = [language, '--include-path', str(fw/'sc')]
+    command = [language, '--include-path', str(legacy/'sc')]
     if env.get('SC_CLASS_LIBRARY'):
         command += ['--include-path', env['SC_CLASS_LIBRARY']]
-    command += ['-D', str(fw/'examples/04_stress.scd')]
+    command += ['-D', str(legacy/'examples/04_stress.scd')]
     proc = subprocess.Popen(command, env=env)
     def interrupted(*_):
         raise KeyboardInterrupt

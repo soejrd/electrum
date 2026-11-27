@@ -3,7 +3,7 @@ __pycache__/
 *.pyc
 /firmware/build/
 /firmware/vendor/
-/firmware/tests/synthdefs/
+/firmware/legacy-sc/tests/synthdefs/
 
 # Local agent scratch files and permission-recovery reports
 /.tmp-*/

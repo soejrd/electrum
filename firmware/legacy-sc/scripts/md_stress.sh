@@ -2,20 +2,21 @@
 # SPDX-License-Identifier: MIT
 # Launch the live stress demo (examples/04_stress.scd) on macOS.
 #
-#   firmware/scripts/md_stress.sh                 # 16 tracks, live audio
-#   MD_TRACKS=20 firmware/scripts/md_stress.sh    # 20-voice stress case
-#   MD_RECORD=1 firmware/scripts/md_stress.sh     # 20 s to ~/md_stress_live.wav
+#   firmware/legacy-sc/scripts/md_stress.sh                 # 16 tracks, live audio
+#   MD_TRACKS=20 firmware/legacy-sc/scripts/md_stress.sh    # 20-voice stress case
+#   MD_RECORD=1 firmware/legacy-sc/scripts/md_stress.sh     # 20 s to ~/md_stress_live.wav
 #
 # Requires SuperCollider 3.14 in /Applications and the plugin built in
-# firmware/build. Runs sclang with firmware/sc on its include path; it does not
+# firmware/build. Runs sclang with firmware/legacy-sc/sc on its include path; it does not
 # install anything into ~/Library. The demo uses its own scsynth on MD_PORT
 # (default 57130), so an open SuperCollider IDE is not affected.
 #
-# Stop: Ctrl-C here, or from another terminal: firmware/scripts/md_stop.sh
+# Stop: Ctrl-C here, or from another terminal: firmware/legacy-sc/scripts/md_stop.sh
 set -euo pipefail
 
 HERE="${0:A:h}"
-FW="${HERE:h}"
+LEGACY="${HERE:h}"
+FW="${LEGACY:h}"
 SC_APP="${SC_APP:-/Applications/SuperCollider.app}"
 SCLANG="${SC_APP}/Contents/MacOS/sclang"
 PORT="${MD_PORT:-57130}"
@@ -68,8 +69,8 @@ trap cleanup EXIT INT TERM HUP
 # SuperCollider's Qt runtime probes CPU features through sysctl; the macOS
 # sandbox can block that, so run this as a normal user process.
 export MD_PORT="${PORT}" MD_TRACKS="${MD_TRACKS:-16}"
-"${SCLANG}" --include-path "${FW}/sc" --include-path "${FW}/sc/generated" \
-    "${FW}/examples/04_stress.scd" &
+"${SCLANG}" --include-path "${LEGACY}/sc" --include-path "${LEGACY}/sc/generated" \
+    "${LEGACY}/examples/04_stress.scd" &
 SCLANG_PID=$!
 echo "${SCLANG_PID}" > "${PIDFILE}"
 # Forward interactive stop signals to sclang, then let cleanup run.
