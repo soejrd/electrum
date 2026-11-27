@@ -17,13 +17,14 @@ is quantised to the server block (64 samples here). Both routes are driven at
 the same quantised sample, which is why they can be compared exactly.
 
 Usage:
-    python3 firmware/tests/sequencer_latch_check.py \
+    python3 firmware/legacy-sc/tests/sequencer_latch_check.py \
         --scsynth /path/to/scsynth --plugins /path/to/stock/plugins
 """
 import argparse, math, os, struct, subprocess, sys, tempfile
 from pathlib import Path
 
-FW = Path(__file__).resolve().parents[1]
+LEGACY = Path(__file__).resolve().parents[1]
+FW = LEGACY.parent
 SR = 44100
 BLOCK = 64                     # server block for the control-rate comparison
 WINDOW = 4096
@@ -104,7 +105,7 @@ def sc_hits(scsynth, plugins, voice, idx, base, values, step, tmp):
         base_args += [c, float(base) if c == controls[idx] else 64.0]
     msgs = [
         bundle(0, [message('/d_load', str(
-            FW / 'tests' / 'synthdefs' / (name + '.scsyndef')))]),
+            LEGACY / 'tests' / 'synthdefs' / (name + '.scsyndef')))]),
         bundle(0, [message('/s_new', name, 1000, 0, 0)]),
         bundle(0, [message('/n_set', 1000, *base_args)]),
     ]

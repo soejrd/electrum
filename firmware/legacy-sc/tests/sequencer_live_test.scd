@@ -7,7 +7,7 @@
  * routines) while leaving unrelated nodes alone.
  *
  * MD_PORT selects the private server (default 57159). Uses 44100 Hz only.
- * Run:  sclang -l <config> -D firmware/tests/sequencer_live_test.scd
+ * Run:  sclang -l <config> -D firmware/legacy-sc/tests/sequencer_live_test.scd
  */
 (
 var port = ("MD_PORT".getenv ?? "57159").asInteger;

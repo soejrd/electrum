@@ -5,7 +5,7 @@
  * from a `trig` control (TrigControl + Trig1) and passes the per-hit `lock*`
  * inputs straight to the voice UGen, matching what MDTwoTrack's defs do.
  *
- *   sclang -l <config> firmware/tests/gen_gate_probes.scd
+ *   sclang -l <config> firmware/legacy-sc/tests/gen_gate_probes.scd
  */
 (
 var outDir = thisProcess.nowExecutingPath.dirname +/+ "synthdefs";

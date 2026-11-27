@@ -279,6 +279,6 @@ assert.deepEqual(Buffer.from(browser.renderBytes(namedMixer)),frame(mixerStart))
 assert.deepEqual(Buffer.from(browser.renderBytes(states[hzStart])),frame(hzStart));
 assert.deepEqual(Buffer.from(browser.renderBytes(states[0].slice(0,50))),frame(0));
 const metadata=fs.readFileSync(path.join(here,'metadata.h'),'utf8');
-const voices=JSON.parse(fs.readFileSync(path.join(here,'../../firmware/voices.json'))).buildable;
+const voices=JSON.parse(fs.readFileSync(path.join(here,'../../firmware/legacy-sc/voices.json'))).buildable;
 for(const suffix of ['EFM_BD','TRX_SD'])for(const label of voices.find(v=>v.sc_suffix===suffix).controls)assert(metadata.includes('"'+label+'"'));
 console.log(`PASS: ${states.length} deterministic native/WASM frames match byte-for-byte; guards + ASan/UBSan; no WASM imports; both machine inventories.`);

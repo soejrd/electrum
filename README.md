@@ -19,6 +19,6 @@ The macOS emulator runs sixteen tracks with 30 MD drum and twelve M2K synth mach
 ## Navigate
 
 - [File map](FILEMAP.md): where information and code live
-- [Agent guide](AGENTS.md): how to work in this repository
+- [Agent guide](CLAUDE.md): how to work in this repository (firmware: [firmware/CLAUDE.md](firmware/CLAUDE.md))
 - [Task board](TASKS.md): work and dependencies
 - [Reference material](reference/): manuals, artwork and datasheets

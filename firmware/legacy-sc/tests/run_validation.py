@@ -3,7 +3,8 @@
 import argparse, json, math, os, struct, subprocess, tempfile
 from pathlib import Path
 
-FW = Path(__file__).resolve().parents[1]
+LEGACY = Path(__file__).resolve().parents[1]
+FW = LEGACY.parent
 def string(s):
     b = s.encode() + b'\0'
     return b + b'\0' * (-len(b) % 4)
@@ -28,7 +29,7 @@ def main():
     ap.add_argument('--scsynth', required=True)
     ap.add_argument('--plugins', required=True, help='SC stock plugin directory')
     args = ap.parse_args()
-    voices = json.loads((FW/'voices.json').read_text())['buildable']
+    voices = json.loads((LEGACY/'voices.json').read_text())['buildable']
     with tempfile.TemporaryDirectory(prefix='md-validation-') as directory:
         d = Path(directory)
         for v in voices:
@@ -55,7 +56,7 @@ def main():
                     # Deterministic ordering: controls before triggers.
                     scenario.write_text('\n'.join(line for _, line in sorted(events, key=lambda x:(x[0], x[1].startswith('trigger'))))+'\n')
                     run([FW/'build/md_render', '--voice', suffix, '--script', scenario, '--frames', frames, '--chunk', 37, '--raw', d/'native.raw'])
-                    score = [bundle(0, [message('/d_load', str(FW/'tests/synthdefs'/(defname+'.scsyndef')))])]
+                    score = [bundle(0, [message('/d_load', str(LEGACY/'tests/synthdefs'/(defname+'.scsyndef')))])]
                     score += [bundle((start+frame)/44100, msgs) for frame, msgs in sorted(commands.items())]
                     score.append(bundle((start+frames)/44100, [message('/n_free',1000)]))
                     (d/'score.osc').write_bytes(b''.join(struct.pack('>i',len(b))+b for b in score))

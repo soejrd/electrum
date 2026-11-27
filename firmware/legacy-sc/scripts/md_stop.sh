@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # Stop the live stress demo started by md_stress.sh.
 #
-#   firmware/scripts/md_stop.sh
+#   firmware/legacy-sc/scripts/md_stop.sh
 #
 # First asks the demo's private scsynth instance on MD_PORT (default 57130) to
 # quit, then, if it is still there, terminates the sclang process that launched
@@ -10,7 +10,8 @@
 set -euo pipefail
 
 HERE="${0:A:h}"
-FW="${HERE:h}"
+LEGACY="${HERE:h}"
+FW="${LEGACY:h}"
 PORT="${MD_PORT:-57130}"
 PIDFILE="${TMPDIR:-/tmp}/md_stress_${PORT}.pid"
 SCSYNTH="/Applications/SuperCollider.app/Contents/Resources/scsynth"

@@ -12,10 +12,10 @@
  *   MD_SYNTAX_ONLY=1    parse and stop (no server, no audio)
  *
  * Usage (the launch script supplies the class include path):
- *   firmware/scripts/md_sequence.sh
- *   MD_TEMPO=96 firmware/scripts/md_sequence.sh
+ *   firmware/legacy-sc/scripts/md_sequence.sh
+ *   MD_TEMPO=96 firmware/legacy-sc/scripts/md_sequence.sh
  *
- * Stop: Ctrl-C, or firmware/scripts/md_sequence_stop.sh.
+ * Stop: Ctrl-C, or firmware/legacy-sc/scripts/md_sequence_stop.sh.
  *
  * Live commands (evaluate in this process or adapt for the simulator):
  *   ~mdSeq.setTempo(96)                    tempo changes at the next step
@@ -79,7 +79,7 @@ srv.waitForBoot {
     ~mdSeqPattern = pat;
     app.start(pat);
 
-    "  stop: Ctrl-C, or firmware/scripts/md_sequence_stop.sh".postln;
+    "  stop: Ctrl-C, or firmware/legacy-sc/scripts/md_sequence_stop.sh".postln;
     "  commands: ~mdSeq.snapshot, .setTempo, .toggleTrig, .setLock, "
         ".removeLock, .setLockEnabled, .stop".postln;
 

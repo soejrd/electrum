@@ -2,7 +2,7 @@
  * validation.scd - run in sclang to build one SynthDef per voice.
  *
  * The resulting .scsyndef files are fed to scsynth in non-real-time mode by
- * firmware/tests/run_validation.py, which compares the plugin's output against
+ * firmware/legacy-sc/tests/run_validation.py, which compares the plugin's output against
  * the native reference renderer sample for sample.
  *
  * Usage:  sclang tests/validation.scd

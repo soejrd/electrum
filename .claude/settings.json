@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(firmware/scripts/check.sh:*)",
+      "Bash(cmake:*)",
+      "Bash(ctest:*)",
+      "Bash(python3 simulator/tests/*)",
+      "Bash(python3 firmware/tools/gen_emulator_catalog.py)",
+      "Bash(sh simulator/display/build.sh)",
+      "Bash(node simulator/display/test.mjs)",
+      "Bash(make -C firmware/seed/*)"
+    ],
+    "deny": [
+      "Bash(make *program-dfu*)",
+      "Edit(reference/out/**)",
+      "Write(reference/out/**)"
+    ]
+  }
+}

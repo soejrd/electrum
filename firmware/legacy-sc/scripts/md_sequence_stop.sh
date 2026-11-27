@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # Stop the two-track sequencer started by md_sequence.sh.
 #
-#   firmware/scripts/md_sequence_stop.sh
+#   firmware/legacy-sc/scripts/md_sequence_stop.sh
 #
 # Asks the demo's private scsynth on MD_PORT (default 57131) to quit, then, if it
 # is still there, terminates the sclang process that launched it. It never

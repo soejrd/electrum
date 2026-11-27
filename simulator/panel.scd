@@ -6,7 +6,7 @@ var audioPort = ("MD_PANEL_AUDIO".getenv ?? "57140").asInteger;
 var opts = ServerOptions.new, srv, app, pat, seq, sessions, queue, json, snapshot, handle;
 var selectedParameter = 255, changedUntil = 0, changedValue = 0;
 var recording = false, lastTrackHits = Array.fill(2, -100.0), observeHits;
-var voiceMetadata = (root +/+ "firmware/voices.json").parseJSONFile["buildable"];
+var voiceMetadata = (root +/+ "firmware/legacy-sc/voices.json").parseJSONFile["buildable"];
 var selected = 0, audio = ("MD_PANEL_SILENT".getenv ?? "0") != "1";
 json = { |x|
     if(x.isNil) { "null" } {

@@ -7,7 +7,7 @@
  * lead dispatch) independently of audible parameter settling. Audible settling
  * is measured separately by sequencer_audio_check.py.
  *
- * Run:  sclang -l <config> firmware/tests/sequencer_test.scd
+ * Run:  sclang -l <config> firmware/legacy-sc/tests/sequencer_test.scd
  * Exit code 0 = all passed, 1 = a failure.
  */
 (

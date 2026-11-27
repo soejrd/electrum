@@ -30,6 +30,7 @@
 | Path | Purpose |
 | --- | --- |
 | `firmware/README.md` | Development entry point: current runtime, ownership, build and checks |
+| `firmware/CLAUDE.md`, `firmware/scripts/check.sh` | Agent rules and one-command build/test |
 | `firmware/requirements.md` | Intended behavior, signal path and open decisions |
 | `docs/firmware/signal/fx-mod-mixer.md` | FX, two LFO pages, mixer/master behavior and checks |
 | `docs/firmware/signal/amp.md` | AMP page layout, audition behavior and checks |
@@ -39,7 +40,8 @@
 | `firmware/machines.json` | Generated playable catalog (MD and M2K) |
 | `firmware/vendor-src/mono2k/` | Imported engines, license and provenance |
 | `firmware/docs/dependency-audit.*` | Generated private-table dependency inventory |
-| `firmware/tests/`, `firmware/sc/`, `firmware/examples/` | Native checks and retained SC comparison reference |
+| `firmware/tests/` | Native checks |
+| `firmware/legacy-sc/` | Retained SuperCollider comparison reference (classes, demos, `voices.json`, SC checks) |
 | `simulator/README.md` | Emulator launch and controls |
 | `simulator/display/README.md` | Shared display renderer and binary contract |
 | `reference/` | Source voices, manuals, panel artwork and datasheets |

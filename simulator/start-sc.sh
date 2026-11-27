@@ -33,7 +33,7 @@ PY
 }
 trap cleanup EXIT
 trap 'exit 0' INT TERM HUP
-"$SCLANG" --include-path "$HERE" -D -u "$MD_PANEL_OSC" --include-path "$HERE/../firmware/sc" --include-path "$HERE/../firmware/sc/generated" "$HERE/panel.scd" &
+"$SCLANG" --include-path "$HERE" -D -u "$MD_PANEL_OSC" --include-path "$HERE/../firmware/legacy-sc/sc" --include-path "$HERE/../firmware/legacy-sc/sc/generated" "$HERE/panel.scd" &
 LANG_PID=$!
 python3 "$HERE/bridge.py" --port "$HTTP_PORT" --osc-port "$MD_PANEL_OSC" &
 HTTP_PID=$!

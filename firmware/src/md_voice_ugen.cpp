@@ -239,6 +239,6 @@ void mdVoiceRender(MDVoiceUGen *unit, float *out, const float *trig,
 
 /* ----------------------------------------------------------------------- *
  * Per-voice unit definitions. The list is generated from the buildable set;
- * see firmware/tools/gen_sc_classes.py and firmware/voices.json.
+ * see firmware/legacy-sc/tools/gen_sc_classes.py and firmware/legacy-sc/voices.json.
  * ----------------------------------------------------------------------- */
 #include "md_voice_voices.inc"

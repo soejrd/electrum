@@ -53,7 +53,7 @@ set(MD_VOICE_INCLUDES
 
 # Buildable voices only. EFM/PI-MA/TRX-CH compiles against the checked-in tree
 # alone; TRX-SD additionally includes the private boot tables under the
-# untracked reference/out directory (see voices.json). See firmware/voices.json
+# untracked reference/out directory. See firmware/legacy-sc/voices.json
 # and firmware/docs/dependency-audit.md.
 set(MD_VOICE_SOURCES
     "${MD_ROOT}/reference/machines/efm/bd/md_efm_bd.c"
