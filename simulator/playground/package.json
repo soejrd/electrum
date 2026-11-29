@@ -1,0 +1,9 @@
+{
+  "name": "md-oled-playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "parity": "node tools/parity.mjs"
+  }
+}

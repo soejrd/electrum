@@ -1,0 +1,29 @@
+/* VOICE: bench tool for a hardware designer. IDEA: the OLED sits on a dark panel like the real controller.
+   PICTURE: the live 128x64 display, big. COLOUR: graphite panel, OLED tint, one amber accent. TYPE: system UI + mono readouts.
+   LAYOUT: stage on the left, controls on the right; stacks under 800px. */
+:root{color-scheme:dark;--bg:#14171a;--panel:#1d2227;--line:#2c343b;--ink:#e6edf2;--dim:#8a98a3;--acc:#ffb23f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:14px max(4vw,14px);border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0}.sub{color:var(--dim);font-size:13px}code{font:12px ui-monospace,monospace;color:var(--acc)}
+nav{display:flex;gap:6px;margin-left:auto}nav a{padding:8px 14px;border-radius:8px;color:var(--dim);text-decoration:none;min-height:40px;display:flex;align-items:center}
+nav a.on{background:var(--panel);color:var(--ink);box-shadow:inset 0 -2px var(--acc)}
+main{padding:16px max(4vw,14px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:20px;align-items:start}
+.stage{background:#000;border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:10px;justify-items:center}
+canvas{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+.stage canvas{border:1px solid #222;background:#000}
+.col{display:grid;gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+h2{font-size:13px;margin:0;color:var(--dim);font-weight:600}
+label{display:flex;align-items:center;gap:8px;font-size:14px;min-height:32px}label span{color:var(--dim);min-width:3.2em}
+input[type=range]{flex:1;accent-color:var(--acc);min-height:28px}select,button{font:inherit;color:var(--ink);background:#262d33;border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:40px;cursor:pointer}
+button:hover,select:hover{border-color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:6px}.row>*{flex:0 0 auto}.val{font:13px ui-monospace,monospace;color:var(--acc);min-width:2.6em;text-align:right}
+.sliders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 10px}.sliders label{flex-direction:column;align-items:stretch;gap:0}.sliders label span{font-size:12px}
+.catalog{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{background:#000;border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;gap:4px;justify-items:center;cursor:pointer;text-align:center}
+.tile.sel{border-color:var(--acc)}.tile b{font-size:13px}.tile small{color:var(--dim);font-size:11.5px;line-height:1.3}.tile.fw b::after{content:' · fw';color:var(--dim);font-weight:400}
+.pad{display:grid;grid-template-columns:repeat(3,48px);gap:6px;justify-content:center}.pad button{padding:0}
+.hint{color:var(--dim);font-size:13px;margin:0}.copy{font-size:13px}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}nav{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.gridc{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start;justify-items:stretch}.gridc .tile{cursor:default}
