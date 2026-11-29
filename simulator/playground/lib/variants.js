@@ -26,32 +26,18 @@ export const variants = [
       pixel(fb, X, Y, 1); if (i % 4 === 0) pixel(fb, px(cx(x), 9, a), py(cy(y) + 6, 9, a), 1); }
     const a = 48 + idiv(v * 32, 127);
     line(fb, cx(x), cy(y) + 6, px(cx(x), 8, a), py(cy(y) + 6, 8, a)); rect(fb, cx(x) - 1, cy(y) + 5, 3, 3, 1); }},
-  {id:'orbit', name:'Orbit + trail', note:'Dot on a ring with a fading 3-dot trail', draw(fb,x,y,v,c){
-    ring(fb, cx(x), cy(y), 8); const a = sweep(v), p = sweep(c.prev ?? v), d = a === p ? 0 : a > p ? -1 : 1;
-    for (let k = 3; k >= 1; k--) { const t = a + d * k * 2; if (d) pixel(fb, px(cx(x), 8, t), py(cy(y), 8, t), 1); }
-    disc(fb, px(cx(x), 8, a), py(cy(y), 8, a), 1); }},
   {id:'bar-h', name:'Slider', note:'Horizontal track with thumb and quarter ticks', draw(fb,x,y,v){
     rect(fb, x + 2, y + 9, 20, 1, 1); for (let i = 0; i < 5; i++) rect(fb, x + 2 + i * 5, y + 12, 1, 2, 1);
     const t = x + 2 + idiv(v * 18, 127); rect(fb, t - 1, y + 5, 4, 8, 1); rect(fb, t, y + 7, 2, 4, 0); }},
   {id:'bar-v', name:'Level bar', note:'Dotted well that fills from the bottom, like the mixer', draw(fb,x,y,v){
     rect(fb, x + 9, y + 1, 6, 1, 1); vdots(fb, x + 11, y + 3, 14); const h = idiv(v * 15, 127);
     rect(fb, x + 9, y + 17 - h, 6, h, 1); }},
-  {id:'segments', name:'LED segments', note:'Two columns of eight blocks, lit from the bottom; unlit ones are hollow dots', draw(fb,x,y,v){
-    const lit = idiv(v * 8 + 126, 127);
-    for (let i = 0; i < 8; i++) for (let c = 0; c < 2; c++) { const X = x + 3 + c * 10, Y = y + 16 - i * 2;
-      if (i < lit) rect(fb, X, Y, 8, 1, 1); else { pixel(fb, X, Y, 1); pixel(fb, X + 7, Y, 1); } } }},
   {id:'center-bar', name:'Center bar', note:'Bipolar: fills outwards from a dotted centre line', draw(fb,x,y,v){
     vdots(fb, x + 12, y + 2, 16); rect(fb, x + 1, y + 9, 22, 1, 1);
     const w = idiv(((v < 64 ? 64 - v : v - 64) * 11) + 31, 63); if (v >= 64) rect(fb, x + 12, y + 6, w, 7, 1); else rect(fb, x + 12 - w, y + 6, w, 7, 1); }},
   {id:'spokes', name:'Spoke fan', note:'Eight spokes grow with the value', draw(fb,x,y,v){
     for (let i = 0; i < 8; i++) { const a = i * 8, len = 2 + idiv(v * 6, 127) + (i & 1 ? 0 : 1);
       line(fb, cx(x), cy(y), px(cx(x), len, a), py(cy(y), len, a)); } pixel(fb, cx(x), cy(y), 1); }},
-  {id:'ripples', name:'Ripples', note:'Animated: ring count = value, a ripple expands over time', animated:true, draw(fb,x,y,v,c){
-    const n = 1 + idiv(v * 3, 127); for (let i = 0; i < n; i++) ring(fb, cx(x), cy(y), 2 + i * 2 + 0);
-    const r = 1 + ((c.t / 110 | 0) % 9); if (v) ring(fb, cx(x), cy(y), r); }},
-  {id:'wave', name:'Wave', note:'Animated: amplitude = value, phase scrolls', animated:true, draw(fb,x,y,v,c){
-    let prev = 0; for (let i = 0; i < 22; i++) { const s = SIN[((i * 5) + (c.t / 40 | 0)) & 63], nxt = 9 - idiv(s * idiv(v * 7, 127), 256);
-      if (i) line(fb, x + 1 + i - 1, y + prev, x + 1 + i, y + nxt); prev = nxt; } }},
   {id:'pulse-core', name:'Pulse core', note:'Animated: disc whose radius follows value and breathes', animated:true, draw(fb,x,y,v,c){
     const r = 1 + idiv(v * 6, 127) + (c.t / 180 & 1 && v > 8 ? 1 : 0); ring(fb, cx(x), cy(y), 8); disc(fb, cx(x), cy(y), r); }},
   {id:'dots-matrix', name:'Dot matrix', note:'4×3 grid of dots lighting in a snake order', draw(fb,x,y,v){
@@ -62,6 +48,8 @@ export const variants = [
 ];
 
 // Existing firmware control artwork, exposed under the same interface.
-export const firmwareVariants = KIND_NAMES.map(name => ({id:'fw-' + name.toLowerCase(), name:'fw ' + name.toLowerCase(), note:'Existing firmware control (dials.h)', firmware:true,
+// Dropped from the lab (still used by the real pages): the controls below were replaced by the chosen page dials in pagedials.js.
+const LAB_DROPPED = new Set(['HIGHPASS', 'LOWPASS', 'MODEL', 'TONE', 'STRUCTURE', 'POSITION', 'EXCITE', 'RESONANCE', 'DRIVE', 'PAN']);
+export const firmwareVariants = KIND_NAMES.filter(n => !LAB_DROPPED.has(n)).map(name => ({id:'fw-' + name.toLowerCase(), name:'fw ' + name.toLowerCase(), note:'Existing firmware control (dials.h)', firmware:true,
   draw(fb, x, y, v) { draw_dial(fb, x, y, K[name], v); }}));
 export const allVariants = [...variants, ...firmwareVariants];

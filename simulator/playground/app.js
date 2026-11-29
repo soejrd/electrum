@@ -6,6 +6,8 @@ import {allVariants, variants} from './lib/variants.js';
 import {TWEENS, TWEEN_NAMES, DRIVERS} from './lib/anim.js';
 import {patterns} from './lib/patterns.js';
 import {makeLfoScreen, lfoVariants} from './lib/lfo.js';
+import {mountPages, overlayPage} from './pages-tab.js';
+import {pageLabVariants} from './lib/pagedials.js';
 {
 const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
 const root = document.getElementById('root');
@@ -48,12 +50,13 @@ function mountScreens() {
     if (sweeping) { const p = (t / 25 | 0) % 254, v = p < 128 ? p : 254 - p; st.effective = st.effective.map(() => v); sls.forEach(s => s.set(v)); if (st.selectedParameter !== 255) st.selectedValue = v; }
     else if (st.selectedParameter !== 255) st.selectedValue = st.effective[st.selectedParameter];
     const fb = renderState(packState(st), undefined, layout);
+    overlayPage(fb, st, t);
     if (st.viewId === V.LFO1 || st.viewId === V.LFO2) lfoScreen(fb, st, t, (machines.find(m => m.id === st.machineId) || machines[0]).labels);
     paint(canvas, fb, {...look, scale: fit()}); copy.onclick = () => copyC(fb, copy); }};
 }
 
 // ---------- Dial lab ----------
-const labVariants = [...allVariants, ...lfoVariants];
+const labVariants = [...allVariants, ...lfoVariants, ...pageLabVariants];
 function mountDials() {
   const s = {value: 64, driver: 'manual', tween: 'ease', slot: 0, assigned: [], editing: false};
   for (let i = 0; i < 8; i++) s.assigned[i] = variants[i % variants.length];
@@ -104,7 +107,7 @@ function mountUi() {
   return {frame(t) { now = t; const fb = createFb(); cur.draw(fb, st, t, () => A, () => B); paint(canvas, fb, {...look, scale: fit()}); }};
 }
 
-const tabs = {screens: mountScreens, dials: mountDials, ui: mountUi}; let mod = null;
+const tabs = {screens: mountScreens, pages: () => mountPages(root, {$, sl, lookCard, look, fit}), dials: mountDials, ui: mountUi}; let mod = null;
 function route() { root.style.gridTemplateColumns = ''; const k = tabs[location.hash.slice(1)] ? location.hash.slice(1) : 'screens'; root.replaceChildren();
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.hash === '#' + k)); mod = tabs[k](); }
 addEventListener('hashchange', route); route();

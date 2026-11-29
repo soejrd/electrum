@@ -244,7 +244,10 @@ function render_view(s, fb) {
       draw_dial(fb, cx - 12, cy - 9, kinds[i], value);
     } else if (view === V.FILTER) {
       const kinds = [K.ATTACK, K.DECAY, K.REGULAR, K.DRIVE, K.REGULAR, K.REGULAR, K.RESONANCE, K.BIPOLAR];
-      if (i === 4) draw_base_width(fb, cx - 12, cy - 9, value, s[6] === 5 ? s[5] : s[28 + 5]);
+      if (i === 4) {
+        draw_base_width(fb, cx - 12, cy - 9, value, s[6] === 5 ? s[5] : s[28 + 5]);
+        if (L.v2) for (const [px, py] of [[1, 1], [48, 1], [1, 17], [48, 17]]) pixel(fb, cx - 12 + px, cy - 9 + py, 0);  // 1px corner radius
+      }
       else if (i !== 5) draw_dial(fb, cx - 12, cy - 9, kinds[i], value);
     } else if (view === V.RESONATOR) {
       const kinds = [K.BIPOLAR, K.REGULAR, K.EXCITE, K.DECAY, K.MODEL, K.TONE, K.STRUCTURE, K.POSITION];
