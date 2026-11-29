@@ -5,7 +5,7 @@ import {machines} from './lib/metadata.js';
 import {allVariants, variants} from './lib/variants.js';
 import {TWEENS, TWEEN_NAMES, DRIVERS} from './lib/anim.js';
 import {patterns} from './lib/patterns.js';
-import {mountLfo} from './lfo-tab.js';
+import {makeLfoScreen, lfoVariants} from './lib/lfo.js';
 {
 const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
 const root = document.getElementById('root');
@@ -34,9 +34,9 @@ function mountScreens() {
   const view = $(`<select>${VIEWS.map((n, i) => `<option value="${i}">${n}</option>`).join('')}</select>`); view.value = st.viewId; view.onchange = () => st.viewId = +view.value;
   const mach = $(`<select>${machines.map(m => `<option value="${m.id}">${m.family}-${m.role}</option>`).join('')}</select>`); mach.onchange = () => st.machineId = +mach.value;
   const sel = $(`<select><option value="255">none</option>${[...Array(8)].map((_, i) => `<option>${i}</option>`).join('')}</select>`); sel.onchange = () => st.selectedParameter = +sel.value;
-  let layout = 'v2long'; const lay = $('<select><option value="v2long">Layout: header v2 · 5-letter labels</option><option value="v2">Layout: header v2 · 4-letter labels</option><option value="firmware">Layout: firmware today</option></select>'); lay.onchange = () => layout = lay.value;
+  const layout = 'v2long', lfoScreen = makeLfoScreen();   // locked: header v2 + 5-letter labels
   const win = $('<select><option value="0">no window</option><option value="1">MUTE</option><option value="2">STORAGE menu</option><option value="3">NOTICE</option></select>'); win.onchange = () => { st.windowId = +win.value; st.pendingMuteMask = st.windowId === 2 ? 0 : st.windowId === 3 ? 1 : 3; };
-  col.append($('<div class="card"><h2>Screen</h2></div>')); const c1 = col.lastChild; const r = $('<div class="row"></div>'); r.append(lay, view, mach, sel, win); c1.append(r);
+  col.append($('<div class="card"><h2>Screen</h2></div>')); const c1 = col.lastChild; const r = $('<div class="row"></div>'); r.append(view, mach, sel, win); c1.append(r);
   const play = $('<button class="on">Playing</button>'); play.onclick = () => play.classList.toggle('on', st.playing = !st.playing);
   const lock = $('<button>Locks on</button>'); lock.onclick = () => { st.lockMask = st.lockMask ? 0 : 255; lock.classList.toggle('on', !!st.lockMask); };
   const sweep = $('<button>Sweep all</button>'); let sweeping = false; sweep.onclick = () => sweep.classList.toggle('on', sweeping = !sweeping);
@@ -47,10 +47,13 @@ function mountScreens() {
   return {frame(t) {
     if (sweeping) { const p = (t / 25 | 0) % 254, v = p < 128 ? p : 254 - p; st.effective = st.effective.map(() => v); sls.forEach(s => s.set(v)); if (st.selectedParameter !== 255) st.selectedValue = v; }
     else if (st.selectedParameter !== 255) st.selectedValue = st.effective[st.selectedParameter];
-    const fb = renderState(packState(st), undefined, layout); paint(canvas, fb, {...look, scale: fit()}); copy.onclick = () => copyC(fb, copy); }};
+    const fb = renderState(packState(st), undefined, layout);
+    if (st.viewId === V.LFO1 || st.viewId === V.LFO2) lfoScreen(fb, st, t, (machines.find(m => m.id === st.machineId) || machines[0]).labels);
+    paint(canvas, fb, {...look, scale: fit()}); copy.onclick = () => copyC(fb, copy); }};
 }
 
 // ---------- Dial lab ----------
+const labVariants = [...allVariants, ...lfoVariants];
 function mountDials() {
   const s = {value: 64, driver: 'manual', tween: 'ease', slot: 0, assigned: [], editing: false};
   for (let i = 0; i < 8; i++) s.assigned[i] = variants[i % variants.length];
@@ -65,8 +68,8 @@ function mountDials() {
   const ctl = $('<div class="card"><h2>Drive</h2></div>'); const r = $('<div class="row"></div>'); r.append(slots, dr, tw, ed); ctl.append(r, val);
   col.append(ctl, lookCard(), $('<div class="card"><h2>Notes</h2><p class="hint">Tweens are integer-only (snap / linear / ease / spring) so the same smoothing can run in the firmware frame loop. Animated variants use the frame time <code>t</code> in ms; in firmware pass a frame counter.</p></div>'));
   const cat = $('<div class="catalog"></div>'); root.append(cat); const mini = [];
-  const mk = () => allVariants.map(() => TWEENS[s.tween]()); let tweens = mk(), slotTw = [...Array(8)].map(() => TWEENS[s.tween]()); const prev = new Map();
-  allVariants.forEach((v, i) => { const t = $(`<div class="tile ${v.firmware ? 'fw' : ''}"><canvas width="144" height="114"></canvas><b>${v.name}</b><small>${v.note}</small></div>`);
+  const mk = () => labVariants.map(() => TWEENS[s.tween]()); let tweens = mk(), slotTw = [...Array(8)].map(() => TWEENS[s.tween]()); const prev = new Map();
+  labVariants.forEach((v, i) => { const t = $(`<div class="tile ${v.firmware ? 'fw' : ''}"><canvas width="144" height="114"></canvas><b>${v.name}</b><small>${v.note}</small></div>`);
     t.onclick = () => { s.assigned[s.slot] = v; }; cat.append(t); mini.push(t); });
   return {frame(t) {
     if (s.driver !== 'manual') { s.value = DRIVERS[s.driver](t); val.set(s.value); }
@@ -77,7 +80,7 @@ function mountDials() {
     slotTw.forEach((tw2, i) => { const cx = LAYOUTS.v2.x0 + 12 + (i % 4) * LAYOUTS.v2.pitch, cy = i < 4 ? 20 : 48, v = tw2.step(s.value), p = prev.get(i) ?? v; prev.set(i, v);
       s.assigned[i].draw(fb, cx - 12, cy - 9, v, {t, prev: p, editing: s.editing && i === s.slot}); });
     paint(canvas, fb, {...look, scale: fit()});
-    allVariants.forEach((v, i) => { const c = mini[i].querySelector('canvas'), f = createFb(); const val2 = tweens[i].step(s.value); v.draw(f, 0, 0, val2, {t, prev: val2, editing: s.editing}); mini[i].classList.toggle('sel', s.assigned[s.slot] === v);
+    labVariants.forEach((v, i) => { const c = mini[i].querySelector('canvas'), f = createFb(); const val2 = tweens[i].step(s.value); v.draw(f, 0, 0, val2, {t, prev: val2, editing: s.editing}); mini[i].classList.toggle('sel', s.assigned[s.slot] === v);
       const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 144, 114); g.fillStyle = '#e8f4ff'; for (let y = 0; y < 19; y++) for (let x = 0; x < 24; x++) if ((f[(y >> 3) * 128 + x] >> (y & 7)) & 1) g.fillRect(x * 6, y * 6, 5, 5); });
   }};
 }
@@ -101,7 +104,7 @@ function mountUi() {
   return {frame(t) { now = t; const fb = createFb(); cur.draw(fb, st, t, () => A, () => B); paint(canvas, fb, {...look, scale: fit()}); }};
 }
 
-const tabs = {screens: mountScreens, dials: mountDials, ui: mountUi, lfo: () => mountLfo(root, {$, sl, lookCard, look, fit})}; let mod = null;
+const tabs = {screens: mountScreens, dials: mountDials, ui: mountUi}; let mod = null;
 function route() { root.style.gridTemplateColumns = ''; const k = tabs[location.hash.slice(1)] ? location.hash.slice(1) : 'screens'; root.replaceChildren();
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.hash === '#' + k)); mod = tabs[k](); }
 addEventListener('hashchange', route); route();

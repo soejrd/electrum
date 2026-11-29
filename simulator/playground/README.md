@@ -60,6 +60,6 @@ Chosen in `lib/sidebar.js` (`HEADER` constants and `drawTrackHeader()`): 18px wi
 
 `lib/fb.js`: `rrect`/`rframe` (1px corner radius: the four outermost pixels removed), `scrollbar` (checkerboard track, hollow outlined 5px thumb), `textP` (proportional glyphs, constant 1px gap; fixes the font's blank cell columns). Windows use `window_()` in `lib/patterns.js` (hard 2px shadow, rounded frame, inverted title bar).
 
-## LFO dials (exploration)
+## LFO page (final design)
 
-`npm run dev` (from this folder, no install needed) serves the playground at http://localhost:5173 with caching off. The **LFO dials** tab (`lfo-tab.js`, `lib/lfo.js`) compares LFO page variants: wave + phase in one dial (turn = wave, push + turn = phase), destination styles (section tag, section map, wheel, two-slot wide) and Digitone-style value boxes, with tuning sliders.
+`npm run dev` (from this folder, no install needed) serves the playground at http://localhost:5173 with caching off. The **Screens** tab draws LFO 1 / LFO 2 with the final LFO page design from `lib/lfo.js` (`makeLfoScreen()`): SPD half gauge, MULT/MODE value boxes, FADE curve box, DEST section tab with a pop-up destination list while it changes, wave + phase as one wide cycle over encoders E and F, DEP bipolar dial. Sizes live in `LFO`. The new controls also appear in the Dial lab (`lfoVariants`).
