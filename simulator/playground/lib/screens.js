@@ -164,7 +164,7 @@ function picker_v2(fb, s) {
   let machine = 0; machines.forEach((m, i) => { if (m.id === s[3]) machine = i; });
   const m = machines[machine]; drawTrackHeader(fb, {track: s[2], family: m.family, role: m.role, vol: s[36] > 127 ? 0 : s[36], delay: s[37] > 127 ? 0 : s[37], reverb: s[38] > 127 ? 0 : s[38]});
   text(fb, L.x0, 1, 'MACHINE', 1, 5);
-  rrect(fb, 96, 0, 15, 7, 1); rrect(fb, 112, 0, 16, 7, 1);
+  rect(fb, 96, 0, 15, 7, 1); rect(fb, 112, 0, 16, 7, 1);
   text(fb, 96, 1, ((s[0] === 2 || s[0] >= 6) && s[39] >= 1 && s[39] <= 8 ? String(s[39]) : '-') + ':8', 0, 4); number(fb, 119, 1, idiv(s[10] | (s[11] << 8), 10), 0);
   const assigned = m.family + (m.family.endsWith('+') ? '' : '-') + m.role;
   const folder = s[41] === 1 ? 1 : 0, focus = s[44], family = s[43] < 3 ? s[43] : 0, famLetter = ['T', 'E', 'P'][family];
@@ -211,7 +211,7 @@ function render_view(s, fb) {
   } else if (s[4] && !mixer && title_len <= 10) {
     for (let x = 0; x < 3; x++) rect(fb, 84 + x, 1 + x, 1, 5 - 2 * x, 1);
   }
-  box(fb, 96, 0, 15, 7, 1); box(fb, 112, 0, 16, 7, 1);
+  rect(fb, 96, 0, 15, 7, 1); rect(fb, 112, 0, 16, 7, 1);  // status boxes stay square in every layout
   const count = ((s[0] === 2 || s[0] >= 6) && s[39] >= 1 && s[39] <= 8 ? String(s[39]) : '-') + ':8';
   text(fb, 96, 1, count, 0, 4);
   number(fb, 119, 1, idiv(s[10] | (s[11] << 8), 10), 0);

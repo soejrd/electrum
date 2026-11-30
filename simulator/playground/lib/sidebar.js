@@ -1,6 +1,6 @@
 // Locked track header (left column), 18px wide. h = {track,family,role,vol,delay,reverb}; vol/delay/reverb 0..127.
 // All numbers below are the chosen design; port to source.c as rect/pixel calls with these constants.
-import {rect, rrect, pixel, textP, idiv} from './fb.js';
+import {rect, pixel, textP, idiv} from './fb.js';
 import {label_font} from './font.js';
 
 export const HEADER = {
@@ -17,8 +17,8 @@ function machineName(fb, x, y, family, role, on) { textP(fb, x, y, family, on, 1
 
 export function drawTrackHeader(fb, h) {
   const c = HEADER, vy = c.trackH + c.gap;
-  rrect(fb, 0, 0, c.width, c.trackH, 1); big(fb, c.left, 1, two(h.track), 0);
-  rrect(fb, 0, vy, c.width, c.voiceH, 1); machineName(fb, c.left, vy + 1, h.family, h.role, 0);
+  rect(fb, 0, 0, c.width, c.trackH, 1); big(fb, c.left, 1, two(h.track), 0);
+  rect(fb, 0, vy, c.width, c.voiceH, 1); machineName(fb, c.left, vy + 1, h.family, h.role, 0);
   const v = c.vol, k = lit(h.vol, v.rows);
   for (let i = 0; i < v.rows; i++) { const y = v.bottom - i * v.pitch;
     if (i < k) rect(fb, v.x, y, v.w, v.rowH, 1); else { pixel(fb, v.x, y, 1); pixel(fb, v.x + v.w - 1, y, 1); } }
