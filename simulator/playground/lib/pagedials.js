@@ -5,6 +5,9 @@
 import {pixel, rect, line, ring, disc, hdots, vdots, rframe, idiv, textP, textPWidth} from './fb.js';
 import {SIN, COS} from './anim.js';
 import {K, draw_dial} from './dials.js';
+import {variants} from './variants.js';
+import {rbox, valueBox} from './lfo.js';
+const halfGauge = variants.find(d => d.id === 'needle-gauge'), centerBar = variants.find(d => d.id === 'center-bar');
 
 // ---------- helpers ----------
 const ctext = (fb, cx, y, s, on = 1) => textP(fb, cx - idiv(textPWidth(s), 2), y, s, on, 1);
@@ -199,9 +202,106 @@ export const FILTER = {
   ENV: [{id: 'fw', name: 'Env ± (kept)', note: 'Firmware bipolar dial', draw(fb, x, y, v) { draw_dial(fb, x, y, K.BIPOLAR, v); }}],
 };
 
+// ---------- AMP ----------
+// What the parameters do (firmware/src/core/amp.h, fx_parameters.h):
+//   CURV: exponent 4^((v-64)/64) on both attack and decay; 64 = straight, <64 bows out (fast), >64 bows in (slow start, snappy tail).
+//   TYPE: ONE (full attack+decay, gate ignored), GATE (holds while the gate is open), LOOP (re-attacks while the gate is open).
+//   AMF:  0..8 = tempo tags 1/2..1/512, 9..127 = 0.25 Hz .. 3 kHz exponential. Slow = tremolo, above ~20 Hz it becomes a tone (sidebands).
+//   AMD:  gain = 1 - d + d*sin. 0 = no modulation, 64 = full tremolo (dips to silence), 127 = the sine flips sign = ring modulation.
+export const AMP_TYPES = ['ONE', 'GATE', 'LOOP'];
+export const ampTypeIndex = v => v < 3 ? v : Math.min(2, idiv(v * 3, 128));
+/** AMF raw value -> position on the free log scale 0..127 (tempo tags placed where they land at 120 BPM: 1/2 = 1 Hz). */
+const amfPos = v => v < 9 ? 9 + idiv((v + 2) * 871, 100) : v;   // tempo tags sit where they land on the Hz axis (120 BPM): 1/2 = 1 Hz .. 1/512 = 256 Hz
+/** AMF label: tempo tags show their division. */
+const amfLabel = v => v < 9 ? '1/' + (2 << v) : 'AMF';
+/** Phase step per pixel (LUT steps x16) for AMF position p: 0.5 cycle per 22px at the bottom, doubling every 24 steps, capped at a 3px period (2px aliases to a flat line). */
+function amfStep(p) { const q = clamp(p - 9, 0, 118), o = idiv(q, 24), f = q % 24; return Math.min(341, idiv(64 * 16 * ((24 + f) << o), 24 * 44)); }
+/** Gain x256 for depth d (0..127) at LUT phase a: 1 - d + d*sin. Range -256..256. */
+const ampGain = (d, a) => 256 - idiv(d * 256, 127) + idiv(d * SIN[a & 63], 127);
+const scrollPx = t => idiv(t, 60);   // animated tiles scroll ~16 px/s; denser waves therefore pulse faster
+
+/** CURV shape: blend of straight and cubic, p and result 0..256. */
+function curveAt(p, v) {
+  const w = v < 64 ? 64 - v : v - 64, q = 256 - p;
+  const cubic = v < 64 ? 256 - idiv(q * q * q, 65536) : idiv(p * p * p, 65536);
+  return idiv(p * (64 - w) + cubic * w, 64);
+}
+function plot(fb, x0, n, fy) { let prev = fy(0); for (let i = 1; i <= n; i++) { const y = fy(i); line(fb, x0 + i - 1, prev, x0 + i, y); prev = y; } }
+
+/** TYPE pictograms in a 22x12 box: envelope shapes. */
+function ampTypeIcon(fb, x, y, type) {
+  const b = y + 11;
+  hdots(fb, x, b, 22);
+  if (type === 0) { line(fb, x + 1, b, x + 5, y + 1); line(fb, x + 5, y + 1, x + 20, b); }                                     // ONE: one hump
+  else if (type === 1) { line(fb, x + 1, b, x + 4, y + 1); rect(fb, x + 4, y + 1, 11, 1, 1); line(fb, x + 14, y + 1, x + 20, b); }   // GATE: hold plateau
+  else for (let k = 0; k < 3; k++) { const s = x + 1 + k * 7; line(fb, s, b, s + 2, y + 1); line(fb, s + 2, y + 1, s + 7, b); }   // LOOP: repeats
+}
+/** TYPE with the gate drawn underneath (24x19): what the envelope does while the key is held and after release. */
+function ampTypeGate(fb, x, y, type) {
+  const g0 = x + 2, g1 = x + 15, b = y + 13, top = y + 2;
+  rect(fb, g0, y + 16, g1 - g0, 2, 1); hdots(fb, g1 + 1, y + 17, 7);           // gate bar (held), then released
+  vdots(fb, g1, y + 1, 13);                                                     // release moment
+  hdots(fb, x + 1, b, 23);
+  if (type === 0) { line(fb, g0, b, g0 + 3, top); line(fb, g0 + 3, top, g0 + 11, b); }
+  else if (type === 1) { line(fb, g0, b, g0 + 3, top); rect(fb, g0 + 3, top, g1 - g0 - 3, 1, 1); line(fb, g1, top, x + 21, b); }
+  else { for (let k = 0; k < 3; k++) { const s = g0 + k * 5; line(fb, s, b, s + 1, top); line(fb, s + 1, top, s + 5, b); } }
+}
+
+/** AM'd carrier: vertical bars every 2px whose height follows |gain|. w px, centre cy, half-height h. */
+function amBars(fb, x, cy, w, h, d, p, t) {
+  const st = amfStep(p), off = t === undefined ? 0 : scrollPx(t);
+  for (let i = 0; i < w; i += 2) { const g = ampGain(d, (((i + off) * st) >> 4) + 48), a = idiv((g < 0 ? -g : g) * h + 128, 256);
+    rect(fb, x + i, cy - a, 1, a * 2 + 1, 1); }
+}
+/** Gain curve: unity at y+top, zero at the dotted mid line, -1 at the bottom (ring-mod zone). */
+function gainCurve(fb, x, y, w, h, d, p, t) {
+  const st = amfStep(p), off = t === undefined ? 0 : scrollPx(t), half = idiv(h - 1, 2), mid = y + half;
+  hdots(fb, x, mid, w);
+  plot(fb, x, w - 1, i => mid - idiv(ampGain(d, (((i + off) * st) >> 4) + 48) * half, 256));
+}
+
+/** Symmetric AM wave: amplitude = depth (0 = flat on the centre line), density = AMF, scrolls with time. */
+function amWave(fb, x0, w, mid, half, d, p, t) {
+  const st = amfStep(p), off = scrollPx(t);
+  plot(fb, x0, w - 1, i => mid - idiv(idiv(d * SIN[(((i + off) * st) >> 4) & 63], 127) * half, 256));
+}
+
+export const AMP = {
+  ATK: [{id: 'fw', name: 'Attack (kept)', note: 'Firmware attack tile', draw(fb, x, y, v) { draw_dial(fb, x, y, K.ATTACK, v); }}],
+  DEC: [{id: 'fw', name: 'Decay (kept)', note: 'Firmware decay tile', draw(fb, x, y, v) { draw_dial(fb, x, y, K.DECAY, v); }}],
+  // C: CURVE (replaces the firmware curve dial)
+  CURV: [
+    {id: 'curve', name: 'Curve', note: 'Response line bowing away from a dotted straight reference, no box', draw(fb, x, y, v) {
+      const x0 = x + 1, b = y + 17;
+      for (let i = 0; i <= 22; i += 3) pixel(fb, x0 + i, b - idiv(i * 16, 22), 1);
+      plot(fb, x0, 22, i => b - idiv(curveAt(idiv(i * 256, 22), v) * 16, 256));
+    }},
+  ],
+  // D: TYPE (ONE / GATE / LOOP)
+  TYPE: [
+    {id: 'icondots', name: 'Pictogram + dots', note: 'Existing style (resonator TYPE): envelope icon with three position dots', label: v => AMP_TYPES[ampTypeIndex(v)], draw(fb, x, y, v) {
+      const t = ampTypeIndex(v); ampTypeIcon(fb, x + 1, y + 1, t);
+      for (let i = 0; i < 3; i++) { const dx = x + 8 + i * 4; if (i === t) rect(fb, dx - 1, y + 15, 3, 3, 1); else pixel(fb, dx, y + 16, 1); }
+    }},
+  ],
+  // E: AMF singles + combined AMF+AMD (span 2: replaces E and F)
+  AMF: [
+    {id: 'gauge-wave', name: 'Gauge + wave', span: 2, note: 'Left: log half gauge, the needle gives the exact AMF position (like LFO SPD). Right: AM wave in a box, flat at AMD 0', animated: true, draw(fb, x, y, v, c) {
+      const d = c?.vals?.[5] ?? 64, p = amfPos(v); halfGauge.draw(fb, x, y, p);
+      rframe(fb, x + 26, y + 1, 25, 17, 1); hdots(fb, x + 28, y + 9, 21); amWave(fb, x + 28, 21, y + 9, 6, d, p, c?.t ?? 0);
+    }},
+  ],
+  // F: AMD is part of the combined AMF+AMD box
+  AMD: [{id: 'x', name: '-', note: '', draw() {}}],
+  // G: PAN: chosen center bar (existing)
+  PAN: [{id: 'center', name: 'Center bar', note: 'Existing center-bar dial', draw(fb, x, y, v) { centerBar.draw(fb, x, y, v); }}],
+  VOL: [{id: 'fw', name: 'Volume (kept)', note: 'Firmware knob', draw(fb, x, y, v) { draw_dial(fb, x, y, K.REGULAR, v); }}],
+};
+
 export const PAGES = {
   RESONATOR: {title: 'Resonator', order: ['TUNE', 'MIX', 'EXCT', 'DEC', 'TYPE', 'TONE', 'STRC', 'POS'], dials: RESONATOR},
   FILTER: {title: 'Filter', order: ['ATK', 'DEC', 'DLY', 'DRV', 'BASE', 'WDTH', 'RES', 'ENV'], dials: FILTER},
+  AMP: {title: 'Amp', order: ['ATK', 'DEC', 'CURV', 'TYPE', 'AMF', 'AMD', 'PAN', 'VOL'], dials: AMP},
 };
 /** Default choice per dial = first variant. choices: {RESONATOR: {TUNE: 'arc', ...}, FILTER: {...}} */
 export function defaultChoices() {
@@ -215,6 +315,7 @@ export function drawPageDials(fb, page, vals, choices, t, sel = 255) {
   P.order.forEach((key, i) => {
     const d = variantOf(page, key, choices); if (d.pair || key === 'WDTH') return;     // the firmware BASE/WIDTH pair stays as rendered
     if (page === 'FILTER' && key === 'RES' && variantOf(page, 'BASE', choices).span === 3) return;   // folded into a 3-slot BASE graph
+    if (i % 4 && P.order.slice(i - (i % 4), i).some((k, j) => (variantOf(page, k, choices).span || 1) > i - (i - (i % 4) + j))) return;   // covered by a wide dial to its left
     const x = 20 + (i % 4) * 27, y = i < 4 ? 11 : 39, w = (d.span || 1) * 27 - 3;
     rect(fb, x - 1, y, w + 2, 19, 0);
     d.draw(fb, x, y, Math.min(127, vals[i]), {t, sel: sel === i, vals: vals.map(q => Math.min(127, q))});

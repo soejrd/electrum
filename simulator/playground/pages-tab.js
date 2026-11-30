@@ -1,4 +1,4 @@
-// "Page dials" tab: compare FILTER / RESONATOR dial variants on the real page. Choices persist in localStorage and the
+// "Page dials" tab: compare FILTER / RESONATOR / AMP dial variants on the real page. Choices persist in localStorage and the
 // Screens tab draws the same choices, so whatever is picked here is what the page looks like everywhere.
 import {createFb, textP, textPWidth} from './lib/fb.js';
 import {paint} from './lib/oled.js';
@@ -10,7 +10,7 @@ export const choices = (() => { const c = defaultChoices();
   try { const saved = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const p in c) Object.assign(c[p], saved[p] || {}); } catch {}
   return c; })();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(choices)); } catch {} };
-export const PAGE_OF_VIEW = {[V.FILTER]: 'FILTER', [V.RESONATOR]: 'RESONATOR'};
+export const PAGE_OF_VIEW = {[V.FILTER]: 'FILTER', [V.RESONATOR]: 'RESONATOR', [V.AMP]: 'AMP'};
 
 /** Screens tab hook: paint the chosen variants over a FILTER/RESONATOR frame. */
 export function overlayPage(fb, st, t) {
@@ -19,15 +19,17 @@ export function overlayPage(fb, st, t) {
   drawPageDials(fb, page, vals, choices, t, st.selectedParameter);
 }
 
-const LABEL = {TUNE: 'TUNE', MIX: 'MIX', EXCT: 'EXCIT', DEC: 'DECAY', TYPE: 'TYPE', TONE: 'TONE', STRC: 'STRCT', POS: 'POS', ATK: 'ATK', DLY: 'DELAY', DRV: 'DRIVE', BASE: 'BASE', WDTH: 'WIDTH', RES: 'RESO', ENV: 'ENV'};
-const START = {RESONATOR: [72, 90, 70, 80, 1, 100, 40, 30], FILTER: [20, 90, 50, 80, 40, 60, 90, 90]};
+const LABEL = {TUNE: 'TUNE', MIX: 'MIX', EXCT: 'EXCIT', DEC: 'DECAY', TYPE: 'TYPE', TONE: 'TONE', STRC: 'STRCT', POS: 'POS', ATK: 'ATK', DLY: 'DELAY', DRV: 'DRIVE', BASE: 'BASE', WDTH: 'WIDTH', RES: 'RESO', ENV: 'ENV', CURV: 'CURVE', AMF: 'AMF', AMD: 'AMD', PAN: 'PAN', VOL: 'VOL'};
+const START = {RESONATOR: [72, 90, 70, 80, 1, 100, 40, 30], FILTER: [20, 90, 50, 80, 40, 60, 90, 90], AMP: [10, 80, 64, 1, 40, 64, 64, 110]};
+const ENUM = {RESONATOR: 4, AMP: 3};
+const VIEW = {RESONATOR: V.RESONATOR, FILTER: V.FILTER, AMP: V.AMP};
 
 export function mountPages(root, {$, sl, lookCard, look, fit}) {
   let page = 'RESONATOR', selected = 255, sweeping = false;
-  const vals = {RESONATOR: [...START.RESONATOR], FILTER: [...START.FILTER]};
+  const vals = Object.fromEntries(Object.entries(START).map(([k, a]) => [k, [...a]]));
   root.append($('<div class="stage"></div>'), $('<div class="col"></div>'));
   const stage = root.children[0], col = root.children[1], canvas = document.createElement('canvas');
-  stage.append(canvas, $('<p class="hint">The page with the chosen variant per dial. Click a tile below to use it; the Screens tab shows the same choice. Dials with one option are kept as they are.</p>'));
+  stage.append(canvas, $('<p class="hint">The page with the chosen variant per dial. Click a tile below (AMP: AMF slider = Hz range, hold Shift = snap to tempo tags) to use it; the Screens tab shows the same choice. Dials with one option are kept as they are.</p>'));
 
   const top = $('<div class="card"><h2>Page</h2></div>'), row = $('<div class="row"></div>');
   const pageS = $(`<select aria-label="Page">${Object.entries(PAGES).map(([k, p]) => `<option value="${k}">${p.title}</option>`).join('')}</select>`);
@@ -44,7 +46,7 @@ export function mountPages(root, {$, sl, lookCard, look, fit}) {
   function build() {
     const P = PAGES[page];
     selS.innerHTML = '<option value="255">nothing selected</option>' + P.order.map((k, i) => `<option value="${i}">${LABEL[k]}</option>`).join(''); selS.value = selected;
-    grid.replaceChildren(); sliders = P.order.map((k, i) => { const s = sl(LABEL[k], 0, 127, vals[page][i], v => vals[page][i] = v); grid.append(s); return s; });
+    grid.replaceChildren(); sliders = P.order.map((k, i) => { const s = sl(LABEL[k], 0, 127, vals[page][i], v => vals[page][i] = mapIn(page, i, v)); grid.append(s); return s; });
     cat.replaceChildren(); tiles = [];
     P.order.forEach((key, i) => { const list = P.dials[key]; if (list.length < 2) return;
       list.forEach(d => { const tw = (d.span || 1) * 27 - 3; const el = $(`<div class="tile"${d.span > 1 ? ' style="grid-column: span 2"' : ''}><canvas width="${tw * 6}" height="${26 * 6}"></canvas><b>${LABEL[key]} · ${d.name}</b><small>${d.note}</small></div>`);
@@ -58,9 +60,9 @@ export function mountPages(root, {$, sl, lookCard, look, fit}) {
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if ((f[(y >> 3) * 128 + x] >> (y & 7)) & 1) g.fillRect(x * 6, y * 6, 5, 5); };
   return {frame(t) {
     const v = vals[page];
-    if (sweeping) { const p = (t / 25 | 0) % 254, s = p < 128 ? p : 254 - p; v.forEach((_, i) => { if (!(page === 'RESONATOR' && i === 4)) { v[i] = s; sliders[i].set(s); } }); }
-    const st = {v: 6, connected: true, track: 3, machineId: 32, playing: true, viewId: page === 'FILTER' ? V.FILTER : V.RESONATOR, levels: [100, 60, 30], loopBar: 3,
-      effective: v, selectedParameter: selected, selectedValue: selected === 255 ? 0 : v[selected], filterHz: [200, 8000]};
+    if (sweeping) { const p = (t / 25 | 0) % 254, s = p < 128 ? p : 254 - p; v.forEach((_, i) => { if (ENUM[page] !== i) { v[i] = mapIn(page, i, s); sliders[i].set(s); } }); }
+    const st = {v: 6, connected: true, track: 3, machineId: 32, playing: true, viewId: VIEW[page], levels: [100, 60, 30], loopBar: 3,
+      effective: v, selectedParameter: selected, selectedValue: selected === 255 ? 0 : v[selected], filterHz: [200, 8000], ...ampHz(page, v, selected)};
     const fb = renderState(packState(st), undefined, 'v2long');
     overlayPage(fb, st, t);
     paint(canvas, fb, {...look, scale: fit()});
@@ -75,3 +77,20 @@ export function mountPages(root, {$, sl, lookCard, look, fit}) {
   }};
 }
 const textPc = (f, cx, y, s) => textP(f, cx - (textPWidth(s) >> 1), y, s, 1, 1);
+/** AMP: the selected-AMF label reads Hz / tempo division from the state (as the firmware sends it). */
+function ampHz(page, v, sel) {
+  if (page !== 'AMP' || sel !== 4) return {};
+  const a = v[4]; if (a < 9) return {filterHz: [0, 2 << a]};
+  const hz = 0.25 * Math.pow(12000, (a - 9) / 118);
+  return {filterHz: [Math.floor(hz), 0], pickerFolder: Math.floor(hz * 10) % 10};
+}
+
+/** AMP AMF slider: plain = Hz range only (values 9..127, like turning the knob); hold Shift = snap to the tempo tags (values 0..8). */
+let shiftDown = false;
+addEventListener('keydown', e => { if (e.key === 'Shift') shiftDown = true; }); addEventListener('keyup', e => { if (e.key === 'Shift') shiftDown = false; });
+function mapIn(page, i, s) {
+  if (page !== 'AMP' || i !== 4) return s;
+  if (!shiftDown) return 9 + Math.round(s * 118 / 127);
+  let best = 0, bd = 1e9; for (let k = 0; k < 9; k++) { const q = (Math.log(Math.pow(2, k) / 0.25) / Math.log(12000) * 118) * 127 / 118; const d = Math.abs(s - q); if (d < bd) { bd = d; best = k; } }
+  return best;
+}

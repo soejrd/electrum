@@ -11,7 +11,7 @@ import {pageLabVariants} from './lib/pagedials.js';
 {
 const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
 const root = document.getElementById('root');
-const look = {scale: 5, grid: true, tint: 'white', glow: false};
+const look = {scale: 5, grid: true, tint: 'amber', glow: false};
 const VIEWS = ['SOURCE','TRIGGER','PICKER','FILTER','RESONATOR','AMP','FX','LFO 1','LFO 2','MIXER 1','MIXER 2','MASTER','COMPRESSOR','DELAY','REVERB'];
 const fit = () => Math.max(2, Math.min(look.scale, Math.floor((Math.min(innerWidth, 900) - 90) / 128)));
 const copyC = (fb, btn) => { navigator.clipboard?.writeText(toCArray(fb)).then(() => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy frame as C array', 1200); }, () => btn.textContent = 'Clipboard blocked'); };
@@ -20,7 +20,7 @@ function lookCard() {
     <select id="tint"><option>white</option><option>blue</option><option>amber</option><option>green</option></select>
     <select id="scale"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select>
     <button id="grid" class="on">Pixel grid</button><button id="glow">Glow</button></div></div>`);
-  c.querySelector('#tint').onchange = e => look.tint = e.target.value; c.querySelector('#scale').onchange = e => look.scale = +e.target.value;
+  c.querySelector('#tint').value = look.tint; c.querySelector('#tint').onchange = e => look.tint = e.target.value; c.querySelector('#scale').onchange = e => look.scale = +e.target.value;
   c.querySelector('#grid').onclick = e => e.target.classList.toggle('on', look.grid = !look.grid);
   c.querySelector('#glow').onclick = e => e.target.classList.toggle('on', look.glow = !look.glow); return c;
 }

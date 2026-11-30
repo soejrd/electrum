@@ -65,7 +65,7 @@ const boxWidth = str => Math.min(26, Math.max(LFO.boxW, textPWidth(str) + 4));
 
 // ---------- tiles ----------
 /** Digitone-style value box (MULT, MODE). Inverted while selected. */
-function valueBox(fb, x, y, str, sel) {
+export function valueBox(fb, x, y, str, sel) {
   const w = boxWidth(str), bx = x + 12 - (w >> 1), by = y + idiv(19 - LFO.boxH, 2);
   rbox(fb, bx, by, w, LFO.boxH, sel ? 1 : 0); ctext(fb, x + 12, by + idiv(LFO.boxH - 5, 2), str, sel ? 0 : 1);
 }
