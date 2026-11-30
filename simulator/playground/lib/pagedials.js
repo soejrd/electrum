@@ -7,7 +7,7 @@ import {SIN, COS} from './anim.js';
 import {K, draw_dial} from './dials.js';
 import {variants} from './variants.js';
 import {rbox, valueBox} from './lfo.js';
-import {FX, FX_LABELS, FX_VALUE} from './fxdials.js';
+import {FX, FX_LABELS, FX_VALUE, DELAY_SENDS, REVERB_SENDS} from './fxdials.js';
 const halfGauge = variants.find(d => d.id === 'needle-gauge'), centerBar = variants.find(d => d.id === 'center-bar');
 
 // ---------- helpers ----------
@@ -299,11 +299,22 @@ export const AMP = {
   VOL: [{id: 'fw', name: 'Volume (kept)', note: 'Firmware knob', draw(fb, x, y, v) { draw_dial(fb, x, y, K.REGULAR, v); }}],
 };
 
+/** Dial lists for a page that keeps most firmware dials: `keep` entries are not drawn over. */
+const KEEP = [{id: 'keep', name: 'Firmware', note: '', keep: true, draw() {}}];
+const keepAll = (keys, own) => ({...Object.fromEntries(keys.map(k => [k, KEEP])), ...own});
+
 export const PAGES = {
   RESONATOR: {title: 'Resonator', order: ['TUNE', 'MIX', 'EXCT', 'DEC', 'TYPE', 'TONE', 'STRC', 'POS'], dials: RESONATOR},
   FILTER: {title: 'Filter', order: ['ATK', 'DEC', 'DLY', 'DRV', 'BASE', 'WDTH', 'RES', 'ENV'], dials: FILTER},
   AMP: {title: 'Amp', order: ['ATK', 'DEC', 'CURV', 'TYPE', 'AMF', 'AMD', 'PAN', 'VOL'], dials: AMP},
   // FX: new layout, not in the firmware yet, so it draws its own labels over the old FX frame.
+  // Shared FX setup pages and MASTER (firmware layout and labels kept): only the listed dials change, the rest stay as the firmware draws them.
+  // The new delay rings / reverb cloud replace the old rings / cube everywhere they appeared.
+  DELAY: {title: 'Delay', order: ['TIME', 'PING', 'WIDTH', 'FDBK', 'HPF', 'LPF', 'REV', 'VOL'], dials: keepAll(['TIME', 'PING', 'WIDTH', 'FDBK', 'HPF', 'LPF', 'VOL'], {REV: REVERB_SENDS})},
+  REVERB: {title: 'Reverb', order: ['PRE', 'DEC', 'FREQ', 'GAIN', 'HPF', 'LPF', 'WIDTH', 'VOL'], dials: keepAll(['FREQ', 'GAIN', 'HPF', 'LPF', 'WIDTH', 'VOL'], {
+    PRE: FILTER.DLY,   // predelay uses the filter envelope DELAY dial
+    DEC: [{id: 'decay', name: 'Decay', note: 'Firmware decay tile', draw(fb, x, y, v) { draw_dial(fb, x, y, K.DECAY, v); }}]})},
+  MASTER: {title: 'Master', order: ['VOL', 'DRIVE', 'D.RET', 'R.RET'], dials: keepAll(['VOL', 'DRIVE'], {'D.RET': DELAY_SENDS, 'R.RET': REVERB_SENDS})},
   FX: {title: 'FX', order: ['DRV', 'BIAS', 'TONE', 'TYPE', 'DSND', 'RSND', 'SRR', 'BITS'], dials: {...FX, DRV: FILTER.DRV}, labels: FX_LABELS, value: FX_VALUE},
 };
 /** Default choice per dial = first variant. choices: {RESONATOR: {TUNE: 'arc', ...}, FILTER: {...}} */
@@ -322,7 +333,7 @@ export function drawPageDials(fb, page, vals, choices, t, sel = 255) {
     else ctext(fb, x + 12, y + 20, d.label ? d.label(v) : P.labels[key], 1);
   });
   P.order.forEach((key, i) => {
-    const d = variantOf(page, key, choices); if (d.pair || key === 'WDTH') return;     // the firmware BASE/WIDTH pair stays as rendered
+    const d = variantOf(page, key, choices); if (d.pair || d.keep || key === 'WDTH') return;     // the firmware BASE/WIDTH pair stays as rendered
     if (page === 'FILTER' && key === 'RES' && variantOf(page, 'BASE', choices).span === 3) return;   // folded into a 3-slot BASE graph
     if (i % 4 && P.order.slice(i - (i % 4), i).some((k, j) => (variantOf(page, k, choices).span || 1) > i - (i - (i % 4) + j))) return;   // covered by a wide dial to its left
     const x = 20 + (i % 4) * 27, y = i < 4 ? 11 : 39, w = (d.span || 1) * 27 - 3;
@@ -334,5 +345,5 @@ export function drawPageDials(fb, page, vals, choices, t, sel = 255) {
 
 /** Dial lab entries for the chosen page dials (24x19 tiles; kept firmware tiles are already in the lab). */
 export const pageLabVariants = Object.entries(PAGES).flatMap(([page, P]) => P.order.flatMap(k => P.dials[k]
-  .filter(d => !d.pair && d.id !== 'fw').map(d => ({id: 'pg-' + page.toLowerCase() + '-' + k.toLowerCase(), name: P.title + ' ' + k + ': ' + d.name, note: d.note, animated: d.animated,
+  .filter(d => !d.pair && !d.keep && d.id !== 'fw').map(d => ({id: 'pg-' + page.toLowerCase() + '-' + k.toLowerCase(), name: P.title + ' ' + k + ': ' + d.name, note: d.note, animated: d.animated,
     draw: (fb, x, y, v, c) => d.draw(fb, x, y, v, {...c, sel: false, vals: Array(8).fill(v)})}))));

@@ -10,13 +10,20 @@ export const choices = (() => { const c = defaultChoices();
   try { const saved = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const p in c) Object.assign(c[p], saved[p] || {}); } catch {}
   return c; })();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(choices)); } catch {} };
-export const PAGE_OF_VIEW = {[V.FILTER]: 'FILTER', [V.RESONATOR]: 'RESONATOR', [V.AMP]: 'AMP'};
+export const PAGE_OF_VIEW = {[V.FILTER]: 'FILTER', [V.RESONATOR]: 'RESONATOR', [V.AMP]: 'AMP', [V.FX]: 'FX', [V.DELAY]: 'DELAY', [V.REVERB]: 'REVERB', [V.MASTER]: 'MASTER'};
 
-/** Screens tab hook: paint the chosen variants over a FILTER/RESONATOR frame. */
+// FX: the firmware still sends the old FX values (SRR, DRIVE, CURV, TYPE, SR.RT, DEL, REV). Map them onto the agreed
+// layout (DRIVE, BIAS, TONE, TYPE / DEL, REV, SRR, BITS). BIAS, TONE and BITS don't exist in the firmware yet: shown at
+// their neutral placeholder (64, 64, 0). Firmware TYPE SOFT/HARD/FOLD -> new type index 0/5/4. CURV and SR.RT have no slot.
+const FX_FROM_FW = [6, 0, -1, 3, -1, 4, 5];   // firmware index -> new slot
+const fxValues = v => [v[1], 64, 64, [0, 5, 4][v[3]] ?? 0, v[5], v[6], v[0], 0];
+
+/** Screens tab hook: paint the chosen variants over a FILTER/RESONATOR/AMP/FX/DELAY/REVERB/MASTER frame. */
 export function overlayPage(fb, st, t) {
   const page = PAGE_OF_VIEW[st.viewId]; if (!page) return;
-  const vals = st.effective.map((v, i) => st.selectedParameter === i ? st.selectedValue : v);
-  drawPageDials(fb, page, vals, choices, t, st.selectedParameter);
+  let vals = st.effective.map((v, i) => st.selectedParameter === i ? st.selectedValue : v), sel = st.selectedParameter;
+  if (page === 'FX') { vals = fxValues(vals); sel = sel === 255 ? 255 : FX_FROM_FW[sel] ?? -1; if (sel < 0) sel = 255; }
+  drawPageDials(fb, page, vals, choices, t, sel);
 }
 
 const LABEL = {BIAS: 'BIAS', DSND: 'DEL', RSND: 'REV', SRR: 'SRR', BITS: 'BITS', TUNE: 'TUNE', MIX: 'MIX', EXCT: 'EXCIT', DEC: 'DECAY', TYPE: 'TYPE', TONE: 'TONE', STRC: 'STRCT', POS: 'POS', ATK: 'ATK', DLY: 'DELAY', DRV: 'DRIVE', BASE: 'BASE', WDTH: 'WIDTH', RES: 'RESO', ENV: 'ENV', CURV: 'CURVE', AMF: 'AMF', AMD: 'AMD', PAN: 'PAN', VOL: 'VOL'};
@@ -25,7 +32,7 @@ const ENUM = {RESONATOR: 4, AMP: 3, FX: 3};
 const VIEW = {RESONATOR: V.RESONATOR, FILTER: V.FILTER, AMP: V.AMP, FX: V.FX};
 
 // Pages whose dials are decided (committed) leave this tab; the Screens tab keeps drawing their chosen variants.
-const DONE = new Set(['RESONATOR', 'FILTER', 'AMP']);
+const DONE = new Set(['RESONATOR', 'FILTER', 'AMP', 'DELAY', 'REVERB', 'MASTER']);
 const OPEN = Object.keys(PAGES).filter(k => !DONE.has(k));
 
 export function mountPages(root, {$, sl, lookCard, look, fit}) {
