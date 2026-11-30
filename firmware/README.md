@@ -1,6 +1,6 @@
 # Firmware
 
-Start the macOS emulator with `simulator/start.sh`; see [controls](../simulator/README.md). The portable runtime runs at 44.1 kHz with sixteen tracks, sixteen steps, 30 MD drum machines and twelve M2K synth machines. SOURCE/TRIGGER and both FILTER pages plus AMP, FX, two MOD/LFO pages and the mixer, per-hit locks, machine assignment and muting work. The active pattern now has desktop save/reload and working-state recovery.
+Start the macOS emulator with `simulator/start.sh`; see [controls](../simulator/README.md). The portable runtime runs at 44.1 kHz with sixteen tracks, sixteen steps, 30 MD drum machines, twelve M2K synth machines and the BOHM_KICK engine. SOURCE/TRIGGER and both FILTER pages plus AMP, FX, two MOD/LFO pages and the mixer, per-hit locks, machine assignment and muting work. The active pattern now has desktop save/reload and working-state recovery.
 
 Daisy Seed Rev5/STM32H750 runs the instrument; STM32G0B1RCT6 handles the panel. Neither target has been validated on hardware. Intended behavior and routing live in [requirements.md](requirements.md); remaining work lives in [TASKS.md](../TASKS.md).
 
@@ -74,7 +74,8 @@ This is one active pattern, not the full project/bank/preset manager. Temporary 
 
 - MD note pitch uses playback-rate interpolation, including envelope-time changes, without an anti-alias filter. Drum gate release preserves one-shot tails.
 - M2K uses a local attack/release/velocity wrapper; stereo side output, full upstream effects/amp chain, legato and glide are absent. See vendor notes for SID routing, DIGI bank and reserved VOX controls.
-- All 42 machine candidates per track are preallocated for desktop assignment. Seed needs an actual memory/stack/flash budget and measured callback load.
+- BOHM_KICK (`src/core/bohm_kick.*`, original code written from the Bohm manual's documented behaviour; listed in the second picker folder, pattern key `bohm:BOHM_KICK`) exposes PTCH, CURV, COLR, ATK, SUS, LEN, TDEC, TTON on SOURCE A–H. Its FX section (TUBE, BASS, SOFT, HARD, WAVEFOLD, BITCRUSH, DECIM; amount 0 = off) is built in but has no encoders yet: it waits for a second SOURCE page (pattern schema, snapshot and display work) and runs at amount 0 until then. The curves and times are first-pass choices, not tuned by ear.
+- All 43 machine candidates per track are preallocated for desktop assignment. Seed needs an actual memory/stack/flash budget and measured callback load.
 - Seed flash storage, independent effects sequence lengths/rates, MIDI/USB audio and panel firmware remain unimplemented. Qualify the selected 44.1 kHz clock/WM8731 configuration on Seed before expanding DSP; desktop success is not hardware evidence.
 
 FX/MOD/mixer controls, DSP calibration and limits: [page design](../docs/firmware/signal/fx-mod-mixer.md). On Linux, MDKIT also builds a headless `libmd_live.so` for offline Python regressions; set `MD_LIVE_LIBRARY` to override its path. AudioQueue playback remains macOS-only.

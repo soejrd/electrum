@@ -65,7 +65,7 @@ void fields(const Json& v,std::initializer_list<const char*> names){
     for(auto key:names)v.at(key);
 }
 const std::vector<Json>& array(const Json& v,size_t n){if(v.kind!=Json::Array||v.array.size()!=n)throw std::runtime_error("Invalid pattern dimensions");return v.array;}
-std::string machine_key(int i){return std::string(mono_models[i]>=0||i==2?"m2k:":"md:")+machine_names[i];}
+std::string machine_key(int i){return std::string(i==bohm_index?"bohm:":mono_models[i]>=0||i==2?"m2k:":"md:")+machine_names[i];}
 template<size_t N>void numbers(std::ostream& out,const std::array<int,N>& a,bool locks=false){out<<'[';for(size_t i=0;i<N;++i){if(i)out<<',';if(locks&&a[i]<0)out<<"null";else out<<a[i];}out<<']';}
 template<size_t N>void read_numbers(const Json& v,std::array<int,N>& a,bool locks=false){const auto& values=array(v,N);for(size_t i=0;i<N;++i){if(locks&&values[i].kind==Json::Null)a[i]=-1;else {a[i]=values[i].number();if(locks&&a[i]<0)throw std::runtime_error("Absent locks must be null");}}}
 }
