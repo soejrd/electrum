@@ -188,10 +188,10 @@ export const patterns = [
   init:() => ({t0:-9999}),
   input(st, ev, t) { if (ev === 'push' || ev === 'right' || ev === 'left') st.t0 = t; },
   draw(fb, st, t, bg) {
-    fb.set(bg()); const a = (t - st.t0) / 33 | 0, total = 70; if (st.t0 < 0 || a > total) return;
-    const lift = a < 6 ? 6 - a : a > total - 6 ? 6 - (total - a) : 0, y = 52 + lift;
-    rect(fb, 24, y - 1, 104, 14, 0); rrect(fb, 24, y, 104, 13, 1); text(fb, 30, y + 4, 'PATTERN SAVED', 0, 5);
-    for (let i = 0; i < 3; i++) pixel(fb, 118 + i * 3, y + 6, 0);
+    fb.set(bg()); const a = (t - st.t0) / 33 | 0, total = 45; if (st.t0 < 0 || a > total) return;
+    // final toast design: a bar sized to its text, right-aligned, slides up from the bottom edge, holds, slides away
+    const lift = a < 5 ? 5 - a : a > total - 5 ? 5 - (total - a) : 0, y = 55 + lift, w = textPWidth('PATTERN SAVED', 1) + 8, x = 128 - w;
+    rect(fb, x - 1, y - 1, w + 1, 10, 0); rect(fb, x, y, w, 9, 1); textP(fb, x + 4, y + 2, 'PATTERN SAVED', 0, 1);
   }},
  {id:'hud', name:'Edit HUD', note:'Slim parameter readout on the bottom edge while the page stays visible.', hint:'Turn = change, fades after 1.5 s',
   init:() => ({v:64, last:-9999}),

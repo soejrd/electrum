@@ -4,6 +4,7 @@ import {createFb, textP, textPWidth} from './lib/fb.js';
 import {paint} from './lib/oled.js';
 import {renderState, packState, V} from './lib/screens.js';
 import {PAGES, defaultChoices, drawPageDials} from './lib/pagedials.js';
+import {mountSeq} from './seq-tab.js';
 
 const KEY = 'pagedials.choices';
 export const choices = (() => { const c = defaultChoices();
@@ -37,14 +38,20 @@ const OPEN = Object.keys(PAGES).filter(k => !DONE.has(k));
 
 export function mountPages(root, {$, sl, lookCard, look, fit}) {
   if (!OPEN.length) { root.append($('<div class="card"><h2>Page dials</h2><p class="hint">No page in progress. FILTER, RESONATOR and AMP are decided; their dials show on the Screens tab. The next page to design appears here.</p></div>')); return {frame() {}}; }
-  let page = OPEN[0], selected = 255, sweeping = false;
+  let page = 'SEQ', selected = 255, sweeping = false;
   const vals = Object.fromEntries(Object.entries(START).map(([k, a]) => [k, [...a]]));
   root.append($('<div class="stage"></div>'), $('<div class="col"></div>'));
   const stage = root.children[0], col = root.children[1], canvas = document.createElement('canvas');
   stage.append(canvas, $('<p class="hint">The page with the chosen variant per dial. Click a tile below (AMP: AMF slider = Hz range, hold Shift = snap to tempo tags) to use it; the Screens tab shows the same choice. Dials with one option are kept as they are.</p>'));
 
   const top = $('<div class="card"><h2>Page</h2></div>'), row = $('<div class="row"></div>');
-  const pageS = $(`<select aria-label="Page">${OPEN.map(k => [k, PAGES[k]]).map(([k, p]) => `<option value="${k}">${p.title}</option>`).join('')}</select>`);
+  const pageOpts = `<option value="SEQ">Sequence</option>` + OPEN.map(k => [k, PAGES[k]]).map(([k, p]) => `<option value="${k}">${p.title}</option>`).join('');
+  const pageS = $(`<select aria-label="Page">${pageOpts}</select>`); pageS.value = page;
+  const switchers = [pageS], mkSwitch = () => { const q = $(`<select aria-label="Page">${pageOpts}</select>`); q.value = page; q.onchange = () => setPage(q.value); switchers.push(q); return q; };
+  const seq = mountSeq({$, sl, lookCard, look, fit, switcher: mkSwitch}); root.append(seq.stage, seq.col);
+  const show = (el, on) => el.style.display = on ? '' : 'none';
+  function setPage(k) { page = k; selected = 255; switchers.forEach(q => q.value = k); const isSeq = k === 'SEQ';
+    [stage, col, cat].forEach(e => show(e, !isSeq)); show(seq.stage, isSeq); show(seq.col, isSeq); if (!isSeq) build(); }
   const selS = $('<select aria-label="Selected parameter"></select>');
   const sweep = $('<button>Sweep all</button>'); sweep.onclick = () => sweep.classList.toggle('on', sweeping = !sweeping);
   const reset = $('<button>Reset choices</button>'); reset.onclick = () => { Object.assign(choices[page], defaultChoices()[page]); save(); build(); };
@@ -64,13 +71,14 @@ export function mountPages(root, {$, sl, lookCard, look, fit}) {
       list.forEach(d => { const tw = (d.span || 1) * 27 - 3; const el = $(`<div class="tile"${d.span > 1 ? ' style="grid-column: span 2"' : ''}><canvas width="${tw * 6}" height="${26 * 6}"></canvas><b>${LABEL[key]} · ${d.name}</b><small>${d.note}</small></div>`);
         el.onclick = () => { choices[page][key] = d.id; save(); }; cat.append(el); tiles.push({el, key, i, d, tw}); }); });
   }
-  pageS.onchange = () => { page = pageS.value; selected = 255; build(); };
+  pageS.onchange = () => setPage(pageS.value);
   selS.onchange = () => selected = +selS.value;
-  build();
+  setPage(page);
 
   const blit = (c, f, w, h) => { const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#e8f4ff';
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if ((f[(y >> 3) * 128 + x] >> (y & 7)) & 1) g.fillRect(x * 6, y * 6, 5, 5); };
   return {frame(t) {
+    if (page === 'SEQ') return seq.frame(t);
     const v = vals[page];
     if (sweeping) { const p = (t / 25 | 0) % 254, s = p < 128 ? p : 254 - p; v.forEach((_, i) => { if (ENUM[page] !== i) { v[i] = mapIn(page, i, s); sliders[i].set(s); } }); }
     const st = {v: 6, connected: true, track: 3, machineId: 32, playing: true, viewId: VIEW[page], levels: [100, 60, 30], loopBar: 3,

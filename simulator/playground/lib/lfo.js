@@ -7,6 +7,7 @@ import {pixel, rect, line, disc, hdots, idiv, textP, textPWidth} from './fb.js';
 import {SIN} from './anim.js';
 import {K, draw_dial} from './dials.js';
 import {variants} from './variants.js';
+import {columnsOverlay} from './browser.js';
 const halfGauge = variants.find(d => d.id === 'needle-gauge');
 
 // ---------- chosen sizes ----------
@@ -104,34 +105,15 @@ function destBox(fb, x, y, c) {
 }
 
 // ---------- destination pop-up list ----------
+// Same two-column browser as the SEQ preset list (lib/browser.js): sections left, that section's parameters right.
 const SECTION_NAMES = SECTIONS.map(s => s.full);
-/** Picker-style scrollbar, inverted: the track is a checkerboard, the thumb is a hollow outline. 5px wide; thumb 2x tall. */
-function listScrollbar(fb, x, y, w, h, count, cursor, visible) {
-  for (let j = 0; j < h; j++) for (let i = 1; i < w - 1; i++) if ((i + j) & 1) pixel(fb, x + i, y + j, 1);
-  const th = count <= visible ? h : Math.min(h, Math.max(14, idiv(2 * h * visible, count))), t = count <= visible ? 0 : idiv((h - th) * cursor, count - 1);
-  rect(fb, x, y + t, w, th, 0);
-  rect(fb, x, y + t, w, 1, 1); rect(fb, x, y + t + th - 1, w, 1, 1); rect(fb, x, y + t, 1, th, 1); rect(fb, x + w - 1, y + t, 1, th, 1);
-}
-/** Shown while DEST is turned: full screen height, one left-aligned column from LFO.listX (further left only if a
- *  name needs it), left edge line only. The section is pinned as the top row; below it that section's parameters.
- *  Background is not dimmed (locked overlay rule). */
-export function destListOverlay(fb, d, machineLabels) {
-  const pitch = LFO.listPitch, n = DESTS.length, sbW = 5;
-  let need = 0; for (let k = 0; k < n; k++) need = Math.max(need, textPWidth(destInfo(k, machineLabels).name));
-  for (const nm of SECTION_NAMES) need = Math.max(need, textPWidth(nm));
-  const x0 = Math.min(LFO.listX, 128 - (need + 4 + sbW + 3));
-  rect(fb, x0 - 1, 0, 129 - x0, 64, 0); rect(fb, x0, 0, 1, 64, 1);
-  const tx = x0 + 3, info = destInfo(d, machineLabels), right = 128 - sbW - 2;
-  textP(fb, tx, 2, info.sec >= 0 ? SECTION_NAMES[info.sec] : 'DESTINATION', 1, 1);
-  for (let i = 0; i < right - tx; i += 2) pixel(fb, tx + i, 8, 1);
-  const items = []; for (let k = 0; k < n; k++) if (destInfo(k, machineLabels).sec === info.sec) items.push(k);
-  const top = 10, rows = idiv(64 - top, pitch), at = items.indexOf(d), first = Math.max(0, Math.min(at - (rows >> 1), items.length - rows));
-  for (let r = 0; r < rows && first + r < items.length; r++) {
-    const k = items[first + r], str = destInfo(k, machineLabels).name, ry = top + r * pitch + idiv(pitch - 7, 2);
-    if (k === d) { rect(fb, x0 + 1, ry, right - x0 - 1, 7, 1); textP(fb, tx, ry + 1, str, 0, 1); }
-    else textP(fb, tx, ry + 1, str, 1, 1);
-  }
-  listScrollbar(fb, 128 - sbW, 0, sbW, 64, n, d, rows);
+/** Shown while DEST is turned (or, with extra.pick, while the encoder is pushed and the arrows choose). extra = {pick, col, fi, li} overrides the cursor. */
+export function destListOverlay(fb, d, machineLabels, extra = {}) {
+  const n = DESTS.length, info = destInfo(d, machineLabels), folders = ['OFF', ...SECTION_NAMES], fi0 = info.sec + 1;
+  const itemsOf = f => { const out = []; for (let k = 0; k < n; k++) if (destInfo(k, machineLabels).sec === f - 1) out.push(k); return out; };
+  let widest = 0; for (let k = 0; k < n; k++) widest = Math.max(widest, textPWidth(destInfo(k, machineLabels).name));
+  const fi = extra.fi ?? fi0, items = itemsOf(fi), li = extra.li ?? items.indexOf(d);
+  columnsOverlay(fb, {title: 'DESTINATION', folders, items: items.map(k => destInfo(k, machineLabels).name), widest, fi, li, col: extra.col ?? 1, pick: !!extra.pick, count: n, cursor: extra.fi === undefined ? d : items[li] ?? d});
 }
 
 // ---------- page ----------

@@ -9,6 +9,10 @@ python3 -m http.server 8000      # from the repository root
 
 Tabs: **Screens** (every existing firmware view, live, with machine/parameter/lock/window controls), **Page dials** (dial options side by side on the real page for the page still being designed, now the new FX layout from `lib/fxdials.js`, which draws its own labels because the firmware FX view still has the old layout; FILTER/RESONATOR/AMP are decided and left this tab, their choices persist in localStorage and the Screens tab draws them), **Dial lab** (the new control variants, the chosen LFO/filter/resonator page dials and the remaining firmware artwork, integer tweens, drop them into a real SOURCE page) and **Menus & overlays** (machine picker, mute / accent / slide overlays, settings list, value popup, confirm, toast, edit HUD, page slide, screen transitions, step grid).
 
+## SEQ page (in progress)
+
+The **Page dials** tab opens on **Sequence**, the SHIFT+TRIGGER page for the selected track's 16 steps (`lib/seqpage.js` drawing and generators, `seq-tab.js` bench). Encoder A selects the mode (EUCL, GRID, XFRM, PRST); the other slots are the mode's controls. Controls only edit values until YES writes the steps; a double YES switches LIVE on (every move writes) and off again; NO undoes. PRST is one list like LFO DEST. The OLED draws no step strip: the 16 step buttons' LEDs already show steps and playhead (the bench shows them as LEDs). Not committed yet. Per-step trig types (RTRG, RATE, MICR, GATE) belong on TRIGGER E-H and are not part of this page.
+
 ## Pixel-faithful by construction
 
 - `lib/fb.js` is a 1024-byte framebuffer with the exact layout of `simulator/display/source.c` (`byte (y>>3)*128+x`, bit `y&7`). Primitives mirror the C helpers: `pixel`, `rect`, `line` (= `dial_line`), `ring` (= `dial_ring`), `text`, `invert`. Use `idiv()` where C divides ints.
