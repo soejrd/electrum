@@ -77,7 +77,7 @@ class Controller {
         encoder_gestures_={};
         InstrumentSnapshot state;instrument_.snapshot(state);
         int machine=state.tracks[selected_].machine;
-        folder_=(mono_models[machine]>=0 || machine==2)?1:0;family_=0;cursor_=0;
+        folder_=(mono_models[machine]>=0 || machine==2 || machine==bohm_index)?1:0;family_=0;cursor_=0;
         if(folder_==0){
             const char* name=machine_names[machine];
             family_=!std::strncmp(name,"TRX",3)?0:!std::strncmp(name,"EFM",3)?1:2;

@@ -8,6 +8,7 @@
 #include "amp.h"
 #include "mix_fx.h"
 #include "mono_synth.h"
+#include "bohm_kick.h"
 #include <array>
 #include <atomic>
 #include <algorithm>
@@ -172,6 +173,7 @@ public:
             if(t>=3){trigger_base[t][0]=60;trigger_base[t][1]=127;trigger_base[t][2]=16;trigger_base[t][3]=100;}
             for(int m=0;m<machine_count;++m){
                 if(m==2)machine_pool[t*machine_count+m]=std::make_unique<md::FmStat>();
+                else if(m==bohm_index)machine_pool[t*machine_count+m]=std::make_unique<md::BohmKick>();
                 else if(mono_models[m]>=0)machine_pool[t*machine_count+m]=std::make_unique<md::MonoSynth>(mono_models[m]);
                 else {const char* name=machine_names[m];auto& storage=memory[t*machine_count+m];storage.resize((md::EfmBd::required_bytes(name)+sizeof(std::max_align_t)-1)/sizeof(std::max_align_t));machine_pool[t*machine_count+m]=std::make_unique<md::EfmBd>(storage.data(),storage.size()*sizeof(std::max_align_t),name);}
             }

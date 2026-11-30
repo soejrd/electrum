@@ -973,5 +973,29 @@
       64,
       64
     ]
+  },
+  {
+    "name": "BOHM_KICK",
+    "id": 140,
+    "controls": [
+      "PTCH",
+      "CURV",
+      "COLR",
+      "ATK",
+      "SUS",
+      "LEN",
+      "TDEC",
+      "TTON"
+    ],
+    "defaults": [
+      40,
+      64,
+      40,
+      20,
+      40,
+      70,
+      40,
+      80
+    ]
   }
 ]
