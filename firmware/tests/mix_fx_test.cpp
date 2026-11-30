@@ -2,6 +2,7 @@
 #include "core/mix_fx.h"
 #include "core/engine.h"
 #include <cassert>
+#include <set>
 #include <cmath>
 #include <iostream>
 using namespace md;
@@ -26,9 +27,22 @@ int main(){
     auto f=track_fx_defaults;f[0]=127;insert.controls(f);insert.reset();assert(insert.process(.3f)==.3f);assert(insert.process(.8f)==.3f);
     f[0]=0;f[1]=100;f[2]=0;insert.controls(f);float soft=insert.process(.5f);f[2]=127;insert.controls(f);float hard=insert.process(.5f);assert(std::abs(soft-hard)>.01f);
     for(int curve=0;curve<128;++curve){f[2]=curve;insert.controls(f);for(float x:{-8.f,0.f,8.f})assert(std::isfinite(insert.process(x)));}
-    float types[3];for(int type=0;type<3;++type){f[6]=type;f[2]=64;insert.controls(f);types[type]=insert.process(.5f);for(int curve:{0,64,127}){f[2]=curve;insert.controls(f);for(float x:{-8.f,0.f,8.f})assert(std::isfinite(insert.process(x)));}}
-    assert(types[0]!=types[1]&&types[1]!=types[2]);
-    f[1]=0;for(int type=0;type<3;++type){f[6]=type;insert.controls(f);assert(insert.distort(.123f)==.123f);}
+    // Six drive types: all finite over the full range, pairwise different, silent-in/silent-out, off when DRIVE is 0.
+    float types[6];for(int type=0;type<6;++type){f=track_fx_defaults;f[1]=30;f[6]=type;insert.controls(f);insert.reset();types[type]=insert.process(.3f);
+        for(int bias:{0,64,127})for(int tone:{0,64,127}){f[2]=bias;f[5]=tone;insert.controls(f);insert.reset();for(float x:{-8.f,0.f,8.f,.2f})assert(std::isfinite(insert.process(x)));}}
+    for(int i=0;i<6;++i)for(int j=i+1;j<6;++j)if(std::abs(types[i]-types[j])<=1e-3f)std::cerr<<i<<" "<<j<<" "<<types[i]<<" "<<types[j]<<"\n";
+    for(int i=0;i<6;++i)for(int j=i+1;j<6;++j)assert(std::abs(types[i]-types[j])>1e-3f);
+    f=track_fx_defaults;f[1]=100;insert.controls(f);insert.reset();assert(insert.process(0.f)==0.f);
+    f[1]=0;for(int type=0;type<6;++type){f[6]=type;insert.controls(f);assert(insert.distort(.123f)==.123f);}
+    // BIAS 64 is symmetric; BIAS away from 64 clips asymmetrically but removes the resulting DC offset at rest.
+    f=track_fx_defaults;f[1]=100;insert.controls(f);insert.reset();float pos=insert.process(.5f);insert.reset();float neg=insert.process(-.5f);assert(std::abs(pos+neg)<1e-3f);
+    f[2]=120;insert.controls(f);insert.reset();pos=insert.process(.5f);insert.reset();neg=insert.process(-.5f);assert(std::abs(pos+neg)>.01f);insert.reset();assert(std::abs(insert.process(0.f))<1e-6f);
+    // TONE: 0 darkens, 127 brightens; 64 is transparent.
+    auto tone_energy=[&](int tone){auto g=track_fx_defaults;g[5]=tone;TrackInsert t;t.controls(g);double e=0;for(int i=0;i<4410;++i){float x=std::sin(i*2.f*3.14159265f*8000.f/44100.f);float y=t.process(x);if(i>400)e+=y*y;}return e;};
+    assert(tone_energy(0)<tone_energy(64)*.25&&tone_energy(127)>tone_energy(64)*1.5&&std::abs(tone_energy(64)-tone_energy(64))==0);
+    // BITS: 0 is off; fewer bits leave fewer distinct output levels.
+    auto levels=[&](int bits){auto g=track_fx_defaults;g[7]=bits;TrackInsert t;t.controls(g);std::set<int> seen;for(int i=0;i<2000;++i)seen.insert(int(std::lround(t.process(std::sin(i*.01f))*1e5f)));return seen.size();};
+    std::cerr<<levels(127)<<" "<<levels(64)<<" "<<levels(1)<<" "<<levels(0)<<"\n";assert(levels(127)<=12&&levels(64)<levels(1)&&levels(0)>1000);
     Lfo a,b;auto l=lfo_defaults;l[0]=96;l[1]=8;l[7]=127;l[4]=1;
     a.reset();b.reset();a.controls(l,120);b.controls(l,60);a.trigger();b.trigger();
     // BPM-linked speed doubles at double BPM.

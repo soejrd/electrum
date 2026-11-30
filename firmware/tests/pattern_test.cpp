@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+#include <iostream>
 #include "core/pattern.h"
 #include "core/catalog.h"
 #include "core/instrument.h"
@@ -13,14 +14,21 @@ int main(){
     }
     p.tempo=173;p.name.fill(0);std::strcpy(p.name.data(),"A \"quoted\" \\ name");
     p.master[0][1]=42;p.master_locks[3][1][0]=23;
-    p.tracks[2].extra[0][1]=70;p.tracks[2].extra[1][3]=38;p.tracks[2].extra[3][0]=83;p.tracks[2].steps[5].extra_locks[2][7]=25;
+    p.accent_amount=5;p.accent[0]=0x1111;p.accent[1]=4;p.accent[2+2]=0xF0F0;p.slide[0]=0x0808;p.tracks[2].extra[0][1]=70;p.tracks[2].extra[1][3]=38;p.tracks[2].extra[3][0]=83;p.tracks[2].steps[5].extra_locks[2][7]=25;
     std::string json=md::encode_pattern(p),error;md::Pattern decoded;
     assert(md::decode_pattern(json,decoded,error));assert(md::encode_pattern(decoded)==json);
     for(int machine=0;machine<md::machine_count;++machine){p.tracks[0].machine=machine;assert(md::decode_pattern(md::encode_pattern(p),decoded,error));assert(decoded.tracks[0].machine==machine);}
     auto reject=[&](const std::string& bad){auto before=md::encode_pattern(decoded);assert(!md::decode_pattern(bad,decoded,error));assert(!error.empty());assert(md::encode_pattern(decoded)==before);};
     reject(json+"junk");reject(json.substr(0,json.size()/2));reject(std::string(256*1024+1,' '));
-    for(auto pair:{std::pair<const char*,const char*>{"\"schema_version\":9","\"schema_version\":10"},{"\"schema_version\":9","\"schema_version\":true"},{"\"bpm\":173","\"bpm\":301"},{"\"bpm\":173","\"bpm\":173.0"},{"\"bpm\":173","\"bpm\":0173"},{"\"bpm\":173","\"bpm\":173,\"bpm\":120"},{"\"trig\":false","\"trig\":0"},{"\"source_locks\":[0,","\"source_locks\":[128,"},{"\"source_locks\":[0,","\"source_locks\":[-1,"},{"md:EFM_BD","md:UNKNOWN"}}){auto bad=json;auto pos=bad.find(pair.first);assert(pos!=std::string::npos);bad.replace(pos,std::strlen(pair.first),pair.second);reject(bad);}
-    reject("{\"schema_version\":9}");
+    for(auto pair:{std::pair<const char*,const char*>{"\"schema_version\":11","\"schema_version\":12"},{"\"schema_version\":11","\"schema_version\":true"},{"\"bpm\":173","\"bpm\":301"},{"\"bpm\":173","\"bpm\":173.0"},{"\"bpm\":173","\"bpm\":0173"},{"\"bpm\":173","\"bpm\":173,\"bpm\":120"},{"\"trig\":false","\"trig\":0"},{"\"source_locks\":[0,","\"source_locks\":[128,"},{"\"source_locks\":[0,","\"source_locks\":[-1,"},{"md:EFM_BD","md:UNKNOWN"}}){auto bad=json;auto pos=bad.find(pair.first);assert(pos!=std::string::npos);bad.replace(pos,std::strlen(pair.first),pair.second);reject(bad);}
+    reject("{\"schema_version\":11}");
+    {   // Schema 9 -> 10: CURVE became BIAS, PRE/POST became TONE, drive types were reordered.
+        md::Pattern old=p;auto& fx=old.tracks[1].extra[0];fx[2]=10;fx[5]=0;fx[6]=1;old.tracks[1].steps[3].extra_locks[0][6]=2;old.tracks[1].steps[3].extra_locks[0][2]=5;
+        std::string text=md::encode_pattern(old);auto at=text.find("\"schema_version\":11");assert(at!=std::string::npos);text.replace(at,19,"\"schema_version\":9");text.erase(text.find(",\"accent_amount\""));text+="}}\n";
+        md::Pattern migrated;if(!md::decode_pattern(text,migrated,error))std::cerr<<error<<"\n";const auto& m=migrated.tracks[1];
+        assert(m.extra[0][2]==64&&m.extra[0][5]==64&&m.extra[0][6]==5&&m.steps[3].extra_locks[0][6]==4&&m.steps[3].extra_locks[0][2]==-1);
+        assert(md::encode_pattern(migrated).find("\"schema_version\":11")!=std::string::npos);
+    }
     md::Pattern saved,edited=p;edited.tempo=142;
     auto kit=md::merge_pattern(saved,edited,md::PatternPart::Kit);assert(kit.tempo==saved.tempo);assert(kit.tracks[2].source==edited.tracks[2].source);assert(kit.tracks[2].trigger==saved.tracks[2].trigger);
     auto sequence=md::merge_pattern(saved,edited,md::PatternPart::Sequence);assert(sequence.tempo==142);assert(sequence.tracks[2].source==saved.tracks[2].source);assert(sequence.tracks[2].trigger==edited.tracks[2].trigger);

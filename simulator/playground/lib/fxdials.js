@@ -55,7 +55,7 @@ export const REVERB_SENDS = [
     rframe(fb, x + 1, y + 1, 22, 17, 1); const L = idiv(v * 128, 127);   // 0..128; each pixel has a fixed random threshold 0..127
     for (let i = 0; i < 20; i++) for (let j = 0; j < 15; j++) if ((hashp(hashp(j * 20 + i) + j * 20 + i) >> 1) < L) pixel(fb, x + 2 + i, y + 2 + j, 1); }},
 ];
-const hashp = n => { n = ((n + 1) * 2654435761) >>> 0; n ^= n >>> 13; n = Math.imul(n, 0x5bd1e995) >>> 0; return (n ^ (n >>> 15)) & 255; };
+const hashp = n => { n = Math.imul(n + 1, 2654435761) >>> 0; n ^= n >>> 13; n = Math.imul(n, 0x5bd1e995) >>> 0; return (n ^ (n >>> 15)) & 255; };
 
 // Chosen (owner): DRIVE = the FILTER page drive dial (wired in pagedials.js), BIAS center bar, TONE spectrum,
 // TYPE wave + dots, DEL rings from the centre, REV random cloud, SRR and BITS plain knobs.

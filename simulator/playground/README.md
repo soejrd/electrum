@@ -9,16 +9,16 @@ python3 -m http.server 8000      # from the repository root
 
 Tabs: **Screens** (every existing firmware view, live, with machine/parameter/lock/window controls), **Page dials** (dial options side by side on the real page for the page still being designed, now the new FX layout from `lib/fxdials.js`, which draws its own labels because the firmware FX view still has the old layout; FILTER/RESONATOR/AMP are decided and left this tab, their choices persist in localStorage and the Screens tab draws them), **Dial lab** (the new control variants, the chosen LFO/filter/resonator page dials and the remaining firmware artwork, integer tweens, drop them into a real SOURCE page) and **Menus & overlays** (machine picker, mute / accent / slide overlays, settings list, value popup, confirm, toast, edit HUD, page slide, screen transitions, step grid).
 
-## SEQ page (in progress)
+## SEQ page (the emulator uses the firmware port, `firmware/src/core/seq_editor.h`)
 
-The **Page dials** tab opens on **Sequence**, the SHIFT+TRIGGER page for the selected track's 16 steps (`lib/seqpage.js` drawing and generators, `seq-tab.js` bench). Encoder A selects the mode (EUCL, GRID, XFRM, PRST); the other slots are the mode's controls. Controls only edit values until YES writes the steps; a double YES switches LIVE on (every move writes) and off again; NO undoes. PRST is one list like LFO DEST. The OLED draws no step strip: the 16 step buttons' LEDs already show steps and playhead (the bench shows them as LEDs). Not committed yet. Per-step trig types (RTRG, RATE, MICR, GATE) belong on TRIGGER E-H and are not part of this page.
+The **Page dials** tab opens on **Sequence**, the SHIFT+TRIGGER page for the selected track's 16 steps (`lib/seqpage.js` drawing and generators, `seq-tab.js` bench). Encoder A selects the mode (EUCL, GRID, XFRM, PRST); the other slots are the mode's controls. Controls only edit values until YES writes the steps; a double YES switches LIVE on (every move writes) and off again; NO undoes. PRST is one list like LFO DEST. The OLED draws no step strip: the 16 step buttons' LEDs already show steps and playhead (the bench shows them as LEDs). The pure logic (generators, preset library, the editing model) lives in `display/seqmodel.js`, shared with the emulator (SHIFT+TRIGGER), where the C renderer draws the page from state bytes 92..105. Per-step trig types (RTRG, RATE, MICR, GATE) belong on TRIGGER E-H and are not part of this page.
 
 ## Pixel-faithful by construction
 
 - `lib/fb.js` is a 1024-byte framebuffer with the exact layout of `simulator/display/source.c` (`byte (y>>3)*128+x`, bit `y&7`). Primitives mirror the C helpers: `pixel`, `rect`, `line` (= `dial_line`), `ring` (= `dial_ring`), `text`, `invert`. Use `idiv()` where C divides ints.
 - `lib/font.js` is `font.h`; `lib/metadata.js` is generated from `display/metadata.h` (`node tools/sync-metadata.mjs`).
-- `lib/dials.js` ports `dials.h`; `lib/screens.js` ports `render_view()` and the overlays and takes the same 87-byte state ABI.
-- `tools/parity.mjs` renders ~6,000 states with both this JS and `display/source.wasm` and requires **0 differing bytes**. Run it after any change to `source.c`/`dials.h` or the ports.
+- `lib/dials.js` ports `dials.h`; `lib/screens.js` ports `render_view()` and the overlays and takes the same state ABI (87 bytes, 107 with the v6 extension; see `display/source.h`).
+- `lib/final.js` is the reference for what the emulator shows (base `v2long` frame, page dials, LFO page, SEQ page, toast, 107-byte state). `tools/parity.mjs` renders ~15,000 states (every view, selections, locks, frame times, SEQ modes, junk bytes) with both that and `display/source.wasm` and requires **0 differing bytes**. Run it after any change to `source.c`, `pages.h`, `seq.h`, `dials.h` or the JS ports (`pagedials.js`, `fxdials.js`, `trigdials.js`, `lfo.js`, `seqpage.js`, `browser.js`).
 - The display look (tint, pixel grid, glow) is cosmetic; frames are always plain 1-bit.
 
 ## Layout

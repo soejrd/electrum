@@ -25,6 +25,8 @@ struct Pattern {
     std::array<std::array<FxValues,global_page_count>,pattern_steps> master_locks=[] {std::array<std::array<FxValues,global_page_count>,pattern_steps> a{};for(auto& s:a)for(auto& v:s)v.fill(-1);return a;}();
     std::array<char,33> name{{'U','N','T','I','T','L','E','D',0}};
     int tempo=120;
+    // ACCENT and SLIDE step patterns: [0] ALL mask, [1] bit per track that has its own pattern, [2+t] that track's mask. Accent amount 0..15.
+    int accent_amount=8;std::array<int,18> accent{},slide{};
     std::array<PatternTrack,pattern_tracks> tracks{};
 };
 enum class PatternPart { Whole, Kit, Sequence, SourcePage, TriggerPage, Preset, FilterPage, ResonatorPage, AmpPage, FxPage, Lfo1Page, Lfo2Page, MixerPage, MasterPage, CompressorPage, DelayPage, ReverbPage };

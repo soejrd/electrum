@@ -30,8 +30,8 @@ export const variants = [
     rect(fb, x + 2, y + 9, 20, 1, 1); for (let i = 0; i < 5; i++) rect(fb, x + 2 + i * 5, y + 12, 1, 2, 1);
     const t = x + 2 + idiv(v * 18, 127); rect(fb, t - 1, y + 5, 4, 8, 1); rect(fb, t, y + 7, 2, 4, 0); }},
   {id:'bar-v', name:'Level bar', note:'Dotted well that fills from the bottom, like the mixer', draw(fb,x,y,v){
-    rect(fb, x + 9, y + 1, 6, 1, 1); vdots(fb, x + 11, y + 3, 14); const h = idiv(v * 15, 127);
-    rect(fb, x + 9, y + 17 - h, 6, h, 1); }},
+    rect(fb, x + 9, y + 1, 7, 1, 1); vdots(fb, x + 12, y + 3, 14); const h = idiv(v * 15, 127);
+    rect(fb, x + 9, y + 17 - h, 7, h, 1); }},
   {id:'center-bar', name:'Center bar', note:'Bipolar: fills outwards from a dotted centre line', draw(fb,x,y,v){
     vdots(fb, x + 12, y + 2, 16); rect(fb, x + 1, y + 9, 22, 1, 1);
     const w = idiv(((v < 64 ? 64 - v : v - 64) * 11) + 31, 63); if (v >= 64) rect(fb, x + 12, y + 6, w, 7, 1); else rect(fb, x + 12 - w, y + 6, w, 7, 1); }},
@@ -49,7 +49,7 @@ export const variants = [
 
 // Existing firmware control artwork, exposed under the same interface.
 // Dropped from the lab (still used by the real pages): the controls below were replaced by the chosen page dials in pagedials.js.
-const LAB_DROPPED = new Set(['HIGHPASS', 'LOWPASS', 'MODEL', 'TONE', 'STRUCTURE', 'POSITION', 'EXCITE', 'RESONANCE', 'DRIVE', 'PAN']);
+const LAB_DROPPED = new Set(['HIGHPASS', 'LOWPASS', 'MODEL', 'TONE', 'STRUCTURE', 'POSITION', 'EXCITE', 'RESONANCE', 'DRIVE', 'PAN', 'DELAY', 'REVERB']);
 export const firmwareVariants = KIND_NAMES.filter(n => !LAB_DROPPED.has(n)).map(name => ({id:'fw-' + name.toLowerCase(), name:'fw ' + name.toLowerCase(), note:'Existing firmware control (dials.h)', firmware:true,
   draw(fb, x, y, v) { draw_dial(fb, x, y, K[name], v); }}));
 export const allVariants = [...variants, ...firmwareVariants];

@@ -56,7 +56,9 @@ function mountScreens() {
 }
 
 // ---------- Dial lab ----------
-const labVariants = [...allVariants, ...lfoVariants, ...pageLabVariants];
+// One tile per distinct look: later variants that draw exactly like an earlier one (same pixels at several values) are dropped.
+const lookOf = v => [0, 30, 64, 100, 127].map(val => { const f = createFb(); v.draw(f, 0, 0, val, {t: 0, vals: Array(8).fill(val)}); return f.slice(0, 200).join(','); }).join('|');
+const labVariants = (() => { const seen = new Set(); return [...allVariants, ...lfoVariants, ...pageLabVariants].filter(v => { const k = lookOf(v); return seen.has(k) ? false : (seen.add(k), true); }); })();
 function mountDials() {
   const s = {value: 64, driver: 'manual', tween: 'ease', slot: 0, assigned: [], editing: false};
   for (let i = 0; i < 8; i++) s.assigned[i] = variants[i % variants.length];
@@ -72,7 +74,7 @@ function mountDials() {
   col.append(ctl, lookCard(), $('<div class="card"><h2>Notes</h2><p class="hint">Tweens are integer-only (snap / linear / ease / spring) so the same smoothing can run in the firmware frame loop. Animated variants use the frame time <code>t</code> in ms; in firmware pass a frame counter.</p></div>'));
   const cat = $('<div class="catalog"></div>'); root.append(cat); const mini = [];
   const mk = () => labVariants.map(() => TWEENS[s.tween]()); let tweens = mk(), slotTw = [...Array(8)].map(() => TWEENS[s.tween]()); const prev = new Map();
-  labVariants.forEach((v, i) => { const t = $(`<div class="tile ${v.firmware ? 'fw' : ''}"><canvas width="144" height="114"></canvas><b>${v.name}</b><small>${v.note}</small></div>`);
+  labVariants.forEach((v, i) => { const t = $(`<div class="tile ${v.firmware ? 'fw' : ''}"><canvas width="144" height="114"></canvas><b>${v.name}</b></div>`);
     t.onclick = () => { s.assigned[s.slot] = v; }; cat.append(t); mini.push(t); });
   return {frame(t) {
     if (s.driver !== 'manual') { s.value = DRIVERS[s.driver](t); val.set(s.value); }

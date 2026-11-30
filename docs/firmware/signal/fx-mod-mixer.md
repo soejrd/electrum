@@ -1,33 +1,26 @@
 # FX, MOD and mixer
 
-Implemented in the portable core and desktop emulator. Owner scope: exactly two per-track LFOs; track SRR, variable-curvature drive and delay/reverb sends; mixer/master on SHIFT+MOD. SHIFT+FX directly cycles shared FX setup page 1 (Delay) ↔ page 2 (Reverb). The Digitone II OS 1.12 manual, pp. 62–70, supplies the interaction/control reference. Local DSP calibrations below are adaptations, not Elektron sound or coefficient parity.
+Implemented in the portable core and desktop emulator. Owner scope: exactly two per-track LFOs; track SRR, BITS, six-type biased drive with TONE and delay/reverb sends; mixer/master on SHIFT+MOD. SHIFT+FX directly cycles shared FX setup page 1 (Delay) ↔ page 2 (Reverb). The Digitone II OS 1.12 manual, pp. 62–70, supplies the interaction/control reference. Local DSP calibrations below are adaptations, not Elektron sound or coefficient parity.
 
 ## Track FX
-
-| Row | A | B | C | D |
-| --- | --- | --- | --- | --- |
-| Top | SRR | DRIVE | CURVE | TYPE |
-| Bottom | SR.RT | DELAY SEND | REVERB SEND | inactive |
-
-SRR, DRIVE, CURVE and sends use 0–127. Delay and reverb sends use the concentric-circle and filling-cube symbols from the supplied Digitone reference; master returns and shared-effect controls reuse them. TYPE selects SOFT/HARD/FOLD with the existing three-position switch artwork; SR.RT selects PRE/POST using its two-position endpoint variant. Both switches take eight ticks per change and retain their selected names. Defaults in physical A–G order: 0, 0, 64, SOFT, POST, 0, 0. SRR uses sample-and-hold with a period of 1 sample at zero, otherwise `1 + floor(value² / 127)` samples, up to 128 samples. DRIVE zero is an exact bypass. Otherwise gain rises linearly from 1 to 16, followed by generalized soft clipping `y / (1 + |y|^k)^(1/k)` and gain compensation `1 / sqrt(gain)`. CURVE maps k from 0.25 to 4, changing the rounded clipping knee independently of drive gain. SOFT preserves this original curve. HARD applies the curvature exponent followed by hard clipping; FOLD applies it before periodic wavefolding. All types bypass exactly at zero drive and retain gain compensation. This is separate from FILTER's pre-filter DRIVE.
-
-Routing: machine → resonator → SRR (PRE) → filter → SRR (POST) → track drive → AMP envelope/AM/volume/pan → mixer level → dry and sends. Only the selected SRR location runs; the resonator remains before both positions. Track mixer level 100 is unity, 0 silent, 127 gives 1.27× gain; it affects both dry and sends. Sends are linear 0–127. Muting blocks the track's dry signal and new send input while shared tails continue. Existing track DSP continues to advance while muted.
-
-### Agreed redesign (owner, 2026-11-30; not implemented)
-
-The track FX page will change to the layout below. The current table and DSP above stay authoritative until it is implemented; the OLED is being designed first in the playground's Page dials tab.
 
 | Row | A | B | C | D |
 | --- | --- | --- | --- | --- |
 | Top | DRIVE | BIAS | TONE | TYPE |
 | Bottom | DELAY SEND | REVERB SEND | SRR | BITS |
 
-- BIAS replaces CURVE: asymmetric clipping (even harmonics) on every type; sputter/gating on FUZZ, lopsided folds on FOLD. TONE is a dark/bright filter after the drive.
-- BITS (bit-depth reduction) is new. SR.RT leaves the page; SRR position becomes fixed or a secondary setting (to decide).
-- TYPE offers six drive types, extendable later: SOFT (tube/tape saturation, current SOFT), SCRM (Tube Screamer-style mid-hump overdrive), DIST (RAT-style hard op-amp/diode distortion), FUZZ (Fuzz Face/Big Muff-style asymmetric, gating, scooped), FOLD (current wavefolder), HARD (current hard clipper). The owner wants a varied set where every type is reliably good: matched loudness and anti-aliasing on all of them.
+All controls use 0–127 except TYPE (0–5: SOFT, SCRM, DIST, FUZZ, FOLD, HARD; a switch, eight ticks per change). Defaults in physical A–H order: 0, 64, 64, SOFT, 0, 0, 0, 0. BIAS and TONE are neutral at 64; BITS 0 is off (1–127 leave 15 down to 2 bits of magnitude). Delay and reverb sends use the concentric-circle and filling-cube symbols from the supplied Digitone reference; master returns and shared-effect controls reuse them.
+
+Routing: machine → resonator → filter → SRR → BITS → drive (type, BIAS) → TONE → AMP envelope/AM/volume/pan → mixer level → dry and sends. SRR sits after the filter; the former PRE/POST switch is gone. Drive runs 2× oversampled (linear interpolation) and removes the DC that BIAS would add; every type is level-matched by 1/sqrt(gain). Types: SOFT tanh, SCRM biased tube-style soft clip, DIST algebraic knee, FUZZ exponential, FOLD triangle wavefolder, HARD clamp. TONE below 64 is a one-pole low-pass (20 kHz down to 400 Hz), above 64 a high-shelf tilt. These are first-pass curves, not yet tuned by ear.
+
+Stored layout (stable indices, pattern schema 10): 0 SRR, 1 DRIVE, 2 BIAS, 3 delay send, 4 reverb send, 5 TONE, 6 TYPE, 7 BITS. Schema 9 and older load with BIAS and TONE at 64, BITS 0, and the old SOFT/HARD/FOLD types mapped to SOFT/HARD/FOLD in the new list; old CURVE and PRE/POST values and locks are dropped. LFO destinations 33–37 keep their slots (SRR, DRIVE, BIAS, DEL, REV); TONE and BITS are appended as destinations 39 and 40 so stored patterns keep their meaning; the destination list shows them last in the FX section. Track mixer level 100 is unity, 0 silent, 127 gives 1.27× gain; it affects both dry and sends. Sends are linear 0–127. Muting blocks the track's dry signal and new send input while shared tails continue. Existing track DSP continues to advance while muted.
+
+### Still open from the agreed redesign
+
 - Approach: use full circuit models as the desktop reference, then build a light per-track version of each type (pre-emphasis filter, anti-aliased clipper fitted to the reference, post tone filter), A/B them by ear and measure the cost per track on Seed. Full circuit models on sixteen tracks are expected to be too heavy (unmeasured). Neural captures are not used: each is a snapshot at one drive setting and expensive.
 - Sources: [BYOD](https://github.com/Chowdhury-DSP/BYOD) (GPL-3, pedal circuit models; module list still to check), [chowdsp_wdf](https://github.com/Chowdhury-DSP/chowdsp_wdf) (BSD-3, wave digital filter engine), [ADAA notes](https://ccrma.stanford.edu/~jatin/Notebooks/adaa.html) (cheap anti-aliasing for clippers), [TS-808-Ultra](https://github.com/JamesStubbsEng/TS-808-Ultra) (Tube Screamer WDF model, license to check). GPL-3 is acceptable: the firmware already includes GPL-3 sources (MONO2K, Hortator) under personal-use scope.
-- Shared effect returns: D.RET/R.RET leave MASTER. Each effect's VOL on its Delay/Reverb setup page becomes its return level, so MASTER keeps VOL and DRIVE.
+- Per-type circuit modelling (pre-emphasis, fitted anti-aliased clippers) and listening tests; cost per track on Seed is not measured.
+- Shared effect returns: D.RET/R.RET leave MASTER. Each effect's VOL on its Delay/Reverb setup page becomes its return level, so MASTER keeps VOL and DRIVE. Not implemented.
 
 ## FX-SETUP
 
@@ -61,7 +54,7 @@ WAVE offers TRI, SINE, SQR, SAW, EXPO, RAMP and RAND. EXPO/RAMP are unipolar; ot
 
 MODE: FREE keeps phase running across accepted hits; TRIG restarts at SPH; HOLD latches the running waveform at each accepted hit; ONE/HALF restart and stop after one/half cycle. Rejected probability hits do not retrigger LFOs or fades. Modes and waveforms use eight encoder ticks per choice; partial movement clears on direction/context change or session release.
 
-DEST selects OFF, SOURCE A–H, FILTER, RESONATOR, AMP, the five FX parameters or track LEVEL. Destinations follow canonical storage order, with persistent names on the OLED. Selection is immediate; the Digitone destination audition/YES/NO dialog and section snapping are not implemented. There is no LFO-to-LFO, machine-selection, trigger, shared-bus or master destination.
+DEST selects OFF, SOURCE A–H, FILTER, RESONATOR, AMP, the five original FX parameters (SRR, DRIVE, BIAS, DEL, REV), track LEVEL, then TONE and BITS. Destinations follow canonical storage order, with persistent names on the OLED. Selection is immediate; the Digitone destination audition/YES/NO dialog and section snapping are not implemented. There is no LFO-to-LFO, machine-selection, trigger, shared-bus or master destination.
 
 Both LFO outputs add to the current lock-resolved parameter and clamp to its range; neither overwrites a stored base/lock. Source modulation preserves the sounding hit's source locks. Phase advances per audio sample; parameter projection uses the instrument's absolute 16-sample cadence, independent of callback size. Modulated discrete controls select clamped integer values. The display shows editable bases/locks, not an LFO oscilloscope or instantaneous modulated control position.
 
@@ -79,7 +72,7 @@ FX, both LFOs and mixer levels support held-step locks. Mixer locks target the l
 
 Master, compressor, delay and reverb have independent eight-value lock banks for each of the sixteen master steps. Held-step editing on their pages changes the global bank, independent of track selection. Each master step resolves these locks, even with no track trigs; unlocked steps restore bases. Independent lengths/rates and more general shared-effect sequencing remain pending. Track trig deletion does not delete the separate master sequence.
 
-Schema 9 stores FX/LFO bases with track sound data, mixer levels with kit data, and master/compressor/shared-effect bases with kit data. Shared-effect settings use `kit.send_fx`; their locks use `sequence.send_fx_locks`. Track FX storage preserves the existing first five indices and adds SR.RT at index 5 and TYPE at index 6. All locks belong to sequence data. Schemas 1–8 introduce the shared-effect defaults and no shared locks. Schema 8 migrates the former reserved FX slots to POST/SOFT with absent new switch locks; invalid legacy reserved values are rejected. Schemas 1–7 introduce the earlier FX/LFO/mixer defaults; prior migrations remain supported. Whole/kit/sequence save/reload preserves these boundaries. Preset reload includes FX/LFOs and excludes mixer/master. FX+NO reloads the originating FX/Delay/Reverb page; MOD+NO reloads the originating LFO/mixer/master/compressor page from the temporary snapshot, falling back to permanent state. Either level page reloads all sixteen mixer bases; page reload never replaces sequence locks. Temporary, permanent and restart recovery use the existing storage policy.
+Schema 11 adds the ACCENT and SLIDE step patterns and accent level to the sequence part (schema 10 reworked the track FX page; see above). It stores FX/LFO bases with track sound data, mixer levels with kit data, and master/compressor/shared-effect bases with kit data. Shared-effect settings use `kit.send_fx`; their locks use `sequence.send_fx_locks`. Track FX storage preserves the existing first five indices and adds SR.RT at index 5 and TYPE at index 6. All locks belong to sequence data. Schemas 1–8 introduce the shared-effect defaults and no shared locks. Schema 8 migrates the former reserved FX slots to POST/SOFT with absent new switch locks; invalid legacy reserved values are rejected. Schemas 1–7 introduce the earlier FX/LFO/mixer defaults; prior migrations remain supported. Whole/kit/sequence save/reload preserves these boundaries. Preset reload includes FX/LFOs and excludes mixer/master. FX+NO reloads the originating FX/Delay/Reverb page; MOD+NO reloads the originating LFO/mixer/master/compressor page from the temporary snapshot, falling back to permanent state. Either level page reloads all sixteen mixer bases; page reload never replaces sequence locks. Temporary, permanent and restart recovery use the existing storage policy.
 
 ## Result
 

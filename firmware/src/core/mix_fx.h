@@ -6,27 +6,60 @@
 namespace md {
 // All storage is prepared at construction. Audio processing never allocates.
 class TrackInsert {
-    float held_=0; unsigned remaining_=0,period_=1;float gain_=1,shape_=1;
-    bool drive_=false; int type_=0;
+    // Chain inside the insert: SRR -> BITS -> DRIVE(type, bias) -> TONE.
+    float held_=0; unsigned remaining_=0,period_=1;float gain_=1,bias_=0,levels_=0;
+    bool drive_=false,tone_on_=false; int type_=0;
+    float lp_=0,prev_=0,tone_lp_=0,tone_a_=1,tone_g_=0,bias_dc_=0;
+    static constexpr float rate=44100.f;
+    static float curve(int type,float y){
+        float a=std::abs(y);
+        switch(type){
+        case 0:return std::tanh(y);                                   // SOFT: rounded, odd harmonics
+        case 1:{float z=2*y+.3f*y*a;return std::tanh(z)*.8f;}           // SCRM: biased tube-like scream
+        case 2:return 1.6f*y/std::sqrt(1+2.56f*y*y);                    // DIST: algebraic, tighter than SOFT
+        case 3:return std::copysign(1-std::exp(-3*a),y);                // FUZZ: exponential, gated feel
+        case 4:{float f=float(std::fmod(double(y)+1,4));if(f<0)f+=4;return 1-std::abs(f-2);} // FOLD
+        default:return std::clamp(y,-1.f,1.f);                          // HARD
+        }
+    }
+    float shape(float y)const{return curve(type_,y);}
 public:
-    void reset(){held_=0;remaining_=0;}
-    void controls(const FxValues& v){period_=v[0]?1+unsigned(v[0]*v[0]/127):1;drive_=v[1]!=0;gain_=1+15*v[1]/127.f;shape_=.25f+3.75f*v[2]/127.f;type_=v[6];}
+    void reset(){held_=0;remaining_=0;lp_=prev_=tone_lp_=0;}
+    void controls(const FxValues& v){
+        period_=v[0]?1+unsigned(v[0]*v[0]/127):1;
+        drive_=v[1]!=0;gain_=1+15*v[1]/127.f;
+        bias_=(v[2]-64)/64.f*.8f;
+        type_=std::clamp(v[6],0,5);
+        bias_dc_=shape(bias_);
+        levels_=v[7]?std::exp2(std::max(1.f,15-13*v[7]/127.f)):0;   // v 1..127 = 15..2 bits of magnitude
+        int t=v[5]-64;tone_on_=t!=0;
+        if(t<0){float fc=20000.f*std::pow(.02f,-t/64.f);tone_a_=1-std::exp(-6.2831853f*fc/rate);tone_g_=0;}
+        else{tone_a_=1-std::exp(-6.2831853f*1000.f/rate);tone_g_=t/64.f*2;}
+        tone_dark_=t<0;
+    }
     float reduce(float x){
         if(period_>1){if(!remaining_){held_=x;remaining_=period_;}--remaining_;x=held_;}
         else {held_=x;remaining_=0;}
+        if(levels_>0)x=std::round(x*levels_)/levels_;
         return x;
     }
     float distort(float x){
-        if(!drive_)return x;
-        float y=x*gain_,a=std::abs(y);
-        // Generalized soft clip: curvature morphs rounded saturation to a knee.
-        if(type_==0)return y/std::pow(1+std::pow(a,shape_),1/shape_)/std::sqrt(gain_);
-        float shaped=std::copysign(std::pow(a,shape_),y);
-        float folded=float(std::fmod(double(shaped)+1,4));if(folded<0)folded+=4;
-        float clipped=type_==1?std::clamp(shaped,-1.f,1.f):1-std::abs(folded-2);
-        return clipped/std::sqrt(gain_);
+        if(drive_){
+            // 2x oversampling (linear interpolation, averaged) keeps the clipper from folding hard into aliasing.
+            float mid=.5f*(prev_+x);prev_=x;
+            float norm=1/std::sqrt(gain_);
+            float a=(shape(mid*gain_+bias_)-bias_dc_)*norm,b=(shape(x*gain_+bias_)-bias_dc_)*norm;
+            x=.5f*(a+b);
+        }
+        if(tone_on_){
+            tone_lp_+=tone_a_*(x-tone_lp_);
+            x=tone_dark_?tone_lp_:(x+tone_g_*(x-tone_lp_))/(1+tone_g_*.5f);
+        }
+        return x;
     }
     float process(float x){return distort(reduce(x));}
+private:
+    bool tone_dark_=false;
 };
 
 class Lfo {
@@ -144,11 +177,11 @@ public:
 
 class MasterProcessor {
     float envelope_=0,filtered_=0,attack_=0,release_=0,threshold_=1,ratio_=2,makeup_=1,mix_=0,filter_=0,coefficient_=0;
-    TrackInsert drive_;
+    TrackInsert drive_,drive_right_; // the insert keeps per-channel state
 public:
-    void reset(){envelope_=filtered_=0;drive_.reset();}
+    void reset(){envelope_=filtered_=0;drive_.reset();drive_right_.reset();}
     void controls(const FxValues& master,const FxValues& comp){
-        drive_.controls(FxValues{{0,master[1],64,0,0,0,0,0}});
+        drive_.controls(FxValues{{0,master[1],64,0,0,64,0,0}});drive_right_=drive_;
         threshold_=std::pow(10.f,(-60+60*comp[0]/127.f)/20);
         attack_=std::exp(-1.f/(44100*.0001f*std::pow(1000.f,comp[1]/127.f)));
         release_=std::exp(-1.f/(44100*.01f*std::pow(300.f,comp[2]/127.f)));
@@ -157,7 +190,7 @@ public:
         filter_=float(comp[6]-64);coefficient_=1-std::exp(-6.2831853f*(20*std::pow(500.f,std::abs(filter_)/64))/44100);
     }
     void process(float& l,float& r,float sidechain,bool external){
-        l=drive_.process(l);r=drive_.process(r);
+        l=drive_.process(l);r=drive_right_.process(r);
         float detector=external?sidechain:std::max(std::abs(l),std::abs(r));
         if(filter_){filtered_+=coefficient_*(detector-filtered_);detector=filter_<0?filtered_:detector-filtered_;}
         detector=std::abs(detector);float c=detector>envelope_?attack_:release_;envelope_=detector+c*(envelope_-detector);

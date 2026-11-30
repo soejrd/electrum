@@ -35,13 +35,13 @@ with tempfile.TemporaryDirectory() as directory:
   tap('down');assert state()['page']=='mixer2'
   tap('down');assert state()['page']=='master';assert 'DRIVE' in state()['tracks'][state()['viewTrack']]['controls']
   tap('down');assert state()['page']=='compressor'
-  tap('fx');assert state()['editValues']==[0,0,64,0,1,0,0]
+  tap('fx');assert state()['editValues']==[0,64,64,0,0,0,0,0]
   turn('d',n=7);assert state()['editValues'][3]==0
   app.call('setup','release');turn('d');assert state()['editValues'][3]==0
   turn('d',n=7);assert state()['editValues'][3]==1
   turn('d',n=8);assert state()['editValues'][3]==2
   turn('e',-1,n=8);assert state()['editValues'][4]==0
-  assert capture()['kit']['tracks'][0]['fx'][5:7]==[0,2]
+  assert capture()['kit']['tracks'][0]['fx'][5:7]==[64,2]
   shifted('fx');assert state()['page']=='delay';assert state()['display']['windowId']==0
   shifted('fx');assert state()['page']=='reverb';assert state()['display']['windowId']==0
   assert state()['display']['patternName']==capture()['name']

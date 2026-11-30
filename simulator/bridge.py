@@ -121,7 +121,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_response(302); self.send_header('Location', '/simulator/'); self.end_headers(); return
         path = self.path.split('?')[0]
         allowed = {'/simulator/', '/simulator/index.html', '/simulator/app.js', '/simulator/connection.js', '/simulator/manifest.js', '/simulator/style.css', '/reference/md-controller-0.39.svg', '/reference/md-controller-0.40.svg'}
-        allowed.update({'/simulator/display/browser.js', '/simulator/display/source.wasm', '/simulator/display/review.html', '/simulator/display/review.js', '/simulator/display/fixtures.json', '/reference/md-display-01.svg', '/reference/md-display-01.png'})
+        allowed.update({'/simulator/display/browser.js', '/simulator/display/seqmodel.js', '/simulator/display/source.wasm', '/simulator/display/review.html', '/simulator/display/review.js', '/simulator/display/fixtures.json', '/reference/md-display-01.svg', '/reference/md-display-01.png'})
         if path not in allowed:
             self.send_error(404); return
         # Ignore old validators: a rebuild may change related files independently.

@@ -73,7 +73,7 @@ const delay_view = pv('DELAY 1/2', ['TIME','PING','WIDTH','FDBK','HPF','LPF','RE
 const reverb_view = pv('REVERB 2/2', ['PRE','DEC','FREQ','GAIN','HPF','LPF','WIDTH','VOL']);
 const lfo_waves = ['TRI','SINE','SQR','SAW','EXPO','RAMP','RAND'], lfo_modes = ['FREE','TRIG','HOLD','ONE','HALF'];
 const lfo_multipliers = ['B1','B2','B4','B8','B16','B32','B64','B128','B256','B512','B1K','B2K','F1','F2','F4','F8','F16','F32','F64','F128','F256','F512','F1K','F2K'];
-const lfo_destinations = ['OFF','SYN A','SYN B','SYN C','SYN D','SYN E','SYN F','SYN G','SYN H','BASE','WIDTH','RES','F.DLY','F.ATK','F.DEC','F.ENV','F.DRV','TYPE','TUNE','R.DEC','R.MIX','TONE','STRCT','POS','EXCT','A.ATK','A.DEC','A.TYP','CURVE','AMF','AMD','PAN','VOL','SRR','DRIVE','D.CRV','DEL','REV','LEVEL'];
+const lfo_destinations = ['OFF','SYN A','SYN B','SYN C','SYN D','SYN E','SYN F','SYN G','SYN H','BASE','WIDTH','RES','F.DLY','F.ATK','F.DEC','F.ENV','F.DRV','TYPE','TUNE','R.DEC','R.MIX','TONE','STRCT','POS','EXCT','A.ATK','A.DEC','A.TYP','CURVE','AMF','AMD','PAN','VOL','SRR','DRIVE','BIAS','DEL','REV','LEVEL','TONE','BITS'];
 const lfo_formats = [null,fmt(lfo_multipliers),null,fmt(lfo_destinations),fmt(lfo_waves),null,fmt(lfo_modes),null];
 const lfo_labels = ['SPD','MULT','FADE','DEST','WAVE','SPH','MODE','DEP'];
 const lfo1_view = pv('LFO 1', lfo_labels, lfo_formats), lfo2_view = pv('LFO 2', lfo_labels, lfo_formats);
@@ -285,12 +285,16 @@ function render_view(s, fb) {
   return 0;
 }
 
-export function renderState(s, fb = createFb(), layout = 'firmware') {
+/** The view without its windows (mute / storage / notice), so page overlays can be composed underneath them. */
+export function renderBase(s, fb = createFb(), layout = 'firmware') {
   L = LAYOUTS[layout] || LAYOUTS.firmware;
   fb.fill(0);
-  const result = render_view(s, fb);
-  fb.result = result;
-  if (result || !s[1] || s[0] < 4 || !s[45]) return fb;
+  fb.result = render_view(s, fb);
+  return fb;
+}
+export function renderState(s, fb = createFb(), layout = 'firmware') { return renderWindow(s, renderBase(s, fb, layout)); }
+export function renderWindow(s, fb) {
+  if (fb.result || !s[1] || s[0] < 4 || !s[45]) return fb;
   if (s[45] === 2) {
     const labels = ['SAVE PATTERN','SAVE KIT','SAVE SEQUENCE','RELOAD PATTERN','RELOAD KIT','RELOAD SEQUENCE'];
     const value = s[48], cursor = value & 7; if (cursor > 5) { fb.result = -4; return fb; }

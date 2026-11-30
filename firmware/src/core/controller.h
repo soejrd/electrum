@@ -1,17 +1,20 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 #include "instrument.h"
+#include "seq_editor.h"
 namespace md {
-enum class View { Source=0, Trigger=1, Picker=2, Filter=3, Resonator=4, Amp=5, Fx=6, Lfo1=7, Lfo2=8, Mixer1=9, Mixer2=10, Master=11, Compressor=12, Delay=13, Reverb=14 };
-enum class Button { Play, Stop, Record, Track, Shift, Source, Trigger, Step0, Yes=23, No, Up, Down, Left, Right, Setting, Filter, Amp, Fx, Mod };
-enum class Window { None, Mute, Storage, Notice };
+enum class View { Source=0, Trigger=1, Picker=2, Filter=3, Resonator=4, Amp=5, Fx=6, Lfo1=7, Lfo2=8, Mixer1=9, Mixer2=10, Master=11, Compressor=12, Delay=13, Reverb=14, Seq=15 };
+enum class Button { Play, Stop, Record, Track, Shift, Source, Trigger, Step0, Yes=23, No, Up, Down, Left, Right, Setting, Filter, Amp, Fx, Mod, EncA=34, Perform=42 };   // EncA..EncA+7: encoder pushes
+enum class Window { None, Mute, Storage, Notice, Accent, Slide };
 struct StorageRequest { StorageAction action=StorageAction::None; int track=0; };
-struct ControlView { int recording, selected, view, edit_step, page, changed, folder, cursor, family, column, window, pending; };
+struct ControlView { int recording, selected, view, edit_step, page, changed, folder, cursor, family, column, window, pending;
+    int seq_mode, seq_sel, seq_live, seq_pick, seq_folder, seq_item, seq_column, seq_value0, seq_value1, seq_value2, seq_value3, toast, toast_age;
+    int win_scope, win_track, win_cursor, win_level, win_steps, win_own, win_age, win_v[16]; };   // ACCENT / SLIDE window
 // Control-owner module. Time is supplied by the host in monotonic seconds.
 // Session lifecycle/sequence deduplication belongs to transport; musical gestures live here.
 class Controller {
     struct Hold { bool down=false, edited=false, selection=false; int track=0; double time=0; unsigned order=0; };
-    std::array<std::array<Hold,34>,16> holds_{};
+    std::array<std::array<Hold,43>,16> holds_{};
     struct EncoderGesture { EncoderDivider divider; int control=-1,track=-1,page=-1; unsigned steps=0; };
     std::array<EncoderGesture,16> encoder_gestures_{};
     Instrument& instrument_;
@@ -33,6 +36,29 @@ class Controller {
     std::array<View,16> filter_origin_{};
     std::array<View,16> fx_origin_{},mod_origin_{};
     View page_=View::Source;
+    // SEQ page: the editor owns the generator state; steps are written to the selected track as SetStep commands.
+    // ACCENT / SLIDE windows: scope 0 = ALL pattern, 1 = one track's own pattern.
+    int win_scope_=0,win_track_=0,win_cursor_=0;double win_flash_=-1e9;
+    // First locked value of a step in the order the engine edits it: source, filter, resonator, amp, then the FX/LFO/level pages.
+    static int first_lock(const StepSnapshot& s){
+        for(int k=0;k<8;++k)if(s.source_locks[k]>=0)return s.source_locks[k];
+        for(int k=0;k<8;++k)if(s.filter_locks[k]>=0)return s.filter_locks[k];
+        for(int k=0;k<8;++k)if(s.resonator_locks[k]>=0)return s.resonator_locks[k];
+        for(int k=0;k<8;++k)if(s.amp_locks[k]>=0)return s.amp_locks[k];
+        for(int p=0;p<4;++p)for(int k=0;k<8;++k)if(s.extra_locks[p][k]>=0)return s.extra_locks[p][k];
+        return -1;
+    }
+    seq::Editor seq_;int seq_track_=-1;seq::Steps seq_sent_{};View seq_return_=View::Source;
+    void seq_load(){
+        InstrumentSnapshot state;instrument_.snapshot(state);const auto& track=state.tracks[selected_];seq::Steps steps{};
+        for(int j=0;j<step_count;++j){int lock=track.steps[j].trigger_locks[1];int vel=lock>=0?lock:track.trigger_base[1];steps[j]=track.steps[j].trig?std::max(1,vel):0;}
+        seq_.load(steps);seq_sent_=steps;seq_track_=selected_;
+    }
+    void seq_sync(){if(seq_track_!=selected_)seq_load();}
+    void seq_apply(){
+        const auto& cur=seq_.steps();
+        for(int j=0;j<step_count;++j)if(cur[j]!=seq_sent_[j]&&instrument_.input({CommandKind::SetStep,selected_,j,cur[j]>0,cur[j]}))seq_sent_[j]=cur[j];
+    }
     double changed_until_=0;
     unsigned order_=0;
     bool has_window(int session) const {return window_!=Window::None && window_owner_==session;}
@@ -75,12 +101,18 @@ public:
     void storage_notice(int session,int code){close_window();window_=Window::Notice;window_owner_=session;notice_=code;}
     void release(int session){ if(session>=0 && session<16){holds_[session]={};pending_[session]=0;encoder_gestures_[session]={};if(window_owner_==session)close_window();} }
     bool button(int session,Button button,bool down,double now) {
-        int id=int(button);if(session<0||session>=16||id<0||id>=34)return false;
+        int id=int(button);if(session<0||session>=16||id<0||id>=43)return false;
         auto& holds=holds_[session];auto& h=holds[id];
         if(down) {
             if(h.down)return true;
             if(has_window(session)&&window_==Window::Notice)close_window();
             h={true,false,false,selected_,now,++order_};
+            if(button==Button::Perform){
+                Window kind=holds[int(Button::Shift)].down?Window::Slide:Window::Accent;
+                bool same=has_window(session)&&window_==kind;close_window();
+                if(!same){window_=kind;window_owner_=session;win_scope_=0;win_track_=selected_;for(auto& held:holds_[session])if(held.down)held.edited=true;}
+                h.edited=true;return true;
+            }
             if(button==Button::Play)return instrument_.input({CommandKind::Play});
             if(button==Button::Stop)return instrument_.input({CommandKind::Stop});
             if(button==Button::Track && holds[int(Button::Shift)].down){open_mute(session);return true;}
@@ -89,14 +121,46 @@ public:
                 if(has_window(session) && holds[int(Button::Shift)].down){pending_[session]^=1u<<track;return true;}
                 return instrument_.input({CommandKind::Mute,track});
             }
+            if(has_window(session)&&(window_==Window::Accent||window_==Window::Slide)&&(button==Button::Source||button==Button::Trigger||button==Button::Filter||button==Button::Amp||button==Button::Fx||button==Button::Mod||button==Button::Setting||button==Button::Track))close_window();
             if(has_window(session)){
                 h.edited=true;
+                if(window_==Window::Accent||window_==Window::Slide){
+                    bool accent=window_==Window::Accent;
+                    {
+                        if(id>=7&&id<23&&holds[int(Button::Shift)].down){win_track_=id-7;win_scope_=1;return true;}   // SHIFT+TRIG picks the track, as on the Machinedrum
+                        if(id>=7&&id<23){win_cursor_=id-7;return instrument_.input({CommandKind::Flag,win_scope_?win_track_:0,id-7,(accent?0:2)+win_scope_,1});}
+                        if(button==Button::Left)win_scope_=0;
+                        if(button==Button::Right)win_scope_=1;
+                        if(win_scope_&&(button==Button::Up||button==Button::Down))win_track_=(win_track_+(button==Button::Up?1:15))%16;
+                        if(button==Button::No){
+                            InstrumentSnapshot st;instrument_.snapshot(st);
+                            if(holds[int(Button::Shift)].down&&win_scope_&&((accent?st.accent[1]:st.slide[1])>>win_track_&1))return instrument_.input({CommandKind::Flag,win_track_,0,accent?4:5,1});
+                            close_window();
+                        }
+                        return true;
+                    }
+                }else
                 if(window_==Window::Storage){
                     if(button==Button::No){if(storage_confirm_)storage_confirm_=false;else close_window();}
                     if(!storage_confirm_){if(button==Button::Up)storage_cursor_=std::max(0,storage_cursor_-1);if(button==Button::Down)storage_cursor_=std::min(5,storage_cursor_+1);}
                     if(button==Button::Yes){if(storage_confirm_)return request_storage(static_cast<StorageAction>(int(StorageAction::SaveWhole)+storage_cursor_));storage_confirm_=true;}
                 }else if(button==Button::No||button==Button::Yes)close_window();
                 return true;
+            }
+            if(button==Button::Trigger && holds[int(Button::Shift)].down && page_!=View::Picker){
+                h.edited=true;encoder_gestures_={};changed_=255;
+                if(page_==View::Seq)page_=seq_return_;else{seq_return_=page_;page_=View::Seq;seq_load();}
+                return true;
+            }
+            if(page_==View::Seq && !holds[int(Button::Shift)].down){
+                seq_sync();double ms=now*1000;
+                if(id>=int(Button::EncA)){h.edited=true;seq_.push(id-int(Button::EncA),ms);return true;}
+                if(button==Button::Yes||button==Button::No||button==Button::Up||button==Button::Down||button==Button::Left||button==Button::Right){
+                    h.edited=true;
+                    if(button==Button::Yes)seq_.yes(ms);else if(button==Button::No)seq_.no(ms);
+                    else seq_.arrow(button==Button::Up?0:button==Button::Down?1:button==Button::Left?2:3);
+                    seq_apply();return true;
+                }
             }
             if(button==Button::Source && holds[int(Button::Shift)].down){open_picker();return true;}
             if(page_==View::Picker){
@@ -170,11 +234,19 @@ public:
         if(session<0||session>=16||control<0||control>8)return false;
         if(!delta)return true;
         if(has_window(session)&&window_==Window::Notice)close_window();
+        if(has_window(session)&&(window_==Window::Accent||window_==Window::Slide)){
+            if(control==8){
+                if(window_==Window::Accent){InstrumentSnapshot st;instrument_.snapshot(st);win_flash_=now;return instrument_.input({CommandKind::AccentAmount,0,0,0,std::clamp(st.accent_amount+(delta>0?1:-1),0,15)});}
+                return true;   // SLIDE has no data control: locks are edited on their own pages
+            }
+            return true;
+        }
         if(has_window(session)){
             if(window_==Window::Storage&&control==8&&!storage_confirm_)storage_cursor_=std::clamp(storage_cursor_+(delta>0?1:-1),0,5);
             return true;
         }
         if(page_==View::Picker){if(control==8)move(delta>0?1:-1);return true;}
+        if(page_==View::Seq&&control<8){seq_sync();seq_.encoder(control,delta>0?1:-1,now*1000);seq_apply();return true;}
         int value=delta>0?1:0;
         bool mixer=page_==View::Mixer1||page_==View::Mixer2;
         bool send=page_==View::Delay||page_==View::Reverb;
@@ -184,7 +256,7 @@ public:
         if(page_==View::Trigger && control>=4)return true;
         bool fx=page_==View::Filter||page_==View::Resonator||page_==View::Amp||page_==View::Fx||page_==View::Lfo1||page_==View::Lfo2||mixer;
         int encoded=master?(page_==View::Delay?16:page_==View::Reverb?24:page_==View::Compressor?8:0)+control:mixer?48:page_==View::Fx?24+track_fx_controls[control]:page_==View::Lfo1?32+control:page_==View::Lfo2?40+control:page_==View::Amp?amp_controls[control]+16:page_==View::Filter?filter_controls[control]:fx?resonator_controls[control]+8:control;
-        if((page_==View::Fx&&control>=7)||(page_==View::Master&&control>=4))return true;
+        if(page_==View::Master&&control>=4)return true;
         int edit_track=mixer?(page_==View::Mixer2?8:0)+control:selected_;
         auto& holds=holds_[session];if(page_==View::Amp&&control==4&&holds[int(Button::Shift)].down)value+=2;bool edited=false;
         unsigned steps=0;
@@ -200,8 +272,18 @@ public:
         changed_=control;changed_until_=now+2;return true;
     }
     ControlView view(int session,double now) const {
-        ControlView v{recording_,selected_,selected_,-1,int(page_),now<changed_until_?changed_:255,folder_,cursor_,family_,column_,has_window(session)?int(window_):0,0};
+        ControlView v{};v.recording=recording_;v.selected=selected_;v.view=selected_;v.edit_step=-1;v.page=int(page_);v.changed=now<changed_until_?changed_:255;v.folder=folder_;v.cursor=cursor_;v.family=family_;v.column=column_;v.window=has_window(session)?int(window_):0;
+        {auto d=seq_.display(now*1000);v.seq_mode=d.mode;v.seq_sel=d.sel;v.seq_live=d.live;v.seq_pick=d.pick;v.seq_folder=d.pick_folder;v.seq_item=d.pick_item;v.seq_column=d.pick_column;
+         v.seq_value0=d.values[0];v.seq_value1=d.values[1];v.seq_value2=d.values[2];v.seq_value3=d.values[3];v.toast=d.toast;v.toast_age=d.toast_age;}
         if(has_window(session))v.pending=window_==Window::Mute?int(pending_[session]):window_==Window::Storage?storage_cursor_+(storage_confirm_?8:0):notice_;
+        if(has_window(session)&&(window_==Window::Accent||window_==Window::Slide)){
+            InstrumentSnapshot st;instrument_.snapshot(st);bool accent=window_==Window::Accent;const auto& a=accent?st.accent:st.slide;
+            int track=win_scope_?win_track_:selected_;
+            v.win_scope=win_scope_;v.win_track=win_track_;v.win_cursor=win_cursor_;v.win_level=st.accent_amount;
+            v.win_steps=win_scope_?((a[1]>>win_track_&1)?a[2+win_track_]:a[0]):a[0];v.win_own=a[1];
+            v.win_age=int(std::min(65535.0,std::max(0.0,(now-win_flash_)*1000)));
+            for(int i=0;i<16;++i){v.win_v[i]=255;if(!accent&&win_scope_){int l=first_lock(st.tracks[track].steps[i]);if(l>=0)v.win_v[i]=l;}}
+        }
         if(session<0||session>=16)return v;
         const auto& holds=holds_[session];unsigned order=0;
         if(!has_window(session) && page_!=View::Picker && recording_ && !holds[int(Button::Track)].down)for(int s=0;s<step_count;++s){const auto& h=holds[7+s];if(h.down && !h.selection && h.order>order){order=h.order;v.view=h.track;v.edit_step=s;}}

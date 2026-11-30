@@ -8,6 +8,8 @@ import {K, draw_dial} from './dials.js';
 import {variants} from './variants.js';
 import {rbox, valueBox} from './lfo.js';
 import {FX, FX_LABELS, FX_VALUE, DELAY_SENDS, REVERB_SENDS} from './fxdials.js';
+import {pianoOctave} from './piano.js';
+import {TRIG, TRIG_LABELS, TRIG_VALUE} from './trigdials.js';
 const halfGauge = variants.find(d => d.id === 'needle-gauge'), centerBar = variants.find(d => d.id === 'center-bar');
 
 // ---------- helpers ----------
@@ -33,30 +35,10 @@ function arcDial(fb, x, y, pos, {bipolar = false, hot = 0} = {}) {
 }
 
 // deterministic noise (for EXCITE / DELAY grain)
-const hash = n => { n = ((n + 1) * 2654435761) >>> 0; n ^= n >>> 13; n = Math.imul(n, 0x5bd1e995) >>> 0; return (n ^ (n >>> 15)) & 255; };
+const hash = n => { n = Math.imul(n + 1, 2654435761) >>> 0; n ^= n >>> 13; n = Math.imul(n, 0x5bd1e995) >>> 0; return (n ^ (n >>> 15)) & 255; };
 
 /** Integer square root (floor). */
 const isqrt = n => { let r = 0; while ((r + 1) * (r + 1) <= n) r++; return r; };
-/** Note name for a MIDI note: C4 = 60. Sharps get a small 3x5 '#'. */
-const NOTE = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-function noteText(fb, cx, y, n, on) {
-  const name = NOTE[n % 12], oct = String(idiv(n, 12) - 1), sharp = name.length > 1, letter = name[0];
-  const w = textPWidth(letter) + (sharp ? 4 : 0) + 1 + textPWidth(oct); let tx = cx - idiv(w, 2);
-  textP(fb, tx, y, letter, on, 1); tx += textPWidth(letter) + 1;
-  if (sharp) { rect(fb, tx, y + 1, 3, 1, on); rect(fb, tx, y + 3, 3, 1, on); pixel(fb, tx, y, on); pixel(fb, tx + 2, y + 4, on); pixel(fb, tx + 1, y + 2, on); tx += 4; }
-  textP(fb, tx, y, oct, on, 1);
-}
-/** Piano TUNE (Sjoerd's design): 20x13 frame, 4 white keys, 3 black keys (3x7); note name (C4 = no transpose)
- *  sits on the bottom edge with a 1px black halo so it reads over the key lines. */
-function pianoTune(fb, x, y, v) {
-  const kx = x + 2, ky = y + 2;
-  rect(fb, kx, ky, 20, 1, 1); rect(fb, kx, ky + 12, 20, 1, 1); rect(fb, kx, ky, 1, 13, 1); rect(fb, kx + 19, ky, 1, 13, 1);
-  for (const s of [5, 10, 15]) { rect(fb, kx + s, ky, 1, 13, 1); rect(fb, kx + s - 2, ky, 3, 7, 1); }
-  const n = clamp(v, 24, 96), cx = x + 12, ty = y + 11;
-  for (const [dx, dy] of [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]]) noteText(fb, cx + dx, ty + dy, n, 0);
-  noteText(fb, cx, ty, n, 1);
-}
-
 // ---------- RESONATOR ----------
 export const RES_TYPES = ['OFF', 'STRNG', 'PIPE', 'CHORD', 'MODAL'];
 /** TYPE slider -> 0..4. The firmware value is the index; the playground slider (0..127) is spread over the five. */
@@ -99,7 +81,7 @@ function typeIcon(fb, x, y, type) {
 export const RESONATOR = {
   // A: TUNE (note, 60 = 0). Chosen: piano octave.
   TUNE: [
-    {id: 'piano', name: 'Piano octave', note: 'Four keys, note name (C4 = no transpose) on the bottom edge', draw(fb, x, y, v) { pianoTune(fb, x, y, v); }},
+    {id: 'piano', name: 'Piano octave', note: 'Four keys, note name (C4 = no transpose) on the bottom edge', draw(fb, x, y, v) { pianoOctave(fb, x, y, v); }},
   ],
   // B: MIX. Chosen: dry/wet bars.
   MIX: [
@@ -315,6 +297,8 @@ export const PAGES = {
     PRE: FILTER.DLY,   // predelay uses the filter envelope DELAY dial
     DEC: [{id: 'decay', name: 'Decay', note: 'Firmware decay tile', draw(fb, x, y, v) { draw_dial(fb, x, y, K.DECAY, v); }}]})},
   MASTER: {title: 'Master', order: ['VOL', 'DRIVE', 'D.RET', 'R.RET'], dials: keepAll(['VOL', 'DRIVE'], {'D.RET': DELAY_SENDS, 'R.RET': REVERB_SENDS})},
+  // TRIG: the trigger page (ROOT VEL LEN COND + the new RTRG RATE MICR GATE); draws its own labels.
+  TRIG: {title: 'Trigger', order: ['ROOT', 'VEL', 'LEN', 'COND', 'RTRG', 'RATE', 'MICR', 'GATE'], dials: TRIG, labels: TRIG_LABELS, value: TRIG_VALUE},
   FX: {title: 'FX', order: ['DRV', 'BIAS', 'TONE', 'TYPE', 'DSND', 'RSND', 'SRR', 'BITS'], dials: {...FX, DRV: FILTER.DRV}, labels: FX_LABELS, value: FX_VALUE},
 };
 /** Default choice per dial = first variant. choices: {RESONATOR: {TUNE: 'arc', ...}, FILTER: {...}} */
@@ -343,7 +327,13 @@ export function drawPageDials(fb, page, vals, choices, t, sel = 255) {
   });
 }
 
+/** Dial lab: one tile per control, named for what it is (not for the page it first appeared on). Ids not listed here are hidden: they repeat
+ *  another tile (same drawing, other page) or are plain value boxes, which the lab shows once as 'Value box'. */
+const LAB_NAMES = {'pg-resonator-tune': 'Piano octave', 'pg-resonator-mix': 'Dry / wet', 'pg-resonator-exct': 'Excite', 'pg-resonator-type': 'Resonator type',
+  'pg-resonator-tone': 'Tone', 'pg-resonator-strc': 'Structure', 'pg-resonator-pos': 'Position', 'pg-filter-dly': 'Envelope delay', 'pg-filter-drv': 'Drive',
+  'pg-filter-res': 'Resonance', 'pg-amp-curv': 'Curve', 'pg-amp-type': 'Amp type', 'pg-amp-amf': 'AM frequency + depth', 'pg-delay-rev': 'Reverb send',
+  'pg-master-d.ret': 'Delay send', 'pg-fx-type': 'Drive type', 'pg-trig-rtrg': 'Retrig count', 'pg-trig-gate': 'Gate type'};
 /** Dial lab entries for the chosen page dials (24x19 tiles; kept firmware tiles are already in the lab). */
 export const pageLabVariants = Object.entries(PAGES).flatMap(([page, P]) => P.order.flatMap(k => P.dials[k]
-  .filter(d => !d.pair && !d.keep && d.id !== 'fw').map(d => ({id: 'pg-' + page.toLowerCase() + '-' + k.toLowerCase(), name: P.title + ' ' + k + ': ' + d.name, note: d.note, animated: d.animated,
-    draw: (fb, x, y, v, c) => d.draw(fb, x, y, v, {...c, sel: false, vals: Array(8).fill(v)})}))));
+  .filter(d => !d.pair && !d.keep && d.id !== 'fw' && d.name !== '-').map(d => ({id: 'pg-' + page.toLowerCase() + '-' + k.toLowerCase(), name: d.name, note: d.note, animated: d.animated,
+    draw: (fb, x, y, v, c) => d.draw(fb, x, y, v, {...c, sel: false, vals: Array(8).fill(v)})})))).filter(v => LAB_NAMES[v.id]).map(v => ({...v, name: LAB_NAMES[v.id]}));

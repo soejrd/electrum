@@ -142,7 +142,7 @@ const slideP = {id:'slide', name:'Slide', note:'Tab bar [ALL | TRK nn] in the ti
   hint:'Left/right = ALL tab / TRACK tab, up/down (on TRACK tab) = track, click or push = toggle slide trig, enc +/- = edit lock value, back = track follows ALL again',
   init: () => scopedInit('slide'), input: scopedInput, click: (st, x, y) => scopedClick(st, x, y),
   draw(fb, st, t, bg) { overlay(fb, bg, 'SLIDE', ''); tabBar(fb, st); slideBody(fb, st, 18, 29, 46);
-    textP(fb, 10, 50, 'STEP ' + (st.cur + 1) + (st.val[st.cur] >= 0 ? (stepsOf(st)[st.cur] ? '  SLIDE' : '  HOLD') : '  NO LOCK'), 1, 1); if (st.val[st.cur] >= 0) number(fb, 113, 50, st.val[st.cur], 1); }};
+    textP(fb, 10, 50, 'STEP ' + (st.cur + 1) + (!st.scope ? (stepsOf(st)[st.cur] ? '  SLIDE' : '') : st.val[st.cur] >= 0 ? (stepsOf(st)[st.cur] ? '  SLIDE' : '  HOLD') : '  NO LOCK'), 1, 1); if (st.scope && st.val[st.cur] >= 0) number(fb, 113, 50, st.val[st.cur], 1); }};
 
 export const patterns = [
  picker, mute, accentP, slideP,

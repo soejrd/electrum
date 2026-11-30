@@ -26,9 +26,11 @@ inline constexpr FxValues resonator_defaults{{0,48,72,64,100,0,64,64}};
 inline constexpr std::array<int,8> amp_controls{{0,1,3,2,4,5,6,7}};
 inline constexpr FxValues amp_defaults{{0,100,0,64,0,0,64,127}};
 inline constexpr int track_page_count=7;
-// Stable storage: SRR, drive, curve, delay send, reverb send, PRE/POST, drive type.
-inline constexpr FxValues track_fx_defaults{{0,0,64,0,0,1,0,0}};
-inline constexpr std::array<int,8> track_fx_controls{{0,1,2,6,5,3,4,7}};
+// Stable storage: SRR, drive, BIAS, delay send, reverb send, TONE, drive type, BITS.
+// Types: SOFT SCRM DIST FUZZ FOLD HARD. BIAS/TONE 64 = neutral, BITS 0 = off.
+inline constexpr FxValues track_fx_defaults{{0,0,64,0,0,64,0,0}};
+// Physical A-H: DRIVE BIAS TONE TYPE / DEL REV SRR BITS.
+inline constexpr std::array<int,8> track_fx_controls{{1,2,5,6,3,4,0,7}};
 // SPD, MULT (12 BPM factors, then 12 fixed-120 factors), FADE, DEST,
 // WAVE (TRI/SINE/SQR/SAW/EXPO/RAMP/RAND), SPH/SLEW, MODE, DEP.
 inline constexpr FxValues lfo_defaults{{80,4,64,0,0,0,0,64}};
@@ -62,8 +64,8 @@ inline int migrate_amp_frequency(int old){
 }
 inline int fx_min(int page,int control){return page==1&&control==1?24:0;}
 inline int fx_max(int page,int control){
-    if(page==3)return control<5?127:control==5?1:control==6?2:0;
-    if(page==4||page==5)return control==1?23:control==3?38:control==4?6:control==6?4:127;
+    if(page==3)return control==6?5:127;
+    if(page==4||page==5)return control==1?23:control==3?40:control==4?6:control==6?4:127;
     if(page==6)return control==0?127:0;
     return page==2&&control==2?2:page==1?(control==0?4:control==1?96:127):127;
 }

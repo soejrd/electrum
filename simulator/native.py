@@ -26,9 +26,9 @@ class StepSnapshot(C.Structure):
 class TrackSnapshot(C.Structure):
     _fields_ = [('muted', C.c_int), ('machine', C.c_int), ('source_base', C.c_int*8), ('trigger_base', C.c_int*4), ('filter_base',C.c_int*8), ('resonator_base',C.c_int*8), ('amp_base',C.c_int*8), ('extra_base',(C.c_int*8)*4), ('steps', StepSnapshot*16)]
 class InstrumentSnapshot(C.Structure):
-    _fields_ = [('playing', C.c_int), ('step', C.c_int), ('tempo', C.c_int), ('tracks', TrackSnapshot*16), ('master_base',(C.c_int*8)*4), ('master_locks',((C.c_int*8)*4)*16), ('pattern_name',C.c_int*33)]
+    _fields_ = [('playing', C.c_int), ('step', C.c_int), ('tempo', C.c_int), ('tracks', TrackSnapshot*16), ('master_base',(C.c_int*8)*4), ('master_locks',((C.c_int*8)*4)*16), ('pattern_name',C.c_int*33), ('accent_amount',C.c_int), ('accent',C.c_int*18), ('slide',C.c_int*18)]
 class ControlView(C.Structure):
-    _fields_ = [(name, C.c_int) for name in ('recording','selected','view','edit_step','page','changed','folder','cursor','family','column','window','pending')]
+    _fields_ = [(name, C.c_int) for name in ('recording','selected','view','edit_step','page','changed','folder','cursor','family','column','window','pending','seq_mode','seq_sel','seq_live','seq_pick','seq_folder','seq_item','seq_column','seq_value0','seq_value1','seq_value2','seq_value3','toast','toast_age','win_scope','win_track','win_cursor','win_level','win_steps','win_own','win_age')+tuple(f'win_v{i}' for i in range(16))]
 BUTTONS = {name:i for i,name in enumerate(('play','stop','record','track','shift','source','trigger'))}
 BUTTONS.update({name:23+i for i,name in enumerate(('yes','no','up','down','left','right'))})
 BUTTONS['setting']=29
@@ -36,6 +36,8 @@ BUTTONS['filter']=30
 BUTTONS['amp']=31
 BUTTONS['fx']=32
 BUTTONS['mod']=33
+BUTTONS['perform']=42
+BUTTONS.update({f'encoder-{c}-push':34+i for i,c in enumerate('abcdefgh')})
 BUTTONS.update({f'step-{i+1}':7+i for i in range(16)})
 
 class Application:
@@ -219,7 +221,7 @@ class Application:
         s=self.state();ui=ControlView()
         self.lib.md_live_view(self.handle,session['slot'],time.monotonic(),C.byref(ui))
         track_hits=[s['transport']=='playing' and t['steps'][max(s['playhead'],0)]['trig'] and not t['muted'] for t in s['tracks']]
-        edit=ui.edit_step;view=ui.view;page={0:'source',1:'trigger',2:'picker',3:'filter',4:'resonator',5:'amp',6:'fx',7:'lfo1',8:'lfo2',9:'mixer1',10:'mixer2',11:'master',12:'compressor',13:'delay',14:'reverb'}[ui.page]
+        edit=ui.edit_step;view=ui.view;page={0:'source',1:'trigger',2:'picker',3:'filter',4:'resonator',5:'amp',6:'fx',7:'lfo1',8:'lfo2',9:'mixer1',10:'mixer2',11:'master',12:'compressor',13:'delay',14:'reverb',15:'seq'}[ui.page]
         track=s['tracks'][view]
         for item in s['tracks']:
             item['sourceBase']=item['base'];item['sourceControls']=item['controls']
@@ -237,9 +239,9 @@ class Application:
                     step['locks']={str(i):canonical[str(c)] for i,c in enumerate(order) if str(c) in canonical}
         if page in ('fx','lfo1','lfo2'):
             index={'fx':0,'lfo1':1,'lfo2':2}[page]
-            labels=['SRR','DRIVE','CURVE','TYPE','SR.RT','DELAY','REVERB'] if page=='fx' else ['SPD','MULT','FADE','DEST','WAVE','SPH','MODE','DEP']
+            labels=['DRIVE','BIAS','TONE','TYPE','DELAY','REVERB','SRR','BITS'] if page=='fx' else ['SPD','MULT','FADE','DEST','WAVE','SPH','MODE','DEP']
             for item in s['tracks']:
-                order=[0,1,2,6,5,3,4] if page=='fx' else list(range(8))
+                order=[1,2,5,6,3,4,0,7] if page=='fx' else list(range(8))
                 item['base']=[item['extraBase'][index][c] for c in order];item['controls']=labels
                 for step in item['steps']:step['locks']={str(i):step['extraLocks'][index][str(c)] for i,c in enumerate(order) if str(c) in step['extraLocks'][index]}
         if page in ('mixer1','mixer2'):
@@ -255,7 +257,7 @@ class Application:
         effective=[stored.get(str(c),v) for c,v in enumerate(track['base'])]
         playing=s['transport']=='playing'
         s.update(storageError=self.storage_error,page=page,selectedTrack=ui.selected,viewTrack=view,editStep=edit,editValues=effective,recording=bool(ui.recording),lockEnabled=True,audio=True,trackHits=track_hits)
-        s['display']=dict(v=6,patternName=s['patternName'],viewId=ui.page,windowId=ui.window,muteMask=sum(1<<i for i,t in enumerate(s['tracks']) if t['muted']),pendingMuteMask=ui.pending,pickerFolder=ui.folder,pickerCursor=ui.cursor,pickerFamily=ui.family,pickerColumn=ui.column,connected=True,track=view+1,machineId=MACHINES[track['machineIndex']]['id'],playing=playing,selectedParameter=ui.changed,selectedValue=effective[ui.changed] if ui.changed<len(effective) else 0,editStep=edit if edit>=0 else 255,locksEnabled=True,lockMask=sum(1<<int(c) for c in stored),bpmTenths=s['tempo']*10,base=track['base']+[0]*(8-len(track['base'])),stored=[stored.get(str(c),255) for c in range(8)],effective=effective+[0]*(8-len(effective)),levels=[s['tracks'][view]['ampBase'][7],s['tracks'][view]['extraBase'][0][3],s['tracks'][view]['extraBase'][0][4]],loopBar=255)
+        s['display']=dict(v=6,patternName=s['patternName'],viewId=ui.page,windowId=ui.window,muteMask=sum(1<<i for i,t in enumerate(s['tracks']) if t['muted']),pendingMuteMask=ui.pending,pickerFolder=ui.folder,pickerCursor=ui.cursor,pickerFamily=ui.family,pickerColumn=ui.column,connected=True,track=view+1,machineId=MACHINES[track['machineIndex']]['id'],playing=playing,selectedParameter=ui.changed,selectedValue=effective[ui.changed] if ui.changed<len(effective) else 0,editStep=edit if edit>=0 else 255,locksEnabled=True,lockMask=sum(1<<int(c) for c in stored),bpmTenths=s['tempo']*10,base=track['base']+[0]*(8-len(track['base'])),stored=[stored.get(str(c),255) for c in range(8)],effective=effective+[0]*(8-len(effective)),levels=[s['tracks'][view]['ampBase'][7],s['tracks'][view]['extraBase'][0][3],s['tracks'][view]['extraBase'][0][4]],loopBar=255,seqMode=ui.seq_mode,seqSel=ui.seq_sel,seqLive=ui.seq_live,seqPick=ui.seq_pick,seqPickFolder=ui.seq_folder,seqPickItem=ui.seq_item,seqPickColumn=ui.seq_column,seqValues=[ui.seq_value0,ui.seq_value1,ui.seq_value2,ui.seq_value3],toast=ui.toast,toastAge=ui.toast_age,winScope=ui.win_scope,winTrack=ui.win_track,winCursor=ui.win_cursor,winLevel=ui.win_level,winSteps=ui.win_steps,winOwn=ui.win_own,winAge=ui.win_age,winValues=[getattr(ui,f'win_v{i}') for i in range(16)])
         if page=='amp':
             encoded=effective[4]
             hz=s['tempo']/120*2**encoded if encoded<9 else .25*12000**((encoded-9)/118)

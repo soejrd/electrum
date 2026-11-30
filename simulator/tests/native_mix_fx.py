@@ -24,14 +24,14 @@ with tempfile.TemporaryDirectory() as directory:
  def render(n):
   buf=(C.c_float*(n*2))();app.lib.md_live_render_test(app.handle,buf,n);return list(buf)
  try:
-  tap('fx');assert state()['page']=='fx';assert state()['editValues']==[0,0,64,0,1,0,0]
+  tap('fx');assert state()['page']=='fx';assert state()['editValues']==[0,64,64,0,0,0,0,0]
   turn('a');turn('b');turn('c');turn('f');turn('g')
-  assert state()['editValues']==[1,1,65,0,1,1,1]
-  turn('h');assert state()['display']['selectedParameter']==6
+  assert state()['editValues']==[1,65,65,0,0,1,1,0]
+  turn('h');assert state()['display']['selectedParameter']==7
   event('shift',True);tap('fx');event('shift',False);assert state()['page']=='delay';assert state()['display']['windowId']==0;tap('fx');assert state()['page']=='fx'
   tap('record');event('step-1',True);turn('a');event('step-1',False)
-  p=capture();assert p['sequence']['tracks'][0]['steps'][0]['fx_locks'][0]==2
-  assert p['kit']['tracks'][0]['fx'][0]==1
+  p=capture();assert p['sequence']['tracks'][0]['steps'][0]['fx_locks'][1]==2
+  assert p['kit']['tracks'][0]['fx'][1]==1
   tap('mod');assert state()['page']=='lfo1';turn('h');turn('d');turn('e',n=8)
   p=capture();assert p['kit']['tracks'][0]['lfo1'][7]==65;assert p['kit']['tracks'][0]['lfo1'][3]==1;assert p['kit']['tracks'][0]['lfo1'][4]==1
   tap('mod');assert state()['page']=='lfo2';assert state()['editValues'][7]==64

@@ -17,11 +17,11 @@
 #include <cstring>
 namespace md {
 constexpr int track_count = 16, step_count = 16;
-enum class CommandKind { Play, Stop, SourceBase, ToggleStep, SourceLock, Mute, Tempo, TriggerBase, TriggerLock, AssignMachine, ToggleMuteMask, PatternTransfer, FxBase, FxLock, MasterBase, MasterLock };
+enum class CommandKind { Play, Stop, SourceBase, ToggleStep, SourceLock, Mute, Tempo, TriggerBase, TriggerLock, AssignMachine, ToggleMuteMask, PatternTransfer, FxBase, FxLock, MasterBase, MasterLock, SetStep, Flag, AccentAmount, SlideValue };
 struct Command { CommandKind kind; int track=0, step=0, control=0, value=0; };
 struct StepSnapshot { int trig; int source_locks[8]; int trigger_locks[4]; int filter_locks[8],resonator_locks[8],amp_locks[8]; int extra_locks[4][8]; };
 struct TrackSnapshot { int muted; int machine; int source_base[8]; int trigger_base[4]; int filter_base[8],resonator_base[8],amp_base[8]; int extra_base[4][8]; StepSnapshot steps[step_count]; };
-struct InstrumentSnapshot { int playing, step, tempo; TrackSnapshot tracks[track_count]; int master_base[global_page_count][8],master_locks[step_count][global_page_count][8]; int pattern_name[33]; };
+struct InstrumentSnapshot { int playing, step, tempo; TrackSnapshot tracks[track_count]; int master_base[global_page_count][8],master_locks[step_count][global_page_count][8]; int pattern_name[33]; int accent_amount, accent[18], slide[18]; };
 static_assert(sizeof(InstrumentSnapshot) % sizeof(int) == 0);
 
 class Instrument {
@@ -50,8 +50,12 @@ private:
             else if(dest>=9&&dest<=32){int p=(dest-9)/8,c=(dest-9)%8;values[p][c]+=offset;}
             else if(dest>=33&&dest<=37)values[3][dest-33]+=offset;
             else if(dest==38)values[6][0]+=offset;
+            else if(dest==39)values[3][5]+=offset;
+            else if(dest==40)values[3][7]+=offset;
         }
+        for(int p=0;p<track_page_count;++p)for(int c=0;c<8;++c)if(glide_fx_[t][p][c].active){const auto& g=glide_fx_[t][p][c];double u=std::clamp((double(frame)-g.start)/(g.end-g.start),0.0,1.0);values[p][c]+=int(std::lround(g.delta*u));}
         for(int p=0;p<track_page_count;++p)for(int c=0;c<8;++c)values[p][c]=std::clamp(values[p][c],fx_min(p,c),fx_max(p,c));
+        for(int c=0;c<8;++c)if(glide_[t][c].active){const auto& g=glide_[t][c];double u=std::clamp((double(frame)-g.start)/(g.end-g.start),0.0,1.0);source[c]+=int(std::lround(g.delta*u));}
         engines[t]->modulation(source);
         if(values!=modulated_[t]){effects_[t].controls(values[0],values[1]);amps_[t].controls(values[2],tempo);inserts_[t].controls(values[3]);modulated_[t]=values;}
     }
@@ -61,7 +65,7 @@ private:
         for(int l=0;l<2;++l)lfos_[t][l].controls(fx_effective_[t][4+l],tempo);
         modulated_[t]=fx_effective_[t];update_track(t);
     }
-    void reset_track(int t){effects_[t].reset();amps_[t].reset();inserts_[t].reset();lfo_outputs_[t]={};for(int l=0;l<2;++l)lfos_[t][l].reset(unsigned(t*2+l+1));engines[t]->modulation({});}
+    void reset_track(int t){glide_[t]={};glide_fx_[t]={};effects_[t].reset();amps_[t].reset();inserts_[t].reset();lfo_outputs_[t]={};for(int l=0;l<2;++l)lfos_[t][l].reset(unsigned(t*2+l+1));engines[t]->modulation({});}
     int trigger_base[track_count][4]{{60,127,16,100},{60,127,16,100},{48,127,16,100}};
     int trigger_locks[track_count][16][4];
     int trig[track_count][16]{}, locks[track_count][16][8], mute[track_count]{};
@@ -71,6 +75,12 @@ private:
     std::atomic<unsigned long long> rendered{0};
     std::atomic<unsigned> version{0};
     // Single bounded control/audio exchange: 0 idle, 1 submitted, 2 complete.
+    // ACCENT / SLIDE step patterns (layout as in Pattern): [0] ALL, [1] tracks with their own pattern, [2+t] that track's mask.
+    int accent_amount_=8;std::array<int,18> accent_{},slide_{};
+    struct Glide{bool active=false;int from=0,delta=0;double start=0,end=1;};
+    std::array<std::array<Glide,8>,track_count> glide_{};   // source controls
+    std::array<std::array<std::array<Glide,8>,track_page_count>,track_count> glide_fx_{};   // filter, resonator, amp, FX, LFO pages
+    unsigned step_mask(const std::array<int,18>& a,int t)const{return unsigned((a[1]>>t&1)?a[2+t]:a[0]);}
     Pattern transfer_{};
     std::array<char,33> name_{{'U','N','T','I','T','L','E','D',0}};
     std::atomic<int> transfer_state_{0};
@@ -78,7 +88,7 @@ private:
     PatternPart transfer_part_=PatternPart::Whole;
     int transfer_track_=0;
     void capture_pattern(Pattern& p) const {
-        p.name=name_;p.tempo=tempo;p.master=master_base_;p.master_locks=master_locks_;
+        p.name=name_;p.tempo=tempo;p.accent_amount=accent_amount_;p.accent=accent_;p.slide=slide_;p.master=master_base_;p.master_locks=master_locks_;
         for(int t=0;t<track_count;++t){auto& track=p.tracks[t];track.machine=assignments[t];track.filter=fx_base_[t][0];track.resonator=fx_base_[t][1];track.amp=fx_base_[t][2];for(int p=0;p<4;++p)track.extra[p]=fx_base_[t][p+3];
             for(int c=0;c<8;++c)track.source[c]=base[t][c];
             for(int c=0;c<4;++c)track.trigger[c]=trigger_base[t][c];
@@ -90,6 +100,7 @@ private:
     void apply_pattern(const Pattern& p,PatternPart part,int target) {
         bool whole=part==PatternPart::Whole,kit=whole||part==PatternPart::Kit,sequence=whole||part==PatternPart::Sequence;
         if(whole)name_=p.name;
+        if(sequence){accent_amount_=p.accent_amount;accent_=p.accent;slide_=p.slide;}
         if(kit)master_base_=p.master;
         if(part==PatternPart::MasterPage)master_base_[0]=p.master[0];
         if(part==PatternPart::CompressorPage)master_base_[1]=p.master[1];
@@ -180,6 +191,7 @@ public:
         for(int p=0;p<global_page_count;++p)for(int c=0;c<8;++c){snapshot.master_base[p][c]=master_base_[p][c];for(int s=0;s<step_count;++s)snapshot.master_locks[s][p][c]=master_locks_[s][p][c];}
         for(int i=0;i<33;++i)snapshot.pattern_name[i]=static_cast<unsigned char>(name_[i]);
         snapshot.playing=playing; snapshot.step=step; snapshot.tempo=tempo;
+        snapshot.accent_amount=accent_amount_;for(int i=0;i<18;++i){snapshot.accent[i]=accent_[i];snapshot.slide[i]=slide_[i];}
         for(int t=0;t<track_count;++t) {
             auto& track=snapshot.tracks[t];track.muted=mute[t];track.machine=assignments[t];
             for(int c=0;c<8;++c){track.source_base[c]=base[t][c];track.filter_base[c]=fx_base_[t][0][c];track.resonator_base[c]=fx_base_[t][1][c];track.amp_base[c]=fx_base_[t][2][c];}
@@ -208,7 +220,7 @@ public:
         std::memcpy(&out,scalars.data(),sizeof out);
     }
     bool input(Command c) {
-        if(int(c.kind)<0 || int(c.kind)>15 || c.track<0 || c.track>=track_count || c.step<0 || c.step>=step_count || c.control<0 || c.control>=((c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock)?track_page_count*8:(c.kind==CommandKind::MasterBase||c.kind==CommandKind::MasterLock)?global_page_count*8:8) || c.value<0 || c.value>(c.kind==CommandKind::ToggleMuteMask?65535:c.kind==CommandKind::AssignMachine?machine_count-1:(c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock)?3:1))return false;
+        if(int(c.kind)<0 || int(c.kind)>19 || c.track<0 || c.track>=track_count || c.step<0 || c.step>=step_count || c.control<0 || c.control>=((c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock)?track_page_count*8:(c.kind==CommandKind::MasterBase||c.kind==CommandKind::MasterLock)?global_page_count*8:8) || c.value<0 || c.value>(c.kind==CommandKind::ToggleMuteMask?65535:c.kind==CommandKind::AssignMachine?machine_count-1:c.kind==CommandKind::SetStep||c.kind==CommandKind::SlideValue?127:c.kind==CommandKind::AccentAmount?15:(c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock)?3:1))return false;
         if((c.kind==CommandKind::TriggerBase || c.kind==CommandKind::TriggerLock) && c.control>=4)return false;
         unsigned w=write.load(std::memory_order_relaxed),r=read.load(std::memory_order_acquire);
         if(w-r==commands.size()) return false;
@@ -245,6 +257,24 @@ public:
             if(c.kind==CommandKind::Stop) {for(int t=0;t<track_count;++t)reset_track(t);sends_.reset();master_.reset();playing=false;step=-1;for(int t=0;t<track_count;++t){engines[t]->reset();engines[t]->enqueue_base(0,base[t]);}}
             if(c.kind==CommandKind::SourceBase) {base[c.track][c.control]=std::clamp(int(base[c.track][c.control])+(c.value?1:-1),0,127);engines[c.track]->enqueue_base(engines[c.track]->position(),base[c.track]);}
             if(c.kind==CommandKind::ToggleStep) {trig[c.track][c.step]=!trig[c.track][c.step];if(!trig[c.track][c.step]){for(int& v:locks[c.track][c.step])v=-1;for(int& v:trigger_locks[c.track][c.step])v=-1;for(auto& page:fx_locks_[c.track][c.step])page.fill(-1);}}
+            if(c.kind==CommandKind::SetStep) {   // control: 1 = trig on, 0 = off; value: velocity 1..127 (kept as the VEL lock unless it equals the track VEL)
+                bool on=c.control!=0&&c.value>0;
+                if(!on&&trig[c.track][c.step]){trig[c.track][c.step]=0;for(int& v:locks[c.track][c.step])v=-1;for(int& v:trigger_locks[c.track][c.step])v=-1;for(auto& page:fx_locks_[c.track][c.step])page.fill(-1);}
+                if(on){trig[c.track][c.step]=1;trigger_locks[c.track][c.step][1]=c.value==trigger_base[c.track][1]?-1:std::clamp(c.value,0,127);}
+            }
+            if(c.kind==CommandKind::Flag) {
+                auto& a=(c.control==0||c.control==1||c.control==4)?accent_:slide_;
+                if(c.control==0||c.control==2)a[0]^=1<<c.step;
+                else if(c.control==1||c.control==3){if(!(a[1]>>c.track&1)){a[1]|=1<<c.track;a[2+c.track]=a[0];}a[2+c.track]^=1<<c.step;}
+                else if(c.control==4||c.control==5)a[1]&=~(1<<c.track);
+            }
+            if(c.kind==CommandKind::AccentAmount)accent_amount_=std::clamp(c.value,0,15);
+            if(c.kind==CommandKind::SlideValue){
+                int* lock=nullptr;int lo=0,hi=127;
+                for(int k=0;k<8&&!lock;++k)if(locks[c.track][c.step][k]>=0)lock=&locks[c.track][c.step][k];
+                for(int pg=0;pg<track_page_count&&!lock;++pg)for(int k=0;k<8&&!lock;++k)if(fx_locks_[c.track][c.step][pg][k]>=0){lock=&fx_locks_[c.track][c.step][pg][k];lo=fx_min(pg,k);hi=fx_max(pg,k);}
+                if(lock)*lock=std::clamp(c.value,lo,hi);
+            }
             if(c.kind==CommandKind::SourceLock) {int& v=locks[c.track][c.step][c.control];v=std::clamp((v<0?int(base[c.track][c.control]):v)+(c.value?1:-1),0,127);}
             if(c.kind==CommandKind::Mute) mute[c.track]=!mute[c.track];
             if(c.kind==CommandKind::TriggerBase || c.kind==CommandKind::TriggerLock){int& v=c.kind==CommandKind::TriggerBase?trigger_base[c.track][c.control]:trigger_locks[c.track][c.step][c.control];v=std::clamp((v<0?trigger_base[c.track][c.control]:v)+(c.value?1:-1),c.control==2?1:0,c.control==3?100:127);}
@@ -262,7 +292,15 @@ public:
                 master_.controls(master_effective_[0],master_effective_[1]);sends_.controls(master_effective_[2],master_effective_[3],tempo);
                 for(int t=0;t<track_count;++t) if(trig[t][step]&&!mute[t]) {
                     int values[4];for(int c=0;c<4;++c)values[c]=trigger_locks[t][step][c]<0?trigger_base[t][c]:trigger_locks[t][step][c];
-                    md::Hit h;h.trigger.note=values[0];h.trigger.velocity=values[1];h.trigger.gate_samples=std::max(1,int(std::lround((44100.0*60/(tempo*4))*values[2]/16)));h.trigger.probability=values[3]; for(int c=0;c<8;++c)if(locks[t][step][c]>=0){h.lock_mask|=1<<c;h.locks[c]=locks[t][step][c];}
+                    md::Hit h;h.trigger.note=values[0];h.trigger.velocity=std::min(127,values[1]+((step_mask(accent_,t)>>step&1)?accent_amount_*6:0));h.trigger.gate_samples=std::max(1,int(std::lround((44100.0*60/(tempo*4))*values[2]/16)));h.trigger.probability=values[3]; for(int c=0;c<8;++c)if(locks[t][step][c]>=0){h.lock_mask|=1<<c;h.locks[c]=locks[t][step][c];}
+                    glide_[t]={};glide_fx_[t]={};
+                    if(step_mask(slide_,t)>>step&1){
+                        double len=44100.0*60/(tempo*4);
+                        for(int c=0;c<8;++c)if(locks[t][step][c]>=0)for(int d=1;d<=16;++d){int k=(step+d)%16;
+                            if(trig[t][k]&&locks[t][k][c]>=0){glide_[t][c]={true,locks[t][step][c],locks[t][k][c]-locks[t][step][c],double(frame),double(frame)+d*len};break;}}
+                        for(int pg=0;pg<track_page_count;++pg)for(int c=0;c<8;++c)if(fx_locks_[t][step][pg][c]>=0)for(int d=1;d<=16;++d){int k=(step+d)%16;
+                            if(trig[t][k]&&fx_locks_[t][k][pg][c]>=0){glide_fx_[t][pg][c]={true,fx_locks_[t][step][pg][c],fx_locks_[t][k][pg][c]-fx_locks_[t][step][pg][c],double(frame),double(frame)+d*len};break;}}
+                    }
                     engines[t]->enqueue_hit(engines[t]->position(),h);
                 }
             }
@@ -276,11 +314,8 @@ public:
                     sync_track(t);for(int l=0;l<2;++l)lfos_[t][l].trigger();update_track(t);effects_[t].trigger(engines[t]->last_note());amps_[t].trigger(engines[t]->gate_remaining());
                 }
                 v=effects_[t].process_resonator(v);
-                bool srr_pre=modulated_[t][3][5]==0;
-                if(srr_pre)v=inserts_[t].reduce(v);
                 v=effects_[t].process_filter(v);
-                if(!srr_pre)v=inserts_[t].reduce(v);
-                v=amps_[t].process(inserts_[t].distort(v));
+                v=amps_[t].process(inserts_[t].distort(inserts_[t].reduce(v)));
                 if(!mute[t]){const auto& values=modulated_[t];float level=values[6][0]/100.f;
                     float left=v*amps_[t].left*level,right=v*amps_[t].right*level;sum+=left;sum_right+=right;
                     dl+=left*values[3][3]/127.f;dr+=right*values[3][3]/127.f;rl+=left*values[3][4]/127.f;rr+=right*values[3][4]/127.f;

@@ -17,14 +17,14 @@ export const LFO = {boxW: 24, boxH: 13, fadeH: 19, waveH: 15, listX: 79, listPit
 export const WAVES = ['TRI', 'SINE', 'SQR', 'SAW', 'EXPO', 'RAMP', 'RAND'];
 export const MODES = ['FREE', 'TRIG', 'HOLD', 'ONE', 'HALF'];
 export const MULTS = ['B1','B2','B4','B8','B16','B32','B64','B128','B256','B512','B1K','B2K','F1','F2','F4','F8','F16','F32','F64','F128','F256','F512','F1K','F2K'];
-export const DESTS = ['OFF','SYN A','SYN B','SYN C','SYN D','SYN E','SYN F','SYN G','SYN H','BASE','WIDTH','RES','F.DLY','F.ATK','F.DEC','F.ENV','F.DRV','TYPE','TUNE','R.DEC','R.MIX','TONE','STRCT','POS','EXCT','A.ATK','A.DEC','A.TYP','CURVE','AMF','AMD','PAN','VOL','SRR','DRIVE','D.CRV','DEL','REV','LEVEL'];
+export const DESTS = ['OFF','SYN A','SYN B','SYN C','SYN D','SYN E','SYN F','SYN G','SYN H','BASE','WIDTH','RES','F.DLY','F.ATK','F.DEC','F.ENV','F.DRV','TYPE','TUNE','R.DEC','R.MIX','TONE','STRCT','POS','EXCT','A.ATK','A.DEC','A.TYP','CURVE','AMF','AMD','PAN','VOL','SRR','DRIVE','BIAS','DEL','REV','LEVEL','TONE','BITS'];
 // Destination split into section + parameter, so the UI can say FLT / DECAY instead of F.DEC.
 const SECTIONS = [
   {short: 'SYN', full: 'SYNTH', from: 1, names: null},  // names come from the current machine's labels
   {short: 'FLT', full: 'FILTER', from: 9, names: ['BASE','WIDTH','RES','DELAY','ATTCK','DECAY','ENV','DRIVE']},
   {short: 'RES', full: 'RESONATOR', from: 17, names: ['TYPE','TUNE','DECAY','MIX','TONE','STRCT','POS','EXCIT']},
   {short: 'AMP', full: 'AMP', from: 25, names: ['ATTCK','DECAY','TYPE','CURVE','AMF','AMD','PAN','VOL']},
-  {short: 'FX', full: 'FX', from: 33, names: ['SRR','DRIVE','CURVE','DELAY','REVRB','LEVEL']},
+  {short: 'FX', full: 'FX', from: 33, names: ['SRR','DRIVE','BIAS','DELAY','REVRB','LEVEL','TONE','BITS']},
 ];
 /** dest index -> {sec (-1 = OFF), short, full, name} */
 export function destInfo(d, machineLabels = []) {
@@ -164,8 +164,8 @@ export function makeLfoScreen() {
 /** The LFO page controls as Dial lab entries: draw(fb, x, y, value 0..127, ctx) in a 24x19 tile. */
 const base = {SPD: 64, MULT: 0, FADE: 64, dest: 0, wave: 1, sph: 0, MODE: 0, DEP: 64};
 export const lfoVariants = [
-  {id: 'lfo-box', name: 'Value box', note: 'LFO MULT/MODE: text in a 13px box (Digitone style)', draw(fb, x, y, val) { valueBox(fb, x, y, MULTS[idx(val, MULTS.length)], false); }},
-  {id: 'lfo-fade', name: 'Fade curve', note: 'LFO FADE: ramp in (<0) or out (>0), OFF at 0', draw(fb, x, y, val) { fadeBox(fb, x, y, val, false); }},
+  {id: 'lfo-box', name: 'Value box', note: 'Text in a 13px box (Digitone style); LFO MULT/MODE, trigger LEN/COND/RATE, grid LAYER', draw(fb, x, y, val) { valueBox(fb, x, y, MULTS[idx(val, MULTS.length)], false); }},
+  {id: 'lfo-fade', name: 'Fade', note: 'LFO FADE: ramp in (<0) or out (>0), OFF at 0', draw(fb, x, y, val) { fadeBox(fb, x, y, val, false); }},
   {id: 'lfo-dest', name: 'Section tab', note: 'LFO DEST: section band on top, parameter below; opens a list when turned', draw(fb, x, y, val) { destBox(fb, x, y, {v: {...base, dest: idx(val, DESTS.length)}, machineLabels: [], sel: false}); }},
   {id: 'lfo-wave', name: 'Wave + phase', note: 'LFO WAVE/PHASE: cycle drawn from its start phase (value = phase); full page spans two slots', draw(fb, x, y, val, c) { waveWide(fb, x, y, {v: {...base, sph: val}, t: c?.t ?? 0, animate: false}, 24); }},
 ];
