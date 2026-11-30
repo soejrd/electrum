@@ -2,11 +2,12 @@
 // Each dial has a few variants to compare on the real page; once one is chosen per dial, delete the rest.
 // draw(fb, x, y, v, c) paints a 24x19 tile at (x,y); v = raw parameter value 0..127; c = {t, sel}.
 // Integer maths + the SIN/COS LUT only, so a chosen variant ports to source.c call-for-call.
-import {pixel, rect, line, ring, disc, hdots, vdots, rframe, idiv, textP, textPWidth} from './fb.js';
+import {pixel, rect, rrect, line, ring, disc, hdots, vdots, rframe, idiv, textP, textPWidth} from './fb.js';
 import {SIN, COS} from './anim.js';
 import {K, draw_dial} from './dials.js';
 import {variants} from './variants.js';
 import {rbox, valueBox} from './lfo.js';
+import {FX, FX_LABELS, FX_VALUE} from './fxdials.js';
 const halfGauge = variants.find(d => d.id === 'needle-gauge'), centerBar = variants.find(d => d.id === 'center-bar');
 
 // ---------- helpers ----------
@@ -302,6 +303,8 @@ export const PAGES = {
   RESONATOR: {title: 'Resonator', order: ['TUNE', 'MIX', 'EXCT', 'DEC', 'TYPE', 'TONE', 'STRC', 'POS'], dials: RESONATOR},
   FILTER: {title: 'Filter', order: ['ATK', 'DEC', 'DLY', 'DRV', 'BASE', 'WDTH', 'RES', 'ENV'], dials: FILTER},
   AMP: {title: 'Amp', order: ['ATK', 'DEC', 'CURV', 'TYPE', 'AMF', 'AMD', 'PAN', 'VOL'], dials: AMP},
+  // FX: new layout, not in the firmware yet, so it draws its own labels over the old FX frame.
+  FX: {title: 'FX', order: ['DRV', 'BIAS', 'TONE', 'TYPE', 'DSND', 'RSND', 'SRR', 'BITS'], dials: {...FX, DRV: FILTER.DRV}, labels: FX_LABELS, value: FX_VALUE},
 };
 /** Default choice per dial = first variant. choices: {RESONATOR: {TUNE: 'arc', ...}, FILTER: {...}} */
 export function defaultChoices() {
@@ -312,6 +315,12 @@ export const variantOf = (page, key, choices) => { const list = PAGES[page].dial
 /** Paint the chosen variants over a v2 frame of the FILTER or RESONATOR page. vals = 8 raw values, sel = selected index or 255. */
 export function drawPageDials(fb, page, vals, choices, t, sel = 255) {
   const P = PAGES[page];
+  if (P.labels) P.order.forEach((key, i) => {   // own labels: clear the whole slot (dial + label row) and write the new label / value
+    const x = 20 + (i % 4) * 27, y = i < 4 ? 11 : 39, v = Math.min(127, vals[i]), d = variantOf(page, key, choices);
+    rect(fb, x - 1, y, 26, 25, 0);
+    if (sel === i) { rrect(fb, x, y + 19, 24, 6, 1); ctext(fb, x + 12, y + 20, P.value?.[key] ? P.value[key](v) : String(v), 0); }
+    else ctext(fb, x + 12, y + 20, d.label ? d.label(v) : P.labels[key], 1);
+  });
   P.order.forEach((key, i) => {
     const d = variantOf(page, key, choices); if (d.pair || key === 'WDTH') return;     // the firmware BASE/WIDTH pair stays as rendered
     if (page === 'FILTER' && key === 'RES' && variantOf(page, 'BASE', choices).span === 3) return;   // folded into a 3-slot BASE graph

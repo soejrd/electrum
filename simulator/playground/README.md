@@ -7,7 +7,7 @@ python3 -m http.server 8000      # from the repository root
 # open http://localhost:8000/simulator/playground/
 ```
 
-Tabs: **Screens** (every existing firmware view, live, with machine/parameter/lock/window controls), **Page dials** (FILTER/RESONATOR/AMP dial options side by side on the real page; the choice persists in localStorage and the Screens tab uses it too), **Dial lab** (the new control variants, the chosen LFO/filter/resonator page dials and the remaining firmware artwork, integer tweens, drop them into a real SOURCE page) and **Menus & overlays** (machine picker, mute / accent / slide overlays, settings list, value popup, confirm, toast, edit HUD, page slide, screen transitions, step grid).
+Tabs: **Screens** (every existing firmware view, live, with machine/parameter/lock/window controls), **Page dials** (dial options side by side on the real page for the page still being designed, now the new FX layout from `lib/fxdials.js`, which draws its own labels because the firmware FX view still has the old layout; FILTER/RESONATOR/AMP are decided and left this tab, their choices persist in localStorage and the Screens tab draws them), **Dial lab** (the new control variants, the chosen LFO/filter/resonator page dials and the remaining firmware artwork, integer tweens, drop them into a real SOURCE page) and **Menus & overlays** (machine picker, mute / accent / slide overlays, settings list, value popup, confirm, toast, edit HUD, page slide, screen transitions, step grid).
 
 ## Pixel-faithful by construction
 

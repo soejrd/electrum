@@ -19,20 +19,25 @@ export function overlayPage(fb, st, t) {
   drawPageDials(fb, page, vals, choices, t, st.selectedParameter);
 }
 
-const LABEL = {TUNE: 'TUNE', MIX: 'MIX', EXCT: 'EXCIT', DEC: 'DECAY', TYPE: 'TYPE', TONE: 'TONE', STRC: 'STRCT', POS: 'POS', ATK: 'ATK', DLY: 'DELAY', DRV: 'DRIVE', BASE: 'BASE', WDTH: 'WIDTH', RES: 'RESO', ENV: 'ENV', CURV: 'CURVE', AMF: 'AMF', AMD: 'AMD', PAN: 'PAN', VOL: 'VOL'};
-const START = {RESONATOR: [72, 90, 70, 80, 1, 100, 40, 30], FILTER: [20, 90, 50, 80, 40, 60, 90, 90], AMP: [10, 80, 64, 1, 40, 64, 64, 110]};
-const ENUM = {RESONATOR: 4, AMP: 3};
-const VIEW = {RESONATOR: V.RESONATOR, FILTER: V.FILTER, AMP: V.AMP};
+const LABEL = {BIAS: 'BIAS', DSND: 'DEL', RSND: 'REV', SRR: 'SRR', BITS: 'BITS', TUNE: 'TUNE', MIX: 'MIX', EXCT: 'EXCIT', DEC: 'DECAY', TYPE: 'TYPE', TONE: 'TONE', STRC: 'STRCT', POS: 'POS', ATK: 'ATK', DLY: 'DELAY', DRV: 'DRIVE', BASE: 'BASE', WDTH: 'WIDTH', RES: 'RESO', ENV: 'ENV', CURV: 'CURVE', AMF: 'AMF', AMD: 'AMD', PAN: 'PAN', VOL: 'VOL'};
+const START = {RESONATOR: [72, 90, 70, 80, 1, 100, 40, 30], FILTER: [20, 90, 50, 80, 40, 60, 90, 90], AMP: [10, 80, 64, 1, 40, 64, 64, 110], FX: [70, 64, 64, 1, 30, 50, 0, 0]};
+const ENUM = {RESONATOR: 4, AMP: 3, FX: 3};
+const VIEW = {RESONATOR: V.RESONATOR, FILTER: V.FILTER, AMP: V.AMP, FX: V.FX};
+
+// Pages whose dials are decided (committed) leave this tab; the Screens tab keeps drawing their chosen variants.
+const DONE = new Set(['RESONATOR', 'FILTER', 'AMP']);
+const OPEN = Object.keys(PAGES).filter(k => !DONE.has(k));
 
 export function mountPages(root, {$, sl, lookCard, look, fit}) {
-  let page = 'RESONATOR', selected = 255, sweeping = false;
+  if (!OPEN.length) { root.append($('<div class="card"><h2>Page dials</h2><p class="hint">No page in progress. FILTER, RESONATOR and AMP are decided; their dials show on the Screens tab. The next page to design appears here.</p></div>')); return {frame() {}}; }
+  let page = OPEN[0], selected = 255, sweeping = false;
   const vals = Object.fromEntries(Object.entries(START).map(([k, a]) => [k, [...a]]));
   root.append($('<div class="stage"></div>'), $('<div class="col"></div>'));
   const stage = root.children[0], col = root.children[1], canvas = document.createElement('canvas');
   stage.append(canvas, $('<p class="hint">The page with the chosen variant per dial. Click a tile below (AMP: AMF slider = Hz range, hold Shift = snap to tempo tags) to use it; the Screens tab shows the same choice. Dials with one option are kept as they are.</p>'));
 
   const top = $('<div class="card"><h2>Page</h2></div>'), row = $('<div class="row"></div>');
-  const pageS = $(`<select aria-label="Page">${Object.entries(PAGES).map(([k, p]) => `<option value="${k}">${p.title}</option>`).join('')}</select>`);
+  const pageS = $(`<select aria-label="Page">${OPEN.map(k => [k, PAGES[k]]).map(([k, p]) => `<option value="${k}">${p.title}</option>`).join('')}</select>`);
   const selS = $('<select aria-label="Selected parameter"></select>');
   const sweep = $('<button>Sweep all</button>'); sweep.onclick = () => sweep.classList.toggle('on', sweeping = !sweeping);
   const reset = $('<button>Reset choices</button>'); reset.onclick = () => { Object.assign(choices[page], defaultChoices()[page]); save(); build(); };
@@ -64,7 +69,7 @@ export function mountPages(root, {$, sl, lookCard, look, fit}) {
     const st = {v: 6, connected: true, track: 3, machineId: 32, playing: true, viewId: VIEW[page], levels: [100, 60, 30], loopBar: 3,
       effective: v, selectedParameter: selected, selectedValue: selected === 255 ? 0 : v[selected], filterHz: [200, 8000], ...ampHz(page, v, selected)};
     const fb = renderState(packState(st), undefined, 'v2long');
-    overlayPage(fb, st, t);
+    drawPageDials(fb, page, v.map((q, i) => selected === i ? st.selectedValue : q), choices, t, selected);   // this tab always draws the page it edits (FX is not on the Screens tab yet)
     paint(canvas, fb, {...look, scale: fit()});
     for (const tl of tiles) {
       const f = createFb(); tl.d.draw(f, 0, 0, v[tl.i], {t, sel: false, vals: v});

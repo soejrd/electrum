@@ -13,6 +13,22 @@ SRR, DRIVE, CURVE and sends use 0–127. Delay and reverb sends use the concentr
 
 Routing: machine → resonator → SRR (PRE) → filter → SRR (POST) → track drive → AMP envelope/AM/volume/pan → mixer level → dry and sends. Only the selected SRR location runs; the resonator remains before both positions. Track mixer level 100 is unity, 0 silent, 127 gives 1.27× gain; it affects both dry and sends. Sends are linear 0–127. Muting blocks the track's dry signal and new send input while shared tails continue. Existing track DSP continues to advance while muted.
 
+### Agreed redesign (owner, 2026-11-30; not implemented)
+
+The track FX page will change to the layout below. The current table and DSP above stay authoritative until it is implemented; the OLED is being designed first in the playground's Page dials tab.
+
+| Row | A | B | C | D |
+| --- | --- | --- | --- | --- |
+| Top | DRIVE | BIAS | TONE | TYPE |
+| Bottom | DELAY SEND | REVERB SEND | SRR | BITS |
+
+- BIAS replaces CURVE: asymmetric clipping (even harmonics) on every type; sputter/gating on FUZZ, lopsided folds on FOLD. TONE is a dark/bright filter after the drive.
+- BITS (bit-depth reduction) is new. SR.RT leaves the page; SRR position becomes fixed or a secondary setting (to decide).
+- TYPE offers six drive types, extendable later: SOFT (tube/tape saturation, current SOFT), SCRM (Tube Screamer-style mid-hump overdrive), DIST (RAT-style hard op-amp/diode distortion), FUZZ (Fuzz Face/Big Muff-style asymmetric, gating, scooped), FOLD (current wavefolder), HARD (current hard clipper). The owner wants a varied set where every type is reliably good: matched loudness and anti-aliasing on all of them.
+- Approach: use full circuit models as the desktop reference, then build a light per-track version of each type (pre-emphasis filter, anti-aliased clipper fitted to the reference, post tone filter), A/B them by ear and measure the cost per track on Seed. Full circuit models on sixteen tracks are expected to be too heavy (unmeasured). Neural captures are not used: each is a snapshot at one drive setting and expensive.
+- Sources: [BYOD](https://github.com/Chowdhury-DSP/BYOD) (GPL-3, pedal circuit models; module list still to check), [chowdsp_wdf](https://github.com/Chowdhury-DSP/chowdsp_wdf) (BSD-3, wave digital filter engine), [ADAA notes](https://ccrma.stanford.edu/~jatin/Notebooks/adaa.html) (cheap anti-aliasing for clippers), [TS-808-Ultra](https://github.com/JamesStubbsEng/TS-808-Ultra) (Tube Screamer WDF model, license to check). GPL-3 is acceptable: the firmware already includes GPL-3 sources (MONO2K, Hortator) under personal-use scope.
+- Shared effect returns: D.RET/R.RET leave MASTER. Each effect's VOL on its Delay/Reverb setup page becomes its return level, so MASTER keeps VOL and DRIVE.
+
 ## FX-SETUP
 
 SHIFT+FX enters Delay from another view, then cycles Delay ↔ Reverb on repeated presses. There is no picker. The headers read DELAY 1/2 and REVERB 2/2. UP/DOWN also switches Delay/Reverb; NO or plain FX returns to track FX. These are parameter pages, so deliberate held-step lock gestures can continue across their page changes; disconnect still releases all held inputs.

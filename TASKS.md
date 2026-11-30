@@ -8,6 +8,7 @@ Milestone: a playable sixteen-track Seed Rev5 instrument with G0B1 panel, qualif
 | --- | --- | --- |
 | D02 | Reconcile panel/net map | Match artwork, 35-button requirement, nine encoders, pot, LEDs and actual PCB nets; record discrepancies |
 | A06 | Portable effects graph | Track SRR/drive, sends, two LFOs and mixer/master DSP are implemented; FX-SETUP shared-parameter editing is implemented; add independent FX/master lengths/rates; qualify buffers, tails and CPU on Seed |
+| A08 | Track FX page redesign | Agreed layout DRIVE/BIAS/TONE/TYPE + DEL/REV/SRR/BITS, six drive types and returns on the setup pages ([design](docs/firmware/signal/fx-mod-mixer.md#agreed-redesign-owner-2026-11-30-not-implemented)); OLED in the playground first, then reference-vs-light drive A/B by ear and per-track Seed cost |
 | X01 | Resonator sound/capacity qualification | Audition the implemented Hortator-style float adapter against the pinned source; measure all models, tails and dense sixteen-track Seed CPU/RAM before hardware acceptance |
 | X02 | Custom performance effects | Native emulator; follow mixed-machine slice; owner-selected initial effects, gestures/routing/release/reset rules and bounded buffers; implement with DSP primitives, no Hortator performance-code port assumed |
 | R01 | Qualify shared-engine sample rate | M02; owner-selected 44.1 kHz engine rate; qualify custom Seed clock/codec configuration; report blockers before changing rate; decision belongs in docs/hardware/memory.md |
