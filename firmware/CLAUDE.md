@@ -47,5 +47,4 @@ Report image size and linker RAM usage after a Seed build. **Flashing (`program-
 - Keep the existing MD/M2K engines and their internal processing cadence. Imported code stays in `vendor-src/` with its license and pinned provenance beside it.
 - Pattern JSON format changes require a deliberate schema bump plus migration and tests (see README "Pattern storage").
 - Desktop ABI/display bytes are not the final panel UART protocol.
-- `legacy-sc/` is the retained SuperCollider comparison reference, not the product path. Don't extend it unless asked.
 - When a task changes current capabilities or limits, update the owning section in `README.md` (and `TASKS.md` acceptance if relevant) instead of adding new status files.

@@ -75,7 +75,7 @@ except TRX-SD are **not wrapped**, and no substitute tables exist.
 
 Ten of these compile against the checked-in tree alone. Ten of them are wrapped
 by the plugin (the EFM set, PI-MA and TRX-OH), and the remainder compile but
-are not yet exposed as UGens. See [../legacy-sc/voices.json](../legacy-sc/voices.json).
+are not yet exposed as UGens.
 
 TRX-SD is the eleventh wrapped voice but appears in **both** lists: it builds
 with `reference/out/` present (as on this machine) yet fails without it.

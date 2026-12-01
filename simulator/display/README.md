@@ -36,7 +36,6 @@ node simulator/display/test.mjs
 
 Build requires LLVM WASM/ARM backends and wasm-ld (set `MD_DISPLAY_ARM=0` to explicitly skip the optional ARM compile check with a WASM-only toolchain) (paths overridable in build.sh). It produces native/WASM and an earlier Cortex-M33 compile-only artifact, not G0 firmware. Tests compare native/WASM bytes, determinism, output guards and ASan/UBSan. `review.html` is an optional owner preview. Generated previews are evidence, not live screen implementations.
 
-[Historical validation and hardware budgets](../../docs/archive/pi-prototype/display-reference.md).
 
 Window composition follows base-view rendering. The former FX-SETUP picker/window 4 is removed; SHIFT+FX directly selects views 13/14. Bytes 45–49 are window ID (0 none, 1 MUTE), muted mask and prepared toggle mask (two little-endian uint16s). Windows do not replace view IDs.
 
