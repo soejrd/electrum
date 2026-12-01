@@ -22,9 +22,9 @@ def filter_cutoff_hz(encoded):
     return round(20*math.exp2(max(0,min(127,encoded))*math.log2(14700/20)/127))
 
 class StepSnapshot(C.Structure):
-    _fields_ = [('trig', C.c_int), ('source_locks', C.c_int*8), ('trigger_locks', C.c_int*4), ('filter_locks',C.c_int*8), ('resonator_locks',C.c_int*8), ('amp_locks',C.c_int*8), ('extra_locks',(C.c_int*8)*4)]
+    _fields_ = [('trig', C.c_int), ('source_locks', C.c_int*8), ('trigger_locks', C.c_int*8), ('filter_locks',C.c_int*8), ('resonator_locks',C.c_int*8), ('amp_locks',C.c_int*8), ('extra_locks',(C.c_int*8)*4)]
 class TrackSnapshot(C.Structure):
-    _fields_ = [('muted', C.c_int), ('machine', C.c_int), ('source_base', C.c_int*8), ('trigger_base', C.c_int*4), ('filter_base',C.c_int*8), ('resonator_base',C.c_int*8), ('amp_base',C.c_int*8), ('extra_base',(C.c_int*8)*4), ('steps', StepSnapshot*16)]
+    _fields_ = [('muted', C.c_int), ('machine', C.c_int), ('source_base', C.c_int*8), ('trigger_base', C.c_int*8), ('filter_base',C.c_int*8), ('resonator_base',C.c_int*8), ('amp_base',C.c_int*8), ('extra_base',(C.c_int*8)*4), ('steps', StepSnapshot*16)]
 class InstrumentSnapshot(C.Structure):
     _fields_ = [('playing', C.c_int), ('step', C.c_int), ('tempo', C.c_int), ('tracks', TrackSnapshot*16), ('master_base',(C.c_int*8)*4), ('master_locks',((C.c_int*8)*4)*16), ('pattern_name',C.c_int*33), ('accent_amount',C.c_int), ('accent',C.c_int*18), ('slide',C.c_int*18)]
 class ControlView(C.Structure):
@@ -37,6 +37,7 @@ BUTTONS['amp']=31
 BUTTONS['fx']=32
 BUTTONS['mod']=33
 BUTTONS['perform']=42
+BUTTONS['fill']=43
 BUTTONS.update({f'encoder-{c}-push':34+i for i,c in enumerate('abcdefgh')})
 BUTTONS.update({f'step-{i+1}':7+i for i in range(16)})
 
@@ -226,7 +227,7 @@ class Application:
         for item in s['tracks']:
             item['sourceBase']=item['base'];item['sourceControls']=item['controls']
             if page=='trigger':
-                item['controls']=['ROOT','VEL','LEN','COND'];item['base']=item['triggerBase']
+                item['controls']=['ROOT','VEL','LEN','COND','RTRG','RATE','MICR','GATE'];item['base']=item['triggerBase']
                 for step in item['steps']:step['sourceLocks']=step['locks'];step['locks']=step['triggerLocks']
             if page in ('filter','resonator','amp'):
                 item['controls']=['ATTACK','DECAY','DELAY','DRIVE','BASE','WIDTH','RES','ENV'] if page=='filter' else ['ATTACK','DECAY','CURVE','TYPE','AMF','AMD','PAN','VOLUME'] if page=='amp' else ['TUNE','MIX','EXCITE','DECAY','TYPE','TONE','STRCT','POS']
@@ -251,7 +252,7 @@ class Application:
             s['tracks'][view]=track
         if page in ('master','compressor','delay','reverb'):
             index={'master':0,'compressor':1,'delay':2,'reverb':3}[page]
-            labels={0:['VOL','DRIVE','DELAY RETURN','REVERB RETURN'],1:['THR','ATK','REL','MUP','RAT','SCS','SCF','MIX'],2:['TIME','PING','WIDTH','FDBK','HPF','LPF','REV','VOL'],3:['PRE','DEC','FREQ','GAIN','HPF','LPF','WIDTH','VOL']}[index]
+            labels={0:['VOL','DRIVE'],1:['THR','ATK','REL','MUP','RAT','SCS','SCF','MIX'],2:['TIME','PING','WIDTH','FDBK','HPF','LPF','REV','VOL'],3:['PRE','DEC','FREQ','GAIN','HPF','LPF','WIDTH','VOL']}[index]
             track=dict(track,base=s['masterBase'][index][:len(labels)],controls=labels,steps=[dict(trig=False,locks=step[index]) for step in s['masterLocks']]);s['tracks'][view]=track
         stored=track['steps'][edit]['locks'] if edit>=0 else {}
         effective=[stored.get(str(c),v) for c,v in enumerate(track['base'])]

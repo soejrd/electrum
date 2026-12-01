@@ -45,7 +45,6 @@ export function renderFinal(bytes) {
   let tiles = 0;
   if (page) {
     let vals = [0, 1, 2, 3, 4, 5, 6, 7].map(i => s[6] === i ? s[5] : s[28 + i]), sel = s[6];
-    if (page === 'TRIG') { vals = [...vals.slice(0, 4), 0, 40, 64, 0]; if (sel > 3) sel = 255; }
     tiles = PAGES[page].order.length;
     drawPageDials(fb, page, vals, choices, t, sel);
     s.page = page;
@@ -57,7 +56,7 @@ export function renderFinal(bytes) {
   }
   if (s[8] && tiles) for (let i = 0; i < 8; i++) if (s[9] & (1 << i)) {
     let tile = i;
-    if (page === 'TRIG' && i > 3) tile = -1; else if (i >= tiles) tile = -1;
+    if (i >= tiles) tile = -1;
     if (tile >= 0) invert(fb, 20 + (tile % 4) * 27, tile < 4 ? 11 : 39, 24, 19);
   }
   toast();

@@ -19,8 +19,8 @@ int main(){
     instrument.render(nullptr,0);instrument.snapshot(s);assert(s.tracks[0].steps[4].trig==1);
     controller.button(1,step,true,4);tap(md::Button::Record,4.1);
     assert(controller.view(1,4.2).edit_step==-1);
-    tap(md::Button::Trigger,5);controller.encoder(0,7,1,5.1);assert(controller.view(0,5.2).changed==255);
-    assert(!instrument.input({md::CommandKind::TriggerBase,0,0,7,1}));
+    tap(md::Button::Trigger,5);controller.encoder(0,7,1,5.1);assert(controller.view(0,5.2).changed==7);
+    assert(!instrument.input({md::CommandKind::TriggerBase,0,0,8,1}));assert(instrument.input({md::CommandKind::TriggerBase,0,0,7,1}));
     {   // SEQ page: SHIFT+TRIGGER enters, YES writes the generated pattern to the selected track, NO undoes it, double YES switches LIVE.
         md::Instrument inst;md::Controller c(inst);md::InstrumentSnapshot snap;
         auto press=[&](md::Button b,double t){assert(c.button(0,b,true,t));assert(c.button(0,b,false,t+.01));};
@@ -66,5 +66,41 @@ int main(){
             return e;
         };
         assert(energy(true)>energy(false)*1.1);
+    }
+    {   // TRIG E-H: conditions, retrigs, rate, micro-timing and gate modes shape the hits of a step.
+        auto run=[&](auto setup,int steps_to_play){   // returns the frames at which track 0 started a note
+            md::Instrument inst;
+            for(int t=0;t<16;++t)for(int s=0;s<16;++s)if(inst.input({md::CommandKind::SetStep,t,s,0,0}))inst.render(nullptr,0);
+            inst.input({md::CommandKind::SetStep,0,0,1,100});inst.render(nullptr,0);
+            setup(inst);inst.render(nullptr,0);
+            inst.input({md::CommandKind::Play});
+            std::vector<unsigned> starts;std::vector<float> buf(2*64);double energy_prev=0;unsigned frame=0;
+            for(int i=0;i<steps_to_play*5512/64+4;++i){
+                inst.render(buf.data(),64);double e=0;for(float x:buf)e+=double(x)*x;
+                if(e>1e-9&&energy_prev<=1e-9)starts.push_back(frame);energy_prev=e;frame+=64;
+            }
+            return starts;
+        };
+        auto bump=[&](md::Instrument& inst,int control,int n,int value=1){for(int i=0;i<n;++i){inst.input({md::CommandKind::TriggerBase,0,0,control,value});inst.render(nullptr,0);}};
+        auto plain=run([](md::Instrument&){},2);
+        assert(!plain.empty());
+        // REST: nothing plays. GATE moves one option (of 4) per detent: NOTE -> EACH -> HOLD -> REST.
+        auto rest=run([&](md::Instrument& i){bump(i,7,3);},2);assert(rest.empty());
+        // COND 1ST/N1ST: 16 steps later (second pass) only N1ST plays. Here: N1ST on the first pass is silent.
+        auto n1st=run([&](md::Instrument& i){bump(i,3,17);},2);assert(n1st.empty());
+        // RTRG 4 pulses with GATE EACH and RATE 1/16: four separate onsets, one step apart (retrigs run on past the step).
+        auto energy_of=[&](auto setup){md::Instrument inst;
+            for(int t=0;t<16;++t)for(int s=0;s<16;++s)if(inst.input({md::CommandKind::SetStep,t,s,0,0}))inst.render(nullptr,0);
+            inst.input({md::CommandKind::SetStep,0,0,1,100});inst.render(nullptr,0);setup(inst);inst.render(nullptr,0);inst.input({md::CommandKind::Play});
+            std::vector<float> buf(2*512);std::vector<double> per_step;double e=0;unsigned n=0;
+            for(int i=0;i<4*5512/512+2;++i){inst.render(buf.data(),512);for(float x:buf)e+=double(x)*x;n+=512;if(n>=5512){per_step.push_back(e);e=0;n-=5512;}}
+            return per_step;};
+        auto base=energy_of([](md::Instrument&){});
+        auto eachr=energy_of([&](md::Instrument& i){bump(i,7,1);bump(i,4,3);});   // EACH, 4 pulses
+        assert(eachr.size()>=4&&base.size()>=4);
+        assert(base[1]<base[0]*.5);                         // a single hit has decayed by the second step...
+        assert(eachr[1]>base[1]*1.5&&eachr[3]>base[3]*1.5); // ...but retrigs keep hitting in steps 2 and 4
+        // MICR later (+): the onset moves later than the plain one.
+        auto late=run([&](md::Instrument& i){bump(i,6,40);},2);assert(!late.empty()&&late[0]>plain[0]+500);
     }
 }

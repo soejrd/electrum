@@ -35,7 +35,7 @@ inline constexpr std::array<int,8> track_fx_controls{{1,2,5,6,3,4,0,7}};
 // WAVE (TRI/SINE/SQR/SAW/EXPO/RAMP/RAND), SPH/SLEW, MODE, DEP.
 inline constexpr FxValues lfo_defaults{{80,4,64,0,0,0,0,64}};
 inline constexpr FxValues level_defaults{{100,0,0,0,0,0,0,0}};
-inline constexpr FxValues master_defaults{{100,0,100,100,0,0,0,0}};
+inline constexpr FxValues master_defaults{{100,0,0,0,0,0,0,0}};
 // Threshold, attack, release, makeup, ratio, sidechain (mix or track), SC filter, mix.
 inline constexpr FxValues compressor_defaults{{127,16,64,0,1,0,64,0}};
 inline constexpr std::array<FxValues,track_page_count> track_defaults{{filter_defaults,resonator_defaults,amp_defaults,track_fx_defaults,lfo_defaults,lfo_defaults,level_defaults}};
@@ -46,7 +46,7 @@ inline constexpr FxValues delay_defaults{{24,1,127,46,0,127,0,100}};
 inline constexpr FxValues reverb_defaults{{0,72,100,90,0,127,127,100}};
 inline constexpr std::array<FxValues,global_page_count> master_page_defaults{{master_defaults,compressor_defaults,delay_defaults,reverb_defaults}};
 inline int master_min(int page,int c){return page==2&&c==0?1:0;}
-inline int master_max(int page,int c){return page==0?(c<4?127:0):page==1?(c==4?7:c==5?16:127):page==2?(c==0?128:c==1?1:127):127;}
+inline int master_max(int page,int c){return page==0?(c<2?127:0):page==1?(c==4?7:c==5?16:127):page==2?(c==0?128:c==1?1:127):127;}
 // Schema 7: 0..8 are explicit tempo tags (1/2..1/512), 9..127 fixed Hz.
 inline float amp_frequency(int value,int bpm){return value<9 ? bpm/120.f*float(1u<<value) : .25f*std::pow(12000.f,(value-9)/118.f);}
 inline int amp_frequency_step(int old,int bpm,bool up,bool sync){

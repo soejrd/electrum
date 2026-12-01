@@ -4,7 +4,7 @@
 #include "seq_editor.h"
 namespace md {
 enum class View { Source=0, Trigger=1, Picker=2, Filter=3, Resonator=4, Amp=5, Fx=6, Lfo1=7, Lfo2=8, Mixer1=9, Mixer2=10, Master=11, Compressor=12, Delay=13, Reverb=14, Seq=15 };
-enum class Button { Play, Stop, Record, Track, Shift, Source, Trigger, Step0, Yes=23, No, Up, Down, Left, Right, Setting, Filter, Amp, Fx, Mod, EncA=34, Perform=42 };   // EncA..EncA+7: encoder pushes
+enum class Button { Play, Stop, Record, Track, Shift, Source, Trigger, Step0, Yes=23, No, Up, Down, Left, Right, Setting, Filter, Amp, Fx, Mod, EncA=34, Perform=42, Fill=43 };   // EncA..EncA+7: encoder pushes
 enum class Window { None, Mute, Storage, Notice, Accent, Slide };
 struct StorageRequest { StorageAction action=StorageAction::None; int track=0; };
 struct ControlView { int recording, selected, view, edit_step, page, changed, folder, cursor, family, column, window, pending;
@@ -14,7 +14,7 @@ struct ControlView { int recording, selected, view, edit_step, page, changed, fo
 // Session lifecycle/sequence deduplication belongs to transport; musical gestures live here.
 class Controller {
     struct Hold { bool down=false, edited=false, selection=false; int track=0; double time=0; unsigned order=0; };
-    std::array<std::array<Hold,43>,16> holds_{};
+    std::array<std::array<Hold,44>,16> holds_{};
     struct EncoderGesture { EncoderDivider divider; int control=-1,track=-1,page=-1; unsigned steps=0; };
     std::array<EncoderGesture,16> encoder_gestures_{};
     Instrument& instrument_;
@@ -101,7 +101,7 @@ public:
     void storage_notice(int session,int code){close_window();window_=Window::Notice;window_owner_=session;notice_=code;}
     void release(int session){ if(session>=0 && session<16){holds_[session]={};pending_[session]=0;encoder_gestures_[session]={};if(window_owner_==session)close_window();} }
     bool button(int session,Button button,bool down,double now) {
-        int id=int(button);if(session<0||session>=16||id<0||id>=43)return false;
+        int id=int(button);if(session<0||session>=16||id<0||id>=44)return false;
         auto& holds=holds_[session];auto& h=holds[id];
         if(down) {
             if(h.down)return true;
@@ -113,6 +113,7 @@ public:
                 if(!same){window_=kind;window_owner_=session;win_scope_=0;win_track_=selected_;for(auto& held:holds_[session])if(held.down)held.edited=true;}
                 h.edited=true;return true;
             }
+            if(button==Button::Fill)return instrument_.input({CommandKind::Fill,0,0,0,1});   // FILL is held
             if(button==Button::Play)return instrument_.input({CommandKind::Play});
             if(button==Button::Stop)return instrument_.input({CommandKind::Stop});
             if(button==Button::Track && holds[int(Button::Shift)].down){open_mute(session);return true;}
@@ -222,6 +223,7 @@ public:
             }
         } else {
             auto previous=h;h={};
+            if(button==Button::Fill)return instrument_.input({CommandKind::Fill,0,0,0,0});
             if(button==Button::Shift && pending_[session]){
                 unsigned mask=pending_[session];pending_[session]=0;
                 return instrument_.input({CommandKind::ToggleMuteMask,0,0,0,int(mask)});
@@ -253,7 +255,6 @@ public:
         bool master=page_==View::Master||page_==View::Compressor||send;
         if(control==8&&(mixer||master)){changed_=255;return instrument_.input({CommandKind::MasterBase,0,0,send?(page_==View::Delay?23:31):0,value});}
         if(control==8)return instrument_.input({CommandKind::Tempo,0,0,0,value});
-        if(page_==View::Trigger && control>=4)return true;
         bool fx=page_==View::Filter||page_==View::Resonator||page_==View::Amp||page_==View::Fx||page_==View::Lfo1||page_==View::Lfo2||mixer;
         int encoded=master?(page_==View::Delay?16:page_==View::Reverb?24:page_==View::Compressor?8:0)+control:mixer?48:page_==View::Fx?24+track_fx_controls[control]:page_==View::Lfo1?32+control:page_==View::Lfo2?40+control:page_==View::Amp?amp_controls[control]+16:page_==View::Filter?filter_controls[control]:fx?resonator_controls[control]+8:control;
         if(page_==View::Master&&control>=4)return true;

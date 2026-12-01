@@ -209,7 +209,9 @@ static void spectrum(uint8_t *fb,int x,int y,int v){
 /* ---- TRIG ---- */
 static const char *const CONDS[18]={"ALL","P75","P50","P25","P12","1:2","2:2","1:3","2:3","3:3","1:4","2:4","3:4","4:4","FILL","NFILL","1ST","N1ST"};
 static const char *const RATES[8]={"1/32","1/24","1/16","1/12","1/8","1/6","1/4","1/3"};
-static const char *const LENS[12]={"1/32","1/16","1/8","3/16","1/4","3/8","1/2","3/4","1/1","3/2","2/1","4/1"};
+/* LEN: gate length in tenths of a step, 0.5 * 2^(7*v/127) (1/32 note up to 4 bars). */
+static const unsigned short LEN_TENTHS[128]={5,5,5,6,6,6,6,7,7,7,7,8,8,8,9,9,9,10,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,18,18,19,20,21,21,22,23,24,25,26,27,28,29,30,31,33,34,35,36,38,39,41,42,44,46,48,49,51,53,55,58,60,62,65,67,70,73,75,78,81,84,88,91,95,98,102,106,110,115,119,124,129,134,139,144,150,156,162,168,175,181,188,196,203,211,220,228,237,246,256,266,276,287,298,310,322,334,347,361,375,389,405,420,437,454,471,490,509,529,549,571,593,616,640};
+static void len_str(char *out,int v){int u=(LEN_TENTHS[v&127]+2)/5;if(u>32)u=(u+2)/4*4;else if(u>=16)u=(u+1)/2*2;int a=u,b=32;while(b>1&&a%2==0){a/=2;b/=2;}char t[12];istr(out,a);scat(out,"/");istr(t,b);scat(out,t);}
 static const char *const GATES[4]={"NOTE","EACH","HOLD","REST"};
 static int eidx(int v,int n){return imin(n-1,v*n/128);}
 static void pulse_dots(uint8_t *fb,int x,int y,int v){
@@ -231,7 +233,7 @@ static int page_of_view(int view){
     case MD_VIEW_AMP:return PG_AMP;case MD_VIEW_FX:return PG_FX;case MD_VIEW_DELAY:return PG_DELAY;case MD_VIEW_REVERB:return PG_REVERB;
     case MD_VIEW_MASTER:return PG_MASTER;default:return PG_NONE;}
 }
-static int page_count(int page){return page==PG_MASTER?4:8;}
+static int page_count(int page){return page==PG_MASTER?2:8;}
 static int page_own_labels(int page){return page==PG_TRIG||page==PG_FX;}
 static const char *const trig_page_labels[8]={"ROOT","VEL","LEN","COND","RTRG","RATE","MICR","GATE"};
 static const char *const fx_page_labels[8]={"DRIVE","BIAS","TONE","TYPE","DEL","REV","SRR","BITS"};
@@ -260,7 +262,7 @@ static void signed_str(char *out,int v){if(v>0){out[0]='+';istr(out+1,v);}else i
 static void own_value(char *out,int page,int i,int v){
     if(page==PG_TRIG){
         switch(i){
-        case 2:scat(out,LENS[eidx(v,12)]);return;case 3:scat(out,CONDS[eidx(v,18)]);return;
+        case 2:len_str(out,v);return;case 3:scat(out,CONDS[eidx(v,18)]);return;
         case 4:istr(out,1+v*8/128);return;case 5:scat(out,RATES[eidx(v,8)]);return;
         case 6:{int d=v-64;if(d>0){out[0]='+';istr(out+1,d);}else istr(out,d);return;}
         case 7:scat(out,GATES[eidx(v,4)]);return;
@@ -350,12 +352,11 @@ static void tile_draw(uint8_t *fb,int page,int i,int x,int y,int v,unsigned t,co
             rect(fb,s,y+3,1,15,1);rect(fb,s,y+3,x+23-s,1,1);
         }else draw_dial(fb,x,y,MD_DIAL_DECAY,v);
         break;
-    case PG_MASTER:if(i==2)delay_send(fb,x,y,v);else reverb_send(fb,x,y,v);break;
     case PG_TRIG:
         switch(i){
         case 0:piano_octave(fb,x,y,v,0,127);break;
         case 1:level_bar(fb,x,y,v);break;
-        case 2:value_box(fb,x,y,LENS[eidx(v,12)],0);break;
+        case 2:draw_dial(fb,x,y,MD_DIAL_REGULAR,v);break;
         case 3:value_box(fb,x,y,CONDS[eidx(v,18)],0);break;
         case 4:pulse_dots(fb,x,y,v);break;
         case 5:value_box(fb,x,y,RATES[eidx(v,8)],0);break;

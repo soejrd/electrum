@@ -79,7 +79,7 @@ const lfo_labels = ['SPD','MULT','FADE','DEST','WAVE','SPH','MODE','DEP'];
 const lfo1_view = pv('LFO 1', lfo_labels, lfo_formats), lfo2_view = pv('LFO 2', lfo_labels, lfo_formats);
 const mixer1_view = pv('MIXER 1/4', Array.from({length:8}, (_, i) => 'TRK' + (i + 1)));
 const mixer2_view = pv('MIXER 2/4', Array.from({length:8}, (_, i) => 'TRK' + (i + 9)));
-const master_view = pv('MASTER 3/4', ['VOL','DRIVE','D.RET','R.RET']);
+const master_view = pv('MASTER 3/4', ['VOL','DRIVE']);
 const ratios = ['1.5','2','3','4','6','8','16','20'];
 const sidechains = ['MIX', ...Array.from({length:16}, (_, i) => 'TRK' + (i + 1))];
 const compressor_view = pv('COMP 4/4', ['THR','ATK','REL','MUP','RAT','SCS','SCF','MIX'], [null,null,null,null,fmt(ratios),fmt(sidechains),null,null]);

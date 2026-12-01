@@ -5,6 +5,7 @@ import {pixel, rect, hdots, vdots, idiv} from './fb.js';
 import {variants} from './variants.js';
 import {valueBox} from './lfo.js';
 import {pianoOctave} from './piano.js';
+import {K, draw_dial} from './dials.js';
 const centerBar = variants.find(d => d.id === 'center-bar');
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const idx = (v, n) => Math.min(n - 1, idiv(v * n, 128));
@@ -18,7 +19,9 @@ export const CONDS = [
   {t: 'FILL'}, {t: 'NFILL'}, {t: '1ST'}, {t: 'N1ST'},
 ];
 export const RATES = ['1/32', '1/24', '1/16', '1/12', '1/8', '1/6', '1/4', '1/3'];
-export const LENS = ['1/32', '1/16', '1/8', '3/16', '1/4', '3/8', '1/2', '3/4', '1/1', '3/2', '2/1', '4/1'];
+// LEN: gate length in tenths of a step, 0.5 * 2^(7*v/127) (1/32 note up to 4 bars).
+export const LEN_TENTHS = [5,5,5,6,6,6,6,7,7,7,7,8,8,8,9,9,9,10,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,18,18,19,20,21,21,22,23,24,25,26,27,28,29,30,31,33,34,35,36,38,39,41,42,44,46,48,49,51,53,55,58,60,62,65,67,70,73,75,78,81,84,88,91,95,98,102,106,110,115,119,124,129,134,139,144,150,156,162,168,175,181,188,196,203,211,220,228,237,246,256,266,276,287,298,310,322,334,347,361,375,389,405,420,437,454,471,490,509,529,549,571,593,616,640];
+export const lenText = v => { let u = idiv(LEN_TENTHS[clamp(v, 0, 127)] + 2, 5); if (u > 32) u = idiv(u + 2, 4) * 4; else if (u >= 16) u = idiv(u + 1, 2) * 2; let a = u, b = 32; while (b > 1 && a % 2 === 0) { a /= 2; b /= 2; } return a + '/' + b; };
 export const GATES = ['NOTE', 'EACH', 'HOLD', 'REST'];
 export const pulses = v => 1 + idiv(v * 8, 128);   // RTRG 1..8 pulses per step
 
@@ -39,7 +42,7 @@ export const TRIG = {
   ROOT: [{id: 'piano', name: 'Piano octave', note: 'Resonator TUNE dial, full MIDI range; the note name sits on the bottom edge (C4 = 60)', draw(fb, x, y, v) { pianoOctave(fb, x, y, v, 0, 127); }}],
   VEL: [{id: 'level', name: 'Level bar', note: 'Mixer-style dotted well that fills from the bottom; 7px wide so the dotted line sits exactly in the middle', draw(fb, x, y, v) {
     rect(fb, x + 9, y + 1, 7, 1, 1); vdots(fb, x + 12, y + 3, 14); const h = idiv(v * 15, 127); rect(fb, x + 9, y + 17 - h, 7, h, 1); }}],
-  LEN: [{id: 'box', name: 'Value box', note: 'Gate length as a note value in a box (1/8, 3/8, 1/2, 1/1 ...)', draw(fb, x, y, v) { valueBox(fb, x, y, LENS[idx(v, LENS.length)], false); }}],
+  LEN: [{id: 'dial', name: 'Regular dial', note: 'Gate length, a plain dial (exponential, 0.5 to 64 steps); the readout shows steps', draw(fb, x, y, v) { draw_dial(fb, x, y, K.REGULAR, v); }}],
   COND: [{id: 'box', name: 'Value box', note: 'Condition as text in a box: percentage (P75), loop (1:2, 3:4), FILL, 1ST and their NOT versions', draw(fb, x, y, v) { valueBox(fb, x, y, CONDS[idx(v, CONDS.length)].t, false); }}],
   RTRG: [{id: 'blocks', name: 'Pulse blocks', note: '8 slots in two rows, n filled', draw(fb, x, y, v) { pulseDots(fb, x, y, v); }}],
   RATE: [{id: 'box', name: 'Value box', note: 'Note value as text (1/32 to 1/3)', draw(fb, x, y, v) { valueBox(fb, x, y, RATES[idx(v, RATES.length)], false); }}],
@@ -48,5 +51,5 @@ export const TRIG = {
 };
 export const TRIG_LABELS = {ROOT: 'ROOT', VEL: 'VEL', LEN: 'LEN', COND: 'COND', RTRG: 'RTRG', RATE: 'RATE', MICR: 'MICR', GATE: 'GATE'};
 const signed = v => (v > 64 ? '+' : '') + (v - 64);
-export const TRIG_VALUE = {ROOT: v => String(clamp(v, 0, 127)), VEL: v => String(v), LEN: v => LENS[idx(v, LENS.length)], COND: v => CONDS[idx(v, CONDS.length)].t, RTRG: v => String(pulses(v)),
+export const TRIG_VALUE = {ROOT: v => String(clamp(v, 0, 127)), VEL: v => String(v), LEN: lenText, COND: v => CONDS[idx(v, CONDS.length)].t, RTRG: v => String(pulses(v)),
   RATE: v => RATES[idx(v, RATES.length)], MICR: signed, GATE: v => GATES[idx(v, GATES.length)]};

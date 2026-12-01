@@ -93,7 +93,7 @@ const frame=i=>native.subarray(i*1024,(i+1)*1024);
 const tile=(x,y)=>x>=20&&(x-20)%27<24&&((y>=11&&y<30)||(y>=39&&y<58));
 for(let view=6;view<=14;view++)for(let value=0;value<128;value++){
  const index=extraStart+(view-6)*256+value*2,plain=frame(index),locked=frame(index+1);
- const count=view===6?7:view===11?4:8;
+ const count=view===6?7:view===11?2:8;
  for(let y=0;y<64;y++)for(let x=0;x<128;x++){
   const control=Math.floor((x-20)/27)+(y>=39?4:0);
   const mixerColumn=(view===9||view===10)&&x>=22&&x<=126&&(x-22)%14<5&&y>=15&&y<57;

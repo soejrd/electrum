@@ -296,7 +296,7 @@ export const PAGES = {
   REVERB: {title: 'Reverb', order: ['PRE', 'DEC', 'FREQ', 'GAIN', 'HPF', 'LPF', 'WIDTH', 'VOL'], dials: keepAll(['FREQ', 'GAIN', 'HPF', 'LPF', 'WIDTH', 'VOL'], {
     PRE: FILTER.DLY,   // predelay uses the filter envelope DELAY dial
     DEC: [{id: 'decay', name: 'Decay', note: 'Firmware decay tile', draw(fb, x, y, v) { draw_dial(fb, x, y, K.DECAY, v); }}]})},
-  MASTER: {title: 'Master', order: ['VOL', 'DRIVE', 'D.RET', 'R.RET'], dials: keepAll(['VOL', 'DRIVE'], {'D.RET': DELAY_SENDS, 'R.RET': REVERB_SENDS})},
+  MASTER: {title: 'Master', order: ['VOL', 'DRIVE'], dials: keepAll(['VOL', 'DRIVE'], {})},
   // TRIG: the trigger page (ROOT VEL LEN COND + the new RTRG RATE MICR GATE); draws its own labels.
   TRIG: {title: 'Trigger', order: ['ROOT', 'VEL', 'LEN', 'COND', 'RTRG', 'RATE', 'MICR', 'GATE'], dials: TRIG, labels: TRIG_LABELS, value: TRIG_VALUE},
   FX: {title: 'FX', order: ['DRV', 'BIAS', 'TONE', 'TYPE', 'DSND', 'RSND', 'SRR', 'BITS'], dials: {...FX, DRV: FILTER.DRV}, labels: FX_LABELS, value: FX_VALUE},

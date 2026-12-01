@@ -161,16 +161,16 @@ static const struct parameter_view lfo1_view={"LFO 1",8,lfo_labels,lfo_formats},
 static const char *const mixer1_labels[]={"TRK1","TRK2","TRK3","TRK4","TRK5","TRK6","TRK7","TRK8"};
 static const char *const mixer2_labels[]={"TRK9","TRK10","TRK11","TRK12","TRK13","TRK14","TRK15","TRK16"};
 static const struct parameter_view mixer1_view={"MIXER 1/4",8,mixer1_labels,0},mixer2_view={"MIXER 2/4",8,mixer2_labels,0};
-static const char *const master_labels[]={"VOL","DRIVE","D.RET","R.RET"};
-static const struct parameter_view master_view={"MASTER 3/4",4,master_labels,0};
+static const char *const master_labels[]={"VOL","DRIVE"};
+static const struct parameter_view master_view={"MASTER 3/4",2,master_labels,0};
 static const char *const compressor_labels[]={"THR","ATK","REL","MUP","RAT","SCS","SCF","MIX"};
 static const char *const ratios[]={"1.5","2","3","4","6","8","16","20"};
 static const char *const sidechains[]={"MIX","TRK1","TRK2","TRK3","TRK4","TRK5","TRK6","TRK7","TRK8","TRK9","TRK10","TRK11","TRK12","TRK13","TRK14","TRK15","TRK16"};
 static const struct parameter_format compressor_formats[]={{0,0},{0,0},{0,0},{0,0},{ratios,8},{sidechains,17},{0,0},{0,0}};
 static const struct parameter_view compressor_view={"COMP 4/4",8,compressor_labels,compressor_formats};
 static int parameter_symbol(int view,int control){
-    if((view==MD_VIEW_FX&&control==5)||(view==MD_VIEW_MASTER&&control==2))return MD_DIAL_DELAY;
-    if((view==MD_VIEW_FX&&control==6)||(view==MD_VIEW_MASTER&&control==3)||
+    if(view==MD_VIEW_FX&&control==5)return MD_DIAL_DELAY;
+    if((view==MD_VIEW_FX&&control==6)||
        (view==MD_VIEW_DELAY&&control==6)||(view==MD_VIEW_REVERB&&control==1))return MD_DIAL_REVERB;
     if(view==MD_VIEW_AMP&&control==6)return MD_DIAL_PAN;
     return -1;
@@ -365,7 +365,6 @@ static void compose_pages(uint8_t *fb,const uint8_t *s){
         int vals[8],sel=s[6];
         for(int i=0;i<8;i++)vals[i]=s[6]==i?s[5]:s[28+i];
         tiles=page_count(page);
-        if(page==PG_TRIG){vals[4]=0;vals[5]=40;vals[6]=64;vals[7]=0;if(sel>3)sel=255;}
         page_draw(fb,page,vals,t,sel);
     }else if(view==MD_VIEW_LFO1||view==MD_VIEW_LFO2){
         int machine=machine_of(s),e[8];
@@ -375,8 +374,7 @@ static void compose_pages(uint8_t *fb,const uint8_t *s){
     }
     if(s[8]&&tiles)for(int i=0;i<8;i++)if(s[9]&(1u<<i)){
         int tile=i;
-        if(page==PG_TRIG&&i>3)tile=-1;
-        else if(i>=tiles)tile=-1;
+        if(i>=tiles)tile=-1;
         if(tile>=0)invert(fb,20+(tile%4)*27,tile<4?11:39,24,19);
     }
     toast_overlay(fb,s[99],s[100]|(s[101]<<8));
