@@ -1,0 +1,189 @@
+// SPDX-License-Identifier: MIT
+#pragma once
+#include "core/efm_bd.h"
+#include "core/amp.h"
+#include "core/mix_fx.h"
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+
+// Standalone bench beat: no controller, storage, panel or external clock.
+// Two-bar electro pattern at 130 BPM on five TRX voices with their default
+// SOURCE settings (md-defaults.json), the default AMP page, and the default
+// shared delay and reverb (fx_parameters.h) fed by per-track sends. The default
+// filter and resonator pages are exactly transparent (track_fx.cpp bypasses
+// both at BASE=0/WIDTH=127), so TrackFx is omitted here to save Seed CPU.
+// Large send buffers are supplied by the host so the Seed can place them in SDRAM.
+
+// The shared SendBus algorithm (core/mix_fx.h) with caller-owned fixed buffers
+// instead of std::vector, so it fits the Seed without a heap.
+class BenchSends {
+public:
+    static constexpr unsigned delay_len=22050, pre_len=2048;
+    static constexpr unsigned line_sizes[4]={1499,1601,1867,1999};
+    static constexpr unsigned line_total=1499+1601+1867+1999;
+    static constexpr unsigned floats_needed=2*delay_len+2*pre_len+line_total;
+private:
+    float *dl_=nullptr,*dr_=nullptr,*pre_l_=nullptr,*pre_r_=nullptr,*lines_[4]{};
+    unsigned positions_[4]{};
+    float damp_[4]{},feedback_[4]{};
+    md::StereoTone delay_tone_,reverb_tone_;
+    md::FxValues delay_values_=md::delay_defaults,reverb_values_=md::reverb_defaults;
+    unsigned position_=0,pre_position_=0,delay_=1,predelay_=0;
+    float shelf_=0,shelf_gain_=1;
+public:
+    void attach(float* memory){
+        std::fill_n(memory,floats_needed,0.f);
+        dl_=memory;dr_=dl_+delay_len;pre_l_=dr_+delay_len;pre_r_=pre_l_+pre_len;
+        float* p=pre_r_+pre_len;for(int i=0;i<4;++i){lines_[i]=p;p+=line_sizes[i];}
+    }
+    void controls(const md::FxValues& delay,const md::FxValues& reverb,int bpm){
+        delay_values_=delay;reverb_values_=reverb;
+        delay_=std::clamp(unsigned(std::lround(44100.*60/bpm*delay[0]/32.)),1u,delay_len-1);
+        predelay_=std::min(pre_len-1,unsigned(std::lround(11025.f*reverb[0]/127.f)));
+        delay_tone_.controls(delay[4],delay[5]);reverb_tone_.controls(reverb[4],reverb[5]);
+        shelf_=1-std::exp(-6.2831853f*(200*std::pow(80.f,reverb[2]/127.f))/44100);
+        shelf_gain_=.05f+.95f*reverb[3]/127.f;
+        float t60=.1f*std::pow(100.f,reverb[1]/127.f);
+        for(int i=0;i<4;++i)feedback_[i]=std::pow(.001f,line_sizes[i]/(t60*44100));
+    }
+    void process(float dl,float dr,float rl,float rr,float& delay_l,float& delay_r,float& reverb_l,float& reverb_r){
+        unsigned read=(position_+delay_len-delay_)%delay_len;
+        float wet_l=delay_tone_.process(dl_[read],0),wet_r=delay_tone_.process(dr_[read],1);
+        float feedback=.97f*delay_values_[3]/127.f;
+        dl_[position_]=std::clamp(dl+(delay_values_[1]?wet_r:wet_l)*feedback,-8.f,8.f);
+        dr_[position_]=std::clamp(dr+(delay_values_[1]?wet_l:wet_r)*feedback,-8.f,8.f);
+        position_=(position_+1)%delay_len;
+        float mid=(wet_l+wet_r)*.5f,width=std::clamp((delay_values_[2]-64)/63.f,-1.f,1.f);
+        if(delay_values_[1]){float side=(wet_l-wet_r)*.5f*width;delay_l=mid+side;delay_r=mid-side;}
+        else {delay_l=mid*std::sqrt(1-width);delay_r=mid*std::sqrt(1+width);}
+        delay_l*=delay_values_[7]/100.f;delay_r*=delay_values_[7]/100.f;
+        rl+=delay_l*delay_values_[6]/127.f;rr+=delay_r*delay_values_[6]/127.f;
+        rl=reverb_tone_.process(rl,0);rr=reverb_tone_.process(rr,1);
+        pre_l_[pre_position_]=rl;pre_r_[pre_position_]=rr;
+        unsigned pre_read=(pre_position_+pre_len-predelay_)%pre_len;rl=pre_l_[pre_read];rr=pre_r_[pre_read];pre_position_=(pre_position_+1)%pre_len;
+        float a[4];for(int i=0;i<4;++i){float v=lines_[i][positions_[i]];damp_[i]+=shelf_*(v-damp_[i]);a[i]=damp_[i]+(v-damp_[i])*shelf_gain_;}
+        float h[4]={(a[0]+a[1]+a[2]+a[3])*.5f,(a[0]-a[1]+a[2]-a[3])*.5f,(a[0]+a[1]-a[2]-a[3])*.5f,(a[0]-a[1]-a[2]+a[3])*.5f};
+        for(int i=0;i<4;++i){lines_[i][positions_[i]]=std::clamp((i%2?rr:rl)*.25f+h[i]*feedback_[i],-8.f,8.f);positions_[i]=(positions_[i]+1)%line_sizes[i];}
+        float left=(a[0]+a[2])*.7f,right=(a[1]+a[3])*.7f;mid=(left+right)*.5f;
+        float side=(left-right)*.5f*reverb_values_[6]/127.f,volume=reverb_values_[7]/100.f;
+        reverb_l=(mid+side)*volume;reverb_r=(mid-side)*volume;
+    }
+};
+
+class AudioTest {
+public:
+    static constexpr int bpm=130;
+    static constexpr unsigned tracks=5, steps=32; // two bars of sixteenths
+    static constexpr double samples_per_step=44100.*60/bpm/4; // ~5088.46
+    // Step velocities, 0 = rest. Rows: BD, SD, CP, CH, OH.
+    inline static constexpr std::uint8_t pattern[tracks][steps]={
+        // |1 . . . 2 . . . 3 . . . 4 . . . |1 . . . 2 . . . 3 . . . 4 . . . |
+        {127,0,0,110, 0,0,120,0, 0,0,115,0, 0,0,0,0,    127,0,0,110, 0,0,120,0, 0,0,115,0, 0,90,0,100},
+        {0,0,0,0, 110,0,0,0, 0,0,0,0, 110,0,0,0,        0,0,0,0, 110,0,0,0, 0,0,0,45, 110,0,60,0},
+        {0,0,0,0, 0,0,0,0, 0,0,0,0, 120,0,0,0,          0,0,0,0, 0,0,0,0, 0,0,0,0, 120,0,0,90},
+        {100,0,60,0, 90,0,60,40, 100,0,60,0, 90,0,0,60, 100,0,60,0, 90,0,60,40, 100,0,60,0, 90,40,60,0},
+        {0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,90,0,           0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0},
+    };
+    // Default SOURCE values from md-defaults.json (imported MDKit defaults).
+    inline static constexpr md::Controls sources[tracks]={
+        {{64,64,0,0,0,0,0,0}},       // TRX_BD
+        {{35,7,0,64,127,0,100,90}},  // TRX_SD
+        {{50,100,7,127,40,64,0,90}}, // TRX_CP
+        {{0,8,0,127,0,64,64,64}},    // TRX_CH (5 controls; rest unused, 64)
+        {{50,60,8,127,0,64,64,64}},  // TRX_OH (5 controls; rest unused, 64)
+    };
+    inline static constexpr const char* suffixes[tracks]={"TRX_BD","TRX_SD","TRX_CP","TRX_CH","TRX_OH"};
+    // Mix: dry level, delay send, reverb send.
+    inline static constexpr float levels[tracks]={1.0f,.75f,.65f,.35f,.35f};
+    inline static constexpr float delay_send[tracks]={0,.15f,.45f,.10f,.20f};
+    inline static constexpr float reverb_send[tracks]={.05f,.35f,.45f,.10f,.30f};
+    static constexpr float master=.75f;
+    static constexpr std::size_t voice_bytes=16384;
+private:
+    struct Track {
+        alignas(64) unsigned char storage[voice_bytes]{};
+        md::EfmBd voice;
+        md::Engine engine{voice};
+        md::Amp amp;
+        explicit Track(const char* suffix):voice(storage,sizeof storage,suffix){}
+    };
+    Track tracks_[tracks]={Track{suffixes[0]},Track{suffixes[1]},Track{suffixes[2]},Track{suffixes[3]},Track{suffixes[4]}};
+    BenchSends sends_;
+    static constexpr unsigned block=32;
+    float out_[2][block]{};
+    unsigned out_pos_=block;
+    std::uint64_t frame_=0,step_count_=0;
+    unsigned hits_=0;
+    float previous_[2]{},current_[2]{};
+    unsigned phase_=0;
+    std::uint64_t step_frame(std::uint64_t n)const{return std::uint64_t(std::llround(double(n)*samples_per_step));}
+public:
+    // `send_memory` must hold BenchSends::floats_needed floats and outlive this object.
+    bool init(float* send_memory) {
+        if(!send_memory)return false;
+        sends_.attach(send_memory);
+        sends_.controls(md::delay_defaults,md::reverb_defaults,bpm);
+        for(unsigned t=0;t<tracks;++t){
+            Track& k=tracks_[t];
+            if(!k.voice.ready()||md::EfmBd::required_bytes(suffixes[t])>voice_bytes)return false;
+            k.amp.controls(md::amp_defaults,bpm);
+            if(!k.engine.enqueue_base(0,sources[t]))return false;
+        }
+        return true;
+    }
+    unsigned hits() const { return hits_; }
+    // Render `frames` (<= block) 44.1 kHz stereo frames. Hits are sample-timed
+    // inside the block, so the result does not depend on the block size.
+    void render(float* left,float* right,unsigned frames) {
+        int trig_at[tracks];
+        std::fill_n(trig_at,tracks,-1);
+        const unsigned gate=unsigned(samples_per_step); // default LEN: one step
+        while(step_frame(step_count_)<frame_+frames){
+            const std::uint64_t at=step_frame(step_count_);
+            const unsigned step=unsigned(step_count_%steps);
+            for(unsigned t=0;t<tracks;++t){
+                std::uint8_t v=pattern[t][step];
+                if(!v)continue;
+                md::Hit hit;
+                hit.trigger.velocity=v;
+                hit.trigger.gate_samples=gate;
+                if(tracks_[t].engine.enqueue_hit(at,hit))trig_at[t]=int(at-frame_);
+            }
+            ++step_count_;
+        }
+        float dry[block]{},dsend[block]{},rsend[block]{},voice[block];
+        for(unsigned t=0;t<tracks;++t){
+            Track& k=tracks_[t];
+            const unsigned before=k.engine.hits();
+            k.engine.render(voice,frames);
+            const bool hit=k.engine.hits()!=before;
+            hits_+=k.engine.hits()-before;
+            for(unsigned i=0;i<frames;++i){
+                if(hit&&int(i)==trig_at[t])k.amp.trigger(gate);
+                float y=k.amp.process(voice[i]);
+                dry[i]+=y*levels[t];dsend[i]+=y*delay_send[t];rsend[i]+=y*reverb_send[t];
+            }
+        }
+        for(unsigned i=0;i<frames;++i){
+            float dl,dr,rl,rr;
+            sends_.process(dsend[i],dsend[i],rsend[i],rsend[i],dl,dr,rl,rr);
+            left[i]=std::clamp((dry[i]+dl+rl)*master,-1.f,1.f);
+            right[i]=std::clamp((dry[i]+dr+rr)*master,-1.f,1.f);
+        }
+        frame_+=frames;
+    }
+    // One 44.1 kHz stereo frame, served from an internal 32-frame block.
+    void engine_frame(float& left,float& right) {
+        if(out_pos_==block){render(out_[0],out_[1],block);out_pos_=0;}
+        left=out_[0][out_pos_];right=out_[1][out_pos_];++out_pos_;
+    }
+    // Rational linear 44.1 -> 48 kHz bench-output adapter. DSP stays at 44.1k.
+    // Start with silence and advance exactly 147 engine samples / 160 outputs.
+    void output_frame(float& left,float& right) {
+        left=previous_[0]+(current_[0]-previous_[0])*(phase_/160.f);
+        right=previous_[1]+(current_[1]-previous_[1])*(phase_/160.f);
+        phase_+=147;
+        if(phase_>=160){phase_-=160;previous_[0]=current_[0];previous_[1]=current_[1];engine_frame(current_[0],current_[1]);}
+    }
+};

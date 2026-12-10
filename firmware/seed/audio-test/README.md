@@ -1,0 +1,83 @@
+# Seed bench beat
+
+Standalone bench test: starts at power-up and loops a two-bar electro pattern at
+**130 BPM** on five TRX voices (BD, SD, CP, CH, OH) with their default SOURCE
+settings from `md-defaults.json`, the default AMP page, and the default shared
+delay (dotted-eighth ping-pong) and reverb from `fx_parameters.h`. No panel,
+MIDI or transport needed. The pattern, per-track levels and delay/reverb sends
+are tables at the top of `audio_test.h`.
+
+AUDIO OUT 1 (left) and AUDIO OUT 2 (right) carry the stereo mix, so CN2 tip/ring
+on the carrier. Headphones stay silent: this test does not drive Seed D7, so the
+PAM8908 stays disabled.
+
+The default filter and resonator pages are exactly transparent (track_fx.cpp
+bypasses both at BASE=0 / WIDTH=127, verified bit-identical on desktop), so the
+fixture skips TrackFx to save CPU. Delay/reverb use the shared SendBus algorithm
+with fixed buffers in SDRAM. The engine runs at 44.1 kHz and is linearly
+resampled to the standard 48 kHz Seed codec setting; this does not qualify the
+production 44.1 kHz clock, fidelity or CPU budget. Seed CPU load is unmeasured.
+
+## Requirements
+
+- The Seed runs the **Daisy bootloader, extdfu variant**
+  (`dsy_bootloader_v6_4-extdfu-2000ms.bin`, from libDaisy `core/`). On the
+  carrier, Seed header pins 36/37 (USB_HS D-/D+) are wired to J2 D-/D+, so the
+  bootloader takes uploads through the carrier's USB-C (J1). Install it once
+  through the Seed's own micro-USB in ROM DFU (hold BOOT, tap RESET):
+  `dfu-util -a 0 -s 0x08000000:leave -D dsy_bootloader_v6_4-extdfu-2000ms.bin -d ,0483:df11`
+- `APP_TYPE = BOOT_QSPI` with `bench_qspi.lds`: the TRX tables make the image
+  ~600 KB, larger than the 480 KB SRAM app region, so it is stored in QSPI at
+  `0x90040000`. Running the voices straight from QSPI starved the audio callback
+  (first bench run: constant bit-crushed sound, LED never lit), so the linker
+  script moves the per-sample code to ITCM and all TRX tables to AXI/D2 SRAM.
+- Private tables in `reference/out` (MDKIT); do not commit them or the binary.
+- Until G0 firmware exists, 5V_MAIN needs the temporary 10 kΩ from `3V3_P` to `EFUSE_EN`.
+
+## Build and flash
+
+From `firmware/seed/audio-test` (libDaisy path must not contain spaces):
+
+```sh
+ln -sfn "$PWD/../../vendor/libDaisy" /tmp/md-libDaisy
+ln -sfn "$PWD/../../vendor/arm-gnu-toolchain-15.3.rel2" /tmp/md-arm-gnu
+make clean
+make LIBDAISY_DIR=/tmp/md-libDaisy GCC_PATH=/tmp/md-arm-gnu/bin -j4
+```
+
+Connect J1 to the computer. The bootloader pulses the Seed LED while it waits
+(with no program it pulses, then blinks an error code and repeats). Then:
+
+```sh
+make LIBDAISY_DIR=/tmp/md-libDaisy program-dfu
+# equivalent: dfu-util -a 0 -s 0x90040000:leave -D build/md_seed_audio_test.bin -d ,0483:df11
+```
+
+After the bootloader pulse the Seed LED lights for 1 s (program started), then reports CPU load in a loop: 1.5 s dark,
+then N short blinks = peak audio-callback load in tens of percent (10 = overrun).
+Steady 100 ms on/off blinking means voice initialization failed. To reflash,
+start `dfu-util -w ...` first, then replug J1: the bootloader listens ~2 s.
+
+Host regression (desktop, MDKIT tables present), from the repository root:
+
+```sh
+R=reference/machines; F=firmware; O=/tmp/seed_beat; mkdir -p $O
+for c in $F/src/md_voice_instance.c $F/seed/audio-test/md_voice_registry_beat.c \
+         $R/trx/bd/md_trx_bd.c $R/trx/sd/md_trx_sd.c $R/trx/cp/md_trx_cp.c $R/trx/ch/md_trx_ch.c; do
+  cc -O2 -I$F/src -I$R/common -c $c -o $O/$(basename $c).o; done
+c++ -O2 -std=gnu++17 -I$F/src -I$R/common $F/tests/seed_audio_test.cpp \
+  $F/src/core/engine.cpp $F/src/core/efm_bd.cpp $O/*.o -o $O/test
+$O/test
+```
+
+## Status — 10 December 2026
+
+Built with the pinned libDaisy (1289a000) and arm-none-eabi GCC 13.2 on Linux:
+QSPI 616,932 bytes, SRAM 482,976, D2 145,260, ITCM 27,032, SDRAM 220,648; no errors.
+Desktop render checked (39 hits per two-bar loop, peak 0.78, chunk invariant).
+First Seed run (all code from QSPI) was CPU-starved: constant bit-crushed
+sound, LED never lit. With bench_qspi.lds plus enabling the D2 SRAM clocks in
+fast_copy (SystemInit is skipped under the bootloader), owner confirmed clean
+playback on the carrier CN2 line out on 11 December 2026. LED load report: peak
+up to 80–90% (9 blinks) — little headroom; the per-sample Amp sinf/powf calls in
+QSPI-resident libm are the likely next saving.

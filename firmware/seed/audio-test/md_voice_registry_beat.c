@@ -1,0 +1,39 @@
+/* SPDX-License-Identifier: MIT
+ * Seed bench-beat registry: only the five TRX voices the audio test plays.
+ * Entries copied from md_voice_registry_mdkit.c (generated); keep in sync. */
+#include "md_voice_registry.h"
+#include <stddef.h>
+#include <string.h>
+#include "../../../reference/machines/trx/bd/md_trx_bd.h"
+#include "../../../reference/machines/trx/sd/md_trx_sd.h"
+#include "../../../reference/machines/trx/cp/md_trx_cp.h"
+#include "../../../reference/machines/trx/ch/md_trx_ch.h"
+#include "../../../reference/machines/trx/oh/md_trx_oh.h"
+
+static const md_voice_entry g_entries[] = {
+ {"TRX_BD","TRX-BD",16,&md_voice_trx_bd,offsetof(md_trx_bd,clock)},
+ {"TRX_SD","TRX-SD",17,&md_voice_trx_sd,offsetof(md_trx_sd,clock)},
+ {"TRX_CP","TRX-CP",19,&md_voice_trx_cp,offsetof(md_trx_cp,clock)},
+ {"TRX_CH","TRX-CH",22,&md_voice_trx_ch,offsetof(md_trx_ch,clock)},
+ {"TRX_OH","TRX-OH",23,&md_voice_trx_oh,offsetof(md_trx_ch,clock)},
+};
+#define COUNT (unsigned)(sizeof g_entries / sizeof g_entries[0])
+
+const md_voice_entry *md_voice_registry(unsigned *count)
+{
+    if (count) *count = COUNT;
+    return g_entries;
+}
+
+const md_voice_entry *md_voice_entry_for_suffix(const char *suffix)
+{
+    if (!suffix) return 0;
+    for (unsigned i = 0; i < COUNT; ++i)
+        if (strcmp(g_entries[i].sc_suffix, suffix) == 0) return &g_entries[i];
+    return 0;
+}
+
+const md_voice_entry *md_voice_entry_at(unsigned index)
+{
+    return index < COUNT ? &g_entries[index] : 0;
+}
