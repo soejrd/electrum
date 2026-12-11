@@ -69,6 +69,19 @@ wait for a host; lines are dropped while none is connected. Build with
 To reflash,
 start `dfu-util -w ...` first, then replug J1: the bootloader listens ~2 s.
 
+## Sixteen-track stress kit (V01 load)
+
+`make LIBDAISY_DIR=/tmp/md-libDaisy BENCH_TRACKS=16 -j4` builds
+`build16/md_seed_bench16.bin` (flash it the same way, `-D build16/md_seed_bench16.bin`).
+Sixteen voices with default SOURCE settings: TRX BD, SD, CP, CH, OH, CB, CL,
+CY, MA, RS, XT, B2, EFM HH and PI BD, SD, MT. All sixteen hit on each
+downbeat and each track again once per beat, one sixteenth apart, so every
+voice is always sounding. Same Amp, sends, 480 MHz and 34-frame callback as
+the beat; no filter/drive/TrackFx yet. Memory: TRX/EFM code in ITCM, PI code
+in AXI SRAM, CP/CH tables in D2 and all other voice tables (~2.5 MB) in
+SDRAM, copied from QSPI after `seed.Init()`. The serial profile prints one
+line per track. The pattern is a load test, not music.
+
 Host regression (desktop, MDKIT tables present), from the repository root:
 
 ```sh

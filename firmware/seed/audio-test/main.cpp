@@ -2,10 +2,14 @@
 #include "daisy_seed.h"
 #include "util/CpuLoadMeter.h"
 #include "audio_test.h"
+#include <new>
 
 static daisy::DaisySeed seed;
 static daisy::CpuLoadMeter load;
-static AudioTest audio_test;
+// Constructed in main() after seed.Init(): voice construction reads the voice
+// tables, which the sixteen-track build keeps in SDRAM (started by seed.Init).
+alignas(AudioTest) static unsigned char test_storage[sizeof(AudioTest)];
+static AudioTest* test=nullptr;
 // Delay/reverb lines live in the Seed's 64 MB SDRAM; internal SRAM holds code.
 static float DSY_SDRAM_BSS send_memory[BenchSends::floats_needed];
 // 34 output frames at 48 kHz need ~31.2 engine frames, so each callback runs at
@@ -27,6 +31,9 @@ static volatile std::uint32_t callback_worst=0,callbacks=0;
 // tables in D2 SRAM; copy both from QSPI before any constructor uses them.
 extern "C" unsigned char _sitcm_text[],_eitcm_text[],_siitcm_text[];
 extern "C" unsigned char _sd2_tables[],_ed2_tables[],_sid2_tables[];
+#if BENCH_TRACKS==16
+extern "C" unsigned char _ssdram_tables[],_esdram_tables[],_sisdram_tables[];
+#endif
 __attribute__((constructor(101))) static void fast_copy() {
     // The tables reach into D2 SRAM2. Under the bootloader SystemInit is skipped,
     // so make sure all three D2 SRAM clocks are on before touching them.
@@ -42,7 +49,7 @@ static void AudioCallback(daisy::AudioHandle::InputBuffer,
     load.OnBlockStart();
     const std::uint32_t start=cycles();
     for(size_t i=0;i<size;++i)
-        audio_test.output_frame(out[0][i],out[1][i]); // Seed AUDIO OUT 1 = L, OUT 2 = R
+        test->output_frame(out[0][i],out[1][i]); // Seed AUDIO OUT 1 = L, OUT 2 = R
     const std::uint32_t spent=cycles()-start;
     callback_cycles+=spent;if(spent>callback_worst)callback_worst=spent;++callbacks;
     load.OnBlockEnd();
@@ -59,7 +66,7 @@ static void report(std::uint32_t& previous){
     AudioTest::Profile profile;
     std::uint64_t callback_sum;std::uint32_t worst,count;
     __disable_irq();
-    profile=audio_test.profile;audio_test.profile=AudioTest::Profile{};
+    profile=test->profile;test->profile=AudioTest::Profile{};
     callback_sum=callback_cycles;worst=callback_worst;count=callbacks;
     callback_cycles=0;callback_worst=0;callbacks=0;
     __enable_irq();
@@ -71,26 +78,33 @@ static void report(std::uint32_t& previous){
                    (unsigned long)count,(unsigned long)profile.renders);
     percent(a,sizeof a,callback_sum,count*budget);percent(b,sizeof b,worst,budget);
     Log::PrintLine("callback  avg %s  peak %s",a,b);
-    static constexpr const char* names[AudioTest::tracks]={"BD","SD","CP","CH","OH"};
-    for(unsigned s=0;s<AudioTest::stages;++s){
-        percent(a,sizeof a,profile.cycles[s],elapsed);
-        const unsigned long us=(unsigned long)(profile.worst[s]/(mhz?mhz:1));
-        if(s==AudioTest::stage_sends)Log::PrintLine("sends     %s  worst %3lu us",a,us);
-        else Log::PrintLine("%s %s  %s  worst %3lu us",names[s/2],s%2?"amp  ":"voice",a,us);
+    // One line per track: voice share, its worst render, Amp share.
+    const unsigned long div=mhz?mhz:1;
+    for(unsigned t=0;t<AudioTest::tracks;++t){
+        percent(a,sizeof a,profile.cycles[2*t],elapsed);percent(b,sizeof b,profile.cycles[2*t+1],elapsed);
+        Log::PrintLine("%-6s voice %s worst %3lu us  amp %s",AudioTest::suffixes[t],a,
+                       (unsigned long)(profile.worst[2*t]/div),b);
     }
+    percent(a,sizeof a,profile.cycles[AudioTest::stage_sends],elapsed);
+    Log::PrintLine("sends        %s worst %3lu us",a,(unsigned long)(profile.worst[AudioTest::stage_sends]/div));
 }
 int main() {
     seed.Init(true); // 480 MHz (Boost) instead of the 400 MHz default
     seed.SetLed(true);seed.DelayMs(1000);seed.SetLed(false); // 1 s on: program started
     seed.SetAudioSampleRate(daisy::SaiHandle::Config::SampleRate::SAI_48KHZ);
     seed.SetAudioBlockSize(block_size);
-    if(!audio_test.init(send_memory))for(;;){seed.SetLed(true);seed.DelayMs(100);seed.SetLed(false);seed.DelayMs(100);}
+#if BENCH_TRACKS==16
+    for(unsigned char *d=_ssdram_tables,*s=_sisdram_tables;d!=_esdram_tables;)*d++=*s++; // ~2.6 MB, QSPI -> SDRAM
+    __DSB();
+#endif
+    test=new(test_storage) AudioTest;
+    if(!test->init(send_memory))for(;;){seed.SetLed(true);seed.DelayMs(100);seed.SetLed(false);seed.DelayMs(100);}
     load.Init(seed.AudioSampleRate(),block_size);
     // DWT cycle counter for the profile (wraps every ~8.9 s at 480 MHz; reports are
     // a few seconds apart).
     CoreDebug->DEMCR|=CoreDebug_DEMCR_TRCENA_Msk;
     DWT->LAR=0xC5ACCE55;DWT->CYCCNT=0;DWT->CTRL|=DWT_CTRL_CYCCNTENA_Msk;
-    audio_test.clock=cycles;
+    test->clock=cycles;
     Log::StartLog(false); // do not wait for a host; lines are dropped until one connects
     std::uint32_t previous=cycles();
     seed.StartAudio(AudioCallback);

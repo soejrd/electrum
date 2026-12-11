@@ -7,6 +7,11 @@
 #include <cmath>
 #include <cstdint>
 
+// BENCH_TRACKS=5 (default): the bench beat. BENCH_TRACKS=16: sixteen-track
+// stress kit for the V01 load measurement (build with `make BENCH_TRACKS=16`).
+#ifndef BENCH_TRACKS
+#define BENCH_TRACKS 5
+#endif
 // Standalone bench beat: no controller, storage, panel or external clock.
 // Two-bar electro pattern at 130 BPM on five TRX voices with their default
 // SOURCE settings (md-defaults.json), the default AMP page, and the default
@@ -71,11 +76,49 @@ public:
     }
 };
 
+#if BENCH_TRACKS==16
+namespace bench16 {
+// Velocity 100 on every downbeat for all tracks, and once per beat per track,
+// offset by one sixteenth per track.
+struct Pattern { std::uint8_t v[16][32]; };
+constexpr Pattern make_pattern(){
+    Pattern p{};
+    for(unsigned t=0;t<16;++t)for(unsigned s=0;s<32;++s)p.v[t][s]=(s%16==0||(s+t)%4==0)?100:0;
+    return p;
+}
+inline constexpr Pattern dense=make_pattern();
+}
+#endif
+
 class AudioTest {
 public:
     static constexpr int bpm=130;
-    static constexpr unsigned tracks=5, steps=32; // two bars of sixteenths
+    static constexpr unsigned steps=32; // two bars of sixteenths
     static constexpr double samples_per_step=44100.*60/bpm/4; // ~5088.46
+#if BENCH_TRACKS==16
+    // Sixteen-track stress kit (V01 load): twelve TRX, one EFM and three PI
+    // voices with their default SOURCE settings, every track retriggered on
+    // every beat (staggered by one sixteenth per track) and all sixteen together
+    // on each downbeat, so every voice is always sounding.
+    static constexpr unsigned tracks=16;
+    inline static constexpr const char* suffixes[tracks]={"TRX_BD","TRX_SD","TRX_CP","TRX_CH","TRX_OH","TRX_CB","TRX_CL","TRX_CY",
+                                                         "TRX_MA","TRX_RS","TRX_XT","TRX_B2","EFM_HH","PI_BD","PI_SD","PI_MT"};
+    inline static constexpr const std::uint8_t (&pattern)[tracks][steps]=bench16::dense.v;
+    // Default SOURCE values from md-defaults.json; unused controls 64.
+    inline static constexpr md::Controls sources[tracks]={
+        {{64,64,0,0,0,0,0,0}},{{35,7,0,64,127,0,100,90}},{{50,100,7,127,40,64,0,90}},{{0,8,0,127,0,64,64,64}},
+        {{50,60,8,127,0,64,64,64}},{{100,50,127,127,0,0,64,64}},{{64,32,64,0,64,0,64,64}},{{127,0,0,127,0,127,64,64}},
+        {{32,32,0,0,64,64,64,64}},{{50,0,50,64,64,64,64,64}},{{70,25,50,30,64,32,0,64}},{{60,65,41,62,91,44,56,58}},
+        {{26,54,26,47,0,86,93,75}},{{64,35,100,0,127,100,64,64}},{{64,64,10,40,90,80,80,64}},{{20,20,127,127,127,80,90,64}},
+    };
+    // Mix: dry level, delay send, reverb send.
+    inline static constexpr float levels[tracks]={.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f};
+    inline static constexpr float delay_send[tracks]={0,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,0,.1f,.1f};
+    inline static constexpr float reverb_send[tracks]={.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f};
+    static constexpr float master=.5f;
+    static constexpr std::size_t voice_bytes=12288; // largest here: PI voices, ~10.9 KB
+#else
+    static constexpr unsigned tracks=5;
     // Step velocities, 0 = rest. Rows: BD, SD, CP, CH, OH.
     inline static constexpr std::uint8_t pattern[tracks][steps]={
         // |1 . . . 2 . . . 3 . . . 4 . . . |1 . . . 2 . . . 3 . . . 4 . . . |
@@ -100,6 +143,7 @@ public:
     inline static constexpr float reverb_send[tracks]={.05f,.35f,.45f,.10f,.30f};
     static constexpr float master=.75f;
     static constexpr std::size_t voice_bytes=16384;
+#endif
     // Optional cycle profile of render(): one voice and one Amp stage per track,
     // then the shared sends. Off (no clock) on the desktop; the Seed passes the
     // DWT cycle counter. Totals add up per stage; `worst` is the longest single
@@ -122,7 +166,14 @@ private:
         md::Amp amp;
         explicit Track(const char* suffix):voice(storage,sizeof storage,suffix){}
     };
+#if BENCH_TRACKS==16
+    Track tracks_[tracks]={Track{suffixes[0]},Track{suffixes[1]},Track{suffixes[2]},Track{suffixes[3]},Track{suffixes[4]},
+                           Track{suffixes[5]},Track{suffixes[6]},Track{suffixes[7]},Track{suffixes[8]},Track{suffixes[9]},
+                           Track{suffixes[10]},Track{suffixes[11]},Track{suffixes[12]},Track{suffixes[13]},Track{suffixes[14]},
+                           Track{suffixes[15]}};
+#else
     Track tracks_[tracks]={Track{suffixes[0]},Track{suffixes[1]},Track{suffixes[2]},Track{suffixes[3]},Track{suffixes[4]}};
+#endif
     BenchSends sends_;
     static constexpr unsigned block=32;
     float out_[2][block]{};
