@@ -88,7 +88,17 @@ under 80% (`BENCH_RAMP`), because at 100% the audio interrupt starves the
 main loop and nothing is printed; the report header shows `N/16 tracks`.
 First board run (owner, before the EFM sine table): 13/16 tracks reached,
 callback average 88.5% and peak 110.5% at 13 tracks; EFM_HH alone 14.8%,
-sends 9.2%, TRX voices 1.7–6.2% each.
+sends 9.2%, TRX voices 1.7–6.2% each. With the EFM sine table and faster sends
+(owner, voice -> Amp -> sends only): 13 tracks at average 72.7% / peak 83.6%,
+EFM_HH 3.4%, sends 5.8%.
+
+The sixteen-track build also runs the full per-track chain (`BENCH_CHAIN`,
+default on for sixteen tracks): filter swept by its envelope at moderate
+resonance, LFO1 (sine) on filter BASE and LFO2 (triangle) on pan every 16
+frames, an FX-insert drive cycling through the six types, and resonators on
+TRX_CH (modal), TRX_RS (string) and TRX_B2 (chord). Each report line then shows
+`fx` (filter, resonator and LFOs), `ins` (FX insert) and `amp` per track. TrackFx
+hot functions and the inline chain code run from ITCM (64,040 of 64 KB).
 
 Host regression (desktop, MDKIT tables present), from the repository root:
 
@@ -97,8 +107,8 @@ R=reference/machines; F=firmware; O=/tmp/seed_beat; mkdir -p $O
 for c in $F/src/md_voice_instance.c $F/seed/audio-test/md_voice_registry_beat.c \
          $R/trx/bd/md_trx_bd.c $R/trx/sd/md_trx_sd.c $R/trx/cp/md_trx_cp.c $R/trx/ch/md_trx_ch.c; do
   cc -O2 -I$F/src -I$R/common -c $c -o $O/$(basename $c).o; done
-c++ -O2 -std=gnu++17 -I$F/src -I$R/common $F/tests/seed_audio_test.cpp \
-  $F/src/core/engine.cpp $F/src/core/efm_bd.cpp $O/*.o -o $O/test
+c++ -O2 -std=gnu++17 -I$F/src -I$F/vendor-src/daisysp -I$F/vendor-src/daisysp/Utility -I$R/common \
+  $F/tests/seed_audio_test.cpp $F/src/core/engine.cpp $F/src/core/efm_bd.cpp $F/src/core/track_fx.cpp $O/*.o -o $O/test
 $O/test
 ```
 

@@ -87,12 +87,20 @@ static float report(std::uint32_t& previous){
                    (unsigned long)count,(unsigned long)profile.renders,test->active_tracks(),AudioTest::tracks);
     percent(a,sizeof a,callback_sum,count*budget);percent(b,sizeof b,worst,budget);
     Log::PrintLine("callback  avg %s  peak %s",a,b);
-    // One line per track: voice share, its worst render, Amp share.
+    // One line per track: voice share and its worst render, then the chain
+    // stages (filter/resonator with LFOs, FX insert; chain builds only) and Amp.
     const unsigned long div=mhz?mhz:1;
     for(unsigned t=0;t<test->active_tracks();++t){
-        percent(a,sizeof a,profile.cycles[2*t],elapsed);percent(b,sizeof b,profile.cycles[2*t+1],elapsed);
-        Log::PrintLine("%-6s voice %s worst %3lu us  amp %s",AudioTest::suffixes[t],a,
-                       (unsigned long)(profile.worst[2*t]/div),b);
+        const unsigned s=AudioTest::stages_per_track*t;
+        percent(a,sizeof a,profile.cycles[s+AudioTest::stage_voice],elapsed);percent(b,sizeof b,profile.cycles[s+AudioTest::stage_amp],elapsed);
+        if(AudioTest::chain){
+            char f[16],n[16];
+            percent(f,sizeof f,profile.cycles[s+AudioTest::stage_fx],elapsed);percent(n,sizeof n,profile.cycles[s+AudioTest::stage_insert],elapsed);
+            Log::PrintLine("%-6s voice %s worst %3lu us  fx %s  ins %s  amp %s",AudioTest::suffixes[t],a,
+                           (unsigned long)(profile.worst[s+AudioTest::stage_voice]/div),f,n,b);
+        }else
+            Log::PrintLine("%-6s voice %s worst %3lu us  amp %s",AudioTest::suffixes[t],a,
+                           (unsigned long)(profile.worst[s+AudioTest::stage_voice]/div),b);
     }
     percent(a,sizeof a,profile.cycles[AudioTest::stage_sends],elapsed);
     Log::PrintLine("sends        %s worst %3lu us",a,(unsigned long)(profile.worst[AudioTest::stage_sends]/div));

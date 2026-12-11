@@ -3,6 +3,7 @@
 #include "core/efm_bd.h"
 #include "core/amp.h"
 #include "core/mix_fx.h"
+#include "core/track_fx.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -11,6 +12,12 @@
 // stress kit for the V01 load measurement (build with `make BENCH_TRACKS=16`).
 #ifndef BENCH_TRACKS
 #define BENCH_TRACKS 5
+#endif
+// BENCH_CHAIN=1 runs the full per-track chain (filter/resonator, FX insert,
+// two LFOs, Amp) with the settings in chain_settings(); default on for the
+// sixteen-track kit. 0 keeps the voice -> Amp -> sends bench.
+#ifndef BENCH_CHAIN
+#define BENCH_CHAIN (BENCH_TRACKS==16)
 #endif
 // Standalone bench beat: no controller, storage, panel or external clock.
 // Two-bar electro pattern at 130 BPM on five TRX voices with their default
@@ -159,11 +166,15 @@ public:
     static constexpr float master=.75f;
     static constexpr std::size_t voice_bytes=16384;
 #endif
-    // Optional cycle profile of render(): one voice and one Amp stage per track,
-    // then the shared sends. Off (no clock) on the desktop; the Seed passes the
-    // DWT cycle counter. Totals add up per stage; `worst` is the longest single
-    // 32-frame render of that stage. The host reads and clears it.
-    static constexpr unsigned stage_sends=2*tracks,stages=2*tracks+1;
+    // Optional cycle profile of render(): per track the voice, the filter and
+    // resonator with the LFOs (stage_fx), the FX insert (stage_insert) and the
+    // Amp with the mix (stage_amp), then the shared sends. Off (no clock) on the
+    // desktop; the Seed passes the DWT cycle counter. Totals add up per stage;
+    // `worst` is the longest single 32-frame render of that stage. The host
+    // reads and clears it.
+    static constexpr unsigned stage_voice=0,stage_fx=1,stage_insert=2,stage_amp=3,stages_per_track=4;
+    static constexpr unsigned stage_sends=stages_per_track*tracks,stages=stage_sends+1;
+    static constexpr bool chain=BENCH_CHAIN!=0;
     struct Profile { std::uint64_t cycles[stages]{}; std::uint32_t worst[stages]{}; std::uint32_t renders=0; };
     using Clock=std::uint32_t(*)();
     Clock clock=nullptr;
@@ -184,8 +195,39 @@ private:
         md::EfmBd voice;
         md::Engine engine{voice};
         md::Amp amp;
+        md::TrackFx fx;
+        md::TrackInsert insert;
+        md::Lfo lfo[2];
+        md::FxValues amp_modulated=md::amp_defaults;
+        md::FxValues filter=md::filter_defaults,reson=md::resonator_defaults,amp_values=md::amp_defaults,insert_values=md::track_fx_defaults;
         explicit Track(const char* suffix):voice(storage,sizeof storage,suffix){}
     };
+    // Chain kit: every track sweeps its filter with the envelope (moderate
+    // resonance, filter drive off), LFO1 (sine) moves the filter base and LFO2
+    // (triangle) the pan, the FX insert drives through the six types in turn,
+    // and three tracks ring a resonator (modal, string, chord).
+    static void chain_settings(unsigned t,Track& k){
+        k.filter={{20,70,40,0,0,50,90,0}};
+        k.reson=md::resonator_defaults;
+        if(t==3){k.reson[0]=4;k.reson[3]=64;}
+        if(t==9){k.reson[0]=1;k.reson[3]=64;}
+        if(t==11){k.reson[0]=3;k.reson[3]=64;}
+        k.insert_values={{0,40,64,0,0,64,int(t%6),0}};
+        k.amp_values=md::amp_defaults;
+        md::FxValues l1=md::lfo_defaults,l2=md::lfo_defaults;
+        l1[4]=1;l1[7]=100;l2[4]=0;l2[0]=70;l2[7]=110;
+        k.lfo[0].controls(l1,bpm);k.lfo[1].controls(l2,bpm);
+        k.lfo[0].reset(2*t+1);k.lfo[1].reset(2*t+2);
+        k.fx.controls(k.filter,k.reson);k.fx.reset();k.insert.controls(k.insert_values);k.insert.reset();
+    }
+    // Every 16 frames, as the instrument does: LFO1 -> filter BASE, LFO2 -> pan.
+    static void chain_modulate(Track& k){
+        md::FxValues f=k.filter,a=k.amp_values;
+        f[0]=std::clamp(f[0]+int(std::lround(k.lfo[0].last())),0,127);
+        a[6]=std::clamp(a[6]+int(std::lround(k.lfo[1].last())),0,127);
+        k.fx.controls(f,k.reson);
+        if(a!=k.amp_modulated){k.amp.controls(a,bpm);k.amp_modulated=a;}
+    }
 #if BENCH_TRACKS==16
     Track tracks_[tracks]={Track{suffixes[0]},Track{suffixes[1]},Track{suffixes[2]},Track{suffixes[3]},Track{suffixes[4]},
                            Track{suffixes[5]},Track{suffixes[6]},Track{suffixes[7]},Track{suffixes[8]},Track{suffixes[9]},
@@ -216,6 +258,7 @@ public:
             Track& k=tracks_[t];
             if(!k.voice.ready()||md::EfmBd::required_bytes(suffixes[t])>voice_bytes)return false;
             k.amp.controls(md::amp_defaults,bpm);
+            if(chain)chain_settings(t,k);
             if(!k.engine.enqueue_base(0,sources[t]))return false;
         }
         return true;
@@ -228,6 +271,7 @@ public:
             for(unsigned t=active_;t<want;++t){
                 Track& k=tracks_[t];
                 k.engine.reset();k.engine.enqueue_base(0,sources[t]);k.amp.reset();offset_[t]=frame_;
+                if(chain)chain_settings(t,k);
             }
             active_=want;
         }
@@ -254,15 +298,29 @@ public:
             Track& k=tracks_[t];
             const unsigned before=k.engine.hits();
             k.engine.render(voice,frames);
-            lap(2*t,last);
+            const unsigned stage=stages_per_track*t;
+            lap(stage+stage_voice,last);
             const bool hit=k.engine.hits()!=before;
             hits_+=k.engine.hits()-before;
+            if(chain){
+                // Stage by stage over the block (same per-sample order as the
+                // instrument: resonator, filter, insert, Amp).
+                for(unsigned i=0;i<frames;++i){
+                    k.lfo[0].tick();k.lfo[1].tick();
+                    if(hit&&int(i)==trig_at[t]){k.fx.trigger(60);k.lfo[0].trigger();k.lfo[1].trigger();}
+                    if(((frame_+i)&15u)==0||(hit&&int(i)==trig_at[t]))chain_modulate(k);
+                    voice[i]=k.fx.process_filter(k.fx.process_resonator(voice[i]));
+                }
+                lap(stage+stage_fx,last);
+                for(unsigned i=0;i<frames;++i)voice[i]=k.insert.distort(k.insert.reduce(voice[i]));
+                lap(stage+stage_insert,last);
+            }
             for(unsigned i=0;i<frames;++i){
                 if(hit&&int(i)==trig_at[t])k.amp.trigger(gate);
                 float y=k.amp.process(voice[i]);
                 dry[i]+=y*levels[t];dsend[i]+=y*delay_send[t];rsend[i]+=y*reverb_send[t];
             }
-            lap(2*t+1,last);
+            lap(stage+stage_amp,last);
         }
         for(unsigned i=0;i<frames;++i){
             float dl,dr,rl,rr;

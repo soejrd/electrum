@@ -47,7 +47,8 @@ SECTIONS
 		*engine.o(.text .text*)
 		*efm_bd.o(.text .text*)
 		*md_voice_instance.o(.text .text*)
-		*main.o(.text._ZN10BenchSends* .text._ZN9AudioTest*)
+		*main.o(.text._ZN10BenchSends* .text._ZN9AudioTest* .text._ZN2md*)
+		*track_fx.o(.text._ZN2md7TrackFx14process_filterEf .text._ZN2md7TrackFx17process_resonatorEf .text._ZN2md7TrackFx9resonatorEf .text._ZN2md7TrackFx12coefficientsEv)
 		. = ALIGN(4);
 		_eitcm_text = .;
 	} > ITCMRAM AT > QSPIFLASH

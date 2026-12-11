@@ -8,7 +8,7 @@ APP_TYPE ?= BOOT_QSPI
 LIBDAISY_DIR ?= ../../vendor/libDaisy
 SYSTEM_FILES_DIR = $(LIBDAISY_DIR)/core
 CPP_STANDARD = -std=gnu++17
-CPP_SOURCES = main.cpp ../../src/core/engine.cpp ../../src/core/efm_bd.cpp
+CPP_SOURCES = main.cpp ../../src/core/engine.cpp ../../src/core/efm_bd.cpp ../../src/core/track_fx.cpp
 MACHINES = ../../../reference/machines
 TRX = $(MACHINES)/trx
 ifeq ($(BENCH_TRACKS),16)
