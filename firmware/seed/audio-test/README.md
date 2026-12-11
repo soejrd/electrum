@@ -80,7 +80,10 @@ voice is always sounding. Same Amp, sends, 480 MHz and 34-frame callback as
 the beat; no filter/drive/TrackFx yet. Memory: TRX/EFM code in ITCM, PI code
 in AXI SRAM, CP/CH tables in D2 and all other voice tables (~2.5 MB) in
 SDRAM, copied from QSPI after `seed.Init()`. The serial profile prints one
-line per track. The pattern is a load test, not music.
+line per track. The pattern is a load test, not music. It starts with one
+track and adds the next after each report while the peak callback load stays
+under 80% (`BENCH_RAMP`), because at 100% the audio interrupt starves the
+main loop and nothing is printed; the report header shows `N/16 tracks`.
 
 Host regression (desktop, MDKIT tables present), from the repository root:
 

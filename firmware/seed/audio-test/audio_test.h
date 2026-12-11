@@ -153,6 +153,11 @@ public:
     using Clock=std::uint32_t(*)();
     Clock clock=nullptr;
     Profile profile;
+    // How many tracks (from the first) to render. Another thread may write
+    // this; render() applies it at its next block. A track that joins restarts
+    // its engine and Amp and follows the pattern from that block on.
+    volatile unsigned requested_tracks=tracks;
+    unsigned active_tracks() const { return active_; }
 private:
     void lap(unsigned stage,std::uint32_t& last){
         if(!clock)return;
@@ -179,6 +184,8 @@ private:
     float out_[2][block]{};
     unsigned out_pos_=block;
     std::uint64_t frame_=0,step_count_=0;
+    unsigned active_=tracks;
+    std::uint64_t offset_[tracks]{}; // engine frame 0 of each track, in output frames
     unsigned hits_=0;
     float previous_[2]{},current_[2]{};
     unsigned phase_=0;
@@ -201,26 +208,33 @@ public:
     // Render `frames` (<= block) 44.1 kHz stereo frames. Hits are sample-timed
     // inside the block, so the result does not depend on the block size.
     void render(float* left,float* right,unsigned frames) {
+        if(const unsigned want=std::min<unsigned>(unsigned(requested_tracks),tracks);want!=active_){
+            for(unsigned t=active_;t<want;++t){
+                Track& k=tracks_[t];
+                k.engine.reset();k.engine.enqueue_base(0,sources[t]);k.amp.reset();offset_[t]=frame_;
+            }
+            active_=want;
+        }
         int trig_at[tracks];
         std::fill_n(trig_at,tracks,-1);
         const unsigned gate=unsigned(samples_per_step); // default LEN: one step
         while(step_frame(step_count_)<frame_+frames){
             const std::uint64_t at=step_frame(step_count_);
             const unsigned step=unsigned(step_count_%steps);
-            for(unsigned t=0;t<tracks;++t){
+            for(unsigned t=0;t<active_;++t){
                 std::uint8_t v=pattern[t][step];
                 if(!v)continue;
                 md::Hit hit;
                 hit.trigger.velocity=v;
                 hit.trigger.gate_samples=gate;
-                if(tracks_[t].engine.enqueue_hit(at,hit))trig_at[t]=int(at-frame_);
+                if(tracks_[t].engine.enqueue_hit(at-offset_[t],hit))trig_at[t]=int(at-frame_);
             }
             ++step_count_;
         }
         float dry[block]{},dsend[block]{},rsend[block]{},voice[block];
         std::uint32_t last=clock?clock():0;
         if(clock)++profile.renders;
-        for(unsigned t=0;t<tracks;++t){
+        for(unsigned t=0;t<active_;++t){
             Track& k=tracks_[t];
             const unsigned before=k.engine.hits();
             k.engine.render(voice,frames);

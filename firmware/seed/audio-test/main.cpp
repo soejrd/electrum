@@ -62,7 +62,14 @@ static void percent(char* text,std::size_t size,std::uint64_t part,std::uint64_t
 }
 // One report: average share of all CPU time and worst single 32-frame render
 // per stage, plus the callback's average and worst load against its budget.
-static void report(std::uint32_t& previous){
+// BENCH_RAMP: start with one track and add one per report while the peak
+// callback load stays under 80%, so an overloaded kit still reports (at 100%
+// the audio interrupt starves this loop). Default on for the sixteen-track kit.
+#ifndef BENCH_RAMP
+#define BENCH_RAMP (BENCH_TRACKS==16)
+#endif
+// Returns the peak callback load of the period (1.0 = whole budget).
+static float report(std::uint32_t& previous){
     AudioTest::Profile profile;
     std::uint64_t callback_sum;std::uint32_t worst,count;
     __disable_irq();
@@ -74,19 +81,20 @@ static void report(std::uint32_t& previous){
     const std::uint32_t mhz=daisy::System::GetSysClkFreq()/1000000u;
     const std::uint64_t budget=std::uint64_t(daisy::System::GetSysClkFreq())*block_size/48000u;
     char a[16],b[16];
-    Log::PrintLine("--- %lu MHz, block %u @ 48 kHz, %lu callbacks, %lu renders",(unsigned long)mhz,unsigned(block_size),
-                   (unsigned long)count,(unsigned long)profile.renders);
+    Log::PrintLine("--- %lu MHz, block %u @ 48 kHz, %lu callbacks, %lu renders, %u/%u tracks",(unsigned long)mhz,unsigned(block_size),
+                   (unsigned long)count,(unsigned long)profile.renders,test->active_tracks(),AudioTest::tracks);
     percent(a,sizeof a,callback_sum,count*budget);percent(b,sizeof b,worst,budget);
     Log::PrintLine("callback  avg %s  peak %s",a,b);
     // One line per track: voice share, its worst render, Amp share.
     const unsigned long div=mhz?mhz:1;
-    for(unsigned t=0;t<AudioTest::tracks;++t){
+    for(unsigned t=0;t<test->active_tracks();++t){
         percent(a,sizeof a,profile.cycles[2*t],elapsed);percent(b,sizeof b,profile.cycles[2*t+1],elapsed);
         Log::PrintLine("%-6s voice %s worst %3lu us  amp %s",AudioTest::suffixes[t],a,
                        (unsigned long)(profile.worst[2*t]/div),b);
     }
     percent(a,sizeof a,profile.cycles[AudioTest::stage_sends],elapsed);
     Log::PrintLine("sends        %s worst %3lu us",a,(unsigned long)(profile.worst[AudioTest::stage_sends]/div));
+    return budget?float(worst)/float(budget):0.f;
 }
 int main() {
     seed.Init(true); // 480 MHz (Boost) instead of the 400 MHz default
@@ -105,6 +113,7 @@ int main() {
     CoreDebug->DEMCR|=CoreDebug_DEMCR_TRCENA_Msk;
     DWT->LAR=0xC5ACCE55;DWT->CYCCNT=0;DWT->CTRL|=DWT_CTRL_CYCCNTENA_Msk;
     test->clock=cycles;
+    if(BENCH_RAMP)test->requested_tracks=1;
     Log::StartLog(false); // do not wait for a host; lines are dropped until one connects
     std::uint32_t previous=cycles();
     seed.StartAudio(AudioCallback);
@@ -115,7 +124,9 @@ int main() {
         seed.SetLed(false);seed.DelayMs(1500);
         const int blinks=std::clamp(int(std::ceil(load.GetMaxCpuLoad()*10)),1,10);
         load.Reset();
-        report(previous);
+        const float peak=report(previous);
+        if(BENCH_RAMP&&test->active_tracks()==test->requested_tracks&&peak<.8f&&test->requested_tracks<AudioTest::tracks)
+            test->requested_tracks=test->requested_tracks+1;
         for(int i=0;i<blinks;++i){seed.SetLed(true);seed.DelayMs(150);seed.SetLed(false);seed.DelayMs(250);}
     }
 }
