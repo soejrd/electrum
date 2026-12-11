@@ -1,12 +1,17 @@
-# Standalone internal-flash image; use an absolute libDaisy path without spaces.
+# Bench beat image for the Daisy bootloader (extdfu, flashed once; see README).
+# BOOT_QSPI: the TRX tables (~600 KB) exceed the 480 KB SRAM app region, so the
+# image executes from QSPI; bench_qspi.lds moves the hot code and tables into fast RAM. Use an absolute libDaisy path without spaces.
 TARGET = md_seed_audio_test
+APP_TYPE ?= BOOT_QSPI
+LDSCRIPT = bench_qspi.lds
 LIBDAISY_DIR ?= ../../vendor/libDaisy
 SYSTEM_FILES_DIR = $(LIBDAISY_DIR)/core
 CPP_STANDARD = -std=gnu++17
-CPP_SOURCES = main.cpp ../../src/core/engine.cpp ../../src/core/efm_bd.cpp \
-              ../../src/core/track_fx.cpp ../../vendor-src/daisysp/Filters/svf.cpp
-C_SOURCES = ../../src/md_voice_instance.c ../../src/md_voice_registry_minimal.c \
-            ../../../reference/machines/efm/bd/md_efm_bd.c
+CPP_SOURCES = main.cpp ../../src/core/engine.cpp ../../src/core/efm_bd.cpp
+TRX = ../../../reference/machines/trx
+C_SOURCES = ../../src/md_voice_instance.c md_voice_registry_beat.c \
+            $(TRX)/bd/md_trx_bd.c $(TRX)/sd/md_trx_sd.c $(TRX)/cp/md_trx_cp.c \
+            $(TRX)/ch/md_trx_ch.c
 C_INCLUDES = -I../../src -I../../vendor-src/daisysp -I../../vendor-src/daisysp/Utility \
-             -I../../../reference/machines/common -I../../../reference/machines/efm/bd
+             -I../../../reference/machines/common
 include $(SYSTEM_FILES_DIR)/Makefile
