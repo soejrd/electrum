@@ -14,4 +14,7 @@ C_SOURCES = ../../src/md_voice_instance.c md_voice_registry_beat.c \
             $(TRX)/ch/md_trx_ch.c
 C_INCLUDES = -I../../src -I../../vendor-src/daisysp -I../../vendor-src/daisysp/Utility \
              -I../../../reference/machines/common
+# Profile log port: 0 = carrier J1 (Seed USB_HS pins), 1 = Seed micro-USB.
+BENCH_LOG_INTERNAL ?= 0
+C_DEFS += -DBENCH_LOG_INTERNAL=$(BENCH_LOG_INTERNAL)
 include $(SYSTEM_FILES_DIR)/Makefile

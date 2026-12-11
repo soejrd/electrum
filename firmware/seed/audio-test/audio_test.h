@@ -100,7 +100,21 @@ public:
     inline static constexpr float reverb_send[tracks]={.05f,.35f,.45f,.10f,.30f};
     static constexpr float master=.75f;
     static constexpr std::size_t voice_bytes=16384;
+    // Optional cycle profile of render(): one voice and one Amp stage per track,
+    // then the shared sends. Off (no clock) on the desktop; the Seed passes the
+    // DWT cycle counter. Totals add up per stage; `worst` is the longest single
+    // 32-frame render of that stage. The host reads and clears it.
+    static constexpr unsigned stage_sends=2*tracks,stages=2*tracks+1;
+    struct Profile { std::uint64_t cycles[stages]{}; std::uint32_t worst[stages]{}; std::uint32_t renders=0; };
+    using Clock=std::uint32_t(*)();
+    Clock clock=nullptr;
+    Profile profile;
 private:
+    void lap(unsigned stage,std::uint32_t& last){
+        if(!clock)return;
+        const std::uint32_t now=clock(),spent=now-last;
+        profile.cycles[stage]+=spent;profile.worst[stage]=std::max(profile.worst[stage],spent);last=now;
+    }
     struct Track {
         alignas(64) unsigned char storage[voice_bytes]{};
         md::EfmBd voice;
@@ -153,10 +167,13 @@ public:
             ++step_count_;
         }
         float dry[block]{},dsend[block]{},rsend[block]{},voice[block];
+        std::uint32_t last=clock?clock():0;
+        if(clock)++profile.renders;
         for(unsigned t=0;t<tracks;++t){
             Track& k=tracks_[t];
             const unsigned before=k.engine.hits();
             k.engine.render(voice,frames);
+            lap(2*t,last);
             const bool hit=k.engine.hits()!=before;
             hits_+=k.engine.hits()-before;
             for(unsigned i=0;i<frames;++i){
@@ -164,6 +181,7 @@ public:
                 float y=k.amp.process(voice[i]);
                 dry[i]+=y*levels[t];dsend[i]+=y*delay_send[t];rsend[i]+=y*reverb_send[t];
             }
+            lap(2*t+1,last);
         }
         for(unsigned i=0;i<frames;++i){
             float dl,dr,rl,rr;
@@ -171,6 +189,7 @@ public:
             left[i]=std::clamp((dry[i]+dl+rl)*master,-1.f,1.f);
             right[i]=std::clamp((dry[i]+dr+rr)*master,-1.f,1.f);
         }
+        lap(stage_sends,last);
         frame_+=frames;
     }
     // One 44.1 kHz stereo frame, served from an internal 32-frame block.

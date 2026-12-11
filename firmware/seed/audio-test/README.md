@@ -16,7 +16,10 @@ bypasses both at BASE=0 / WIDTH=127, verified bit-identical on desktop), so the
 fixture skips TrackFx to save CPU. Delay/reverb use the shared SendBus algorithm
 with fixed buffers in SDRAM. The engine runs at 44.1 kHz and is linearly
 resampled to the standard 48 kHz Seed codec setting; this does not qualify the
-production 44.1 kHz clock, fidelity or CPU budget. Seed CPU load is unmeasured.
+production 44.1 kHz clock, fidelity or CPU budget. The Seed runs at 480 MHz
+(`seed.Init(true)`) with a 34-frame callback: 34 outputs need ~31.2 engine
+frames, so each callback runs at most one 32-frame engine/voice block (at 48
+frames about four in ten callbacks ran two, so the peak was ~1.45x the average).
 
 ## Requirements
 
@@ -55,7 +58,15 @@ make LIBDAISY_DIR=/tmp/md-libDaisy program-dfu
 
 After the bootloader pulse the Seed LED lights for 1 s (program started), then reports CPU load in a loop: 1.5 s dark,
 then N short blinks = peak audio-callback load in tens of percent (10 = overrun).
-Steady 100 ms on/off blinking means voice initialization failed. To reflash,
+Steady 100 ms on/off blinking means voice initialization failed.
+
+After each LED report the bench prints a cycle profile over USB serial (CDC) on
+J1, e.g. `screen /dev/tty.usbmodem* 115200` on the Mac: callback average and
+peak load against its budget, then per track the voice and Amp share of all CPU
+time and the worst single 32-frame render, then the shared sends. It does not
+wait for a host; lines are dropped while none is connected. Build with
+`BENCH_LOG_INTERNAL=1` to print on the Seed's own micro-USB instead.
+To reflash,
 start `dfu-util -w ...` first, then replug J1: the bootloader listens ~2 s.
 
 Host regression (desktop, MDKIT tables present), from the repository root:
