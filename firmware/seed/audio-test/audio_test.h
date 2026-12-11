@@ -21,29 +21,38 @@
 // Large send buffers are supplied by the host so the Seed can place them in SDRAM.
 
 // The shared SendBus algorithm (core/mix_fx.h) with caller-owned fixed buffers
-// instead of std::vector, so it fits the Seed without a heap.
+// instead of std::vector, so it fits the Seed without a heap. Output is bit
+// identical to the plain per-sample form: control-only factors are computed in
+// controls() with the same float expressions, and ring positions wrap with a
+// compare instead of `%`. The big delay lines and the small predelay/reverb
+// lines are separate buffers so the Seed can put the small ones (44 KB) in
+// DTCM and only the delay (176 KB) in SDRAM.
 class BenchSends {
 public:
     static constexpr unsigned delay_len=22050, pre_len=2048;
     static constexpr unsigned line_sizes[4]={1499,1601,1867,1999};
     static constexpr unsigned line_total=1499+1601+1867+1999;
-    static constexpr unsigned floats_needed=2*delay_len+2*pre_len+line_total;
+    static constexpr unsigned delay_floats=2*delay_len;
+    static constexpr unsigned reverb_floats=2*pre_len+line_total;
 private:
     float *dl_=nullptr,*dr_=nullptr,*pre_l_=nullptr,*pre_r_=nullptr,*lines_[4]{};
     unsigned positions_[4]{};
     float damp_[4]{},feedback_[4]{};
     md::StereoTone delay_tone_,reverb_tone_;
-    md::FxValues delay_values_=md::delay_defaults,reverb_values_=md::reverb_defaults;
     unsigned position_=0,pre_position_=0,delay_=1,predelay_=0;
     float shelf_=0,shelf_gain_=1;
+    // Per-control factors (see process()).
+    bool ping_pong_=false;
+    float delay_feedback_=0,width_=0,width_left_=1,width_right_=1,delay_volume_=1,delay_to_reverb_=0;
+    float reverb_width_=0,reverb_volume_=1;
+    static unsigned wrap(unsigned i,unsigned n){return i>=n?i-n:i;}
 public:
-    void attach(float* memory){
-        std::fill_n(memory,floats_needed,0.f);
-        dl_=memory;dr_=dl_+delay_len;pre_l_=dr_+delay_len;pre_r_=pre_l_+pre_len;
+    void attach(float* delay_memory,float* reverb_memory){
+        std::fill_n(delay_memory,delay_floats,0.f);std::fill_n(reverb_memory,reverb_floats,0.f);
+        dl_=delay_memory;dr_=dl_+delay_len;pre_l_=reverb_memory;pre_r_=pre_l_+pre_len;
         float* p=pre_r_+pre_len;for(int i=0;i<4;++i){lines_[i]=p;p+=line_sizes[i];}
     }
     void controls(const md::FxValues& delay,const md::FxValues& reverb,int bpm){
-        delay_values_=delay;reverb_values_=reverb;
         delay_=std::clamp(unsigned(std::lround(44100.*60/bpm*delay[0]/32.)),1u,delay_len-1);
         predelay_=std::min(pre_len-1,unsigned(std::lround(11025.f*reverb[0]/127.f)));
         delay_tone_.controls(delay[4],delay[5]);reverb_tone_.controls(reverb[4],reverb[5]);
@@ -51,28 +60,34 @@ public:
         shelf_gain_=.05f+.95f*reverb[3]/127.f;
         float t60=.1f*std::pow(100.f,reverb[1]/127.f);
         for(int i=0;i<4;++i)feedback_[i]=std::pow(.001f,line_sizes[i]/(t60*44100));
+        ping_pong_=delay[1]!=0;
+        delay_feedback_=.97f*delay[3]/127.f;
+        width_=std::clamp((delay[2]-64)/63.f,-1.f,1.f);
+        width_left_=std::sqrt(1-width_);width_right_=std::sqrt(1+width_);
+        delay_volume_=delay[7]/100.f;
+        delay_to_reverb_=float(delay[6]);
+        reverb_width_=float(reverb[6]);reverb_volume_=reverb[7]/100.f;
     }
     void process(float dl,float dr,float rl,float rr,float& delay_l,float& delay_r,float& reverb_l,float& reverb_r){
-        unsigned read=(position_+delay_len-delay_)%delay_len;
+        const unsigned read=wrap(position_+delay_len-delay_,delay_len);
         float wet_l=delay_tone_.process(dl_[read],0),wet_r=delay_tone_.process(dr_[read],1);
-        float feedback=.97f*delay_values_[3]/127.f;
-        dl_[position_]=std::clamp(dl+(delay_values_[1]?wet_r:wet_l)*feedback,-8.f,8.f);
-        dr_[position_]=std::clamp(dr+(delay_values_[1]?wet_l:wet_r)*feedback,-8.f,8.f);
-        position_=(position_+1)%delay_len;
-        float mid=(wet_l+wet_r)*.5f,width=std::clamp((delay_values_[2]-64)/63.f,-1.f,1.f);
-        if(delay_values_[1]){float side=(wet_l-wet_r)*.5f*width;delay_l=mid+side;delay_r=mid-side;}
-        else {delay_l=mid*std::sqrt(1-width);delay_r=mid*std::sqrt(1+width);}
-        delay_l*=delay_values_[7]/100.f;delay_r*=delay_values_[7]/100.f;
-        rl+=delay_l*delay_values_[6]/127.f;rr+=delay_r*delay_values_[6]/127.f;
+        dl_[position_]=std::clamp(dl+(ping_pong_?wet_r:wet_l)*delay_feedback_,-8.f,8.f);
+        dr_[position_]=std::clamp(dr+(ping_pong_?wet_l:wet_r)*delay_feedback_,-8.f,8.f);
+        position_=wrap(position_+1,delay_len);
+        float mid=(wet_l+wet_r)*.5f;
+        if(ping_pong_){float side=(wet_l-wet_r)*.5f*width_;delay_l=mid+side;delay_r=mid-side;}
+        else {delay_l=mid*width_left_;delay_r=mid*width_right_;}
+        delay_l*=delay_volume_;delay_r*=delay_volume_;
+        rl+=delay_l*delay_to_reverb_/127.f;rr+=delay_r*delay_to_reverb_/127.f;
         rl=reverb_tone_.process(rl,0);rr=reverb_tone_.process(rr,1);
         pre_l_[pre_position_]=rl;pre_r_[pre_position_]=rr;
-        unsigned pre_read=(pre_position_+pre_len-predelay_)%pre_len;rl=pre_l_[pre_read];rr=pre_r_[pre_read];pre_position_=(pre_position_+1)%pre_len;
+        const unsigned pre_read=wrap(pre_position_+pre_len-predelay_,pre_len);rl=pre_l_[pre_read];rr=pre_r_[pre_read];pre_position_=wrap(pre_position_+1,pre_len);
         float a[4];for(int i=0;i<4;++i){float v=lines_[i][positions_[i]];damp_[i]+=shelf_*(v-damp_[i]);a[i]=damp_[i]+(v-damp_[i])*shelf_gain_;}
         float h[4]={(a[0]+a[1]+a[2]+a[3])*.5f,(a[0]-a[1]+a[2]-a[3])*.5f,(a[0]+a[1]-a[2]-a[3])*.5f,(a[0]-a[1]-a[2]+a[3])*.5f};
-        for(int i=0;i<4;++i){lines_[i][positions_[i]]=std::clamp((i%2?rr:rl)*.25f+h[i]*feedback_[i],-8.f,8.f);positions_[i]=(positions_[i]+1)%line_sizes[i];}
+        for(int i=0;i<4;++i){lines_[i][positions_[i]]=std::clamp((i%2?rr:rl)*.25f+h[i]*feedback_[i],-8.f,8.f);positions_[i]=wrap(positions_[i]+1,line_sizes[i]);}
         float left=(a[0]+a[2])*.7f,right=(a[1]+a[3])*.7f;mid=(left+right)*.5f;
-        float side=(left-right)*.5f*reverb_values_[6]/127.f,volume=reverb_values_[7]/100.f;
-        reverb_l=(mid+side)*volume;reverb_r=(mid-side)*volume;
+        float side=(left-right)*.5f*reverb_width_/127.f;
+        reverb_l=(mid+side)*reverb_volume_;reverb_r=(mid-side)*reverb_volume_;
     }
 };
 
@@ -191,10 +206,11 @@ private:
     unsigned phase_=0;
     std::uint64_t step_frame(std::uint64_t n)const{return std::uint64_t(std::llround(double(n)*samples_per_step));}
 public:
-    // `send_memory` must hold BenchSends::floats_needed floats and outlive this object.
-    bool init(float* send_memory) {
-        if(!send_memory)return false;
-        sends_.attach(send_memory);
+    // `delay_memory` must hold BenchSends::delay_floats floats and `reverb_memory`
+    // BenchSends::reverb_floats; both must outlive this object.
+    bool init(float* delay_memory,float* reverb_memory) {
+        if(!delay_memory||!reverb_memory)return false;
+        sends_.attach(delay_memory,reverb_memory);
         sends_.controls(md::delay_defaults,md::reverb_defaults,bpm);
         for(unsigned t=0;t<tracks;++t){
             Track& k=tracks_[t];

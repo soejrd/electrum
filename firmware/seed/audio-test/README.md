@@ -14,7 +14,8 @@ PAM8908 stays disabled.
 The default filter and resonator pages are exactly transparent (track_fx.cpp
 bypasses both at BASE=0 / WIDTH=127, verified bit-identical on desktop), so the
 fixture skips TrackFx to save CPU. Delay/reverb use the shared SendBus algorithm
-with fixed buffers in SDRAM. The engine runs at 44.1 kHz and is linearly
+with fixed buffers: the delay lines (176 KB) in SDRAM, the predelay and reverb
+lines (44 KB) in DTCM. The engine runs at 44.1 kHz and is linearly
 resampled to the standard 48 kHz Seed codec setting; this does not qualify the
 production 44.1 kHz clock, fidelity or CPU budget. The Seed runs at 480 MHz
 (`seed.Init(true)`) with a 34-frame callback: 34 outputs need ~31.2 engine

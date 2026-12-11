@@ -10,8 +10,10 @@ static daisy::CpuLoadMeter load;
 // tables, which the sixteen-track build keeps in SDRAM (started by seed.Init).
 alignas(AudioTest) static unsigned char test_storage[sizeof(AudioTest)];
 static AudioTest* test=nullptr;
-// Delay/reverb lines live in the Seed's 64 MB SDRAM; internal SRAM holds code.
-static float DSY_SDRAM_BSS send_memory[BenchSends::floats_needed];
+// The 176 KB delay lines live in the Seed's 64 MB SDRAM; the predelay and the
+// four reverb lines (44 KB, touched every sample) in DTCM.
+static float DSY_SDRAM_BSS delay_memory[BenchSends::delay_floats];
+static float DTCM_MEM_SECTION reverb_memory[BenchSends::reverb_floats];
 // 34 output frames at 48 kHz need ~31.2 engine frames, so each callback runs at
 // most one 32-frame engine/voice block. 48 needed ~44.1, so about four in ten
 // callbacks ran two blocks and the peak load was ~1.45x the average.
@@ -106,7 +108,7 @@ int main() {
     __DSB();
 #endif
     test=new(test_storage) AudioTest;
-    if(!test->init(send_memory))for(;;){seed.SetLed(true);seed.DelayMs(100);seed.SetLed(false);seed.DelayMs(100);}
+    if(!test->init(delay_memory,reverb_memory))for(;;){seed.SetLed(true);seed.DelayMs(100);seed.SetLed(false);seed.DelayMs(100);}
     load.Init(seed.AudioSampleRate(),block_size);
     // DWT cycle counter for the profile (wraps every ~8.9 s at 480 MHz; reports are
     // a few seconds apart).
