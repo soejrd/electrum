@@ -2,6 +2,7 @@
 // Control mappings adapted from MONO2K 95d5763 and Hortator 44c9ad4.
 // Float DSP adaptation with DaisySP; not a bit-identical fixed-point port.
 #include "track_fx.h"
+#include "fast_math.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -12,7 +13,7 @@ constexpr float fs=44100.f,pi=3.14159265358979323846f;
 float note_hz(float note){return 440.f*std::exp2((note-69)/12);}
 float clamp(float v,float a,float b){return std::clamp(v,a,b);}
 // Absolute logarithmic cutoff scale; endpoint bypass is handled separately.
-float filter_hz(float value){return 20.f*std::exp2(value*std::log2(14700.f/20.f)/127.f);}
+float filter_hz(float value){return 20.f*md::fast::exp2(value*(std::log2(14700.f/20.f)/127.f));}
 constexpr int chords[20][4]={{0,12,24,36},{0,7,12,19},{0,5,12,17},{0,4,7,12},{0,3,7,12},{0,2,7,12},{0,5,7,12},{0,3,6,12},{0,4,8,12},{0,4,7,9},{0,3,7,9},{0,4,7,11},{0,3,7,10},{0,4,7,10},{0,3,6,10},{0,3,6,9},{0,5,7,10},{0,4,7,14},{0,5,10,15},{0,1,2,3}};
 }
 namespace md {
@@ -21,11 +22,10 @@ void TrackFx::clear_resonator(){
     cached_model_=-1;write_=quiet_=0;peak_=0;ringing_=false;std::fill_n(lengths_,4,0);for(auto& f:modal_)f.Init();
 }
 void TrackFx::reset(){
-    hp_.Init(fs);lp_.Init(fs);hp_.SetDrive(0);lp_.SetDrive(0);
-    hp1_.Init();hp1_.SetFilterMode(daisysp::OnePole::FILTER_MODE_HIGH_PASS);lp1_.Init();lp2_.Init();
+    hp_.clear();lp_.clear();hp1_.state=lp1_.state=lp2_.state=0;
     cached_note_=-1;cached_env_=-1;model_=fade_=stage_=0;clock_=0;envelope_=key_=0;note_=60;clear_resonator();
-    envelope_delay_=0;
-    coefficients();resonator_coefficients();
+    envelope_delay_=0;res_index_=-1;hp_set_=lp_set_=-1;hp_bypass_=lp_bypass_=true;
+    coefficients();resonator_coefficients();lp_warm_=false;
 }
 void TrackFx::trigger(int note){
     note_=note;envelope_=0;stage_=1;clock_=0;
@@ -40,8 +40,9 @@ void TrackFx::coefficients(){
         else if(stage_==1){envelope_+=float(T_FATK_INC[filter_[4]])/1073741824.f;if(envelope_>=1){envelope_=1;stage_=2;}}
         else if(stage_==2)envelope_=std::max(0.f,envelope_-float(T_FDEC_DEC[filter_[5]])/1073741824.f);
     }
-    if(cached_note_==note_&&cached_filter_==filter_&&cached_env_==envelope_)return;
-    cached_note_=note_;cached_filter_=filter_;cached_env_=envelope_;
+    // The cutoffs do not depend on the trigger note.
+    if(cached_filter_==filter_&&cached_env_==envelope_)return;
+    cached_filter_=filter_;cached_env_=envelope_;
     drive_amount_=filter_[7]/127.f;
     drive_gain_=1+15*drive_amount_*drive_amount_;
     drive_makeup_=1/std::sqrt(drive_gain_);
@@ -51,17 +52,39 @@ void TrackFx::coefficients(){
     // amount. Clamp edges independently so open endpoints can sweep inward.
     float base=clamp(filter_[0]+offset,0,127);
     float top=clamp(filter_[0]+filter_[1]+offset,0,127);
+    const bool was_hp=hp_bypass_,was_lp=lp_bypass_;
     hp_bypass_=base<=0;lp_bypass_=top>=127;
     hp_hz_=hp_bypass_?0:filter_hz(base);
     lp_hz_=lp_bypass_?fs*.5f:filter_hz(top);
+    // A bypassed stage is not run. Re-engaging, the high-pass starts from rest
+    // (it passes the step) and the low-pass from the steady state of the
+    // current input (set in process_filter), so the edge does not click.
+    if(was_hp&&!hp_bypass_){hp_.clear();hp1_.state=0;}
+    if(was_lp&&!lp_bypass_)lp_warm_=true;
     // The MONO2K resonance tables specify reciprocal Q. DaisySP Svf's knob uses
     // a different damping law: invert it rather than map 0..127 linearly.
-    float hk=float(T_HPK[filter_[2]])/16777216.f,lk=float(T_LPK[filter_[2]])/16777216.f;
-    hp_.SetRes(std::pow(clamp(1-hk*.5f,0,0.9999f),4));lp_.SetRes(std::pow(clamp(1-lk*.5f,0,0.9999f),4));
-    hp_.SetFreq(clamp(hp_hz_*std::exp2(float(T_HPC[filter_[2]])/(96*256)),1,fs/3));
-    lp_.SetFreq(clamp(lp_hz_*std::exp2(float(T_LPC[filter_[2]])/(96*256)),1,fs/3));
-    hp1_.SetFrequency(clamp(hp_hz_*std::exp2(78.f/96)/fs,1/fs,.49f));
-    lp1_.SetFrequency(clamp(lp_hz_*std::exp2(61.f/96)/fs,1/fs,.49f));lp2_.SetFrequency(clamp(lp_hz_*std::exp2(61.f/96)/fs,1/fs,.49f));
+    // Resonance-only terms are computed once per RES value.
+    if(res_index_!=filter_[2]){
+        res_index_=filter_[2];
+        float hk=float(T_HPK[filter_[2]])/16777216.f,lk=float(T_LPK[filter_[2]])/16777216.f;
+        hp_root_=std::pow(float(std::pow(clamp(1-hk*.5f,0,0.9999f),4)),.25f);
+        lp_root_=std::pow(float(std::pow(clamp(1-lk*.5f,0,0.9999f),4)),.25f);
+        hp_scale_=std::exp2(float(T_HPC[filter_[2]])/(96*256));lp_scale_=std::exp2(float(T_LPC[filter_[2]])/(96*256));
+        hp_set_=lp_set_=-1;
+    }
+    // DaisySP Svf::SetFreq and OnePole::SetFrequency, with fast sin/tan.
+    auto svf=[](ChamberlinSvf& f,float hz,float root){
+        const float fc=clamp(hz,1,fs/3);
+        f.freq=2*fast::sin_turns(.5f*std::min(.25f,fc/(fs*2)));
+        f.damp=std::min(2*(1-root),std::min(2.f,2/f.freq-f.freq*.5f));
+    };
+    auto pole=[](OnePoleLp& p,float normalized){p.set(fast::tan_pi(std::min(clamp(normalized,1/fs,.49f),.497f)));};
+    if(!hp_bypass_&&hp_set_!=hp_hz_){
+        hp_set_=hp_hz_;svf(hp_,hp_hz_*hp_scale_,hp_root_);pole(hp1_,hp_hz_*std::exp2(78.f/96)/fs);
+    }
+    if(!lp_bypass_&&lp_set_!=lp_hz_){
+        lp_set_=lp_hz_;svf(lp_,lp_hz_*lp_scale_,lp_root_);pole(lp1_,lp_hz_*std::exp2(61.f/96)/fs);lp2_.g=lp1_.g;lp2_.gi=lp1_.gi;
+    }
 }
 void TrackFx::resonator_coefficients(){
     // Full trigger-key tracking, with TUNE transposing relative to MIDI 60.
@@ -107,22 +130,31 @@ float TrackFx::resonator(float input){
     float wet=0;
     if(model_==4){for(int b=0;b<3;++b)wet+=modal_[b].ProcessCached(excitation);}
     else {
-        int count=model_==3?4:1,segment=model_==3?338:1352;
+        // Same arithmetic as the plain form: ring indices wrap with one compare
+        // (every offset is below one segment) and the 32-sample control ramp
+        // position k/32 is a power-of-two multiply.
+        const int count=model_==3?4:1,segment=model_==3?338:1352;
+        const float ramp=float((clock_&31u)+1)*(1.f/32);
+        const int write=int(write_);
         for(int s=0;s<count;++s){
             auto* line=line_.data()+s*segment;
-            float length=from_lengths_[s]+(lengths_[s]-from_lengths_[s])*((clock_%32)+1)/32.f;
-            int li=int(length),rp=(int(write_)+segment-li)%segment;float fraction=length-li;
-            float delayed=line[rp]+(line[(rp+segment-1)%segment]-line[rp])*fraction;
+            float length=from_lengths_[s]+(lengths_[s]-from_lengths_[s])*ramp;
+            int li=int(length),rp=write-li;if(rp<0)rp+=segment;float fraction=length-li;
+            const int before=rp==0?segment-1:rp-1;
+            float delayed=line[rp]+(line[before]-line[rp])*fraction;
             damp_[s]+=(delayed-damp_[s])*damping_;
             float y=allpass_*(damp_[s]-apy_[s])+apx_[s];apy_[s]=y;apx_[s]=damp_[s];
             float value=clamp(excitation+y*gains_[s],-1,1);
-            int tap=int(from_taps_[s]+(taps_[s]-from_taps_[s])*((clock_%32)+1)/32.f);wet+=tap?value-line[(int(write_)+segment-tap)%segment]:value;line[write_]=value;
+            int tap=int(from_taps_[s]+(taps_[s]-from_taps_[s])*ramp);
+            if(tap){int tp=write-tap;if(tp<0)tp+=segment;wet+=value-line[tp];}else wet+=value;
+            line[write]=value;
         }
-        write_=(write_+1)%segment;wet/=count;
+        write_=write+1==segment?0u:unsigned(write+1);
+        if(count==4)wet*=.25f;
     }
     peak_=std::max(peak_,std::abs(wet));
     if(std::abs(wet)>=.001f)ringing_=true;
-    if(fade_)wet*=fade_/32.f;
+    if(fade_)wet*=float(fade_)*(1.f/32);
     float mix=reson_[3]/127.f;
     return input+(wet-input)*mix;
 }
@@ -147,12 +179,13 @@ float TrackFx::process_filter(float value){
         float saturated=boosted/(1+std::abs(boosted))*drive_makeup_;
         value+=drive_amount_*(saturated-value);
     }
-    // Keep each stage's state current even while bypassed. Neutral endpoints
-    // omit the entire HP/LP group, so BASE=0 / WIDTH=127 is exactly transparent.
-    lp_.Process(value);float low=lp2_.Process(lp1_.Process(lp_.Low()));
-    if(!lp_bypass_)value=low;
-    hp_.Process(value);float high=hp1_.Process(hp_.High());
-    if(!hp_bypass_)value=high;
+    // Neutral endpoints skip the whole HP/LP group, so BASE=0 / WIDTH=127 is
+    // exactly transparent and costs nothing.
+    if(!lp_bypass_){
+        if(lp_warm_){lp_.low=value;lp_.band=0;lp1_.state=lp2_.state=value;lp_warm_=false;}
+        lp_.process(value);value=lp2_.process(lp1_.process(lp_.out_low));
+    }
+    if(!hp_bypass_){hp_.process(value);const float high=hp_.out_high;value=high-hp1_.process(high);}
     ++clock_;
     if(!std::isfinite(value)){reset();return 0;}
     return clamp(value,-8,8);

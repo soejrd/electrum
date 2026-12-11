@@ -40,13 +40,15 @@ private:
     std::array<TrackInsert,track_count> inserts_;
     std::array<std::array<Lfo,2>,track_count> lfos_;
     std::array<std::array<FxValues,track_page_count>,track_count> modulated_{};
+    // Per-track mix factors from modulated_, refreshed by update_track.
+    std::array<float,track_count> mix_level_{},mix_delay_{},mix_reverb_{};
     std::array<FxValues,global_page_count> master_base_=master_page_defaults,master_effective_=master_page_defaults;
     std::array<std::array<FxValues,global_page_count>,step_count> master_locks_{};
     SendBus sends_;
     MasterProcessor master_;
     void update_track(int t){
         auto values=fx_effective_[t];std::array<int,8> source{};
-        for(int l=0;l<2;++l){const auto& controls=values[4+l];int dest=controls[3];int offset=int(std::lround(lfo_outputs_[t][l]));
+        for(int l=0;l<2;++l){const auto& controls=values[4+l];int dest=controls[3];int offset=int(std::lround(lfos_[t][l].last()));
             if(dest>=1&&dest<=8)source[dest-1]+=offset;
             else if(dest>=9&&dest<=32){int p=(dest-9)/8,c=(dest-9)%8;values[p][c]+=offset;}
             else if(dest>=33&&dest<=37)values[3][dest-33]+=offset;
@@ -58,15 +60,23 @@ private:
         for(int p=0;p<track_page_count;++p)for(int c=0;c<8;++c)values[p][c]=std::clamp(values[p][c],fx_min(p,c),fx_max(p,c));
         for(int c=0;c<8;++c)if(glide_[t][c].active){const auto& g=glide_[t][c];double u=std::clamp((double(frame)-g.start)/(g.end-g.start),0.0,1.0);source[c]+=int(std::lround(g.delta*u));}
         engines[t]->modulation(source);
-        if(values!=modulated_[t]){effects_[t].controls(values[0],values[1]);amps_[t].controls(values[2],tempo);inserts_[t].controls(values[3]);modulated_[t]=values;}
+        // Only pages that changed are re-derived (Amp and insert controls cost
+        // several pow/exp calls each).
+        if(values!=modulated_[t]){
+            const auto& old=modulated_[t];
+            if(values[0]!=old[0]||values[1]!=old[1])effects_[t].controls(values[0],values[1]);
+            if(values[2]!=old[2])amps_[t].controls(values[2],tempo);
+            if(values[3]!=old[3])inserts_[t].controls(values[3]);
+            modulated_[t]=values;
+        }
+        mix_level_[t]=modulated_[t][6][0]/100.f;mix_delay_[t]=modulated_[t][3][3]*(1/127.f);mix_reverb_[t]=modulated_[t][3][4]*(1/127.f);
     }
-    std::array<std::array<float,2>,track_count> lfo_outputs_{};
     void sync_track(int t){
         effects_[t].controls(fx_effective_[t][0],fx_effective_[t][1]);amps_[t].controls(fx_effective_[t][2],tempo);inserts_[t].controls(fx_effective_[t][3]);
         for(int l=0;l<2;++l)lfos_[t][l].controls(fx_effective_[t][4+l],tempo);
         modulated_[t]=fx_effective_[t];update_track(t);
     }
-    void reset_track(int t){glide_[t]={};glide_fx_[t]={};pending_head_[t]=pending_count_[t]=0;held_count_[t]=0;last_hit_step_[t]=-1;effects_[t].reset();amps_[t].reset();inserts_[t].reset();lfo_outputs_[t]={};for(int l=0;l<2;++l)lfos_[t][l].reset(unsigned(t*2+l+1));engines[t]->modulation({});}
+    void reset_track(int t){glide_[t]={};glide_fx_[t]={};pending_head_[t]=pending_count_[t]=0;held_count_[t]=0;last_hit_step_[t]=-1;effects_[t].reset();amps_[t].reset();inserts_[t].reset();for(int l=0;l<2;++l)lfos_[t][l].reset(unsigned(t*2+l+1));engines[t]->modulation({});}
     int trigger_base[track_count][trigger_count];
     int trigger_locks[track_count][16][trigger_count];
     int trig[track_count][16]{}, locks[track_count][16][8], mute[track_count]{};
@@ -356,7 +366,7 @@ public:
             }
             float sum=0,sum_right=0,dl=0,dr=0,rl=0,rr=0,sidechain=0;
             for(int t=0;t<track_count;++t){
-                for(int l=0;l<2;++l)lfo_outputs_[t][l]=lfos_[t][l].process();
+                for(int l=0;l<2;++l)lfos_[t][l].tick();
                 if(frame%16==0)update_track(t);
                 float v=0;voices[t]->external_note(engines[(t+track_count-1)%track_count]->last_note());unsigned hits=engines[t]->hits();engines[t]->render(&v,1);
                 if(engines[t]->hits()!=hits){
@@ -375,9 +385,9 @@ public:
                 v=effects_[t].process_resonator(v);
                 v=effects_[t].process_filter(v);
                 v=amps_[t].process(inserts_[t].distort(inserts_[t].reduce(v)));
-                if(!mute[t]){const auto& values=modulated_[t];float level=values[6][0]/100.f;
+                if(!mute[t]){const float level=mix_level_[t];
                     float left=v*amps_[t].left*level,right=v*amps_[t].right*level;sum+=left;sum_right+=right;
-                    dl+=left*values[3][3]/127.f;dr+=right*values[3][3]/127.f;rl+=left*values[3][4]/127.f;rr+=right*values[3][4]/127.f;
+                    dl+=left*mix_delay_[t];dr+=right*mix_delay_[t];rl+=left*mix_reverb_[t];rr+=right*mix_reverb_[t];
                     if(master_effective_[1][5]==t+1)sidechain=(left+right)*.5f*.2f;
                 }
             }

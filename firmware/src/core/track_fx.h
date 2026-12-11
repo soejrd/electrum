@@ -3,13 +3,36 @@
 #include <array>
 #include <algorithm>
 #include "fx_parameters.h"
-#include "Filters/svf.h"
-#include "Filters/onepole.h"
 #include "PhysicalModeling/resonator.h"
 namespace md {
+// DaisySP Svf::Process (2x oversampled Chamberlin SVF, MIT, see
+// vendor-src/daisysp) reduced to what TrackFx uses: drive 0, low and high
+// outputs only, and state that can be set when a bypassed stage re-engages.
+struct ChamberlinSvf {
+    float freq=.25f,damp=0,low=0,band=0,out_low=0,out_high=0;
+    void clear(){low=band=out_low=out_high=0;}
+    void process(float in){
+        float notch=in-damp*band;
+        low=low+freq*band;
+        float high=notch-low;
+        band=freq*high+band;
+        out_low=.5f*low;out_high=.5f*high;
+        notch=in-damp*band;
+        low=low+freq*band;
+        high=notch-low;
+        band=freq*high+band;
+        out_low+=.5f*low;out_high+=.5f*high;
+    }
+};
+// DaisySP OnePole::Process with the mode fixed at compile time.
+struct OnePoleLp {
+    float g=0,gi=1,state=0;
+    void set(float tan_g){g=tan_g;gi=1.f/(1.f+g);}
+    float process(float in){float lp=(g*in+state)*gi;state=g*(in-lp)+lp;return lp;}
+};
 class TrackFx {
-    daisysp::Svf hp_,lp_;
-    daisysp::OnePole hp1_,lp1_,lp2_;
+    ChamberlinSvf hp_,lp_;
+    OnePoleLp hp1_,lp1_,lp2_;
     daisysp::ResonatorSvf<4> modal_[3];
     std::array<float,1352> line_{};
     float damp_[4]{},apx_[4]{},apy_[4]{};
@@ -24,7 +47,9 @@ class TrackFx {
     int cached_note_=-1,cached_model_=-1;
     float cached_env_=-1,cached_key_=-999;
     float hp_hz_=1,lp_hz_=20000;
-    bool hp_bypass_=true,lp_bypass_=true;
+    bool hp_bypass_=true,lp_bypass_=true,lp_warm_=false;
+    // Coefficient caches: resonance index, and the cutoffs the stages were set for.
+    int res_index_=-1;float hp_root_=0,lp_root_=0,hp_scale_=1,lp_scale_=1,hp_set_=-1,lp_set_=-1;
     unsigned envelope_delay_=0;
     float drive_amount_=0,drive_gain_=1,drive_makeup_=1;
     void coefficients();

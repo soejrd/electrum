@@ -1,26 +1,28 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 #include "fx_parameters.h"
+#include "fast_math.h"
 #include <algorithm>
 #include <cmath>
 namespace md {
 // Audio-owner only. Envelope stages are explicitly gate aware; no allocation.
 class Amp {
     FxValues values_=amp_defaults;
-    float level_=0,start_=0,phase_=0,progress_=0,attack_=1,decay_=1,curve_=1,freq_=2,depth_=0,volume_=1;
+    float level_=0,start_=0,phase_=0,progress_=0,attack_=1,decay_=1,curve_=1,freq_=2,increment_=2/44100.f,depth_=0,volume_=1;
     unsigned remaining_=0;
     int stage_=0;
     bool gated_=false;
     void enter(int stage){stage_=stage;progress_=0;start_=level_;}
-    // Envelope curve; the default CURV (64) gives exponent 1, a straight line without powf.
-    float shape(float x)const{return curve_==1?x:std::pow(x,curve_);}
+    // Envelope curve; the default CURV (64) gives exponent 1, a straight line.
+    // Other curves use fast::pow (x in [0,1], relative error ~1e-6).
+    float shape(float x)const{return curve_==1?x:x<=0?0.f:fast::pow(x,curve_);}
 public:
     float left=1,right=1;
     void reset(){level_=phase_=progress_=0;stage_=0;remaining_=0;gated_=false;}
     void controls(const FxValues& v,int bpm){
         values_=v;attack_=v[0]==0?1:1.f/(44.1f*std::pow(10000.f,v[0]/127.f));
         decay_=1.f/(220.5f*std::pow(4000.f,v[1]/127.f));
-        curve_=std::pow(4.f,(v[3]-64)/64.f);freq_=amp_frequency(v[4],bpm);depth_=v[5]/127.f;volume_=v[7]/127.f;
+        curve_=std::pow(4.f,(v[3]-64)/64.f);freq_=amp_frequency(v[4],bpm);increment_=freq_/44100.f;depth_=v[5]/127.f;volume_=v[7]/127.f;
         float pan=std::clamp((v[6]-64)/63.f,-1.f,1.f);
         // Equal-power pan, unity per channel at centre (preserves old mix gain).
         left=std::sqrt(2.f)*std::cos((pan+1)*.7853981634f);right=std::sqrt(2.f)*std::sin((pan+1)*.7853981634f);
@@ -33,10 +35,11 @@ public:
         else if(stage_==3){progress_=std::min(1.f,progress_+decay_);level_=start_*shape(1-progress_);if(progress_>=1){if(values_[2]==2&&gated_)enter(1);else stage_=0;}}
         // The tremolo phase always advances so a later depth change stays in phase,
         // but the sine is only evaluated when it is heard (default depth 0 gives
-        // exactly 1 either way).
+        // exactly 1 either way). The increment is below one turn, so one
+        // subtraction wraps it.
         float gain=1;
-        if(depth_!=0)gain=1-depth_+depth_*std::sin(phase_*6.283185307f);
-        phase_+=freq_/44100.f;phase_-=std::floor(phase_);
+        if(depth_!=0)gain=1-depth_+depth_*fast::sin_turns(phase_);
+        phase_+=increment_;if(phase_>=1)phase_-=1;
         return in*level_*volume_*gain;
     }
 };
