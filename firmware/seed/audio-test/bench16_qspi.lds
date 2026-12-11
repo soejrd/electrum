@@ -155,6 +155,15 @@ SECTIONS
 	} > RAM_D2 AT > QSPIFLASH
 	_sid2_tables = LOADADDR(.d2_tables);
 
+	/* Shared EFM sine quarter wave (md_efm_sine.h, 32 KB, filled at voice
+	 * init): DTCM, ahead of .bss so its input section is not taken there. */
+	.dtcm_tables (NOLOAD) :
+	{
+		. = ALIGN(4);
+		*(.bss.md_efm_sine_quarter)
+		. = ALIGN(4);
+	} > DTCMRAM
+
 	.bss (NOLOAD) :
 	{
 		. = ALIGN(4);

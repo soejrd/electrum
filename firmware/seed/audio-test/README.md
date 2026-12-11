@@ -79,11 +79,15 @@ downbeat and each track again once per beat, one sixteenth apart, so every
 voice is always sounding. Same Amp, sends, 480 MHz and 34-frame callback as
 the beat; no filter/drive/TrackFx yet. Memory: TRX/EFM code in ITCM, PI code
 in AXI SRAM, CP/CH tables in D2 and all other voice tables (~2.5 MB) in
-SDRAM, copied from QSPI after `seed.Init()`. The serial profile prints one
+SDRAM, copied from QSPI after `seed.Init()`; the shared EFM sine quarter
+wave (32 KB, filled at voice init) in DTCM. The serial profile prints one
 line per track. The pattern is a load test, not music. It starts with one
 track and adds the next after each report while the peak callback load stays
 under 80% (`BENCH_RAMP`), because at 100% the audio interrupt starves the
 main loop and nothing is printed; the report header shows `N/16 tracks`.
+First board run (owner, before the EFM sine table): 13/16 tracks reached,
+callback average 88.5% and peak 110.5% at 13 tracks; EFM_HH alone 14.8%,
+sends 9.2%, TRX voices 1.7–6.2% each.
 
 Host regression (desktop, MDKIT tables present), from the repository root:
 
