@@ -97,18 +97,19 @@ void TrackFx::resonator_coefficients(){
     float note=clamp(reson_[1]+key_,0,127),tone=reson_[4]/127.f,structure=reson_[5]/127.f;
     float t60=RS_T60_MS10[reson_[2]]*.0001f;
     if(model_==4){
-        // Hortator's twelve modes and 10 ms..10 s T60, using DaisySP's modal SVF.
+        // Hortator's mode series cut to its eight lowest modes (the top four are quiet
+        // high partials; cut for Seed CPU), 10 ms..10 s T60, DaisySP's modal SVF.
         float stiff=structure<.25f?-(.25f-structure)*.25f:structure<.3f?0:structure<.9f?(structure-.3f)/.6f:1.5f-.5f*std::cos(pi*std::pow((structure-.9f)*10,2));
         float st=stiff,stretch=1,f0=note_hz(note)/fs/(1+stiff+stiff*(stiff<0?.93f:.98f));
         float bb=tone*(1-structure*.3f)*(1-reson_[2]/127.f*.3f),ql=bb*(2-bb)*.85f+.15f;
         float qcycle=pi*t60*fs/std::log(1000.f);
-        for(int i=0;i<12;++i){float f=f0*(i+1)*stretch;
+        for(int i=0;i<8;++i){float f=f0*(i+1)*stretch;
             freq_[i]=clamp(f,1e-6f,.499f);q_[i]=1+f*qcycle;
             // Hortator POS covers a quarter turn; high modes roll off at Nyquist.
             gain_[i]=f>=.499f?0:std::cos(2*pi*(reson_[6]/127.f*.25f)*i)*.25f*(1-2*f);
             stretch+=st;st*=st<0?.93f:.98f;qcycle*=ql;
         }
-        for(int b=0;b<3;++b)modal_[b].Configure(freq_+b*4,q_+b*4,gain_+b*4);
+        for(int b=0;b<2;++b)modal_[b].Configure(freq_+b*4,q_+b*4,gain_+b*4);
         return;
     }
     if(model_==3)note=std::max(note,48.f);
@@ -130,7 +131,7 @@ float TrackFx::resonator(float input){
     const float amount=reson_[7]/64.f;
     const float excitation=fade_?0:input*amount*amount;
     float wet=0;
-    if(model_==4){for(int b=0;b<3;++b)wet+=modal_[b].ProcessCached(excitation);}
+    if(model_==4){wet=modal_[0].ProcessCached(excitation)+modal_[1].ProcessCached(excitation);}
     else {
         // Same arithmetic as the plain form: ring indices wrap with one compare
         // (every offset is below one segment) and the 32-sample control ramp

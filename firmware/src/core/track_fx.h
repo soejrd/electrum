@@ -34,11 +34,11 @@ struct OnePoleLp {
 class TrackFx {
     ChamberlinSvf hp_,lp_;
     OnePoleLp hp1_,lp1_,lp2_;
-    daisysp::ResonatorSvf<4> modal_[3];
+    daisysp::ResonatorSvf<4> modal_[2];
     std::array<float,1352> line_{};
     float damp_[4]{},apx_[4]{},apy_[4]{};
     float lengths_[4]{},from_lengths_[4]{},taps_[4]{},from_taps_[4]{},gains_[4]{};
-    float freq_[12]{},q_[12]{},gain_[12]{};
+    float freq_[8]{},q_[8]{},gain_[8]{};
     FxValues filter_=filter_defaults,reson_=resonator_defaults;
     unsigned clock_=0,write_=0,quiet_=0;
     int model_=0,fade_=0,note_=60,stage_=0;
