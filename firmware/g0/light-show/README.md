@@ -24,11 +24,13 @@ and catch the light (press the step under the moving dot; it speeds up).
 
 - **Brightness:** starts at 12 of 255, hard limit 40. Colours use a constant-current
   wheel. LEDs blank after two failed power checks (same limits as the LED test).
-- **Matrix wiring:** the repository has an original and an optimised assignment and does
-  not say which was fabricated. The program assumes the optimised one and switches when
-  a press arrives at a position only the other one uses. Record the result here.
+- **Matrix wiring:** the fabricated board uses the optimised assignment in
+  [routing optimization](../../../docs/hardware/routing-optimization.md#assignment-to-implement),
+  not `docs/hardware/matrix-map.csv`. Presses in physical order on 12 December 2026 matched
+  it for all 36 buttons. The program can still switch to the original assignment.
 - `../common/panel.h` holds the shared hardware code. The LED test was moved onto it
   after its board run; that rebuilt version compiles but has not been rerun.
 
-**Status, 12 December 2026:** running on the owner's board; USB input 5.23 V, power
-check good. Buttons and appearance await the owner.
+**Status, 12 December 2026:** running on the owner's board. All 36 buttons register, each
+at its expected position. Power check stayed good with brightness at the limit of 40
+(USB input 5.23 V). Simultaneous presses and encoder pushes are not tested.
