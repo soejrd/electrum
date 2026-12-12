@@ -138,7 +138,7 @@ before building with different options, or the old defines are silently kept.
 | Build (master) | Tracks reached | Avg / peak |
 | --- | --- | --- |
 | Full chain, block 32 (3225431) | 8/16 | 73.2% / 85–87% |
-| Voices only, block 32 (3225431) | 15/16 | 73.5% / 87% |
+| Voices only, block 32 (3225431) | 15/16 | 73.5% / 87–92% |
 | Voices only, block 64 (47185ea) | 16/16 | 74.8% / 86–90% |
 | Full chain, block 64 (47185ea) | 9/16 | 77.7% / 88–93% |
 | Full chain, block 64, split profile (ad5256b) | 9/16 | 75.9% / 86–91% |
@@ -150,12 +150,18 @@ resonator 3.9%); `ins` 0.6–2.2% by drive type (HARD/FOLD cheapest, SCRM
 dearest); `amp` 0.7–0.8%; sends 5.5% shared. A track that uses no resonator
 skips it; a bypassed filter (BASE 0, WIDTH 127) or insert costs almost nothing.
 
-Twelve tracks with every stage on every track would average about 94–98%;
+Twelve tracks with every stage on every track would average about 94–98%
+(estimate from the per-stage costs, not measured);
 the ramp needs the peak under ~80–90%, so roughly 70–75% average. Not reached.
 The owner's decision (12 December 2026): stop optimizing here for now; keep
 the current filter exactly as it is (A/B by ear later, once the display runs).
 Open choice for later: limit how many tracks run the heavy stages at once,
-deeper filter work (several tracks computed together), or fewer tracks.
+deeper filter work (several tracks computed together), or fewer tracks. The
+resonator stays an option used on few tracks; the FX-page drive must stay
+economical.
+
+Not measured yet: MONO2K machines, dense parameter locks, RAM/stack headroom.
+Not checked by ear: the sound of these bench builds and the headphone jack.
 
 What has been tried, so it is not repeated:
 - Done and kept (bit-exact or within the tests' float tolerance): voice
@@ -164,12 +170,13 @@ What has been tried, so it is not repeated:
   choice), incremental `Amp::controls` (PR 30), insert idle SRR/BITS skip and
   `-fno-math-errno` (PR 33), 64-frame block (PR 31, gains one track; 1.4 ms
   instead of 0.7 ms callback).
-- Measured to give almost nothing: PRs 26, 27 and 30 together moved the full
-  chain from 73.6% to 73.2% at 8 tracks. LFOs are only 0.5% per track, so
+- Measured to give little: PR 26 moved the full chain from 74.7% to 73.6% at
+  8 tracks, PRs 27 and 30 together only to 73.2%. LFOs are only 0.5% per track, so
   slowing them saves little.
-- Rejected: a cheaper/different filter design (changes the sound; owner keeps
-  the current one), very high filter resonance and the filter drive (owner
-  does not need them), doubling inside `md_mpy` (slower).
+- Postponed: a cheaper/different filter design (changes the sound; the owner
+  keeps the current one and will A/B filters by ear later).
+- Not needed (owner): very high filter resonance and the filter drive.
+- Rejected: doubling inside `md_mpy` (slower).
 
 Flashing without buttons: start `dfu-util -w -a 0 -s 0x90040000:leave -D
 build16/md_seed_bench16.bin -d ,0483:df11`, then `printf md-dfu >
@@ -177,6 +184,8 @@ build16/md_seed_bench16.bin -d ,0483:df11`, then `printf md-dfu >
 successfully" is normal. Read the profile at 115200 for about 100 s (the ramp
 adds one track per report). Every bench build must keep `md-dfu` and the ramp
 limit: an overloaded Seed cannot hear `md-dfu`, and then only a replug helps.
+Never press RESET (or BOOT+RESET) while `dfu-util -w` is waiting or writing:
+it aborts the flash; a plain USB replug recovers.
 
 ## Status — 10 December 2026
 
