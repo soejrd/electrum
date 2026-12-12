@@ -22,7 +22,7 @@ static void volts_text(char* s,unsigned mv){
 }
 static void title(uint8_t* fb,const struct diag* d,const char* name,const char* right){
     char s[8]; rect(fb,0,0,128,7,1); text(fb,2,1,name,0,5);
-    join(s,"",d->screen+1,"/7"); text(fb,126-textp_width(s),1,s,0,5);
+    join(s,"",d->screen+1,"/8"); text(fb,126-textp_width(s),1,s,0,5);
     text(fb,108-textp_width(right),1,right,0,5);
 }
 static int map_x(float mm){ return (int)((mm+105)*.625f+.5f)+1; }
@@ -61,9 +61,45 @@ static void power(uint8_t* fb,const struct diag* d){
     const unsigned t=d->time/1000; text(fb,70,54,"ON FOR",1,5);
     join(s,"",(int)(t/60),":"); if(t%60<10)scat(s,"0"); istr(s+textlen_(s),(int)(t%60)); text(fb,106,54,s,1,5);
 }
+const char* const sequence_name[SEQUENCES]={"CHASE","CROSS","MARCH","STACK","SPARKLE","BREATHE","BURST","ORBIT",
+    "FOUR FLOOR","ELECTRO","BREAKBEAT","HOUSE","TECHNO","TRAP","DEMBOW","BOSSA"};
+const char* const beat[SEQUENCES-FIRST_BEAT+1][4]={
+    {"x...x...x...x...","....x.......x...","x.x.x.x.x.x.x.x.","................"},
+    {"x.....x...x.....","....x.......x...","x.x.x.x.x.x.x.x.","...x..x.....x..x"},
+    {"x.x.......xx....","....x..x.x..x..x","x.x.x.x.x.x.x.x.","..............x."},
+    {"x...x...x...x...","....x.......x...","..x...x...x...x.",".x.x..x..x.x..x."},
+    {"x...x...x...x...","............x...","..x...x...x...x.","x..x..x..x..x.x."},
+    {"x......x..x.....","........x.......","x.x.x.xxx.x.xxxx","..............x."},
+    {"x...x...x...x...","...x..x....x..x.","x.x.x.x.x.x.x.x.","x......x........"},
+    {"x..xx..xx..xx..x","x..x..x...x..x..","xxxxxxxxxxxxxxxx","................"}};
+static const char* light_name(const struct diag* d){ return d->sequence?sequence_name[d->sequence-1]:effect_name[d->set[SET_EFFECT]]; }
+static void sequences(uint8_t* fb,const struct diag* d){
+    char s[8]; const int n=d->sequence; title(fb,d,"SEQUENCES",n?"ON":"OFF");
+    if(!n){ ctext(fb,64,16,"PRESS A STEP BUTTON",1); text(fb,14,28,"1 - 8",1,5); text(fb,46,28,"LIGHT PATTERNS",1,5); text(fb,14,37,"9 - 16",1,5); text(fb,46,37,"DRUM BEATS",1,5); }
+    else{
+        join(s,"",n,""); text(fb,2,10,s,1,5); text(fb,16,10,sequence_name[n-1],1,5);
+        if(n>=FIRST_BEAT){
+            static const char* const drum[4]={"BD","SD","HH","PC"};
+            text(fb,92,10,"STEP",1,5); join(s,"",d->step+1,""); text(fb,118,10,s,1,5);
+            for(int r=0;r<4;r++){
+                const int y=19+r*8; text(fb,2,y,drum[r],1,5);
+                for(int i=0;i<16;i++){
+                    const int x=16+i*7; 
+                    if(beat[n-FIRST_BEAT][r][i]=='x')rect(fb,x,y,5,5,1); else pixel(fb,x+2,y+2,1);
+                    if(i==d->step)invert(fb,x-1,y-1,7,8);
+                }
+            }
+        }else for(int i=0;i<26;i++){ const int h=d->led[i]*28/255; rect(fb,2+i*5-(i>15?1:2),48-h,3,h?h:1,1); }
+    }
+    for(int i=0;i<16;i++){
+        const int x=1+i*8; /* one box per step button, the first of each four marked */
+        if(i+1==n)rect(fb,x-1,55,8,8,1); else frame_(fb,x,56,6,6);
+        if(i%4==0)rect(fb,x+1,53,4,1,1);
+    }
+}
 static void lights(uint8_t* fb,const struct diag* d){
     char s[16]; title(fb,d,"LIGHTS",d->dark?"OFF":"ON");
-    text(fb,2,11,effect_name[d->set[SET_EFFECT]],1,5); join(s,"LEVEL ",d->level,""); text(fb,126-textp_width(s),11,s,1,5);
+    text(fb,2,11,light_name(d),1,5); join(s,"LEVEL ",d->level,""); text(fb,126-textp_width(s),11,s,1,5);
     for(int i=0;i<26;i++){
         const int h=d->led[i]*36/255,x=2+i*5-(i>15?0:2)+(i>15?-1:0);
         rect(fb,x,55-h,3,h?h:1,1);
@@ -94,7 +130,7 @@ static void settings(uint8_t* fb,const struct diag* d){
             case SET_INVERT: s=invert_name[v]; break;
             case SET_SLEEP: s=sleep_name[v]; break;
             case SET_COLOURS: s=scheme_name[v]; break;
-            case SET_EFFECT: s=effect_name[v]; break;
+            case SET_EFFECT: s=light_name(d); break;
             case SET_SPEED: s=speed_name[v]; break;
             default: if(i==SET_LIGHT&&d->dark)s="OFF"; break;
         }
@@ -113,7 +149,7 @@ static void pixels_test(uint8_t* fb,const struct diag* d){
     else{
         frame_(fb,0,0,128,64); frame_(fb,2,2,124,60);
         text(fb,6,6,"TOP LEFT",1,5); text(fb,122-textp_width("TOP RIGHT"),6,"TOP RIGHT",1,5);
-        ctext(fb,64,25,"DISPLAY TEST 5/7",1); ctext(fb,64,35,"OUTER LINE MUST BE WHOLE",1);
+        ctext(fb,64,25,"DISPLAY TEST 5/8",1); ctext(fb,64,35,"OUTER LINE MUST BE WHOLE",1);
         text(fb,6,53,"BOTTOM LEFT",1,5);
     }
 }
@@ -141,6 +177,7 @@ void diag_render(const struct diag* d,uint8_t fb[1024]){
         case SCREEN_LIGHTS: lights(fb,d); break;
         case SCREEN_KNOBS: knobs(fb,d); break;
         case SCREEN_PIXELS: pixels_test(fb,d); break;
+        case SCREEN_SEQUENCES: sequences(fb,d); break;
         case SCREEN_SETTINGS: settings(fb,d); break;
         default: emulator(fb,d); break;
     }
