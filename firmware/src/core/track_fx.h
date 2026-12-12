@@ -50,7 +50,7 @@ class TrackFx {
     float hp_hz_=1,lp_hz_=20000;
     bool hp_bypass_=true,lp_bypass_=true,lp_warm_=false;
     // Coefficient caches: resonance index, and the cutoffs the stages were set for.
-    int res_index_=-1;float hp_root_=0,lp_root_=0,hp_scale_=1,lp_scale_=1,hp_set_=-1,lp_set_=-1;
+    int res_index_=-1,drive_index_=-1;float hp_root_=0,lp_root_=0,hp_scale_=1,lp_scale_=1,hp_set_=-1,lp_set_=-1;
     unsigned envelope_delay_=0;
     float drive_amount_=0,drive_gain_=1,drive_makeup_=1;
     void coefficients();

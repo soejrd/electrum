@@ -86,5 +86,14 @@ int main(){
             if(rn()%900==0){p.trigger();q.trigger();}
             if(rn()%1500==0){FxValues w=v;w[0]=int(rn()%128);w[6]=int(rn()%5);p.controls(w,133);q.controls(w,133);}
         }}}
+    // Block TrackInsert::process equals per-sample process for every type and tone.
+    {unsigned rs=11;auto rn=[&]{rs^=rs<<13;rs^=rs>>17;rs^=rs<<5;return rs;};
+    for(int type=0;type<6;++type)for(int tone:{0,30,64,100})for(int bits:{0,60})for(int srr:{0,20}){
+        FxValues v{{srr,40,50,0,0,tone,type,bits}};TrackInsert p,q;p.controls(v);q.controls(v);
+        for(int k=0;k<40;++k){float x[37],y[37];unsigned n=1+rn()%37;
+            for(unsigned i=0;i<n;++i)x[i]=y[i]=float(rn()%2001)/1000.f-1;
+            for(unsigned i=0;i<n;++i)x[i]=p.process(x[i]);q.process(y,n);
+            for(unsigned i=0;i<n;++i)assert(std::abs(x[i]-y[i])<1e-5f);}
+    }}
     std::cout<<"PASS inserts, LFO timing/direction/waves/modes, send tails and compressor\n";
 }

@@ -319,7 +319,7 @@ public:
                     i=end;
                 }
                 lap(stage+stage_fx,last);
-                for(unsigned i=0;i<frames;++i)voice[i]=k.insert.distort(k.insert.reduce(voice[i]));
+                k.insert.process(voice,frames);
                 lap(stage+stage_insert,last);
             }
             for(unsigned i=0;i<frames;++i){

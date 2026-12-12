@@ -61,7 +61,37 @@ public:
         return x;
     }
     float process(float x){return distort(reduce(x));}
+    // Block form of process(): same arithmetic, with the drive type chosen
+    // once per block instead of per sample. controls() only between blocks.
+    void process(float* io,unsigned n){
+        for(unsigned i=0;i<n;++i)io[i]=reduce(io[i]);
+        if(drive_){
+            switch(type_){
+            case 0:drive_block<0>(io,n);break;
+            case 1:drive_block<1>(io,n);break;
+            case 2:drive_block<2>(io,n);break;
+            case 3:drive_block<3>(io,n);break;
+            case 4:drive_block<4>(io,n);break;
+            default:drive_block<5>(io,n);break;
+            }
+        }
+        if(tone_on_){
+            float lp=tone_lp_;
+            if(tone_dark_)for(unsigned i=0;i<n;++i){lp+=tone_a_*(io[i]-lp);io[i]=lp;}
+            else for(unsigned i=0;i<n;++i){const float x=io[i];lp+=tone_a_*(x-lp);io[i]=(x+tone_g_*(x-lp))*tone_norm_;}
+            tone_lp_=lp;
+        }
+    }
 private:
+    template<int type> void drive_block(float* io,unsigned n){
+        const float gain=gain_,bias=bias_,dc=bias_dc_,norm=norm_;float prev=prev_;
+        for(unsigned i=0;i<n;++i){
+            const float x=io[i],mid=.5f*(prev+x);prev=x;
+            float a=(curve(type,mid*gain+bias)-dc)*norm,b=(curve(type,x*gain+bias)-dc)*norm;
+            io[i]=.5f*(a+b);
+        }
+        prev_=prev;
+    }
     bool tone_dark_=false;
 };
 

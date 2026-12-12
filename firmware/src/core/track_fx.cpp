@@ -26,7 +26,7 @@ void TrackFx::clear_resonator(){
 void TrackFx::reset(){
     hp_.clear();lp_.clear();hp1_.state=lp1_.state=lp2_.state=0;
     cached_note_=-1;cached_env_=-1;model_=fade_=stage_=0;clock_=0;envelope_=key_=0;note_=60;clear_resonator();
-    envelope_delay_=0;res_index_=-1;hp_set_=lp_set_=-1;hp_bypass_=lp_bypass_=true;
+    envelope_delay_=0;res_index_=-1;drive_index_=-1;hp_set_=lp_set_=-1;hp_bypass_=lp_bypass_=true;
     coefficients();resonator_coefficients();lp_warm_=false;
 }
 void TrackFx::trigger(int note){
@@ -45,9 +45,12 @@ void TrackFx::coefficients(){
     // The cutoffs do not depend on the trigger note.
     if(same(cached_filter_,filter_)&&cached_env_==envelope_)return;
     cached_filter_=filter_;cached_env_=envelope_;
-    drive_amount_=filter_[7]/127.f;
-    drive_gain_=1+15*drive_amount_*drive_amount_;
-    drive_makeup_=1/std::sqrt(drive_gain_);
+    if(drive_index_!=filter_[7]){
+        drive_index_=filter_[7];
+        drive_amount_=filter_[7]/127.f;
+        drive_gain_=1+15*drive_amount_*drive_amount_;
+        drive_makeup_=1/std::sqrt(drive_gain_);
+    }
     float depth=filter_[6]-64.f;
     float offset=7*depth*std::abs(depth)/256*envelope_;
     // One bipolar envelope translates both edges by the same log-frequency

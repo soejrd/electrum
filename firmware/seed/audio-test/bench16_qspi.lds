@@ -38,6 +38,15 @@ SECTIONS
 		. = ALIGN(4);
 	} > QSPIFLASH
 
+	/* Setup-only bench code that the .itcm_text patterns below would match;
+	 * listed first so it stays in QSPI and leaves ITCM for the audio path. */
+	.cold_text :
+	{
+		. = ALIGN(4);
+		*main.o(.text._ZN9AudioTestC2* .text._ZN9AudioTest5TrackC2* .text._ZN9AudioTest14chain_settings* .text._ZN9AudioTest4init* .text._ZN10BenchSends8controls* .text._ZN10BenchSends6attach* .text._ZN2md3Amp8controls* .text._ZN2md11TrackInsert8controls* .text._ZN2md3Lfo8controls* .text._ZN2md3Lfo5reset*)
+		. = ALIGN(4);
+	} > QSPIFLASH
+
 	.itcm_text :
 	{
 		. = ALIGN(4);
