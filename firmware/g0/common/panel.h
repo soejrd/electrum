@@ -22,9 +22,11 @@ enum { LEDS=26 };
 #define OTYPER 0x04
 #define IDR 0x10
 #define BSRR 0x18
+#define PUPDR 0x0C
 #define AFRL 0x20
 #define AFRH 0x24
 #define USART2(o) R(0x40004400u+(o))
+#define I2C1(o)   R(0x40005400u+(o))
 #define I2C2(o)   R(0x40005800u+(o))
 #define TIM1(o)   R(0x40012C00u+(o))
 #define TIM2(o)   R(0x40000000u+(o))
@@ -53,6 +55,9 @@ static void alternate(unsigned port,unsigned pin,unsigned af,unsigned open_drain
 /* ---- UART: 115200 8N1. Text is queued so logging never stalls the LEDs;
  * every program keeps the "md-boot" way back to the ROM loader. ---- */
 static void command(char c);                     /* supplied by the program */
+#ifndef PANEL_BACKGROUND
+#define PANEL_BACKGROUND() /* optional work to run from every poll() */
+#endif
 static char tx[512];
 static unsigned tx_in,tx_out,boot_match;
 static void poll(void){
@@ -65,6 +70,7 @@ static void poll(void){
         command(c);
     }
     while(tx_out!=tx_in&&(USART2(0x1C)&(1u<<7))){ USART2(0x28)=(uint8_t)tx[tx_out]; tx_out=(tx_out+1)%sizeof tx; }
+    PANEL_BACKGROUND();
 }
 static void wait(uint32_t t){ const uint32_t s=ms(); while(ms()-s<t)poll(); }
 static void put(char c){ const unsigned n=(tx_in+1)%sizeof tx; while(n==tx_out)poll(); tx[tx_in]=c; tx_in=n; }
