@@ -42,6 +42,7 @@
 | `firmware/docs/dependency-audit.*` | Generated private-table dependency inventory |
 | `firmware/g0/` | Panel STM32G0B1 bench programs: LED/power test, light show with button test, OLED diagnosis screens, shared `common/` |
 | `firmware/seed/g0-flasher/` | Seed program that loads the panel STM32 through USB-C |
+| `firmware/seed/panel-beat/` | Both chips together: step buttons play sixteen TRX beats; includes the panel loader |
 | `firmware/tests/` | Native checks |
 | `simulator/README.md` | Emulator launch and controls |
 | `simulator/display/README.md` | Shared display renderer and binary contract |

@@ -53,5 +53,5 @@ Panel text appears with the prefix `panel|`.
 **Status, 12 December 2026:** works on the owner's board: `probe` found ROM protocol 3.1,
 chip ID 0x467 and blank flash; `flash` wrote, verified and started the LED test; `boot`
 returned to the ROM loader and a second `flash` succeeded. The protocol also passes a
-simulated-chip test (`firmware/tests/stm32_rom_test.cpp`). A cold start of the loaded
-firmware after replugging is not yet checked.
+simulated-chip test (`firmware/tests/stm32_rom_test.cpp`). The loaded
+firmware also starts after replugging. For beats, use [panel-beat](../panel-beat/README.md) instead.

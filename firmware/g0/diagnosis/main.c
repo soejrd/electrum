@@ -21,7 +21,6 @@ static uint8_t frame_buffer[1024];
 static float now_f;             /* seconds, effect time */
 static const uint8_t light_level[10]={2,4,6,9,12,16,21,27,33,40}; /* of 255; 40 is the hard limit */
 static const float speed_of[4]={0,.4f,1,2.5f};
-enum { MODES=5 };
 static int dark;
 
 /* ---- Colour schemes ----
@@ -131,20 +130,18 @@ static void draw_catch(uint32_t t){
     draw_ripples(1);
 }
 
-/* ---- Sequences: 16 light programs, one per step button ---- */
-static float sequence_from;
+/* ---- Light patterns and the beat lights ---- */
 static void glow(float at,Colour c,float k,float tail){ /* soft dot on the LED chain, tail behind it */
     for(unsigned i=0;i<LEDS;++i){
         float d=at-(float)i; if(d<0)d=-d*tail; /* ahead: one LED at most */
         if(d<tail)add(i,c,(1-d/tail)*k);
     }
 }
-static void draw_sequence(unsigned n){
-    if(now_f<sequence_from)sequence_from=0;
-    const float p=(now_f-sequence_from)*8.667f; /* sixteenth notes at 130 BPM */
+static void draw_pattern(unsigned n){ /* 1..8 */
+    const float p=now_f*8.667f; /* sixteenth notes at 130 BPM */
     const unsigned step=(unsigned)p; const float part=p-(float)step;
-    static unsigned last; static float flash[4],spark[LEDS]; static uint8_t spark_hue[LEDS];
-    const int fresh=step!=last; last=step; diag.step=(uint8_t)(step&15);
+    static unsigned last; static float spark[LEDS]; static uint8_t spark_hue[LEDS];
+    const int fresh=step!=last; last=step;
     switch(n){
         case 1: { /* chase: along the steps, a new colour each round */
             const float at=wrap(p/20)*20-1;
@@ -184,23 +181,35 @@ static void draw_sequence(unsigned n){
                 add(i,wheel(.67f),.08f); if(d<1)add(i,wheel((float)((step/8)%3)/3),(1-d)*(1.1f-r/170));
             }
             break; }
-        case 8: /* orbit: round the whole panel, two opposite each other */
+        default: /* orbit: round the whole panel, two opposite each other */
             glow(wrap(p/32)*30-2,wheel(0),1,5); glow(wrap(p/32+.5f)*30-2,wheel(.67f),1,5);
             break;
-        default: { /* beats: kick and snare steps stay lit, the drums flash top right */
-            const char* const* b=beat[n-FIRST_BEAT]; static const float hue[4]={0,.67f,.34f,.5f};
-            if(fresh)for(unsigned r=0;r<4;++r)if(b[r][step&15]=='x')flash[r]=1;
-            for(unsigned i=0;i<16;++i){
-                if(b[0][i]=='x')add(i,wheel(0),.4f);
-                else if(b[1][i]=='x')add(i,wheel(.67f),.4f);
-                else if(b[3][i]=='x')add(i,wheel(.34f),.2f);
-                if(i==(step&15)){ const int r=b[0][i]=='x'?0:b[1][i]=='x'?1:b[3][i]=='x'?2:-1; add(i,wheel(r<0?.34f:hue[r]),r<0?.25f:.6f); }
-            }
-            for(unsigned r=0;r<4;++r){ add(24-r,wheel(hue[r]),flash[r]); flash[r]*=r==2?.8f:.9f; }
-            for(unsigned k=0;k<4;++k)add(19-k,wheel(.34f),(step&15)/4==k?.5f:.06f);
-            add(25,wheel(0),flash[0]);
-            break; }
     }
+    draw_ripples(.6f);
+}
+static volatile uint8_t step_arrived; static uint32_t step_at;
+static void draw_beat(uint32_t t){ /* kick and snare steps stay lit, the drums flash top right */
+    const unsigned b=diag.beat-1u; static float flash[4]; static const float hue[4]={0,.67f,.34f,.34f};
+    if(t-step_at>600){ /* no steps from the Seed: keep the lights going on our own clock */
+        diag.sound=0;
+        static uint32_t own; const uint32_t length=15000u/diag.bpm;
+        if(t-own>=length){ own=t-own>2*length?t:own+length; diag.step=(diag.step+1)&15; step_arrived=1; }
+    }
+    if(step_arrived){
+        step_arrived=0;
+        for(unsigned k=0;k<BEAT_TRACKS;++k){
+            const unsigned r=k==BEAT_BD?0:k==BEAT_SD||k==BEAT_CP?1:k==BEAT_CH||k==BEAT_OH||k==BEAT_CY?2:3;
+            const float v=(float)beat_hit(b,k,diag.step)/127; if(v>flash[r])flash[r]=v;
+        }
+    }
+    for(unsigned i=0;i<16;++i){
+        const int bd=beat_hit(b,BEAT_BD,i)>60,sd=beat_hit(b,BEAT_SD,i)>60||beat_hit(b,BEAT_CP,i)>60;
+        if(bd)add(i,wheel(0),.4f); else if(sd)add(i,wheel(.67f),.4f);
+        if(i==diag.step)add(i,wheel(bd?0:sd?.67f:.34f),bd||sd?.6f:.3f);
+    }
+    for(unsigned r=0;r<4;++r){ add(24-r,wheel(hue[r]),flash[r]); flash[r]*=r==2?.8f:.9f; }
+    for(unsigned k=0;k<4;++k)add(19-k,wheel(.34f),diag.step/4u==k?.5f:.06f);
+    add(25,wheel(0),flash[0]);
     draw_ripples(.6f);
 }
 
@@ -226,21 +235,29 @@ static uint32_t changed_at,touched_at; static int unsaved;
 static void effect_start(void){
     score=0; dot_ms=190; miss=0;
     for(unsigned k=0;k<6;++k)ripples[k].on=0;
-    ripple(-110,-20,(float)diag.set[SET_EFFECT]/MODES);
+    ripple(-110,-20,(float)diag.set[SET_EFFECT]/EFFECTS);
 }
 static void apply_settings(void){
     use_scheme(diag.set[SET_COLOURS]);
     oled_look(diag.set[SET_SCREEN]+1u,diag.set[SET_INVERT],diag.asleep);
 }
-static void choose_sequence(unsigned n){ /* the same button again turns it off */
-    diag.sequence=(uint8_t)(diag.sequence==n?0:n); sequence_from=now_f; unsaved=1; changed_at=ms();
-    text("sequence "); if(diag.sequence)text(sequence_name[n-1]); else text("off"); new_line();
+/* ---- Music: the Seed plays; we tell it what, it tells us which step ---- */
+static uint32_t told_at;
+static void tell_seed(void){ /* repeated every half second, so a restart on either side heals */
+    put('!'); number(diag.beat); put(' '); number(diag.volume); put(' '); number(diag.bpm); new_line(); told_at=ms();
 }
+static void choose_beat(unsigned n){ /* the same button again stops it */
+    if(diag.beat==n)diag.beat=0;
+    else{ if(!diag.beat)diag.step=15; diag.beat=(uint8_t)n; diag.bpm=beats[n-1].bpm; diag.beat_lights=1; step_at=ms(); }
+    tell_seed();
+}
+static void change_volume(int by){ const int v=diag.volume+by; diag.volume=(uint8_t)(v<0?0:v>10?10:v); unsaved=1; changed_at=ms(); tell_seed(); }
+static void change_tempo(int by){ const int v=diag.bpm+by; diag.bpm=(uint8_t)(v<BEAT_BPM_MIN?BEAT_BPM_MIN:v>BEAT_BPM_MAX?BEAT_BPM_MAX:v); tell_seed(); }
 static void change_setting(unsigned which,int by){
     const int count=setting_count[which]; int v=diag.set[which]+by;
     if(which==SET_SCREEN||which==SET_LIGHT){ if(v<0)v=0; if(v>=count)v=count-1; } else v=(v+count)%count;
     if(which==SET_LIGHT)dark=0;
-    if(which==SET_EFFECT&&diag.sequence){ diag.sequence=0; v=diag.set[which]; } /* back to the effect */
+    if(which==SET_EFFECT&&diag.beat&&diag.beat_lights){ diag.beat_lights=0; v=diag.set[which]; } /* the music goes on */
     diag.set[which]=(uint8_t)v; unsaved=1; changed_at=ms();
     if(which==SET_EFFECT)effect_start();
     apply_settings();
@@ -248,16 +265,17 @@ static void change_setting(unsigned which,int by){
 }
 static void load_settings(void){
     Record r; const int found=store_load(&r);
+    diag.volume=5; diag.bpm=128; /* music never starts by itself */
     for(unsigned i=0;i<SETTINGS;++i)diag.set[i]=setting_default[i];
     if(found){
-        const uint8_t v[SETTINGS]={r.byte[1],r.byte[2]&1u,(r.byte[2]>>1)&3u,r.byte[3],r.byte[4],r.byte[5],r.byte[6]};
+        const uint8_t v[SETTINGS]={r.byte[1],r.byte[2]&1u,(r.byte[2]>>1)&3u,r.byte[3],r.byte[4],r.byte[5],r.byte[6]&3u};
         for(unsigned i=0;i<SETTINGS;++i)if(v[i]<setting_count[i])diag.set[i]=v[i];
-        if(r.byte[2]>>3<=SEQUENCES)diag.sequence=r.byte[2]>>3;
+        if(r.byte[6]>>2&&r.byte[6]>>2<=11)diag.volume=(uint8_t)((r.byte[6]>>2)-1);
     }
     text(found?"settings loaded":"no saved settings, using defaults"); new_line();
 }
 static void save_settings(void){
-    const uint8_t* v=diag.set; Record r={.byte={0,v[SET_SCREEN],(uint8_t)(v[SET_INVERT]|v[SET_SLEEP]<<1|diag.sequence<<3),v[SET_LIGHT],v[SET_COLOURS],v[SET_EFFECT],v[SET_SPEED],0}};
+    const uint8_t* v=diag.set; Record r={.byte={0,v[SET_SCREEN],(uint8_t)(v[SET_INVERT]|v[SET_SLEEP]<<1),v[SET_LIGHT],v[SET_COLOURS],v[SET_EFFECT],(uint8_t)(v[SET_SPEED]|(diag.volume+1)<<2),0}};
     const int ok=store_save(r); text(ok?"settings saved":"SETTINGS NOT SAVED"); new_line();
 }
 static void change_screen(int by){ diag.screen=(uint8_t)((diag.screen+SCREENS+by)%SCREENS); }
@@ -280,6 +298,13 @@ static void pressed(unsigned row,unsigned column){
         case 37: change_setting(diag.row,1); return;
         default: break;
     }
+    if(diag.screen==SCREEN_BEATS)switch(sw){
+        case 36: change_volume(1); return;
+        case 33: change_volume(-1); return;
+        case 35: change_tempo(-2); return;
+        case 37: change_tempo(2); return;
+        default: if(sw<=16){ choose_beat(sw); return; } break;
+    }
     switch(sw){
         case 32: change_screen(-1); return;
         case 34: change_screen(1); return;
@@ -292,10 +317,9 @@ static void pressed(unsigned row,unsigned column){
         case 44: change_setting(SET_COLOURS,1); break;
         default: break;
     }
-    if(sw<=16&&diag.screen==SCREEN_SEQUENCES){ dark=0; choose_sequence(sw); return; }
     if(sw<=16&&diag.screen==SCREEN_EMULATOR)diag.view=(uint8_t)(sw-1);
-    else if(sw<=16&&!diag.sequence&&diag.set[SET_EFFECT]==3)steps^=(uint16_t)(1u<<(sw-1));
-    else if(sw<=16&&!diag.sequence&&diag.set[SET_EFFECT]==4){
+    else if(sw<=16&&!(diag.beat&&diag.beat_lights)&&diag.set[SET_EFFECT]==3)steps^=(uint16_t)(1u<<(sw-1));
+    else if(sw<=16&&!(diag.beat&&diag.beat_lights)&&diag.set[SET_EFFECT]==4){
         if(sw-1==dot){
             if(++score>9){ score=0; for(unsigned k=0;k<5;++k)ripple((float)k*50-100,0,(float)k/5); text("catch: you won!"); new_line(); }
             dot_ms=dot_ms*.88f<45?45:dot_ms*.88f;
@@ -342,9 +366,14 @@ static void output(int on){
     show();
 }
 static void command(char c){
+    if((uint8_t)c>=0x80&&(uint8_t)c<0x90){ /* the Seed plays this step now */
+        diag.step=(uint8_t)c&15; step_arrived=1; step_at=ms(); diag.sound=1; return;
+    }
     if(c=='+')change_setting(SET_LIGHT,1);
     if(c=='_')change_screen(1);      /* the Seed flasher relays + _ and 0 */
     if(c=='0')dark=!dark;
+    if(c>='A'&&c<='P'&&diag.beat!=c-'A'+1)choose_beat((unsigned)(c-'A'+1)); /* bench: start a beat from the computer */
+    if(c=='Z'&&diag.beat)choose_beat(diag.beat);
 }
 static void background(void){ read_encoders(); oled_service(); }
 
@@ -384,7 +413,8 @@ int main(void){
         if(t-drawn>=16){
             now_f+=(float)(t-drawn)*.001f*speed_of[diag.set[SET_SPEED]]; if(now_f>3600)now_f=0; drawn=t;
             for(unsigned i=0;i<LEDS;++i)canvas[i]=(Colour){0,0,0};
-            if(diag.sequence)draw_sequence(diag.sequence);
+            if(diag.beat&&diag.beat_lights)draw_beat(t);
+            else if(diag.set[SET_EFFECT]>=FIRST_PATTERN)draw_pattern(diag.set[SET_EFFECT]-FIRST_PATTERN+1u);
             else switch(diag.set[SET_EFFECT]){
                 case 0: draw_flow(); break;
                 case 1: draw_pond(); break;
@@ -403,6 +433,8 @@ int main(void){
         const uint32_t limit=minutes[diag.set[SET_SLEEP]]*60000u;
         if(limit&&!diag.asleep&&ms()-touched_at>=limit){ diag.asleep=1; apply_settings(); }
         if(unsaved&&on&&ms()-changed_at>=2000){ unsaved=0; save_settings(); } /* the LED data line is idle here */
+        if(diag.beat&&!diag.beat_lights&&t-step_at>600)diag.sound=0;
+        if(ms()-told_at>=500)tell_seed();
         output(on);
         if(t-beat>=500){
             beat=t; GPIO(1,BSRR)=(GPIO(1,0x14)>>14)&1?1u<<(14+16):1u<<14;
