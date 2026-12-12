@@ -120,10 +120,11 @@ static float report(std::uint32_t& previous){
         const unsigned s=AudioTest::stages_per_track*t;
         percent(a,sizeof a,profile.cycles[s+AudioTest::stage_voice],elapsed);percent(b,sizeof b,profile.cycles[s+AudioTest::stage_amp],elapsed);
         if(AudioTest::chain){
-            char f[16],n[16];
+            char m[16],f[16],n[16];
+            percent(m,sizeof m,profile.cycles[s+AudioTest::stage_mod],elapsed);
             percent(f,sizeof f,profile.cycles[s+AudioTest::stage_fx],elapsed);percent(n,sizeof n,profile.cycles[s+AudioTest::stage_insert],elapsed);
-            Log::PrintLine("%-6s voice %s worst %3lu us  fx %s  ins %s  amp %s",AudioTest::suffixes[t],a,
-                           (unsigned long)(profile.worst[s+AudioTest::stage_voice]/div),f,n,b);
+            Log::PrintLine("%-6s voice %s worst %3lu us  mod %s  fx %s  ins %s  amp %s",AudioTest::suffixes[t],a,
+                           (unsigned long)(profile.worst[s+AudioTest::stage_voice]/div),m,f,n,b);
         }else
             Log::PrintLine("%-6s voice %s worst %3lu us  amp %s",AudioTest::suffixes[t],a,
                            (unsigned long)(profile.worst[s+AudioTest::stage_voice]/div),b);

@@ -184,7 +184,7 @@ public:
     // desktop; the Seed passes the DWT cycle counter. Totals add up per stage;
     // `worst` is the longest single 32-frame render of that stage. The host
     // reads and clears it.
-    static constexpr unsigned stage_voice=0,stage_fx=1,stage_insert=2,stage_amp=3,stages_per_track=4;
+    static constexpr unsigned stage_voice=0,stage_fx=1,stage_insert=2,stage_amp=3,stage_mod=4,stages_per_track=5;
     static constexpr unsigned stage_sends=stages_per_track*tracks,stages=stage_sends+1;
     static constexpr bool chain=BENCH_CHAIN!=0;
     struct Profile { std::uint64_t cycles[stages]{}; std::uint32_t worst[stages]{}; std::uint32_t renders=0; };
@@ -328,10 +328,11 @@ public:
                     if(at_hit){k.fx.trigger(60);k.lfo[0].trigger();k.lfo[1].trigger();}
                     if(((frame_+i)&15u)==0||at_hit)chain_modulate(k,!BENCH_LISTEN||((step_count_-1)/16)%2==0);
                     for(unsigned j=i+1;j<end;++j){k.lfo[0].tick();k.lfo[1].tick();}
+                    lap(stage+stage_mod,last); // LFOs and control updates
                     k.fx.process(voice+i,end-i);
+                    lap(stage+stage_fx,last);  // resonator, filter coefficients and filter
                     i=end;
                 }
-                lap(stage+stage_fx,last);
                 k.insert.process(voice,frames);
                 lap(stage+stage_insert,last);
             }
