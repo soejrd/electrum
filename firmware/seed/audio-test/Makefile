@@ -36,4 +36,8 @@ C_DEFS += -DBENCH_LOG_INTERNAL=$(BENCH_LOG_INTERNAL) -DBENCH_TRACKS=$(BENCH_TRAC
 ifeq ($(BENCH_TRACKS),16)
 C_DEFS += -DMD_TRX_B2_SINE_SPLIT
 endif
+# make BENCH_CHAIN=0: voices, Amp and sends only (the ramp then reaches more tracks).
+ifdef BENCH_CHAIN
+C_DEFS += -DBENCH_CHAIN=$(BENCH_CHAIN)
+endif
 include $(SYSTEM_FILES_DIR)/Makefile

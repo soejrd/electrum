@@ -70,7 +70,9 @@ static const uint32_t edge24[] = {0x000000, 0x000001, 0x7fffff, 0x800000, 0x8000
                                   0x400000, 0xc00000, 0x3fffff, 0xbfffff, 0xff800000, 0x12ffffff};
 static const uint64_t edge56[] = {0, 1, MD_MASK56, UINT64_C(0x80000000000000), UINT64_C(0x7fffffffffffff),
                                   UINT64_C(0x00800000000000), UINT64_C(0xff800000000000), UINT64_C(0x7fffff000000),
-                                  UINT64_C(0x80000000800000), UINT64_C(0xffffffffffffffff), UINT64_C(0x0100000000000001)};
+                                  UINT64_C(0x80000000800000), UINT64_C(0xffffffffffffffff), UINT64_C(0x0100000000000001),
+                                  UINT64_C(0x7fffff000001), UINT64_C(0x7fffffffffff), UINT64_C(0x800000000000), UINT64_C(0xff7fffffffffff),
+                                  UINT64_C(0xff800000000001), UINT64_C(0xff7fffff000000)};
 
 static void pair(uint32_t a, uint32_t b, uint64_t acc)
 {
