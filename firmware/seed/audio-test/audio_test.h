@@ -16,6 +16,12 @@
 // BENCH_CHAIN=1 runs the full per-track chain (filter/resonator, FX insert,
 // two LFOs, Amp) with the settings in chain_settings(); default on for the
 // sixteen-track kit. 0 keeps the voice -> Amp -> sends bench.
+// BENCH_LISTEN=1 (with BENCH_TRACKS=16): a listening build. Four tracks
+// (BD, SD, CP, CH) at a lower master, no resonator, insert drive off, and the
+// chain filter switched on and off every bar (on in odd bars: 1, 3, ...).
+#ifndef BENCH_LISTEN
+#define BENCH_LISTEN 0
+#endif
 #ifndef BENCH_CHAIN
 #define BENCH_CHAIN (BENCH_TRACKS==16)
 #endif
@@ -137,7 +143,7 @@ public:
     inline static constexpr float levels[tracks]={.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f};
     inline static constexpr float delay_send[tracks]={0,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,0,.1f,.1f};
     inline static constexpr float reverb_send[tracks]={.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f};
-    static constexpr float master=.5f;
+    static constexpr float master=BENCH_LISTEN?.35f:.5f;
     static constexpr std::size_t voice_bytes=12288; // largest here: PI voices, ~10.9 KB
 #else
     static constexpr unsigned tracks=5;
@@ -213,6 +219,7 @@ private:
         if(t==9){k.reson[0]=1;k.reson[3]=64;}
         if(t==11){k.reson[0]=3;k.reson[3]=64;}
         k.insert_values={{0,40,64,0,0,64,int(t%6),0}};
+        if(BENCH_LISTEN){k.reson=md::resonator_defaults;k.insert_values=md::track_fx_defaults;}
         k.amp_values=md::amp_defaults;
         md::FxValues l1=md::lfo_defaults,l2=md::lfo_defaults;
         l1[4]=1;l1[7]=100;l2[4]=0;l2[0]=70;l2[7]=110;
@@ -221,8 +228,8 @@ private:
         k.fx.controls(k.filter,k.reson);k.fx.reset();k.insert.controls(k.insert_values);k.insert.reset();
     }
     // Every 16 frames, as the instrument does: LFO1 -> filter BASE, LFO2 -> pan.
-    static void chain_modulate(Track& k){
-        md::FxValues f=k.filter,a=k.amp_values;
+    static void chain_modulate(Track& k,bool filter_on=true){
+        md::FxValues f=filter_on?k.filter:md::filter_defaults,a=k.amp_values;
         f[0]=std::clamp(f[0]+int(std::lround(k.lfo[0].last())),0,127);
         a[6]=std::clamp(a[6]+int(std::lround(k.lfo[1].last())),0,127);
         k.fx.controls(f,k.reson);
@@ -313,7 +320,7 @@ public:
                     if(hit&&trig_at[t]>int(i)&&unsigned(trig_at[t])<end)end=unsigned(trig_at[t]);
                     k.lfo[0].tick();k.lfo[1].tick();
                     if(at_hit){k.fx.trigger(60);k.lfo[0].trigger();k.lfo[1].trigger();}
-                    if(((frame_+i)&15u)==0||at_hit)chain_modulate(k);
+                    if(((frame_+i)&15u)==0||at_hit)chain_modulate(k,!BENCH_LISTEN||((step_count_-1)/16)%2==0);
                     for(unsigned j=i+1;j<end;++j){k.lfo[0].tick();k.lfo[1].tick();}
                     k.fx.process(voice+i,end-i);
                     i=end;

@@ -118,6 +118,13 @@ c++ -O2 -std=gnu++17 -I$F/src -I$F/vendor-src/daisysp -I$F/vendor-src/daisysp/Ut
 $O/test
 ```
 
+
+Listening build: add `BENCH_LISTEN=1` (with `BENCH_TRACKS=16`). It plays only
+BD, SD, CP and CH at a lower master level, with the resonator and FX insert
+off, and switches the per-track filter (the stress-kit sweep: envelope and
+LFO1 on BASE, moderate resonance, no filter drive) on and off every bar, so
+bars 1, 3, 5 … are filtered and 2, 4, 6 … are dry. No ramp.
+
 ## Status — 10 December 2026
 
 Built with the pinned libDaisy (1289a000) and arm-none-eabi GCC 13.2 on Linux:

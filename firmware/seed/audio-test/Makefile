@@ -40,4 +40,8 @@ endif
 ifdef BENCH_CHAIN
 C_DEFS += -DBENCH_CHAIN=$(BENCH_CHAIN)
 endif
+# make BENCH_LISTEN=1 (with BENCH_TRACKS=16): four tracks, filter on/off per bar.
+ifdef BENCH_LISTEN
+C_DEFS += -DBENCH_LISTEN=$(BENCH_LISTEN)
+endif
 include $(SYSTEM_FILES_DIR)/Makefile

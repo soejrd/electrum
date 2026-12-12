@@ -94,7 +94,7 @@ static void percent(char* text,std::size_t size,std::uint64_t part,std::uint64_t
 // callback load stays under 80%, so an overloaded kit still reports (at 100%
 // the audio interrupt starves this loop). Default on for the sixteen-track kit.
 #ifndef BENCH_RAMP
-#define BENCH_RAMP (BENCH_TRACKS==16)
+#define BENCH_RAMP (BENCH_TRACKS==16&&!BENCH_LISTEN)
 #endif
 // Returns the peak callback load of the period (1.0 = whole budget).
 static float report(std::uint32_t& previous){
@@ -151,6 +151,7 @@ int main() {
     DWT->LAR=0xC5ACCE55;DWT->CYCCNT=0;DWT->CTRL|=DWT_CTRL_CYCCNTENA_Msk;
     test->clock=cycles;
     if(BENCH_RAMP)test->requested_tracks=1;
+    if(BENCH_LISTEN)test->requested_tracks=4;
     Log::StartLog(false); // do not wait for a host; lines are dropped until one connects
     {daisy::UsbHandle usb;usb.SetReceiveCallback(usb_receive,BENCH_LOG_INTERNAL?daisy::UsbHandle::FS_INTERNAL:daisy::UsbHandle::FS_EXTERNAL);}
     std::uint32_t previous=cycles();
