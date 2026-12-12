@@ -35,6 +35,11 @@ commands, one per line, to `/dev/cu.usbmodem*`:
 
 Panel text appears with the prefix `panel|`.
 
+- Keep the 10 kΩ from `3V3_P` to `EFUSE_EN` fitted, also after panel firmware drives
+  PB12. The ROM loader does not drive PB12 high, so without the resistor the eFuse turns
+  off and the Seed loses power before it can load anything. PB12 low still gives about
+  0.3 V on EFUSE_EN (1 kΩ against 10 kΩ), below the eFuse's 0.45 V minimum shutdown
+  threshold, so software standby should still work (calculated, not tested).
 - Do not turn encoders 1–5 while loading: the ROM loader also uses some of their pins.
 - No answer: unplug and replug USB-C, then `probe`. Still none: turn encoders 4 and 5
   by one click and replug, because a closed contact there can select another interface.

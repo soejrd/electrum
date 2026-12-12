@@ -21,7 +21,8 @@ Build: `make GCC_PATH=/tmp/md-arm-gnu/bin` (symlink as in `firmware/CLAUDE.md`).
 
 **Status, 12 December 2026:** runs on the owner's board, powered from the Mac. Reported:
 USB input 5.23 V (3 A advertised), panel 3.28 V, Seed 3.22 V, no eFuse fault, 26 C,
-unchanged with all 26 LEDs lit at level 8. LED appearance and current await the owner.
+unchanged with all 26 LEDs lit at level 8. Owner confirms the LEDs work and are
+bright enough at level 8. Current is not yet measured.
 
 5.23 V is above the 4.80-5.15 V start window and the 5.20 V shutdown limit planned in
 [power behavior](../../../docs/hardware/power.md#startup-behavior), and within the
