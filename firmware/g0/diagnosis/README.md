@@ -29,5 +29,7 @@ make -C firmware/seed/g0-flasher G0_IMAGE=../../g0/diagnosis/build/diagnosis.bin
 0.5 s and falls back to 100 kHz after three bus errors. Address and errors are logged
 every 10 s.
 
-**Status, 12 December 2026:** screens checked on the desktop only. Not yet run on the board;
-the display driver, its set-up values and the encoder code are untested on hardware.
+**Status, 12 December 2026:** running on the owner's board. The display answers at 0x3C,
+19 frames/s, no bus errors, slowest draw 3 ms, USB input 5.19-5.26 V. The picture itself
+(orientation, edges, legibility) awaits the owner's report. Encoder and volume code is
+untested because the parts are not fitted.
