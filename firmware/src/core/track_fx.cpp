@@ -126,7 +126,7 @@ void TrackFx::resonator_coefficients(){
         if(from_lengths_[s]<2){from_lengths_[s]=lengths_[s];from_taps_[s]=taps_[s];}
     }
 }
-float TrackFx::resonator(float input){
+float TrackFx::resonator(float input,unsigned clock){
     if(model_==0)return input;
     const float amount=reson_[7]/64.f;
     const float excitation=fade_?0:input*amount*amount;
@@ -137,7 +137,7 @@ float TrackFx::resonator(float input){
         // (every offset is below one segment) and the 32-sample control ramp
         // position k/32 is a power-of-two multiply.
         const int count=model_==3?4:1,segment=model_==3?338:1352;
-        const float ramp=float((clock_&31u)+1)*(1.f/32);
+        const float ramp=float((clock&31u)+1)*(1.f/32);
         const int write=int(write_);
         for(int s=0;s<count;++s){
             auto* line=line_.data()+s*segment;
@@ -162,7 +162,7 @@ float TrackFx::resonator(float input){
     return input+(wet-input)*mix;
 }
 float TrackFx::process(float input){return process_filter(process_resonator(input));}
-float TrackFx::process_resonator(float input){
+void TrackFx::control_step(){
     if(clock_%32==0){
         quiet_=peak_<.001f?quiet_+1:0;peak_=0;
         unsigned limit=model_==4?64:(model_==3?338:1352)/32+2;
@@ -172,7 +172,10 @@ float TrackFx::process_resonator(float input){
         resonator_coefficients();
     }
     if(clock_%16==0)coefficients();
-    float value=resonator(input);
+}
+float TrackFx::process_resonator(float input){
+    control_step();
+    float value=resonator(input,clock_);
     if(fade_&&!--fade_){clear_resonator();model_=reson_[0];resonator_coefficients();}
     return value;
 }
@@ -192,5 +195,73 @@ float TrackFx::process_filter(float value){
     ++clock_;
     if(!std::isfinite(value)){reset();return 0;}
     return clamp(value,-8,8);
+}
+// Filter for one span with the stage state in locals; same arithmetic as
+// process_filter. Returns the samples done: fewer than n only when the output
+// went non-finite: then everything is reset as in process_filter and that
+// sample is 0 (the rest of the span was already resonated with the old state).
+template<bool drive,bool low,bool high> unsigned TrackFx::filter_span(float* io,unsigned n){
+    ChamberlinSvf lp=lp_,hp=hp_;OnePoleLp l1=lp1_,l2=lp2_,h1=hp1_;
+    const float amount=drive_amount_,gain=drive_gain_,makeup=drive_makeup_;
+    bool warm=low&&lp_warm_;if(low)lp_warm_=false;
+    unsigned i=0;
+    for(;i<n;++i){
+        float value=io[i];
+        if(drive){
+            float boosted=value*gain;
+            float saturated=boosted/(1+std::abs(boosted))*makeup;
+            value+=amount*(saturated-value);
+        }
+        if(low){
+            if(warm){lp.low=value;lp.band=0;l1.state=l2.state=value;warm=false;}
+            value=l2.process(l1.process(lp.process<false>(value)));
+        }
+        if(high){const float h=hp.process<true>(value);value=h-h1.process(h);}
+        if(!std::isfinite(value))break;
+        io[i]=clamp(value,-8,8);
+    }
+    lp_=lp;hp_=hp;lp1_=l1;lp2_=l2;hp1_=h1;
+    clock_+=i;
+    if(i<n){reset();io[i]=0;++clock_;++i;}
+    return i;
+}
+void TrackFx::process(float* io,unsigned n){
+    while(n){
+        control_step();
+        const unsigned span=std::min(n,16u-(clock_&15u));
+        if(model_==4&&!fade_){
+            // MODAL without a model fade: the two mode batches run over the
+            // span, then the per-sample tail of resonator() (peak, mix).
+            const float amount=reson_[7]/64.f,mix=reson_[3]/127.f;
+            float excitation[16],wet[16];
+            for(unsigned i=0;i<span;++i){excitation[i]=io[i]*amount*amount;wet[i]=0;}
+            modal_[0].ProcessCachedAdd(excitation,wet,span);
+            modal_[1].ProcessCachedAdd(excitation,wet,span);
+            float peak=peak_;bool ring=false;
+            for(unsigned i=0;i<span;++i){
+                const float w=wet[i],a=std::abs(w);
+                peak=std::max(peak,a);ring|=a>=.001f;
+                io[i]=io[i]+(w-io[i])*mix;
+            }
+            peak_=peak;if(ring)ringing_=true;
+        }
+        else if(model_!=0)for(unsigned i=0;i<span;++i){
+            io[i]=resonator(io[i],clock_+i);
+            if(fade_&&!--fade_){clear_resonator();model_=reson_[0];resonator_coefficients();}
+        }
+        const int mode=(drive_amount_>0)*4+(!lp_bypass_)*2+(!hp_bypass_);
+        unsigned done;
+        switch(mode){
+            case 0:done=filter_span<false,false,false>(io,span);break;
+            case 1:done=filter_span<false,false,true>(io,span);break;
+            case 2:done=filter_span<false,true,false>(io,span);break;
+            case 3:done=filter_span<false,true,true>(io,span);break;
+            case 4:done=filter_span<true,false,false>(io,span);break;
+            case 5:done=filter_span<true,false,true>(io,span);break;
+            case 6:done=filter_span<true,true,false>(io,span);break;
+            default:done=filter_span<true,true,true>(io,span);break;
+        }
+        io+=done;n-=done;
+    }
 }
 }

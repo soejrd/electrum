@@ -305,11 +305,18 @@ public:
             if(chain){
                 // Stage by stage over the block (same per-sample order as the
                 // instrument: resonator, filter, insert, Amp).
-                for(unsigned i=0;i<frames;++i){
+                // TrackFx runs in spans between control points (every 16
+                // frames and the hit), same result as per-sample processing.
+                for(unsigned i=0;i<frames;){
+                    const bool at_hit=hit&&int(i)==trig_at[t];
+                    unsigned end=std::min<unsigned>(frames,i+16-unsigned((frame_+i)&15u));
+                    if(hit&&trig_at[t]>int(i)&&unsigned(trig_at[t])<end)end=unsigned(trig_at[t]);
                     k.lfo[0].tick();k.lfo[1].tick();
-                    if(hit&&int(i)==trig_at[t]){k.fx.trigger(60);k.lfo[0].trigger();k.lfo[1].trigger();}
-                    if(((frame_+i)&15u)==0||(hit&&int(i)==trig_at[t]))chain_modulate(k);
-                    voice[i]=k.fx.process_filter(k.fx.process_resonator(voice[i]));
+                    if(at_hit){k.fx.trigger(60);k.lfo[0].trigger();k.lfo[1].trigger();}
+                    if(((frame_+i)&15u)==0||at_hit)chain_modulate(k);
+                    for(unsigned j=i+1;j<end;++j){k.lfo[0].tick();k.lfo[1].tick();}
+                    k.fx.process(voice+i,end-i);
+                    i=end;
                 }
                 lap(stage+stage_fx,last);
                 for(unsigned i=0;i<frames;++i)voice[i]=k.insert.distort(k.insert.reduce(voice[i]));

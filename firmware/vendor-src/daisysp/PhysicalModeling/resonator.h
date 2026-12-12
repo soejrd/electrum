@@ -131,6 +131,29 @@ class ResonatorSvf
         }
         return out;
     }
+    // Local adaptation: ProcessCached over a block, adding each output to out[]
+    // (state stays in registers for the block; same arithmetic per sample).
+    void ProcessCachedAdd(const float* in, float* out, unsigned n)
+    {
+        float s1[batch_size],s2[batch_size],g[batch_size],rg[batch_size],h[batch_size],gain[batch_size];
+#pragma GCC unroll 8
+        for(int i=0;i<batch_size;++i){s1[i]=state_1_[i];s2[i]=state_2_[i];g[i]=cached_g_[i];rg[i]=cached_rg_[i];h[i]=cached_h_[i];gain[i]=cached_gain_[i];}
+        for(unsigned k=0;k<n;++k) {
+            float o=0;
+#pragma GCC unroll 8
+            for(int i=0;i<batch_size;++i) {
+                float hp=(in[k]-rg[i]*s1[i]-s2[i])*h[i];
+                float bp=g[i]*hp+s1[i];
+                s1[i]=g[i]*hp+bp;
+                float lp=g[i]*bp+s2[i];
+                s2[i]=g[i]*bp+lp;
+                o+=gain[i]*bp;
+            }
+            out[k]+=o;
+        }
+#pragma GCC unroll 8
+        for(int i=0;i<batch_size;++i){state_1_[i]=s1[i];state_2_[i]=s2[i];}
+    }
   private:
     float cached_g_[batch_size],cached_rg_[batch_size],cached_h_[batch_size],cached_gain_[batch_size];
     static constexpr float kPiPow3 = PI_F * PI_F * PI_F;

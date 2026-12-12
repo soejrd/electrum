@@ -85,4 +85,21 @@ int main(){
     md::TrackFx fx;r=md::resonator_defaults;r[3]=127;r[7]=0;
     for(int model=0;model<5;++model){r[0]=model;fx.controls(md::filter_defaults,r);fx.trigger(24+model*20);for(int i=0;i<2048;++i)assert(std::isfinite(fx.process(i<200?.2f:0)));}
     fx.reset();for(int i=0;i<4096;++i)assert(fx.process(0)==0);
+    // Block process() equals per-sample process() for any block size, with
+    // control changes and triggers between blocks (tolerance only for compilers
+    // that fuse multiply-adds differently in the two paths).
+    unsigned seed=7;auto rnd=[&seed]{seed^=seed<<13;seed^=seed>>17;seed^=seed<<5;return seed;};
+    for(int run=0;run<60;++run){
+        md::TrackFx a,b;md::FxValues f=md::filter_defaults,re=md::resonator_defaults;
+        a.controls(f,re);b.controls(f,re);a.reset();b.reset();
+        for(int block=0;block<200;++block){
+            unsigned n=1+rnd()%64;float buf[64];
+            if(rnd()%4==0){f[rnd()%8]=int(rnd()%128);if(rnd()%3==0){re[0]=int(rnd()%5);re[rnd()%8]=int(rnd()%128);re[3]|=32;}a.controls(f,re);b.controls(f,re);}
+            if(rnd()%6==0){int note=30+int(rnd()%60);a.trigger(note);b.trigger(note);}
+            for(unsigned i=0;i<n;++i)buf[i]=rnd()%3?float(rnd()>>8)/16777216.f-.25f:0;
+            float expected[64];for(unsigned i=0;i<n;++i)expected[i]=a.process(buf[i]);
+            b.process(buf,n);
+            for(unsigned i=0;i<n;++i)assert(std::abs(buf[i]-expected[i])<1e-4f);
+        }
+    }
 }

@@ -56,7 +56,9 @@ class TrackFx {
     void coefficients();
     void resonator_coefficients();
     void clear_resonator();
-    float resonator(float);
+    float resonator(float,unsigned clock);
+    void control_step();
+    template<bool drive,bool low,bool high> unsigned filter_span(float*,unsigned);
 public:
     TrackFx(){reset();}
     void reset();
@@ -67,6 +69,11 @@ public:
     // each, in this order, per sample; process() remains the neutral wrapper.
     float process_resonator(float);
     float process_filter(float);
+    // Block form of process(): identical output to n calls of process() as long
+    // as controls() and trigger() are only called between blocks. The resonator
+    // and filter run span by span between 16-sample control points, with filter
+    // state kept in registers (cheaper on the Seed than per-sample calls).
+    void process(float* io,unsigned n);
     float envelope()const{return envelope_;}
     float high_cutoff()const{return hp_hz_;}
     float low_cutoff()const{return lp_hz_;}

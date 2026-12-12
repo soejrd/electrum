@@ -97,8 +97,10 @@ default on for sixteen tracks): filter swept by its envelope at moderate
 resonance, LFO1 (sine) on filter BASE and LFO2 (triangle) on pan every 16
 frames, an FX-insert drive cycling through the six types, and resonators on
 TRX_CH (modal), TRX_RS (string) and TRX_B2 (chord). Each report line then shows
-`fx` (filter, resonator and LFOs), `ins` (FX insert) and `amp` per track. TrackFx
-hot functions and the inline chain code run from ITCM (64,040 of 64 KB).
+`fx` (filter, resonator and LFOs), `ins` (FX insert) and `amp` per track. The
+bench runs TrackFx with its block `process(io,n)` in spans between control
+points. TrackFx hot functions (block path, drive-off filter spans, modal
+batches) and the inline chain code run from ITCM.
 
 Host regression (desktop, MDKIT tables present), from the repository root:
 
