@@ -26,6 +26,27 @@ static constexpr size_t block_size=34;
 #endif
 using Log=daisy::Logger<BENCH_LOG_INTERNAL?daisy::LOGGER_INTERNAL:daisy::LOGGER_EXTERNAL>;
 static std::uint32_t cycles(){return DWT->CYCCNT;}
+// Hands-free reflash: the host writes "md-dfu" to the report port and the main
+// loop restarts into the Daisy bootloader (it waits there until a flash; the
+// STM ROM DFU, the libDaisy default, cannot write QSPI).
+static constexpr char dfu_word[]="md-dfu";
+static volatile bool dfu_requested=false;
+static volatile unsigned dfu_match=0;
+static void usb_receive(std::uint8_t* data,std::uint32_t* length){
+    for(std::uint32_t i=0;i<*length;++i){
+        unsigned m=dfu_match;
+        m=data[i]==std::uint8_t(dfu_word[m])?m+1:data[i]==std::uint8_t(dfu_word[0])?1:0;
+        if(m==sizeof dfu_word-1){dfu_requested=true;m=0;}
+        dfu_match=m;
+    }
+}
+// DelayMs that leaves for the bootloader as soon as it is requested.
+static void wait_ms(std::uint32_t ms){
+    for(std::uint32_t t=0;t<ms;t+=10){
+        if(dfu_requested){seed.SetLed(true);daisy::System::ResetToBootloader(daisy::System::BootloaderMode::DAISY_INFINITE_TIMEOUT);}
+        seed.DelayMs(10);
+    }
+}
 static volatile std::uint64_t callback_cycles=0;
 static volatile std::uint32_t callback_worst=0,callbacks=0;
 
@@ -125,18 +146,19 @@ int main() {
     test->clock=cycles;
     if(BENCH_RAMP)test->requested_tracks=1;
     Log::StartLog(false); // do not wait for a host; lines are dropped until one connects
+    {daisy::UsbHandle usb;usb.SetReceiveCallback(usb_receive,BENCH_LOG_INTERNAL?daisy::UsbHandle::FS_INTERNAL:daisy::UsbHandle::FS_EXTERNAL);}
     std::uint32_t previous=cycles();
     seed.StartAudio(AudioCallback);
     // After the 1 s start light: CPU report on the Seed LED, repeating: N short blinks = peak audio-callback
     // load over the last cycle, in tens of percent (3 blinks = up to 30%).
     // 10 blinks means the callback ran out of time: expect crackle.
     for(;;){
-        seed.SetLed(false);seed.DelayMs(1500);
+        seed.SetLed(false);wait_ms(1500);
         const int blinks=std::clamp(int(std::ceil(load.GetMaxCpuLoad()*10)),1,10);
         load.Reset();
         const float peak=report(previous);
         if(BENCH_RAMP&&test->active_tracks()==test->requested_tracks&&peak<.8f&&test->requested_tracks<AudioTest::tracks)
             test->requested_tracks=test->requested_tracks+1;
-        for(int i=0;i<blinks;++i){seed.SetLed(true);seed.DelayMs(150);seed.SetLed(false);seed.DelayMs(250);}
+        for(int i=0;i<blinks;++i){seed.SetLed(true);wait_ms(150);seed.SetLed(false);wait_ms(250);}
     }
 }

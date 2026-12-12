@@ -69,6 +69,10 @@ wait for a host; lines are dropped while none is connected. Build with
 `BENCH_LOG_INTERNAL=1` to print on the Seed's own micro-USB instead.
 To reflash,
 start `dfu-util -w ...` first, then replug J1: the bootloader listens ~2 s.
+Without a replug: write `md-dfu` to the report port (for example
+`printf md-dfu > /dev/tty.usbmodem*`) and the bench restarts into the Daisy
+bootloader, which waits until a flash arrives. Do not hold BOOT while pressing
+RESET: that enters the STM32 ROM DFU, which cannot write QSPI.
 
 ## Sixteen-track stress kit (V01 load)
 
