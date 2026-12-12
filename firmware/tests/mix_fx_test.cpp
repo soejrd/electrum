@@ -75,5 +75,16 @@ int main(){
     c[7]=127;master.controls(m,c);for(int i=0;i<44100;++i){left=right=.5f;master.process(left,right,0,false);}assert(left<.1f);
     // External sidechain is independent of the audible mix level.
     master.reset();for(int i=0;i<44100;++i){left=right=.01f;master.process(left,right,1,true);}assert(left<.005f);
+    // tick()/last() (lazy, block-stepped) returns exactly what process() would
+    // have, across waves, modes, fades, triggers and control changes.
+    {unsigned rs=5;auto rn=[&]{rs^=rs<<13;rs^=rs>>17;rs^=rs<<5;return rs;};
+     for(int wave=0;wave<7;++wave)for(int mode=0;mode<5;++mode)for(int spd:{0,30,100,127})for(int fade:{0,64,100}){
+        FxValues v{{spd,11,fade,0,wave,30,mode,127}};Lfo p,q;p.controls(v,133);q.controls(v,133);p.reset(3);q.reset(3);
+        for(int i=0;i<3000;++i){
+            float x=p.process();q.tick();
+            if(i%16==0||rn()%50==0)assert(q.last()==x);
+            if(rn()%900==0){p.trigger();q.trigger();}
+            if(rn()%1500==0){FxValues w=v;w[0]=int(rn()%128);w[6]=int(rn()%5);p.controls(w,133);q.controls(w,133);}
+        }}}
     std::cout<<"PASS inserts, LFO timing/direction/waves/modes, send tails and compressor\n";
 }

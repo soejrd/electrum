@@ -9,19 +9,20 @@ namespace md {
 // vendor-src/daisysp) reduced to what TrackFx uses: drive 0, low and high
 // outputs only, and state that can be set when a bypassed stage re-engages.
 struct ChamberlinSvf {
-    float freq=.25f,damp=0,low=0,band=0,out_low=0,out_high=0;
-    void clear(){low=band=out_low=out_high=0;}
-    void process(float in){
+    float freq=.25f,damp=0,low=0,band=0;
+    void clear(){low=band=0;}
+    // One sample; returns the low (Low()) or high (High()) output.
+    template<bool high_out> float process(float in){
         float notch=in-damp*band;
-        low=low+freq*band;
-        float high=notch-low;
-        band=freq*high+band;
-        out_low=.5f*low;out_high=.5f*high;
-        notch=in-damp*band;
-        low=low+freq*band;
-        high=notch-low;
-        band=freq*high+band;
-        out_low+=.5f*low;out_high+=.5f*high;
+        float l=low+freq*band;
+        float h=notch-l;
+        float b=freq*h+band;
+        float out=.5f*(high_out?h:l);
+        notch=in-damp*b;
+        l=l+freq*b;
+        h=notch-l;
+        band=freq*h+b;low=l;
+        return out+.5f*(high_out?h:l);
     }
 };
 // DaisySP OnePole::Process with the mode fixed at compile time.

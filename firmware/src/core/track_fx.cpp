@@ -12,6 +12,8 @@ namespace {
 constexpr float fs=44100.f,pi=3.14159265358979323846f;
 float note_hz(float note){return 440.f*std::exp2((note-69)/12);}
 float clamp(float v,float a,float b){return std::clamp(v,a,b);}
+// Eight-control equality without a memcmp call (runs every 16 samples).
+bool same(const md::FxValues& a,const md::FxValues& b){int d=0;for(int i=0;i<8;++i)d|=a[i]^b[i];return d==0;}
 // Absolute logarithmic cutoff scale; endpoint bypass is handled separately.
 float filter_hz(float value){return 20.f*md::fast::exp2(value*(std::log2(14700.f/20.f)/127.f));}
 constexpr int chords[20][4]={{0,12,24,36},{0,7,12,19},{0,5,12,17},{0,4,7,12},{0,3,7,12},{0,2,7,12},{0,5,7,12},{0,3,6,12},{0,4,8,12},{0,4,7,9},{0,3,7,9},{0,4,7,11},{0,3,7,10},{0,4,7,10},{0,3,6,10},{0,3,6,9},{0,5,7,10},{0,4,7,14},{0,5,10,15},{0,1,2,3}};
@@ -41,7 +43,7 @@ void TrackFx::coefficients(){
         else if(stage_==2)envelope_=std::max(0.f,envelope_-float(T_FDEC_DEC[filter_[5]])/1073741824.f);
     }
     // The cutoffs do not depend on the trigger note.
-    if(cached_filter_==filter_&&cached_env_==envelope_)return;
+    if(same(cached_filter_,filter_)&&cached_env_==envelope_)return;
     cached_filter_=filter_;cached_env_=envelope_;
     drive_amount_=filter_[7]/127.f;
     drive_gain_=1+15*drive_amount_*drive_amount_;
@@ -90,7 +92,7 @@ void TrackFx::resonator_coefficients(){
     // Full trigger-key tracking, with TUNE transposing relative to MIDI 60.
     key_=float(note_-60);
     if(model_==0)return;
-    if(cached_model_==model_&&cached_reson_==reson_&&cached_key_==key_)return;
+    if(cached_model_==model_&&same(cached_reson_,reson_)&&cached_key_==key_)return;
     cached_model_=model_;cached_reson_=reson_;cached_key_=key_;
     float note=clamp(reson_[1]+key_,0,127),tone=reson_[4]/127.f,structure=reson_[5]/127.f;
     float t60=RS_T60_MS10[reson_[2]]*.0001f;
@@ -183,9 +185,9 @@ float TrackFx::process_filter(float value){
     // exactly transparent and costs nothing.
     if(!lp_bypass_){
         if(lp_warm_){lp_.low=value;lp_.band=0;lp1_.state=lp2_.state=value;lp_warm_=false;}
-        lp_.process(value);value=lp2_.process(lp1_.process(lp_.out_low));
+        value=lp2_.process(lp1_.process(lp_.process<false>(value)));
     }
-    if(!hp_bypass_){hp_.process(value);const float high=hp_.out_high;value=high-hp1_.process(high);}
+    if(!hp_bypass_){const float high=hp_.process<true>(value);value=high-hp1_.process(high);}
     ++clock_;
     if(!std::isfinite(value)){reset();return 0;}
     return clamp(value,-8,8);

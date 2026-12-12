@@ -66,17 +66,23 @@ private:
 };
 
 class Lfo {
+    // Phase in fixed point: one cycle = 2^40 (increment error < 5e-5 relative at
+    // the slowest rate). Integer steps keep double-precision math off the
+    // Seed's per-sample path; the wave converts the top 32 bits to float.
+    static constexpr int64_t one=int64_t(1)<<40;
     FxValues values_=lfo_defaults;
-    double phase_=0,increment_=0,travel_=0;
+    int64_t phase_=0,increment_=0;uint64_t travel_=0;
     float held_=0,random_value_=0,previous_random_=0,fade_=1,fade_delta_=0;
     uint32_t random_=1; bool active_=true;
-    // tick() records what process() would have returned; last() evaluates it
-    // only when asked (the instrument reads LFOs every 16 samples).
-    double tick_phase_=0;float tick_previous_=0,tick_random_=0,tick_fade_=0,frozen_=0;
-    bool ticked_=false,frozen_valid_=false;
+    // tick() only counts samples; the steps are applied when the value is
+    // read (the instrument reads LFOs every 16 samples). In the free-running
+    // modes the integer phase makes a multi-sample step exact.
+    uint32_t pending_=0;float last_=0;
+    bool ticked_=false,last_valid_=false;
     float next_random(){random_^=random_<<13;random_^=random_>>17;random_^=random_<<5;return float(random_>>8)/8388608.f-1;}
-    float wave_at(double phase,float previous,float random)const{
-        float p=float(phase);
+    static float turns(int64_t phase){return float(uint32_t(uint64_t(phase)>>8))*(1.f/4294967296.f);}
+    float wave_at(int64_t phase,float previous,float random)const{
+        float p=turns(phase);
         switch(values_[4]){
         case 1:return fast::sin_turns(p);
         case 2:return p<.5f?1.f:-1.f;
@@ -88,53 +94,70 @@ class Lfo {
         }
     }
     float wave()const{return wave_at(phase_,previous_random_,random_value_);}
+    int64_t start()const{return values_[4]==6?0:int64_t(values_[5])<<33;}   // SPH/128 of a cycle
     void step(){
         if(active_){
-            double next=phase_+increment_;if(next<0||next>=1){previous_random_=random_value_;random_value_=next_random();}
-            travel_+=std::abs(increment_);
-            if((values_[6]==3&&travel_>=1)||(values_[6]==4&&travel_>=.5)){
-                double limit=values_[6]==3?1:.5;double start=values_[4]==6?0:values_[5]/128.0;
-                next=start+(increment_<0?-limit:limit);active_=false;
+            int64_t next=phase_+increment_;if(next<0||next>=one){previous_random_=random_value_;random_value_=next_random();}
+            travel_+=uint64_t(increment_<0?-increment_:increment_);
+            if((values_[6]==3&&travel_>=uint64_t(one))||(values_[6]==4&&travel_>=uint64_t(one/2))){
+                const int64_t limit=values_[6]==3?one:one/2;
+                next=start()+(increment_<0?-limit:limit);active_=false;
             }
-            // |increment| < 1, so next is in (-1,2): one step wraps it exactly.
-            phase_=next<0?next+1:next>=1?next-1:next;
-            if(!active_&&phase_==0&&increment_>0)phase_=1;
+            // |increment| < one, so next is in (-one,2*one): one step wraps it.
+            phase_=next<0?next+one:next>=one?next-one:next;
+            if(!active_&&phase_==0&&increment_>0)phase_=one-1;   // hold just below a full cycle
         }
         fade_=std::clamp(fade_+fade_delta_,0.f,1.f);
     }
+    void advance(uint32_t n){
+        while(n&&active_&&values_[6]<3){
+            // At most one wrap in 16 steps: |increment| < one/32.
+            const uint32_t k=n<16u?n:16u;
+            int64_t next=phase_+int64_t(k)*increment_;
+            if(next<0||next>=one){previous_random_=random_value_;random_value_=next_random();next=next<0?next+one:next-one;}
+            phase_=next;travel_+=uint64_t(increment_<0?-increment_:increment_)*k;
+            if(fade_delta_!=0)for(uint32_t i=0;i<k;++i)fade_=std::clamp(fade_+fade_delta_,0.f,1.f);
+            n-=k;
+        }
+        while(n--)step();
+    }
+    // Apply the pending samples; last_ becomes the value of the final one.
+    void catch_up(){
+        if(!pending_)return;
+        advance(pending_-1);pending_=0;
+        const float value=values_[6]==2?held_:wave();
+        step();
+        last_=value*fade_*(values_[7]-64);last_valid_=true;
+    }
     // Keep last() equal to the ticked value across control changes and triggers.
-    void freeze(){if(ticked_&&!frozen_valid_){frozen_=last();frozen_valid_=true;}}
+    void freeze(){catch_up();}
 public:
-    void reset(unsigned seed=1){phase_=travel_=0;held_=0;fade_=1;active_=values_[6]<3;random_=seed?seed:1;previous_random_=random_value_=next_random();ticked_=frozen_valid_=false;}
+    void reset(unsigned seed=1){phase_=0;travel_=0;held_=0;fade_=1;active_=values_[6]<3;random_=seed?seed:1;previous_random_=random_value_=next_random();ticked_=last_valid_=false;pending_=0;}
     void controls(const FxValues& v,int bpm){
         freeze();
         if(v[6]!=values_[6])active_=v[6]<3;
         values_=v;int speed=v[0]-64;
-        increment_=double(speed)*(1u<<(v[1]%12))*(v[1]<12?bpm:120)/(60.0*512*44100);
+        increment_=int64_t(std::llround(double(speed)*(1u<<(v[1]%12))*(v[1]<12?bpm:120)/(60.0*512*44100)*double(one)));
         int f=v[2]-64;float seconds=.01f*std::pow(1000.f,std::abs(f)/64.f);
         fade_delta_=f?float((f<0?1:-1)/(seconds*44100)):0;
         if(!f)fade_=1;
     }
     void trigger(){
         freeze();
-        int mode=values_[6];if(mode==1||mode==3||mode==4){phase_=values_[4]==6?0:values_[5]/128.0;travel_=0;active_=true;}
+        int mode=values_[6];if(mode==1||mode==3||mode==4){phase_=start();travel_=0;active_=true;}
         if(mode==2)held_=wave();
         fade_=values_[2]<64?0:1;
     }
     float process(){
+        catch_up();
         float value=values_[6]==2?held_:wave();
         step();
         return value*fade_*(values_[7]-64);
     }
     // Advance one sample without evaluating the wave; last() returns what
     // process() would have returned for that sample (0 before the first tick).
-    void tick(){tick_phase_=phase_;tick_previous_=previous_random_;tick_random_=random_value_;step();tick_fade_=fade_;ticked_=true;frozen_valid_=false;}
-    float last()const{
-        if(frozen_valid_)return frozen_;
-        if(!ticked_)return 0;
-        float value=values_[6]==2?held_:wave_at(tick_phase_,tick_previous_,tick_random_);
-        return value*tick_fade_*(values_[7]-64);
-    }
+    void tick(){++pending_;ticked_=true;}
+    float last(){catch_up();return ticked_&&last_valid_?last_:0.f;}
 };
 
 // Shared buses. All delay and predelay capacity is allocated before playback.
