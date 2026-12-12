@@ -155,6 +155,12 @@ int main() {
     {daisy::UsbHandle usb;usb.SetReceiveCallback(usb_receive,BENCH_LOG_INTERNAL?daisy::UsbHandle::FS_INTERNAL:daisy::UsbHandle::FS_EXTERNAL);}
     std::uint32_t previous=cycles();
     seed.StartAudio(AudioCallback);
+    // Headphones: enable the carrier's PAM8908 (EN on Seed D7, pulled low by
+    // default) once the codec is running, as docs/hardware/audio.md asks.
+    static daisy::GPIO headphones;
+    seed.DelayMs(300);
+    headphones.Init(daisy::seed::D7,daisy::GPIO::Mode::OUTPUT);
+    headphones.Write(true);
     // After the 1 s start light: CPU report on the Seed LED, repeating: N short blinks = peak audio-callback
     // load over the last cycle, in tens of percent (3 blinks = up to 30%).
     // 10 blinks means the callback ran out of time: expect crackle.

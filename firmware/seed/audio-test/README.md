@@ -8,8 +8,8 @@ MIDI or transport needed. The pattern, per-track levels and delay/reverb sends
 are tables at the top of `audio_test.h`.
 
 AUDIO OUT 1 (left) and AUDIO OUT 2 (right) carry the stereo mix, so CN2 tip/ring
-on the carrier. Headphones stay silent: this test does not drive Seed D7, so the
-PAM8908 stays disabled.
+on the carrier. The headphone amplifier (PAM8908, EN on Seed D7) is enabled
+300 ms after audio starts, so the headphone jack carries the same mix.
 
 The default filter and resonator pages are exactly transparent (track_fx.cpp
 bypasses both at BASE=0 / WIDTH=127, verified bit-identical on desktop), so the
