@@ -1,0 +1,13 @@
+# Panel MCU (STM32G0B1RCT6) LED and power test. See README.md.
+GCC_PATH ?= ../../vendor/arm-gnu-toolchain-15.3.rel2/bin
+CC = "$(GCC_PATH)/arm-none-eabi-gcc"
+CFLAGS = -mcpu=cortex-m0plus -mthumb -O2 -g -std=gnu11 -Wall -Wextra -Werror -ffreestanding \
+         -ffunction-sections -nostartfiles -nostdlib
+build/led_test.bin: main.c link.ld Makefile
+	mkdir -p build
+	$(CC) $(CFLAGS) -T link.ld -Wl,--gc-sections,-Map=build/led_test.map main.c -lgcc -o build/led_test.elf
+	"$(GCC_PATH)/arm-none-eabi-objcopy" -O binary build/led_test.elf $@
+	"$(GCC_PATH)/arm-none-eabi-size" build/led_test.elf
+clean:
+	rm -rf build
+.PHONY: clean
