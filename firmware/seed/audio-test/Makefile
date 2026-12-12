@@ -48,4 +48,6 @@ endif
 ifdef BENCH_LISTEN
 C_DEFS += -DBENCH_LISTEN=$(BENCH_LISTEN)
 endif
+# sqrtf etc. as single FPU instructions, without the errno branch (no code reads errno).
+OPT = -O2 -fno-math-errno
 include $(SYSTEM_FILES_DIR)/Makefile

@@ -64,7 +64,9 @@ public:
     // Block form of process(): same arithmetic, with the drive type chosen
     // once per block instead of per sample. controls() only between blocks.
     void process(float* io,unsigned n){
-        for(unsigned i=0;i<n;++i)io[i]=reduce(io[i]);
+        // SRR and BITS off (the usual case): reduce() only tracks the input.
+        if(period_>1||levels_>0)for(unsigned i=0;i<n;++i)io[i]=reduce(io[i]);
+        else if(n){held_=io[n-1];remaining_=0;}
         if(drive_){
             switch(type_){
             case 0:drive_block<0>(io,n);break;
