@@ -143,7 +143,7 @@ public:
     inline static constexpr float levels[tracks]={.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f};
     inline static constexpr float delay_send[tracks]={0,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,0,.1f,.1f};
     inline static constexpr float reverb_send[tracks]={.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f};
-    static constexpr float master=BENCH_LISTEN?.35f:.5f;
+    static constexpr float master=BENCH_LISTEN?.2f:.5f;
     static constexpr std::size_t voice_bytes=12288; // largest here: PI voices, ~10.9 KB
 #else
     static constexpr unsigned tracks=5;
@@ -230,7 +230,7 @@ private:
     // Every 16 frames, as the instrument does: LFO1 -> filter BASE, LFO2 -> pan.
     static void chain_modulate(Track& k,bool filter_on=true){
         md::FxValues f=filter_on?k.filter:md::filter_defaults,a=k.amp_values;
-        f[0]=std::clamp(f[0]+int(std::lround(k.lfo[0].last())),0,127);
+        if(filter_on)f[0]=std::clamp(f[0]+int(std::lround(k.lfo[0].last())),0,127); // dry bars stay fully bypassed
         a[6]=std::clamp(a[6]+int(std::lround(k.lfo[1].last())),0,127);
         k.fx.controls(f,k.reson);
         if(a!=k.amp_modulated){k.amp.controls(a,bpm);k.amp_modulated=a;}

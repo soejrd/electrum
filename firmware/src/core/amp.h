@@ -10,6 +10,7 @@ class Amp {
     FxValues values_=amp_defaults;
     float level_=0,start_=0,phase_=0,progress_=0,attack_=1,decay_=1,curve_=1,freq_=2,increment_=2/44100.f,depth_=0,volume_=1;
     unsigned remaining_=0;
+    int bpm_=0;bool configured_=false;
     int stage_=0;
     bool gated_=false;
     void enter(int stage){stage_=stage;progress_=0;start_=level_;}
@@ -19,13 +20,21 @@ class Amp {
 public:
     float left=1,right=1;
     void reset(){level_=phase_=progress_=0;stage_=0;remaining_=0;gated_=false;}
+    // Only the terms whose control changed are recomputed (same values as a
+    // full recompute): LFO pan modulation calls this every 16 samples.
     void controls(const FxValues& v,int bpm){
-        values_=v;attack_=v[0]==0?1:1.f/(44.1f*std::pow(10000.f,v[0]/127.f));
-        decay_=1.f/(220.5f*std::pow(4000.f,v[1]/127.f));
-        curve_=std::pow(4.f,(v[3]-64)/64.f);freq_=amp_frequency(v[4],bpm);increment_=freq_/44100.f;depth_=v[5]/127.f;volume_=v[7]/127.f;
-        float pan=std::clamp((v[6]-64)/63.f,-1.f,1.f);
-        // Equal-power pan, unity per channel at centre (preserves old mix gain).
-        left=std::sqrt(2.f)*std::cos((pan+1)*.7853981634f);right=std::sqrt(2.f)*std::sin((pan+1)*.7853981634f);
+        const bool all=!configured_||bpm!=bpm_;
+        if(all||v[0]!=values_[0])attack_=v[0]==0?1:1.f/(44.1f*std::pow(10000.f,v[0]/127.f));
+        if(all||v[1]!=values_[1])decay_=1.f/(220.5f*std::pow(4000.f,v[1]/127.f));
+        if(all||v[3]!=values_[3])curve_=std::pow(4.f,(v[3]-64)/64.f);
+        if(all||v[4]!=values_[4]){freq_=amp_frequency(v[4],bpm);increment_=freq_/44100.f;}
+        depth_=v[5]/127.f;volume_=v[7]/127.f;
+        if(all||v[6]!=values_[6]){
+            float pan=std::clamp((v[6]-64)/63.f,-1.f,1.f);
+            // Equal-power pan, unity per channel at centre (preserves old mix gain).
+            left=std::sqrt(2.f)*std::cos((pan+1)*.7853981634f);right=std::sqrt(2.f)*std::sin((pan+1)*.7853981634f);
+        }
+        values_=v;bpm_=bpm;configured_=true;
     }
     void trigger(unsigned gate){level_=0;remaining_=gate;gated_=true;enter(1);}
     float process(float in){return step(in);}

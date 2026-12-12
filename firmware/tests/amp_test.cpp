@@ -31,4 +31,15 @@ int main(){
    for(unsigned i=0;i<n;++i)assert(x[i]==y[i]);
   }
  }
+ // Incremental controls() equals a full recompute (forced by a tempo change).
+ {
+  md::Amp p,q;auto w=md::amp_defaults;int bpm=120;p.controls(w,bpm);q.controls(w,bpm);p.trigger(20000);q.trigger(20000);
+  for(int step=0;step<3000;++step){
+   const unsigned c=rnd()%8;w[c]=int(rnd()%128);if(rnd()%50==0)bpm=60+int(rnd()%120);
+   if(rnd()%40==0){unsigned g=rnd()%3000;p.trigger(g);q.trigger(g);}
+   p.controls(w,bpm);q.controls(w,bpm+1);q.controls(w,bpm);
+   assert(p.left==q.left&&p.right==q.right);
+   for(int i=0;i<16;++i){const float x=float(int(rnd()%2001)-1000)/1000.f;assert(p.process(x)==q.process(x));}
+  }
+ }
 }
