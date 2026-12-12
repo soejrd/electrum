@@ -17,7 +17,7 @@ static float DTCM_MEM_SECTION reverb_memory[BenchSends::reverb_floats];
 // 34 output frames at 48 kHz need ~31.2 engine frames, so each callback runs at
 // most one 32-frame engine/voice block. 48 needed ~44.1, so about four in ten
 // callbacks ran two blocks and the peak load was ~1.45x the average.
-static constexpr size_t block_size=34;
+static constexpr size_t block_size=BENCH_BLOCK+2; // 48 kHz frames; covers one 44.1 kHz render block
 // Profile report over USB serial (CDC). LOGGER_EXTERNAL is the Seed USB_HS
 // header pins, which the carrier routes to J1 (the bootloader port); build with
 // BENCH_LOG_INTERNAL=1 to use the Seed's own micro-USB instead.

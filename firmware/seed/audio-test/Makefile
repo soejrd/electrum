@@ -40,6 +40,10 @@ endif
 ifdef BENCH_CHAIN
 C_DEFS += -DBENCH_CHAIN=$(BENCH_CHAIN)
 endif
+# make BENCH_BLOCK=64: render 64 engine frames at a time (callback 66 frames).
+ifdef BENCH_BLOCK
+C_DEFS += -DBENCH_BLOCK=$(BENCH_BLOCK)
+endif
 # make BENCH_LISTEN=1 (with BENCH_TRACKS=16): four tracks, filter on/off per bar.
 ifdef BENCH_LISTEN
 C_DEFS += -DBENCH_LISTEN=$(BENCH_LISTEN)

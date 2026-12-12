@@ -19,6 +19,12 @@
 // BENCH_LISTEN=1 (with BENCH_TRACKS=16): a listening build. Four tracks
 // (BD, SD, CP, CH) at a lower master, no resonator, insert drive off, and the
 // chain filter switched on and off every bar (on in odd bars: 1, 3, ...).
+// BENCH_BLOCK: engine frames per render() (default 32). Larger blocks spread
+// the fixed per-track work of a render over more frames; the Seed callback
+// then grows with it (main.cpp).
+#ifndef BENCH_BLOCK
+#define BENCH_BLOCK 32
+#endif
 #ifndef BENCH_LISTEN
 #define BENCH_LISTEN 0
 #endif
@@ -143,7 +149,7 @@ public:
     inline static constexpr float levels[tracks]={.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f,.3f};
     inline static constexpr float delay_send[tracks]={0,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,0,.1f,.1f};
     inline static constexpr float reverb_send[tracks]={.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f,.1f};
-    static constexpr float master=BENCH_LISTEN?.2f:.5f;
+    static constexpr float master=.2f; // headphone amp is on and has no volume control;
     static constexpr std::size_t voice_bytes=12288; // largest here: PI voices, ~10.9 KB
 #else
     static constexpr unsigned tracks=5;
@@ -244,7 +250,7 @@ private:
     Track tracks_[tracks]={Track{suffixes[0]},Track{suffixes[1]},Track{suffixes[2]},Track{suffixes[3]},Track{suffixes[4]}};
 #endif
     BenchSends sends_;
-    static constexpr unsigned block=32;
+    static constexpr unsigned block=BENCH_BLOCK;
     float out_[2][block]{};
     unsigned out_pos_=block;
     std::uint64_t frame_=0,step_count_=0;
