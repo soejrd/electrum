@@ -16,6 +16,8 @@ must keep that `md-boot` path**; without it only the SWDIO/SWCLK/NRST pads remai
 ## Use
 
 Build the [LED test](../../g0/led-test/README.md) first; its image is embedded here.
+For another program, such as the [light show](../../g0/light-show/README.md), pass its
+`.bin` as `G0_IMAGE`.
 
 ```sh
 make LIBDAISY_DIR=/tmp/md-libDaisy GCC_PATH=/tmp/md-arm-gnu/bin -j4

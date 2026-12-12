@@ -40,7 +40,7 @@
 | `firmware/machines.json` | Generated playable catalog (MD and M2K) |
 | `firmware/vendor-src/mono2k/` | Imported engines, license and provenance |
 | `firmware/docs/dependency-audit.*` | Generated private-table dependency inventory |
-| `firmware/g0/led-test/` | Panel STM32G0B1 LED and power bench test |
+| `firmware/g0/` | Panel STM32G0B1 bench programs: LED/power test, light show with button test, shared `common/` |
 | `firmware/seed/g0-flasher/` | Seed program that loads the panel STM32 through USB-C |
 | `firmware/tests/` | Native checks |
 | `simulator/README.md` | Emulator launch and controls |
