@@ -33,4 +33,7 @@ C_INCLUDES = -I../../src -I../../vendor-src/daisysp -I../../vendor-src/daisysp/U
 # Profile log port: 0 = carrier J1 (Seed USB_HS pins), 1 = Seed micro-USB.
 BENCH_LOG_INTERNAL ?= 0
 C_DEFS += -DBENCH_LOG_INTERNAL=$(BENCH_LOG_INTERNAL) -DBENCH_TRACKS=$(BENCH_TRACKS)
+ifeq ($(BENCH_TRACKS),16)
+C_DEFS += -DMD_TRX_B2_SINE_SPLIT
+endif
 include $(SYSTEM_FILES_DIR)/Makefile

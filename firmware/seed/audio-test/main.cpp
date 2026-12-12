@@ -56,6 +56,11 @@ extern "C" unsigned char _sitcm_text[],_eitcm_text[],_siitcm_text[];
 extern "C" unsigned char _sd2_tables[],_ed2_tables[],_sid2_tables[];
 #if BENCH_TRACKS==16
 extern "C" unsigned char _ssdram_tables[],_esdram_tables[],_sisdram_tables[];
+// Fast-RAM copy of the TRX B2 sine (md_trx_b2_sine.h): lower half in D2 SRAM
+// (bench16_qspi.lds .d2_bss), upper half in AXI SRAM. Filled from the SDRAM
+// table before any voice runs.
+extern "C" const std::uint32_t md_trx_b2_sine[32768];
+extern "C" { std::uint32_t md_trx_b2_sine_lo[16384],md_trx_b2_sine_hi[16384]; }
 #endif
 __attribute__((constructor(101))) static void fast_copy() {
     // The tables reach into D2 SRAM2. Under the bootloader SystemInit is skipped,
@@ -134,6 +139,7 @@ int main() {
     seed.SetAudioBlockSize(block_size);
 #if BENCH_TRACKS==16
     for(unsigned char *d=_ssdram_tables,*s=_sisdram_tables;d!=_esdram_tables;)*d++=*s++; // ~2.6 MB, QSPI -> SDRAM
+    for(unsigned i=0;i<16384;++i){md_trx_b2_sine_lo[i]=md_trx_b2_sine[i];md_trx_b2_sine_hi[i]=md_trx_b2_sine[16384+i];}
     __DSB();
 #endif
     test=new(test_storage) AudioTest;
