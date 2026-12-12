@@ -28,7 +28,15 @@ public:
         left=std::sqrt(2.f)*std::cos((pan+1)*.7853981634f);right=std::sqrt(2.f)*std::sin((pan+1)*.7853981634f);
     }
     void trigger(unsigned gate){level_=0;remaining_=gate;gated_=true;enter(1);}
-    float process(float in){
+    float process(float in){return step(in);}
+    // Block form: n calls of process() on a local copy, so the state stays in
+    // registers instead of being reloaded around every output store.
+    void process(float* io,unsigned n){Amp a=*this;for(unsigned i=0;i<n;++i)io[i]=a.step(io[i]);*this=a;}
+private:
+#if defined(__GNUC__)
+    __attribute__((always_inline))
+#endif
+    inline float step(float in){
         if(gated_&&remaining_--==0){gated_=false;if(values_[2]!=0)enter(3);}
         if(stage_==1){progress_=std::min(1.f,progress_+attack_);level_=start_+(1-start_)*shape(progress_);if(progress_>=1)enter(values_[2]==1&&gated_?2:3);}
         else if(stage_==2){if(values_[2]!=1||!gated_)enter(3);}
@@ -42,5 +50,6 @@ public:
         phase_+=increment_;if(phase_>=1)phase_-=1;
         return in*level_*volume_*gain;
     }
+public:
 };
 }

@@ -19,4 +19,16 @@ int main(){
   for(int i=0;i<9;++i){assert(std::abs(md::amp_frequency(i,bpm)-bpm/120.f*(1<<i))<.001f);}
  }
  assert(md::migrate_amp_frequency(0)==1);assert(md::migrate_amp_frequency(7)==8);
+ // Block process() equals per-sample process() across modes, curves, tremolo and triggers.
+ unsigned seed=3;auto rnd=[&seed]{seed^=seed<<13;seed^=seed>>17;seed^=seed<<5;return seed;};
+ for(int run=0;run<200;++run){
+  auto w=md::amp_defaults;for(int c=0;c<8;++c)if(rnd()%2)w[c]=int(rnd()%128);
+  md::Amp p,q;p.controls(w,120);q.controls(w,120);
+  for(int block=0;block<60;++block){
+   unsigned n=1+rnd()%48;float x[48],y[48];for(unsigned i=0;i<n;++i)x[i]=y[i]=float(int(rnd()%2001)-1000)/1000.f;
+   if(rnd()%5==0){unsigned g=rnd()%3000;p.trigger(g);q.trigger(g);}
+   for(unsigned i=0;i<n;++i)x[i]=p.process(x[i]);q.process(y,n);
+   for(unsigned i=0;i<n;++i)assert(x[i]==y[i]);
+  }
+ }
 }

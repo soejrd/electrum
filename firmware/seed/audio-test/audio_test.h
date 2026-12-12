@@ -322,10 +322,15 @@ public:
                 k.insert.process(voice,frames);
                 lap(stage+stage_insert,last);
             }
-            for(unsigned i=0;i<frames;++i){
-                if(hit&&int(i)==trig_at[t])k.amp.trigger(gate);
-                float y=k.amp.process(voice[i]);
-                dry[i]+=y*levels[t];dsend[i]+=y*delay_send[t];rsend[i]+=y*reverb_send[t];
+            // Amp per block, split at the hit (same as triggering per sample).
+            if(hit&&trig_at[t]>=0){
+                const unsigned at=unsigned(trig_at[t]);
+                k.amp.process(voice,at);k.amp.trigger(gate);k.amp.process(voice+at,frames-at);
+            }
+            else k.amp.process(voice,frames);
+            {
+                const float level=levels[t],ds=delay_send[t],rs=reverb_send[t];
+                for(unsigned i=0;i<frames;++i){const float y=voice[i];dry[i]+=y*level;dsend[i]+=y*ds;rsend[i]+=y*rs;}
             }
             lap(stage+stage_amp,last);
         }
