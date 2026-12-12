@@ -43,5 +43,8 @@ Panel text appears with the prefix `panel|`.
 - The first block is written last, so an interrupted load leaves the chip blank and
   the ROM loader returns at the next power-up.
 
-**Status, 12 December 2026:** builds; the loader protocol passes a simulated-chip
-test (`firmware/tests/stm32_rom_test.cpp`). Not yet run on the board.
+**Status, 12 December 2026:** works on the owner's board: `probe` found ROM protocol 3.1,
+chip ID 0x467 and blank flash; `flash` wrote, verified and started the LED test; `boot`
+returned to the ROM loader and a second `flash` succeeded. The protocol also passes a
+simulated-chip test (`firmware/tests/stm32_rom_test.cpp`). A cold start of the loaded
+firmware after replugging is not yet checked.

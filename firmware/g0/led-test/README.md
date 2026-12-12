@@ -19,4 +19,11 @@ readings as text. Load it with the [Seed flasher](../../seed/g0-flasher/README.m
 
 Build: `make GCC_PATH=/tmp/md-arm-gnu/bin` (symlink as in `firmware/CLAUDE.md`).
 
-**Status, 12 December 2026:** compiles (about 6 KB); not yet run on the board.
+**Status, 12 December 2026:** runs on the owner's board, powered from the Mac. Reported:
+USB input 5.23 V (3 A advertised), panel 3.28 V, Seed 3.22 V, no eFuse fault, 26 C,
+unchanged with all 26 LEDs lit at level 8. LED appearance and current await the owner.
+
+5.23 V is above the 4.80-5.15 V start window and the 5.20 V shutdown limit planned in
+[power behavior](../../../docs/hardware/power.md#startup-behavior), and within the
+eFuse's calculated overvoltage range (5.194-5.393 V). Check it with a meter and settle
+those limits before panel firmware takes over PB12. ADC accuracy is not calibrated.
