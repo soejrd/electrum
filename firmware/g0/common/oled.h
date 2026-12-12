@@ -4,6 +4,7 @@
  * Include after panel.h. */
 static uint8_t oled_address; static uint32_t oled_errors;
 static uint8_t oled_front[1024],oled_packet[135],oled_dirty,oled_page; static unsigned oled_sent; static uint32_t oled_since; static int oled_busy,oled_slow;
+static unsigned oled_length; static int oled_look_dirty,oled_commands; static uint8_t oled_level=5,oled_invert,oled_off; /* level 1..10 */
 
 static void oled_bus(void){
     I2C1(0x00)=0; (void)I2C1(0x00);
@@ -28,7 +29,7 @@ static void oled_find(void){
         0xDA,0x12, 0x81,0x40, 0xD9,0xD3, 0xDB,0x20, 0x2E, 0xA4, 0xA6, 0xAF};
     oled_bus();
     for(uint8_t a=0x3C;a<=0x3D;++a)
-        if(oled_write(a,0,0)&&oled_write(a,setup,sizeof setup)){ oled_address=a; oled_dirty=0xFF; return; }
+        if(oled_write(a,0,0)&&oled_write(a,setup,sizeof setup)){ oled_address=a; oled_dirty=0xFF; oled_look_dirty=1; return; }
 }
 static void oled_start(void){
     RCC_APBENR1|=1u<<21; (void)RCC_APBENR1;
@@ -56,21 +57,35 @@ static void oled_show(const uint8_t* image){
     for(unsigned p=0;p<8;++p)for(unsigned x=0;x<128;++x)
         if(oled_front[p*128+x]!=image[p*128+x]){ oled_front[p*128+x]=image[p*128+x]; oled_dirty|=(uint8_t)(1u<<p); }
 }
+static void oled_look(unsigned step,int inverted,int off){
+    if(step==oled_level&&inverted==oled_invert&&off==oled_off)return;
+    oled_level=(uint8_t)step; oled_invert=(uint8_t)inverted; oled_off=(uint8_t)off; oled_look_dirty=1;
+}
+static void oled_send(void){
+    oled_sent=0; oled_since=ms(); oled_busy=1;
+    I2C1(0x1C)=0x3F38u;
+    I2C1(0x04)=((uint32_t)oled_address<<1)|(oled_length<<16)|(1u<<25)|(1u<<13);
+}
 static void oled_service(void){
     if(!oled_address)return;
     if(oled_busy){
         const uint32_t s=I2C1(0x18);
         if((s&0x310u)||ms()-oled_since>100){ oled_lost(); return; }
-        if((s&(1u<<1))&&oled_sent<sizeof oled_packet)I2C1(0x28)=oled_packet[oled_sent++];
-        if(s&(1u<<5)){ I2C1(0x1C)=1u<<5; oled_busy=0; oled_dirty&=(uint8_t)~(1u<<oled_page); }
+        if((s&(1u<<1))&&oled_sent<oled_length)I2C1(0x28)=oled_packet[oled_sent++];
+        if(s&(1u<<5)){ I2C1(0x1C)=1u<<5; oled_busy=0; if(!oled_commands)oled_dirty&=(uint8_t)~(1u<<oled_page); }
         return;
+    }
+    if(oled_look_dirty){ /* contrast, plus gentler drive for the lowest steps */
+        static const uint8_t contrast[10]={0,12,16,36,64,92,124,164,208,255};
+        const uint8_t look[9]={0x00,0x81,contrast[(oled_level-1u)%10],0xD9,oled_level<3?0x11:0xD3,0xDB,oled_level<3?0x00:0x20,
+            oled_invert?0xA7:0xA6,oled_off?0xAE:0xAF};
+        for(unsigned i=0;i<sizeof look;++i)oled_packet[i]=look[i];
+        oled_look_dirty=0; oled_commands=1; oled_length=sizeof look; oled_send(); return;
     }
     if(!oled_dirty)return;
     while(!(oled_dirty>>oled_page&1))oled_page=(oled_page+1)&7;
     const uint8_t head[7]={0x80,(uint8_t)(0xB0|oled_page),0x80,0x00,0x80,0x10,0x40}; /* page, column 0, then data */
     for(unsigned i=0;i<7;++i)oled_packet[i]=head[i];
     for(unsigned i=0;i<128;++i)oled_packet[7+i]=oled_front[oled_page*128+i];
-    oled_sent=0; oled_since=ms(); oled_busy=1;
-    I2C1(0x1C)=0x3F38u;
-    I2C1(0x04)=((uint32_t)oled_address<<1)|(sizeof oled_packet<<16)|(1u<<25)|(1u<<13);
+    oled_commands=0; oled_length=sizeof oled_packet; oled_send();
 }

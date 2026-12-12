@@ -193,6 +193,9 @@ __attribute__((noreturn)) void Reset_Handler(void){
     main(); for(;;){}
 }
 static void Fault(void){ for(;;){} }
+/* A flash write cut off by power loss can read back as a double ECC error, which
+ * raises NMI. Clear it and go on; the settings store rejects the bad record. */
+static void Nmi(void){ if(R(0x40022018)>>31)R(0x40022018)=1u<<31; else for(;;){} }
 __attribute__((section(".isr"),used)) static const void* const vectors[48]={
-    _estack,(const void*)Reset_Handler,(const void*)Fault,(const void*)Fault,
+    _estack,(const void*)Reset_Handler,(const void*)Nmi,(const void*)Fault,
 };

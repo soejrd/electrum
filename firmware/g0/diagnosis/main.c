@@ -5,6 +5,7 @@ static void background(void);
 #define PANEL_BACKGROUND() background()
 #include "../common/panel.h"
 #include "../common/oled.h"
+#include "../common/store.h"
 #include "screens.h"
 #include <math.h>
 
@@ -18,20 +19,41 @@ static struct diag diag;
 static uint8_t frame_buffer[1024];
 
 static float now_f;             /* seconds, effect time */
-static float speed=1,hue_shift,level=12;
-enum { LEVEL_LIMIT=40, MODES=5 };
-static unsigned mode_now;
+static const uint8_t light_level[10]={2,4,6,9,12,16,21,27,33,40}; /* of 255; 40 is the hard limit */
+static const float speed_of[4]={0,.4f,1,2.5f};
+enum { MODES=5 };
 static int dark;
-static const char* const mode_caps[MODES]={"RAINBOW FLOW","POND","AURORA","STEP SEQUENCER","CATCH THE LIGHT"};
-static const char* const mode_name[MODES]={"rainbow flow","pond","aurora","step sequencer","catch the light"};
 
-/* ---- Colour: linear wheel, so every hue draws the same current ---- */
+/* ---- Colour schemes ----
+ * Emitted light of 3 or 4 colours per scheme, in the order they follow each other.
+ * Each adds up to about 100, so every colour draws a similar current. */
 typedef struct{float r,g,b;} Colour;
 static Colour canvas[LEDS];
+static const struct{uint8_t count,rgb[4][3];} scheme[SCHEMES]={
+    {3,{{82,18,0},{62,38,0},{0,52,48}}},              /* citrus: orange, yellow, cyan */
+    {3,{{95,5,0},{82,18,0},{70,30,0}}},               /* ember: red, orange, amber */
+    {3,{{72,28,0},{50,20,0},{74,30,4}}},              /* amber: one colour, like the emulator */
+    {3,{{0,52,48},{0,25,75},{0,65,35}}},              /* lagoon: cyan, blue, teal */
+    {3,{{0,45,55},{28,36,36},{0,30,70}}},             /* ice: cyan, white, light blue */
+    {3,{{80,20,0},{75,4,21},{42,0,58}}},              /* dusk: orange, pink, violet */
+    {3,{{0,75,25},{45,50,5},{0,52,48}}},              /* mint: green, lime, cyan */
+    {3,{{100,0,0},{0,100,0},{0,0,100}}}};             /* rainbow */
+static Colour palette[4]; static unsigned palette_count=3;
+static int rainbow;
+static void use_scheme(unsigned n){ /* output() squares, so store square roots */
+    palette_count=scheme[n].count; rainbow=n==SCHEMES-1;
+    for(unsigned i=0;i<palette_count;++i)
+        palette[i]=(Colour){sqrtf(scheme[n].rgb[i][0]*.01f),sqrtf(scheme[n].rgb[i][1]*.01f),sqrtf(scheme[n].rgb[i][2]*.01f)};
+}
 static float wrap(float v){ return v-floorf(v); }
+/* Position 0..1 round the scheme. Colours hold for a while and cross over quickly
+ * with a small dip, which keeps yellow to cyan from turning into pale green. */
 static Colour wheel(float h){
-    h=wrap(h+hue_shift)*3; const float f=h-(int)h;
-    return h<1?(Colour){1-f,f,0}:h<2?(Colour){0,1-f,f}:(Colour){f,0,1-f};
+    h=wrap(h)*(float)palette_count; const unsigned a=(unsigned)h%palette_count,b=(a+1)%palette_count;
+    float f=h-(float)(unsigned)h,k=1;
+    if(!rainbow){ f=f<.3f?0:f>.7f?1:(f-.3f)*2.5f; f=f*f*(3-2*f); k=1-1.6f*f*(1-f); }
+    const Colour p=palette[a],q=palette[b];
+    return (Colour){(p.r+(q.r-p.r)*f)*k,(p.g+(q.g-p.g)*f)*k,(p.b+(q.b-p.b)*f)*k};
 }
 static void add(unsigned i,Colour c,float k){ canvas[i].r+=c.r*k; canvas[i].g+=c.g*k; canvas[i].b+=c.b*k; }
 static float wave(float turns){ /* smooth 0..1 */
@@ -69,7 +91,7 @@ static unsigned dot; static int dot_dir=1; static uint32_t dot_time; static floa
 
 static void draw_flow(void){
     for(unsigned i=0;i<LEDS;++i)
-        add(i,wheel(led_at[i].x/170+led_at[i].y/120-now_f*.16f),.45f+.35f*wave(led_at[i].x/90-now_f*.35f));
+        add(i,wheel(led_at[i].x/260+led_at[i].y/200-now_f*.07f),.45f+.35f*wave(led_at[i].x/90-now_f*.35f));
     draw_ripples(1.2f);
 }
 static void draw_pond(void){
@@ -92,8 +114,8 @@ static void draw_sequencer(uint32_t t){
     }
     for(unsigned i=0;i<16;++i){
         const int on=steps>>i&1;
-        if(on)add(i,wheel((float)i/16),.5f);
-        if(i==play_step){ if(on)add(i,(Colour){1,1,1},.7f); else add(i,wheel(.6f),.25f); }
+        if(on)add(i,wheel(i/4&1?.34f:0),.5f);
+        if(i==play_step){ if(on){ canvas[i]=(Colour){0,0,0}; add(i,wheel(.67f),1); } else add(i,wheel(.67f),.3f); }
     }
     for(unsigned k=0;k<4;++k)add(19-k,wheel(.08f),play_step/4==k?.6f:.08f); /* beat 1-4, left to right */
     for(unsigned k=0;k<6;++k){ add(20+k,wheel((float)k/6),hit[k]); hit[k]*=.9f; }
@@ -127,14 +149,39 @@ static void read_encoders(void){
 }
 
 /* ---- Buttons ---- */
-static void change_effect(int by){
-    mode_now=(mode_now+MODES+(unsigned)by)%MODES; score=0; dot_ms=190; miss=0;
+static uint32_t changed_at,touched_at; static int unsaved;
+static void effect_start(void){
+    score=0; dot_ms=190; miss=0;
     for(unsigned k=0;k<6;++k)ripples[k].on=0;
-    ripple(-110,-20,(float)mode_now/MODES);
-    text("effect: "); text(mode_name[mode_now]); new_line();
+    ripple(-110,-20,(float)diag.set[SET_EFFECT]/MODES);
+}
+static void apply_settings(void){
+    use_scheme(diag.set[SET_COLOURS]);
+    oled_look(diag.set[SET_SCREEN]+1u,diag.set[SET_INVERT],diag.asleep);
+}
+static void change_setting(unsigned which,int by){
+    const int count=setting_count[which]; int v=diag.set[which]+by;
+    if(which==SET_SCREEN||which==SET_LIGHT){ if(v<0)v=0; if(v>=count)v=count-1; } else v=(v+count)%count;
+    if(which==SET_LIGHT)dark=0;
+    diag.set[which]=(uint8_t)v; unsaved=1; changed_at=ms();
+    if(which==SET_EFFECT)effect_start();
+    apply_settings();
+    text("setting "); number(which+1u); text(" = "); number((unsigned)v); new_line();
+}
+static void load_settings(void){
+    Record r; const int found=store_load(&r);
+    for(unsigned i=0;i<SETTINGS;++i)diag.set[i]=setting_default[i];
+    if(found){
+        const uint8_t v[SETTINGS]={r.byte[1],r.byte[2]&1u,(r.byte[2]>>1)&3u,r.byte[3],r.byte[4],r.byte[5],r.byte[6]};
+        for(unsigned i=0;i<SETTINGS;++i)if(v[i]<setting_count[i])diag.set[i]=v[i];
+    }
+    text(found?"settings loaded":"no saved settings, using defaults"); new_line();
+}
+static void save_settings(void){
+    const uint8_t* v=diag.set; Record r={.byte={0,v[SET_SCREEN],(uint8_t)(v[SET_INVERT]|v[SET_SLEEP]<<1),v[SET_LIGHT],v[SET_COLOURS],v[SET_EFFECT],v[SET_SPEED],0}};
+    const int ok=store_save(r); text(ok?"settings saved":"SETTINGS NOT SAVED"); new_line();
 }
 static void change_screen(int by){ diag.screen=(uint8_t)((diag.screen+SCREENS+by)%SCREENS); }
-static void brightness(float by){ level*=by; level=level>LEVEL_LIMIT?LEVEL_LIMIT:level<3?3:level; }
 static void pressed(unsigned row,unsigned column){
     const unsigned sw=wiring[row][column];
     if(sw>100){ text("encoder "); number(sw-100); text(" push"); new_line(); return; }
@@ -145,27 +192,36 @@ static void pressed(unsigned row,unsigned column){
     diag.last_sw=(uint8_t)sw; diag.last_row=(uint8_t)(row+1); diag.last_column=(uint8_t)(column+1);
     text("SW"); number(sw); text(" row "); number(row+1); text(" col "); number(column+1);
     text("  tested "); number(diag.seen_count); text("/36"); new_line();
+    touched_at=ms();
+    if(diag.asleep){ diag.asleep=0; apply_settings(); return; } /* the first press only wakes */
+    if(diag.screen==SCREEN_SETTINGS)switch(sw){
+        case 36: diag.row=(uint8_t)((diag.row+SETTINGS-1)%SETTINGS); return;
+        case 33: diag.row=(uint8_t)((diag.row+1)%SETTINGS); return;
+        case 35: change_setting(diag.row,-1); return;
+        case 37: change_setting(diag.row,1); return;
+        default: break;
+    }
     switch(sw){
         case 32: change_screen(-1); return;
         case 34: change_screen(1); return;
-        case 35: change_effect(1); return;
-        case 36: brightness(1.35f); return;
-        case 33: brightness(1/1.35f); return;
+        case 35: change_setting(SET_EFFECT,1); return;
+        case 36: change_setting(SET_LIGHT,1); return;
+        case 33: change_setting(SET_LIGHT,-1); return;
         case 37: dark=!dark; return;
-        case 42: speed=speed==0?1:speed==1?3:0; break;
-        case 43: hue_shift=wrap(hue_shift+5/6.f); break;
-        case 44: hue_shift=wrap(hue_shift+1/6.f); break;
+        case 42: change_setting(SET_SPEED,1); break;
+        case 43: change_setting(SET_COLOURS,-1); break;
+        case 44: change_setting(SET_COLOURS,1); break;
         default: break;
     }
     if(sw<=16&&diag.screen==SCREEN_EMULATOR)diag.view=(uint8_t)(sw-1);
-    else if(sw<=16&&mode_now==3)steps^=(uint16_t)(1u<<(sw-1));
-    else if(sw<=16&&mode_now==4){
+    else if(sw<=16&&diag.set[SET_EFFECT]==3)steps^=(uint16_t)(1u<<(sw-1));
+    else if(sw<=16&&diag.set[SET_EFFECT]==4){
         if(sw-1==dot){
             if(++score>9){ score=0; for(unsigned k=0;k<5;++k)ripple((float)k*50-100,0,(float)k/5); text("catch: you won!"); new_line(); }
             dot_ms=dot_ms*.88f<45?45:dot_ms*.88f;
         }else{ score=0; dot_ms=190; miss=.8f; return; }
     }
-    ripple(key->x,key->y,mode_now==0?random01():(float)(sw%12)/12);
+    ripple(key->x,key->y,diag.set[SET_EFFECT]==0?random01():(float)(sw%12)/12);
 }
 static const uint8_t row_pin[5]={0,3,4,5,9};
 static void settle(void){ for(volatile unsigned i=0;i<60;++i){} } /* roughly 10 us */
@@ -192,6 +248,7 @@ static void scan(void){
 
 /* ---- Output: square-law fades, quarter-step dither over four frames ---- */
 static void output(int on){
+    const float level=light_level[diag.set[SET_LIGHT]];
     static unsigned phase; static const uint8_t threshold[4]={0,2,1,3};
     phase=(phase+1)&3;
     for(unsigned i=0;i<LEDS;++i){
@@ -205,7 +262,7 @@ static void output(int on){
     show();
 }
 static void command(char c){
-    if(c=='+')brightness(1.35f);
+    if(c=='+')change_setting(SET_LIGHT,1);
     if(c=='_')change_screen(1);      /* the Seed flasher relays + _ and 0 */
     if(c=='0')dark=!dark;
 }
@@ -226,14 +283,14 @@ int main(void){
     for(unsigned i=0;i<9;++i){ mode(encoder[i].port,encoder[i].a,0); mode(encoder[i].port_b,encoder[i].b,0); }
     mode(2,8,0);
     new_line(); text("MD panel diagnosis"); new_line();
-    oled_start();
+    load_settings(); apply_settings(); oled_start();
     uint32_t frame=ms(),drawn=frame,checked=frame,reported=frame-9000u,beat=frame,screen=frame,slowest=0,shown=0;
     int on=power_ok(),bad=0;
     for(;;){
         poll();
         const uint32_t t=ms();
-        if(t-screen>=50&&oled_ready()){
-            screen=t; diag.time=t; diag.level=(uint8_t)level; diag.dark=(uint8_t)(dark||!on); diag.effect=mode_caps[mode_now];
+        if(t-screen>=50&&!diag.asleep&&oled_ready()){
+            screen=t; diag.time=t; diag.level=light_level[diag.set[SET_LIGHT]]; diag.dark=(uint8_t)(dark||!on);
             for(unsigned i=0;i<LEDS;++i){
                 float v=canvas[i].r>canvas[i].g?canvas[i].r:canvas[i].g; if(canvas[i].b>v)v=canvas[i].b; if(v>1)v=1;
                 diag.led[i]=diag.dark?0:(uint8_t)(v*v*255);
@@ -245,9 +302,9 @@ int main(void){
         frame=t;
         scan();
         if(t-drawn>=16){
-            now_f+=(float)(t-drawn)*.001f*speed; if(now_f>3600)now_f=0; drawn=t;
+            now_f+=(float)(t-drawn)*.001f*speed_of[diag.set[SET_SPEED]]; if(now_f>3600)now_f=0; drawn=t;
             for(unsigned i=0;i<LEDS;++i)canvas[i]=(Colour){0,0,0};
-            switch(mode_now){
+            switch(diag.set[SET_EFFECT]){
                 case 0: draw_flow(); break;
                 case 1: draw_pond(); break;
                 case 2: draw_aurora(); break;
@@ -261,6 +318,10 @@ int main(void){
             diag.fault=!(GPIO(5,IDR)&1); diag.power_ok=(uint8_t)on;
             diag.temperature=(int8_t)chip_temperature(); diag.pot=(uint16_t)adc(0);
         }
+        static const uint8_t minutes[4]={0,1,5,15};
+        const uint32_t limit=minutes[diag.set[SET_SLEEP]]*60000u;
+        if(limit&&!diag.asleep&&ms()-touched_at>=limit){ diag.asleep=1; apply_settings(); }
+        if(unsaved&&on&&ms()-changed_at>=2000){ unsaved=0; save_settings(); } /* the LED data line is idle here */
         output(on);
         if(t-beat>=500){
             beat=t; GPIO(1,BSRR)=(GPIO(1,0x14)>>14)&1?1u<<(14+16):1u<<14;

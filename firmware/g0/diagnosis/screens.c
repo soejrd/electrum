@@ -22,7 +22,7 @@ static void volts_text(char* s,unsigned mv){
 }
 static void title(uint8_t* fb,const struct diag* d,const char* name,const char* right){
     char s[8]; rect(fb,0,0,128,7,1); text(fb,2,1,name,0,5);
-    join(s,"",d->screen+1,"/6"); text(fb,126-textp_width(s),1,s,0,5);
+    join(s,"",d->screen+1,"/7"); text(fb,126-textp_width(s),1,s,0,5);
     text(fb,108-textp_width(right),1,right,0,5);
 }
 static int map_x(float mm){ return (int)((mm+105)*.625f+.5f)+1; }
@@ -63,7 +63,7 @@ static void power(uint8_t* fb,const struct diag* d){
 }
 static void lights(uint8_t* fb,const struct diag* d){
     char s[16]; title(fb,d,"LIGHTS",d->dark?"OFF":"ON");
-    text(fb,2,11,d->effect,1,5); join(s,"LEVEL ",d->level,""); text(fb,126-textp_width(s),11,s,1,5);
+    text(fb,2,11,effect_name[d->set[SET_EFFECT]],1,5); join(s,"LEVEL ",d->level,""); text(fb,126-textp_width(s),11,s,1,5);
     for(int i=0;i<26;i++){
         const int h=d->led[i]*36/255,x=2+i*5-(i>15?0:2)+(i>15?-1:0);
         rect(fb,x,55-h,3,h?h:1,1);
@@ -80,6 +80,31 @@ static void knobs(uint8_t* fb,const struct diag* d){
     }
     text(fb,105,40,"VOL",1,5); istr(s,d->pot); text(fb,105,48,s,1,5);
 }
+const uint8_t setting_count[SETTINGS]={10,2,4,10,SCHEMES,5,4},setting_default[SETTINGS]={4,0,0,4,0,0,2};
+const char* const scheme_name[SCHEMES]={"CITRUS","EMBER","AMBER","LAGOON","ICE","DUSK","MINT","RAINBOW"};
+const char* const effect_name[5]={"FLOW","POND","AURORA","STEP SEQUENCER","CATCH THE LIGHT"};
+static void settings(uint8_t* fb,const struct diag* d){
+    static const char* const label[SETTINGS]={"SCREEN","INVERT","SCREEN OFF","LIGHTS","COLOURS","EFFECT","SPEED"};
+    static const char* const invert_name[]={"NO","YES"},*const sleep_name[]={"NEVER","1 MIN","5 MIN","15 MIN"},*const speed_name[]={"FROZEN","SLOW","NORMAL","FAST"};
+    title(fb,d,"SETTINGS","");
+    for(int i=0;i<SETTINGS;i++){
+        const int y=9+i*8,v=d->set[i]; const char* s=0;
+        text(fb,3,y,label[i],1,5);
+        switch(i){
+            case SET_INVERT: s=invert_name[v]; break;
+            case SET_SLEEP: s=sleep_name[v]; break;
+            case SET_COLOURS: s=scheme_name[v]; break;
+            case SET_EFFECT: s=effect_name[v]; break;
+            case SET_SPEED: s=speed_name[v]; break;
+            default: if(i==SET_LIGHT&&d->dark)s="OFF"; break;
+        }
+        if(s)ctext(fb,89,y,s,1);
+        else for(int k=0;k<10;k++){ if(k<=v)rect(fb,65+k*5,y,4,5,1); else rect(fb,65+k*5,y+4,4,1,1); }
+        if(i==d->row){
+            invert(fb,0,y-1,128,7);
+        }
+    }
+}
 static void pixels_test(uint8_t* fb,const struct diag* d){
     const unsigned phase=d->time/1500%5;
     if(phase==1)rect(fb,0,0,128,64,1);
@@ -88,7 +113,7 @@ static void pixels_test(uint8_t* fb,const struct diag* d){
     else{
         frame_(fb,0,0,128,64); frame_(fb,2,2,124,60);
         text(fb,6,6,"TOP LEFT",1,5); text(fb,122-textp_width("TOP RIGHT"),6,"TOP RIGHT",1,5);
-        ctext(fb,64,25,"DISPLAY TEST 5/6",1); ctext(fb,64,35,"OUTER LINE MUST BE WHOLE",1);
+        ctext(fb,64,25,"DISPLAY TEST 5/7",1); ctext(fb,64,35,"OUTER LINE MUST BE WHOLE",1);
         text(fb,6,53,"BOTTOM LEFT",1,5);
     }
 }
@@ -116,6 +141,7 @@ void diag_render(const struct diag* d,uint8_t fb[1024]){
         case SCREEN_LIGHTS: lights(fb,d); break;
         case SCREEN_KNOBS: knobs(fb,d); break;
         case SCREEN_PIXELS: pixels_test(fb,d); break;
+        case SCREEN_SETTINGS: settings(fb,d); break;
         default: emulator(fb,d); break;
     }
 }

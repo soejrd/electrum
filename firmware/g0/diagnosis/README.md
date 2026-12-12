@@ -13,9 +13,17 @@ fonts, shapes and pages are the same code.
 | 4 Knobs | Nine encoders (a push inverts the knob) and the raw volume reading. Meaningless until fitted |
 | 5 Display test | Border, all on, two checkerboards, grid; 1.5 s each |
 | 6 Emulator | The emulator's 16 pages with made-up moving values; SW1-16 choose the page |
+| 7 Settings | Screen brightness, invert, screen off after 1/5/15 min, light brightness, colours, effect, speed |
 
-Buttons: SW32 / SW34 previous / next screen, SW35 next light effect, SW36 / SW33 brighter /
-dimmer, SW37 lights on/off, SW42 / SW43 / SW44 speed and colours.
+Buttons: SW32 / SW34 previous / next screen. On Settings, SW36 / SW33 choose a row and
+SW35 / SW37 change it. On other screens SW35 is the next effect, SW36 / SW33 brighter /
+dimmer lights and SW37 lights on/off. SW44 / SW43 next / previous colours and SW42 speed
+work everywhere. When the screen has switched itself off, the first press only wakes it.
+
+Colour schemes are the `scheme` table in `main.c`: citrus (orange, yellow, cyan; default),
+ember, amber, lagoon, ice, dusk, mint, rainbow. Settings are saved two seconds after the
+last change by `../common/store.h`, in the flash page that the linker script leaves free and
+the Seed flasher does not erase.
 
 ```sh
 make -C firmware/g0/diagnosis preview     # all screens to build/preview.pgm, on the desktop
@@ -30,6 +38,6 @@ make -C firmware/seed/g0-flasher G0_IMAGE=../../g0/diagnosis/build/diagnosis.bin
 every 10 s.
 
 **Status, 12 December 2026:** running on the owner's board. The display answers at 0x3C,
-19 frames/s, no bus errors, slowest draw 3 ms, USB input 5.19-5.26 V. The picture itself
-(orientation, edges, legibility) awaits the owner's report. Encoder and volume code is
-untested because the parts are not fitted.
+19 frames/s, no bus errors, slowest draw 3 ms; the owner confirmed the picture. The settings
+version loads and runs; reading saved settings back after a power cycle is not yet confirmed.
+Encoder and volume code is untested because the parts are not fitted.
