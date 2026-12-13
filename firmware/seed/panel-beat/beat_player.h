@@ -7,11 +7,11 @@
 
 class BeatPlayer {
 public:
-    static constexpr unsigned tracks=BEAT_TRACKS,block=64;
+    static constexpr unsigned tracks=BEAT_TRACKS,block=96;
     static constexpr std::size_t voice_bytes=12288;
     inline static constexpr const char* suffixes[tracks]={"TRX_BD","TRX_SD","TRX_CP","TRX_CH","TRX_OH","TRX_CB","TRX_CL","TRX_MA","TRX_RS","TRX_CY","TRX_XT",
         "EFM_BD","EFM_SD","EFM_HH","EFM_XT","PI_BD","PI_SD","PI_MA","PI_MT"};
-    // Request from another thread, applied at the next block. beat 0 = stop, 1..19.
+    // Request from another thread, applied at the next block. beat 0 = stop, 1..22.
     struct Request { std::uint8_t beat=0,volume=5,bpm=128; };
     void request(Request r){ wanted_.store(std::uint32_t(r.beat)|std::uint32_t(r.volume)<<8|std::uint32_t(r.bpm)<<16,std::memory_order_relaxed); }
     // Counts played steps; the low four bits are the step now sounding.
@@ -19,6 +19,16 @@ public:
     unsigned hits() const { return hits_; }
 
     bool init(float* delay_memory,float* reverb_memory){
+        // Cache the exact equal-power pan law once, outside audio.
+        md::Amp pan;
+        for(int i=0;i<128;++i){
+            auto a=md::amp_defaults;a[6]=i;pan.controls(a,128);
+            pans_[i]={pan.left,pan.right};
+        }
+        auto master=md::master_defaults,comp=md::compressor_defaults;
+        master[1]=6;comp[0]=87;comp[7]=96;
+        master_.controls(master,comp);
+        for(unsigned i=0;i<fx_tracks;++i)fx_[i].init(i,bpm_);
         sends_.attach(delay_memory,reverb_memory);
         sends_.controls(md::delay_defaults,md::reverb_defaults,int(bpm_));
         for(unsigned t=0;t<tracks;++t){
@@ -48,22 +58,58 @@ public:
             ++step_;next_+=length;
         }
         float dry[block]{},dsend[block]{},rsend[block]{},voice[block];
+        float dry_r[block]{},dsend_r[block]{},rsend_r[block]{};
         for(unsigned t=0;t<tracks;++t){
             Track& k=tracks_[t];
             if(!active_[t])continue;
             k.engine.render(voice,frames);
+            // Only filter coefficients and pan vary at control boundaries.
+            // Retain the pan spans while drive and AMP run over whole blocks.
+            struct Span {unsigned end; Panorama pan;};
+            Span spans[block/16+2];
+            unsigned count=0;
+            if(wet_){
+                auto& chain=fx_[slot(t)];
+                for(unsigned i=0;i<frames;){
+                    unsigned end=std::min(frames,i+16-unsigned((frame_+i)&15));
+                    if(trig_at[t]>int(i))end=std::min(end,unsigned(trig_at[t]));
+                    chain.process(voice+i,end-i,int(i)==trig_at[t],((frame_+i)&15)==0);
+                    spans[count++]={end,pans_[chain.last_pan]};
+                    i=end;
+                }
+                chain.insert.process(voice,frames);
+            }
             if(trig_at[t]>=0){
                 const unsigned at=unsigned(trig_at[t]);
                 k.amp.process(voice,at);k.amp.trigger(unsigned(length));k.amp.process(voice+at,frames-at);
             }else k.amp.process(voice,frames);
             const float level=levels[t],ds=delay_send[t],rs=reverb_send[t];
+            if(wet_){
+                unsigned i=0;
+                for(unsigned j=0;j<count;++j){
+                    const auto pan=spans[j].pan;
+                    for(;i<spans[j].end;++i){
+                        const float l=voice[i]*pan.left*level,r=voice[i]*pan.right*level;
+                        dry[i]+=l;dry_r[i]+=r;
+                        dsend[i]+=l*ds;dsend_r[i]+=r*ds;
+                        rsend[i]+=l*rs;rsend_r[i]+=r*rs;
+                    }
+                }
+                continue;
+            }
             for(unsigned i=0;i<frames;++i){const float y=voice[i];dry[i]+=y*level;dsend[i]+=y*ds;rsend[i]+=y*rs;}
         }
         for(unsigned i=0;i<frames;++i){
             float dl,dr,rl,rr;
-            sends_.process(dsend[i],dsend[i],rsend[i],rsend[i],dl,dr,rl,rr);
-            gain_+=.002f*(target_-gain_); // click-free volume
-            left[i]=limit((dry[i]+dl+rl)*gain_);right[i]=limit((dry[i]+dr+rr)*gain_);
+            sends_.process(dsend[i],wet_?dsend_r[i]:dsend[i],rsend[i],wet_?rsend_r[i]:rsend[i],dl,dr,rl,rr);
+            left[i]=dry[i]+dl+rl;
+            right[i]=(wet_?dry_r[i]:dry[i])+dr+rr;
+            if(wet_){left[i]*=.2f;right[i]*=.2f;}
+        }
+        if(wet_)master_.process(left,right,frames);
+        for(unsigned i=0;i<frames;++i){
+            gain_+=.002f*(target_-gain_);
+            left[i]=limit(left[i]*gain_);right[i]=limit(right[i]*gain_);
         }
         frame_+=frames;
     }
@@ -107,19 +153,75 @@ private:
         if(w==applied_)return;
         applied_=w;
         const unsigned b=w&255,v=w>>8&255,tempo=std::clamp<unsigned>(w>>16&255,BEAT_BPM_MIN,BEAT_BPM_MAX);
-        target_=volumes[std::min(v,10u)]*(b==BEATS?.32f:1.f);
+        target_=volumes[std::min(v,10u)]*(b==STRESS_BEAT?.32f:1.f);
         // Keep tails on stop. Dormant engines resume on their own local clock.
         if(b&&b<=BEATS&&b!=beat_){
+            if(wet_!=(b>=FIRST_FX)){
+                wet_=b>=FIRST_FX;
+                master_.reset();
+            }
             for(unsigned t=0;t<tracks;++t){
                 const bool on=b<=TRX_BEATS?t<BEAT_EFM_BD:beats[b-1].row[t]!=nullptr;
                 if(!on&&active_[t])tracks_[t].amp.reset();
+                if(on&&(wet_||t>=BEAT_EFM_BD||t==BEAT_CL||t==BEAT_XT)){
+                    tracks_[t].amp.controls(md::amp_defaults,tempo);
+                    if(wet_)fx_[slot(t)].reset();
+                }
                 active_[t]=on;
             }
         }
-        if(tempo!=bpm_){bpm_=tempo;sends_.controls(md::delay_defaults,md::reverb_defaults,int(tempo));}
+        if(tempo!=bpm_){bpm_=tempo;for(auto& x:fx_)x.tempo(tempo);sends_.controls(md::delay_defaults,md::reverb_defaults,int(tempo));}
         if(b&&b<=BEATS){if(!beat_){step_=0;next_=double(frame_);}beat_=b;} // a change while playing keeps its place in the bar
         else beat_=0;
     }
+    // FX Eight substitutes TRX XT and CL for PI BD and SD. These pairs
+    // never play together in an FX pattern. Clear state at each kit change.
+    static constexpr unsigned slot(unsigned t){
+        return t==BEAT_XT?4u:t==BEAT_CL?5u:t-BEAT_EFM_BD;
+    }
+    static constexpr unsigned fx_tracks=tracks-BEAT_EFM_BD;
+    struct Panorama {float left,right;};
+    Panorama pans_[128];
+    struct Chain {
+        md::TrackFx filter;
+        md::TrackInsert insert;
+        md::Lfo sweep,pan;
+        md::FxValues reson=md::resonator_defaults;
+        unsigned index=0;
+        int last_pan=64;
+        void tempo(unsigned bpm){
+            auto a=md::lfo_defaults,b=a;
+            a[4]=1;a[7]=78;b[0]=70;b[7]=86;
+            sweep.controls(a,bpm);pan.controls(b,bpm);
+        }
+        void init(unsigned i,unsigned bpm){
+            index=i;
+            if(i==3||i==7){reson[0]=i==3?4:1;reson[3]=32;}
+            // Mild rate and bit reduction on percussion, clean transients on kicks.
+            const bool percussion=i%4==2;
+            insert.controls({{percussion?12:0,18,64,0,0,percussion?57:68,int(i%6),percussion?25:0}});
+            tempo(bpm);
+        }
+        void reset(){
+            filter.reset();insert.reset();last_pan=64;
+            sweep.reset(2*index+1);pan.reset(2*index+2);
+        }
+        void process(float* x,unsigned n,bool hit,bool control){
+            sweep.tick();pan.tick();
+            if(hit){filter.trigger(60);sweep.trigger();pan.trigger();}
+            if(control||hit){
+                md::FxValues f={{12,92,32,0,0,50,86,0}};
+                f[0]=std::clamp(f[0]+int(std::lround(sweep.last())),0,127);
+                filter.controls(f,reson);
+                last_pan=std::clamp(64+int(std::lround(pan.last())),0,127);
+            }
+            sweep.tick(n-1);pan.tick(n-1);
+            filter.process(x,n);
+        }
+    };
+    Chain fx_[fx_tracks];
+    md::MasterProcessor master_;
+    bool wet_=false;
     struct Track {
         alignas(64) unsigned char storage[voice_bytes]{};
         md::EfmBd voice;

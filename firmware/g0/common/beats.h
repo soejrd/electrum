@@ -3,7 +3,7 @@
  * One bar of sixteenths per row: X accent, x normal, o soft, . rest, 0 = row unused.
  * swing: how late every second sixteenth is, in percent of a step. */
 enum { BEAT_BD, BEAT_SD, BEAT_CP, BEAT_CH, BEAT_OH, BEAT_CB, BEAT_CL, BEAT_MA, BEAT_RS, BEAT_CY, BEAT_XT, BEAT_EFM_BD, BEAT_EFM_SD, BEAT_EFM_HH, BEAT_EFM_XT, BEAT_PI_BD, BEAT_PI_SD, BEAT_PI_MA, BEAT_PI_MT, BEAT_TRACKS };
-enum { TRX_BEATS=16, BEATS=19, BEAT_BPM_MIN=60, BEAT_BPM_MAX=190 };
+enum { TRX_BEATS=16, STRESS_BEAT=19, FIRST_FX=20, BEATS=22, BEAT_BPM_MIN=60, BEAT_BPM_MAX=190 };
 typedef struct { const char* name; unsigned char bpm,swing; const char* row[BEAT_TRACKS]; } Beat;
 #ifdef __cplusplus
 inline constexpr
@@ -36,7 +36,14 @@ Beat beats[BEATS]={
     "x...x...x...x...","o...X.......X...","o...x.......x...","oooooooooooooooo",
     "o.x...x...x...x.","o....o....o....o","o..x...o...x...o","oxoxoxoxoxoxoxox",0,0,0,
     "o..x..o.o..x..o.","o......o....x...","oxoxoxoxoxoxoxox","o....o....x....x",
-    "o....o..o.x...o.","o...x......oX...","oooooooooooooooo","o.x....o.x...x.."}}
+    "o....o..o.x...o.","o...x......oX...","oooooooooooooooo","o.x....o.x...x.."}},
+{"EFM FX",128,4,{0,0,0,0,0,0,0,0,0,0,0,
+    "X..x..x.X..x..x.","....X..o....X...","xoxoXoxoXoxoxoxx","..o......x...o.X"}},
+{"PI FX",112,12,{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+    "X....x..X.x...o.","....X..o....X..o","oxoxooXooxoxooXo","..x....o.x...x.."}},
+{"FX EIGHT",126,6,{0,0,0,0,0,0,"o......o......x.",0,0,0,"o..o..x...x.....",
+    "X...x...X...x...","....X.......X...","xoxoXoxoXoxoxoxx","o..x.....o...x..",
+    0,0,"oxoxooXooxoxooXo","o.x....o.x...x.."}}
 };
 static inline unsigned beat_lane(unsigned k){
     if(k>=BEAT_EFM_BD)return (k-BEAT_EFM_BD)%4;

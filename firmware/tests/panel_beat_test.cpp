@@ -19,11 +19,17 @@ int main(int argc,char** argv){
     for(unsigned b=1;b<=BEATS;++b){
         const Beat& beat=beats[b-1];
         unsigned lanes=0;
+        if(b>=FIRST_FX){
+            assert(!(beat.row[BEAT_XT]&&beat.row[BEAT_PI_BD]));
+            assert(!(beat.row[BEAT_CL]&&beat.row[BEAT_PI_SD]));
+            for(unsigned k=0;k<BEAT_EFM_BD;++k)
+                assert(!beat.row[k]||k==BEAT_XT||k==BEAT_CL);
+        }
         for(const char* r:beat.row){
             assert(!r||std::string(r).size()==16);
             if(r&&std::string(r).find_first_of("Xxo")!=std::string::npos)++lanes;
         }
-        if(b>TRX_BEATS)assert(lanes==(b==BEATS?16:4));
+        if(b>TRX_BEATS)assert(lanes==(b==STRESS_BEAT?16:b==BEATS?8:4));
         auto p=std::make_unique<BeatPlayer>();
         assert(p->init(delay.data(),reverb.data()));
         float l,r;
@@ -45,10 +51,34 @@ int main(int argc,char** argv){
         if(argc>1)wav(std::string(argv[1])+"/"+std::to_string(b)+" "+beat.name+".wav",x);
     }
 
+    // Control and trigger boundaries must not depend on host chunk sizes.
+    for(unsigned b=FIRST_FX;b<=BEATS;++b){
+        std::vector<float> expected;
+        for(unsigned chunk:{BeatPlayer::block,64u,23u}){
+            auto p=std::make_unique<BeatPlayer>();
+            assert(p->init(delay.data(),reverb.data()));
+            p->request({std::uint8_t(b),8,beats[b-1].bpm});
+            bool stereo=false;
+            for(unsigned offset=0;offset<96000;offset+=chunk){
+                float l[BeatPlayer::block],r[BeatPlayer::block];
+                unsigned n=std::min(chunk,96000-offset);
+                p->render(l,r,n);
+                for(unsigned i=0;i<n;++i){
+                    stereo|=l[i]!=r[i];
+                    if(chunk==BeatPlayer::block){expected.push_back(l[i]);expected.push_back(r[i]);}
+                    else{
+                        assert(std::abs(l[i]-expected[2*(offset+i)])<1e-5f);
+                        assert(std::abs(r[i]-expected[2*(offset+i)+1])<1e-5f);
+                    }
+                }
+            }
+            assert(stereo);
+        }
+    }
     // Re-enter suspended engines after the other kits have advanced.
     auto player=std::make_unique<BeatPlayer>();
     assert(player->init(delay.data(),reverb.data()));
-    for(unsigned b:{2u,17u,18u,19u,17u,2u}){
+    for(unsigned b:{2u,17u,18u,19u,20u,21u,22u,17u,2u}){
         unsigned before=player->hits();
         player->request({std::uint8_t(b),6,beats[b-1].bpm});
         for(unsigned i=0;i<96000;++i){

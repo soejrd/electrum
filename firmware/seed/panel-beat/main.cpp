@@ -13,7 +13,8 @@ alignas(BeatPlayer) static unsigned char player_storage[sizeof(BeatPlayer)]; // 
 static BeatPlayer* player = nullptr;
 static float DSY_SDRAM_BSS delay_memory[BenchSends::delay_floats];
 static float DTCM_MEM_SECTION reverb_memory[BenchSends::reverb_floats];
-static constexpr size_t block_size = BeatPlayer::block + 2; // at most one engine block per callback, see ../audio-test
+static constexpr size_t block_size = 104; // 95 or 96 engine frames
+static_assert(block_size*147<=BeatPlayer::block*160);
 
 extern "C" unsigned char _sitcm_text[], _eitcm_text[], _siitcm_text[];
 extern "C" unsigned char _sd2_tables[], _ed2_tables[], _sid2_tables[]; // clap and hat tables
@@ -25,6 +26,7 @@ __attribute__((constructor(101))) static void fast_copy() {
     for(unsigned char *d = _sd2_tables, *s = _sid2_tables; d != _ed2_tables;) *d++ = *s++;
     __DSB(); __ISB();
 }
+__attribute__((section(".text._ZN10BeatPlayer_callback")))
 static void audio(daisy::AudioHandle::InputBuffer, daisy::AudioHandle::OutputBuffer out, size_t size) {
     load.OnBlockStart();
     for(size_t i = 0; i < size; ++i) player->output_frame(out[0][i], out[1][i]);
@@ -87,7 +89,7 @@ int main() {
         if(!line_ready) continue;
         if(!std::strncmp(line, "play ", 5)) { const int n = std::atoi(line + 5); if(n >= 1 && n <= BEATS) panel.send(std::uint8_t('A' + n - 1)); }
         else if(!std::strcmp(line, "stop")) panel.send('Z');
-        else if(!loader_command()) Log::PrintLine("Commands: play <1-19> stop probe flash boot + _ 0 md-dfu");
+        else if(!loader_command()) Log::PrintLine("Commands: play <1-22> stop probe flash boot + _ 0 md-dfu");
         line_ready = false;
     }
 }

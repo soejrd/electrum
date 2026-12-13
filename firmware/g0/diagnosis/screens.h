@@ -21,7 +21,7 @@ struct diag {
     uint8_t held_count,most_held,seen_count,last_sw,last_row,last_column;
     uint16_t vbus,vdda,seed; int8_t temperature; uint8_t fault,power_ok,asleep; int8_t usb_current; /* 0..3, -1 unknown */
     uint8_t level,dark; uint8_t led[26];
-    uint8_t beat,step,volume,bpm,kit_bank;                     /* beat 0 = off, 1..19; playing step 0..15 */
+    uint8_t beat,step,volume,bpm,kit_bank;                     /* beat 0 = off, 1..22; playing step 0..15 */
     uint8_t beat_lights,sound;                        /* lights follow the beat; the Seed is answering */
     uint8_t set[SETTINGS],row;                        /* chosen values, all from 0 */
     int16_t knob[9]; uint16_t knob_push,pot;

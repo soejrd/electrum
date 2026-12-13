@@ -65,9 +65,9 @@ static const char* light_name(const struct diag* d){ return d->beat&&d->beat_lig
 static void beat_screen(uint8_t* fb,const struct diag* d){
     char s[16]; const int n=d->beat; join(s,"VOLUME ",d->volume,""); title(fb,d,d->kit_bank?"KITS":"BEATS",s);
     if(d->kit_bank&&n<=TRX_BEATS){
-        ctext(fb,64,14,"1 EFM   2 PI",1);
-        ctext(fb,64,26,"3 STRESS 16",1);
-        ctext(fb,64,39,"SW42 BACK",1);
+        ctext(fb,64,12,"1 EFM  2 PI  3 STRESS",1);
+        ctext(fb,64,24,"4 EFM FX  5 PI FX",1);
+        ctext(fb,64,37,"6 FX EIGHT",1);
     }else if(!n||(!d->kit_bank&&n>TRX_BEATS)){
         ctext(fb,64,13,"STEP 1-16  SW42 KITS",1);
         ctext(fb,64,27,"UP / DOWN - VOLUME",1); ctext(fb,64,37,"LEFT / RIGHT - TEMPO",1);
