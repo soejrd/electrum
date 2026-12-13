@@ -4,6 +4,7 @@
 #include "core/fast_math.h"
 #include <cassert>
 #include <cmath>
+#include <algorithm>
 #include <cstdio>
 template<class F,class G>
 static double worst(double a,double b,int n,F fast,G exact,bool relative){
