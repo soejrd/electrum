@@ -186,9 +186,9 @@ public:
         step();
         return value*fade_*(values_[7]-64);
     }
-    // Advance one sample without evaluating the wave; last() returns what
+    // Advance samples without evaluating the wave; last() returns what
     // process() would have returned for that sample (0 before the first tick).
-    void tick(){++pending_;ticked_=true;}
+    void tick(unsigned samples=1){pending_+=samples;ticked_|=samples!=0;}
     float last(){catch_up();return ticked_&&last_valid_?last_:0.f;}
 };
 
@@ -280,9 +280,20 @@ public:
     }
     void process(float& l,float& r,float sidechain,bool external){
         l=drive_.process(l);r=drive_right_.process(r);
+        compress(l,r,sidechain,external);
+    }
+    // Stereo bus with internal detection. Drive is independent per channel.
+    void process(float* l,float* r,unsigned frames){
+        drive_.process(l,frames);
+        drive_right_.process(r,frames);
+        for(unsigned i=0;i<frames;++i)compress(l[i],r[i],0,false);
+    }
+private:
+    void compress(float& l,float& r,float sidechain,bool external){
         float detector=external?sidechain:std::max(std::abs(l),std::abs(r));
         if(filter_){filtered_+=coefficient_*(detector-filtered_);detector=filter_<0?filtered_:detector-filtered_;}
         detector=std::abs(detector);float c=detector>envelope_?attack_:release_;envelope_=detector+c*(envelope_-detector);
+        if(mix_==0)return; // keep detector history for later automation
         // Above threshold: (env/threshold)^(1/ratio-1) via fast::pow (relative error ~1e-6).
         float gain=envelope_>threshold_?fast::pow(envelope_*inv_threshold_,exponent_):1;
         float blend=1-mix_+mix_*gain*makeup_;l*=blend;r*=blend;

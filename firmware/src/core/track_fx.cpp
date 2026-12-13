@@ -32,7 +32,7 @@ void TrackFx::reset(){
 void TrackFx::trigger(int note){
     note_=note;envelope_=0;stage_=1;clock_=0;
     // Exponential 0..2000ms wait, quantized to the 16-sample control cadence.
-    envelope_delay_=unsigned(std::expm1(filter_[3]*std::log(2001.f)/127)*fs/16000+.5f);
+    envelope_delay_=filter_[3]==0?0:unsigned(std::expm1(filter_[3]*std::log(2001.f)/127)*fs/16000+.5f);
 }
 void TrackFx::coefficients(){
     // MONO2K's envelope runs every 16 samples; preserve its measured time tables

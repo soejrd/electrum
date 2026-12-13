@@ -17,6 +17,19 @@ struct ProbeMachine final:Machine {
 };
 static float energy(Lfo& l,int n){float e=0;while(n--){float v=l.process();assert(std::isfinite(v));e+=v*v;}return e;}
 int main(){
+    {
+        MasterProcessor scalar,block;
+        auto settings=master_defaults,comp=compressor_defaults;
+        settings[1]=18;comp[0]=80;comp[7]=98;
+        scalar.controls(settings,comp);block.controls(settings,comp);
+        float l[97],r[97],a[97],b[97];
+        for(int i=0;i<97;++i){
+            a[i]=l[i]=std::sin(.1f*i);b[i]=r[i]=std::cos(.4f*i);
+            scalar.process(a[i],b[i],0,false);
+        }
+        block.process(l,r,31);block.process(l+31,r+31,66);
+        for(int i=0;i<97;++i){assert(std::abs(a[i]-l[i])<1e-6f);assert(std::abs(b[i]-r[i])<1e-6f);}
+    }
     ProbeMachine probe;Engine engine(probe);Controls base{};base.fill(64);engine.enqueue_base(0,base);
     Hit hit;hit.lock_mask=1;hit.locks[0]=100;engine.enqueue_hit(0,hit);
     std::array<int,8> offsets{};offsets[0]=5;engine.modulation(offsets);float sample=0;engine.render(&sample,1);assert(sample==105);
