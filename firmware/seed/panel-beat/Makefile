@@ -8,8 +8,10 @@ CPP_STANDARD = -std=gnu++17
 CPP_SOURCES = main.cpp ../../src/core/engine.cpp ../../src/core/efm_bd.cpp
 MACHINES = ../../../reference/machines
 C_SOURCES = ../../src/md_voice_instance.c md_voice_registry_panel.c \
+            $(foreach m,bd sd hh xt,$(MACHINES)/efm/$(m)/md_efm_$(m).c) \
+            $(foreach m,bd sd ma mt,$(MACHINES)/pi/$(m)/md_pi_$(m).c) \
             $(foreach m,bd sd cp ch cb cl cy ma rs xt,$(MACHINES)/trx/$(m)/md_trx_$(m).c)
-C_INCLUDES = -Ibuild -I../../src -I../../vendor-src/daisysp -I../../vendor-src/daisysp/Utility -I$(MACHINES)/common
+C_INCLUDES = -I$(MACHINES)/efm/bd -Ibuild -I../../src -I../../vendor-src/daisysp -I../../vendor-src/daisysp/Utility -I$(MACHINES)/common
 OPT = -O2 -fno-math-errno
 # The sixteen-track bench memory map, with this program's player as the hot code.
 LDSCRIPT = build/panel_beat.lds

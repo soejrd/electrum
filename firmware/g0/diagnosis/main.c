@@ -198,12 +198,13 @@ static void draw_beat(uint32_t t){ /* kick and snare steps stay lit, the drums f
     if(step_arrived){
         step_arrived=0;
         for(unsigned k=0;k<BEAT_TRACKS;++k){
-            const unsigned r=k==BEAT_BD?0:k==BEAT_SD||k==BEAT_CP?1:k==BEAT_CH||k==BEAT_OH||k==BEAT_CY?2:3;
+            const unsigned r=beat_lane(k);
             const float v=(float)beat_hit(b,k,diag.step)/127; if(v>flash[r])flash[r]=v;
         }
     }
     for(unsigned i=0;i<16;++i){
-        const int bd=beat_hit(b,BEAT_BD,i)>60,sd=beat_hit(b,BEAT_SD,i)>60||beat_hit(b,BEAT_CP,i)>60;
+        const int bd=beat_hit(b,BEAT_BD,i)>60||beat_hit(b,BEAT_EFM_BD,i)>60||beat_hit(b,BEAT_PI_BD,i)>60;
+        const int sd=beat_hit(b,BEAT_SD,i)>60||beat_hit(b,BEAT_CP,i)>60||beat_hit(b,BEAT_EFM_SD,i)>60||beat_hit(b,BEAT_PI_SD,i)>60;
         if(bd)add(i,wheel(0),.4f); else if(sd)add(i,wheel(.67f),.4f);
         if(i==diag.step)add(i,wheel(bd?0:sd?.67f:.34f),bd||sd?.6f:.3f);
     }
@@ -248,7 +249,7 @@ static void tell_seed(void){ /* repeated every half second, so a restart on eith
 }
 static void choose_beat(unsigned n){ /* the same button again stops it */
     if(diag.beat==n)diag.beat=0;
-    else{ if(!diag.beat)diag.step=15; diag.beat=(uint8_t)n; diag.bpm=beats[n-1].bpm; diag.beat_lights=1; step_at=ms(); }
+    else{ if(!diag.beat)diag.step=15; diag.kit_bank=n>TRX_BEATS; diag.beat=(uint8_t)n; diag.bpm=beats[n-1].bpm; diag.beat_lights=1; step_at=ms(); }
     tell_seed();
 }
 static void change_volume(int by){ const int v=diag.volume+by; diag.volume=(uint8_t)(v<0?0:v>10?10:v); unsaved=1; changed_at=ms(); tell_seed(); }
@@ -303,7 +304,12 @@ static void pressed(unsigned row,unsigned column){
         case 33: change_volume(-1); return;
         case 35: change_tempo(-2); return;
         case 37: change_tempo(2); return;
-        default: if(sw<=16){ choose_beat(sw); return; } break;
+        case 42: diag.kit_bank^=1; return;
+        default: if(sw<=16){
+            unsigned n=sw+(diag.kit_bank?TRX_BEATS:0);
+            if(n<=BEATS)choose_beat(n);
+            return;
+        } break;
     }
     switch(sw){
         case 32: change_screen(-1); return;
@@ -372,7 +378,7 @@ static void command(char c){
     if(c=='+')change_setting(SET_LIGHT,1);
     if(c=='_')change_screen(1);      /* the Seed flasher relays + _ and 0 */
     if(c=='0')dark=!dark;
-    if(c>='A'&&c<='P'&&diag.beat!=c-'A'+1)choose_beat((unsigned)(c-'A'+1)); /* bench: start a beat from the computer */
+    if(c>='A'&&c<'A'+BEATS&&diag.beat!=c-'A'+1)choose_beat((unsigned)(c-'A'+1)); /* bench: start a beat from the computer */
     if(c=='Z'&&diag.beat)choose_beat(diag.beat);
 }
 static void background(void){ read_encoders(); oled_service(); }

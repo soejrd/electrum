@@ -63,9 +63,13 @@ static void power(uint8_t* fb,const struct diag* d){
 }
 static const char* light_name(const struct diag* d){ return d->beat&&d->beat_lights?"FOLLOW THE BEAT":effect_name[d->set[SET_EFFECT]]; }
 static void beat_screen(uint8_t* fb,const struct diag* d){
-    char s[16]; const int n=d->beat; join(s,"VOLUME ",d->volume,""); title(fb,d,"BEATS",s);
-    if(!n){
-        ctext(fb,64,13,"PRESS A STEP BUTTON",1);
+    char s[16]; const int n=d->beat; join(s,"VOLUME ",d->volume,""); title(fb,d,d->kit_bank?"KITS":"BEATS",s);
+    if(d->kit_bank&&n<=TRX_BEATS){
+        ctext(fb,64,14,"1 EFM   2 PI",1);
+        ctext(fb,64,26,"3 STRESS 16",1);
+        ctext(fb,64,39,"SW42 BACK",1);
+    }else if(!n||(!d->kit_bank&&n>TRX_BEATS)){
+        ctext(fb,64,13,"STEP 1-16  SW42 KITS",1);
         ctext(fb,64,27,"UP / DOWN - VOLUME",1); ctext(fb,64,37,"LEFT / RIGHT - TEMPO",1);
     }else{
         static const char* const drum[4]={"BD","SD","HH","PC"};
@@ -76,7 +80,7 @@ static void beat_screen(uint8_t* fb,const struct diag* d){
             const int y=19+r*8; text(fb,2,y,drum[r],1,5);
             for(int i=0;i<16;i++){
                 int v=0; for(int t=0;t<BEAT_TRACKS;t++){ /* snare row includes clap, hat row open hat and cymbal */
-                    const int row=t==BEAT_BD?0:t==BEAT_SD||t==BEAT_CP?1:t==BEAT_CH||t==BEAT_OH||t==BEAT_CY?2:3;
+                    const int row=beat_lane(t);
                     if(row==r)v=imax(v,beat_hit((unsigned)(n-1),(unsigned)t,(unsigned)i));
                 }
                 const int x=16+i*7;
@@ -87,7 +91,8 @@ static void beat_screen(uint8_t* fb,const struct diag* d){
     }
     for(int i=0;i<16;i++){
         const int x=1+i*8; /* one box per step button, the first of each four marked */
-        if(i+1==n)rect(fb,x-1,55,8,8,1); else frame_(fb,x,56,6,6);
+        if(d->kit_bank&&i>=BEATS-TRX_BEATS)break;
+        if(i+1+(d->kit_bank?TRX_BEATS:0)==n)rect(fb,x-1,55,8,8,1); else frame_(fb,x,56,6,6);
         if(i%4==0)rect(fb,x+1,53,4,1,1);
     }
 }

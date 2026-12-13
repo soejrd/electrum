@@ -18,7 +18,12 @@ int main(int argc,char** argv){
     std::vector<float> delay(BenchSends::delay_floats),reverb(BenchSends::reverb_floats);
     for(unsigned b=1;b<=BEATS;++b){
         const Beat& beat=beats[b-1];
-        for(const char* r:beat.row)assert(!r||std::string(r).size()==16);
+        unsigned lanes=0;
+        for(const char* r:beat.row){
+            assert(!r||std::string(r).size()==16);
+            if(r&&std::string(r).find_first_of("Xxo")!=std::string::npos)++lanes;
+        }
+        if(b>TRX_BEATS)assert(lanes==(b==BEATS?16:4));
         auto p=std::make_unique<BeatPlayer>();
         assert(p->init(delay.data(),reverb.data()));
         float l,r;
@@ -38,5 +43,18 @@ int main(int argc,char** argv){
         assert(p->hits()<=hits+first&&std::fabs(l)<.01f&&std::fabs(r)<.01f);
         std::printf("%2u %-12s %3u BPM  %2u hits/bar  peak %.2f  rms %.3f\n",b,beat.name,unsigned(beat.bpm),expected,peak,std::sqrt(energy/(2*n)));
         if(argc>1)wav(std::string(argv[1])+"/"+std::to_string(b)+" "+beat.name+".wav",x);
+    }
+
+    // Re-enter suspended engines after the other kits have advanced.
+    auto player=std::make_unique<BeatPlayer>();
+    assert(player->init(delay.data(),reverb.data()));
+    for(unsigned b:{2u,17u,18u,19u,17u,2u}){
+        unsigned before=player->hits();
+        player->request({std::uint8_t(b),6,beats[b-1].bpm});
+        for(unsigned i=0;i<96000;++i){
+            float l,r;player->output_frame(l,r);
+            assert(std::isfinite(l)&&std::isfinite(r));
+        }
+        assert(player->hits()>before);
     }
 }

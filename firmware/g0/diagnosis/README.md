@@ -13,7 +13,7 @@ fonts, shapes and pages are the same code.
 | 4 Knobs | Nine encoders (a push inverts the knob) and the raw volume reading. Meaningless until fitted |
 | 5 Display test | Border, all on, two checkerboards, grid; 1.5 s each |
 | 6 Emulator | The emulator's 16 pages with made-up moving values; SW1-16 choose the page |
-| 7 Beats | SW1-16 each start a beat; the same button stops it. Grid, playhead, tempo and volume |
+| 7 Beats | SW42 toggles TRX (steps 1–16) and Kits (1 EFM, 2 PI, 3 Stress 16). Repeat to stop. Grid, playhead, tempo and volume |
 | 8 Settings | Screen brightness, invert, screen off after 1/5/15 min, light brightness, colours, effect, speed |
 
 Buttons: SW32 / SW34 previous / next screen. On Settings, SW36 / SW33 choose a row and

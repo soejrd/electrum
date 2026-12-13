@@ -1,9 +1,9 @@
 #pragma once
-/* The sixteen beats, shared by the panel (screen and lights) and the Seed (sound).
+/* The panel beats, shared by the panel (screen and lights) and the Seed (sound).
  * One bar of sixteenths per row: X accent, x normal, o soft, . rest, 0 = row unused.
  * swing: how late every second sixteenth is, in percent of a step. */
-enum { BEAT_BD, BEAT_SD, BEAT_CP, BEAT_CH, BEAT_OH, BEAT_CB, BEAT_CL, BEAT_MA, BEAT_RS, BEAT_CY, BEAT_XT, BEAT_TRACKS };
-enum { BEATS=16, BEAT_BPM_MIN=60, BEAT_BPM_MAX=190 };
+enum { BEAT_BD, BEAT_SD, BEAT_CP, BEAT_CH, BEAT_OH, BEAT_CB, BEAT_CL, BEAT_MA, BEAT_RS, BEAT_CY, BEAT_XT, BEAT_EFM_BD, BEAT_EFM_SD, BEAT_EFM_HH, BEAT_EFM_XT, BEAT_PI_BD, BEAT_PI_SD, BEAT_PI_MA, BEAT_PI_MT, BEAT_TRACKS };
+enum { TRX_BEATS=16, BEATS=19, BEAT_BPM_MIN=60, BEAT_BPM_MAX=190 };
 typedef struct { const char* name; unsigned char bpm,swing; const char* row[BEAT_TRACKS]; } Beat;
 #ifdef __cplusplus
 inline constexpr
@@ -27,7 +27,21 @@ Beat beats[BEATS]={
 {"AFRO",       112,10,{"X.....x...X..x..","....o.......x...",0,                "x.xxx.xxx.xxx.xx",0,                "x...x...x...x...","x..x..x...x.x...","o.x.o.x.o.x.o.x.",0,                0,                "......x.......xx"}},
 {"SAMBA",      126, 0,{"x..XX..Xx..XX..X",0,                0,                "xooxxooxxooxxoox",0,                "x.x..x.x.xx..x.x",0,                "xooxxooxxooxxoox","x.xx.x.xx.x.xx.x",0,                "....x.......X..."}},
 {"DRUM N BASS",172, 0,{"X.........x.....","....X..o.o..X..o",0,                "x.x.x.x.x.x.x.x.","..............o.",0,                0,                0,                0,                "o...............",0}},
-{"MOTORIK",    152, 0,{"X.x.X.x.X.x.X.x.","....X.......X...",0,                "X.x.X.x.X.x.X.x.",0,                0,                0,                0,                0,                "o...............",0}}};
+{"MOTORIK",    152, 0,{"X.x.X.x.X.x.X.x.","....X.......X...",0,                "X.x.X.x.X.x.X.x.",0,                0,                0,                0,                0,                "o...............",0}},
+{"EFM PULSE",128,4,{0,0,0,0,0,0,0,0,0,0,0,
+    "X..x..x.X..x..x.","....X..o....X...","xoxoXoxoXoxoxoxx","..o......x...o.X"}},
+{"PI GROOVE",112,12,{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+    "X....x..X.x...o.","....X..o....X..o","oxoxooXooxoxooXo","..x....o.x...x.."}},
+{"STRESS 16",130,0,{
+    "x...x...x...x...","o...X.......X...","o...x.......x...","oooooooooooooooo",
+    "o.x...x...x...x.","o....o....o....o","o..x...o...x...o","oxoxoxoxoxoxoxox",0,0,0,
+    "o..x..o.o..x..o.","o......o....x...","oxoxoxoxoxoxoxox","o....o....x....x",
+    "o....o..o.x...o.","o...x......oX...","oooooooooooooooo","o.x....o.x...x.."}}
+};
+static inline unsigned beat_lane(unsigned k){
+    if(k>=BEAT_EFM_BD)return (k-BEAT_EFM_BD)%4;
+    return k==BEAT_BD?0:k==BEAT_SD||k==BEAT_CP?1:k==BEAT_CH||k==BEAT_OH||k==BEAT_CY?2:3;
+}
 static inline int beat_hit(unsigned n,unsigned track,unsigned step){ /* 0 rest, else velocity */
     const char* r=beats[n].row[track]; const char c=r?r[step&15]:'.';
     return c=='X'?127:c=='x'?100:c=='o'?55:0;

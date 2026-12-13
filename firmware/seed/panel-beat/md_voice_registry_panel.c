@@ -1,4 +1,4 @@
-/* Panel beat registry: the eleven TRX voices beat_player.h plays. Entries copied
+/* Panel beat registry: the voices beat_player.h plays. Entries copied
  * from md_voice_registry_mdkit.c (generated); keep in sync. */
 #include "md_voice_registry.h"
 #include <stddef.h>
@@ -14,7 +14,24 @@
 #include "../../../reference/machines/trx/sd/md_trx_sd.h"
 #include "../../../reference/machines/trx/xt/md_trx_xt.h"
 
+#include "../../../reference/machines/efm/bd/md_efm_bd.h"
+#include "../../../reference/machines/efm/sd/md_efm_sd.h"
+#include "../../../reference/machines/efm/hh/md_efm_hh.h"
+#include "../../../reference/machines/efm/xt/md_efm_xt.h"
+#include "../../../reference/machines/pi/bd/md_pi_bd.h"
+#include "../../../reference/machines/pi/sd/md_pi_sd.h"
+#include "../../../reference/machines/pi/ma/md_pi_ma.h"
+#include "../../../reference/machines/pi/mt/md_pi_mt.h"
+
 static const md_voice_entry g_entries[] = {
+ {"EFM_BD","EFM-BD",32,&md_voice_efm_bd,offsetof(md_efm_bd,clock)},
+ {"EFM_HH","EFM-HH",38,&md_voice_efm_hh,offsetof(md_efm_hh,clock)},
+ {"EFM_SD","EFM-SD",33,&md_voice_efm_sd,offsetof(md_efm_sd,clock)},
+ {"EFM_XT","EFM-XT",34,&md_voice_efm_xt,offsetof(md_efm_xt,clock)},
+ {"PI_BD","PI-BD",64,&md_voice_pi_bd,offsetof(md_pi_bd,clock)},
+ {"PI_MA","PI-MA",68,&md_voice_pi_ma,offsetof(md_pi_ma,clock)},
+ {"PI_MT","PI-MT",66,&md_voice_pi_mt,offsetof(md_pi_mt,clock)},
+ {"PI_SD","PI-SD",65,&md_voice_pi_sd,offsetof(md_pi_sd,clock)},
  {"TRX_BD","TRX-BD",16,&md_voice_trx_bd,offsetof(md_trx_bd,clock)},
  {"TRX_SD","TRX-SD",17,&md_voice_trx_sd,offsetof(md_trx_sd,clock)},
  {"TRX_CP","TRX-CP",19,&md_voice_trx_cp,offsetof(md_trx_cp,clock)},

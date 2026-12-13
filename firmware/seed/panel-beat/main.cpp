@@ -1,4 +1,4 @@
-// Panel beats: the panel's step buttons start beats, the Seed plays them on TRX
+// Panel beats: the panel's step buttons start beats, the Seed plays them on drum
 // voices and tells the panel which step sounds. Also carries the panel firmware
 // and the loader commands of ../g0-flasher (probe, flash, boot, md-dfu).
 #include "../g0-flasher/panel_loader.h"
@@ -66,22 +66,28 @@ int main() {
         headphones.Write(true);
     }
     std::uint32_t sent = player->steps_played(), reported = daisy::System::GetNow();
+    unsigned measured=0;
     for(;;) {
         const std::uint32_t now = daisy::System::GetNow(), steps = player->steps_played();
         if(steps != sent) { sent = steps; panel.send(std::uint8_t(0x80u | (steps & 15u))); } // the step now sounding
         seed.SetLed(wanted.beat ? (steps & 3u) == 0 : now % 1000 < 100);
         relay();
         if(wanted.beat && daisy::System::GetNow() - heard_at > 4000) { wanted.beat = 0; player->request(wanted); Log::PrintLine("beat| panel silent, stopped"); }
+        if(measured!=wanted.beat){
+            measured=wanted.beat;
+            reported=now;
+            load.Reset();
+        }
         if(now - reported >= 10000) {
             reported = now;
-            if(ready) Log::PrintLine("audio| load avg %d%% peak %d%%  hits %u", int(load.GetAvgCpuLoad() * 100), int(load.GetMaxCpuLoad() * 100), player->hits());
+            if(ready) Log::PrintLine("audio| beat %u avg %d%% peak %d%% hits %u", measured, int(load.GetAvgCpuLoad() * 100), int(load.GetMaxCpuLoad() * 100), player->hits());
             else Log::PrintLine("audio| VOICES FAILED TO START");
             load.Reset();
         }
         if(!line_ready) continue;
         if(!std::strncmp(line, "play ", 5)) { const int n = std::atoi(line + 5); if(n >= 1 && n <= BEATS) panel.send(std::uint8_t('A' + n - 1)); }
         else if(!std::strcmp(line, "stop")) panel.send('Z');
-        else if(!loader_command()) Log::PrintLine("Commands: play <1-16> stop probe flash boot + _ 0 md-dfu");
+        else if(!loader_command()) Log::PrintLine("Commands: play <1-19> stop probe flash boot + _ 0 md-dfu");
         line_ready = false;
     }
 }
