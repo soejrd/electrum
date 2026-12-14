@@ -173,9 +173,21 @@ because the bus waits while the CPU sends LED data or draws. That limits
 full-screen animation to about 25 FPS. Step 5 (DMA) is not needed for the
 present screens. Reconsider it for full-screen animation.
 
-Not measured: press-to-screen delay (needs presses by hand; the report shows
-it), the other 15 emulator pages, sleep and wake, brightness, inversion and
-reconnecting the display. The last four pass only the desktop driver test.
+Delay from accepted press to finished picture, final build, 65 presses by hand
+during FX Eight (add 4–8 ms debouncing; the older builds were not measured):
+
+| Presses | Count | Average | Worst |
+|---|---:|---:|---:|
+| Light brightness, on an emulator page | 15 | 15 ms | 23 ms |
+| Mostly changing screens | 28 | 51 ms | 79 ms |
+| Mixed, ending on Settings | 22 | 25 ms | 56 ms |
+
+That emulator page (number not recorded) completed 40 frames/s at 19% bus
+time, with draws up to 6 ms and a longest scan gap of 10.4 ms.
+
+Not measured: the other emulator pages, sleep and wake, screen brightness,
+inversion and reconnecting the display. The last four pass only the desktop
+driver test.
 
 Stay at 400 kHz. The [SSD1309 timing table, p. 58](https://seengreat.com/upload/file/2024/158/SSD1309Datasheet.pdf#page=58)
 specifies a 2.5 µs minimum I²C clock cycle. Eight pages × (128 data + 7
