@@ -275,9 +275,9 @@ from the normal build, stages from the profiled one, steady windows.
 
 | | EFM Pulse | PI Groove | Stress 16 | EFM FX | PI FX | FX Eight |
 |---|---:|---:|---:|---:|---:|---:|
-| Load, average | 18 | 20 | 52 | 34 | 36 | 55 |
+| Load, average | 18 | 20 | 50 | 34 | 36 | 55 |
 | Load, peak | 21 | 23 | 63 | 40 | 43 | 65 |
-| Voices | 10.3 | 12.2 | 39.1 | 10.4 | 12.3 | 17.7 |
+| Voices | 10.3 | 12.1 | 37.6 | 10.4 | 12.3 | 17.7 |
 | Filter and resonator | – | – | – | 6.9 | 6.8 | 13.9 |
 | Insert | – | – | – | 4.3 | 3.1 | 7.2 |
 | AMP | 1.0 | 1.0 | 4.0 | 1.0 | 1.0 | 2.0 |
@@ -288,7 +288,7 @@ Stress 16 at 88–89%.
 - **Sine table.** TRX BD, SD, CB, CL and RS read a 128 KB sine from SDRAM, about
   200 cycles per read. `MD_TRX_B2_SINE_SPLIT` copies it to internal RAM: TRX CL
   4.5 to 1.2, TRX CB 4.4 to 1.6. This leaves about 21 KB of AXI SRAM.
-- **Voices.** EFM BD 6.3 to 3.3; PI BD, SD and MT to about 3.5. Raw float output
+- **Voices.** EFM BD 6.3 to 3.3; TRX BD 2.9 to 1.6; PI BD, SD and MT to about 3.5. Raw float output
   is identical to before (300–400 random desktop runs per voice).
 - **Compares.** A float compare costs about 7 cycles, other float operations 1.5,
   a double multiply 5.4. Prefer `fast::min`, `max`, `clamp` and `floor`.
@@ -296,8 +296,17 @@ Stress 16 at 88–89%.
   that alters normal output: at most 3 steps of 16 bits in the three FX kits, 90 dB
   below the signal. Not yet checked by ear. Commit `cd47e93`.
 
-Next by size: PI voices, EFM BD and TRX BD (about 3 each), filters (1.4 to 1.7
-per track), then the sends (5.3, fixed).
+What is left is spread out, with no single large waste found:
+
+- **PI BD**, cycles per 32-sample block (11,300): modes 3,325, smoothers 1,930,
+  excitation 1,460, coefficients 1,400, coupling 1,300, body 545. Running the PI
+  code from ITCM instead of AXI SRAM saved under 0.5 points on Stress 16. Not kept.
+- **EFM BD** (3.3) is double-precision math. Single precision would change its sound.
+- **Filter**, cycles per track: control step 465 every 16 samples, both filters
+  about 55 per sample at best.
+- **Sends** 5.3, the same in every kit.
+
+Sleeping quiet tracks (section 3) is the next step that can save much more.
 
 ### 3. Reduce work on quiet tracks
 
@@ -338,7 +347,7 @@ changing algorithms. Historical filter cost near 2% per track would imply
 32% across 16 active filters. Recheck on this build. A/B any audible
 change with the owner, especially drive, oversampling and reverb.
 
-After the first round: ITCM 93.95%, SRAM 95.80%, DTCM 58.76%.
+After the first round: ITCM 91.78%, SRAM 95.85%, DTCM 58.76%.
 Seed image 3,004,344 bytes. Linker usage at baseline was ITCM 95.39%,
 DTCM 58.76%, SRAM 83.55%, D2 68.31%, D2 DMA 50%, SDRAM 4.03% and QSPI
 36.97%. Measure stack high-water marks before using the roughly 53 KB
