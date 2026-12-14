@@ -11,7 +11,7 @@ namespace {
 #include "../../vendor-src/hortator/reson_tables.h"
 constexpr float fs=44100.f,pi=3.14159265358979323846f;
 float note_hz(float note){return 440.f*std::exp2((note-69)/12);}
-float clamp(float v,float a,float b){return std::clamp(v,a,b);}
+float clamp(float v,float a,float b){return md::fast::clamp(v,a,b);}
 // Eight-control equality without a memcmp call (runs every 16 samples).
 bool same(const md::FxValues& a,const md::FxValues& b){int d=0;for(int i=0;i<8;++i)d|=a[i]^b[i];return d==0;}
 // Absolute logarithmic cutoff scale; endpoint bypass is handled separately.
@@ -43,7 +43,7 @@ void TrackFx::coefficients(){
     {
         if(envelope_delay_)--envelope_delay_;
         else if(stage_==1){envelope_+=float(T_FATK_INC[filter_[4]])/1073741824.f;if(envelope_>=1){envelope_=1;stage_=2;}}
-        else if(stage_==2)envelope_=std::max(0.f,envelope_-float(T_FDEC_DEC[filter_[5]])/1073741824.f);
+        else if(stage_==2)envelope_=fast::max(0.f,envelope_-float(T_FDEC_DEC[filter_[5]])/1073741824.f);
     }
     // The cutoffs do not depend on the trigger note.
     if(same(cached_filter_,filter_)&&cached_env_==envelope_)return;
@@ -83,10 +83,10 @@ void TrackFx::coefficients(){
     // DaisySP Svf::SetFreq and OnePole::SetFrequency, with fast sin/tan.
     auto svf=[](ChamberlinSvf& f,float hz,float root){
         const float fc=clamp(hz,1,fs/3);
-        const float freq=2*fast::sin_turns(.5f*std::min(.25f,fc/(fs*2)));
-        f.tune(freq,std::min(2*(1-root),std::min(2.f,2/freq-freq*.5f)));
+        const float freq=2*fast::sin_quarter(.5f*fast::min(.25f,fc/(fs*2)));
+        f.tune(freq,fast::min(2*(1-root),fast::min(2.f,2/freq-freq*.5f)));
     };
-    auto pole=[](OnePoleLp& p,float normalized){p.set(fast::tan_pi(std::min(clamp(normalized,1/fs,.49f),.497f)));};
+    auto pole=[](OnePoleLp& p,float normalized){p.set(fast::tan_pi(clamp(normalized,1/fs,.49f)));};
     if(!hp_bypass_&&hp_set_!=hp_hz_){
         hp_set_=hp_hz_;svf(hp_,hp_hz_*hp_scale_,hp_root_);pole(hp1_,hp_hz_*std::exp2(78.f/96)/fs);
     }
@@ -213,8 +213,9 @@ template<bool drive,bool low,bool high> unsigned TrackFx::filter_span(float* io,
     unsigned i=0;
     if constexpr(low&&high){
         // Both filters: the high-pass works on the previous sample while the
-        // low-pass works on this one. Each is one long dependency chain, so
-        // the FPU can overlap the two. Same arithmetic, same output.
+        // low-pass works on this one, so the FPU can overlap them. A bad
+        // number is looked for once per span (n <= 16); the plain loop below
+        // then repeats the span to find the sample.
         const auto first=[&](float value)__attribute__((always_inline)){
             if(drive){
                 float boosted=value*gain;
@@ -223,10 +224,11 @@ template<bool drive,bool low,bool high> unsigned TrackFx::filter_span(float* io,
             }
             return value;
         };
-        float value=first(io[0]);
+        float dry[16];
+        std::copy_n(io,n,dry);
+        float value=first(io[0]),bad=0;
         if(warm){lp.low=value;lp.band=0;l1.state=l2.state=value;}
         float middle=l2.process(l1.process(lp.process<false>(value)));
-        bool finite=true;
         for(;i+1<n;++i){
             // ChamberlinSvf::process and OnePoleLp::process, interleaved by hand.
             const float previous=middle,in=first(io[i+1]);
@@ -239,15 +241,18 @@ template<bool drive,bool low,bool high> unsigned TrackFx::filter_span(float* io,
             l1.state=y1+v1;                                 h1.state=z1+w1;
             const float v2=(y1-l2.state)*l2.gain,           out=hout-z1;
             middle=l2.state+v2;l2.state=middle+v2;
-            if(!std::isfinite(out)){finite=false;break;}
+            bad+=out*0.f;
             io[i]=clamp(out,-8,8);
         }
-        if(finite){
-            const float h=hp.process<true>(middle),out=h-h1.process(h);
-            if(std::isfinite(out)){io[i]=clamp(out,-8,8);++i;}
-        }
+        const float h=hp.process<true>(middle),out=h-h1.process(h);
+        bad+=out*0.f;
+        io[i]=clamp(out,-8,8);++i;
+        if(bad!=0.f){
+            lp=lp_;hp=hp_;l1=lp1_;l2=lp2_;h1=hp1_;
+            std::copy_n(dry,n,io);i=0;
+        }else warm=false;
     }
-    else for(;i<n;++i){
+    for(;i<n;++i){
         float value=io[i];
         if(drive){
             float boosted=value*gain;
