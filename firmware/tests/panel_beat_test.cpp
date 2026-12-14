@@ -7,6 +7,7 @@
 #include <memory>
 #include <string>
 #include <vector>
+std::vector<float> play_awake(unsigned beat,unsigned bpm,unsigned frames,unsigned tail); // panel_beat_awake.cpp
 static void wav(const std::string& path,const std::vector<float>& x){
     FILE* f=std::fopen(path.c_str(),"wb");if(!f)return;
     const std::uint32_t n=std::uint32_t(x.size()*2),head[]={0x46464952,n+36,0x45564157,0x20746d66,16,0x00020001,48000,192000,0x00100004,0x61746164,n};
@@ -73,6 +74,30 @@ int main(int argc,char** argv){
                 }
             }
             assert(stereo);
+        }
+    }
+    // Silent tracks rest. Against a player that keeps them working: kits without
+    // FX are exactly the same, FX kits differ by a whisper at most, also at slow
+    // tempos and after a stop.
+    for(unsigned b=1;b<=BEATS;++b)for(unsigned bpm:{unsigned(beats[b-1].bpm),unsigned(BEAT_BPM_MIN)}){
+        const unsigned frames=44100*8/64*64,tail=44100*6/64*64;
+        const auto awake=play_awake(b,bpm,frames,tail);
+        auto p=std::make_unique<BeatPlayer>();
+        assert(p->init(delay.data(),reverb.data())&&awake.size()==2*(2*frames+tail));
+        float most=0,peak=0;unsigned resting=0,total=0;
+        for(unsigned i=0;i<2*frames+tail;i+=BeatPlayer::block){
+            p->request({std::uint8_t(i>=frames&&i<frames+tail?0:b),8,std::uint8_t(bpm)});
+            float l[BeatPlayer::block],r[BeatPlayer::block];p->render(l,r,BeatPlayer::block);
+            for(unsigned j=0;j<BeatPlayer::block;++j){
+                most=std::max({most,std::fabs(l[j]-awake[2*(i+j)]),std::fabs(r[j]-awake[2*(i+j)+1])});
+                peak=std::max({peak,std::fabs(l[j]),std::fabs(r[j])});
+            }
+            if(i<frames||i>=frames+tail)p->count_resting(resting,total);
+        }
+        if(b<FIRST_FX)assert(most==0);
+        else{
+            assert(most<.5f/32768);
+            std::printf("%2u %-12s %3u BPM  effects rest %2u%%  differs by at most %.1f of 32768, peak %.0f\n",b,beats[b-1].name,bpm,100*resting/total,32768*most,32768*peak);
         }
     }
     // Re-enter suspended engines after the other kits have advanced.

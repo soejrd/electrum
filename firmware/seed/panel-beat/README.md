@@ -294,7 +294,8 @@ Stress 16 at 88–89%.
   a double multiply 5.4. Prefer `fast::min`, `max`, `clamp` and `floor`.
 - **Filter.** Both oversampling passes are one state step. This is the only change
   that alters normal output: at most 3 steps of 16 bits in the three FX kits, 90 dB
-  below the signal. Not yet checked by ear. Commit `cd47e93`.
+  below the signal. The owner chose to keep it without a listening test. Commit
+  `cd47e93`.
 
 What is left is spread out, with no single large waste found:
 
@@ -351,6 +352,27 @@ all frozen voices and three beats (desktop renders, 14 December 2026).
 Board: only an earlier TRX SD version, which kept its noise filter running: Stress
 16 2.29 to 1.25, fully asleep 0.78, kit peaks unchanged. **The rest is not yet
 measured or run on the board.**
+
+#### Result: resting track effects, 14 December 2026
+
+On FX kits the filter, drive, pan and mix stages of a track stop once its voice is
+silent and nothing above -90 dB has left the drive stage for 23 ms. The LFOs and
+the AMP envelope keep time. A hit wakes the track at its exact sample. In the other
+kits a track whose AMP has closed skips AMP and mix, which covers the unused TRX
+tracks of beats 1–16. Delay and reverb always run.
+
+Desktop (`tests/panel_beat_test.cpp`, against a player without resting, at normal
+tempo and 60 BPM and across a stop): beats 1–19 are exactly the same, the FX kits
+differ by at most 0.1 of a 16-bit step. Share of track time at rest while playing:
+
+| Beat | Normal tempo | 60 BPM |
+|---|---:|---:|
+| EFM FX | 13% | 29% |
+| PI FX | 0% | 6% |
+| FX EIGHT | 15% | 36% |
+
+Not covered: a PI MA grain that arrives after the effects went to rest, which these
+beats never produce. **Not yet measured or run on the board.**
 
 Patterns are free to change, so what matters is how a voice behaves when left
 alone. Seconds from one hit until it stops changing for good (desktop, default

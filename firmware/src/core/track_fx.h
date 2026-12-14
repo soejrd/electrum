@@ -87,6 +87,8 @@ public:
     // state kept in registers (cheaper on the Seed than per-sample calls).
     void process(float* io,unsigned n);
     float envelope()const{return envelope_;}
+    // The filter envelope has run out, so it stays put until the next trigger.
+    bool envelope_done()const{return stage_!=1&&envelope_==0;}
     float high_cutoff()const{return hp_hz_;}
     float low_cutoff()const{return lp_hz_;}
     float resonator_note()const{return std::clamp(reson_[1]+key_,0.f,127.f);}

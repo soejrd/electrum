@@ -4,11 +4,17 @@
 #include "../audio-test/audio_test.h" // BenchSends: shared delay and reverb
 #include "../../g0/common/beats.h"
 #include <atomic>
+#include <cstring>
 
 // BEAT_PROFILE=1 times each stage of render() with the clock the host supplies.
 // Off, the laps compile to nothing.
 #ifndef BEAT_PROFILE
 #define BEAT_PROFILE 0
+#endif
+
+// BEAT_TRACK_REST=0 keeps silent tracks working, to compare against.
+#ifndef BEAT_TRACK_REST
+#define BEAT_TRACK_REST 1
 #endif
 
 class BeatPlayer {
@@ -23,6 +29,10 @@ public:
     // Counts played steps; the low four bits are the step now sounding.
     std::uint32_t steps_played() const { return played_.load(std::memory_order_relaxed); }
     unsigned hits() const { return hits_; }
+    // For the desktop test: adds the FX tracks whose effects rest now, and all of them.
+    void count_resting(unsigned& resting,unsigned& total)const{
+        if(wet_)for(unsigned t=0;t<tracks;++t)if(active_[t]){++total;resting+=fx_[slot(t)].silence>=rest_after;}
+    }
 
     // Per track, then the shared stages. `setup` is kit changes and triggers.
     enum Stage { stage_voice,stage_mod,stage_filter,stage_insert,stage_amp,stage_mix,track_stages };
@@ -95,6 +105,23 @@ public:
             }
             k.engine.render(voice,frames);
             lap(stage+stage_voice);
+            const bool hit=trig_at[t]>=0;
+            if(BEAT_TRACK_REST&&!wet_&&!hit&&k.amp.idle())continue; // adds exact zero
+            bool silent=false;
+            if(BEAT_TRACK_REST&&wet_){
+                // Rest filter, drive and mix after a silent voice and their own
+                // tail. The LFOs and the AMP envelope keep time; a hit or a late
+                // PI MA grain wakes the rest from where it stopped.
+                auto& chain=fx_[slot(t)];
+                silent=!hit&&quiet(voice,frames);
+                if(silent&&chain.silence>=rest_after){
+                    chain.wait(frames);
+                    lap(stage+stage_mod);
+                    if(!k.amp.idle())k.amp.process(voice,frames);
+                    lap(stage+stage_amp);
+                    continue;
+                }
+            }
             // Only filter coefficients and pan vary at control boundaries.
             // Retain the pan spans while drive and AMP run over whole blocks.
             struct Span {unsigned end; Panorama pan;};
@@ -114,6 +141,8 @@ public:
                     i=end;
                 }
                 chain.insert.process(voice+start,frames-start);
+                if(silent&&chain.filter.envelope_done()&&quiet(voice,frames))chain.silence+=frames;
+                else chain.silence=0;
                 lap(stage+stage_insert);
             }
             if(trig_at[t]>=0){
@@ -208,6 +237,15 @@ private:
     inline static constexpr float delay_send[tracks] ={0,.08f,.3f,.1f,.2f,.3f,.2f,0,.25f,0,.1f, 0,.1f,.08f,.22f, 0,.1f,.06f,.2f};
     inline static constexpr float reverb_send[tracks]={.03f,.25f,.7f,.1f,.4f,.3f,.35f,.2f,.4f,.4f,.25f, .03f,.2f,.15f,.25f, .04f,.25f,.2f,.3f};
     inline static constexpr float volumes[11]={0,.03f,.05f,.08f,.12f,.18f,.25f,.35f,.48f,.62f,.8f};
+    static constexpr unsigned rest_after=1024; // samples, 23 ms
+    // All below -90 dB. Integer compares; float ones are slow on the Seed.
+    static bool quiet(const float* x,unsigned n){
+        for(unsigned i=0;i<n;++i){
+            std::uint32_t bits;std::memcpy(&bits,x+i,4);
+            if((bits&0x7fffffffu)>0x38000000u)return false;
+        }
+        return true;
+    }
     static float limit(float x){ // straight up to 0.7, then bends towards 1
         const float a=std::fabs(x);
         if(a<=.7f)return x;
@@ -260,7 +298,7 @@ private:
         unsigned index=0;
         int last_pan=64;
         bool started=false;
-        unsigned owner=tracks;
+        unsigned owner=tracks,silence=0; // samples since the chain went quiet
         void advance(unsigned n){sweep.tick(n);pan.tick(n);}
         // Before the first note. Reading the LFOs applies the ticks now; left
         // to pile up, they would all be worked through in the first note's block.
@@ -286,7 +324,7 @@ private:
         void begin(unsigned track){
             owner=track;
             if(started)filter.reset();
-            started=false;
+            started=false;silence=0;
             insert.reset();last_pan=64;
             sweep.reset(2*index+1);pan.reset(2*index+2);
         }

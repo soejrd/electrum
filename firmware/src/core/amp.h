@@ -37,6 +37,9 @@ public:
         values_=v;bpm_=bpm;configured_=true;
     }
     void trigger(unsigned gate){level_=0;remaining_=gate;gated_=true;enter(1);}
+    // Closed until the next trigger: process() gives exact zero and only the
+    // tremolo phase would advance.
+    bool idle()const{return stage_==0&&!gated_&&level_==0;}
     float process(float in){return step(in);}
     // Block form: n calls of process() on a local copy, so the state stays in
     // registers instead of being reloaded around every output store.
