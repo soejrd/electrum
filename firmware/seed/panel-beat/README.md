@@ -349,9 +349,26 @@ within 0.04 dB of the always-running voice.
 The owner chose freezing over exact output and heard no difference in A/B tests of
 all frozen voices and three beats (desktop renders, 14 December 2026).
 
-Board: only an earlier TRX SD version, which kept its noise filter running: Stress
-16 2.29 to 1.25, fully asleep 0.78, kit peaks unchanged. **The rest is not yet
-measured or run on the board.**
+#### Board result: sleeping and resting together, 14 December 2026
+
+Audio load on the owner's board (profile builds, panel screen off), from before any
+voice slept to resting voices and effects. Stopped is after the tails are gone.
+
+| Beat | Playing, average | Playing, peak | Stopped, average |
+|---|---:|---:|---:|
+| FOUR FLOOR | 31 to 19% | 37 to 31% | 30 to 10% |
+| BOOM BAP | 30 to 14% | 34 to 18% | 30 to 10% |
+| EFM PULSE | 18 to 16% | 22 to 21% | 17 to 8% |
+| PI GROOVE | 20 to 20% | 24 to 23% | 19 to 8% |
+| STRESS 16 | 51 to 45% | 64 to 60% | 48 to 12% |
+| EFM FX | 35 to 32% | 40 to 40% | 31 to 11% |
+| PI FX | 37 to 36% | 44 to 42% | 33 to 11% |
+| FX EIGHT | 56 to 50% | 66 to 61% | 50 to 13% |
+
+Voices that a beat does not use cost 0.24–0.38% each, against 0.9–2.4% before.
+
+The normal build agrees while switching between kits for 5 minutes: STRESS 16 peaks
+at 59% and FX EIGHT at 61%, first notes included, without a reset or bus error.
 
 #### Result: resting track effects, 14 December 2026
 
@@ -372,7 +389,7 @@ differ by at most 0.1 of a 16-bit step. Share of track time at rest while playin
 | FX EIGHT | 15% | 36% |
 
 Not covered: a PI MA grain that arrives after the effects went to rest, which these
-beats never produce. **Not yet measured or run on the board.**
+beats never produce. Board results are above.
 
 Patterns are free to change, so what matters is how a voice behaves when left
 alone. Seconds from one hit until it stops changing for good (desktop, default
