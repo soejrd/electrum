@@ -86,7 +86,7 @@ public:
             if(wet_&&!fx_[slot(t)].started){
                 if(trig_at[t]<0){
                     k.engine.render(voice,frames);
-                    fx_[slot(t)].advance(frames);
+                    fx_[slot(t)].wait(frames);
                     lap(stage+stage_voice);
                     continue;
                 }
@@ -262,6 +262,9 @@ private:
         bool started=false;
         unsigned owner=tracks;
         void advance(unsigned n){sweep.tick(n);pan.tick(n);}
+        // Before the first note. Reading the LFOs applies the ticks now; left
+        // to pile up, they would all be worked through in the first note's block.
+        void wait(unsigned n){advance(n);sweep.last();pan.last();}
 
         void tempo(unsigned bpm){
             auto a=md::lfo_defaults,b=a;
