@@ -17,19 +17,7 @@ static float DTCM_MEM_SECTION reverb_memory[BenchSends::reverb_floats];
 static constexpr size_t block_size = 68; // 62 or 63 engine frames
 static_assert(block_size*147<=BeatPlayer::block*160);
 
-extern "C" unsigned char _sitcm_text[], _eitcm_text[], _siitcm_text[];
-extern "C" unsigned char _sd2_tables[], _ed2_tables[], _sid2_tables[]; // clap and hat tables
-extern "C" unsigned char _ssdram_tables[], _esdram_tables[], _sisdram_tables[];
-// Lower half in D2 SRAM, upper half in AXI SRAM (md_trx_b2_sine.h).
-extern "C" const std::uint32_t md_trx_b2_sine[32768];
-extern "C" { std::uint32_t md_trx_b2_sine_lo[16384], md_trx_b2_sine_hi[16384]; }
-__attribute__((constructor(101))) static void fast_copy() {
-    RCC->AHB2ENR |= RCC_AHB2ENR_D2SRAM1EN | RCC_AHB2ENR_D2SRAM2EN | RCC_AHB2ENR_D2SRAM3EN; // SystemInit is skipped under the bootloader
-    __DSB();
-    for(unsigned char *d = _sitcm_text, *s = _siitcm_text; d != _eitcm_text;) *d++ = *s++;
-    for(unsigned char *d = _sd2_tables, *s = _sid2_tables; d != _ed2_tables;) *d++ = *s++;
-    __DSB(); __ISB();
-}
+#include "memory_setup.h"
 #if BEAT_PROFILE
 static std::uint32_t cycles() { return DWT->CYCCNT; }
 static std::uint64_t callback_cycles = 0;
@@ -105,10 +93,7 @@ int main() {
     seed.Init(true); // 480 MHz
     Log::StartLog(false); // first, so md-dfu works even if something below hangs
     { daisy::UsbHandle usb; usb.SetReceiveCallback(usb_receive, daisy::UsbHandle::FS_EXTERNAL); }
-    for(unsigned char *d = _ssdram_tables, *s = _sisdram_tables; d != _esdram_tables;) *d++ = *s++;
-    std::memcpy(md_trx_b2_sine_lo, md_trx_b2_sine, sizeof md_trx_b2_sine_lo);
-    std::memcpy(md_trx_b2_sine_hi, md_trx_b2_sine + 16384, sizeof md_trx_b2_sine_hi);
-    __DSB();
+    copy_tables();
     seed.SetAudioSampleRate(daisy::SaiHandle::Config::SampleRate::SAI_48KHZ);
     seed.SetAudioBlockSize(block_size);
     panel.init();

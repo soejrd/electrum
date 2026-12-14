@@ -4,17 +4,12 @@ int main(void);
 static void background(void);
 #define PANEL_BACKGROUND() background()
 #include "../common/panel.h"
+#include "../common/matrix.h"
 #include "../common/oled.h"
 #include "../common/store.h"
 #include "screens.h"
 #include <math.h>
 
-/* Switch designator at each row/column of the fabricated matrix (optimised
- * assignment, docs/hardware/routing-optimization.md, confirmed by pressing all
- * buttons). 101-108 are the push contacts of encoders 1-8, 0 is spare. */
-static const uint8_t wiring[5][9]={
-    {1,2,3,4,6,5,7,8,9},{17,18,19,33,13,23,14,34,22},{44,107,108,43,26,27,16,105,106},
-    {35,21,20,36,12,32,10,37,11},{0,103,104,42,24,25,15,101,102}};
 static struct diag diag;
 /* Screens redraw at once (at most every 16 ms) when an input or the playing step
  * changes them, and otherwise at the pace of what moves on them by itself. */
@@ -339,17 +334,12 @@ static void pressed(unsigned row,unsigned column){
     }
     ripple(key->x,key->y,diag.set[SET_EFFECT]==0?random01():(float)(sw%12)/12);
 }
-static const uint8_t row_pin[5]={0,3,4,5,9};
-static void settle(void){ for(volatile unsigned i=0;i<60;++i){} } /* roughly 10 us */
 static void scan(void){
     static uint16_t stable[5],last[5]; static uint32_t last_scan; static int scanned; uint64_t held=0; unsigned count=0; uint16_t push=(GPIO(2,IDR)>>8&1)?0:1u<<8;
     if(scanned&&cycles_since(last_scan)>measured.scan_gap)measured.scan_gap=cycles_since(last_scan);
     last_scan=cycles(); scanned=1;
     for(unsigned r=0;r<5;++r){
-        mode(2,row_pin[r],1); settle();            /* drive this row low */
-        const uint32_t in=~GPIO(3,IDR);
-        mode(2,row_pin[r],0); settle();            /* release it */
-        const uint16_t v=(uint16_t)((in&0x7Fu)|((in>>1)&0x180u)); /* PD0-6, PD8, PD9 */
+        const uint16_t v=matrix_row(r);
         if(v==last[r]){                            /* same in two scans: debounced */
             const uint16_t down=v&(uint16_t)~stable[r]; stable[r]=v;
             for(unsigned c=0;c<9;++c)if(down>>c&1)pressed(r,c);
@@ -398,22 +388,11 @@ static int chip_temperature(void){
     return t130>t30?30+((int32_t)(adc(12)*vdda_mv/3000u)-t30)*100/(t130-t30):0;
 }
 
-/* PANEL RUN at a tenth, steady: TIM15_CH1 on PB14, 1 kHz. */
-static void dim_run_led(void){
-    RCC_APBENR2|=1u<<16; (void)RCC_APBENR2;
-    TIM15(0x28)=63; TIM15(0x2C)=999; TIM15(0x34)=100;                 /* 1 MHz, 1000 us, on for 100 */
-    TIM15(0x18)=(6u<<4)|(1u<<3); TIM15(0x20)=1; TIM15(0x44)=1u<<15;
-    TIM15(0x14)=1; TIM15(0x00)=1;
-    alternate(1,14,5,0);
-}
-
 int main(void){
     for(unsigned i=0;i<9;++i)diag.knob[i]=0;
     diag.usb_current=-1;
     panel_start(); dim_run_led();
-    RCC_IOPENR|=(1u<<2)|(1u<<3); (void)RCC_IOPENR;
-    for(unsigned r=0;r<5;++r){ GPIO(2,BSRR)=1u<<(row_pin[r]+16); mode(2,row_pin[r],0); }
-    for(unsigned c=0;c<10;++c)if(c!=7)mode(3,c,0);
+    matrix_start();
     for(unsigned i=0;i<9;++i){ mode(encoder[i].port,encoder[i].a,0); mode(encoder[i].port_b,encoder[i].b,0); }
     mode(2,8,0);
     new_line(); text("MD panel diagnosis"); new_line();

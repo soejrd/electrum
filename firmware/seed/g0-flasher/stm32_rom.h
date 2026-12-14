@@ -20,6 +20,13 @@ template <class Port> class Stm32Rom {
             std::uint8_t b;
             if(port_.receive(b, 200) && (b == ack || b == nack)) return true;
         }
+        // Stray bytes may have left the loader in the middle of a command. Feed it until
+        // that ends with a refusal, at most one full data block with its length and check.
+        for(int i = 0; i < 260; ++i) {
+            port_.send(0x7F);
+            std::uint8_t b;
+            if(port_.receive(b, 2) && (b == ack || b == nack)) { port_.receive(b, 50); port_.drain(); return true; }
+        }
         return fail("no answer");
     }
     bool version(std::uint8_t& v) {

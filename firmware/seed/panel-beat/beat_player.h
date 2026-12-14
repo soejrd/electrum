@@ -3,6 +3,7 @@
 // No hardware access: the same class runs in the desktop test.
 #include "../audio-test/audio_test.h" // BenchSends: shared delay and reverb
 #include "../../g0/common/beats.h"
+#include "pattern_grid.h"
 #include <atomic>
 #include <cstring>
 
@@ -23,8 +24,14 @@ public:
     static constexpr std::size_t voice_bytes=12288;
     inline static constexpr const char* suffixes[tracks]={"TRX_BD","TRX_SD","TRX_CP","TRX_CH","TRX_OH","TRX_CB","TRX_CL","TRX_MA","TRX_RS","TRX_CY","TRX_XT",
         "EFM_BD","EFM_SD","EFM_HH","EFM_XT","PI_BD","PI_SD","PI_MA","PI_MT"};
-    // Request from another thread, applied at the next block. beat 0 = stop, 1..22.
-    struct Request { std::uint8_t beat=0,volume=5,bpm=128; };
+    // Beat number that plays `own` instead of a built-in beat, without track effects.
+    static constexpr unsigned own_beat=BEATS+1;
+    PatternGrid own;
+    // The voice behind each of the sixteen tracks of `own`, and the way back (-1 = none).
+    static constexpr unsigned own_voice(unsigned track){return track<15?track:unsigned(BEAT_PI_MT);}
+    static constexpr int own_track(unsigned voice){return voice<15?int(voice):voice==BEAT_PI_MT?15:-1;}
+    // Request from another thread, applied at the next block. beat 0 = stop, 1..23.
+    struct Request { std::uint8_t beat=0,volume=5; std::uint16_t bpm=128; };
     void request(Request r){ wanted_.store(std::uint32_t(r.beat)|std::uint32_t(r.volume)<<8|std::uint32_t(r.bpm)<<16,std::memory_order_relaxed); }
     // Counts played steps; the low four bits are the step now sounding.
     std::uint32_t steps_played() const { return played_.load(std::memory_order_relaxed); }
@@ -68,15 +75,19 @@ public:
     void render(float* left,float* right,unsigned frames){
         profile_start();
         apply();
+        if(beat_!=own_beat)own.turn();
         int trig_at[tracks];std::fill_n(trig_at,tracks,-1);
         const double length=44100.*60/bpm_/4;
         while(beat_){
             const unsigned step=step_&15;
-            const double at=next_+(step&1?length*beats[beat_-1].swing*.01:0);
+            const bool mine=beat_==own_beat;
+            const unsigned swing=mine?own.sides[own.live.load(std::memory_order_relaxed)].swing.load(std::memory_order_relaxed):beats[beat_-1].swing;
+            const double at=next_+(step&1?length*swing*.01:0);
             if(at>=double(frame_+frames))break;
+            if(mine&&step==0)own.turn();
             const std::uint64_t f=std::max<std::uint64_t>(std::uint64_t(at),frame_);
             for(unsigned t=0;t<tracks;++t){
-                const int v=beat_hit(beat_-1,t,step);
+                const int lane=mine?own_track(t):0,v=lane<0?0:mine?own.hit(unsigned(lane),step):beat_hit(beat_-1,t,step);
                 if(!v)continue;
                 md::Hit hit;hit.trigger.velocity=std::uint8_t(v);hit.trigger.gate_samples=unsigned(length);
                 if(tracks_[t].engine.enqueue_hit(tracks_[t].engine.position()+(f-frame_),hit)){trig_at[t]=int(f-frame_);++hits_;}
@@ -253,23 +264,25 @@ private:
         return x<0?-y:y;
     }
     void apply(){
+        if(own.restart.exchange(false,std::memory_order_acq_rel)&&beat_){step_=0;next_=double(frame_);}
         const std::uint32_t w=wanted_.load(std::memory_order_relaxed);
         if(w==applied_)return;
         applied_=w;
-        const unsigned b=w&255,v=w>>8&255,tempo=std::clamp<unsigned>(w>>16&255,BEAT_BPM_MIN,BEAT_BPM_MAX);
+        const unsigned b=w&255,v=w>>8&255,tempo=std::clamp<unsigned>(w>>16,b==own_beat?30:BEAT_BPM_MIN,b==own_beat?300:BEAT_BPM_MAX);
         target_=volumes[std::min(v,10u)]*(b==STRESS_BEAT?.32f:1.f);
         // Keep tails on stop. Dormant engines resume on their own local clock.
-        if(b&&b<=BEATS&&b!=beat_){
-            if(wet_!=(b>=FIRST_FX)){
-                wet_=b>=FIRST_FX;
+        if(b&&b<=own_beat&&b!=beat_){
+            const bool wet=b>=FIRST_FX&&b<=BEATS;
+            if(wet_!=wet){
+                wet_=wet;
                 master_.reset();
             }
             for(unsigned t=0;t<tracks;++t){
-                const bool on=b<=TRX_BEATS?t<BEAT_EFM_BD:beats[b-1].row[t]!=nullptr;
+                const bool on=b==own_beat?own_track(t)>=0:b<=TRX_BEATS?t<BEAT_EFM_BD:beats[b-1].row[t]!=nullptr;
                 if(!on&&active_[t])tracks_[t].amp.reset();
                 if(on&&wet_){
                     auto& x=fx_[slot(t)];
-                    if(x.owner!=t||!active_[t]||!beat_||beat_<FIRST_FX){
+                    if(x.owner!=t||!active_[t]||!beat_||beat_<FIRST_FX||beat_>BEATS){
                         x.begin(t);
                         tracks_[t].amp.reset();
                     }
@@ -278,7 +291,7 @@ private:
             }
         }
         if(tempo!=bpm_){bpm_=tempo;for(auto& x:fx_)x.tempo(tempo);sends_.tempo(md::delay_defaults,int(tempo));}
-        if(b&&b<=BEATS){if(!beat_){step_=0;next_=double(frame_);}beat_=b;} // a change while playing keeps its place in the bar
+        if(b&&b<=own_beat){if(!beat_){step_=0;next_=double(frame_);}beat_=b;} // a change while playing keeps its place in the bar
         else beat_=0;
     }
     // FX Eight substitutes TRX XT and CL for PI BD and SD. These pairs

@@ -23,7 +23,7 @@ static int store_wait(void){
     const int ok=!(FLASH_SR&0x3FAu); FLASH_SR=0x3FBu; return ok;
 }
 /* Stalls the CPU for about 0.1 ms, or about 25 ms when the page must be erased. */
-static int store_save(Record r){
+__attribute__((unused)) static int store_save(Record r){
     r.byte[0]=STORE_TAG; r.byte[7]=store_sum(&r);
     unsigned slot=0;
     for(;slot<256;++slot){ const Record old=store_read(slot); if((old.word[0]&old.word[1])==0xFFFFFFFFu)break; }

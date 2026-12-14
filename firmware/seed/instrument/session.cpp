@@ -1,0 +1,311 @@
+#include "session.h"
+#include "../../g0/common/beats.h"
+#include "../../../simulator/display/metadata.h"
+#include <cmath>
+#include <cstring>
+namespace {
+// Switch numbers by position on the panel (g0/diagnosis/screens.c, simulator/manifest.js).
+enum { SW_SHIFT=17,SW_TRACK,SW_PATTERN,SW_FILL,SW_PERFORM,SW_TRIGGER,SW_SYNTH,SW_FILTER,SW_FX,SW_MOD,SW_SETTING,
+       SW_LEFT=32,SW_DOWN,SW_RIGHT,SW_YES,SW_UP,SW_NO,SW_PLAY=42,SW_STOP,SW_RECORD };
+int button_of(unsigned sw){
+    using B=md::Button;
+    if(sw>=1&&sw<=16)return int(B::Step0)+int(sw)-1;
+    switch(sw){
+        case SW_SHIFT:return int(B::Shift);case SW_TRACK:return int(B::Track);case SW_FILL:return int(B::Fill);case SW_PERFORM:return int(B::Perform);
+        case SW_TRIGGER:return int(B::Trigger);case SW_SYNTH:return int(B::Source);case SW_FILTER:return int(B::Filter);case SW_FX:return int(B::Fx);case SW_MOD:return int(B::Mod);
+        case SW_LEFT:return int(B::Left);case SW_DOWN:return int(B::Down);case SW_RIGHT:return int(B::Right);case SW_YES:return int(B::Yes);case SW_UP:return int(B::Up);case SW_NO:return int(B::No);
+        case SW_PLAY:return int(B::Play);case SW_STOP:return int(B::Stop);case SW_RECORD:return int(B::Record);
+        default:return -1; // PATTERN is handled here; SETTING waits for saving to flash
+    }
+}
+constexpr const char* own_machines[16]={"TRX_BD","TRX_SD","TRX_CP","TRX_CH","TRX_OH","TRX_CB","TRX_CL","TRX_MA","TRX_RS","TRX_CY","TRX_XT","EFM_BD","EFM_SD","EFM_HH","EFM_XT","PI_MT"};
+constexpr int base_velocity=100;
+int machine_index(const char* name){for(int i=0;i<md::machine_count;++i)if(!std::strcmp(md::machine_names[i],name))return i;return 0;}
+void blank(md::InstrumentSnapshot& p){
+    std::memset(&p,0,sizeof p);
+    p.step=-1;p.tempo=120;p.accent_amount=4;
+    for(int g=0;g<md::global_page_count;++g)for(int c=0;c<8;++c){p.master_base[g][c]=md::master_page_defaults[g][c];for(auto& s:p.master_locks)s[g][c]=-1;}
+    for(int t=0;t<md::track_count;++t){
+        auto& k=p.tracks[t];k.machine=machine_index(own_machines[t]);
+        for(int c=0;c<8;++c){
+            k.source_base[c]=md::machine_defaults[k.machine][c];k.trigger_base[c]=c==1?base_velocity:md::trigger_defaults[c];
+            k.filter_base[c]=md::track_defaults[0][c];k.resonator_base[c]=md::track_defaults[1][c];k.amp_base[c]=md::track_defaults[2][c];
+            for(int x=0;x<4;++x)k.extra_base[x][c]=md::track_defaults[3+x][c];
+        }
+        for(auto& s:k.steps){
+            for(int c=0;c<8;++c)s.source_locks[c]=s.trigger_locks[c]=s.filter_locks[c]=s.resonator_locks[c]=s.amp_locks[c]=-1;
+            for(auto& x:s.extra_locks)for(int& v:x)v=-1;
+        }
+    }
+}
+void unlock(md::StepSnapshot& s){
+    s.trig=0;
+    for(int c=0;c<8;++c)s.source_locks[c]=s.trigger_locks[c]=s.filter_locks[c]=s.resonator_locks[c]=s.amp_locks[c]=-1;
+    for(auto& x:s.extra_locks)for(int& v:x)v=-1;
+}
+void name(md::InstrumentSnapshot& p,unsigned n,const char* text){
+    char full[33]={char('A'+n/16),char('0'+(n%16+1)/10),char('0'+(n%16+1)%10),' '};
+    std::strncpy(full+4,text,28);
+    for(int i=0;i<33;++i)p.pattern_name[i]=static_cast<unsigned char>(full[i]);
+}
+unsigned step_mask(const int (&a)[18],int track){return unsigned(a[1]>>track&1?a[2+track]:a[0]);}
+}
+
+void PanelInstrument::init(){
+    for(unsigned n=0;n<pattern_count;++n){
+        auto& p=m_.patterns[n];blank(p);m_.swing[n]=0;
+        name(p,n,n<TRX_BEATS?beats[n].name:"EMPTY");
+        if(n>=TRX_BEATS)continue;
+        p.tempo=beats[n].bpm;m_.swing[n]=beats[n].swing;
+        for(unsigned t=0;t<BEAT_EFM_BD;++t)for(unsigned s=0;s<16;++s)if(const int v=beat_hit(n,t,s)){
+            p.tracks[t].steps[s].trig=1;p.tracks[t].steps[s].trigger_locks[1]=v==base_velocity?-1:v;
+        }
+    }
+    send_mutes();send_all(look(),grid_.now(),m_.swing[current_]);
+}
+int PanelInstrument::velocity(const md::InstrumentSnapshot& p,int t,int s){
+    const auto& step=p.tracks[t].steps[s];
+    if(!step.trig)return 0;
+    int v=step.trigger_locks[1]<0?p.tracks[t].trigger_base[1]:step.trigger_locks[1];
+    if(step_mask(p.accent,t)>>s&1)v+=p.accent_amount*6;
+    return std::clamp(v,0,127);
+}
+void PanelInstrument::send_step(int t,int s){grid_.now().velocity[t][s].store(std::uint8_t(velocity(look(),t,s)),std::memory_order_relaxed);}
+void PanelInstrument::send_all(const md::InstrumentSnapshot& p,PatternGrid::Side& side,unsigned swing){
+    for(int t=0;t<16;++t)for(int s=0;s<16;++s)side.velocity[t][s].store(std::uint8_t(velocity(p,t,s)),std::memory_order_relaxed);
+    side.swing.store(std::uint8_t(swing),std::memory_order_relaxed);
+}
+void PanelInstrument::send_mutes(){
+    unsigned mask=0;for(int t=0;t<16;++t)mask|=unsigned(look().tracks[t].muted!=0)<<t;
+    grid_.muted.store(std::uint16_t(mask),std::memory_order_relaxed);
+}
+// Mutes belong to the whole instrument, not to a pattern.
+void PanelInstrument::carry_over(unsigned from,unsigned to){
+    auto& p=m_.patterns[to];
+    for(int t=0;t<16;++t)p.tracks[t].muted=m_.patterns[from].tracks[t].muted;
+    p.playing=playing_;p.step=playing_?int(step_):-1;current_=to;cleared_=-2;
+}
+void PanelInstrument::select(unsigned n){
+    if(n>=pattern_count)return;
+    if(queued_<pattern_count){
+        if(!grid_.withdraw())carry_over(current_,queued_);   // it went live just now
+        queued_=pattern_count;
+    }
+    if(n==current_)return;
+    if(!playing_){carry_over(current_,n);send_all(look(),grid_.now(),m_.swing[n]);return;}
+    send_all(m_.patterns[n],grid_.next(),m_.swing[n]);
+    queued_=n;grid_.queue();
+}
+void PanelInstrument::follow(unsigned step){
+    step_=step;
+    if(queued_<pattern_count&&!grid_.queued.load(std::memory_order_acquire)){carry_over(current_,queued_);queued_=pattern_count;}
+    auto& p=m_.patterns[current_];p.playing=playing_;p.step=playing_?int(step):-1;
+}
+bool PanelInstrument::reload(){
+    if(!(has_saved_>>current_&1))return false;
+    auto& p=m_.patterns[current_];
+    int muted[16];for(int t=0;t<16;++t)muted[t]=p.tracks[t].muted;
+    p=m_.saved[current_];
+    for(int t=0;t<16;++t)p.tracks[t].muted=muted[t];
+    cleared_=-2;send_all(p,grid_.now(),m_.swing[current_]);
+    return true;
+}
+void PanelInstrument::clear(int track){
+    auto& p=m_.patterns[current_];
+    if(cleared_==track){
+        for(int t=0;t<16;++t)if(track<0||t==track)std::memcpy(p.tracks[t].steps,m_.undo.tracks[t].steps,sizeof p.tracks[t].steps);
+        cleared_=-2;
+    }else{
+        m_.undo=p;cleared_=track;
+        for(int t=0;t<16;++t)if(track<0||t==track)for(auto& s:p.tracks[t].steps)unlock(s);
+    }
+    send_all(p,grid_.now(),m_.swing[current_]);
+}
+bool PanelInstrument::used(unsigned n) const {
+    for(const auto& t:m_.patterns[n].tracks)for(const auto& s:t.steps)if(s.trig)return true;
+    return false;
+}
+// The same meaning as Instrument::process_commands, for what the board can do so far.
+bool PanelInstrument::input(const md::Command& c){
+    using K=md::CommandKind;
+    if(c.track<0||c.track>=16||c.step<0||c.step>=16)return false;
+    auto& p=m_.patterns[current_];
+    auto& step=p.tracks[c.track].steps[c.step];
+    switch(c.kind){
+        case K::Play:
+            // A pattern still waiting for the first step starts now.
+            if(playing_)grid_.restart.store(true,std::memory_order_release);
+            playing_=true;break;
+        case K::Stop:
+            playing_=false;break;
+        case K::ToggleStep:
+            if(step.trig)unlock(step);else step.trig=1;
+            cleared_=-2;send_step(c.track,c.step);break;
+        case K::SetStep:
+            if(!c.control||c.value<=0){if(step.trig)unlock(step);}
+            else{step.trig=1;step.trigger_locks[1]=c.value==p.tracks[c.track].trigger_base[1]?-1:std::clamp(c.value,0,127);}
+            cleared_=-2;send_step(c.track,c.step);break;
+        case K::Mute:p.tracks[c.track].muted=!p.tracks[c.track].muted;send_mutes();break;
+        case K::ToggleMuteMask:for(int t=0;t<16;++t)if(c.value>>t&1)p.tracks[t].muted=!p.tracks[t].muted;send_mutes();break;
+        case K::Tempo:p.tempo=std::clamp(p.tempo+(c.value?1:-1),30,300);break;
+        case K::Flag:{
+            auto& a=(c.control==0||c.control==1||c.control==4)?p.accent:p.slide;
+            if(c.control==0||c.control==2)a[0]^=1<<c.step;
+            else if(c.control==1||c.control==3){if(!(a[1]>>c.track&1)){a[1]|=1<<c.track;a[2+c.track]=a[0];}a[2+c.track]^=1<<c.step;}
+            else a[1]&=~(1<<c.track);
+            send_all(p,grid_.now(),m_.swing[current_]);break;}
+        case K::AccentAmount:p.accent_amount=std::clamp(c.value,0,15);send_all(p,grid_.now(),m_.swing[current_]);break;
+        default:break; // sounds, effects and locks: not on the board yet
+    }
+    return true;
+}
+
+void PanelSession::held(std::uint64_t switches,double now){
+    const std::uint64_t changed=switches^held_;
+    // Modifiers first, so that both halves of a chord in one report work.
+    for(int pass=0;pass<2;++pass)for(unsigned sw=1;sw<=44;++sw){
+        if((sw==SW_SHIFT||sw==SW_TRACK||sw==SW_PATTERN)!=(pass==0))continue;
+        const std::uint64_t bit=std::uint64_t(1)<<sw;
+        if(!(changed&bit))continue;
+        held_^=bit;change(sw,(switches&bit)!=0,now);
+    }
+}
+bool PanelSession::free_arrows(double now) const {
+    const auto v=controller_.view(0,now);
+    using V=md::View;const V page=V(v.page);
+    return (v.window==0||md::Window(v.window)==md::Window::Notice)&&(page==V::Source||page==V::Trigger||page==V::Filter||page==V::Resonator||page==V::Amp||page==V::Fx||page==V::Lfo1||page==V::Lfo2);
+}
+void PanelSession::nudge(int sw,double now){
+    if(sw==SW_LEFT||sw==SW_RIGHT){instrument_.input({md::CommandKind::Tempo,0,0,0,sw==SW_RIGHT});return;}
+    if(sw==SW_UP&&volume_<10)++volume_;
+    if(sw==SW_DOWN&&volume_>0)--volume_;
+    volume_until_=now+1;
+}
+void PanelSession::change(unsigned sw,bool down,double now){
+    const auto is_held=[&](unsigned s){return (held_>>s&1)!=0;};
+    if(int(sw)==arrow_&&!down){arrow_=0;return;}
+    if(sw==SW_PATTERN){if(down)bank_=(instrument_.queued()<PanelInstrument::pattern_count?instrument_.queued():instrument_.current())/16;return;}
+    if(down&&is_held(SW_PATTERN)){
+        if(sw<=16)instrument_.select(bank_*16+sw-1);
+        if(sw==SW_LEFT)bank_=0;
+        if(sw==SW_RIGHT)bank_=1;
+        return;
+    }
+    if(down&&sw==SW_PLAY&&is_held(SW_SHIFT)){
+        const auto v=controller_.view(0,now);instrument_.clear(v.recording?v.selected:-1);return;
+    }
+    if(down&&sw==SW_SYNTH&&is_held(SW_SHIFT))return; // choosing sounds: not on the board yet
+    if(down&&(sw==SW_LEFT||sw==SW_RIGHT||sw==SW_UP||sw==SW_DOWN)&&free_arrows(now)){arrow_=int(sw);repeat_at_=now+.4;nudge(arrow_,now);return;}
+    const int button=button_of(sw);
+    if(button<0)return;
+    controller_.button(0,md::Button(button),down,now);
+    storage(now);
+}
+void PanelSession::storage(double now){
+    const auto request=controller_.take_storage_request();
+    using A=md::StorageAction;
+    if(request.action==A::None)return;
+    int code=3; // nothing saved
+    if(request.action==A::TempSave){instrument_.save();code=1;}
+    else if(request.action==A::TempReload&&instrument_.reload())code=2;
+    controller_.storage_notice(0,code);notice_at_=now;
+}
+void PanelSession::tick(unsigned step,double now){
+    if(step!=step_||step_at_<0){step_=step;step_at_=now;}
+    instrument_.follow(step);
+    while(arrow_&&now>=repeat_at_){nudge(arrow_,now);repeat_at_=std::max(repeat_at_+.06,now);}
+}
+
+// LED chain: 0-15 steps, 16-19 the four small ones from right to left, 20-24 pages
+// from right to left, 25 record.
+void PanelSession::lights(std::uint8_t out[LINK_LIGHT_BYTES],double now) const {
+    std::fill_n(out,int(LINK_LIGHT_BYTES),std::uint8_t(LIGHT_OFF));
+    const auto& p=instrument_.look();const auto v=controller_.view(0,now);
+    const bool playing=instrument_.playing(),blink=std::fmod(now,.4)<.2;
+    const auto window=md::Window(v.window);
+    if(held_>>SW_PATTERN&1)for(unsigned i=0;i<16;++i){
+        const unsigned n=bank_*16+i;
+        out[i]=n==instrument_.queued()?(blink?LIGHT_TRIG:LIGHT_OFF):n==instrument_.current()?LIGHT_PLAYHEAD:instrument_.used(n)?LIGHT_DIM:LIGHT_OFF;
+    }else if(now<volume_until_)for(unsigned i=0;i<volume_;++i)out[i]=LIGHT_LEVEL;
+    else if(window==md::Window::Mute)for(int t=0;t<16;++t)out[t]=(v.pending>>t&1)?(blink?LIGHT_TRIG:LIGHT_OFF):p.tracks[t].muted?LIGHT_OFF:LIGHT_LEVEL;
+    else if(window==md::Window::Accent||window==md::Window::Slide)for(int s=0;s<16;++s)out[s]=playing&&s==int(step_)?LIGHT_PLAYHEAD:(v.win_steps>>s&1)?LIGHT_TRIG:LIGHT_OFF;
+    else if(v.recording||md::View(v.page)==md::View::Seq)for(int s=0;s<16;++s)out[s]=playing&&s==int(step_)?LIGHT_PLAYHEAD:p.tracks[v.view].steps[s].trig?LIGHT_TRIG:LIGHT_OFF;
+    else for(int t=0;t<16;++t)out[t]=playing&&now-step_at_<.07&&p.tracks[t].steps[step_].trig&&!p.tracks[t].muted?LIGHT_HIT:t==v.selected?LIGHT_DIM:LIGHT_OFF;
+    for(unsigned q=0;q<4;++q)out[19-q]=playing&&step_/4==q?LIGHT_PLAYHEAD:LIGHT_OFF;
+    using V=md::View;
+    int page=-1; // TRIGGER, SYNTH, FILTER, FX, MOD
+    switch(V(v.page)){
+        case V::Trigger:case V::Seq:page=0;break;case V::Source:case V::Picker:page=1;break;
+        case V::Filter:case V::Resonator:case V::Amp:page=2;break;case V::Fx:case V::Delay:case V::Reverb:page=3;break;default:page=4;break;
+    }
+    out[24-page]=LIGHT_PAGE;
+    out[25]=v.recording?LIGHT_RECORD:LIGHT_OFF;
+}
+
+// The display state of simulator/display/source.h, as simulator/native.py builds it.
+void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const {
+    std::memset(out,0,LINK_SCREEN_BYTES);
+    const auto& p=instrument_.look();const auto v=controller_.view(0,now);const auto& k=p.tracks[v.view];
+    using V=md::View;const V page=V(v.page);
+    const int edit=v.edit_step;
+    int base[8],lock[8];
+    for(int i=0;i<8;++i){
+        const md::StepSnapshot* s=edit>=0?&k.steps[edit]:nullptr;
+        base[i]=k.source_base[i];lock[i]=s?s->source_locks[i]:-1;
+        const auto take=[&](int b,int l){base[i]=b;lock[i]=edit>=0?l:-1;};
+        const auto extra=[&](int x,int c){take(k.extra_base[x][c],s?s->extra_locks[x][c]:-1);};
+        switch(page){
+            case V::Trigger:case V::Seq:take(k.trigger_base[i],s?s->trigger_locks[i]:-1);break;
+            case V::Filter:{const int c=md::filter_controls[i];take(k.filter_base[c],s?s->filter_locks[c]:-1);break;}
+            case V::Resonator:{const int c=md::resonator_controls[i];take(k.resonator_base[c],s?s->resonator_locks[c]:-1);break;}
+            case V::Amp:{const int c=md::amp_controls[i];take(k.amp_base[c],s?s->amp_locks[c]:-1);break;}
+            case V::Fx:extra(0,md::track_fx_controls[i]);break;
+            case V::Lfo1:extra(1,i);break;
+            case V::Lfo2:extra(2,i);break;
+            case V::Mixer1:case V::Mixer2:{const auto& m=p.tracks[(page==V::Mixer2?8:0)+i];take(m.extra_base[3][0],edit>=0?m.steps[edit].extra_locks[3][0]:-1);break;}
+            case V::Master:case V::Compressor:case V::Delay:case V::Reverb:{
+                const int g=int(page)-int(V::Master);
+                if(g==0&&i>1)take(0,-1);else take(p.master_base[g][i],edit>=0?p.master_locks[edit][g][i]:-1);
+                break;}
+            default:break;
+        }
+    }
+    const auto put16=[&](int at,unsigned value){out[at]=std::uint8_t(value);out[at+1]=std::uint8_t(value>>8);};
+    out[0]=6;out[1]=1;out[2]=std::uint8_t(v.view+1);out[3]=machines[k.machine].id;out[4]=instrument_.playing();
+    out[6]=255;out[7]=edit>=0?std::uint8_t(edit):255;out[8]=1;
+    put16(10,unsigned(p.tempo)*10);
+    for(int i=0;i<8;++i){
+        out[12+i]=std::uint8_t(base[i]);out[20+i]=lock[i]<0?255:std::uint8_t(lock[i]);out[28+i]=std::uint8_t(lock[i]<0?base[i]:lock[i]);
+        if(lock[i]>=0)out[9]|=std::uint8_t(1<<i);
+    }
+    out[36]=std::uint8_t(k.amp_base[7]);out[37]=std::uint8_t(k.extra_base[0][3]);out[38]=std::uint8_t(k.extra_base[0][4]);
+    out[39]=255;out[40]=std::uint8_t(v.page);out[41]=std::uint8_t(v.folder);out[42]=std::uint8_t(v.cursor);out[43]=std::uint8_t(v.family);out[44]=std::uint8_t(v.column);
+    unsigned muted=0;for(int t=0;t<16;++t)muted|=unsigned(p.tracks[t].muted!=0)<<t;
+    put16(46,muted);
+    int toast=v.toast,age=v.toast_age;
+    if(md::Window(v.window)==md::Window::Notice){toast=5+(v.pending&7);age=int((now-notice_at_)*1000);} // a toast, as in app.js
+    else{out[45]=std::uint8_t(v.window);put16(48,unsigned(v.pending));}
+    if(page==V::Filter){
+        const auto hz=[](int x){return unsigned(std::lround(20*std::exp2(std::clamp(x,0,127)*std::log2(14700.f/20)/127)));};
+        const int low=out[32],high=low+out[33];
+        put16(50,low==0?65535:hz(low));put16(52,high>=127?65535:hz(high));
+    }
+    if(page==V::Amp){
+        const int e=out[32];const float lowest=p.tempo/120.f;
+        const float hz=e<9?lowest*float(1<<e):.25f*std::pow(12000.f,(e-9)/118.f);
+        out[32]=std::uint8_t(std::lround(127*std::clamp(std::log(std::max(hz,lowest)/lowest)/std::log(3000/lowest),0.f,1.f)));
+        put16(50,unsigned(hz<10?int(hz):std::lround(hz)));put16(52,e<9?2u<<e:0);
+        out[41]=std::uint8_t(std::lround(hz*10)%10);
+    }
+    for(int i=0;i<32;++i)out[54+i]=std::uint8_t(p.pattern_name[i]);
+    // 87..89, the running time, is added by the panel.
+    out[92]=std::uint8_t(v.seq_mode);out[93]=std::uint8_t(v.seq_sel);out[94]=std::uint8_t(v.seq_live);out[95]=std::uint8_t(v.seq_pick);
+    out[96]=std::uint8_t(v.seq_folder);out[97]=std::uint8_t(v.seq_item);out[98]=std::uint8_t(v.seq_column);
+    if(toast&&age<1500){out[99]=std::uint8_t(toast);put16(100,unsigned(std::max(age,0)));} // an old toast is simply gone
+    out[102]=std::uint8_t(v.seq_value0);out[103]=std::uint8_t(v.seq_value1);out[104]=std::uint8_t(v.seq_value2);out[105]=std::uint8_t(v.seq_value3);
+    if(v.window>=4){
+        out[107]=std::uint8_t(v.win_scope);out[108]=std::uint8_t(v.win_track);out[109]=std::uint8_t(v.win_cursor);out[110]=std::uint8_t(v.win_level);
+        put16(111,unsigned(v.win_steps));put16(113,unsigned(v.win_own));put16(115,unsigned(std::min(v.win_age,1000)));
+        for(int i=0;i<16;++i)out[117+i]=std::uint8_t(v.win_v[i]);
+    }
+}

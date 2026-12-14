@@ -63,13 +63,32 @@ static void command(char c);                     /* supplied by the program */
 #ifndef PANEL_BACKGROUND
 #define PANEL_BACKGROUND() /* optional work to run from every poll() */
 #endif
+/* The receiver holds only 8 bytes. A program that gets longer packets lets DMA collect
+ * them with rx_dma(1); rx_dma(0) returns to plain reading, which is how it starts. */
+static volatile uint8_t rx_ring[256]; static unsigned rx_at; static int rx_by_dma;
+__attribute__((unused)) static void rx_dma(int on){
+    R(0x40021038)|=1u; (void)R(0x40021038);      /* DMA1 and DMAMUX clock */
+    R(0x40020008)=0; USART2(0x08)&=~(1u<<6);
+    if(on){
+        R(0x40020800)=52;                        /* channel 1: USART2_RX */
+        R(0x40020010)=0x40004424u; R(0x40020014)=(uint32_t)rx_ring; R(0x4002000C)=sizeof rx_ring;
+        rx_at=0; R(0x40020008)=(1u<<7)|(1u<<5)|1u; /* bytes, count up, circular */
+        USART2(0x08)|=1u<<6;
+    }
+    rx_by_dma=on;
+}
+static int rx_ready(void){ return rx_by_dma?rx_at!=(sizeof rx_ring-R(0x4002000C))%sizeof rx_ring:(int)(USART2(0x1C)>>5&1u); }
+static char rx_take(void){
+    if(!rx_by_dma)return (char)USART2(0x24);
+    const char c=(char)rx_ring[rx_at]; rx_at=(rx_at+1)%sizeof rx_ring; return c;
+}
 static char tx[512];
 static unsigned tx_in,tx_out,boot_match;
 static void poll(void){
     static const char word[]="md-boot";
     if(USART2(0x1C)&0xFu)USART2(0x20)=0xFu; /* overrun, noise, framing, parity */
-    while(USART2(0x1C)&(1u<<5)){
-        const char c=(char)USART2(0x24);
+    while(rx_ready()){
+        const char c=rx_take();
         boot_match=c==word[boot_match]?boot_match+1:c==word[0]?1:0;
         if(boot_match==sizeof word-1)enter_rom();
         command(c);
