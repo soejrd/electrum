@@ -211,7 +211,48 @@ template<bool drive,bool low,bool high> unsigned TrackFx::filter_span(float* io,
     const float amount=drive_amount_,gain=drive_gain_,makeup=drive_makeup_;
     bool warm=low&&lp_warm_;if(low)lp_warm_=false;
     unsigned i=0;
-    for(;i<n;++i){
+    if constexpr(low&&high){
+        // Both filters: the high-pass works on the previous sample while the
+        // low-pass works on this one. Each is one long dependency chain, so
+        // the FPU can overlap the two. Same arithmetic, same output.
+        const auto first=[&](float value)__attribute__((always_inline)){
+            if(drive){
+                float boosted=value*gain;
+                float saturated=boosted/(1+std::abs(boosted))*makeup;
+                value+=amount*(saturated-value);
+            }
+            return value;
+        };
+        float value=first(io[0]);
+        if(warm){lp.low=value;lp.band=0;l1.state=l2.state=value;}
+        float middle=l2.process(l1.process(lp.process<false>(value)));
+        bool finite=true;
+        for(;i+1<n;++i){
+            // ChamberlinSvf::process and OnePoleLp::process, interleaved by hand.
+            const float previous=middle,in=first(io[i+1]);
+            float ln=in-lp.damp*lp.band,        hn=previous-hp.damp*hp.band;
+            float ll=lp.low+lp.freq*lp.band,    hl=hp.low+hp.freq*hp.band;
+            float lh=ln-ll,                     hh=hn-hl;
+            float lb=lp.freq*lh+lp.band,        hb=hp.freq*hh+hp.band;
+            const float lo=.5f*ll,              ho=.5f*hh;
+            ln=in-lp.damp*lb;                   hn=previous-hp.damp*hb;
+            ll=ll+lp.freq*lb;                   hl=hl+hp.freq*hb;
+            lh=ln-ll;                           hh=hn-hl;
+            lp.band=lp.freq*lh+lb;lp.low=ll;    hp.band=hp.freq*hh+hb;hp.low=hl;
+            const float lout=lo+.5f*ll,         hout=ho+.5f*hh;
+            const float p1=(l1.g*lout+l1.state)*l1.gi,q1=(h1.g*hout+h1.state)*h1.gi;
+            l1.state=l1.g*(lout-p1)+p1;         h1.state=h1.g*(hout-q1)+q1;
+            middle=(l2.g*p1+l2.state)*l2.gi;    const float out=hout-q1;
+            l2.state=l2.g*(p1-middle)+middle;
+            if(!std::isfinite(out)){finite=false;break;}
+            io[i]=clamp(out,-8,8);
+        }
+        if(finite){
+            const float h=hp.process<true>(middle),out=h-h1.process(h);
+            if(std::isfinite(out)){io[i]=clamp(out,-8,8);++i;}
+        }
+    }
+    else for(;i<n;++i){
         float value=io[i];
         if(drive){
             float boosted=value*gain;
