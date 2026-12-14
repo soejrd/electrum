@@ -48,5 +48,8 @@ else: stray bytes can hang it until the power is cycled.
 ## Status, 14 December 2026
 
 Desktop (`tests/instrument_panel_test.cpp`): programs, plays, mutes, clears and switches
-patterns through button presses and draws every page. Board: the Seed program plays; the
-panel program has not run yet.
+patterns through button presses and draws every page. Board: both programs run.
+Commands from the computer programmed a kick, snare and hat in an empty pattern (the
+expected 14 hits per bar), changed pattern and stopped; load 12-16% average, 20% peak, no
+damaged packets or display bus errors. The panel can be updated again from this program.
+Not yet confirmed: presses by hand, and the picture, light colours and sound.
