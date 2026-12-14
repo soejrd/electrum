@@ -398,10 +398,19 @@ static int chip_temperature(void){
     return t130>t30?30+((int32_t)(adc(12)*vdda_mv/3000u)-t30)*100/(t130-t30):0;
 }
 
+/* PANEL RUN at a tenth, steady: TIM15_CH1 on PB14, 1 kHz. */
+static void dim_run_led(void){
+    RCC_APBENR2|=1u<<16; (void)RCC_APBENR2;
+    TIM15(0x28)=63; TIM15(0x2C)=999; TIM15(0x34)=100;                 /* 1 MHz, 1000 us, on for 100 */
+    TIM15(0x18)=(6u<<4)|(1u<<3); TIM15(0x20)=1; TIM15(0x44)=1u<<15;
+    TIM15(0x14)=1; TIM15(0x00)=1;
+    alternate(1,14,5,0);
+}
+
 int main(void){
     for(unsigned i=0;i<9;++i)diag.knob[i]=0;
     diag.usb_current=-1;
-    panel_start();
+    panel_start(); dim_run_led();
     RCC_IOPENR|=(1u<<2)|(1u<<3); (void)RCC_IOPENR;
     for(unsigned r=0;r<5;++r){ GPIO(2,BSRR)=1u<<(row_pin[r]+16); mode(2,row_pin[r],0); }
     for(unsigned c=0;c<10;++c)if(c!=7)mode(3,c,0);
@@ -458,8 +467,7 @@ int main(void){
         if(ms()-told_at>=500)tell_seed();
         output(on);
         if(t-beat>=500){
-            beat=t; GPIO(1,BSRR)=(GPIO(1,0x14)>>14)&1?1u<<(14+16):1u<<14;
-            oled_check();
+            beat=t; oled_check();
         }
         if(t-reported>=10000){
             const int cc=cc_read(0x08); diag.usb_current=(int8_t)(cc<0?-1:(cc>>4)&3);

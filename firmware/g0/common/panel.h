@@ -30,6 +30,7 @@ enum { LEDS=26 };
 #define I2C2(o)   R(0x40005800u+(o))
 #define TIM1(o)   R(0x40012C00u+(o))
 #define TIM2(o)   R(0x40000000u+(o))
+#define TIM15(o)  R(0x40014000u+(o))
 #define ADC1(o)   R(0x40012400u+(o))
 
 /* Survives a system reset; above the linker's RAM and stack. */

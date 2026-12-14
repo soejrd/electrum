@@ -20,6 +20,7 @@ Buttons: SW32 / SW34 previous / next screen. On Settings, SW36 / SW33 choose a r
 SW35 / SW37 change it. On other screens SW35 is the next effect, SW36 / SW33 brighter /
 dimmer lights and SW37 lights on/off. SW44 / SW43 next / previous colours and SW42 speed
 work everywhere. When the screen has switched itself off, the first press only wakes it.
+The PANEL RUN light is steady at a tenth brightness (full during the first two seconds).
 
 On Beats, SW36 / SW33 set the volume and SW35 / SW37 the tempo. The sound comes from the Seed
 program [panel-beat](../../seed/panel-beat/README.md); with another Seed program only the

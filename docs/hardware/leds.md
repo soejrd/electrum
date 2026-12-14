@@ -92,6 +92,7 @@ Nominal currents from I = (Vsource − Vf) / R: 0.80 mA for 3V3 PANEL, 0.88 mA f
 Configure PB14/PB15 as low-speed push-pull GPIO outputs, no pull-up/down, active high. Preload both output latches low before enabling output mode; keep both off through initial power admission. Reset leaves no driven LED current; no external pull-down is required for this indicator-only load. Keep alternate peripheral outputs disabled on these pins.
 
 - PANEL RUN: toggle every 500 ms after panel initialization (1 Hz full cycle), from the main service loop after it has serviced its normal work. Do not generate a free-running timer/interrupt blink that continues while that loop is stuck. A frozen LED is not a heartbeat.
+  Owner's choice for now (14 December 2026): steady at a tenth brightness, from TIM15 on PB14, in the diagnosis firmware. It therefore shows that the panel chip started, not that its loop still runs.
 - SEED LINK: illuminate after a valid, version-compatible Seed heartbeat arrives over the existing UART. Specify a 250 ms heartbeat interval; turn off on 1 s without a valid heartbeat, main-power disable, link reset or protocol mismatch. This requires the heartbeat protocol/firmware to be implemented. It proves recent Seed communication, not audio correctness or absence of underruns.
 - The rail indicators work without firmware. They show voltage presence, not a calibrated power-good threshold. 3V3 PANEL can be on while main power is refused; 5V MAIN must be off in that state. They do not connect the two 3.3 V domains.
 
