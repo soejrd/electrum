@@ -327,23 +327,25 @@ need separate peak optimization.
 
 #### Result: sleeping voices, 14 December 2026
 
-Twelve voices sleep: TRX BD, SD, CP, CH, OH, CB, CL, RS and XT, and EFM SD, HH
-and XT. A voice sleeps once its envelope is exactly zero and its filters have
+All TRX voices and EFM SD, HH and XT sleep. A voice sleeps once its envelope is exactly zero and its filters have
 settled (`reference/machines/common/md_sleep.h`). What runs on into the next hit,
 such as noise and oscillator phase, still advances, so waking needs no catch-up.
 
-- Desktop: exactly equal to always-running copies over about 240 million samples per voice
-  of rests, hits and knob changes (`tests/voice_sleep_test.c`), and every kit's
+- Desktop: except for MA and CY below, exactly equal to always-running copies over
+  about 240 million samples per voice of rests, hits and knob changes (`tests/voice_sleep_test.c`), and every kit's
   output is unchanged. Asleep they cost 1–8% of awake, CP 26% and SD 34%, because
   those two keep a noise filter running.
 - Board, TRX SD only: Stress 16 2.29 to 1.25, BREAKBEAT 2.29 to 1.56, BOOM BAP
   2.28 to 1.10, fully asleep 0.78. Kit peaks do not change.
-- **The other eleven are not yet measured or run on the board.**
+- **The other voices are not yet measured or run on the board.**
 
-TRX MA and CY fall silent but cannot sleep exactly. Their rattle and metal filters
-ring on into the next hit, and those are nearly all of their cost (6% saved at
-most on the desktop). Freezing them between hits would save it, but each hit
-would then start from different noise. That is a sound decision.
+TRX MA and CY are the exception to exact output. Their noise and filters ring on
+into the next hit and are nearly all of their cost, so they freeze while silent
+and the next hit goes on from there. The owner chose this over exact output. Over
+200 hits each, at default and at random knobs (desktop), mean loudness stays within
+0.02 dB of the always-running voice, the highest peak is not higher and no two hits
+are the same. Asleep they cost 1% of awake. CY needs about 1.5 s or more to fall
+silent. Listening check by the owner: open.
 
 Patterns are free to change, so what matters is how a voice behaves when left
 alone. Seconds from one hit until it stops changing for good (desktop, default
