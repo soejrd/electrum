@@ -336,18 +336,25 @@ and its filter. Those two keep running, so waking needs no catch-up.
 - Board, TRX SD cost: Stress 16 2.29 to 1.25, BREAKBEAT 2.29 to 1.56, BOOM BAP
   2.28 to 1.10, fully asleep 0.78. Kit peaks do not change.
 
-Share of time each voice outputs exact zero (desktop, beats 5, 10 and 17-22):
+Patterns are free to change, so what matters is how a voice behaves when left
+alone. Seconds from one hit until it stops changing for good (desktop, default
+knobs, then the median of 60 random settings):
 
-| Voice | Silent |
-|---|---|
-| TRX SD | 50–79% |
-| TRX XT (FX Eight) | 54% |
-| TRX OH, CH, BD in sparse beats | 28–62% |
-| EFM BD, EFM HH, PI BD, SD, MA and MT | 0% |
-| EFM SD, EFM XT | 0–4% |
+| Voice | Default | Random | Settles at |
+|---|---:|---:|---|
+| TRX BD, SD, CH, MA, RS, XT | 0.1–0.5 | 0.3–1.4 | zero |
+| TRX OH, CY | 0.8, 1.7 | 1.1, 2.7 | zero; 31% of OH settings ring on past 20 s |
+| TRX CP, CB, CL | 0.2–0.4 | 0.2–0.6 | a tiny constant, sometimes zero for CL |
+| EFM HH | 0.3 | 0.9 | zero |
+| EFM SD, XT | 0.3–0.4 | 0.7–0.9 | zero or a tiny constant |
+| EFM BD | 6.6 | 13.6 | zero; below -100 dB after 0.7 and 1.5 |
+| PI MA | over 20 | 0.9 | below -100 dB after 0.2 and 0.7 |
+| PI BD, MT | over 20 | over 20 | residue; below -100 dB after 1.8 and 1.2 at default |
+| PI SD | over 20 | over 20 | stays above -100 dB |
 
-So sleeping helps ordinary TRX beats, not the EFM, PI and FX kits. TRX CL decays
-to a tiny residue instead of zero, so it cannot sleep by this rule.
+All TRX voices and EFM SD, HH and XT can therefore sleep without changing the
+sound. EFM BD and PI need a silence threshold, which is a sound decision. Sleeping
+lowers the average only: the load with every track sounding stays the limit.
 
 Beats 1–16 also run all eleven TRX tracks, including those without a single hit.
 
