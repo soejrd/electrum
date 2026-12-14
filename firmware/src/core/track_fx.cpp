@@ -15,7 +15,7 @@ float clamp(float v,float a,float b){return std::clamp(v,a,b);}
 // Eight-control equality without a memcmp call (runs every 16 samples).
 bool same(const md::FxValues& a,const md::FxValues& b){int d=0;for(int i=0;i<8;++i)d|=a[i]^b[i];return d==0;}
 // Absolute logarithmic cutoff scale; endpoint bypass is handled separately.
-float filter_hz(float value){return 20.f*md::fast::exp2(value*(std::log2(14700.f/20.f)/127.f));}
+__attribute__((always_inline)) inline float filter_hz(float value){return 20.f*md::fast::exp2(value*(std::log2(14700.f/20.f)/127.f));}
 constexpr int chords[20][4]={{0,12,24,36},{0,7,12,19},{0,5,12,17},{0,4,7,12},{0,3,7,12},{0,2,7,12},{0,5,7,12},{0,3,6,12},{0,4,8,12},{0,4,7,9},{0,3,7,9},{0,4,7,11},{0,3,7,10},{0,4,7,10},{0,3,6,10},{0,3,6,9},{0,5,7,10},{0,4,7,14},{0,5,10,15},{0,1,2,3}};
 }
 namespace md {
@@ -83,15 +83,15 @@ void TrackFx::coefficients(){
     // DaisySP Svf::SetFreq and OnePole::SetFrequency, with fast sin/tan.
     auto svf=[](ChamberlinSvf& f,float hz,float root){
         const float fc=clamp(hz,1,fs/3);
-        f.freq=2*fast::sin_turns(.5f*std::min(.25f,fc/(fs*2)));
-        f.damp=std::min(2*(1-root),std::min(2.f,2/f.freq-f.freq*.5f));
+        const float freq=2*fast::sin_turns(.5f*std::min(.25f,fc/(fs*2)));
+        f.tune(freq,std::min(2*(1-root),std::min(2.f,2/freq-freq*.5f)));
     };
     auto pole=[](OnePoleLp& p,float normalized){p.set(fast::tan_pi(std::min(clamp(normalized,1/fs,.49f),.497f)));};
     if(!hp_bypass_&&hp_set_!=hp_hz_){
         hp_set_=hp_hz_;svf(hp_,hp_hz_*hp_scale_,hp_root_);pole(hp1_,hp_hz_*std::exp2(78.f/96)/fs);
     }
     if(!lp_bypass_&&lp_set_!=lp_hz_){
-        lp_set_=lp_hz_;svf(lp_,lp_hz_*lp_scale_,lp_root_);pole(lp1_,lp_hz_*std::exp2(61.f/96)/fs);lp2_.g=lp1_.g;lp2_.gi=lp1_.gi;
+        lp_set_=lp_hz_;svf(lp_,lp_hz_*lp_scale_,lp_root_);pole(lp1_,lp_hz_*std::exp2(61.f/96)/fs);lp2_.gain=lp1_.gain;
     }
 }
 void TrackFx::resonator_coefficients(){
@@ -207,7 +207,7 @@ float TrackFx::process_filter(float value){
 // went non-finite: then everything is reset as in process_filter and that
 // sample is 0 (the rest of the span was already resonated with the old state).
 template<bool drive,bool low,bool high> unsigned TrackFx::filter_span(float* io,unsigned n){
-    ChamberlinSvf lp=lp_,hp=hp_;OnePoleLp l1=lp1_,l2=lp2_,h1=hp1_;
+    ChamberlinSvf lp=lp_.registers(),hp=hp_.registers();OnePoleLp l1=lp1_,l2=lp2_,h1=hp1_;
     const float amount=drive_amount_,gain=drive_gain_,makeup=drive_makeup_;
     bool warm=low&&lp_warm_;if(low)lp_warm_=false;
     unsigned i=0;
@@ -230,20 +230,15 @@ template<bool drive,bool low,bool high> unsigned TrackFx::filter_span(float* io,
         for(;i+1<n;++i){
             // ChamberlinSvf::process and OnePoleLp::process, interleaved by hand.
             const float previous=middle,in=first(io[i+1]);
-            float ln=in-lp.damp*lp.band,        hn=previous-hp.damp*hp.band;
-            float ll=lp.low+lp.freq*lp.band,    hl=hp.low+hp.freq*hp.band;
-            float lh=ln-ll,                     hh=hn-hl;
-            float lb=lp.freq*lh+lp.band,        hb=hp.freq*hh+hp.band;
-            const float lo=.5f*ll,              ho=.5f*hh;
-            ln=in-lp.damp*lb;                   hn=previous-hp.damp*hb;
-            ll=ll+lp.freq*lb;                   hl=hl+hp.freq*hb;
-            lh=ln-ll;                           hh=hn-hl;
-            lp.band=lp.freq*lh+lb;lp.low=ll;    hp.band=hp.freq*hh+hb;hp.low=hl;
-            const float lout=lo+.5f*ll,         hout=ho+.5f*hh;
-            const float p1=(l1.g*lout+l1.state)*l1.gi,q1=(h1.g*hout+h1.state)*h1.gi;
-            l1.state=l1.g*(lout-p1)+p1;         h1.state=h1.g*(hout-q1)+q1;
-            middle=(l2.g*p1+l2.state)*l2.gi;    const float out=hout-q1;
-            l2.state=l2.g*(p1-middle)+middle;
+            const float lin=in-lp.low,lband=lp.band,        hin=previous-hp.low,hband=hp.band;
+            const float lout=lp.low+(lp.lo*lin+lp.lb*lband),hout=hp.ho*hin+hp.hb*hband;
+            lp.band=lband+(lp.bu*lin+lp.bb*lband);          hp.band=hband+(hp.bu*hin+hp.bb*hband);
+            const float v1=(lout-l1.state)*l1.gain,         w1=(hout-h1.state)*h1.gain;
+            lp.low=lp.low+(lp.lu*lin+lp.bu*lband);          hp.low=hp.low+(hp.lu*hin+hp.bu*hband);
+            const float y1=l1.state+v1,                     z1=h1.state+w1;
+            l1.state=y1+v1;                                 h1.state=z1+w1;
+            const float v2=(y1-l2.state)*l2.gain,           out=hout-z1;
+            middle=l2.state+v2;l2.state=middle+v2;
             if(!std::isfinite(out)){finite=false;break;}
             io[i]=clamp(out,-8,8);
         }
@@ -267,7 +262,8 @@ template<bool drive,bool low,bool high> unsigned TrackFx::filter_span(float* io,
         if(!std::isfinite(value))break;
         io[i]=clamp(value,-8,8);
     }
-    lp_=lp;hp_=hp;lp1_=l1;lp2_=l2;hp1_=h1;
+    if(low){lp_.state(lp);lp1_.state=l1.state;lp2_.state=l2.state;}
+    if(high){hp_.state(hp);hp1_.state=h1.state;}
     clock_+=i;
     if(i<n){reset();io[i]=0;++clock_;++i;}
     return i;
