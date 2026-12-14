@@ -345,9 +345,8 @@ leaves out at most 1.3 steps of 16-bit audio, and the next hit is the same after
 any rest. Over 200 hits each at default and at random knobs, mean loudness stays
 within 0.04 dB of the always-running voice.
 
-The owner chose freezing over exact output. They heard no difference for MA and CY
-in an A/B test; CY has since gained the -90 dB limit. **Listening check of the
-other frozen voices: open.**
+The owner chose freezing over exact output and heard no difference in A/B tests of
+all frozen voices and three beats (desktop renders, 14 December 2026).
 
 Board: only an earlier TRX SD version, which kept its noise filter running: Stress
 16 2.29 to 1.25, fully asleep 0.78, kit peaks unchanged. **The rest is not yet
