@@ -54,7 +54,7 @@ int main(int argc,char** argv){
     // Control and trigger boundaries must not depend on host chunk sizes.
     for(unsigned b=FIRST_FX;b<=BEATS;++b){
         std::vector<float> expected;
-        for(unsigned chunk:{BeatPlayer::block,64u,23u}){
+        for(unsigned chunk:{BeatPlayer::block,32u,23u}){
             auto p=std::make_unique<BeatPlayer>();
             assert(p->init(delay.data(),reverb.data()));
             p->request({std::uint8_t(b),8,beats[b-1].bpm});

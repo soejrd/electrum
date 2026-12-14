@@ -16,7 +16,7 @@ OPT = -O2 -fno-math-errno
 # The sixteen-track bench memory map, with this program's player as the hot code.
 LDSCRIPT = build/panel_beat.lds
 G0_IMAGE ?= ../../g0/diagnosis/build/diagnosis.bin
-$(shell mkdir -p build && sed 's/_ZN9AudioTest\*/_ZN10BeatPlayer*/; s/_ZN9AudioTestC2\*/_ZN10BeatPlayerC2*/; s/_ZN9AudioTest5TrackC2\*/_ZN10BeatPlayer5TrackC2*/; s/_ZN9AudioTest4init\*/_ZN10BeatPlayer4init*/' ../audio-test/bench16_qspi.lds > build/panel_beat.lds && \
+$(shell mkdir -p build && sed 's/\.text\._ZN10BenchSends\*/.text.panel_audio .text._ZN10BenchSends*/; s/_ZN9AudioTest\*/_ZN10BeatPlayer*/; s/_ZN9AudioTestC2\*/_ZN10BeatPlayerC2*/; s/_ZN9AudioTest5TrackC2\*/_ZN10BeatPlayer5TrackC2*/; s/_ZN9AudioTest4init\*/_ZN10BeatPlayer4init*/' ../audio-test/bench16_qspi.lds > build/panel_beat.lds && \
   { echo 'alignas(8) static const unsigned char g0_image[]={'; xxd -i < "$(G0_IMAGE)"; echo '};'; } > build/g0_image.h.new && \
   { cmp -s build/g0_image.h.new build/g0_image.h || cp build/g0_image.h.new build/g0_image.h; })
 include $(SYSTEM_FILES_DIR)/Makefile

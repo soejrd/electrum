@@ -20,13 +20,16 @@ constexpr int chords[20][4]={{0,12,24,36},{0,7,12,19},{0,5,12,17},{0,4,7,12},{0,
 }
 namespace md {
 void TrackFx::clear_resonator(){
-    line_.fill(0);std::fill_n(damp_,4,0);std::fill_n(apx_,4,0);std::fill_n(apy_,4,0);
+    // Only the delay-based models write the line. Clear it on exit.
+    if(model_>=1&&model_<=3)line_.fill(0);
+    std::fill_n(damp_,4,0);std::fill_n(apx_,4,0);std::fill_n(apy_,4,0);
     cached_model_=-1;write_=quiet_=0;peak_=0;ringing_=false;std::fill_n(lengths_,4,0);for(auto& f:modal_)f.Init();
 }
 void TrackFx::reset(){
     hp_.clear();lp_.clear();hp1_.state=lp1_.state=lp2_.state=0;
-    cached_note_=-1;cached_env_=-1;model_=fade_=stage_=0;clock_=0;envelope_=key_=0;note_=60;clear_resonator();
-    envelope_delay_=0;res_index_=-1;drive_index_=-1;hp_set_=lp_set_=-1;hp_bypass_=lp_bypass_=true;
+    cached_note_=-1;cached_env_=-1;clear_resonator();model_=fade_=stage_=0;clock_=0;envelope_=key_=0;note_=60;
+    // The resonance and drive caches depend only on their knob values.
+    envelope_delay_=0;hp_set_=lp_set_=-1;hp_bypass_=lp_bypass_=true;
     coefficients();resonator_coefficients();lp_warm_=false;
 }
 void TrackFx::trigger(int note){

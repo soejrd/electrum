@@ -7,7 +7,7 @@
 
 class BeatPlayer {
 public:
-    static constexpr unsigned tracks=BEAT_TRACKS,block=96;
+    static constexpr unsigned tracks=BEAT_TRACKS,block=64;
     static constexpr std::size_t voice_bytes=12288;
     inline static constexpr const char* suffixes[tracks]={"TRX_BD","TRX_SD","TRX_CP","TRX_CH","TRX_OH","TRX_CB","TRX_CL","TRX_MA","TRX_RS","TRX_CY","TRX_XT",
         "EFM_BD","EFM_SD","EFM_HH","EFM_XT","PI_BD","PI_SD","PI_MA","PI_MT"};
@@ -62,6 +62,17 @@ public:
         for(unsigned t=0;t<tracks;++t){
             Track& k=tracks_[t];
             if(!active_[t])continue;
+            unsigned start=0;
+            // Start the chain on its first note. A dormant slot has no tail.
+            if(wet_&&!fx_[slot(t)].started){
+                if(trig_at[t]<0){
+                    k.engine.render(voice,frames);
+                    fx_[slot(t)].advance(frames);
+                    continue;
+                }
+                start=unsigned(trig_at[t]);
+                fx_[slot(t)].started=true;
+            }
             k.engine.render(voice,frames);
             // Only filter coefficients and pan vary at control boundaries.
             // Retain the pan spans while drive and AMP run over whole blocks.
@@ -70,14 +81,15 @@ public:
             unsigned count=0;
             if(wet_){
                 auto& chain=fx_[slot(t)];
-                for(unsigned i=0;i<frames;){
+                if(start)chain.advance(start);
+                for(unsigned i=start;i<frames;){
                     unsigned end=std::min(frames,i+16-unsigned((frame_+i)&15));
                     if(trig_at[t]>int(i))end=std::min(end,unsigned(trig_at[t]));
                     chain.process(voice+i,end-i,int(i)==trig_at[t],((frame_+i)&15)==0);
                     spans[count++]={end,pans_[chain.last_pan]};
                     i=end;
                 }
-                chain.insert.process(voice,frames);
+                chain.insert.process(voice+start,frames-start);
             }
             if(trig_at[t]>=0){
                 const unsigned at=unsigned(trig_at[t]);
@@ -85,7 +97,7 @@ public:
             }else k.amp.process(voice,frames);
             const float level=levels[t],ds=delay_send[t],rs=reverb_send[t];
             if(wet_){
-                unsigned i=0;
+                unsigned i=start;
                 for(unsigned j=0;j<count;++j){
                     const auto pan=spans[j].pan;
                     for(;i<spans[j].end;++i){
@@ -163,19 +175,22 @@ private:
             for(unsigned t=0;t<tracks;++t){
                 const bool on=b<=TRX_BEATS?t<BEAT_EFM_BD:beats[b-1].row[t]!=nullptr;
                 if(!on&&active_[t])tracks_[t].amp.reset();
-                if(on&&(wet_||t>=BEAT_EFM_BD||t==BEAT_CL||t==BEAT_XT)){
-                    tracks_[t].amp.controls(md::amp_defaults,tempo);
-                    if(wet_)fx_[slot(t)].reset();
+                if(on&&wet_){
+                    auto& x=fx_[slot(t)];
+                    if(x.owner!=t||!active_[t]||!beat_||beat_<FIRST_FX){
+                        x.begin(t);
+                        tracks_[t].amp.reset();
+                    }
                 }
                 active_[t]=on;
             }
         }
-        if(tempo!=bpm_){bpm_=tempo;for(auto& x:fx_)x.tempo(tempo);sends_.controls(md::delay_defaults,md::reverb_defaults,int(tempo));}
+        if(tempo!=bpm_){bpm_=tempo;for(auto& x:fx_)x.tempo(tempo);sends_.tempo(md::delay_defaults,int(tempo));}
         if(b&&b<=BEATS){if(!beat_){step_=0;next_=double(frame_);}beat_=b;} // a change while playing keeps its place in the bar
         else beat_=0;
     }
     // FX Eight substitutes TRX XT and CL for PI BD and SD. These pairs
-    // never play together in an FX pattern. Clear state at each kit change.
+    // never play together in an FX pattern. Clear state when a slot changes hands.
     static constexpr unsigned slot(unsigned t){
         return t==BEAT_XT?4u:t==BEAT_CL?5u:t-BEAT_EFM_BD;
     }
@@ -183,12 +198,17 @@ private:
     struct Panorama {float left,right;};
     Panorama pans_[128];
     struct Chain {
+        inline static constexpr md::FxValues preset={{12,92,32,0,0,50,86,0}};
         md::TrackFx filter;
         md::TrackInsert insert;
         md::Lfo sweep,pan;
         md::FxValues reson=md::resonator_defaults;
         unsigned index=0;
         int last_pan=64;
+        bool started=false;
+        unsigned owner=tracks;
+        void advance(unsigned n){sweep.tick(n);pan.tick(n);}
+
         void tempo(unsigned bpm){
             auto a=md::lfo_defaults,b=a;
             a[4]=1;a[7]=78;b[0]=70;b[7]=86;
@@ -197,25 +217,32 @@ private:
         void init(unsigned i,unsigned bpm){
             index=i;
             if(i==3||i==7){reson[0]=i==3?4:1;reson[3]=32;}
+            filter.controls(preset,reson);
+            filter.reset(); // Calculate resonance tables before audio starts.
             // Mild rate and bit reduction on percussion, clean transients on kicks.
             const bool percussion=i%4==2;
-            insert.controls({{percussion?12:0,18,64,0,0,percussion?57:68,int(i%6),percussion?25:0}});
+            // Use the lighter oversampled drive curves for the two toms and snares.
+            constexpr int types[]={0,5,2,4,4,5,2,5};
+            insert.controls({{percussion?12:0,18,64,0,0,percussion?57:68,types[i],percussion?25:0}});
             tempo(bpm);
         }
-        void reset(){
-            filter.reset();insert.reset();last_pan=64;
+        void begin(unsigned track){
+            owner=track;
+            if(started)filter.reset();
+            started=false;
+            insert.reset();last_pan=64;
             sweep.reset(2*index+1);pan.reset(2*index+2);
         }
         void process(float* x,unsigned n,bool hit,bool control){
             sweep.tick();pan.tick();
             if(hit){filter.trigger(60);sweep.trigger();pan.trigger();}
             if(control||hit){
-                md::FxValues f={{12,92,32,0,0,50,86,0}};
+                auto f=preset;
                 f[0]=std::clamp(f[0]+int(std::lround(sweep.last())),0,127);
                 filter.controls(f,reson);
                 last_pan=std::clamp(64+int(std::lround(pan.last())),0,127);
             }
-            sweep.tick(n-1);pan.tick(n-1);
+            advance(n-1);
             filter.process(x,n);
         }
     };

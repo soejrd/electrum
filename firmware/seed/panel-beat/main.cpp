@@ -13,7 +13,7 @@ alignas(BeatPlayer) static unsigned char player_storage[sizeof(BeatPlayer)]; // 
 static BeatPlayer* player = nullptr;
 static float DSY_SDRAM_BSS delay_memory[BenchSends::delay_floats];
 static float DTCM_MEM_SECTION reverb_memory[BenchSends::reverb_floats];
-static constexpr size_t block_size = 104; // 95 or 96 engine frames
+static constexpr size_t block_size = 68; // 62 or 63 engine frames
 static_assert(block_size*147<=BeatPlayer::block*160);
 
 extern "C" unsigned char _sitcm_text[], _eitcm_text[], _siitcm_text[];
@@ -26,7 +26,7 @@ __attribute__((constructor(101))) static void fast_copy() {
     for(unsigned char *d = _sd2_tables, *s = _sid2_tables; d != _ed2_tables;) *d++ = *s++;
     __DSB(); __ISB();
 }
-__attribute__((section(".text._ZN10BeatPlayer_callback")))
+__attribute__((section(".text.panel_audio")))
 static void audio(daisy::AudioHandle::InputBuffer, daisy::AudioHandle::OutputBuffer out, size_t size) {
     load.OnBlockStart();
     for(size_t i = 0; i < size; ++i) player->output_frame(out[0][i], out[1][i]);
