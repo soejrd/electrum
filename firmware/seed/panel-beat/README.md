@@ -325,6 +325,32 @@ with a known end of decay. Compare always-running and sleeping renders.
 Expect the largest benefit on sparse patterns. Simultaneous hits still
 need separate peak optimization.
 
+#### Result: TRX SD, 14 December 2026
+
+TRX SD sleeps inside the voice. With both envelopes at zero and its attack sample
+over, only a hit can make it sound, and a hit resets everything except the noise
+and its filter. Those two keep running, so waking needs no catch-up.
+
+- Desktop: exactly equal to the always-running voice over 120 million samples
+  (`tests/trx_sd_sleep_test.c`), and every kit's output is unchanged.
+- Board, TRX SD cost: Stress 16 2.29 to 1.25, BREAKBEAT 2.29 to 1.56, BOOM BAP
+  2.28 to 1.10, fully asleep 0.78. Kit peaks do not change.
+
+Share of time each voice outputs exact zero (desktop, beats 5, 10 and 17-22):
+
+| Voice | Silent |
+|---|---|
+| TRX SD | 50–79% |
+| TRX XT (FX Eight) | 54% |
+| TRX OH, CH, BD in sparse beats | 28–62% |
+| EFM BD, EFM HH, PI BD, SD, MA and MT | 0% |
+| EFM SD, EFM XT | 0–4% |
+
+So sleeping helps ordinary TRX beats, not the EFM, PI and FX kits. TRX CL decays
+to a tiny residue instead of zero, so it cannot sleep by this rule.
+
+Beats 1–16 also run all eleven TRX tracks, including those without a single hit.
+
 ### 4–5. Optimize measured hotspots
 
 These ranges are rough planning estimates from the discussion. They overlap,
