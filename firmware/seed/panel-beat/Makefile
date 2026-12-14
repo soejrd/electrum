@@ -20,6 +20,9 @@ C_SOURCES = ../../src/md_voice_instance.c md_voice_registry_panel.c \
             $(foreach m,bd sd cp ch cb cl cy ma rs xt,$(MACHINES)/trx/$(m)/md_trx_$(m).c)
 C_INCLUDES = -I$(MACHINES)/efm/bd -I$(BUILD_DIR) -I../../src -I../../vendor-src/daisysp -I../../vendor-src/daisysp/Utility -I$(MACHINES)/common
 OPT = -O2 -fno-math-errno
+# Read the TRX sine from internal RAM (filled in main.cpp); from SDRAM nearly every
+# read misses the cache and costs about 200 cycles.
+C_DEFS += -DMD_TRX_B2_SINE_SPLIT
 # The sixteen-track bench memory map, with this program's player as the hot code.
 LDSCRIPT = $(BUILD_DIR)/panel_beat.lds
 G0_IMAGE ?= ../../g0/diagnosis/build/diagnosis.bin
