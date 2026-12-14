@@ -106,3 +106,158 @@ The G0 verified the image and loaded settings. Screen 7 reported 198–199
 frames per ten seconds and zero display bus errors during the new patterns.
 Tests used USB beat selection. Physical switch behavior and audio quality
 still need checking by hand and ear.
+
+## Optimization handoff
+
+Baseline on 14 December 2026 is `codex/panel-kits` at `e029d72`.
+Start with display measurements on the STM32G0. Then profile the current
+Seed player before changing any DSP. The following targets are experiments.
+Keep the existing menus, settings, LEDs, kit selection and sound.
+
+### 1. Measure and improve the OLED refresh rate
+
+See [panel setup](../../g0/diagnosis/README.md), [main loop](../../g0/diagnosis/main.c)
+and [OLED driver](../../g0/common/oled.h). The G0 handles the screen, LEDs and
+buttons independently of Seed audio. Monitor the UART link under load.
+
+The 50 ms gate in `main.c` caps redraws at 20 FPS. USB reported about
+200 redraws per 10 seconds, 2 ms slowest draw and zero display bus errors
+in the last run. The counter increments after `oled_show()`, even when
+nothing changed. Drawing time excludes the asynchronous transfer.
+
+1. Count requested redraws, unchanged frames, completed changed frames,
+   bytes, bus occupancy, errors, longest button scan gap and input latency.
+   Count a completion after the last dirty page finishes successfully.
+   Use the same animated scene and button sequence for each comparison.
+2. Try 33 ms first. Preserve `oled_ready()`, sleep, contrast, inversion,
+   missing-display recovery and slow-bus fallback. Exercise all menus
+   while playing FX Eight. Verify LED timing and UART reports.
+3. In `oled_show()`, track the first and last changed column per 128×8
+   page. In `oled_service()`, set both column address nibbles and transmit
+   only that span. A single 8-, 24- or 64-column change saves 94%, 81% or
+   50% of page payload respectively. Full-width changes save nothing.
+   Test edge columns, disjoint edits, page boundaries and reconnects.
+4. Schedule redraws according to activity. Aim for on-change updates when
+   static, 40–60 FPS for navigation, 60 for parameters and playhead,
+   50–60 for meters and 30–40 for full-screen animation. Keep timed
+   animations and wake events working. Compare completed FPS and latency.
+5. If polling competes with scans, evaluate I²C TX DMA. Check channel
+   conflicts and buffer lifetime through STOP and error recovery. DMA
+   frees CPU time without raising the wire speed.
+
+| Target FPS | Interval | Increase over 20 FPS | Expected use |
+|---:|---:|---:|---|
+| 30 | 33.3 ms | 50% | First full-screen trial |
+| 40 | 25 ms | 100% | Near full-screen limit |
+| 50 | 20 ms | 150% | Partial updates |
+| 60 | 16.7 ms | 200% | Small moving regions |
+
+Stay at 400 kHz. The [SSD1309 timing table, p. 58](https://seengreat.com/upload/file/2024/158/SSD1309Datasheet.pdf#page=58)
+specifies a 2.5 µs minimum I²C clock cycle. Eight pages × (128 data + 7
+header + 1 address) × 9 clocks take 24.48 ms before gaps or rendering.
+That gives an ideal ceiling near 41 full transfers/s. Consider SPI for a
+future board if sustained full-screen 60 FPS becomes a requirement.
+
+### 2. Profile the Seed player
+
+Use the [audio bench](../audio-test/README.md) for profiling techniques and
+prior experiments. Its historical stage costs came from a different build.
+Instrument [BeatPlayer](beat_player.h) and the [codec callback](main.cpp)
+to separate voices by machine, modulation, filter, resonator, insert, AMP,
+mix, sends, master, resampling and kit setup. Accumulate cycles in bounded
+storage, publish snapshots and print outside audio. Measure profiler overhead.
+Preserve 44.1 kHz synthesis, 64-frame refills, 68-frame codec callbacks
+and 16-sample control timing. A longer 104-frame callback hit 105% on a
+switch and coincided with dropped panel characters.
+
+| Kits step | Pattern | USB | Average | Peak | Spare at peak |
+|---:|---|---|---:|---:|---:|
+| 1 | EFM Pulse | play 17 | 22% | 26% | 74% |
+| 2 | PI Groove | play 18 | 28% | 31% | 69% |
+| 3 | Stress 16 | play 19 | 78% | 89% | 11% |
+| 4 | EFM FX | play 20 | 41–42% | 54% | 46% |
+| 5 | PI FX | play 21 | 47–49% | 68% | 32% |
+| 6 | FX Eight | play 22 | 76% | 96% | 4% |
+
+For comparison start cold and play 22 → 17 → 20 → 18 → 21 → 22 → 19 →
+22 → stop. Keep tempo, volume and panel activity consistent. Capture multiple
+10-second windows, separating first start, transitions and steady playback.
+Also verify by ear at low volume. USB counters cannot detect every audible
+defect. Investigate the garbled startup line if reproducible.
+
+### 3. Reduce work on quiet tracks
+
+The player already skips inactive tracks and delays new FX slots until
+the first note. Extend this to gaps between hits. Prototype one machine
+with a known end of decay. Compare always-running and sleeping renders.
+
+- Playing and decaying tracks run normally.
+- During tails, keep every stage that can still produce output or feed
+  another stage. Keep shared delay and reverb alive.
+- Sleep only after proving the track is quiet. Advance timing, oscillator
+  phase, random state, LFOs, gates and queued events as required.
+- Wake at the exact sample of a hit or parameter change. Test long rests,
+  retriggers, locks, stop/restart, slot reuse and different block sizes.
+
+Expect the largest benefit on sparse patterns. Simultaneous hits still
+need separate peak optimization.
+
+### 4–5. Optimize measured hotspots
+
+These ranges are rough planning estimates from the discussion. They overlap,
+have different denominators and should never be summed or reported as results.
+
+| Candidate | Possible reduction | Scope |
+|---|---:|---|
+| Sleep quiet voices and tails | 10–35% | Typical pattern CPU |
+| PI voice loops | 10–25% | PI processing |
+| Interleave independent filters | 10–25% | Filter processing |
+| Reuse equivalent modulation calculations | 10–30% | Modulation |
+| Optimize drive curves | 10–25% | Drive |
+| Code and data placement | 3–10% | Overall |
+| Delay and reverb | 10–25% | Shared sends |
+| Compiler and instruction tuning | 2–8% | Overall |
+
+Profile PI BD, SD and MT first. Preserve the existing filter response and
+independent per-track state. Try interleaving filter arithmetic before
+changing algorithms. Historical filter cost near 2% per track would imply
+32% across 16 active filters. Recheck on this build. A/B any audible
+change with the owner, especially drive, oversampling and reverb.
+
+Seed image 3,004,344 bytes. Linker usage at baseline was ITCM 95.39%,
+DTCM 58.76%, SRAM 83.55%, D2 68.31%, D2 DMA 50%, SDRAM 4.03% and QSPI
+36.97%. Measure stack high-water marks before using the roughly 53 KB
+unallocated DTCM. Rank hot code by cycles saved per ITCM byte. Move cold
+code out before adding more. Check the linker map and report size changes.
+
+### 6–7. Scale up and verify stability
+
+Aim for 16 independent tracks. Increase full-chain load from 8 to 10, 12,
+14 and 16. Stress 16 currently uses AMP and shared sends only after the
+voices. FX Eight uses fixed presets and selected resonators. Neither
+establishes that all effects can run on all 16 tracks.
+
+| Hypothetical 16-track full chain | Estimated average CPU |
+|---|---:|
+| Before further changes | 130–150% |
+| 20% reduction | 104–120% |
+| 35% reduction | 85–98% |
+| 45% reduction | 72–83% |
+
+This rough extrapolation suggests exploring 40–50% savings. Shared costs,
+voice selection and simultaneous starts make linear scaling unreliable.
+Target roughly 70–75% average and peaks below 90% for working headroom.
+
+Run three workloads at each track count. Use a musical pattern with gaps,
+a dense pattern with modulation and parameter locks, then simultaneous
+hits with every expensive stage active. Soak-test kit switches, tempo
+changes, stops and restarts alongside animated screens and button input.
+Record duration, deadline misses, audible glitches, UART loss and bus errors.
+
+Run `firmware/scripts/check.sh native` from the repository root. Compare
+renders against the baseline, including reset, duplicate voices and chunk
+invariance. Follow [firmware rules](../../CLAUDE.md) and the build steps
+above. Keep private tables and binaries out of Git. Flash only when
+authorized. Make small commits per verified change. Report desktop and
+board results separately, with before/after averages, peaks and relative
+CPU reduction calculated as 100 × (old − new) / old.
