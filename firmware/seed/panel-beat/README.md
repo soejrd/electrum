@@ -325,16 +325,25 @@ with a known end of decay. Compare always-running and sleeping renders.
 Expect the largest benefit on sparse patterns. Simultaneous hits still
 need separate peak optimization.
 
-#### Result: TRX SD, 14 December 2026
+#### Result: sleeping voices, 14 December 2026
 
-TRX SD sleeps inside the voice. With both envelopes at zero and its attack sample
-over, only a hit can make it sound, and a hit resets everything except the noise
-and its filter. Those two keep running, so waking needs no catch-up.
+Twelve voices sleep: TRX BD, SD, CP, CH, OH, CB, CL, RS and XT, and EFM SD, HH
+and XT. A voice sleeps once its envelope is exactly zero and its filters have
+settled (`reference/machines/common/md_sleep.h`). What runs on into the next hit,
+such as noise and oscillator phase, still advances, so waking needs no catch-up.
 
-- Desktop: exactly equal to the always-running voice over 120 million samples
-  (`tests/trx_sd_sleep_test.c`), and every kit's output is unchanged.
-- Board, TRX SD cost: Stress 16 2.29 to 1.25, BREAKBEAT 2.29 to 1.56, BOOM BAP
+- Desktop: exactly equal to always-running copies over about 240 million samples per voice
+  of rests, hits and knob changes (`tests/voice_sleep_test.c`), and every kit's
+  output is unchanged. Asleep they cost 1–8% of awake, CP 26% and SD 34%, because
+  those two keep a noise filter running.
+- Board, TRX SD only: Stress 16 2.29 to 1.25, BREAKBEAT 2.29 to 1.56, BOOM BAP
   2.28 to 1.10, fully asleep 0.78. Kit peaks do not change.
+- **The other eleven are not yet measured or run on the board.**
+
+TRX MA and CY fall silent but cannot sleep exactly. Their rattle and metal filters
+ring on into the next hit, and those are nearly all of their cost (6% saved at
+most on the desktop). Freezing them between hits would save it, but each hit
+would then start from different noise. That is a sound decision.
 
 Patterns are free to change, so what matters is how a voice behaves when left
 alone. Seconds from one hit until it stops changing for good (desktop, default
@@ -352,9 +361,8 @@ knobs, then the median of 60 random settings):
 | PI BD, MT | over 20 | over 20 | residue; below -100 dB after 1.8 and 1.2 at default |
 | PI SD | over 20 | over 20 | stays above -100 dB |
 
-All TRX voices and EFM SD, HH and XT can therefore sleep without changing the
-sound. EFM BD and PI need a silence threshold, which is a sound decision. Sleeping
-lowers the average only: the load with every track sounding stays the limit.
+EFM BD and PI need a silence threshold, which is a sound decision. Sleeping lowers
+the average only: the load with every track sounding stays the limit.
 
 Beats 1–16 also run all eleven TRX tracks, including those without a single hit.
 
