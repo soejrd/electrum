@@ -40,12 +40,23 @@ make -C firmware/seed/panel-beat \
 ```
 
 `../common/oled.h` drives an SSD1309 on I2C1 (PB6 SCL, PB7 SDA) at 400 kHz, address 0x3C or
-0x3D. It sends only changed 128x8 strips from `poll()`, retries a missing display every
-0.5 s and falls back to 100 kHz after three bus errors. Address and errors are logged
-every 10 s.
+0x3D. From `poll()` it sends, per 128x8 strip, only the first to the last changed column.
+It retries a missing display every 0.5 s and falls back to 100 kHz after three bus errors.
+Desktop test against a simulated bus and display: `ctest -R oled`.
+
+`redraw_ms` in `main.c` sets the redraw pace per screen (20-100 ms). A button, knob or
+playing step that changes the screen redraws it at once, at most every 16 ms.
+
+Logged every 10 s, besides address and errors:
+
+- `oled`: redraws requested, unchanged and changed; changed frames fully received; bytes
+  including address and commands; share of time the bus was busy.
+- `input`: longest gap between button scans; for presses that changed the screen, the time
+  from the accepted press (after debouncing) to the finished frame.
 
 **Status, 12 December 2026:** running on the owner's board. The display answers at 0x3C,
-19 frames/s, no bus errors, slowest draw 3 ms; the owner confirmed the picture. Saved
+no bus errors; the owner confirmed the picture. Refresh rates since 14 December are in the
+[handoff](../../seed/panel-beat/README.md#1-measure-and-improve-the-oled-refresh-rate). Saved
 settings came back after a firmware update and restart. Beats play in
 sync with the Seed.
 Encoder and volume code is untested because the parts are not fitted.

@@ -16,6 +16,12 @@ static const uint8_t wiring[5][9]={
     {1,2,3,4,6,5,7,8,9},{17,18,19,33,13,23,14,34,22},{44,107,108,43,26,27,16,105,106},
     {35,21,20,36,12,32,10,37,11},{0,103,104,42,24,25,15,101,102}};
 static struct diag diag;
+/* Screens redraw at once (at most every 16 ms) when an input or the playing step
+ * changes them, and otherwise at the pace of what moves on them by itself. */
+static const uint8_t redraw_ms[SCREENS]={33,100,20,33,100,25,100,100}; /* in screen order; unchanged frames send nothing */
+static int redraw=1;
+static struct{uint32_t scan_gap,presses,delay,worst;} measured; /* longest gap in cycles; press to finished frame in ms */
+static uint32_t input_at; static int input_wait; /* 1 pressed, 2 its frame is on the way */
 static uint8_t frame_buffer[1024];
 
 static float now_f;             /* seconds, effect time */
@@ -193,7 +199,7 @@ static void draw_beat(uint32_t t){ /* kick and snare steps stay lit, the drums f
     if(t-step_at>600){ /* no steps from the Seed: keep the lights going on our own clock */
         diag.sound=0;
         static uint32_t own; const uint32_t length=15000u/diag.bpm;
-        if(t-own>=length){ own=t-own>2*length?t:own+length; diag.step=(diag.step+1)&15; step_arrived=1; }
+        if(t-own>=length){ own=t-own>2*length?t:own+length; diag.step=(diag.step+1)&15; step_arrived=1; redraw|=diag.screen==SCREEN_BEATS; }
     }
     if(step_arrived){
         step_arrived=0;
@@ -224,7 +230,7 @@ static void read_encoders(void){
         const unsigned now=((GPIO(encoder[i].port,IDR)>>encoder[i].a&1)<<1)|(GPIO(encoder[i].port_b,IDR)>>encoder[i].b&1);
         if(started){
             quarter[i]=(int8_t)(quarter[i]+step[(state[i]<<2)|now]);
-            if(quarter[i]>=4){ ++diag.knob[i]; quarter[i]=0; } else if(quarter[i]<=-4){ --diag.knob[i]; quarter[i]=0; }
+            if(quarter[i]>=4){ ++diag.knob[i]; quarter[i]=0; redraw=1; } else if(quarter[i]<=-4){ --diag.knob[i]; quarter[i]=0; redraw=1; }
         }
         state[i]=(uint8_t)now;
     }
@@ -290,7 +296,7 @@ static void pressed(unsigned row,unsigned column){
     diag.last_sw=(uint8_t)sw; diag.last_row=(uint8_t)(row+1); diag.last_column=(uint8_t)(column+1);
     text("SW"); number(sw); text(" row "); number(row+1); text(" col "); number(column+1);
     text("  tested "); number(diag.seen_count); text("/36"); new_line();
-    touched_at=ms();
+    touched_at=ms(); if(!input_wait){ input_at=touched_at; input_wait=1; }
     if(diag.asleep){ diag.asleep=0; apply_settings(); return; } /* the first press only wakes */
     if(diag.screen==SCREEN_SETTINGS)switch(sw){
         case 36: diag.row=(uint8_t)((diag.row+SETTINGS-1)%SETTINGS); return;
@@ -336,7 +342,9 @@ static void pressed(unsigned row,unsigned column){
 static const uint8_t row_pin[5]={0,3,4,5,9};
 static void settle(void){ for(volatile unsigned i=0;i<60;++i){} } /* roughly 10 us */
 static void scan(void){
-    static uint16_t stable[5],last[5]; uint64_t held=0; unsigned count=0; uint16_t push=(GPIO(2,IDR)>>8&1)?0:1u<<8;
+    static uint16_t stable[5],last[5]; static uint32_t last_scan; static int scanned; uint64_t held=0; unsigned count=0; uint16_t push=(GPIO(2,IDR)>>8&1)?0:1u<<8;
+    if(scanned&&cycles_since(last_scan)>measured.scan_gap)measured.scan_gap=cycles_since(last_scan);
+    last_scan=cycles(); scanned=1;
     for(unsigned r=0;r<5;++r){
         mode(2,row_pin[r],1); settle();            /* drive this row low */
         const uint32_t in=~GPIO(3,IDR);
@@ -352,6 +360,7 @@ static void scan(void){
             if(sw>100)push|=(uint16_t)(1u<<(sw-101)); else if(sw){ held|=(uint64_t)1<<sw; ++count; }
         }
     }
+    if(held!=diag.held||push!=diag.knob_push)redraw=1;
     diag.held=held; diag.held_count=(uint8_t)count; diag.knob_push=push;
     if(count>diag.most_held)diag.most_held=(uint8_t)count;
 }
@@ -373,8 +382,9 @@ static void output(int on){
 }
 static void command(char c){
     if((uint8_t)c>=0x80&&(uint8_t)c<0x90){ /* the Seed plays this step now */
-        diag.step=(uint8_t)c&15; step_arrived=1; step_at=ms(); diag.sound=1; return;
+        diag.step=(uint8_t)c&15; step_arrived=1; step_at=ms(); diag.sound=1; redraw|=diag.screen==SCREEN_BEATS; return;
     }
+    redraw=1;
     if(c=='+')change_setting(SET_LIGHT,1);
     if(c=='_')change_screen(1);      /* the Seed flasher relays + _ and 0 */
     if(c=='0')dark=!dark;
@@ -404,14 +414,19 @@ int main(void){
     for(;;){
         poll();
         const uint32_t t=ms();
-        if(t-screen>=50&&!diag.asleep&&oled_ready()){
-            screen=t; diag.time=t; diag.level=light_level[diag.set[SET_LIGHT]]; diag.dark=(uint8_t)(dark||!on);
+        if(t-screen>=(redraw?16u:redraw_ms[diag.screen])&&!diag.asleep&&oled_ready()){
+            screen=t; redraw=0; diag.time=t; diag.level=light_level[diag.set[SET_LIGHT]]; diag.dark=(uint8_t)(dark||!on);
             for(unsigned i=0;i<LEDS;++i){
                 float v=canvas[i].r>canvas[i].g?canvas[i].r:canvas[i].g; if(canvas[i].b>v)v=canvas[i].b; if(v>1)v=1;
                 diag.led[i]=diag.dark?0:(uint8_t)(v*v*255);
             }
             diag_render(&diag,frame_buffer); oled_show(frame_buffer); ++shown;
             if(ms()-t>slowest)slowest=ms()-t;
+            if(input_wait==1)input_wait=oled_frame?2:0; /* a press that changes nothing on screen is not measured */
+        }
+        if(input_wait==2&&!oled_frame){
+            const uint32_t delay=oled_done_at-input_at; input_wait=0;
+            ++measured.presses; measured.delay+=delay; if(delay>measured.worst)measured.worst=delay;
         }
         if(t-frame<4)continue;
         frame=t;
@@ -453,6 +468,12 @@ int main(void){
             text("display "); if(oled_address)hex(oled_address); else text("NOT FOUND"); text("  frames "); number(shown*10000u/(t-reported));
             text(" per 10 s  slowest draw "); number(slowest); text(" ms  bus errors "); number(oled_errors);
             text("  screen "); number(diag.screen+1u); new_line();
+            text("oled requested "); number(shown); text(" same "); number(oled_count.same); text(" changed "); number(oled_count.changed);
+            text(" done "); number(oled_count.done); text(" bytes "); number(oled_count.bytes);
+            text(" bus "); number(oled_count.busy/64000u*100u/(t-reported)); text("% ("); number(oled_count.busy/64000u); text(" ms)"); new_line();
+            text("input scan gap "); number(measured.scan_gap/64u); text(" us  presses "); number(measured.presses);
+            text(" average "); number(measured.presses?measured.delay/measured.presses:0); text(" ms  worst "); number(measured.worst); text(" ms  over "); number(t-reported); text(" ms"); new_line();
+            oled_count=(typeof(oled_count)){0}; measured=(typeof(measured)){0};
             reported=t; shown=0; slowest=0;
         }
     }

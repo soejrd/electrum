@@ -152,6 +152,31 @@ nothing changed. Drawing time excludes the asynchronous transfer.
 | 50 | 20 ms | 150% | Partial updates |
 | 60 | 16.7 ms | 200% | Small moving regions |
 
+**Result, 14 December 2026:** steps 1–4 are done
+([how it works](../../g0/diagnosis/README.md)) and measured on the owner's
+board while FX Eight played. Each cell is completed changed frames per
+10 s / share of time the bus was busy, from 10-second windows without presses.
+
+| Screen | Old 50 ms | 33 ms | + changed columns only | + scheduling (final) |
+|---|---:|---:|---:|---:|
+| Lights | 200 / 20% | 300 / 29% | 297 / 6% | 458 / 14% |
+| Emulator page 1 | 170 / 25% | 182 / 25% | 181 / 7% | 189 / 8% |
+| Beats | 84 / 21% | 84 / 22% | 84 / 6% | 84 / 5% |
+| Display test | 7 / 2% | 7 / 2% | 7 / 2% | 7 / 2% |
+
+Beats and the display test change only with the step or the test picture.
+Beats needs 80% fewer bytes. No bus errors occurred. The longest button scan
+gap was 5.5–7.4 ms in all builds, and Seed load stayed at 75–78% average.
+
+A full-screen change takes about 40 ms instead of the calculated 24.5 ms,
+because the bus waits while the CPU sends LED data or draws. That limits
+full-screen animation to about 25 FPS. Step 5 (DMA) is not needed for the
+present screens. Reconsider it for full-screen animation.
+
+Not measured: press-to-screen delay (needs presses by hand; the report shows
+it), the other 15 emulator pages, sleep and wake, brightness, inversion and
+reconnecting the display. The last four pass only the desktop driver test.
+
 Stay at 400 kHz. The [SSD1309 timing table, p. 58](https://seengreat.com/upload/file/2024/158/SSD1309Datasheet.pdf#page=58)
 specifies a 2.5 µs minimum I²C clock cycle. Eight pages × (128 data + 7
 header + 1 address) × 9 clocks take 24.48 ms before gaps or rendering.

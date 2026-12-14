@@ -41,6 +41,10 @@ static void system_reset(void){ __asm volatile("dsb"); SCB_AIRCR=0x05FA0004u; __
 static void enter_rom(void){ BOOT_WORD=BOOT_MAGIC; system_reset(); }
 
 static uint32_t ms(void){ return TIM2(0x24); }
+/* SysTick counts down at 64 MHz, for measuring up to 262 ms. */
+__attribute__((unused)) static void cycles_start(void){ R(0xE000E014)=0xFFFFFFu; R(0xE000E018)=0; R(0xE000E010)=5; }
+__attribute__((unused)) static uint32_t cycles(void){ return R(0xE000E018); }
+__attribute__((unused)) static uint32_t cycles_since(uint32_t start){ return (start-cycles())&0xFFFFFFu; }
 
 static void mode(unsigned port,unsigned pin,unsigned m){
     GPIO(port,MODER)=(GPIO(port,MODER)&~(3u<<(2*pin)))|(m<<(2*pin));
