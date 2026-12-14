@@ -327,25 +327,31 @@ need separate peak optimization.
 
 #### Result: sleeping voices, 14 December 2026
 
-All TRX voices and EFM SD, HH and XT sleep. A voice sleeps once its envelope is exactly zero and its filters have
-settled (`reference/machines/common/md_sleep.h`). What runs on into the next hit,
-such as noise and oscillator phase, still advances, so waking needs no catch-up.
+All 19 voices rest between hits (`reference/machines/common/md_sleep.h`), in one
+of two ways:
 
-- Desktop: except for MA and CY below, exactly equal to always-running copies over
-  about 240 million samples per voice of rests, hits and knob changes (`tests/voice_sleep_test.c`), and every kit's
-  output is unchanged. Asleep they cost 1–8% of awake, CP 26% and SD 34%, because
-  those two keep a noise filter running.
-- Board, TRX SD only: Stress 16 2.29 to 1.25, BREAKBEAT 2.29 to 1.56, BOOM BAP
-  2.28 to 1.10, fully asleep 0.78. Kit peaks do not change.
-- **The other voices are not yet measured or run on the board.**
+- **Exact:** TRX BD, CH, OH, CB, CL, RS and XT, EFM SD, HH and XT. They sleep once
+  the envelope is exactly zero and the filters have settled. Noise and oscillator
+  phase still advance. Asleep they cost 1–8% of awake (desktop).
+- **Frozen:** TRX CP, SD, MA and CY, EFM BD, PI BD, SD, MA and MT. Exact output
+  would keep most of their work going, so everything but the control clock stops
+  and the next hit goes on from there. CP, SD and MA freeze at exact silence, the
+  others below -90 dB (CY and PI after 23 ms of that). Frozen they cost 1–3% of
+  awake (desktop).
 
-TRX MA and CY are the exception to exact output. Their noise and filters ring on
-into the next hit and are nearly all of their cost, so they freeze while silent
-and the next hit goes on from there. The owner chose this over exact output. Over
-200 hits each, at default and at random knobs (desktop), mean loudness stays within
-0.02 dB of the always-running voice, the highest peak is not higher and no two hits
-are the same. Asleep they cost 1% of awake. CY needs about 1.5 s or more to fall
-silent. Listening check by the owner: open.
+Desktop checks (`tests/voice_sleep_test.c`): the exact voices equal always-running
+copies over about 240 million samples each. A frozen voice's first hit is exact, it
+leaves out at most 1.3 steps of 16-bit audio, and the next hit is the same after
+any rest. Over 200 hits each at default and at random knobs, mean loudness stays
+within 0.04 dB of the always-running voice.
+
+The owner chose freezing over exact output. They heard no difference for MA and CY
+in an A/B test; CY has since gained the -90 dB limit. **Listening check of the
+other frozen voices: open.**
+
+Board: only an earlier TRX SD version, which kept its noise filter running: Stress
+16 2.29 to 1.25, fully asleep 0.78, kit peaks unchanged. **The rest is not yet
+measured or run on the board.**
 
 Patterns are free to change, so what matters is how a voice behaves when left
 alone. Seconds from one hit until it stops changing for good (desktop, default
@@ -363,8 +369,7 @@ knobs, then the median of 60 random settings):
 | PI BD, MT | over 20 | over 20 | residue; below -100 dB after 1.8 and 1.2 at default |
 | PI SD | over 20 | over 20 | stays above -100 dB |
 
-EFM BD and PI need a silence threshold, which is a sound decision. Sleeping lowers
-the average only: the load with every track sounding stays the limit.
+These were measured before any voice froze. Sleeping lowers the average only: the load with every track sounding stays the limit.
 
 Beats 1–16 also run all eleven TRX tracks, including those without a single hit.
 
