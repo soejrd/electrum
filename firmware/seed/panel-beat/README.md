@@ -222,6 +222,52 @@ For comparison start cold and play 22 → 17 → 20 → 18 → 21 → 22 → 19 
 Also verify by ear at low volume. USB counters cannot detect every audible
 defect. Investigate the garbled startup line if reproducible.
 
+#### Result, 14 December 2026
+
+`make PROFILE=1` (with the usual arguments) builds `build-profile/md_panel_beat.bin`,
+which prints `prof|` lines every 10 s: per track voice, modulation, filter
+(including resonator), insert, AMP and mix, then the shared stages, in
+hundredths of a percent. `worst` breaks down the single slowest render.
+Sound is identical with the profiler on or off (desktop). On the board it adds
+0–2 points to the average and up to 5 to a peak. Normal builds contain none of it.
+
+Measured on the owner's board in the kit order above, steady windows after the
+first, as percent of real time:
+
+| Stage | EFM Pulse | PI Groove | Stress 16 | EFM FX | PI FX | FX Eight |
+|---|---:|---:|---:|---:|---:|---:|
+| Voices | 13.3 | 17.6 | 58.4 | 13.3 | 17.7 | 27.3 |
+| Filter and resonator | – | – | – | 10.1 | 10.3 | 19.8 |
+| Insert (drive, rate, bits) | – | – | – | 4.9 | 3.9 | 8.5 |
+| Modulation | – | – | – | 1.4 | 1.5 | 2.9 |
+| AMP | 2.6 | 2.6 | 10.5 | 2.6 | 2.6 | 5.2 |
+| Pan and mix | 0.6 | 0.7 | 2.7 | 1.1 | 1.1 | 2.3 |
+| Delay and reverb | 5.1 | 5.2 | 5.2 | 5.3 | 5.4 | 5.4 |
+| Master | 0.4 | 0.4 | 0.4 | 4.0 | 4.8 | 4.7 |
+| Triggers and setup | 0.1 | 0.4 | 0.4 | 0.1 | 0.4 | 0.3 |
+| Sum | 22.2 | 26.9 | 77.6 | 42.9 | 47.8 | 76.4 |
+
+Resampling to 48 kHz adds about 1 point per callback.
+
+Voice cost per track: EFM BD 6.3–6.6; TRX CL 5.2–5.8, PI BD and SD 5.3–5.8,
+TRX CB 5.3, PI MT 5.1; TRX SD 4.2, TRX BD 3.9; the rest 1.3–2.7. Averages
+are close to the slowest render, so voices cost nearly the same between hits.
+A filter costs about 2.0 per track; the modal (EFM XT) and string (PI MT)
+resonators add about 1.9 each, estimated from tracks without one.
+
+What this says, in order of gain against risk:
+
+1. **First-note peak.** After a kit change FX Eight peaks at 94–96% (96–99%
+   profiled) against 86–87% steady. In those renders each starting track
+   spends 10–14% in modulation instead of 0.35%. A waiting slot only counts
+   LFO samples (`Chain::advance`), and `Lfo::catch_up` works through all of
+   them at the first note. Reading the LFOs every block while waiting should
+   remove this without changing sound (not yet tried).
+2. **Filters**, 26% of FX Eight and the largest cost that grows with effects.
+3. **Voices**: start with EFM BD and TRX CL, which cost at least as much as
+   the PI voices named below.
+4. **Sends and master**, 10% of real time in FX Eight, independent of tracks.
+
 ### 3. Reduce work on quiet tracks
 
 The player already skips inactive tracks and delays new FX slots until

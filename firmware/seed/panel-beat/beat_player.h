@@ -5,6 +5,12 @@
 #include "../../g0/common/beats.h"
 #include <atomic>
 
+// BEAT_PROFILE=1 times each stage of render() with the clock the host supplies.
+// Off, the laps compile to nothing.
+#ifndef BEAT_PROFILE
+#define BEAT_PROFILE 0
+#endif
+
 class BeatPlayer {
 public:
     static constexpr unsigned tracks=BEAT_TRACKS,block=64;
@@ -18,6 +24,16 @@ public:
     std::uint32_t steps_played() const { return played_.load(std::memory_order_relaxed); }
     unsigned hits() const { return hits_; }
 
+    // Per track, then the shared stages. `setup` is kit changes and triggers.
+    enum Stage { stage_voice,stage_mod,stage_filter,stage_insert,stage_amp,stage_mix,track_stages };
+    static constexpr unsigned stage_setup=tracks*track_stages,stage_sends=stage_setup+1,stage_master=stage_setup+2,stages=stage_setup+3;
+#if BEAT_PROFILE
+    struct Profile { std::uint64_t total[stages]{}; std::uint32_t worst[stages]{},worst_render=0,renders=0,worst_step=0; };
+    std::uint32_t (*clock)()=nullptr;
+    // The main loop asks for a swap, waits for it, then reads and clears the idle copy.
+    std::atomic<bool> swap_profile{false};
+    Profile& idle_profile(){ return profiles_[live_^1u]; }
+#endif
     bool init(float* delay_memory,float* reverb_memory){
         // Cache the exact equal-power pan law once, outside audio.
         md::Amp pan;
@@ -40,6 +56,7 @@ public:
         return true;
     }
     void render(float* left,float* right,unsigned frames){
+        profile_start();
         apply();
         int trig_at[tracks];std::fill_n(trig_at,tracks,-1);
         const double length=44100.*60/bpm_/4;
@@ -57,23 +74,27 @@ public:
             played_.store(count_++<<4|step,std::memory_order_relaxed);
             ++step_;next_+=length;
         }
+        lap(stage_setup);
         float dry[block]{},dsend[block]{},rsend[block]{},voice[block];
         float dry_r[block]{},dsend_r[block]{},rsend_r[block]{};
         for(unsigned t=0;t<tracks;++t){
             Track& k=tracks_[t];
             if(!active_[t])continue;
+            const unsigned stage=t*track_stages;
             unsigned start=0;
             // Start the chain on its first note. A dormant slot has no tail.
             if(wet_&&!fx_[slot(t)].started){
                 if(trig_at[t]<0){
                     k.engine.render(voice,frames);
                     fx_[slot(t)].advance(frames);
+                    lap(stage+stage_voice);
                     continue;
                 }
                 start=unsigned(trig_at[t]);
                 fx_[slot(t)].started=true;
             }
             k.engine.render(voice,frames);
+            lap(stage+stage_voice);
             // Only filter coefficients and pan vary at control boundaries.
             // Retain the pan spans while drive and AMP run over whole blocks.
             struct Span {unsigned end; Panorama pan;};
@@ -85,16 +106,21 @@ public:
                 for(unsigned i=start;i<frames;){
                     unsigned end=std::min(frames,i+16-unsigned((frame_+i)&15));
                     if(trig_at[t]>int(i))end=std::min(end,unsigned(trig_at[t]));
-                    chain.process(voice+i,end-i,int(i)==trig_at[t],((frame_+i)&15)==0);
+                    chain.modulate(end-i,int(i)==trig_at[t],((frame_+i)&15)==0);
+                    lap(stage+stage_mod);
+                    chain.filter.process(voice+i,end-i);
+                    lap(stage+stage_filter);
                     spans[count++]={end,pans_[chain.last_pan]};
                     i=end;
                 }
                 chain.insert.process(voice+start,frames-start);
+                lap(stage+stage_insert);
             }
             if(trig_at[t]>=0){
                 const unsigned at=unsigned(trig_at[t]);
                 k.amp.process(voice,at);k.amp.trigger(unsigned(length));k.amp.process(voice+at,frames-at);
             }else k.amp.process(voice,frames);
+            lap(stage+stage_amp);
             const float level=levels[t],ds=delay_send[t],rs=reverb_send[t];
             if(wet_){
                 unsigned i=start;
@@ -107,9 +133,11 @@ public:
                         rsend[i]+=l*rs;rsend_r[i]+=r*rs;
                     }
                 }
+                lap(stage+stage_mix);
                 continue;
             }
             for(unsigned i=0;i<frames;++i){const float y=voice[i];dry[i]+=y*level;dsend[i]+=y*ds;rsend[i]+=y*rs;}
+            lap(stage+stage_mix);
         }
         for(unsigned i=0;i<frames;++i){
             float dl,dr,rl,rr;
@@ -118,12 +146,15 @@ public:
             right[i]=(wet_?dry_r[i]:dry[i])+dr+rr;
             if(wet_){left[i]*=.2f;right[i]*=.2f;}
         }
+        lap(stage_sends);
         if(wet_)master_.process(left,right,frames);
         for(unsigned i=0;i<frames;++i){
             gain_+=.002f*(target_-gain_);
             left[i]=limit(left[i]*gain_);right[i]=limit(right[i]*gain_);
         }
         frame_+=frames;
+        lap(stage_master);
+        profile_end();
     }
     // 44.1 -> 48 kHz, linear, as in the bench beat.
     void output_frame(float& left,float& right){
@@ -137,6 +168,29 @@ public:
         }
     }
 private:
+#if BEAT_PROFILE
+    Profile profiles_[2];
+    unsigned live_=0;
+    std::uint32_t lap_at_=0,spent_[stages]{};
+    void profile_start(){
+        if(swap_profile.load(std::memory_order_acquire)){live_^=1u;swap_profile.store(false,std::memory_order_release);}
+        std::fill_n(spent_,stages,0u);lap_at_=clock?clock():0;
+    }
+    __attribute__((noinline)) void lap(unsigned stage){
+        const std::uint32_t now=clock?clock():0;
+        spent_[stage]+=now-lap_at_;lap_at_=now;
+    }
+    void profile_end(){
+        Profile& p=profiles_[live_];std::uint32_t sum=0;
+        for(unsigned i=0;i<stages;++i){p.total[i]+=spent_[i];sum+=spent_[i];}
+        ++p.renders;
+        if(sum>p.worst_render){p.worst_render=sum;p.worst_step=played_.load(std::memory_order_relaxed)&15;std::copy_n(spent_,stages,p.worst);}
+    }
+#else
+    void profile_start(){}
+    void lap(unsigned){}
+    void profile_end(){}
+#endif
     // Default SOURCE settings (md-defaults.json), in `suffixes` order.
     inline static constexpr md::Controls sources[tracks]={
         {{64,64,0,0,0,0,0,0}},{{35,7,0,64,127,0,100,90}},{{50,100,7,127,40,64,0,90}},{{0,8,0,127,0,64,64,64}},
@@ -233,7 +287,7 @@ private:
             insert.reset();last_pan=64;
             sweep.reset(2*index+1);pan.reset(2*index+2);
         }
-        void process(float* x,unsigned n,bool hit,bool control){
+        void modulate(unsigned n,bool hit,bool control){ // then run `filter` over the same n samples
             sweep.tick();pan.tick();
             if(hit){filter.trigger(60);sweep.trigger();pan.trigger();}
             if(control||hit){
@@ -243,7 +297,6 @@ private:
                 last_pan=std::clamp(64+int(std::lround(pan.last())),0,127);
             }
             advance(n-1);
-            filter.process(x,n);
         }
     };
     Chain fx_[fx_tracks];
