@@ -183,7 +183,7 @@ if(BUILD_TESTING AND MD_VOICE_SET STREQUAL "MDKIT")
     target_compile_options(trx_math_test PRIVATE -UNDEBUG)
     add_test(NAME trx_math COMMAND trx_math_test)
     # Voices that sleep between hits against the same voices built always-running.
-    set(SLEEPING trx_bd trx_sd trx_cp trx_ch trx_cb trx_cl trx_ma trx_rs trx_cy trx_xt efm_bd efm_sd efm_hh efm_xt
+    set(SLEEPING trx_bd trx_sd trx_cp trx_ch trx_cb trx_cl trx_ma trx_rs trx_cy trx_xt efm_bd efm_sd efm_hh efm_xt efm_cb efm_cp efm_rs efm_cy trx_xc trx_b2
         pi_bd pi_sd pi_ma pi_mt)
     set(SLEEPING_SOURCES)
     set(AWAKE_NAMES md_voice_trx_oh=md_voice_trx_oh_awake) # TRX-OH is in md_trx_ch.c

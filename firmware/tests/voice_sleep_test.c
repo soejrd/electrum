@@ -7,7 +7,7 @@
 #include <string.h>
 unsigned long md_voice_sleeps;
 #define VOICES(X) X(trx_bd) X(trx_ch) X(trx_oh) X(trx_cb) X(trx_cl) X(trx_rs) X(trx_xt) \
-    X(efm_sd) X(efm_hh) X(efm_xt)
+    X(efm_sd) X(efm_hh) X(efm_xt) X(efm_cb) X(efm_cp) X(efm_rs) X(efm_cy) X(trx_xc) X(trx_b2)
 #define FREEZING(X) X(trx_ma) X(trx_cp) X(trx_sd) X(trx_cy) X(efm_bd) X(pi_bd) X(pi_sd) X(pi_ma) X(pi_mt)
 #define DECLARE(v) extern const md_voice md_voice_##v, md_voice_##v##_awake;
 VOICES(DECLARE) FREEZING(DECLARE)
