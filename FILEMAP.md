@@ -44,6 +44,7 @@
 | `firmware/seed/g0-flasher/` | Seed program that loads the panel STM32 through USB-C |
 | `firmware/seed/instrument/`, `firmware/g0/instrument/` | The instrument on the board: program beats with the panel buttons ([use](firmware/seed/instrument/README.md)) |
 | `firmware/seed/panel-beat/` | Both chips together: step buttons play sixteen TRX beats; includes the panel loader |
+| `firmware/seed/voice-bench/` | Seed program that plays every MD voice in turn and reports its share of the audio time ([use](firmware/seed/voice-bench/README.md)) |
 | `firmware/tests/` | Native checks |
 | `simulator/README.md` | Emulator launch and controls |
 | `simulator/display/README.md` | Shared display renderer and binary contract |

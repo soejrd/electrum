@@ -339,6 +339,11 @@ of two ways:
   and the next hit goes on from there. CP, SD and MA freeze at exact silence, the
   others below -90 dB (CY and PI after 23 ms of that). Frozen they cost 1–3% of
   awake (desktop).
+  Since 15 December PI-SD keeps its noise running while frozen, so its next hit
+  is no longer the same after any rest; its loudness stays within 0.2 dB of the
+  always-running voice (it was up to 1.6 dB off after a 4 s rest). The other
+  thirteen MD voices, outside this player, are in the
+  [voice bench](../voice-bench/README.md).
 
 Desktop checks (`tests/voice_sleep_test.c`): the exact voices equal always-running
 copies over about 240 million samples each. A frozen voice's first hit is exact, it
