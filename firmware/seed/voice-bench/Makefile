@@ -16,5 +16,9 @@ C_INCLUDES = -I$(MACHINES)/efm/bd -I../../src -I$(MACHINES)/common -I$(MACHINES)
 OPT = -O2 -fno-math-errno
 # Read the TRX sine from internal RAM (filled in main.cpp), as the instrument does.
 C_DEFS += -DMD_TRX_B2_SINE_SPLIT
+# Cheaper voices where the owner allowed a small change in sound (reference/machines/common/md_sleep.h).
+# MD_VOICE_TRIM=0 builds the voices exactly as on the desktop.
+MD_VOICE_TRIM ?= 1
+C_DEFS += -DMD_VOICE_TRIM=$(MD_VOICE_TRIM)
 LDSCRIPT = voice_bench.lds
 include $(SYSTEM_FILES_DIR)/Makefile

@@ -23,6 +23,10 @@ OPT = -O2 -fno-math-errno
 # Read the TRX sine from internal RAM (filled in main.cpp); from SDRAM nearly every
 # read misses the cache and costs about 200 cycles.
 C_DEFS += -DMD_TRX_B2_SINE_SPLIT
+# Cheaper voices where the owner allowed a small change in sound (reference/machines/common/md_sleep.h).
+# MD_VOICE_TRIM=0 builds the voices exactly as on the desktop.
+MD_VOICE_TRIM ?= 1
+C_DEFS += -DMD_VOICE_TRIM=$(MD_VOICE_TRIM)
 # The sixteen-track bench memory map, with this program's player as the hot code.
 LDSCRIPT = $(BUILD_DIR)/panel_beat.lds
 G0_IMAGE ?= ../../g0/diagnosis/build/diagnosis.bin

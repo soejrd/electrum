@@ -41,6 +41,11 @@ callback (libDaisy's load meter).
 
 ## Build
 
+Built with `MD_VOICE_TRIM=1` by default, the cheaper voices the instrument uses
+(`reference/machines/common/md_sleep.h`); add `MD_VOICE_TRIM=0` to time the exact desktop
+voices instead.
+
+
 ```sh
 make -C firmware/seed/voice-bench LIBDAISY_DIR=/tmp/md-libDaisy GCC_PATH=/tmp/md-arm-gnu/bin -j8
 ```

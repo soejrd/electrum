@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Voice lab</h1>
+  <p>A = the voice as on the desktop (exact). B = the trimmed Seed voice (<code>MD_VOICE_TRIM</code>). Same knobs, same hits.</p>
+</header>
+<main>
+  <section class="row">
+    <label>Voice <select id="voice"></select></label>
+    <span id="trimmed" class="tag"></span>
+    <button id="start">Start audio</button>
+  </section>
+  <section id="encoders" class="encoders"></section>
+  <section class="row">
+    <button id="trigger" title="Space">Trigger</button>
+    <label>Auto
+      <select id="auto">
+        <option value="0">off</option>
+        <option value="1">every 16th</option>
+        <option value="4" selected>every quarter</option>
+        <option value="16">one per bar</option>
+      </select>
+    </label>
+    <label>BPM <input id="bpm" type="number" min="40" max="300" value="120"></label>
+    <button id="defaults">Default knobs</button>
+  </section>
+  <section class="row mix">
+    <button id="ab" class="ab" title="A / B keys">A</button>
+    <span>A</span><input id="xfade" type="range" min="0" max="1000" value="0"><span>B</span>
+    <label><input id="diff" type="checkbox"> Play A&minus;B</label>
+    <select id="diffgain">
+      <option value="1">+0 dB</option>
+      <option value="10" selected>+20 dB</option>
+      <option value="100">+40 dB</option>
+    </select>
+  </section>
+  <section class="row meters">
+    <div class="meter"><span>A</span><div><i id="ma"></i></div><b id="ta"></b></div>
+    <div class="meter"><span>B</span><div><i id="mb"></i></div><b id="tb"></b></div>
+    <div class="meter"><span>A&minus;B</span><div><i id="md"></i></div><b id="td"></b></div>
+  </section>
+  <section class="row"><span id="hit">Last hit: &ndash;</span></section>
+  <section class="row">
+    <button id="measure">Measure CPU</button>
+    <span id="cpu">Renders 20 s of the current voice and knobs in this browser, A and B, at one hit per bar and on every 16th.</span>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
