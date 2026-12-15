@@ -15,3 +15,7 @@ MonoSynth supplies the same initial amplitude wrapper as FM+STAT: 128-sample att
 ## Filter reference
 
 `filter_tables.h` copies only the unchanged attack/decay and resonance correction tables from the same pinned `firmware/gen/m2k_tables.h`. `core/track_fx.cpp` retains the quadratic bipolar envelope depths in `m2k_dsp.c`, using DaisySP Svf/OnePole processing. The owner-selected FILTER now uses absolute logarithmic 20 Hz–14.7 kHz cutoffs and explicit HP/LP endpoint bypass, replacing the upstream note-relative mapping; see [requirements](../../requirements.md#filter-pages). This is a float adaptation of MONO2K’s Monomachine-style filter, not measured Machinedrum equivalence or sample-identical MONO2K filtering. Filter coefficients update on a 16-sample cadence and are cached when unchanged; the reference chain’s drive/EQ and machine-specific GND tuning offsets are not imported.
+
+## Seed voices
+
+`src/md_voice_mono2k.c` wraps the same `synth.c` models (FM+STAT as M_FMS) as `md_voice` voices for the Seed, with MonoSynth's gate/velocity wrapper; note, velocity and gate length are set beside the md_voice API. Once the release reaches zero the synth is not run until the next trigger, so free-running phases and noise differ from MonoSynth after the first hit. `m2k_voice_test` checks the first hit is sample-identical to MonoSynth/FmStat and later hits stay within the always-running machine's own loudness range. Used by `seed/voice-bench`; the instrument is unchanged.

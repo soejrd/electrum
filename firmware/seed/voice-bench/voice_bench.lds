@@ -67,10 +67,10 @@ SECTIONS
 		. = ALIGN(4);
 		_stext = .;
 
-		*(EXCLUDE_FILE(*md_pi_*.o) .text)
-		*(EXCLUDE_FILE(*md_pi_*.o) .text*)
-		*(EXCLUDE_FILE(*md_trx_*.o *md_efm_*.o *md_pi_*.o) .rodata)
-		*(EXCLUDE_FILE(*md_trx_*.o *md_efm_*.o *md_pi_*.o) .rodata*)
+		*(EXCLUDE_FILE(*md_pi_*.o *synth.o *md_voice_mono2k.o) .text)
+		*(EXCLUDE_FILE(*md_pi_*.o *synth.o *md_voice_mono2k.o) .text*)
+		*(EXCLUDE_FILE(*md_trx_*.o *md_efm_*.o *md_pi_*.o *synth.o) .rodata)
+		*(EXCLUDE_FILE(*md_trx_*.o *md_efm_*.o *md_pi_*.o *synth.o) .rodata*)
 		*(.glue_7)
 		*(.glue_7t)
 		KEEP(*(.init))
@@ -145,6 +145,9 @@ SECTIONS
 		*(.data)
 		*(.data*)
 		*md_pi_*.o(.text .text*)
+		/* MONO2K/FM+ voices (vendor-src/mono2k/synth.c, 16 KB code, 34 KB tables). */
+		*synth.o(.text .text* .rodata .rodata*)
+		*md_voice_mono2k.o(.text .text*)
 		. = ALIGN(4);
 		_edata = .;
 

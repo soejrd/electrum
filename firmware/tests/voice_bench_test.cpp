@@ -52,7 +52,7 @@ int main() {
         unsigned differ = 0;
         for(std::size_t i = 0; i < one.size(); ++i) differ += one[i] != direct[i] * 0.5f;
         const bool ok = hits >= seconds * 8 - 1 && peak > 1e-4f && peak < 1.0f && !differ && bench->counting().hits - before >= seconds / 2;
-        std::printf("%-6s %5zu bytes  16 voices: %u hits, peak %.2f, rms %.3f  one voice: %s\n", voice->name, voice->state_bytes, hits, peak,
+        std::printf("%-8s %5zu bytes  16 voices: %u hits, peak %.2f, rms %.3f  one voice: %s\n", voice->name, voice->state_bytes, hits, peak,
                     std::sqrt(energy / (blocks * VoiceBench::block)), differ ? "DIFFERS" : "identical to straight rendering");
         if(!ok) { std::printf("%s fails\n", voice->name); bad = 1; }
     }

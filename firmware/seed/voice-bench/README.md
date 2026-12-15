@@ -1,18 +1,21 @@
 # Voice bench
 
-Plays one MD voice at a time on up to sixteen instances and reports how much of the
+Plays one voice at a time on up to sixteen instances and reports how much of the
 audio time its rendering takes, then moves on to the next voice. All thirty MD voices
 of `reference/machines/` are in it: TRX BD SD XT CP RS CB CH OH CY MA CL XC B2, EFM BD
-SD XT CP RS CB HH CY and PI BD SD MT ML MA RS RC CC HH. The instrument and the beat
-player are unchanged; this program only checks the voices on the board.
+SD XT CP RS CB HH CY and PI BD SD MT ML MA RS RC CC HH; then the twelve MONO2K/FM+
+voices (31–42, `src/md_voice_mono2k.c`): GND-SIN NOIS PERC, SID-6581, FM+PAR DYN,
+SWAV-SAW PUL ENS, DIGI-WAV, VOX-6 and FM+STAT. The instrument and the beat player are
+unchanged; this program only checks the voices on the board.
 
 - **Pattern:** 120 BPM; instance *n* hits on sixteenth *n* of every bar, so sixteen
-  instances give a hit on every sixteenth. Default knobs from `machines.json`.
+  instances give a hit on every sixteenth. Default knobs from `machines.json`. The
+  MONO2K/FM+ voices play note 60 at full velocity with a 4,410-sample gate.
 - **Rendering:** the voices alone (no filter, effects, AMP or mixer), 44.1 kHz in
   64-frame blocks, linearly resampled to the 48 kHz codec, both outputs the same,
   scaled by 0.5 / instances. Line out and headphones.
 - **Memory:** the instrument's map (`voice_bench.lds`, from `../audio-test/bench16_qspi.lds`):
-  TRX and EFM code in ITCM, PI code in AXI SRAM, TRX-CP/CH tables in D2 SRAM, all
+  TRX and EFM code in ITCM, PI and MONO2K code (and the MONO2K tables) in AXI SRAM, TRX-CP/CH tables in D2 SRAM, all
   other tables in SDRAM. Sixteen 13 KB voice slots in AXI SRAM.
 
 ## Use
@@ -31,7 +34,7 @@ callback (libDaisy's load meter).
 
 | Command | Does |
 | --- | --- |
-| `voice <1-30>` | Keep playing that voice (`list` for the numbers) |
+| `voice <1-42>` | Keep playing that voice (`list` for the numbers) |
 | `count <0-16>` | Instances; 0 is silence |
 | `all` | Go back to stepping through every voice |
 | `md-dfu` | Restart into the Daisy bootloader for the next upload |
@@ -52,3 +55,7 @@ Built with arm-none-eabi GCC 13.2 and the pinned libDaisy: QSPI 3,853,624 bytes
 (47%), SRAM 365,976 (70%), ITCM 56,512 (86%), D2 174,036 (66%), DTCM 32,772,
 SDRAM 3,538,820. Desktop test passes for all thirty voices. **Not yet run on the
 board**: no load figures yet.
+
+With the twelve MONO2K/FM+ voices added: QSPI 3,938,528 bytes (48%), SRAM 417,760
+(80%), ITCM, D2, DTCM and SDRAM unchanged. Desktop tests (`voice_bench`, `m2k_voice`)
+pass for all forty-two. Not yet run on the board.

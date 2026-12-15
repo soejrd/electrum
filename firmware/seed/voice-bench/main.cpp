@@ -1,4 +1,4 @@
-// Voice bench: plays one MD voice on up to sixteen instances and reports how much of
+// Voice bench: plays one MD or MONO2K/FM+ voice on up to sixteen instances and reports how much of
 // the audio time its rendering takes, for every voice in turn. See README.md.
 #include "daisy_seed.h"
 #include "util/CpuLoadMeter.h"
@@ -69,7 +69,7 @@ static unsigned share(std::uint64_t spent, std::uint32_t blocks) {
 static void report(const VoiceBench::Stats& s) {
     const unsigned n = bench->instances();
     const unsigned avg = share(s.cycles, s.blocks), peak = share(s.worst, 1);
-    Log::PrintLine("voice| %-6s x%-2u avg %u.%02u%% (%u.%02u%% each) peak %u.%02u%% hits %u callback avg %d%% peak %d%%",
+    Log::PrintLine("voice| %-8s x%-2u avg %u.%02u%% (%u.%02u%% each) peak %u.%02u%% hits %u callback avg %d%% peak %d%%",
                    bench_voices[bench->voice()]->name, n, avg / 100, avg % 100, n ? avg / n / 100 : 0, n ? avg / n % 100 : 0,
                    peak / 100, peak % 100, unsigned(s.hits), int(load.GetAvgCpuLoad() * 100), int(load.GetMaxCpuLoad() * 100));
 }

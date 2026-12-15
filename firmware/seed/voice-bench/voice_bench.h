@@ -1,5 +1,5 @@
 #pragma once
-// Plays one MD voice on up to sixteen instances and times its rendering.
+// Plays one MD or MONO2K/FM+ voice on up to sixteen instances and times its rendering.
 // No hardware access: the same class runs in the desktop test (tests/voice_bench_test.cpp).
 //
 // At 120 BPM, instance n hits on sixteenth n of every bar (so sixteen instances give
