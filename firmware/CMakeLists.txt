@@ -184,7 +184,7 @@ if(BUILD_TESTING AND MD_VOICE_SET STREQUAL "MDKIT")
     add_test(NAME trx_math COMMAND trx_math_test)
     # Voices that sleep between hits against the same voices built always-running.
     set(SLEEPING trx_bd trx_sd trx_cp trx_ch trx_cb trx_cl trx_ma trx_rs trx_cy trx_xt efm_bd efm_sd efm_hh efm_xt efm_cb efm_cp efm_rs efm_cy trx_xc trx_b2
-        pi_bd pi_sd pi_ma pi_mt)
+        pi_bd pi_sd pi_ma pi_mt pi_rs pi_ml pi_rc pi_cc pi_hh)
     set(SLEEPING_SOURCES)
     set(AWAKE_NAMES md_voice_trx_oh=md_voice_trx_oh_awake) # TRX-OH is in md_trx_ch.c
     foreach(voice IN LISTS SLEEPING)
@@ -196,6 +196,9 @@ if(BUILD_TESTING AND MD_VOICE_SET STREQUAL "MDKIT")
     target_compile_definitions(voices_awake PRIVATE MD_VOICE_SLEEP=0 ${AWAKE_NAMES})
     add_executable(voice_sleep_test tests/voice_sleep_test.c ${SLEEPING_SOURCES} $<TARGET_OBJECTS:voices_awake>)
     target_compile_definitions(voice_sleep_test PRIVATE MD_VOICE_SLEEP_COUNT)
+    if(NOT MSVC)
+        target_link_libraries(voice_sleep_test PRIVATE m)
+    endif()
     foreach(target voices_awake voice_sleep_test)
         target_include_directories(${target} PRIVATE "${MD_ROOT}/reference/machines" "${MD_ROOT}/reference/machines/common" src)
     endforeach()
