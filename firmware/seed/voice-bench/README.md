@@ -162,6 +162,10 @@ SRAM instead of SDRAM (under 1 point).
   its products half up without the tie fix-up: within 0.01 dB (`voice_trim`), about
   72 dB SNR against the exact voice. The operator loop goes from 46–53 to 42
   instructions on the M7.
-- Larger savings in these voices would mean changing what they compute (fewer
-  operators or coupling passes), which changes their sound.
+- Then, by the owner's choice, trims that change the sound: trimmed EFM-CY runs three
+  of its four operators (the 691 partial is left out, the mix rescaled to the same
+  power), a quarter less operator work; the trimmed PI metals skip the first body
+  filter and scale the excitation by a fixed gain per voice instead, a third less
+  filtering. `voice_trim` only guards these against breakage (EFM-CY within 1.5 dB;
+  metals within 6 dB, bands within 16 dB).
 

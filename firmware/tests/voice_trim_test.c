@@ -4,7 +4,10 @@
  * within 0.5 dB and its low/mid/high balance within 2 dB (3 dB for a band more than
  * 10 dB below the hit's loudest; bands within 30 dB of it count; noise alone moves a
  * band by about 1.5 dB). EFM-BD's feedback FM is chaotic at some knobs: the exact voice
- * itself moves by up to 2.6 dB when its start phase is nudged by 1e-12, so it gets 3 dB. */
+ * itself moves by up to 2.6 dB when its start phase is nudged by 1e-12, so it gets 3 dB.
+ * EFM-CY (three operators) and the PI metals (no first body filter) are trimmed so as
+ * to sound different, by the owner's choice: they only have to stay within 1.5 dB
+ * (EFM-CY) or 6 dB with bands within 16 dB (metals), as a guard against breakage. */
 #include "md_voice.h"
 #include <math.h>
 #include <stdio.h>
@@ -71,7 +74,9 @@ int main(void)
                 }
             }
         }
-        const int ok = loud < (strcmp(a->name, "EFM-BD") ? 0.5 : 3.0) && balance < 2.0;
+        const int metal = !strcmp(a->name, "PI-HH") || !strcmp(a->name, "PI-CC") || !strcmp(a->name, "PI-RC");
+        const double loud_limit = metal ? 6.0 : !strcmp(a->name, "EFM-CY") ? 1.5 : !strcmp(a->name, "EFM-BD") ? 3.0 : 0.5;
+        const int ok = loud < loud_limit && balance < (metal ? 16.0 : 2.0);
         printf("%-7s hits within %.2f dB, bands within %.2f dB (weak bands scaled)%s\n", a->name, loud, balance, ok ? "" : "  FAIL");
         bad |= !ok;
         free(s); free(t);
