@@ -51,6 +51,10 @@ class TrackFx {
     float damp_[4]{},apx_[4]{},apy_[4]{};
     float lengths_[4]{},from_lengths_[4]{},taps_[4]{},from_taps_[4]{},gains_[4]{};
     float freq_[8]{},q_[8]{},gain_[8]{};
+    // Seed builds (MD_VOICE_TRIM): the eight MODAL modes as direct-form band-passes
+    // with the mode gain folded in, about half the work of the SVF batches.
+    float mb_[8]{},ma1_[8]{},ma2_[8]{},my1_[8]{},my2_[8]{},mx1_=0,mx2_=0;
+    void modal_span(const float* excitation,float* wet,unsigned n);
     FxValues filter_=filter_defaults,reson_=resonator_defaults;
     unsigned clock_=0,write_=0,quiet_=0;
     int model_=0,fade_=0,note_=60,stage_=0;
@@ -69,6 +73,7 @@ class TrackFx {
     void resonator_coefficients();
     void clear_resonator();
     float resonator(float,unsigned clock);
+    template<int count> void delay_span(float*,unsigned);
     void control_step();
     template<bool drive,bool low,bool high> unsigned filter_span(float*,unsigned);
 public:

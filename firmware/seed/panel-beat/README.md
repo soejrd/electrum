@@ -253,7 +253,11 @@ Voice cost per track: EFM BD 6.3–6.6; TRX CL 5.2–5.8, PI BD and SD 5.3–5.8
 TRX CB 5.3, PI MT 5.1; TRX SD 4.2, TRX BD 3.9; the rest 1.3–2.7. Averages
 are close to the slowest render, so voices cost nearly the same between hits.
 A filter costs about 2.0 per track; the modal (EFM XT) and string (PI MT)
-resonators add about 1.9 each, estimated from tracks without one.
+resonators add about 1.9 each, estimated from tracks without one. Since 16 December the
+delay models (string, tube, chord) skip the pitch-glide arithmetic while the pitch
+holds (identical output), and Seed builds (`MD_VOICE_TRIM=1`) run MODAL's eight
+modes as direct-form band-passes, about 77 instructions a sample, which should be
+roughly a third cheaper. Neither is measured on the board yet.
 
 What this says, in order of gain against risk:
 
