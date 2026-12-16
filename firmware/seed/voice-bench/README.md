@@ -64,3 +64,34 @@ board**: no load figures yet.
 With the twelve MONO2K/FM+ voices added: QSPI 3,938,528 bytes (48%), SRAM 417,760
 (80%), ITCM, D2, DTCM and SDRAM unchanged. Desktop tests (`voice_bench`, `m2k_voice`)
 pass for all forty-two. Not yet run on the board.
+
+## Board run, 16 December 2026
+
+Measured on the Seed (trimmed voices, sixteen instances, 6 s per voice, stepped with
+`voice <n>`). Built with GCC 15.3: QSPI 3,906,172 bytes, SRAM 418,440 (80%), ITCM
+57,304 (87%), D2 174,036, DTCM 32,772, SDRAM 3,538,820. Share of the audio time for
+all sixteen instances, average / slowest block:
+
+| Voice | x16 avg / peak | Voice | x16 avg / peak | Voice | x16 avg / peak |
+| --- | --- | --- | --- | --- | --- |
+| TRX-BD | 6.0 / 7.3 | EFM-BD | 18.4 / 23.3 | GND-SIN | 3.7 / 4.1 |
+| TRX-SD | 7.8 / 9.6 | EFM-SD | 10.0 / 11.7 | GND-NOIS | 4.5 / 4.9 |
+| TRX-XT | 4.5 / 5.5 | EFM-XT | 6.5 / 8.5 | GND-PERC | 3.9 / 4.2 |
+| TRX-CP | 8.3 / 9.9 | EFM-CP | 5.9 / 7.1 | SID-6581 | 3.5 / 3.8 |
+| TRX-RS | 5.9 / 8.0 | EFM-RS | 11.6 / 13.9 | FM+PAR | 4.1 / 4.5 |
+| TRX-CB | 5.3 / 6.9 | EFM-CB | 12.1 / 13.5 | FM+DYN | 3.4 / 3.7 |
+| TRX-CH | 7.2 / 9.1 | EFM-HH | 9.2 / 10.6 | SWAV-SAW | 5.0 / 5.5 |
+| TRX-OH | 14.3 / 15.3 | EFM-CY | 27.3 / 30.9 | SWAV-PUL | 4.5 / 4.9 |
+| TRX-CY | 20.4 / 23.6 | PI-BD | 31.8 / 36.3 | SWAV-ENS | 5.5 / 6.0 |
+| TRX-MA | 6.9 / 7.7 | PI-SD | 19.6 / 26.3 | DIGI-WAV | 3.5 / 3.8 |
+| TRX-CL | 3.8 / 4.9 | PI-MT | 19.9 / 24.2 | VOX-6 | 5.0 / 5.4 |
+| TRX-XC | 4.5 / 5.5 | PI-ML | 38.6 / 40.6 | FM+STAT | 3.7 / 4.0 |
+| TRX-B2 | 14.9 / 16.1 | PI-MA | 6.7 / 8.2 | | |
+| | | PI-RS | 23.5 / 27.2 | | |
+| | | PI-RC | 37.4 / 42.8 | | |
+| | | PI-CC | 29.5 / 39.6 | | |
+| | | PI-HH | **96.4 / 102.5** | | |
+
+PI-HH overruns at sixteen instances (callback peak 105%) and starves the main loop,
+which stops `all` from stepping on; eight PI-HH take 48.2 / 52.4. Every other voice
+fits sixteen times. The audio-callback load matched the voice share within 1–2 points.
