@@ -95,3 +95,23 @@ all sixteen instances, average / slowest block:
 PI-HH overruns at sixteen instances (callback peak 105%) and starves the main loop,
 which stops `all` from stepping on; eight PI-HH take 48.2 / 52.4. Every other voice
 fits sixteen times. The audio-callback load matched the voice share within 1–2 points.
+
+Later the same day, after the changes below (same sweep, x16 avg / peak, before → after):
+PI-HH 96.4 / 102.5 → 19.3 / 26.7, PI-ML 38.6 / 40.6 → 18.3 / 20.9, PI-RC 37.4 / 42.8 →
+23.9 / 28.4, PI-CC 29.5 / 39.6 → 19.7 / 27.5, EFM-CY 27.3 / 30.9 → 20.0 / 22.7; all
+other voices unchanged. Heaviest now: PI-BD 32.0 / 36.2. QSPI 3,902,788 bytes, SRAM
+415,400, ITCM 56,944.
+
+- Trimmed, PI-HH freezes while open and wakes for its close (with CLOS high the ring
+  took hours to close, so it never slept); PI-ML freezes as soon as its amplitude is
+  spent, with its modes cleared. `voice_trim` passes; exact desktop builds unchanged.
+- The PI metal stages (delay pages, filters, excitation, amplitude, coupling) and the
+  EFM-CY operator and resonator loops keep their accumulators 8 bits higher and read
+  the delay pages directly: bit-identical to the previous code, and with every voice
+  kept awake, 4.3 → 3.4% per metal voice and 4.7 → 3.7% per EFM-CY.
+- Running the PI drum modes and smoothers in pairs gave nothing on the board and was
+  dropped.
+
+Always-awake cost per instance (`MD_VOICE_SLEEP=0`, four instances): EFM-CY 3.7%,
+PI-RS 3.9, PI-SD 3.5, PI metal 3.4, EFM-BD 3.2, PI-MT 3.2, PI-BD 2.9, PI-ML 2.4, the
+TRX and other EFM voices 0.8–2.7.
