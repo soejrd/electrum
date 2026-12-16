@@ -152,3 +152,16 @@ PI-SD 19.6 / 26.3 → 17.2 / 24.5, PI-MT 19.9 / 24.2 → 18.6 / 22.8, PI-ML 18.3
 Tried and dropped: the PI mode bank in single precision (slower on the board than the
 integer form: PI-BD 32 → 45 at sixteen instances), and the PI ROM page in DTCM and D2
 SRAM instead of SDRAM (under 1 point).
+
+### Metal voices and EFM-CY, 16 December 2026 (not yet measured on the board)
+
+- The PI metal filter (`metal_filter`, three per block in HH, CC and RC) regroups its
+  sums: the two k1 products between snapshots as one, and the equal k2/k4 taps as one
+  product. Bit-identical in every build; six multiplies a sample become four.
+- Trimmed, EFM-CY runs its operator phase and feedback as 32-bit words and rounds
+  its products half up without the tie fix-up: within 0.01 dB (`voice_trim`), about
+  72 dB SNR against the exact voice. The operator loop goes from 46–53 to 42
+  instructions on the M7.
+- Larger savings in these voices would mean changing what they compute (fewer
+  operators or coupling passes), which changes their sound.
+

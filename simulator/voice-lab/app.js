@@ -2,7 +2,7 @@
 const TRIMMED = ['TRX-OH', 'TRX-CY', 'TRX-B2', 'EFM-BD', 'EFM-RS', 'EFM-CY', 'PI-BD', 'PI-SD', 'PI-MT', 'PI-ML', 'PI-RS', 'PI-RC', 'PI-CC', 'PI-HH'];
 // The voices changed in the latest round of trimming: the picker lists only these
 // unless "All voices" is ticked.
-const CHANGED = ['PI-SD', 'PI-MT', 'PI-RS', 'PI-ML'];
+const CHANGED = ['EFM-CY', 'PI-HH', 'PI-CC', 'PI-RC'];
 const $ = (id) => document.getElementById(id);
 const [exactBytes, trimBytes, machines] = await Promise.all([
   fetch('exact.wasm').then((r) => { if (!r.ok) throw new Error('exact.wasm missing: run npm run build'); return r.arrayBuffer(); }),
