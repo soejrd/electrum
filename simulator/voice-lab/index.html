@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voice lab</title>
+<meta name="claude:search" content="A/B listening lab for drum machine voices: the exact desktop voice (A) against the cheaper trimmed Seed voice (B), with eight knobs, a randomize button, auto hits, a crossfader and a difference meter. Dark synth-panel look.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,6 +15,7 @@
 <main>
   <section class="row">
     <label>Voice <select id="voice"></select></label>
+    <label title="The picker lists the voices changed in the latest round; tick to list every voice"><input id="all" type="checkbox"> All voices</label>
     <span id="trimmed" class="tag"></span>
     <button id="start">Start audio</button>
   </section>
@@ -29,6 +32,7 @@
     </label>
     <label>BPM <input id="bpm" type="number" min="40" max="300" value="120"></label>
     <button id="defaults">Default knobs</button>
+    <button id="random" title="R">Randomize knobs</button>
   </section>
   <section class="row mix">
     <button id="ab" class="ab" title="A / B keys">A</button>

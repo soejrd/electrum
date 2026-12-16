@@ -20,7 +20,10 @@ npm run dev     # http://localhost:5174/simulator/voice-lab/
   at one hit per bar and on every 16th. Browser numbers are only a ratio; the board
   figures come from `firmware/seed/voice-bench`.
 
-Voices marked ● in the list are trimmed; for the others A and B are the same.
+The picker lists the voices changed in the latest round of trimming (`CHANGED` in
+`app.js`); tick *All voices* for the rest. Voices marked ● are trimmed; for the others A
+and B are the same. *Randomize knobs* (key R) sets every knob at random and, with Auto
+off, plays a hit.
 
 `exact.wasm` and `trim.wasm` contain the private tables from `reference/out`: they are
 ignored by git. Never commit or publish them, and do not host this page.

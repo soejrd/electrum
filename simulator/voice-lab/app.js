@@ -1,10 +1,14 @@
 // Voice lab page: knobs, hits and the A/B mix go to worklet.js; CPU is measured here.
-const TRIMMED = ['TRX-OH', 'TRX-CY', 'TRX-B2', 'EFM-RS', 'EFM-CY', 'PI-BD', 'PI-SD', 'PI-MT', 'PI-ML', 'PI-RS', 'PI-RC', 'PI-CC', 'PI-HH'];
+const TRIMMED = ['TRX-OH', 'TRX-CY', 'TRX-B2', 'EFM-BD', 'EFM-RS', 'EFM-CY', 'PI-BD', 'PI-SD', 'PI-MT', 'PI-ML', 'PI-RS', 'PI-RC', 'PI-CC', 'PI-HH'];
+// The voices changed in the latest round of trimming: the picker lists only these
+// unless "All voices" is ticked.
+const CHANGED = ['EFM-BD', 'PI-BD', 'PI-SD', 'PI-MT', 'PI-ML', 'PI-RS'];
 const $ = (id) => document.getElementById(id);
 const [exactBytes, trimBytes, machines] = await Promise.all([
   fetch('exact.wasm').then((r) => { if (!r.ok) throw new Error('exact.wasm missing: run npm run build'); return r.arrayBuffer(); }),
   fetch('trim.wasm').then((r) => { if (!r.ok) throw new Error('trim.wasm missing: run npm run build'); return r.arrayBuffer(); }),
-  fetch('/firmware/machines.json').then((r) => r.json()),
+  // beside the page when published on its own, else from the repository
+  fetch('machines.json').then((r) => r.ok ? r.json() : fetch('/firmware/machines.json').then((q) => q.json())),
 ]);
 const probe = (await WebAssembly.instantiate(exactBytes, {})).instance.exports;
 const text = (x, ptr) => { const m = new Uint8Array(x.memory.buffer); let s = ''; for (let i = ptr; m[i]; ++i) s += String.fromCharCode(m[i]); return s; };
@@ -17,15 +21,20 @@ for (let i = 0; i < probe.lab_count(); ++i) {
 }
 
 let node = null, ctx = null;
-const state = {voice: Math.max(0, voices.findIndex((v) => v.name === 'PI-BD')), knobs: []};
+const state = {voice: Math.max(0, voices.findIndex((v) => v.name === CHANGED[0])), knobs: []};
 const send = (m) => node && node.port.postMessage(m);
 
-for (const [i, v] of voices.entries()) {
-  const o = document.createElement('option');
-  o.value = i; o.textContent = (TRIMMED.includes(v.name) ? '● ' : '  ') + v.name;
-  $('voice').append(o);
+function fillPicker() {
+  const all = $('all').checked;
+  $('voice').replaceChildren(...voices.flatMap((v, i) => {
+    if (!all && !CHANGED.includes(v.name)) return [];
+    const o = document.createElement('option');
+    o.value = i; o.textContent = (TRIMMED.includes(v.name) ? '● ' : '  ') + v.name;
+    return [o];
+  }));
+  if (!all && !CHANGED.includes(voices[state.voice].name)) selectVoice(+$('voice').options[0].value);
+  $('voice').value = state.voice;
 }
-$('voice').value = state.voice;
 
 const encoders = [];
 for (let c = 0; c < 8; ++c) {
@@ -64,8 +73,15 @@ function selectVoice(i) {
   send({type: 'select', voice: i, knobs: state.knobs});
 }
 selectVoice(state.voice);
+fillPicker();
+$('all').onchange = fillPicker;
 $('voice').onchange = () => selectVoice(+$('voice').value);
 $('defaults').onclick = () => selectVoice(state.voice);
+function randomize() {
+  for (let c = 0; c < voices[state.voice].controls.length; ++c) setKnob(c, Math.floor(Math.random() * 128));
+  if ($('auto').value === '0') send({type: 'trigger'});
+}
+$('random').onclick = randomize;
 
 function sendAuto() {
   const sixteenth = 44100 * 60 / (+$('bpm').value || 120) / 4;
@@ -85,6 +101,7 @@ addEventListener('keydown', (e) => {
   if (e.code === 'Space') { e.preventDefault(); send({type: 'trigger'}); }
   if (e.key === 'a') { $('xfade').value = 0; sendMix(); }
   if (e.key === 'b') { $('xfade').value = 1000; sendMix(); }
+  if (e.key === 'r') randomize();
 });
 
 $('start').onclick = async () => {

@@ -204,7 +204,7 @@ if(BUILD_TESTING AND MD_VOICE_SET STREQUAL "MDKIT")
     endforeach()
     add_test(NAME voice_sleep COMMAND voice_sleep_test)
     # Trimmed voices (MD_VOICE_TRIM=1, as on the Seed) against the desktop build.
-    set(TRIMMED trx_ch trx_cy trx_b2 efm_cy pi_bd pi_sd pi_mt pi_ml pi_rs pi_rc pi_cc pi_hh)
+    set(TRIMMED trx_ch trx_cy trx_b2 efm_bd efm_cy pi_bd pi_sd pi_mt pi_ml pi_rs pi_rc pi_cc pi_hh)
     set(TRIMMED_SOURCES)
     set(TRIM_NAMES md_voice_trx_oh=md_voice_trx_oh_trim) # TRX-OH is in md_trx_ch.c
     foreach(voice IN LISTS TRIMMED)

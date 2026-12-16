@@ -136,3 +136,19 @@ The peak of sixteen voices starting together is about the sum of their awake cos
 sleeping only lowers the average. For the whole instrument add the track chain
 measured in [panel-beat](../panel-beat/README.md) (filter, insert, AMP and mix, about
 3 points a track with effects) and the shared sends and master (about 10).
+
+### Second trim, 16 December 2026
+
+Trimmed builds now also run EFM-BD in single precision (its feedback FM is chaotic at
+some knobs: hits stay within the spread the exact voice shows when its start phase moves
+by 1e-12), leave out PI-BD's six upper modes and PI-SD's modes 6 and 7 (together 40 dB
+below the hit), and keep the PI mode coefficients while their inputs hold (the pitch
+sweep after a hit retunes in steps under a cent; PI-ML keeps exact tuning). Sixteen
+instances, avg / peak: EFM-BD 18.4 / 23.3 → 8.9 / 10.7, PI-BD 32.0 / 36.2 → 22.6 / 26.0,
+PI-SD 19.6 / 26.3 → 17.2 / 24.5, PI-MT 19.9 / 24.2 → 18.6 / 22.8, PI-ML 18.3 / 20.9 →
+16.7 / 19.2, PI-RS 23.5 / 27.2 → 21.7 / 25.4. HEAVY unison peak 61.7 → 57.7, quarters
+62.3 → 58.7; TYPICAL unison 44.0 → 41.4.
+
+Tried and dropped: the PI mode bank in single precision (slower on the board than the
+integer form: PI-BD 32 → 45 at sixteen instances), and the PI ROM page in DTCM and D2
+SRAM instead of SDRAM (under 1 point).
