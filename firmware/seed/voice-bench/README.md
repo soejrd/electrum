@@ -28,7 +28,7 @@ USB-C serial port. Every 8 s it prints one line for the voice it just played (th
 voice| PI-RC  x16 avg 23.10% (1.44% each) peak 61.02% hits 48 callback avg 25% peak 63%
 ```
 
-`avg` is the voice renders' share of the audio time, `each` that share per instance,
+A kit prints `kit| HEAVY   unison   avg … peak …` instead. `avg` is the voice renders' share of the audio time, `each` that share per instance,
 `peak` the slowest 64-frame block against its own time; `callback` is the whole audio
 callback (libDaisy's load meter).
 
@@ -36,6 +36,7 @@ callback (libDaisy's load meter).
 | --- | --- |
 | `voice <1-42>` | Keep playing that voice (`list` for the numbers) |
 | `count <0-16>` | Instances; 0 is silence |
+| `kit <1-2> [spread\|unison\|quarters]` | Sixteen different voices at once (below) |
 | `all` | Go back to stepping through every voice |
 | `md-dfu` | Restart into the Daisy bootloader for the next upload |
 
@@ -115,3 +116,23 @@ other voices unchanged. Heaviest now: PI-BD 32.0 / 36.2. QSPI 3,902,788 bytes, S
 Always-awake cost per instance (`MD_VOICE_SLEEP=0`, four instances): EFM-CY 3.7%,
 PI-RS 3.9, PI-SD 3.5, PI metal 3.4, EFM-BD 3.2, PI-MT 3.2, PI-BD 2.9, PI-ML 2.4, the
 TRX and other EFM voices 0.8–2.7.
+
+## Kits on the board, 16 December 2026
+
+`kit 1` (HEAVY) is the sixteen costliest voices: PI RS, SD, RC, CC, HH, MT, BD, ML,
+EFM CY, BD, RS, CB, SD and TRX CY, B2, OH. `kit 2` (TYPICAL) is sixteen ordinary MD
+voices: TRX BD, SD, CP, CH, OH, CY, RS, CB, EFM BD, SD, HH, XT and PI BD, SD, MA, RC.
+Default knobs, 120 BPM, voices only (no filter, effects, AMP or mixer). Hits: `spread`
+one voice per sixteenth, `unison` all sixteen together once a bar, `quarters` all
+sixteen together on every quarter note. Two 6 s windows each, voice share of the audio
+time:
+
+| Kit | spread avg / peak | unison avg / peak | quarters avg / peak |
+| --- | --- | --- | --- |
+| HEAVY | 20.7 / 34.6 | 20.8 / 61.7 | 49.2 / 62.3 |
+| TYPICAL | 13.4 / 21.4 | 13.5 / 44.0 | 30.8 / 43.9 |
+
+The peak of sixteen voices starting together is about the sum of their awake costs;
+sleeping only lowers the average. For the whole instrument add the track chain
+measured in [panel-beat](../panel-beat/README.md) (filter, insert, AMP and mix, about
+3 points a track with effects) and the shared sends and master (about 10).

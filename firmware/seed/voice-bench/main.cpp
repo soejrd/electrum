@@ -69,7 +69,12 @@ static unsigned share(std::uint64_t spent, std::uint32_t blocks) {
 static void report(const VoiceBench::Stats& s) {
     const unsigned n = bench->instances();
     const unsigned avg = share(s.cycles, s.blocks), peak = share(s.worst, 1);
-    Log::PrintLine("voice| %-8s x%-2u avg %u.%02u%% (%u.%02u%% each) peak %u.%02u%% hits %u callback avg %d%% peak %d%%",
+    if(bench->kit())
+        Log::PrintLine("kit| %-7s %-8s avg %u.%02u%% peak %u.%02u%% hits %u callback avg %d%% peak %d%%",
+                       VoiceBench::kit_names[bench->kit() - 1], VoiceBench::pattern_names[bench->pattern()],
+                       avg / 100, avg % 100, peak / 100, peak % 100, unsigned(s.hits),
+                       int(load.GetAvgCpuLoad() * 100), int(load.GetMaxCpuLoad() * 100));
+    else Log::PrintLine("voice| %-8s x%-2u avg %u.%02u%% (%u.%02u%% each) peak %u.%02u%% hits %u callback avg %d%% peak %d%%",
                    bench_voices[bench->voice()]->name, n, avg / 100, avg % 100, n ? avg / n / 100 : 0, n ? avg / n % 100 : 0,
                    peak / 100, peak % 100, unsigned(s.hits), int(load.GetAvgCpuLoad() * 100), int(load.GetMaxCpuLoad() * 100));
 }
@@ -114,10 +119,17 @@ int main() {
         } else if(!std::strncmp(line, "count ", 6)) {
             const int c = std::atoi(line + 6);
             if(c >= 0 && c <= int(VoiceBench::max_instances)) { count = unsigned(c); bench->request(voice, count); started = now; settled = false; }
+        } else if(!std::strncmp(line, "kit ", 4)) {
+            // kit <1-2> [spread|unison|quarters]
+            const int k = std::atoi(line + 4);
+            const char* p = std::strchr(line + 4, ' ');
+            VoiceBench::Pattern pattern = VoiceBench::spread;
+            for(unsigned i = 0; p && i < VoiceBench::patterns; ++i) if(!std::strcmp(p + 1, VoiceBench::pattern_names[i])) pattern = VoiceBench::Pattern(i);
+            if(k >= 1 && k <= int(VoiceBench::kits)) { cycling = false; bench->request_kit(unsigned(k), pattern); started = now; settled = false; }
         } else if(!std::strcmp(line, "all")) { cycling = true; started = now; settled = false; }
         else if(!std::strcmp(line, "list")) {
             for(unsigned i = 0; i < bench_voice_count; ++i) Log::PrintLine("%2u %s", i + 1, bench_voices[i]->name);
-        } else Log::PrintLine("Commands: voice <1-%u> count <0-16> all list md-dfu", bench_voice_count);
+        } else Log::PrintLine("Commands: voice <1-%u> count <0-16> kit <1-2> [spread|unison|quarters] all list md-dfu", bench_voice_count);
         line_ready = false;
     }
 }
