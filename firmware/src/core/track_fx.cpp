@@ -6,15 +6,6 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-// Seed builds halve the filter's control work (MD_VOICE_TRIM, as for the
-// voices): cutoffs follow the filter envelope and knobs every 32 samples instead
-// of 16; the envelope keeps its times. Desktop builds keep the exact cadence.
-#ifndef MD_VOICE_TRIM
-#define MD_VOICE_TRIM 0
-#endif
-#ifndef MD_FX_CONTROL
-#define MD_FX_CONTROL (MD_VOICE_TRIM?32:16)
-#endif
 namespace {
 #include "../../vendor-src/mono2k/filter_tables.h"
 #include "../../vendor-src/hortator/reson_tables.h"
@@ -49,19 +40,14 @@ void TrackFx::trigger(int note){
 void TrackFx::coefficients(){
     // MONO2K's envelope runs every 16 samples; preserve its measured time tables
     // independently of host chunks.
-    // With a 32-sample cadence the envelope takes both of its 16-sample steps and
-    // the cutoffs follow their mean, so a sweep is neither early nor late.
-    float shape=0;
-    for(int step=0;step<MD_FX_CONTROL/16;++step){
+    {
         if(envelope_delay_)--envelope_delay_;
         else if(stage_==1){envelope_+=float(T_FATK_INC[filter_[4]])/1073741824.f;if(envelope_>=1){envelope_=1;stage_=2;}}
         else if(stage_==2)envelope_=fast::max(0.f,envelope_-float(T_FDEC_DEC[filter_[5]])/1073741824.f);
-        shape+=envelope_;
     }
-    if(MD_FX_CONTROL>16)shape*=16.f/MD_FX_CONTROL;else shape=envelope_;
     // The cutoffs do not depend on the trigger note.
-    if(same(cached_filter_,filter_)&&cached_env_==shape)return;
-    cached_filter_=filter_;cached_env_=shape;
+    if(same(cached_filter_,filter_)&&cached_env_==envelope_)return;
+    cached_filter_=filter_;cached_env_=envelope_;
     if(drive_index_!=filter_[7]){
         drive_index_=filter_[7];
         drive_amount_=filter_[7]/127.f;
@@ -69,7 +55,7 @@ void TrackFx::coefficients(){
         drive_makeup_=1/std::sqrt(drive_gain_);
     }
     float depth=filter_[6]-64.f;
-    float offset=7*depth*std::abs(depth)/256*shape;
+    float offset=7*depth*std::abs(depth)/256*envelope_;
     // One bipolar envelope translates both edges by the same log-frequency
     // amount. Clamp edges independently so open endpoints can sweep inward.
     float base=clamp(filter_[0]+offset,0,127);
@@ -191,7 +177,7 @@ void TrackFx::control_step(){
         std::copy_n(lengths_,4,from_lengths_);std::copy_n(taps_,4,from_taps_);
         resonator_coefficients();
     }
-    if(clock_%MD_FX_CONTROL==0)coefficients();
+    if(clock_%16==0)coefficients();
 }
 float TrackFx::process_resonator(float input){
     control_step();

@@ -305,9 +305,6 @@ What is left is spread out, with no single large waste found:
 - **EFM BD** (3.3) is double-precision math. Single precision would change its sound.
 - **Filter**, cycles per track: control step 465 every 16 samples, both filters
   about 55 per sample at best.
-  Since 16 December, Seed builds (`MD_VOICE_TRIM=1`) run the control step every 32
-  samples, with the cutoffs at the mean of the envelope's two steps: about half the
-  control cost while a cutoff moves. Not yet measured on the board.
 - **Sends** 5.3, the same in every kit.
 
 Sleeping quiet tracks (section 3) is the next step that can save much more.
