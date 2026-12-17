@@ -68,6 +68,7 @@ const char* md_live_pattern_poll(void* p){auto* l=static_cast<Live*>(p);md::Patt
 int md_live_storage_request(void* p,int* track){auto r=static_cast<Live*>(p)->controller.take_storage_request();*track=r.track;return int(r.action);}
 void md_live_storage_notice(void* p,int session,int code){static_cast<Live*>(p)->controller.storage_notice(session,code);}
 void md_live_view(void* p,int session,double now,md::ControlView* out){*out=static_cast<Live*>(p)->controller.view(session,now);}
+void md_live_boot(void* p,double now){static_cast<Live*>(p)->controller.start_boot(now);}
 
 unsigned long long md_live_frames(void* p){return static_cast<Live*>(p)->frames();}
 void md_live_destroy(void* p){auto* l=static_cast<Live*>(p);

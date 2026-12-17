@@ -12,7 +12,9 @@ static const int seq_folder_size[5]={6,4,3,4,3};
 static const int seq_folder_start[5]={0,6,10,13,17};
 static const char *const seq_preset_names[20]={"4FLR","BACK","OFFB","8THS","16TH","SYNC","4FLR","BROKN","HALF","SYNC","BACK","GHOST","ROLL","8THS","OFFB","16TH","SWING","CLAP","TOMS","CLAVE"};
 static const int seq_preset_folder[20]={0,0,0,0,0,0,1,1,1,1,2,2,2,3,3,3,3,4,4,4};
-static const char *const toast_texts[10]={"","SEQ WRITTEN","LIVE ON","LIVE OFF","UNDONE","CLEARED","SAVED","RELOADED","NO SAVED PATTERN","STORAGE ERROR"};
+/* Toast IDs (state byte 99). 10 = ASSIGNED is composed from the track and its machine: "TRACK nn  FAM ROLE". */
+static const char *const toast_texts[16]={"","SEQ WRITTEN","LIVE ON","LIVE OFF","UNDONE","CLEARED","SAVED","RELOADED","NO SAVED PATTERN","STORAGE ERROR",
+    "","SORT BY SOUND","SORT BY ENGINE","RENAMED","NAME IS EMPTY","SETTING SAVED"};
 #define SEQ_TOAST_MS 1500
 static int seq_hits(int v){return (v*16+63)/127;}
 static int seq_rot(int v){return v*16/128-8;}
@@ -59,8 +61,16 @@ static void draw_toast(uint8_t *fb,const char *str,int age){
     rect(fb,x-1,y-1,w+1,10,0);rect(fb,x,y,w,9,1);textp(fb,x+4,y+2,str,0);
 }
 /* Toast on its own: the SEQ page uses it, and so can menus and overlays on any other page. */
-static void toast_overlay(uint8_t *fb,int id,int age){
-    if(id>=1&&id<=9&&age<SEQ_TOAST_MS)draw_toast(fb,toast_texts[id],age);
+static void toast_overlay(uint8_t *fb,const uint8_t *s){
+    int id=s[99],age=s[100]|(s[101]<<8);char str[40];str[0]=0;
+    if(id<1||id>15||age>=SEQ_TOAST_MS)return;
+    if(id==10){
+        int m=-1;for(int i=0;i<(int)(sizeof machines/sizeof *machines);i++)if(machines[i].id==s[3])m=i;
+        if(m<0)return;
+        int t=s[2]>99?99:s[2];char num[3]={(char)('0'+t/10),(char)('0'+t%10),0};
+        scat(str,"TRACK ");scat(str,num);scat(str,"  ");scat(str,machines[m].family);scat(str," ");scat(str,machines[m].role);
+    }else scat(str,toast_texts[id]);
+    if(str[0])draw_toast(fb,str,age);
 }
 /* s[92] mode, s[93] selected slot (255 none), s[94] live, s[95] bit0 pick bit1 list hot, s[96..98] pick folder/item/column, s[102..105] mode values */
 static void seq_page(uint8_t *fb,const uint8_t *s){
@@ -87,12 +97,31 @@ static void seq_page(uint8_t *fb,const uint8_t *s){
         c=(struct columns){"PRESET",seq_folders,5,items,seq_folder_size[fi],seq_widest(),fi,li,col,pick,20,seq_folder_start[fi]+li};
         columns_overlay(fb,&c);
     }
-    toast_overlay(fb,s[99],s[100]|(s[101]<<8));
+    toast_overlay(fb,s);
 }
 
 /* ---- ACCENT / SLIDE windows (window IDs 4 / 5; playground/lib/patterns.js) ---- */
+/* Halo (locked 17 Dec 2026): a 2px black margin that follows the outline of the window and its hard shadow, rounded and stepped
+ * corners included: every pixel within a rounded 5x5 neighbourhood (its corners left out) of the window/shadow shape is cleared. */
+static int in_window_shape(int px,int py,int x,int y,int w,int h){
+    for(int k=0;k<4;k+=2){int rx=x+k,ry=y+k;
+        if(px>=rx&&px<rx+w&&py>=ry&&py<ry+h&&!((px==rx||px==rx+w-1)&&(py==ry||py==ry+h-1)))return 1;}
+    return 0;
+}
+static void halo(uint8_t *fb,int x,int y,int w,int h){
+    for(int py=y-2;py<y+h+4;py++)for(int px=x-2;px<x+w+4;px++){
+        if(px>x+2&&px<x+w-1&&py>y+2&&py<y+h-1)continue;
+        if(in_window_shape(px,py,x,y,w,h))continue;
+        int near=0;
+        for(int dy=-2;dy<=2&&!near;dy++)for(int dx=-2;dx<=2;dx++){
+            if((dx==2||dx==-2)&&(dy==2||dy==-2))continue;
+            if(in_window_shape(px+dx,py+dy,x,y,w,h)){near=1;break;}
+        }
+        if(near)pixel(fb,px,py,0);
+    }
+}
 static void window_chrome(uint8_t *fb,int x,int y,int w,int h,const char *title){
-    rrect(fb,x+2,y+2,w,h,1);rrect(fb,x,y,w,h,0);rframe(fb,x,y,w,h);
+    halo(fb,x,y,w,h);rrect(fb,x+2,y+2,w,h,1);rrect(fb,x,y,w,h,0);rframe(fb,x,y,w,h);
     rect(fb,x,y,w,8,1);pixel(fb,x,y,0);pixel(fb,x+w-1,y,0);textp(fb,x+3,y+2,title,0);
 }
 static int step_x(int i){return 9+i*7;}

@@ -4,16 +4,12 @@
 import {clear, pixel, rect, frame, text, textP, textPWidth, textWidth, bigText, invert, dither, hdots, vdots, idiv, line, scrollbar as fwScrollbar, rrect, rframe} from './fb.js';
 import {number, renderState, packState, V} from './screens.js';
 import {machines, md_picker_names, m2k_picker_names} from './metadata.js';
+import {windowChrome} from './ui.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const centered = (fb, cx, y, s, on = 1) => text(fb, cx - idiv(textWidth(s), 2), y, s, on, 5);
-/** Window chrome: shadow, 1px frame, inverted title bar. Returns the inner rect. */
-export function window_(fb, x, y, w, h, title) {
-  rrect(fb, x + 2, y + 2, w, h, 1);                    // hard shadow
-  rrect(fb, x, y, w, h, 0); rframe(fb, x, y, w, h, 1);
-  if (title) { rect(fb, x, y, w, 8, 1); pixel(fb, x, y, 0); pixel(fb, x + w - 1, y, 0); textP(fb, x + 3, y + 2, title, 0, 1); }
-  return {x: x + 2, y: y + (title ? 10 : 2), w: w - 4, h: h - (title ? 12 : 4)};
-}
+/** Window chrome with the halo (locked 17 Dec 2026): lib/ui.js windowChrome, shared with the firmware renderer. */
+export const window_ = windowChrome;
 function scrollbar(fb, x, y, h, count, first, visible) {
   rect(fb, x, y, 3, h, 1); rect(fb, x + 1, y + 1, 1, h - 2, 0);
   if (count > visible) { const th = Math.max(5, idiv((h - 2) * visible, count)); rect(fb, x + 1, y + 1 + idiv((h - 2 - th) * first, count - visible), 1, th, 1); }
@@ -26,7 +22,7 @@ const CLOCK = ['INT','MIDI','USB'];
 const labelOf = m => m.family + (m.family.endsWith('+') ? '' : '-') + m.role;
 const idByLabel = Object.fromEntries(machines.map(m => [labelOf(m), m.id]));
 const FAMS = ['T', 'E', 'P'];
-const picker = {id:'picker', name:'Machine picker', note:'macOS-style columns: MD / M2K, then families, then voices. The chosen item in each earlier column stays boxed with a chevron; the active column has the filled cursor. Locked header stays on the left.', hint:'Up/down = move, right/push = go into, left/back = go up, push on a voice = assign',
+const picker = {id:'picker', name:'Old picker (firmware)', note:'macOS-style columns: MD / M2K, then families, then voices. The chosen item in each earlier column stays boxed with a chevron; the active column has the filled cursor. Locked header stays on the left.', hint:'Up/down = move, right/push = go into, left/back = go up, push on a voice = assign',
   init:() => ({folder:0, family:1, cursor:0, col:2, assigned:32}),
   list(st) { return st.folder === 1 ? m2k_picker_names : md_picker_names.filter(n => n[0] === FAMS[st.family]); },
   voiceCol(st) { return st.folder === 1 ? 1 : 2; },

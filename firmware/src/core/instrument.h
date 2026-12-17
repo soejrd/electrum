@@ -18,7 +18,7 @@
 #include <cstring>
 namespace md {
 constexpr int track_count = 16, step_count = 16;
-enum class CommandKind { Play, Stop, SourceBase, ToggleStep, SourceLock, Mute, Tempo, TriggerBase, TriggerLock, AssignMachine, ToggleMuteMask, PatternTransfer, FxBase, FxLock, MasterBase, MasterLock, SetStep, Flag, AccentAmount, SlideValue, Fill };
+enum class CommandKind { Play, Stop, SourceBase, ToggleStep, SourceLock, Mute, Tempo, TriggerBase, TriggerLock, AssignMachine, ToggleMuteMask, PatternTransfer, FxBase, FxLock, MasterBase, MasterLock, SetStep, Flag, AccentAmount, SlideValue, Fill, NameChar };   // NameChar: step = position (0..15), value = ASCII (0 ends the name)
 struct Command { CommandKind kind; int track=0, step=0, control=0, value=0; };
 struct StepSnapshot { int trig; int source_locks[8]; int trigger_locks[8]; int filter_locks[8],resonator_locks[8],amp_locks[8]; int extra_locks[4][8]; };
 struct TrackSnapshot { int muted; int machine; int source_base[8]; int trigger_base[8]; int filter_base[8],resonator_base[8],amp_base[8]; int extra_base[4][8]; StepSnapshot steps[step_count]; };
@@ -258,7 +258,7 @@ public:
     }
     InstrumentSnapshot look() const {InstrumentSnapshot s;snapshot(s);return s;}
     bool input(Command c) {
-        if(int(c.kind)<0 || int(c.kind)>20 || c.track<0 || c.track>=track_count || c.step<0 || c.step>=step_count || c.control<0 || c.control>=((c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock)?track_page_count*8:(c.kind==CommandKind::MasterBase||c.kind==CommandKind::MasterLock)?global_page_count*8:8) || c.value<0 || c.value>(c.kind==CommandKind::ToggleMuteMask?65535:c.kind==CommandKind::AssignMachine?machine_count-1:c.kind==CommandKind::SetStep||c.kind==CommandKind::SlideValue?127:c.kind==CommandKind::AccentAmount?15:(c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock)?3:1))return false;
+        if(int(c.kind)<0 || int(c.kind)>21 || c.track<0 || c.track>=track_count || c.step<0 || c.step>=step_count || c.control<0 || c.control>=((c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock)?track_page_count*8:(c.kind==CommandKind::MasterBase||c.kind==CommandKind::MasterLock)?global_page_count*8:8) || c.value<0 || c.value>(c.kind==CommandKind::ToggleMuteMask?65535:c.kind==CommandKind::AssignMachine?machine_count-1:c.kind==CommandKind::SetStep||c.kind==CommandKind::SlideValue||c.kind==CommandKind::NameChar?127:c.kind==CommandKind::AccentAmount?15:(c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock)?3:1))return false;
         if((c.kind==CommandKind::TriggerBase || c.kind==CommandKind::TriggerLock) && c.control>=trigger_count)return false;
         unsigned w=write.load(std::memory_order_relaxed),r=read.load(std::memory_order_acquire);
         if(w-r==commands.size()) return false;
@@ -323,6 +323,7 @@ public:
                 else v=std::clamp(now+dir,0,127);
             }
             if(c.kind==CommandKind::Fill)fill_=c.value!=0;
+            if(c.kind==CommandKind::NameChar){if(c.value)name_[c.step]=char(c.value);else std::fill(name_.begin()+c.step,name_.end(),char(0));}
             if(c.kind==CommandKind::Tempo){tempo=std::clamp(tempo+(c.value?1:-1),30,300);sends_.controls(master_effective_[2],master_effective_[3],tempo);for(int t=0;t<track_count;++t)sync_track(t);}
         }
         read.store(r,std::memory_order_release);

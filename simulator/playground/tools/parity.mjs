@@ -47,11 +47,30 @@ for (const win of [4, 5]) for (const view of [1, 3, 5, 9]) for (let k = 0; k < 4
   for (let i = 0; i < 16; i++) ext[117 + i] = rnd(3) ? 255 : rnd(128);
   states.push(pack({viewId: view, windowId: win}, ext));
 }
-// PICKER/mute/storage windows keep working
-for (const w of [1, 2, 3]) for (let p = 0; p < 16; p++) states.push(pack({viewId: 5, windowId: w, muteMask: 0x0f0f, pendingMuteMask: p}));
-for (let c = 0; c < 20; c++) for (const f of [0, 1]) for (const col of [0, 1, 2]) for (const fam of [0, 1, 2]) states.push(pack({viewId: 2, pickerFolder: f, pickerFamily: fam, pickerColumn: col, pickerCursor: c}));
+// MUTE window (halo) over pages, plus retired window IDs 2 / 3
+for (const w of [1, 2, 3]) for (let p = 0; p < 16; p++) states.push(pack({viewId: [0, 5, 9, 15][p & 3], windowId: w, muteMask: 0x0f0f ^ (p * 0x111), pendingMuteMask: p * 0x1021}));
+// machine picker (view 2): both styles and sorts, every machine under the cursor, slides, YES flash and toasts
+const ids = [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 32, 33, 34, 35, 36, 37, 38, 39, 64, 65, 66, 67, 68, 69, 70, 71, 72, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 7];
+for (const flags of [0, 1, 2, 3]) for (const cur of ids) for (const [prev, age] of [[cur, 255], [ids[(ids.indexOf(cur) + 1) % ids.length], 0], [ids[(ids.indexOf(cur) + 7) % ids.length], 4], [16, 12], [140, 30]]) {
+  const flash = rnd(3) ? 255 : rnd(30);
+  states.push(pack({viewId: 2, machineId: [32, 16, 131, 64][rnd(4)], track: 1 + rnd(16), pickerFolder: flags, pickerCursor: cur, pickerFamily: prev, pickerColumn: age},
+    {91: flash, 99: [0, 10, 11, 12][rnd(4)], 100: rnd(256), 101: rnd(7)}));
+}
+states.push(pack({viewId: 2, machineId: 99}));
+// toast 10 (ASSIGNED) and the new IDs on pages
+for (let id = 10; id <= 16; id++) for (const view of [0, 3, 15]) states.push(pack({viewId: view, machineId: 128, track: 12}, {99: id, 100: 200, 101: 0}));
+// BURST boot (view 16): every 10 ms of the animation
+for (let ms = 0; ms <= 1800; ms += 10) states.push(pack({viewId: 16}, {92: ms & 255, 93: ms >> 8}));
+for (const ms of [3, 7, 109, 111, 359, 361, 419, 421, 65535]) states.push(pack({viewId: 16}, {92: ms & 255, 93: ms >> 8}));
+// SETTINGS (view 17): every screen, cursor, confirm and the RENAME wheel / scramble
+const name = [...'DUSTY KICK  '].map(c => c.charCodeAt(0));
+for (let screen = 0; screen < 5; screen++) for (let sel = 0; sel < 13; sel++) for (const modal of [0, 1]) {
+  const ext = {92: screen, 93: sel, 94: rnd(3), 95: modal, 96: rnd(2), 97: rnd(2), 98: rnd(2), 119: rnd(3), 120: [255, 0, 5, 9][rnd(4)], 121: [255, 0, 4, 20, 40][rnd(5)], ...time(rnd(100000)), 99: [0, 6, 7, 13, 14, 15][rnd(6)], 100: rnd(256)};
+  name.forEach((c, i) => ext[107 + i] = rnd(9) ? c : rnd(256));
+  states.push(pack({viewId: 17, patternName: 'DEMO PATTERN'}, ext));
+}
 // random junk, including the extension bytes
-for (let n = 0; n < 1500; n++) { const b = new Uint8Array(STATE_BYTES); for (let i = 0; i < STATE_BYTES; i++) b[i] = rnd(256); if (n % 3) { b[0] = 6; b[1] = 1; b[3] = n % 2 ? 32 : 17; b[40] %= 16; b[39] %= 9; b[89] &= 7; b[53] &= 1; b[51] &= 63; } states.push(b); }
+for (let n = 0; n < 1500; n++) { const b = new Uint8Array(STATE_BYTES); for (let i = 0; i < STATE_BYTES; i++) b[i] = rnd(256); if (n % 3) { b[0] = 6; b[1] = 1; b[3] = n % 2 ? 32 : 17; b[40] %= 18; b[39] %= 9; b[89] &= 7; b[53] &= 1; b[51] &= 63; } states.push(b); }
 let bad = 0;
 states.forEach((s, i) => {
   const a = wasm(s), b = renderFinal(s);

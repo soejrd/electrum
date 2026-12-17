@@ -18,7 +18,7 @@ sim() {
     if [ -z "${MD_LIVE_LIBRARY:-}" ] && [ "$(uname)" != Darwin ]; then
         MD_LIVE_LIBRARY="$BUILD/libmd_live.so"; export MD_LIVE_LIBRARY
     fi
-    for t in trigger picker mute reconnect storage filter amp mix_fx fx_setup; do
+    for t in trigger picker settings mute reconnect storage filter amp mix_fx fx_setup; do
         echo "== simulator/tests/native_$t.py"
         python3 "$ROOT/simulator/tests/native_$t.py"
     done

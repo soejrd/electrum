@@ -44,5 +44,3 @@ static const struct { unsigned char id; const char *family,*role; const char *la
  {139,"VOX","6",{"VOC1","VOC2","V-SW","VOIC","CONS","CLEN","CVOL","TUNE"}},
  {140,"BOHM","KICK",{"PTCH","CURV","COLR","ATK","SUS","LEN","TDEC","TTON"}}
 };
-static const char *md_picker_names[]={"EFM-BD","EFM-SD","TRX-BD","TRX-SD","TRX-XT","TRX-CP","TRX-RS","TRX-CB","TRX-CH","TRX-OH","TRX-CY","TRX-MA","TRX-CL","TRX-XC","TRX-B2","EFM-XT","EFM-CP","EFM-RS","EFM-CB","EFM-HH","EFM-CY","PI-BD","PI-SD","PI-MT","PI-ML","PI-MA","PI-RS","PI-RC","PI-CC","PI-HH"};
-static const char *m2k_picker_names[]={"FM+STAT","GND-SIN","GND-NOIS","GND-PERC","SID-6581","FM+PAR","FM+DYN","SWAV-SAW","SWAV-PUL","SWAV-ENS","DIGI-WAV","VOX-6","BOHM-KICK"};

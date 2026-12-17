@@ -1,0 +1,277 @@
+/* SPDX-License-Identifier: MIT
+ * Lab designs in the firmware renderer: MUTE window, BURST boot (view 16), machine picker (view 2) and SETTINGS (view 17).
+ * Call-for-call port of simulator/playground/lib/ui.js; tools/parity.mjs and tests/display_pages.mjs compare the two byte for byte.
+ * Integer maths only. Included from source.c after seq.h.
+ */
+#ifndef MD_DISPLAY_UI_H
+#define MD_DISPLAY_UI_H
+static int streq(const char *a,const char *b){while(*a&&*a==*b){++a;++b;}return *a==*b;}
+static void textr(uint8_t *fb,int rx,int y,const char *s,int on){textp(fb,rx-textp_width(s)+1,y,s,on);}
+/* Base-font glyphs at an integer scale (advance 5 cells), as fb.js bigText. */
+static void bigtext(uint8_t *fb,int x,int y,const char *s,int scale,int on){
+    for(int n=0;s[n];n++){int g=glyph(s[n]);if(g<0)continue;
+        for(int r=0;r<5;r++)for(int c=0;c<4;c++)if(label_font[g][r]&(1u<<(3-c)))rect(fb,x+(n*5+c)*scale,y+r*scale,scale,scale,on);}
+}
+static void hdots_ink(uint8_t *fb,int x,int y,int w,int on){for(int i=0;i<w;i+=2)pixel(fb,x+i,y,on);}
+
+/* ---- MUTE (window 1) ---- */
+static void mute_window(uint8_t *fb,unsigned muted,unsigned pending){
+    window_chrome(fb,10,14,107,35,"MUTE");
+    for(int i=0;i<16;i++){
+        int x=16+i*6,y=28;unsigned bit=1u<<i;
+        if(pending&bit){if(muted&bit){rect(fb,x,y+2,5,1,1);rect(fb,x+2,y,1,5,1);}else for(int k=0;k<5;k++){pixel(fb,x+k,y+k,1);pixel(fb,x+4-k,y+k,1);}}
+        else if(muted&bit)rect(fb,x,y+2,5,1,1);
+        else frame_(fb,x,y,5,5);
+        if(i%4==0)number(fb,x+2,y+9,(unsigned)i+1,1);
+    }
+}
+
+/* ---- easing (Q8) ---- */
+static const int16_t ease_out[81]={0,22,43,61,78,94,108,121,132,143,153,162,170,177,184,191,196,201,206,210,214,218,221,224,227,230,232,234,236,238,239,241,242,243,244,245,246,247,248,249,249,250,250,251,251,252,252,252,253,253,253,254,254,254,254,254,254,255,255,255,255,255,255,255,255,255,255,255,255,256,256,256,256,256,256,256,256,256,256,256,256};
+static const int16_t ease_expo[65]={0,0,0,0,0,0,0,1,1,1,1,1,2,2,3,3,4,5,6,8,10,12,15,18,23,28,35,43,54,67,83,103,128,153,173,189,202,213,221,228,233,238,241,244,246,248,250,251,252,253,253,254,254,255,255,255,255,255,256,256,256,256,256,256,256};
+/* 1 - exp(-ms/55) */
+static int out_q8(int ms){return ease_out[clampi(ms/5,0,80)];}
+static int sin256(int a){a&=255;int i=a>>2,f=a&3,s0=SINT[i],s1=SINT[(i+1)&63];return s0+(s1-s0)*f/4;}
+static int cos256(int a){return sin256(a+64);}
+
+/* ---- BURST boot (view 16, bytes 92..93 = ms since power-on) ---- */
+static const uint8_t logo_rows[8][5]={{15,8,14,8,15},{8,8,8,8,15},{15,8,14,8,15},{9,10,12,10,9},{7,2,2,2,2},{14,9,14,10,9},{9,9,9,9,6},{17,27,21,17,17}};
+static const uint8_t logo_width[8]={4,4,4,4,3,4,4,5};
+static int logo_lit(int x,int y){
+    if(y<14||y>=29)return 0;
+    int r=(y-14)/3,cx=5;
+    for(int c=0;c<8;c++){int w=logo_width[c];if(x>=cx&&x<cx+w*3)return (logo_rows[c][r]>>(w-1-(x-cx)/3))&1;cx+=(w+1)*3;}
+    return 0;
+}
+#define BURST_FLASH 110
+#define BURST_RING0 50
+#define BURST_RING_END 360
+#define BURST_GATHER 420
+#define BURST_SPREAD 300
+#define BURST_DUR 560
+static void boot_view(uint8_t *fb,int ms){
+    if(ms<BURST_FLASH)disc(fb,64,32,ms*10/BURST_FLASH);
+    if(ms>=BURST_RING0&&ms<BURST_RING_END){int p=(ms-BURST_RING0)*256/(BURST_RING_END-BURST_RING0),q=256-p;dial_ring(fb,64,32,6+(((256-q*q*q/65536)*64+128)>>8));}
+    int out=out_q8(ms);uint32_t seed=12345u;
+    for(int y=0;y<64;y++)for(int x=0;x<128;x++){
+        if(!logo_lit(x,y))continue;
+        seed=seed*1664525u+1013904223u;int a=(int)(seed>>24);
+        seed=seed*1664525u+1013904223u;int sp=26+(int)(seed>>24)*74/256;
+        seed=seed*1664525u+1013904223u;int delay=(int)(seed>>24)*BURST_SPREAD/256;
+        int dist=sp*out;
+        int ex=(64<<8)+((cos256(a)*dist)>>8),ey=(32<<8)+((((sin256(a)*dist)>>8)*154)>>8);
+        int p=clampi((ms-BURST_GATHER-delay)*256/BURST_DUR,0,256),i=p>>2,k=i>=64?256:ease_expo[i]+(((ease_expo[i+1]-ease_expo[i])*(p&3))>>2);
+        int px=ex+((((x<<8)-ex)*k)>>8),py=ey+((((y<<8)-ey)*k)>>8);
+        pixel(fb,(px+128)>>8,(py+128)>>8,1);
+    }
+}
+
+/* ---- machine picker (view 2) ----
+ * 3 machine on the track; 41 bit0 style (0 TABS, 1 CAROUSEL), bit1 sort (0 SOUND, 1 ENGINE); 42 machine ID under the cursor;
+ * 43 machine ID under the cursor before the last move; 44 time since that move in 10 ms (255 settled); 91 time since YES in 10 ms
+ * (255 none); toast 99..101. */
+#define MACHINE_COUNT ((int)(sizeof machines/sizeof *machines))
+static const char *const pick_tabs[2][7]={{"KICK","SNARE","TOM","HAT","CYMBAL","PERC","SYNTH"},{"TRX","EFM","PI","M2K",0,0,0}};
+static const int pick_tab_count[2]={7,4};
+static const char *const fam_order[10]={"TRX","EFM","PI","BOHM","FM+","GND","SID","SWAV","DIGI","VOX"};
+static const char *const short_names[][2]={{"BD","KICK"},{"B2","KICK 2"},{"SD","SNARE"},{"XT","TOM"},{"MT","TOM"},{"CP","CLAP"},{"RS","RIM"},{"CB","COWBELL"},
+    {"CH","CL HAT"},{"OH","OP HAT"},{"HH","HIHAT"},{"CY","CYMBAL"},{"RC","RIDE"},{"CC","CRASH"},{"MA","MARACAS"},{"CL","CLAVES"},{"XC","CONGA"},{"ML","METAL"},
+    {"STAT","STATIC"},{"PAR","PARALLEL"},{"DYN","DYNAMIC"},{"SIN","SINE"},{"NOIS","NOISE"},{"PERC","PERC"},{"6581","6581"},{"SAW","SAW"},{"PUL","PULSE"},
+    {"ENS","ENSEMBLE"},{"WAV","WAVE"},{"6","VOX 6"},{"KICK","KICK"}};
+static const uint8_t icons[7][7]={{0x3e,0x41,0x49,0x5d,0x49,0x41,0x3e},{0x41,0x22,0x14,0x7f,0x55,0x55,0x7f},{0x3e,0x7f,0x41,0x41,0x3e,0x14,0x22},
+    {0x3e,0x08,0x3e,0x08,0x08,0x08,0x2a},{0x08,0x3e,0x7f,0x08,0x08,0x08,0x1c},{0x0e,0x1f,0x1f,0x0e,0x10,0x20,0x40},{0x00,0x30,0x48,0x49,0x05,0x02,0x00}};
+static void icon(uint8_t *fb,int x,int y,int cat,int on,int s){
+    for(int r=0;r<7;r++)for(int k=0;k<7;k++)if(icons[cat][r]&(0x40>>k))rect(fb,x+k*s,y+r*s,s,s,on);
+}
+static int is_md(const char *f){return streq(f,"TRX")||streq(f,"EFM")||streq(f,"PI");}
+static int sound_of(int m){
+    const char *f=machines[m].family,*r=machines[m].role;
+    if(streq(f,"BOHM"))return 0;
+    if(!is_md(f))return 6;
+    if(streq(r,"BD")||streq(r,"B2")||streq(r,"KICK"))return 0;
+    if(streq(r,"SD"))return 1;
+    if(streq(r,"XT")||streq(r,"MT")||streq(r,"XC"))return 2;
+    if(streq(r,"CH")||streq(r,"OH")||streq(r,"HH"))return 3;
+    if(streq(r,"CY")||streq(r,"RC")||streq(r,"CC"))return 4;
+    if(streq(r,"CP")||streq(r,"RS")||streq(r,"CB")||streq(r,"MA")||streq(r,"CL")||streq(r,"ML"))return 5;
+    return 6;
+}
+static int engine_of(int m){const char *f=machines[m].family;return streq(f,"TRX")?0:streq(f,"EFM")?1:streq(f,"PI")?2:3;}
+static int tab_of(int m,int sort){return sort?engine_of(m):sound_of(m);}
+static int fam_rank(int m){for(int i=0;i<10;i++)if(streq(machines[m].family,fam_order[i]))return i;return -1;}
+static const char *short_of(int m){for(unsigned i=0;i<sizeof short_names/sizeof *short_names;i++)if(streq(machines[m].role,short_names[i][0]))return short_names[i][1];return machines[m].role;}
+/* One strip of machines[] indices, tab by tab; inside a tab by family order then ID. */
+static int picker_strip(int sort,int *out){
+    int order[MACHINE_COUNT],n=0;
+    for(int i=0;i<MACHINE_COUNT;i++){
+        int j=n++;
+        while(j>0){int p=order[j-1],d=fam_rank(p)-fam_rank(i);if(d<0||(d==0&&machines[p].id<machines[i].id))break;order[j]=p;--j;}
+        order[j]=i;
+    }
+    int k=0;for(int t=0;t<pick_tab_count[sort];t++)for(int i=0;i<n;i++)if(tab_of(order[i],sort)==t)out[k++]=order[i];
+    return k;
+}
+static int index_of_id(int id){for(int i=0;i<MACHINE_COUNT;i++)if(machines[i].id==id)return i;return -1;}
+static int strip_pos(const int *L,int n,int m){for(int i=0;i<n;i++)if(L[i]==m)return i;return -1;}
+#define PICK_X0 20
+static void tab_row(uint8_t *fb,int sort,int active,int previous,int decay){
+    int xs[7],x=0,count=pick_tab_count[sort],left=PICK_X0+12;
+    rect(fb,PICK_X0,0,108,8,1);
+    for(int t=0;t<count;t++){xs[t]=x;x+=textp_width(pick_tabs[sort][t])+7;}
+    int span=imax(0,x-96);
+    int want_a=clampi(xs[active]+(textp_width(pick_tabs[sort][active])+6)/2-48,0,span);
+    int want_p=clampi(xs[previous]+(textp_width(pick_tabs[sort][previous])+6)/2-48,0,span);
+    int tab_x=want_a+(want_p-want_a)*decay/256;
+    for(int i=0;i<count;i++){
+        const char *c=pick_tabs[sort][i];int tx=left+xs[i]-tab_x+3;if(tx-3<left||tx>130)continue;
+        if(i==active){rect(fb,tx-3,1,textp_width(c)+6,7,0);pixel(fb,tx-3,1,1);pixel(fb,tx+textp_width(c)+2,1,1);}
+        textp(fb,tx,2,c,i==active);
+    }
+    rect(fb,PICK_X0,0,12,8,1);rect(fb,PICK_X0+11,1,1,6,0);
+    if(!sort){rect(fb,PICK_X0+3,2,1,4,0);rect(fb,PICK_X0+1,5,2,2,0);rect(fb,PICK_X0+4,2,2,1,0);rect(fb,PICK_X0+6,2,1,4,0);rect(fb,PICK_X0+4,5,2,2,0);}
+    else{rect(fb,PICK_X0+2,2,7,4,0);rect(fb,PICK_X0+3,3,5,2,1);pixel(fb,PICK_X0+3,1,0);pixel(fb,PICK_X0+7,1,0);pixel(fb,PICK_X0+3,6,0);pixel(fb,PICK_X0+7,6,0);}
+}
+static int picker_view(uint8_t *fb,const uint8_t *s){
+    int assigned=index_of_id(s[3]);
+    if(assigned<0){text(fb,4,25,"UNKNOWN MACHINE",1,5);return -2;}
+    header_for(fb,s,machines[assigned].family,machines[assigned].role);
+    int style=s[41]&1,sort=(s[41]>>1)&1,L[MACHINE_COUNT],n=picker_strip(sort,L);
+    int cur=strip_pos(L,n,index_of_id(s[42]));if(cur<0)cur=strip_pos(L,n,assigned);
+    int prev=strip_pos(L,n,index_of_id(s[43]));if(prev<0||s[44]==255)prev=cur;
+    int decay=s[44]==255?0:256-out_q8(s[44]*10);
+    int cm=L[cur],tab=tab_of(cm,sort),ptab=tab_of(L[prev],sort);
+    tab_row(fb,sort,tab,ptab,decay);
+    int flash_ms=s[91]*10,flashing=s[91]!=255&&flash_ms<240&&((flash_ms/60)&1)==0;
+    int in_tab[MACHINE_COUNT],cnt=0,k=0;
+    for(int i=0;i<n;i++)if(tab_of(L[i],sort)==tab){if(L[i]==cm)k=cnt;in_tab[cnt++]=L[i];}
+    if(!style){
+        int first=clampi(k-2,0,imax(0,cnt-5));
+        for(int r=0;r<5&&first+r<cnt;r++){
+            int i=first+r,m=in_tab[i],y=10+r*11,on=i==k,ink=!on;
+            if(on)rrect(fb,PICK_X0,y,101,9,1);
+            icon(fb,PICK_X0+2,y+1,sound_of(m),ink,1);
+            const char *a=sort?short_of(m):machines[m].family,*b=sort?"":short_of(m);
+            textp(fb,PICK_X0+12,y+2,a,ink);if(b[0])textp(fb,PICK_X0+12+imax(19,textp_width(a)+5),y+2,b,ink);
+            if(sort&&engine_of(m)==3)textp(fb,PICK_X0+90-textp_width(machines[m].family),y+2,machines[m].family,ink);
+            if(m==assigned)rect(fb,PICK_X0+95,y+3,3,3,ink);
+        }
+        if(cnt>5)scrollbar(fb,123,10,53,cnt,k,5);
+        if(flashing&&cm==assigned)invert(fb,PICK_X0,10+(k-first)*11,101,9);
+    }else{
+        const int P=44,cx=74;int pos=cur*P+(prev-cur)*P*decay/256,mid=pos/P;
+        for(int i=imax(0,mid-3);i<=imin(n-1,mid+3);i++){
+            int x=cx+i*P-pos,d=iabs(x-cx),m=L[i];if(x<PICK_X0-12||x>140)continue;
+            int cat=sound_of(m);
+            if(d<14){
+                char r[5];int rl=0;while(rl<4&&machines[m].role[rl]){r[rl]=machines[m].role[rl];rl++;}r[rl]=0;
+                int len=0;while(r[len])len++;int sc=len>2?2:3,w=len*5*sc-sc;
+                icon(fb,x-7,11,cat,1,2);bigtext(fb,x-w/2,sc==3?28:30,r,sc,1);
+                if(m==assigned)rframe(fb,x-23,9,46,36);
+            }else{
+                icon(fb,x-3,22,cat,1,1);ctext(fb,x,32,machines[m].role,1);
+                if(m==assigned)rframe(fb,x-9,19,18,21);
+            }
+            if(i+1<n&&tab_of(L[i+1],sort)!=tab_of(m,sort)){int bx=x+P/2;if(bx>PICK_X0&&bx<128)for(int yy=12;yy<44;yy+=2)pixel(fb,bx,yy,1);}
+        }
+        rect(fb,18,9,2,40,0);
+        char name[24];name[0]=0;scat(name,machines[cm].family);scat(name," ");scat(name,short_of(cm));ctext(fb,cx,48,name,1);
+        int dx=imin(6,96/imax(1,cnt)),x0=cx-(cnt-1)*dx/2;
+        for(int i=0;i<cnt;i++){
+            if(i==k)rect(fb,x0+i*dx-1,56,3,3,1);else pixel(fb,x0+i*dx,57,1);
+            if(in_tab[i]==assigned&&i!=k){pixel(fb,x0+i*dx,55,1);pixel(fb,x0+i*dx,59,1);}
+        }
+        if(flashing)invert(fb,cx-23,9,46,36);
+    }
+    toast_overlay(fb,s);
+    return 0;
+}
+
+/* ---- SETTINGS (view 17) ----
+ * 92 screen (0 SETTINGS, 1 PATTERN, 2 SYSTEM, 3 RENAME); 93 cursor (list row, PATTERN cell row*2+column, RENAME character);
+ * 94 first visible row; 95 confirm open; 96 confirm on OK; 97 picker style; 98 boot animation; 107..118 RENAME characters;
+ * 119 wheel direction (1 up, 2 down); 120 time since the wheel turned and 121 time since SHIFT+YES (10 ms, 255 none).
+ * Frame time 87..89, toast 99..101. */
+static const char name_chars[]=" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-./:";
+#define NAME_CHAR_COUNT 41
+#define NAME_LEN 12
+static const char *const root_items[3]={"PATTERN","RENAME","SYSTEM"};
+static const char *const system_items[3]={"PICKER","BOOT ANIM","VERSION"};
+static const char *const picker_styles[2]={"TABS","CAROUSEL"},*const boot_styles[2]={"OFF","BURST"};
+static const char *const pattern_rows[3]={"ALL","KIT","SEQ"},*const pattern_cols[2]={"SAVE","RELOAD"},*const pattern_what[3]={"WHOLE PATTERN","KIT DATA","SEQUENCE DATA"};
+#define FIRMWARE_VERSION "0.1.0"
+static void chev_r(uint8_t *fb,int x,int y,int on){for(int i=0;i<3;i++){pixel(fb,x+i,y+i,on);pixel(fb,x+i,y+4-i,on);}}
+static void chev_l(uint8_t *fb,int x,int y,int on){for(int i=0;i<3;i++){pixel(fb,x+2-i,y+i,on);pixel(fb,x+2-i,y+4-i,on);}}
+static void tri_r(uint8_t *fb,int x,int y,int on){rect(fb,x,y,1,5,on);rect(fb,x+1,y+1,1,3,on);pixel(fb,x+2,y+2,on);}
+static void tri_l(uint8_t *fb,int x,int y,int on){rect(fb,x+2,y,1,5,on);rect(fb,x+1,y+1,1,3,on);pixel(fb,x,y+2,on);}
+static void title_bar(uint8_t *fb,const char *title,const char *right,int back){
+    int x=3;rect(fb,0,0,128,8,1);
+    if(back){chev_l(fb,2,1,0);x=8;}
+    textp(fb,x,2,title,0);if(right&&right[0])textr(fb,125,2,right,0);
+}
+static void list_frame(uint8_t *fb,const char *title,const char *const *items,int count,int sel,int first,int back){
+    char right[8];right[0]=0;istr(right,sel+1);scat(right,"/");{char c[4];istr(c,count);scat(right,c);}
+    title_bar(fb,title,right,back);
+    for(int r=0;r<5;r++){int i=first+r;if(i>=count)break;int y=10+r*11,on=i==sel;
+        if(on)rrect(fb,0,y,121,9,1);
+        textp(fb,4,y+2,items[i],!on);}
+}
+static void confirm_box(uint8_t *fb,const char *title,const char *line,const char *chip,const char *ok,int sel){
+    const int y0=4;window_chrome(fb,12,y0,100,52,title);
+    ctext(fb,62,y0+14,line,1);
+    int cy=y0+23,cw=textp_width(chip)+10;rrect(fb,62-cw/2,cy,cw,9,1);ctext(fb,62,cy+2,chip,0);
+    for(int i=0;i<2;i++){int x=20+i*44,on=sel==i,y=y0+37;
+        if(on){rframe(fb,x-2,y-2,48,13);rrect(fb,x,y,44,9,1);}else rframe(fb,x,y,44,9);
+        ctext(fb,x+22,y+2,i?ok:"CANCEL",!on);}
+}
+static int name_char_index(int c){for(int i=0;i<NAME_CHAR_COUNT;i++)if(name_chars[i]==c)return i;return -1;}
+static int settings_view(uint8_t *fb,const uint8_t *s){
+    int screen=s[92],sel=s[93],first=s[94];
+    if(screen==0||screen==2){
+        int row=imin(sel,2);
+        list_frame(fb,screen?"SYSTEM":"SETTINGS",screen?system_items:root_items,3,row,imin(first,2),screen==2);
+        for(int r=0;r<5;r++){int i=imin(first,2)+r;if(i>=3)break;int y=10+r*11,on=i==row,ink=!on;
+            if(!screen){chev_r(fb,114,y+2,ink);continue;}
+            if(i==2){textr(fb,116,y+2,FIRMWARE_VERSION,ink);continue;}
+            const char *v=i==0?picker_styles[s[97]&1]:boot_styles[s[98]&1];int x=113-textp_width(v)+1;
+            textp(fb,x,y+2,v,ink);if(on){tri_l(fb,x-5,y+2,0);tri_r(fb,116,y+2,0);}
+        }
+    }else if(screen==1){
+        int r0=imin(2,sel>>1),c0=sel&1;char foot[32];foot[0]=0;
+        title_bar(fb,"PATTERN","",1);
+        for(int c=0;c<2;c++)for(int r=0;r<3;r++){
+            int x=26+c*50,y=11+r*13,on=r==r0&&c==c0;
+            if(on)rrect(fb,x,y,48,11,1);else rframe(fb,x,y,48,11);
+            ctext(fb,x+24,y+3,pattern_cols[c],!on);
+        }
+        for(int r=0;r<3;r++){int y=11+r*13;textp(fb,2,y+3,pattern_rows[r],1);if(r==r0)rect(fb,2,y+9,textp_width(pattern_rows[r]),1,1);}
+        rect(fb,0,52,128,1,1);
+        scat(foot,pattern_cols[c0]);scat(foot," ");scat(foot,pattern_what[r0]);ctext(fb,64,56,foot,1);
+        if(s[95]){char title[16];title[0]=0;scat(title,pattern_cols[c0]);scat(title," PATTERN");
+            confirm_box(fb,title,c0?"REVERT TO SAVED COPY":"WRITE THE SAVED COPY",pattern_what[r0],pattern_cols[c0],s[96]&1);}
+    }else if(screen==3){
+        int cur=imin(NAME_LEN-1,sel),scr=s[121]*10;unsigned t=s[87]|((unsigned)s[88]<<8)|((unsigned)s[89]<<16);
+        char right[8];right[0]=0;istr(right,cur+1);scat(right,"/12");
+        title_bar(fb,"RENAME",right,1);
+        char ch[NAME_LEN];
+        for(int i=0;i<NAME_LEN;i++){int c=s[107+i];ch[i]=c>=32&&c<127&&name_char_index(c)>=0?(char)c:' ';}
+        for(int i=0;i<NAME_LEN;i++){
+            char c=ch[i];int on=i==cur,x=5+i*10,y=25;
+            if(s[121]!=255&&scr<100+i*20&&c!=' ')c=name_chars[1+(int)((unsigned)(i*7)+(t/40)*13)%36];
+            if(on)rrect(fb,x-1,y-2,10,14,1);
+            if(c!=' '){char str[2]={c,0};bigtext(fb,x,y,str,2,!on);}
+            if(!on)hdots_ink(fb,x,y+12,8,1);
+        }
+        int ci=name_char_index(ch[cur]),cx=5+cur*10+2;
+        int lift=s[120]!=255&&s[120]<9?(s[119]==1?1:s[119]==2?-1:0):0;
+        for(int k=0;k<2;k++){
+            char c=name_chars[(ci+(k?NAME_CHAR_COUNT-1:1))%NAME_CHAR_COUNT];int y=(k?42:15)-lift;
+            if(c==' ')hdots_ink(fb,cx,y+4,4,1);else{char str[2]={c,0};text_base(fb,cx,y,str,1,5);}
+        }
+        rect(fb,0,52,128,1,1);
+        textp(fb,3,56,"SHIFT+YES RANDOM",1);
+        textr(fb,124,56,"YES DONE",1);
+    }else{text(fb,4,25,"UNKNOWN VIEW",1,5);return -3;}
+    toast_overlay(fb,s);
+    return 0;
+}
+#endif
