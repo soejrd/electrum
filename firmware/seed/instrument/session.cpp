@@ -15,7 +15,8 @@ int button_of(unsigned sw){
         case SW_TRIGGER:return int(B::Trigger);case SW_SYNTH:return int(B::Source);case SW_FILTER:return int(B::Filter);case SW_FX:return int(B::Fx);case SW_MOD:return int(B::Mod);
         case SW_LEFT:return int(B::Left);case SW_DOWN:return int(B::Down);case SW_RIGHT:return int(B::Right);case SW_YES:return int(B::Yes);case SW_UP:return int(B::Up);case SW_NO:return int(B::No);
         case SW_PLAY:return int(B::Play);case SW_STOP:return int(B::Stop);case SW_RECORD:return int(B::Record);
-        default:return -1; // PATTERN is handled here; SETTING waits for saving to flash
+        case SW_SETTING:return int(B::Setting);
+        default:return -1; // PATTERN is handled here
     }
 }
 constexpr const char* own_machines[16]={"TRX_BD","TRX_SD","TRX_CP","TRX_CH","TRX_OH","TRX_CB","TRX_CL","TRX_MA","TRX_RS","TRX_CY","TRX_XT","EFM_BD","EFM_SD","EFM_HH","EFM_XT","PI_MT"};
@@ -154,6 +155,9 @@ bool PanelInstrument::input(const md::Command& c){
             else if(c.control==1||c.control==3){if(!(a[1]>>c.track&1)){a[1]|=1<<c.track;a[2+c.track]=a[0];}a[2+c.track]^=1<<c.step;}
             else a[1]&=~(1<<c.track);
             send_all(p,grid_.now(),m_.swing[current_]);break;}
+        case K::NameChar:
+            if(c.value)p.pattern_name[c.step]=c.value;else for(int i=c.step;i<33;++i)p.pattern_name[i]=0;
+            break;
         case K::AccentAmount:p.accent_amount=std::clamp(c.value,0,15);send_all(p,grid_.now(),m_.swing[current_]);break;
         default:break; // sounds, effects and locks: not on the board yet
     }
@@ -194,7 +198,6 @@ void PanelSession::change(unsigned sw,bool down,double now){
     if(down&&sw==SW_PLAY&&is_held(SW_SHIFT)){
         const auto v=controller_.view(0,now);instrument_.clear(v.recording?v.selected:-1);return;
     }
-    if(down&&sw==SW_SYNTH&&is_held(SW_SHIFT))return; // choosing sounds: not on the board yet
     if(down&&(sw==SW_LEFT||sw==SW_RIGHT||sw==SW_UP||sw==SW_DOWN)&&free_arrows(now)){arrow_=int(sw);repeat_at_=now+.4;nudge(arrow_,now);return;}
     const int button=button_of(sw);
     if(button<0)return;
@@ -279,7 +282,8 @@ void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const 
         if(lock[i]>=0)out[9]|=std::uint8_t(1<<i);
     }
     out[36]=std::uint8_t(k.amp_base[7]);out[37]=std::uint8_t(k.extra_base[0][3]);out[38]=std::uint8_t(k.extra_base[0][4]);
-    out[39]=255;out[40]=std::uint8_t(v.page);out[41]=std::uint8_t(v.folder);out[42]=std::uint8_t(v.cursor);out[43]=std::uint8_t(v.family);out[44]=std::uint8_t(v.column);
+    // Picker (as simulator/native.py): style/sort, machine IDs under the cursor now and before the last move, move age.
+    out[39]=255;out[40]=std::uint8_t(v.page);out[41]=std::uint8_t(v.folder);out[42]=machines[v.cursor].id;out[43]=machines[v.family].id;out[44]=std::uint8_t(v.column);
     unsigned muted=0;for(int t=0;t<16;++t)muted|=unsigned(p.tracks[t].muted!=0)<<t;
     put16(46,muted);
     int toast=v.toast,age=v.toast_age;
@@ -303,6 +307,15 @@ void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const 
     out[96]=std::uint8_t(v.seq_folder);out[97]=std::uint8_t(v.seq_item);out[98]=std::uint8_t(v.seq_column);
     if(toast&&age<1500){out[99]=std::uint8_t(toast);put16(100,unsigned(std::max(age,0)));} // an old toast is simply gone
     out[102]=std::uint8_t(v.seq_value0);out[103]=std::uint8_t(v.seq_value1);out[104]=std::uint8_t(v.seq_value2);out[105]=std::uint8_t(v.seq_value3);
+    // Picker flash, BURST boot clock (view 16) and SETTINGS (view 17) reuse the SEQ / window bytes (display/browser.js).
+    out[91]=std::uint8_t(v.pick_flash);
+    if(page==V::Boot)put16(92,unsigned(v.boot_ms));
+    if(page==V::Settings){
+        out[92]=std::uint8_t(v.set_screen);out[93]=std::uint8_t(v.set_cursor);out[94]=std::uint8_t(v.set_first);out[95]=v.set_confirm?1:0;out[96]=v.set_ok?1:0;
+        out[97]=std::uint8_t(v.set_picker);out[98]=std::uint8_t(v.set_boot);
+        for(int i=0;i<12;++i)out[107+i]=std::uint8_t(v.name[i]?v.name[i]:32);
+        out[119]=std::uint8_t(v.name_spin);out[120]=std::uint8_t(v.name_spin_age);out[121]=std::uint8_t(v.name_scramble_age);
+    }
     if(v.window>=4){
         out[107]=std::uint8_t(v.win_scope);out[108]=std::uint8_t(v.win_track);out[109]=std::uint8_t(v.win_cursor);out[110]=std::uint8_t(v.win_level);
         put16(111,unsigned(v.win_steps));put16(113,unsigned(v.win_own));put16(115,unsigned(std::min(v.win_age,1000)));

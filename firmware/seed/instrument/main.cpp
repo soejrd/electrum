@@ -113,6 +113,8 @@ int main() {
                          std::uint16_t(session.instrument().look().tempo)});
         seed.SetLed(session.instrument().playing() ? (player->steps_played() & 3u) == 0 : now_ms % 1000 < 100);
         const bool listening = heard_at && now_ms - heard_at < 2000 && !loading; // only an instrument panel reports
+        static bool booted = false;
+        if(listening && !booted) { booted = true; session.boot(now); }
         if(sender.idle() && listening) { // lights first: they carry the rhythm
             std::uint8_t fresh[LINK_SCREEN_BYTES];
             session.lights(fresh, now);

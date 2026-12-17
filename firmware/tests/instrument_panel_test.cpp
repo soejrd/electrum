@@ -100,8 +100,9 @@ int main(int argc,char** argv){
         p.with(SHIFT,FILTER);assert(p.view()==5);p.with(SHIFT,FX);assert(p.view()==13);p.with(SHIFT,FX);assert(p.view()==14);
         p.tap(SYNTH);for(int v:{9,10,11,12}){p.with(SHIFT,MOD);assert(p.view()==v);}
         p.with(SHIFT,TRIGGER);assert(p.view()==15);p.with(SHIFT,TRIGGER);
-        p.tap(SYNTH);p.with(SHIFT,SYNTH);assert(p.view()==0); // no sound picker yet
-        p.tap(SETTING);assert(p.screen()[45]==0);
+        p.tap(SYNTH);p.with(SHIFT,SYNTH);assert(p.view()==2&&p.screen()[42]==p.screen()[3]); // picker, on the track's machine
+        p.tap(NO);assert(p.view()==0);
+        p.tap(SETTING);assert(p.view()==17&&p.screen()[92]==0);p.tap(NO);assert(p.view()==0);
         // A panel that falls silent lets go of everything.
         p.down(SHIFT);p.down(TRACK);p.switches=0;p.run(.1);p.tap(NO);p.tap(4);assert(p.screen()[2]==4);
     }

@@ -42,6 +42,7 @@ class PanelSession {
 public:
     PanelSession(PanelInstrument::Memory& memory,PatternGrid& grid):instrument_(memory,grid),controller_(instrument_){}
     void init(){instrument_.init();}
+    void boot(double now){controller_.start_boot(now);}   // BURST animation when the panel first answers
     void held(std::uint64_t switches,double now);  // bit = SW number; presses and releases follow from changes
     void tick(unsigned step,double now);
     void lights(std::uint8_t out[LINK_LIGHT_BYTES],double now) const;
