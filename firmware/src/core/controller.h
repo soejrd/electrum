@@ -1,15 +1,20 @@
 // SPDX-License-Identifier: MIT
 #pragma once
+#include <cctype>
 #include "instrument.h"
 #include "seq_editor.h"
+#include "ui_catalog.h"
 namespace md {
-enum class View { Source=0, Trigger=1, Picker=2, Filter=3, Resonator=4, Amp=5, Fx=6, Lfo1=7, Lfo2=8, Mixer1=9, Mixer2=10, Master=11, Compressor=12, Delay=13, Reverb=14, Seq=15 };
+enum class View { Source=0, Trigger=1, Picker=2, Filter=3, Resonator=4, Amp=5, Fx=6, Lfo1=7, Lfo2=8, Mixer1=9, Mixer2=10, Master=11, Compressor=12, Delay=13, Reverb=14, Seq=15, Boot=16, Settings=17 };
 enum class Button { Play, Stop, Record, Track, Shift, Source, Trigger, Step0, Yes=23, No, Up, Down, Left, Right, Setting, Filter, Amp, Fx, Mod, EncA=34, Perform=42, Fill=43 };   // EncA..EncA+7: encoder pushes
 enum class Window { None, Mute, Storage, Notice, Accent, Slide };
 struct StorageRequest { StorageAction action=StorageAction::None; int track=0; };
+// Picker: folder = bit0 style (TABS/CAROUSEL) + bit1 sort (SOUND/ENGINE), cursor = catalog index under the cursor, family = catalog index
+// before the last move, column = time since that move in 10 ms (255 settled).
 struct ControlView { int recording, selected, view, edit_step, page, changed, folder, cursor, family, column, window, pending;
     int seq_mode, seq_sel, seq_live, seq_pick, seq_folder, seq_item, seq_column, seq_value0, seq_value1, seq_value2, seq_value3, toast, toast_age;
-    int win_scope, win_track, win_cursor, win_level, win_steps, win_own, win_age, win_v[16]; };   // ACCENT / SLIDE window
+    int win_scope, win_track, win_cursor, win_level, win_steps, win_own, win_age, win_v[16];
+    int pick_flash, boot_ms, set_screen, set_cursor, set_first, set_confirm, set_ok, set_picker, set_boot, name[12], name_spin, name_spin_age, name_scramble_age; };   // ACCENT / SLIDE window
 // Control-owner module. Time is supplied by the host in monotonic seconds.
 // Session lifecycle/sequence deduplication belongs to transport; musical gestures live here.
 class Controller {
@@ -20,13 +25,19 @@ class Controller {
     Instrument& instrument_;
     bool recording_=false;
     int selected_=0,changed_=255;
-    int folder_=0,cursor_=0,family_=0,column_=0;
+    // Machine picker: strip position by catalog index (ui_catalog.h). Style and boot animation are SETTINGS > SYSTEM options.
+    int pick_sort_=0,pick_cursor_=0,pick_prev_=0,picker_style_=0;double pick_moved_=-1e9,pick_flash_=-1e9;
+    bool boot_anim_=true;double boot_start_=-1e9;View boot_return_=View::Source;
+    // SETTINGS: screen 0 root, 1 PATTERN, 2 SYSTEM, 3 RENAME.
+    int set_screen_=0,set_cursor_=0,set_first_=0,set_ok_=0;bool set_confirm_=false;View set_return_=View::Source;
+    std::array<char,ui::name_length> name_{};int name_spin_=0;double name_spin_time_=-1e9,name_scramble_time_=-1e9;unsigned name_seed_=0x2545F491u;
+    int ui_toast_=0;double ui_toast_time_=-1e9,last_now_=0;   // last_now_: host clock of the latest button/encoder (storage results follow one)
+    static constexpr double boot_seconds=1.73;
+    void toast(int id,double now){ui_toast_=id;ui_toast_time_=now;}
     Window window_=Window::None;
     int window_owner_=-1;
     std::array<unsigned,16> pending_{};
     StorageRequest storage_request_{};
-    int storage_cursor_=0,notice_=0;
-    bool storage_confirm_=false;
     bool request_storage(StorageAction action){
         if(storage_request_.action!=StorageAction::None)return false;
         storage_request_={action,selected_};
@@ -70,43 +81,130 @@ class Controller {
         // A hold begun on the base view must not finish as a tap through a modal.
         for(auto& h:holds_[session])h.edited=true;
     }
-    static const char* family_name(int family){return family==0?"TRX":family==1?"EFM":"PI";}
-    int family_count() const {int n=0;for(int i:md_indices)if(!std::strncmp(machine_names[i],family_name(family_),std::strlen(family_name(family_))))++n;return n;}
-    int machine_index() const {int row=0;for(int i:md_indices)if(!std::strncmp(machine_names[i],family_name(family_),std::strlen(family_name(family_)))){if(row++==cursor_)return i;}return 0;}
     void open_picker(){
         encoder_gestures_={};
         InstrumentSnapshot state;instrument_.snapshot(state);
-        int machine=state.tracks[selected_].machine;
-        folder_=(mono_models[machine]>=0 || machine==2 || machine==bohm_index)?1:0;family_=0;cursor_=0;
-        if(folder_==0){
-            const char* name=machine_names[machine];
-            family_=!std::strncmp(name,"TRX",3)?0:!std::strncmp(name,"EFM",3)?1:2;
-            int row=0;for(int index:md_indices)if(!std::strncmp(machine_names[index],family_name(family_),std::strlen(family_name(family_)))){if(index==machine)cursor_=row;++row;}
-        }
-        if(folder_==1)for(int i=0;i<m2k_count;i++)if(m2k_indices[i]==machine)cursor_=i;
-        column_=folder_==0?2:1;page_=View::Picker;changed_=255;
+        pick_cursor_=pick_prev_=state.tracks[selected_].machine;pick_moved_=pick_flash_=-1e9;
+        page_=View::Picker;changed_=255;
         for(auto& session_holds:holds_)for(int i=7;i<23;++i)session_holds[i]={};
     }
-    void move(int delta){
-        if(column_==0){folder_=std::clamp(folder_+delta,0,1);cursor_=0;return;}
-        if(folder_==0 && column_==1){
-            const char* role=std::strchr(machine_names[machine_index()],'_')+1;
-            family_=std::clamp(family_+delta,0,2);cursor_=0;int row=0;
-            for(int i:md_indices)if(!std::strncmp(machine_names[i],family_name(family_),std::strlen(family_name(family_)))){if(!std::strcmp(std::strchr(machine_names[i],'_')+1,role))cursor_=row;++row;}
-        }else cursor_=std::clamp(cursor_+delta,0,(folder_<0?2:folder_==0?family_count():m2k_count)-1);
+    void pick_to(int machine,double now){if(machine!=pick_cursor_){pick_prev_=pick_cursor_;pick_cursor_=machine;pick_moved_=now;}}
+    // TABS: up/down and the encoder move inside the tab, left/right change tab (wrapping). CAROUSEL: up/down and the encoder run
+    // through the whole strip, left/right jump a tab. Changing tab lands on the track's machine when it is in that tab.
+    void pick_move(int delta,double now){
+        auto L=ui::strip(pick_sort_);int pos=std::max(0,L.position(pick_cursor_));
+        if(picker_style_==1){pick_to(L.items[std::clamp(pos+delta,0,L.count-1)],now);return;}
+        int tab=ui::tab_of(pick_cursor_,pick_sort_),k=pos+delta;
+        if(k>=0&&k<L.count&&ui::tab_of(L.items[k],pick_sort_)==tab)pick_to(L.items[k],now);
     }
+    void pick_tab(int delta,double now){
+        auto L=ui::strip(pick_sort_);int tabs=ui::tab_counts[pick_sort_],tab=ui::tab_of(pick_cursor_,pick_sort_);
+        int next=picker_style_==1?std::clamp(tab+delta,0,tabs-1):(tab+delta+tabs)%tabs;
+        if(next==tab)return;
+        InstrumentSnapshot state;instrument_.snapshot(state);int assigned=state.tracks[selected_].machine;
+        if(ui::tab_of(assigned,pick_sort_)==next){pick_to(assigned,now);return;}
+        for(int i=0;i<L.count;++i)if(ui::tab_of(L.items[i],pick_sort_)==next){pick_to(L.items[i],now);return;}
+    }
+    bool picker_button(Button button,bool shift,double now){
+        if(button==Button::Up)pick_move(-1,now);
+        if(button==Button::Down)pick_move(1,now);
+        if(button==Button::Left)pick_tab(-1,now);
+        if(button==Button::Right)pick_tab(1,now);
+        if(button==Button::No){page_=View::Source;changed_=255;}
+        if(button==Button::Yes&&shift){pick_sort_^=1;pick_prev_=pick_cursor_;pick_moved_=-1e9;toast(pick_sort_?12:11,now);}
+        else if(button==Button::Yes){
+            if(!instrument_.input({CommandKind::AssignMachine,selected_,0,0,pick_cursor_}))return false;
+            pick_flash_=now;toast(10,now);
+        }
+        return true;
+    }
+    // ---- SETTINGS ----
+    void open_settings(){set_return_=page_==View::Settings||page_==View::Boot?View::Source:page_;page_=View::Settings;set_screen_=0;set_cursor_=0;set_first_=0;set_confirm_=false;changed_=255;encoder_gestures_={};}
+    void leave_settings(){page_=set_return_;set_confirm_=false;changed_=255;encoder_gestures_={};}
+    void enter(int screen){set_screen_=screen;set_cursor_=0;set_first_=0;set_confirm_=false;}
+    void open_rename(){
+        InstrumentSnapshot st;instrument_.snapshot(st);bool end=false;
+        for(int i=0;i<ui::name_length;++i){int c=end?0:st.pattern_name[i];if(!c)end=true;c=std::toupper(c);name_[i]=(c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='-'||c=='.'||c=='/'||c==':'?char(c):' ';}
+        enter(3);name_scramble_time_=-1e9;name_spin_time_=-1e9;
+    }
+    static constexpr const char* name_chars=" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-./:";
+    void spin(int delta,double now){
+        int n=int(std::strlen(name_chars)),i=int(std::strchr(name_chars,name_[set_cursor_])-name_chars);
+        name_[set_cursor_]=name_chars[(i+delta+n)%n];name_spin_=delta>0?1:2;name_spin_time_=now;
+    }
+    bool commit_name(double now){
+        int last=-1;for(int i=0;i<ui::name_length;++i)if(name_[i]!=' ')last=i;
+        if(last<0){toast(14,now);return true;}
+        for(int i=0;i<=last;++i)if(!instrument_.input({CommandKind::NameChar,0,i,0,name_[i]}))return false;
+        if(!instrument_.input({CommandKind::NameChar,0,last+1,0,0}))return false;
+        toast(13,now);enter(0);set_cursor_=1;return true;
+    }
+    void option(int row,int delta,double now){
+        if(row==0)picker_style_=std::clamp(picker_style_+delta,0,1);
+        if(row==1)boot_anim_=delta>0;
+        (void)now;
+    }
+    bool settings_button(Button button,bool shift,double now){
+        bool up=button==Button::Up,down=button==Button::Down,left=button==Button::Left,right=button==Button::Right,yes=button==Button::Yes,no=button==Button::No;
+        if(button==Button::Setting){leave_settings();return true;}
+        if(set_screen_==0){
+            if(up||down)set_cursor_=std::clamp(set_cursor_+(down?1:-1),0,2);
+            if(no||left)leave_settings();
+            if(yes||right){if(set_cursor_==0){enter(1);set_cursor_=0;}else if(set_cursor_==1)open_rename();else enter(2);}
+        }else if(set_screen_==1){
+            if(set_confirm_){
+                if(left)set_ok_=0;
+                if(right)set_ok_=1;
+                if(no)set_confirm_=false;
+                if(yes){set_confirm_=false;
+                    if(set_ok_){int row=set_cursor_>>1;bool reload=set_cursor_&1;
+                        return request_storage(StorageAction(int(reload?StorageAction::ReloadWhole:StorageAction::SaveWhole)+row));}}
+                return true;
+            }
+            int r=set_cursor_>>1,c=set_cursor_&1;
+            if(up)r=std::max(0,r-1);
+            if(down)r=std::min(2,r+1);
+            if(left)c=0;
+            if(right)c=1;
+            set_cursor_=r*2+c;
+            if(no){enter(0);set_cursor_=0;}
+            if(yes){set_confirm_=true;set_ok_=0;}
+        }else if(set_screen_==2){
+            if(up||down)set_cursor_=std::clamp(set_cursor_+(down?1:-1),0,2);
+            if((left||right)&&set_cursor_<2)option(set_cursor_,right?1:-1,now);
+            if(yes&&set_cursor_==0)picker_style_^=1;
+            if(yes&&set_cursor_==1){if(!boot_anim_)boot_anim_=true;else start_boot(now,View::Settings);}
+            if(no){enter(0);set_cursor_=2;}
+        }else{
+            if(left)set_cursor_=std::max(0,set_cursor_-1);
+            if(right)set_cursor_=std::min(ui::name_length-1,set_cursor_+1);
+            if(up)spin(1,now);
+            if(down)spin(-1,now);
+            if(yes&&shift){ui::random_name(name_seed_,name_.data());set_cursor_=0;name_scramble_time_=now;}
+            else if(yes)return commit_name(now);
+            if(no){enter(0);set_cursor_=1;}
+        }
+        return true;
+    }
+    void settle_boot(double now){if(page_==View::Boot&&now-boot_start_>=boot_seconds)page_=boot_return_;}
 public:
     explicit Controller(Instrument& instrument):instrument_(instrument){}
     StorageRequest take_storage_request(){auto r=storage_request_;storage_request_={};return r;}
-    void storage_notice(int session,int code){close_window();window_=Window::Notice;window_owner_=session;notice_=code;}
+    // Storage results are toasts: 1 saved, 2 reloaded, 3 no saved pattern, 4 storage error. The host passes its clock (seconds).
+    void storage_notice(int session,int code){(void)session;if(code>=1&&code<=4)toast(5+code,last_now_);}
+    // Power-on (or SETTINGS > SYSTEM > BOOT ANIM preview): BURST runs for boot_seconds or until any button or encoder.
+    void start_boot(double now,View back=View::Source){if(!boot_anim_&&back==View::Source)return;boot_return_=back;boot_start_=now;page_=View::Boot;}
+    int picker_style() const {return picker_style_;}
+    void set_picker_style(int style){picker_style_=std::clamp(style,0,1);}
     void release(int session){ if(session>=0 && session<16){holds_[session]={};pending_[session]=0;encoder_gestures_[session]={};if(window_owner_==session)close_window();} }
     bool button(int session,Button button,bool down,double now) {
         int id=int(button);if(session<0||session>=16||id<0||id>=44)return false;
         auto& holds=holds_[session];auto& h=holds[id];
         if(down) {
             if(h.down)return true;
-            if(has_window(session)&&window_==Window::Notice)close_window();
+            last_now_=now;settle_boot(now);
             h={true,false,false,selected_,now,++order_};
+            if(page_==View::Boot){page_=boot_return_;h.edited=true;return true;}   // any key skips the animation
             if(button==Button::Perform){
                 Window kind=holds[int(Button::Shift)].down?Window::Slide:Window::Accent;
                 bool same=has_window(session)&&window_==kind;close_window();
@@ -140,13 +238,13 @@ public:
                         }
                         return true;
                     }
-                }else
-                if(window_==Window::Storage){
-                    if(button==Button::No){if(storage_confirm_)storage_confirm_=false;else close_window();}
-                    if(!storage_confirm_){if(button==Button::Up)storage_cursor_=std::max(0,storage_cursor_-1);if(button==Button::Down)storage_cursor_=std::min(5,storage_cursor_+1);}
-                    if(button==Button::Yes){if(storage_confirm_)return request_storage(static_cast<StorageAction>(int(StorageAction::SaveWhole)+storage_cursor_));storage_confirm_=true;}
                 }else if(button==Button::No||button==Button::Yes)close_window();
                 return true;
+            }
+            if(page_==View::Settings){
+                bool page_key=button==Button::Source||button==Button::Trigger||button==Button::Filter||button==Button::Amp||button==Button::Fx||button==Button::Mod;
+                if(!page_key){h.edited=true;if(id>=7&&id<23)return true;return settings_button(button,holds[int(Button::Shift)].down,now);}
+                leave_settings();
             }
             if(button==Button::Trigger && holds[int(Button::Shift)].down && page_!=View::Picker){
                 h.edited=true;encoder_gestures_={};changed_=255;
@@ -164,21 +262,10 @@ public:
                 }
             }
             if(button==Button::Source && holds[int(Button::Shift)].down){open_picker();return true;}
-            if(page_==View::Picker){
-                if(button==Button::Up)move(-1);
-                if(button==Button::Down)move(1);
-                int last=folder_==0?2:1;
-                if(button==Button::Left)column_=std::max(0,column_-1);
-                if(button==Button::No){if(column_==0)page_=View::Source;else --column_;}
-                if(button==Button::Right)column_=std::min(last,column_+1);
-                if(button==Button::Yes){
-                    if(!instrument_.input({CommandKind::AssignMachine,selected_,0,0,folder_==0?machine_index():m2k_indices[cursor_]}))return false;page_=View::Source;
-                }
-                return true;
-            }
+            if(page_==View::Picker){h.edited=true;return picker_button(button,holds[int(Button::Shift)].down,now);}
             if(button==Button::Setting){
                 if(holds[int(Button::Shift)].down)return request_storage(StorageAction::SaveWhole);
-                close_window();window_=Window::Storage;window_owner_=session;storage_cursor_=0;storage_confirm_=false;
+                close_window();open_settings();
                 for(auto& hs:holds_)for(auto& held:hs)if(held.down)held.edited=true;
                 return true;
             }
@@ -235,7 +322,8 @@ public:
     bool encoder(int session,int control,int delta,double now) {
         if(session<0||session>=16||control<0||control>8)return false;
         if(!delta)return true;
-        if(has_window(session)&&window_==Window::Notice)close_window();
+        last_now_=now;settle_boot(now);
+        if(page_==View::Boot){page_=boot_return_;return true;}
         if(has_window(session)&&(window_==Window::Accent||window_==Window::Slide)){
             if(control==8){
                 if(window_==Window::Accent){InstrumentSnapshot st;instrument_.snapshot(st);win_flash_=now;return instrument_.input({CommandKind::AccentAmount,0,0,0,std::clamp(st.accent_amount+(delta>0?1:-1),0,15)});}
@@ -244,10 +332,18 @@ public:
             return true;
         }
         if(has_window(session)){
-            if(window_==Window::Storage&&control==8&&!storage_confirm_)storage_cursor_=std::clamp(storage_cursor_+(delta>0?1:-1),0,5);
             return true;
         }
-        if(page_==View::Picker){if(control==8)move(delta>0?1:-1);return true;}
+        if(page_==View::Picker){if(control==8)pick_move(delta>0?1:-1,now);return true;}
+        if(page_==View::Settings){
+            if(control!=8)return true;
+            int d=delta>0?1:-1;
+            if(set_screen_==0||(set_screen_==1&&!set_confirm_))set_cursor_=std::clamp(set_cursor_+d,0,set_screen_?5:2);
+            else if(set_screen_==1)set_ok_=d>0;
+            else if(set_screen_==2){if(set_cursor_<2)option(set_cursor_,d,now);}
+            else spin(d,now);
+            return true;
+        }
         if(page_==View::Seq&&control<8){seq_sync();seq_.encoder(control,delta>0?1:-1,now*1000);seq_apply();return true;}
         int value=delta>0?1:0;
         bool mixer=page_==View::Mixer1||page_==View::Mixer2;
@@ -273,10 +369,18 @@ public:
         changed_=control;changed_until_=now+2;return true;
     }
     ControlView view(int session,double now) const {
-        ControlView v{};v.recording=recording_;v.selected=selected_;v.view=selected_;v.edit_step=-1;v.page=int(page_);v.changed=now<changed_until_?changed_:255;v.folder=folder_;v.cursor=cursor_;v.family=family_;v.column=column_;v.window=has_window(session)?int(window_):0;
+        ControlView v{};v.recording=recording_;v.selected=selected_;v.view=selected_;v.edit_step=-1;v.page=int(page_);v.changed=now<changed_until_?changed_:255;v.window=has_window(session)?int(window_):0;
         {auto d=seq_.display(now*1000);v.seq_mode=d.mode;v.seq_sel=d.sel;v.seq_live=d.live;v.seq_pick=d.pick;v.seq_folder=d.pick_folder;v.seq_item=d.pick_item;v.seq_column=d.pick_column;
          v.seq_value0=d.values[0];v.seq_value1=d.values[1];v.seq_value2=d.values[2];v.seq_value3=d.values[3];v.toast=d.toast;v.toast_age=d.toast_age;}
-        if(has_window(session))v.pending=window_==Window::Mute?int(pending_[session]):window_==Window::Storage?storage_cursor_+(storage_confirm_?8:0):notice_;
+        if(has_window(session)&&window_==Window::Mute)v.pending=int(pending_[session]);
+        auto age10=[now](double t){double a=(now-t)*100;return a<0||a>=255?255:int(a);};
+        if(page_==View::Boot&&now-boot_start_>=boot_seconds)v.page=int(boot_return_);
+        v.boot_ms=int(std::clamp((now-boot_start_)*1000,0.0,65535.0));
+        v.folder=picker_style_|(pick_sort_<<1);v.cursor=pick_cursor_;v.family=pick_prev_;v.column=age10(pick_moved_);v.pick_flash=age10(pick_flash_);
+        v.set_screen=set_screen_;v.set_cursor=set_cursor_;v.set_first=set_first_;v.set_confirm=set_confirm_;v.set_ok=set_ok_;v.set_picker=picker_style_;v.set_boot=boot_anim_;
+        for(int i=0;i<ui::name_length;++i)v.name[i]=name_[i];
+        v.name_spin=name_spin_;v.name_spin_age=age10(name_spin_time_);v.name_scramble_age=age10(name_scramble_time_);
+        {double age=(now-ui_toast_time_)*1000;if(ui_toast_&&age>=0&&age<65535&&(!v.toast||age<v.toast_age)){v.toast=ui_toast_;v.toast_age=int(age);}}
         if(has_window(session)&&(window_==Window::Accent||window_==Window::Slide)){
             InstrumentSnapshot st;instrument_.snapshot(st);bool accent=window_==Window::Accent;const auto& a=accent?st.accent:st.slide;
             int track=win_scope_?win_track_:selected_;

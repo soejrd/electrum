@@ -23,6 +23,15 @@ export function packState(state) {
   bytes[111]=(state.winSteps??0)&255;bytes[112]=(state.winSteps??0)>>8;bytes[113]=(state.winOwn??0)&255;bytes[114]=(state.winOwn??0)>>8;
   const wage=Math.min(65535,state.winAge??65535);bytes[115]=wage&255;bytes[116]=wage>>8;
   for(let i=0;i<16;i++)bytes[117+i]=state.winValues?.[i]??255;
+  // Picker YES flash (view 2), BURST boot clock (view 16) and SETTINGS (view 17) reuse the SEQ / window bytes of other views.
+  bytes[91]=state.pickerFlash??255;
+  if(state.viewId===16){const ms=Math.min(65535,state.bootMs??0);bytes[92]=ms&255;bytes[93]=ms>>8;}
+  if(state.viewId===17){
+    bytes[92]=state.setScreen??0;bytes[93]=state.setCursor??0;bytes[94]=state.setFirst??0;bytes[95]=state.setConfirm?1:0;bytes[96]=state.setOk?1:0;
+    bytes[97]=state.setPicker??0;bytes[98]=state.setBoot??0;
+    for(let i=0;i<12;i++)bytes[107+i]=(state.name??'').charCodeAt(i)||32;
+    bytes[119]=state.nameSpin??0;bytes[120]=state.nameSpinAge??255;bytes[121]=state.nameScrambleAge??255;
+  }
   return bytes;
 }
 export function renderBytes(bytes) {

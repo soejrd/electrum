@@ -189,50 +189,8 @@ static void mixer_bars(uint8_t *fb,const uint8_t *s,int view){
         number(fb,selected&&i==7?hx+6:x+2,59,selected?value:(unsigned)(i+1+(view==MD_VIEW_MIXER2?8:0)),!selected);
     }
 }
-/* Picker: macOS-style columns (roots > families > voices) next to the track header. */
 static int same_text(const char* a,const char* b){while(*a&&*a==*b){++a;++b;}return *a==*b;}
-static const char *const md_short[][2]={{"BD","KICK"},{"SD","SNARE"},{"XT","TOM"},{"CP","CLAP"},{"RS","RIM"},{"CB","BELL"},{"CH","CHAT"},{"OH","OHAT"},{"CY","CYMBL"},{"MA","MARACA"},{"CL","CLAVE"},{"XC","CONGA"},{"B2","KICK2"},{"MT","MTOM"},{"ML","METAL"},{"RC","RIDE"},{"CC","CRASH"},{"HH","HIHAT"}};
-static void col_row(uint8_t *fb,int x,int y,int w,const char *label,const char *name,int cursor,int path,int chev,int assigned){
-    if(cursor)rrect(fb,x,y,w,9,1);else if(path){rrect(fb,x,y,w,9,1);rect(fb,x+1,y+1,w-2,7,0);}
-    int on=cursor?0:1;
-    textp(fb,x+2,y+2,label,on);
-    if(name&&name[0])textp(fb,x+2+textp_width(label)+4,y+2,name,on);
-    if(chev)for(int r=0;r<5;r++)pixel(fb,x+w-5+(r<4-r?r:4-r),y+2+r,on);
-    if(assigned)rect(fb,x+w-(chev?9:6),y+3,3,3,cursor?0:1);
-}
-static void picker(uint8_t *fb,const uint8_t *s) {
-    int machine=0;for(unsigned i=0;i<sizeof machines/sizeof *machines;i++)if(machines[i].id==s[3])machine=(int)i;
-    header_for(fb,s,machines[machine].family,machines[machine].role);
-    textp(fb,20,1,"MACHINE",1);
-    rect(fb,96,0,15,7,1);rect(fb,112,0,16,7,1);
-    char count_label[4]={(char)((s[0]==2||s[0]>=6)&&s[39]>=1&&s[39]<=8?'0'+s[39]:'-'),':','8',0};
-    text(fb,96,1,count_label,0,4);number(fb,119,1,(unsigned)(s[10]|((unsigned)s[11]<<8))/10,0);
-    char assigned_name[24]={0};int n=0;
-    const char* part=machines[machine].family;while(*part&&n<16)assigned_name[n++]=*part++;
-    if(n&&assigned_name[n-1]!='+')assigned_name[n++]='-';
-    part=machines[machine].role;while(*part&&n<22)assigned_name[n++]=*part++;
-    int folder=s[41]==1?1:0,focus=s[44],family=s[43]<3?s[43]:0;
-    const char fam_letter=family==0?'T':family==1?'E':'P';
-    int count=0;const char *list[64];
-    if(folder==1){for(unsigned i=0;i<sizeof m2k_picker_names/sizeof *m2k_picker_names&&count<64;i++)list[count++]=m2k_picker_names[i];}
-    else for(unsigned i=0;i<sizeof md_picker_names/sizeof *md_picker_names&&count<64;i++)if(md_picker_names[i][0]==fam_letter)list[count++]=md_picker_names[i];
-    int cursor=s[42];if(cursor>=count)cursor=0;
-    int voice_col=folder==1?1:2;
-    const int xs[3]={20,45,72};int ws[3]={22,24,49};if(folder==1)ws[1]=76;
-    const char *roots[2]={"MD","M2K"},*families[3]={"TRX","EFM","PI"};
-    for(int i=0;i<2;i++)col_row(fb,xs[0],10+i*10,ws[0],roots[i],"",focus==0&&folder==i,folder==i&&focus>0,1,0);
-    if(folder==0)for(int i=0;i<3;i++)col_row(fb,xs[1],10+i*10,ws[1],families[i],"",focus==1&&family==i,family==i&&focus>1,1,0);
-    int first=cursor>=5?cursor-4:0;
-    for(int r=0;r<5&&first+r<count;r++){
-        int i=first+r;const char *full=list[i],*label=full;
-        if(folder==0){const char *dash=full;while(*dash&&*dash!='-')dash++;if(*dash)label=dash+1;}
-        const char *name="";
-        if(folder==0)for(unsigned k=0;k<sizeof md_short/sizeof *md_short;k++)if(same_text(label,md_short[k][0]))name=md_short[k][1];
-        col_row(fb,xs[voice_col],10+r*10,ws[voice_col],label,name,focus==voice_col&&i==cursor,0,0,same_text(full,assigned_name));
-    }
-    rect(fb,43,8,1,56,1);if(folder==0)rect(fb,70,8,1,56,1);
-    scrollbar(fb,122,8,53,count,cursor,5);
-}
+#include "ui.h"
 static const char *const long_names[][2]={{"PTCH","PITCH"},{"DEC","DECAY"},{"NOIS","NOISE"},{"NDEC","NDECY"},{"RDEC","RDECY"},{"MFRQ","MFREQ"},{"MDEC","MDECY"},{"MFB","MFDBK"},{"HARM","HARMN"},{"TENS","TENSN"},{"DAMP","DAMPN"},{"WDTH","WIDTH"},{"CURV","CURVE"},{"STRC","STRCT"},{"EXCT","EXCIT"},{"SNAP","SNAPY"},{"DIST","DISTO"},{"TUNE","TUNE"},{"CLIP","CLIPS"},{"GRNS","GRAIN"},{"GLEN","GLENG"}};
 static const char *long_label(const char *label){
     for(unsigned i=0;i<sizeof long_names/sizeof *long_names;i++)if(same_text(label,long_names[i][0]))return long_names[i][1];
@@ -246,7 +204,9 @@ static int render_view(const uint8_t *s,uint8_t *fb) {
     for(int i=0;i<1024;i++) fb[i]=0;
     if(s[0]!=2 && s[0]!=3 && s[0]!=4 && s[0]!=5 && s[0]!=6) { text(fb,4,25,"STATE VERSION",1,5); return -1; }
     if(!s[1]) { text(fb,4,25,"DISCONNECTED",1,5); return 0; }
-    if(s[0]>=4 && s[40]==MD_VIEW_PICKER){picker(fb,s);return 0;}
+    if(s[0]>=4 && s[40]==MD_VIEW_PICKER)return picker_view(fb,s);
+    if(s[0]>=6 && s[40]==MD_VIEW_BOOT){boot_view(fb,s[92]|(s[93]<<8));return 0;}
+    if(s[0]>=6 && s[40]==MD_VIEW_SETTINGS)return settings_view(fb,s);
     int machine=machine_of(s);
     if(machine<0) { text(fb,4,25,"UNKNOWN MACHINE",1,5); return -2; }
     header_for(fb,s,machines[machine].family,machines[machine].role);
@@ -377,38 +337,15 @@ static void compose_pages(uint8_t *fb,const uint8_t *s){
         if(i>=tiles)tile=-1;
         if(tile>=0)invert(fb,20+(tile%4)*27,tile<4?11:39,24,19);
     }
-    toast_overlay(fb,s[99],s[100]|(s[101]<<8));
+    toast_overlay(fb,s);
 }
 /* Overlay composition is independent of the underlying view. */
 int md_source_render(const uint8_t s[MD_DISPLAY_STATE_BYTES],uint8_t fb[MD_DISPLAY_BYTES]){
     int result=render_view(s,fb);
-    if(!result&&s[1]&&s[0]>=6&&view_of(s)!=MD_VIEW_PICKER)compose_pages(fb,s);
+    if(!result&&s[1]&&s[0]>=6&&view_of(s)!=MD_VIEW_PICKER&&view_of(s)<=MD_VIEW_SEQ)compose_pages(fb,s);
     if(result || !s[1] || s[0]<4 || !s[45])return result;
-    if(s[45]==2){
-        const char* labels[]={"SAVE PATTERN","SAVE KIT","SAVE SEQUENCE","RELOAD PATTERN","RELOAD KIT","RELOAD SEQUENCE"};
-        int value=s[48],cursor=value&7;if(cursor>5)return -4;
-        rrect(fb,8,3,112,59,1);rect(fb,9,4,110,57,0);
-        if(value&8){text(fb,18,15,labels[cursor],1,5);text(fb,18,31,"YES CONFIRM",1,5);text(fb,18,43,"NO CANCEL",1,5);}
-        else for(int i=0;i<6;++i){if(i==cursor)rect(fb,11,6+i*9,106,8,1);text(fb,14,7+i*9,labels[i],i!=cursor,5);}
-        return result;
-    }
     if((s[45]==4||s[45]==5)&&s[0]>=6){step_window(fb,s,s[45]==5);return result;}
-    if(s[45]==3){
-        const char* labels[]={"","SAVED","RELOADED","NO SAVED PATTERN","STORAGE ERROR"};
-        int code=s[48];if(code<1||code>4)return -4;
-        rrect(fb,9,20,110,25,1);rect(fb,10,21,108,23,0);text(fb,15,30,labels[code],1,5);
-        return result;
-    }
     if(s[45]!=1)return -4;
-    rect(fb,9,12,110,41,0);rrect(fb,10,13,108,39,1);rect(fb,11,14,106,37,0);
-    text(fb,54,17,"MUTE",1,5);
-    unsigned muted=s[46]|(s[47]<<8),pending=s[48]|(s[49]<<8);
-    for(int i=0;i<16;i++){
-        int x=16+i*6,y=29;unsigned bit=1u<<i;
-        if(pending&bit){if(muted&bit){rect(fb,x,y+2,5,1,1);rect(fb,x+2,y,1,5,1);}else for(int k=0;k<5;k++){pixel(fb,x+k,y+k,1);pixel(fb,x+4-k,y+k,1);}}
-        else if(muted&bit)rect(fb,x,y+2,4,1,1);
-        else {rect(fb,x,y,5,5,1);rect(fb,x+1,y+1,3,3,0);}
-        if(i%4==0)number(fb,x+2,38,i+1,1);
-    }
+    mute_window(fb,s[46]|(s[47]<<8),s[48]|(s[49]<<8));
     return result;
 }

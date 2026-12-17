@@ -28,7 +28,9 @@ with tempfile.TemporaryDirectory() as directory:
         for ident in reversed(ids):event(ident,False)
     def capture():return json.loads(app.pattern_transfer())
     def edit():app.command(2,track=0,control=0,value=1);flush()
-    def notice():return app.call('storage')['snapshot']['display']['pendingMuteMask']
+    def notice(): # storage results are toasts: 6 SAVED, 7 RELOADED, 8 NO SAVED PATTERN, 9 STORAGE ERROR
+        return {6:1,7:2,8:3,9:4}.get(app.call('storage')['snapshot']['display']['toast'],0)
+    def view():return app.call('storage')['snapshot']['display']['viewId']
     try:
         initial=capture()
         # Missing restore point is harmless and visible.
@@ -43,18 +45,20 @@ with tempfile.TemporaryDirectory() as directory:
         before=capture();chord('source','no');after=capture()
         assert after['kit']==temporary['kit'];assert after['sequence']==before['sequence']
         chord('trigger','no');assert capture()['sequence']['tracks'][0]['trigger']==temporary['sequence']['tracks'][0]['trigger']
-        # SETTINGS rows, confirmation and cancel: no modal editing leaks.
-        tap('setting');assert app.call('storage')['snapshot']['display']['windowId']==2
-        tap('down');tap('yes') # save kit, confirmation
-        before=capture();tap('step-4');assert capture()==before
-        tap('no');tap('no') # cancel confirmation, close
-        assert app.call('storage')['snapshot']['display']['windowId']==0
+        # SETTINGS > PATTERN grid, confirmation and cancel: no modal editing leaks.
+        tap('setting');assert view()==17 and app.call('storage')['snapshot']['display']['setScreen']==0
+        tap('yes');assert app.call('storage')['snapshot']['display']['setScreen']==1
+        tap('down');tap('yes') # KIT / SAVE, confirmation (CANCEL selected)
+        assert app.call('storage')['snapshot']['display']['setConfirm']==1
+        before=capture();tap('step-4');tap('yes');assert capture()==before # YES on CANCEL does nothing
+        tap('yes');tap('no') # confirmation again, NO closes it
+        assert app.call('storage')['snapshot']['display']['setConfirm']==0
+        tap('no');tap('no');assert view()!=17 # PATTERN -> SETTINGS -> back to the page
         # Confirmed menu save and permanent menu reload are reachable physically.
-        tap('setting');tap('yes');tap('yes');assert notice()==1
+        tap('setting');tap('yes');tap('yes');tap('right');tap('yes');assert notice()==1;tap('setting');assert view()!=17
         menu_saved=capture();edit()
-        tap('setting')
-        for _ in range(3):tap('down')
-        tap('yes');tap('yes');assert notice()==2;assert capture()==menu_saved
+        tap('setting');tap('yes');tap('right');tap('yes');tap('right');tap('yes');assert notice()==2;assert capture()==menu_saved
+        tap('setting');assert view()!=17
         # Track-preset reload restores sound without touching its sequence.
         edit();before_track=capture();chord('track','step-1','no')
         assert capture()['kit']['tracks'][0]==temporary['kit']['tracks'][0]
