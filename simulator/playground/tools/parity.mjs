@@ -65,7 +65,8 @@ for (const ms of [3, 7, 109, 111, 359, 361, 419, 421, 65535]) states.push(pack({
 // SETTINGS (view 17): every screen, cursor, confirm and the RENAME wheel / scramble
 const name = [...'DUSTY KICK  '].map(c => c.charCodeAt(0));
 for (let screen = 0; screen < 5; screen++) for (let sel = 0; sel < 13; sel++) for (const modal of [0, 1]) {
-  const ext = {92: screen, 93: sel, 94: rnd(3), 95: modal, 96: rnd(2), 97: rnd(2), 98: rnd(2), 119: rnd(3), 120: [255, 0, 5, 9][rnd(4)], 121: [255, 0, 4, 20, 40][rnd(5)], ...time(rnd(100000)), 99: [0, 6, 7, 13, 14, 15][rnd(6)], 100: rnd(256)};
+  const ext = {92: screen, 93: sel, 94: rnd(3), 95: modal, 122: rnd(11), 123: rnd(5), 124: rnd(11), 125: rnd(9),
+    126: [0, 0, 1, 2, 3][rnd(5)], 127: [0, 3, 7, 13, 14, 255][rnd(6)], 128: rnd(5), 129: rnd(8), 130: rnd(3), 96: rnd(2), 97: rnd(2), 98: rnd(2), 119: rnd(3), 120: [255, 0, 5, 9][rnd(4)], 121: [255, 0, 4, 20, 40][rnd(5)], ...time(rnd(100000)), 99: [0, 6, 7, 13, 14, 15][rnd(6)], 100: rnd(256)};
   name.forEach((c, i) => ext[107 + i] = rnd(9) ? c : rnd(256));
   states.push(pack({viewId: 17, patternName: 'DEMO PATTERN'}, ext));
 }

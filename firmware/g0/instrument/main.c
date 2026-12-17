@@ -52,8 +52,32 @@ static void scan(void){
 
 /* ---- Lights: emitted red, green, blue in percent per enum light ---- */
 static const uint8_t light_level[10]={2,4,6,9,12,16,21,27,33,40}; /* of 255; 40 is the hard limit */
-static const uint8_t colour[LIGHTS][3]={{0,0,0},{70,15,0},{0,52,48},{0,52,48},{80,0,0},{55,34,0},{9,5,0},{45,28,0}};
-static unsigned brightness=4;
+/* SYSTEM > COLOURS: the diagnosis program's schemes, same names and order. Steps take a scheme's first colour,
+ * the page buttons its second, playhead and hits its third; RECORD stays red. CITRUS is the original look. */
+static const uint8_t scheme[8][3][3]={
+    {{82,18,0},{62,38,0},{0,52,48}},  /* citrus */   {{95,5,0},{82,18,0},{70,30,0}},  /* ember */
+    {{72,28,0},{50,20,0},{74,30,4}},  /* amber */    {{0,52,48},{0,25,75},{0,65,35}}, /* lagoon */
+    {{0,45,55},{28,36,36},{0,30,70}}, /* ice */      {{80,20,0},{75,4,21},{42,0,58}}, /* dusk */
+    {{0,75,25},{45,50,5},{0,52,48}},  /* mint */     {{100,0,0},{0,100,0},{0,0,100}}};/* rainbow */
+static uint8_t colour[LIGHTS][3];
+static void use_colours(unsigned n){
+    const uint8_t (*c)[3]=scheme[n&7u];
+    for(unsigned k=0;k<3;++k){
+        colour[LIGHT_OFF][k]=0; colour[LIGHT_TRIG][k]=(uint8_t)(c[0][k]*85u/100u); colour[LIGHT_PLAYHEAD][k]=colour[LIGHT_HIT][k]=c[2][k];
+        colour[LIGHT_RECORD][k]=k?0:80; colour[LIGHT_PAGE][k]=(uint8_t)(c[1][k]*90u/100u); colour[LIGHT_DIM][k]=(uint8_t)(c[0][k]/9u);
+        colour[LIGHT_LEVEL][k]=(uint8_t)(c[1][k]*72u/100u);
+    }
+}
+/* The look, kept in the settings store shared with the diagnosis program (bytes 1..4 of its record) and set from
+ * SETTINGS > SYSTEM: display level 0..9, screen saver 0 OFF / 1 / 5 / 15 minutes, LED level 0..9, LED colours 0..7. */
+static unsigned display_level=4,saver,brightness=4,colours,inverted;
+static const uint8_t saver_minutes[4]={0,1,5,15};
+/* "!sDDSSLLCCKK", once a second, so that the Seed's menu starts from what is kept here. */
+static void tell_look(void){
+    const unsigned v[4]={display_level,saver,brightness,colours}; uint8_t sum=0; text("!s");
+    for(unsigned i=0;i<4;++i)for(unsigned d=0;d<2;++d){ const char c="0123456789ABCDEF"[(v[i]>>(d?0:4))&15u]; sum=link_check(sum,(uint8_t)c); put(c); }
+    put("0123456789ABCDEF"[sum>>4]); put("0123456789ABCDEF"[sum&15]); put('\n');
+}
 static void output(int on){
     static unsigned phase; static const uint8_t threshold[4]={0,2,1,3};
     phase=(phase+1)&3;
@@ -72,17 +96,16 @@ int main(void){
     panel_start(); dim_run_led(); /* waits 2 s for an update request, reading plainly */
     matrix_start();
     new_line(); text("MD instrument panel"); new_line();
-    unsigned contrast=5,inverted=0,sleep_minutes=0; /* as set on the diagnosis Settings screen */
-    Record r;
-    if(store_load(&r)){
-        static const uint8_t minutes[4]={0,1,5,15};
-        if(r.byte[1]<10)contrast=r.byte[1]+1u;
-        inverted=r.byte[2]&1u; sleep_minutes=minutes[r.byte[2]>>1&3u]; if(r.byte[3]<10)brightness=r.byte[3];
+    Record kept={.byte={0,4,0,4,0,0,2,0}}; /* the diagnosis program's defaults */
+    if(store_load(&kept)){
+        if(kept.byte[1]<10)display_level=kept.byte[1];
+        inverted=kept.byte[2]&1u; saver=kept.byte[2]>>1&3u; if(kept.byte[3]<10)brightness=kept.byte[3]; if(kept.byte[4]<8)colours=kept.byte[4];
     }
-    oled_look(contrast,(int)inverted,0); oled_start();
+    use_colours(colours);
+    oled_look(display_level+1u,(int)inverted,0); oled_start();
     static uint8_t frame_buffer[1024];
-    uint32_t frame=ms(),drawn=frame,checked=frame,beat=frame,reported=frame,slowest=0,shown=0,listening=frame;
-    int on=power_ok(),bad=0,asleep=0;
+    uint32_t frame=ms(),drawn=frame,checked=frame,beat=frame,reported=frame,slowest=0,shown=0,listening=frame,looked=frame,changed_at=0;
+    int on=power_ok(),bad=0,asleep=0,unsaved=0;
     rx_dma(1); touched_at=ms();
     for(;;){
         poll();
@@ -101,10 +124,22 @@ int main(void){
         frame=t;
         scan();
         if(ms()-told_at>=250)tell();
+        if(t-looked>=1000){ looked=t; tell_look(); }
+        /* SETTINGS > SYSTEM shows the look it edits (bytes 122..125): take it at once, keep it once it rests for 2 s. */
+        if(connected&&screen[0]>=6&&screen[40]==17&&screen[122]<10&&screen[123]<4&&screen[124]<10&&screen[125]<8&&
+           (screen[122]!=display_level||screen[123]!=saver||screen[124]!=brightness||screen[125]!=colours)){
+            display_level=screen[122]; saver=screen[123]; brightness=screen[124]; colours=screen[125];
+            use_colours(colours); oled_look(display_level+1u,(int)inverted,asleep); unsaved=1; changed_at=t;
+        }
         if(t-checked>=100){ checked=t; bad=power_ok()?0:bad+1; on=bad<2; } /* two bad readings blank the LEDs */
+        const unsigned sleep_minutes=saver_minutes[saver];
         const int rest=sleep_minutes&&ms()-touched_at>=sleep_minutes*60000u;
-        if(rest!=asleep){ asleep=rest; redraw=1; oled_look(contrast,(int)inverted,asleep); } /* the waking press counts */
+        if(rest!=asleep){ asleep=rest; redraw=1; oled_look(display_level+1u,(int)inverted,asleep); } /* the waking press counts */
         output(on);
+        if(unsaved&&on&&t-changed_at>=2000){ /* the LED data line is idle here */
+            unsaved=0; kept.byte[1]=(uint8_t)display_level; kept.byte[2]=(uint8_t)(inverted|saver<<1); kept.byte[3]=(uint8_t)brightness; kept.byte[4]=(uint8_t)colours;
+            text(store_save(kept)?"look saved":"LOOK NOT SAVED"); new_line();
+        }
         if(t-beat>=500){ beat=t; oled_check(); }
         if(t-reported>=10000){
             volts("USB in ",vbus_mv); volts("Seed 3V3 ",seed_mv); text(on?"power ok":"POWER CHECK FAILED, LEDs off"); new_line();

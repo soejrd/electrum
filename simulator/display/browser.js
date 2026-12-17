@@ -31,6 +31,8 @@ export function packState(state) {
     bytes[97]=state.setPicker??0;bytes[98]=state.setBoot??0;
     for(let i=0;i<12;i++)bytes[107+i]=(state.name??'').charCodeAt(i)||32;
     bytes[119]=state.nameSpin??0;bytes[120]=state.nameSpinAge??255;bytes[121]=state.nameScrambleAge??255;
+    bytes[122]=state.setDisplay??4;bytes[123]=state.setSaver??0;bytes[124]=state.setLeds??4;bytes[125]=state.setColours??0;
+    bytes[126]=state.slideDir??0;bytes[127]=state.slideAge??255;bytes[128]=state.slideScreen??0;bytes[129]=state.slideCursor??0;bytes[130]=state.slideFirst??0;
   }
   return bytes;
 }

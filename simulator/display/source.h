@@ -34,7 +34,9 @@ enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD
  111..112 steps shown (bit per step), 113..114 tracks with their own pattern, 115..116 level chip age in ms (shown below 1000), 117..132 slide values (255 none);
  BOOT (view 16, v6): 92..93 ms since power-on (BURST, done after 1730). SETTINGS (view 17, v6): 92 screen (0 SETTINGS, 1 PATTERN, 2 SYSTEM,
  3 RENAME), 93 cursor (list row, PATTERN cell row*2+column, RENAME character), 94 first row, 95 confirm open, 96 confirm on OK, 97 picker style,
- 98 boot animation, 107..118 RENAME characters, 119 wheel direction (1 up, 2 down), 120 wheel and 121 SHIFT+YES ages (10 ms, 255 none).
+ 98 boot animation, 107..118 RENAME characters, 119 wheel direction (1 up, 2 down), 120 wheel and 121 SHIFT+YES ages (10 ms, 255 none),
+122 display level (0..9), 123 screen saver (0 OFF, 1 1 MIN, 2 5 MIN, 3 15 MIN), 124 LED level (0..9), 125 LED colours (0..7),
+126 slide direction (0 none, 1 deeper, 2 back), 127 slide age (10 ms, done at 14), 128..130 screen, cursor and first row it left.
  toast on any view: 99 id (0 none, 1 SEQ WRITTEN, 2 LIVE ON, 3 LIVE OFF, 4 UNDONE, 5 CLEARED, 6 SAVED, 7 RELOADED, 8 NO SAVED PATTERN, 9 STORAGE ERROR,
  10 ASSIGNED = "TRACK nn  FAM ROLE" from bytes 2/3, 11 SORT BY SOUND, 12 SORT BY ENGINE, 13 RENAMED, 14 NAME IS EMPTY, 15 SETTING SAVED), 100..101 age in ms (shown below 1500).
  Pages with page dials (TRIGGER, FILTER, RESONATOR, AMP, FX, DELAY, REVERB, MASTER, LFO 1/2) draw them over the base frame; locks are
