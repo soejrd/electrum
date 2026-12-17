@@ -7,6 +7,24 @@
 
 static daisy::DaisySeed seed;
 using Log = daisy::Logger<daisy::LOGGER_EXTERNAL>; // USB_HS header pins, routed to J1
+#include <cstdarg>
+#include <cstdio>
+// A line to the computer that never waits: dropped when USB is still busy or nobody
+// reads. Log::PrintLine spins until the host takes the data, which stalled the main
+// loop (and the panel link) for seconds when no terminal was reading.
+static void say(const char* format, ...) {
+    static char lines[4][256];
+    static unsigned next = 0;
+    char* line = lines[next];
+    va_list va; va_start(va, format);
+    int n = std::vsnprintf(line, sizeof lines[0] - 2, format, va);
+    va_end(va);
+    if(n < 0) return;
+    if(n > int(sizeof lines[0]) - 3) n = sizeof lines[0] - 3;
+    line[n++] = '\r'; line[n++] = '\n';
+    static daisy::UsbHandle usb; // the logger's port; sending needs no Init of its own
+    if(usb.TransmitExternal(reinterpret_cast<std::uint8_t*>(line), std::size_t(n)) == daisy::UsbHandle::Result::OK) next = (next + 1) & 3u;
+}
 
 static char line[16];
 static volatile bool line_ready = false;
@@ -104,7 +122,7 @@ static void relay() { // panel firmware text, a line at a time
     static unsigned n = 0;
     std::uint8_t b;
     while(panel.receive(b, 0)) {
-        if(b == '\n' || n == sizeof text - 1) { text[n] = 0; if(n && !panel_line(text)) Log::PrintLine("panel| %s", text); n = 0; }
+        if(b == '\n' || n == sizeof text - 1) { text[n] = 0; if(n && !panel_line(text)) say("panel| %s", text); n = 0; }
         else if(b >= 32 && b < 127) text[n++] = char(b);
     }
     if(USART1->ISR & USART_ISR_ORE) USART1->ICR = USART_ICR_ORECF;

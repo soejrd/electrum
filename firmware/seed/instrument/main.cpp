@@ -131,9 +131,9 @@ int main() {
         }
         if(now_ms - reported >= 10000) {
             reported = now_ms;
-            if(ready) Log::PrintLine("audio| avg %d%% peak %d%% hits %u  panel reports %u damaged %u  longest loop %u us", int(load.GetAvgCpuLoad() * 100),
+            if(ready) say("audio| avg %d%% peak %d%% hits %u  panel reports %u damaged %u  longest loop %u us", int(load.GetAvgCpuLoad() * 100),
                                      int(load.GetMaxCpuLoad() * 100), player->hits(), unsigned(reports), unsigned(damaged), unsigned(longest));
-            else Log::PrintLine("audio| VOICES FAILED TO START");
+            else say("audio| VOICES FAILED TO START");
             load.Reset(); reports = damaged = longest = 0;
         }
         if(!line_ready) continue;
