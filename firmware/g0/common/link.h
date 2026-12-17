@@ -1,0 +1,14 @@
+#pragma once
+/* Panel link, shared by the instrument programs on both chips. 115200 8N1.
+ *
+ * Seed to panel: LINK_START, type, payload, check. The panel shows the newest good
+ * packet of each type; the Seed repeats both, so a lost one heals by itself.
+ *   LINK_LIGHTS   one enum light per LED of the chain
+ *   LINK_SCREEN   display state of simulator/display/source.h (the panel adds the time)
+ * Panel to Seed, as a text line so that logging can share the wire:
+ *   !hXXXXXXXXXXXXCC   held switches, bit = SW number, 12 hex digits, then the check.
+ *   Sent twice on every change and every quarter second. */
+#include <stdint.h>
+enum { LINK_START=0xA5, LINK_LIGHTS='L', LINK_SCREEN='D', LINK_LIGHT_BYTES=26, LINK_SCREEN_BYTES=133 };
+enum light { LIGHT_OFF, LIGHT_TRIG, LIGHT_PLAYHEAD, LIGHT_HIT, LIGHT_RECORD, LIGHT_PAGE, LIGHT_DIM, LIGHT_LEVEL, LIGHTS };
+static inline uint8_t link_check(uint8_t sum,uint8_t byte){ sum=(uint8_t)(sum<<1|sum>>7); return (uint8_t)(sum+byte+0x3D); }

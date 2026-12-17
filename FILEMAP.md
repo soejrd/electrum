@@ -40,8 +40,14 @@
 | `firmware/machines.json` | Generated playable catalog (MD and M2K) |
 | `firmware/vendor-src/mono2k/` | Imported engines, license and provenance |
 | `firmware/docs/dependency-audit.*` | Generated private-table dependency inventory |
+| `firmware/g0/` | Panel STM32G0B1 bench programs: LED/power test, light show with button test, OLED diagnosis screens, shared `common/` |
+| `firmware/seed/g0-flasher/` | Seed program that loads the panel STM32 through USB-C |
+| `firmware/seed/instrument/`, `firmware/g0/instrument/` | The instrument on the board: program beats with the panel buttons ([use](firmware/seed/instrument/README.md)) |
+| `firmware/seed/panel-beat/` | Both chips together: step buttons play sixteen TRX beats; includes the panel loader |
+| `firmware/seed/voice-bench/` | Seed program that plays every MD and MONO2K/FM+ voice in turn and reports its share of the audio time ([use](firmware/seed/voice-bench/README.md)) |
 | `firmware/tests/` | Native checks |
 | `simulator/README.md` | Emulator launch and controls |
 | `simulator/display/README.md` | Shared display renderer and binary contract |
+| `simulator/voice-lab/` | Browser A/B of a voice: desktop (exact) against the trimmed Seed build, with knobs, crossfader and A−B ([use](simulator/voice-lab/README.md)) |
 | `reference/` | Source voices, manuals, panel artwork and datasheets |
 | `docs/archive/` | Historical hardware/prototype evidence; not current instructions |

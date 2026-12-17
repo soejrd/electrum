@@ -71,8 +71,11 @@ public:
         dl_=delay_memory;dr_=dl_+delay_len;pre_l_=reverb_memory;pre_r_=pre_l_+pre_len;
         float* p=pre_r_+pre_len;for(int i=0;i<4;++i){lines_[i]=p;p+=line_sizes[i];}
     }
-    void controls(const md::FxValues& delay,const md::FxValues& reverb,int bpm){
+    void tempo(const md::FxValues& delay,int bpm){
         delay_=std::clamp(unsigned(std::lround(44100.*60/bpm*delay[0]/32.)),1u,delay_len-1);
+    }
+    void controls(const md::FxValues& delay,const md::FxValues& reverb,int bpm){
+        tempo(delay,bpm);
         predelay_=std::min(pre_len-1,unsigned(std::lround(11025.f*reverb[0]/127.f)));
         delay_tone_.controls(delay[4],delay[5]);reverb_tone_.controls(reverb[4],reverb[5]);
         shelf_=1-std::exp(-6.2831853f*(200*std::pow(80.f,reverb[2]/127.f))/44100);

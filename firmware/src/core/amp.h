@@ -37,10 +37,43 @@ public:
         values_=v;bpm_=bpm;configured_=true;
     }
     void trigger(unsigned gate){level_=0;remaining_=gate;gated_=true;enter(1);}
+    // Closed until the next trigger: process() gives exact zero and only the
+    // tremolo phase would advance.
+    bool idle()const{return stage_==0&&!gated_&&level_==0;}
     float process(float in){return step(in);}
     // Block form: n calls of process() on a local copy, so the state stays in
     // registers instead of being reloaded around every output store.
-    void process(float* io,unsigned n){Amp a=*this;for(unsigned i=0;i<n;++i)io[i]=a.step(io[i]);*this=a;}
+    // Without tremolo and with a straight envelope (the defaults) the decay and
+    // idle stages run in short loops; every other case takes step().
+    void process(float* io,unsigned n){
+        if(depth_!=0||curve_!=1){Amp a=*this;for(unsigned i=0;i<n;++i)io[i]=a.step(io[i]);*this=a;return;}
+        unsigned i=0;
+        while(i<n){
+            // Samples before the gate runs out; step() handles that sample.
+            const unsigned count=gated_?std::min(n-i,remaining_):n-i;
+            if(!count||(stage_!=0&&stage_!=3)){io[i]=step(io[i]);++i;continue;}
+            const unsigned first=i,end=i+count;
+            const float volume=volume_,increment=increment_;float phase=phase_;
+            if(stage_==3){
+                const float start=start_,decay=decay_;float progress=progress_,level=level_;bool done=false;
+                while(i<end&&!done){
+                    progress=fast::min(1.f,progress+decay);level=start*(1-progress);
+                    io[i]=io[i]*level*volume;++i;
+                    phase+=increment;phase-=fast::floor(phase);
+                    done=progress>=1;
+                }
+                progress_=progress;level_=level;
+                if(gated_)remaining_-=i-first;
+                phase_=phase;
+                if(done){if(values_[2]==2&&gated_)enter(1);else stage_=0;}
+            }else{
+                const float level=level_;
+                for(;i<end;++i){io[i]=io[i]*level*volume;phase+=increment;phase-=fast::floor(phase);}
+                if(gated_)remaining_-=i-first;
+                phase_=phase;
+            }
+        }
+    }
 private:
 #if defined(__GNUC__)
     __attribute__((always_inline))

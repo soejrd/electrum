@@ -1,0 +1,28 @@
+:root { color-scheme: dark; --bg: #15171a; --panel: #1f2226; --line: #33373d; --text: #e6e6e6; --dim: #9aa0a6; --a: #5fb3ff; --b: #ffb35f; --d: #ff6b8a; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.4 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+header { padding: 16px 24px 0; }
+header h1 { margin: 0 0 4px; font-size: 20px; }
+header p { margin: 0; color: var(--dim); }
+main { padding: 8px 24px 24px; max-width: 960px; }
+.row { display: flex; align-items: center; gap: 12px; margin: 14px 0; flex-wrap: wrap; }
+button, select, input[type=number] { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font: inherit; }
+button:hover { border-color: var(--dim); cursor: pointer; }
+input[type=number] { width: 72px; }
+.tag { color: var(--b); font-size: 12px; }
+.encoders { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin: 18px 0; }
+.enc { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 4px 8px; text-align: center; user-select: none; cursor: ns-resize; touch-action: none; }
+.enc svg { width: 64px; height: 64px; display: block; margin: 0 auto; }
+.enc .name { font-weight: 600; letter-spacing: .04em; }
+.enc .value { color: var(--dim); font-variant-numeric: tabular-nums; }
+.enc.empty { opacity: .3; cursor: default; }
+.mix input[type=range] { width: 280px; }
+.ab { width: 48px; font-weight: 700; color: var(--a); }
+.ab.b { color: var(--b); }
+.meters { flex-direction: column; align-items: stretch; gap: 6px; }
+.meter { display: grid; grid-template-columns: 40px 1fr 80px; align-items: center; gap: 8px; }
+.meter div { height: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--a); }
+#mb { background: var(--b); } #md { background: var(--d); }
+.meter b { font-weight: 400; color: var(--dim); font-variant-numeric: tabular-nums; text-align: right; }
+#cpu, #hit { color: var(--dim); }

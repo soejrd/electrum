@@ -14,6 +14,18 @@ static double tone_energy(md::FxValues f,float hz){
     return energy;
 }
 int main(){
+    // Reset must discard ringing while preserving valid knob caches.
+    for(int model=0;model<=4;++model){
+        md::TrackFx used;
+        auto res=md::resonator_defaults;
+        res[0]=model;res[3]=90;res[7]=64;
+        md::FxValues preset={{12,92,32,0,0,50,86,24}};
+        used.controls(preset,res);used.reset();used.trigger(60);
+        for(int i=0;i<512;++i)used.process(.1f);
+        used.reset();used.trigger(60);
+        auto expected=impulse(preset,res,60,2048);
+        for(int i=0;i<2048;++i)assert(std::abs(used.process(i==0?.25f:0)-expected[i])<1e-6f);
+    }
     // Cached DaisySP bank is numerically identical to the original per-sample
     // BAND_PASS implementation for fixed coefficients.
     daisysp::ResonatorSvf<4> original,cached;original.Init();cached.Init();

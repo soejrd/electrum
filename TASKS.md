@@ -23,6 +23,7 @@ Milestone: a playable sixteen-track Seed Rev5 instrument with G0B1 panel, qualif
 | A07 | Project, bank and preset management | Implement project slots, 128 pattern working states, per-pattern temporary snapshots, project-wide mutes and preset/kit library/pool using the agreed requirements; extend single-pattern storage |
 | A05 | Ringing-tail/lock-only behavior | Owner decision; focused owner-approved examples before changing semantics |
 | H01 | Seed carrier audio bring-up/latency | Assembled carrier; qualify selected rate, full duplex, line and headphone loads, headroom/noise, volume/mute and loopback latency |
+| H02 | Headphone output (CN3) distortion | Deferred by the owner, 14 December 2026. Owner heard a square-wave-like chopping on CN3 while the line output CN2 sounded right; callback load 18% peak, volume 5. Cause unknown. Check with stereo headphones at low volume first (a mono plug grounds OUTR), then the PAM8908 supply, charge pump and soldering |
 | U01 | Stereo USB audio/MIDI | Seed Full Speed USB; close stream directions/rate/format, descriptors, buffers and clock feedback; sustained audio + MIDI/host/Reaper tests; sixteen-channel recording retired |
 | U02 | Shared-port firmware updates | Verify ROM DFU via preferred micro-USB link or Daisy extdfu for header USB; large-image QSPI boot/partition and interrupted-update recovery; G0 SWD/bootloader separately |
 | V03 | Playable-hardware acceptance | V01/P05/A03/H01; jam checklist, sustained load and owner review; USB acceptance reported separately |

@@ -24,3 +24,5 @@ The owner estimates the OLED standoffs at **5 mm diameter** and accepts the curr
 Provide footprints for SDA/SCL pull-ups to 3V3_PANEL (2.2 kΩ starting values for 400 kHz; check combined onboard pull-ups), fitting them only if needed after checking the module's onboard pull-ups and bus loading. Use display-off/sleep commands during [software standby](power.md#software-standby-and-wake); no OLED power switch is specified. Determine the I²C address with a scanner during bring-up. No external reset signal is exposed on the four-pin module.
 
 The supplied seller description recommends [Adafruit_SSD1305](https://github.com/adafruit/Adafruit_SSD1305). Adafruit documents that library for SSD1305 hardware; compatibility with this SSD1309 module must be tested, including initialization and column offsets. Check a full-screen border and text on the actual module before settling the display library.
+
+**Measured 12 December 2026:** the fitted module acknowledges at I2C address 0x3C and runs at 400 kHz without bus errors with the SSD1309 driver in [firmware/g0/common/oled.h](../../firmware/g0/common/oled.h).

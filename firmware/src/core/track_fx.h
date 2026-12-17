@@ -8,28 +8,40 @@ namespace md {
 // DaisySP Svf::Process (2x oversampled Chamberlin SVF, MIT, see
 // vendor-src/daisysp) reduced to what TrackFx uses: drive 0, low and high
 // outputs only, and state that can be set when a bypassed stage re-engages.
+// The two passes over one input are linear, so tune() combines them into one
+// state step. Its coefficients describe changes of the state, which keeps low
+// cutoffs as accurate in float as the two-pass form (worst error against
+// doubles -113 dB; the two-pass form reaches -109 dB).
 struct ChamberlinSvf {
-    float freq=.25f,damp=0,low=0,band=0;
+    float low=0,band=0;
+    float bu=0,bb=0,lu=0,lo=0,lb=0,ho=1,hb=0;
     void clear(){low=band=0;}
+    // Field by field: a plain struct copy goes through memory on the Seed.
+    ChamberlinSvf registers()const{
+        ChamberlinSvf r;r.low=low;r.band=band;r.bu=bu;r.bb=bb;r.lu=lu;r.lo=lo;r.lb=lb;r.ho=ho;r.hb=hb;return r;
+    }
+    void state(const ChamberlinSvf& r){low=r.low;band=r.band;}
+    void tune(float f,float damp){
+        const float k=damp+f,p=1-f*k,q=f*k*.5f;
+        bu=f*(1+p);bb=-f*(k*(1+p)+f);   // band change from (input-low) and band
+        lu=f*f;                         // low change; its band term is bu
+        lo=.5f*lu;lb=f*(1+.5f*p);       // mean of the two low outputs, minus low
+        ho=1-q;hb=-.5f*(k*(1+p)+f);     // mean of the two high outputs
+    }
     // One sample; returns the low (Low()) or high (High()) output.
     template<bool high_out> float process(float in){
-        float notch=in-damp*band;
-        float l=low+freq*band;
-        float h=notch-l;
-        float b=freq*h+band;
-        float out=.5f*(high_out?h:l);
-        notch=in-damp*b;
-        l=l+freq*b;
-        h=notch-l;
-        band=freq*h+b;low=l;
-        return out+.5f*(high_out?h:l);
+        const float u=in-low,b=band;
+        const float out=high_out?ho*u+hb*b:low+(lo*u+lb*b);
+        band=b+(bu*u+bb*b);
+        low=low+(lu*u+bu*b);
+        return out;
     }
 };
-// DaisySP OnePole::Process with the mode fixed at compile time.
+// DaisySP OnePole::Process (low-pass) in its equivalent integrator form.
 struct OnePoleLp {
-    float g=0,gi=1,state=0;
-    void set(float tan_g){g=tan_g;gi=1.f/(1.f+g);}
-    float process(float in){float lp=(g*in+state)*gi;state=g*(in-lp)+lp;return lp;}
+    float gain=0,state=0;
+    void set(float tan_g){gain=tan_g/(1.f+tan_g);}
+    float process(float in){const float v=(in-state)*gain,lp=state+v;state=lp+v;return lp;}
 };
 class TrackFx {
     ChamberlinSvf hp_,lp_;
@@ -39,6 +51,10 @@ class TrackFx {
     float damp_[4]{},apx_[4]{},apy_[4]{};
     float lengths_[4]{},from_lengths_[4]{},taps_[4]{},from_taps_[4]{},gains_[4]{};
     float freq_[8]{},q_[8]{},gain_[8]{};
+    // Seed builds (MD_VOICE_TRIM): the eight MODAL modes as direct-form band-passes
+    // with the mode gain folded in, about half the work of the SVF batches.
+    float mb_[8]{},ma1_[8]{},ma2_[8]{},my1_[8]{},my2_[8]{},mx1_=0,mx2_=0;
+    void modal_span(const float* excitation,float* wet,unsigned n);
     FxValues filter_=filter_defaults,reson_=resonator_defaults;
     unsigned clock_=0,write_=0,quiet_=0;
     int model_=0,fade_=0,note_=60,stage_=0;
@@ -57,6 +73,7 @@ class TrackFx {
     void resonator_coefficients();
     void clear_resonator();
     float resonator(float,unsigned clock);
+    template<int count> void delay_span(float*,unsigned);
     void control_step();
     template<bool drive,bool low,bool high> unsigned filter_span(float*,unsigned);
 public:
@@ -75,6 +92,8 @@ public:
     // state kept in registers (cheaper on the Seed than per-sample calls).
     void process(float* io,unsigned n);
     float envelope()const{return envelope_;}
+    // The filter envelope has run out, so it stays put until the next trigger.
+    bool envelope_done()const{return stage_!=1&&envelope_==0;}
     float high_cutoff()const{return hp_hz_;}
     float low_cutoff()const{return lp_hz_;}
     float resonator_note()const{return std::clamp(reson_[1]+key_,0.f,127.f);}

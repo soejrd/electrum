@@ -256,6 +256,7 @@ public:
         }
         std::memcpy(&out,scalars.data(),sizeof out);
     }
+    InstrumentSnapshot look() const {InstrumentSnapshot s;snapshot(s);return s;}
     bool input(Command c) {
         if(int(c.kind)<0 || int(c.kind)>21 || c.track<0 || c.track>=track_count || c.step<0 || c.step>=step_count || c.control<0 || c.control>=((c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock)?track_page_count*8:(c.kind==CommandKind::MasterBase||c.kind==CommandKind::MasterLock)?global_page_count*8:8) || c.value<0 || c.value>(c.kind==CommandKind::ToggleMuteMask?65535:c.kind==CommandKind::AssignMachine?machine_count-1:c.kind==CommandKind::SetStep||c.kind==CommandKind::SlideValue||c.kind==CommandKind::NameChar?127:c.kind==CommandKind::AccentAmount?15:(c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock)?3:1))return false;
         if((c.kind==CommandKind::TriggerBase || c.kind==CommandKind::TriggerLock) && c.control>=trigger_count)return false;

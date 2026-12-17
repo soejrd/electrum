@@ -29,7 +29,8 @@ void EfmBd::note_on(const Hit& hit, const Controls& base) {
     md_voice_instance_latch_controls(memory_, hit.lock_mask, hit.locks.data(), base.data());
     gain_ = hit.trigger.velocity / 127.0f; // harness law; not Digitone velocity calibration
     md_voice_instance_trigger(memory_);
-    rate_ = std::exp2((int(hit.trigger.note)-60)/12.0);phase_=0;primed_=false;
+    rate_ = hit.trigger.note == 60 ? 1.0 : std::exp2((int(hit.trigger.note)-60)/12.0);
+    phase_=0;primed_=false;
 }
 void EfmBd::reset() {
     if(ready_) md_voice_instance_reset(memory_);

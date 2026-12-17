@@ -1,0 +1,155 @@
+// The instrument on the Daisy Seed: plays the owner's patterns and runs the panel.
+// Also carries the panel firmware and the loader commands of ../g0-flasher.
+#include "../g0-flasher/panel_loader.h"
+#include "util/CpuLoadMeter.h"
+#include "../panel-beat/beat_player.h"
+#include "session.h"
+#include <cstdlib>
+#include <cstring>
+#include <new>
+
+static daisy::CpuLoadMeter load;
+alignas(BeatPlayer) static unsigned char player_storage[sizeof(BeatPlayer)]; // built after the tables are in SDRAM
+static BeatPlayer* player = nullptr;
+static float DSY_SDRAM_BSS delay_memory[BenchSends::delay_floats];
+static float DTCM_MEM_SECTION reverb_memory[BenchSends::reverb_floats];
+static PanelInstrument::Memory DSY_SDRAM_BSS pattern_memory;
+alignas(PanelSession) static unsigned char DSY_SDRAM_BSS session_storage[sizeof(PanelSession)]; // main loop only
+static constexpr size_t block_size = 68; // 62 or 63 engine frames
+static_assert(block_size*147<=BeatPlayer::block*160);
+
+#include "../panel-beat/memory_setup.h"
+
+__attribute__((section(".text.panel_audio")))
+static void audio(daisy::AudioHandle::InputBuffer, daisy::AudioHandle::OutputBuffer out, size_t size) {
+    load.OnBlockStart();
+    for(size_t i = 0; i < size; ++i) player->output_frame(out[0][i], out[1][i]);
+    load.OnBlockEnd();
+}
+
+// Buttons: what the panel reports, plus what the computer holds down for testing.
+static std::uint64_t panel_switches = 0, computer_switches = 0, tapped = 0;
+static std::uint32_t heard_at = 0, reports = 0, damaged = 0;
+static bool panel_line(const char* text) {
+    if(text[0] != '!' || text[1] != 'h') return false;
+    std::uint64_t v = 0;
+    std::uint8_t sum = 0;
+    unsigned check = 0;
+    const auto digit = [](char c) { return c >= '0' && c <= '9' ? c - '0' : c >= 'A' && c <= 'F' ? c - 'A' + 10 : -1; };
+    const bool whole = std::strlen(text) == 16;
+    bool good = whole;
+    for(int i = 2; good && i < 16; ++i) {
+        const int d = digit(text[i]);
+        if(d < 0) good = false;
+        else if(i < 14) { v = v << 4 | unsigned(d); sum = link_check(sum, std::uint8_t(text[i])); }
+        else check = check << 4 | unsigned(d);
+    }
+    if(!good || check != sum) { ++damaged; return true; } // the panel repeats it
+    panel_switches = v; heard_at = daisy::System::GetNow(); ++reports;
+    return true;
+}
+
+// Packets go out a byte at a time between the other work, so that reading never waits.
+struct Sender {
+    std::uint8_t data[LINK_SCREEN_BYTES + 3];
+    unsigned at = 0, length = 0;
+    bool idle() const { return at == length; }
+    void start(std::uint8_t type, const std::uint8_t* body, unsigned n) {
+        std::uint8_t sum = link_check(0, type);
+        data[0] = LINK_START; data[1] = type;
+        for(unsigned i = 0; i < n; ++i) { data[2 + i] = body[i]; sum = link_check(sum, body[i]); }
+        data[2 + n] = sum; at = 0; length = n + 3;
+    }
+    void pump() { while(at < length && (USART1->ISR & USART_ISR_TXE_TXFNF)) USART1->TDR = data[at++]; }
+};
+static Sender sender;
+
+static void show_state(const PanelSession& session, double now) { // for tests from the computer
+    std::uint8_t lights[LINK_LIGHT_BYTES], screen[LINK_SCREEN_BYTES];
+    session.lights(lights, now); session.screen(screen, now);
+    char codes[LINK_LIGHT_BYTES + 1];
+    for(unsigned i = 0; i < LINK_LIGHT_BYTES; ++i) codes[i] = char('0' + lights[i]);
+    codes[LINK_LIGHT_BYTES] = 0;
+    screen[86] = 0;
+    Log::PrintLine("state| %s  bpm %u  page %u  window %u  volume %u  lights %s", reinterpret_cast<const char*>(screen + 54),
+                   unsigned(screen[10] | screen[11] << 8) / 10, unsigned(screen[40]), unsigned(screen[45]), session.volume(), codes);
+}
+
+int main() {
+    seed.Init(true); // 480 MHz
+    Log::StartLog(false); // first, so md-dfu works even if something below hangs
+    { daisy::UsbHandle usb; usb.SetReceiveCallback(usb_receive, daisy::UsbHandle::FS_EXTERNAL); }
+    copy_tables();
+    seed.SetAudioSampleRate(daisy::SaiHandle::Config::SampleRate::SAI_48KHZ);
+    seed.SetAudioBlockSize(block_size);
+    panel.init();
+    player = new(player_storage) BeatPlayer;
+    const bool ready = player->init(delay_memory, reverb_memory);
+    PanelSession& session = *new(session_storage) PanelSession(pattern_memory, player->own);
+    session.init();
+    load.Init(seed.AudioSampleRate(), block_size);
+    static daisy::GPIO headphones;
+    if(ready) {
+        seed.StartAudio(audio);
+        seed.DelayMs(300);
+        headphones.Init(daisy::seed::D7, daisy::GPIO::Mode::OUTPUT); // PAM8908 enable, after the codec runs
+        headphones.Write(true);
+    }
+    std::uint8_t lights[LINK_LIGHT_BYTES] = {}, screen[LINK_SCREEN_BYTES] = {};
+    std::uint32_t lights_at = 0, screen_at = 0, reported = daisy::System::GetNow(), longest = 0, last = daisy::System::GetUs(), tap_until = 0;
+    bool loading = false; // the panel chip waits in its ROM loader, which any other byte would confuse
+    for(;;) {
+        relay();
+        sender.pump();
+        const std::uint32_t now_ms = daisy::System::GetNow(), us = daisy::System::GetUs();
+        if(us - last > longest && us > last) longest = us - last; // the counter wraps every 21 s
+        last = us;
+        const double now = now_ms * .001;
+        if(now_ms - heard_at > 1000) panel_switches = 0; // panel silent: let go of everything, keep playing
+        if(tap_until && std::int32_t(now_ms - tap_until) >= 0) { tap_until = 0; computer_switches &= ~tapped; tapped = 0; }
+        session.held(panel_switches | computer_switches, now);
+        session.tick(player->steps_played() & 15u, now);
+        player->request({std::uint8_t(session.instrument().playing() ? BeatPlayer::own_beat : 0), std::uint8_t(session.volume()),
+                         std::uint16_t(session.instrument().look().tempo)});
+        seed.SetLed(session.instrument().playing() ? (player->steps_played() & 3u) == 0 : now_ms % 1000 < 100);
+        const bool listening = heard_at && now_ms - heard_at < 2000 && !loading; // only an instrument panel reports
+        static bool booted = false;
+        if(listening && !booted) { booted = true; session.boot(now); }
+        if(sender.idle() && listening) { // lights first: they carry the rhythm
+            std::uint8_t fresh[LINK_SCREEN_BYTES];
+            session.lights(fresh, now);
+            if(now_ms - lights_at >= 250 || std::memcmp(fresh, lights, sizeof lights)) {
+                std::memcpy(lights, fresh, sizeof lights); lights_at = now_ms;
+                sender.start(LINK_LIGHTS, lights, sizeof lights);
+            } else if(now_ms - screen_at >= 30) {
+                session.screen(fresh, now);
+                if(now_ms - screen_at >= 500 || std::memcmp(fresh, screen, sizeof screen)) {
+                    std::memcpy(screen, fresh, sizeof screen); screen_at = now_ms;
+                    sender.start(LINK_SCREEN, screen, sizeof screen);
+                }
+            }
+        }
+        if(now_ms - reported >= 10000) {
+            reported = now_ms;
+            if(ready) say("audio| avg %d%% peak %d%% hits %u  panel reports %u damaged %u  longest loop %u us", int(load.GetAvgCpuLoad() * 100),
+                                     int(load.GetMaxCpuLoad() * 100), player->hits(), unsigned(reports), unsigned(damaged), unsigned(longest));
+            else say("audio| VOICES FAILED TO START");
+            load.Reset(); reports = damaged = longest = 0;
+        }
+        if(!line_ready) continue;
+        // tap <sw>, down <sw>, up <sw>: press the panel's switches from the computer
+        const char* number = std::strchr(line, ' ');
+        const int sw = number ? std::atoi(number) : 0;
+        if(sw >= 1 && sw <= 44) {
+            const std::uint64_t bit = std::uint64_t(1) << sw;
+            if(line[0] == 't') { computer_switches |= bit; tapped |= bit; tap_until = now_ms + 60; }
+            if(line[0] == 'd') computer_switches |= bit;
+            if(line[0] == 'u') computer_switches &= ~bit;
+        }
+        else if(!std::strcmp(line, "state")) show_state(session, now);
+        else if(!std::strcmp(line, "boot") || !std::strcmp(line, "probe")) { while(!sender.idle()) sender.pump(); loading = true; loader_command(); }
+        else if(!std::strcmp(line, "flash")) { loader_command(); loading = false; }
+        else if(!loader_command()) Log::PrintLine("Commands: tap|down|up <1-44> state probe flash boot md-dfu");
+        line_ready = false;
+    }
+}

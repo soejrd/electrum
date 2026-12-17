@@ -17,12 +17,14 @@ struct ControlView { int recording, selected, view, edit_step, page, changed, fo
     int pick_flash, boot_ms, set_screen, set_cursor, set_first, set_confirm, set_ok, set_picker, set_boot, name[12], name_spin, name_spin_age, name_scramble_age; };   // ACCENT / SLIDE window
 // Control-owner module. Time is supplied by the host in monotonic seconds.
 // Session lifecycle/sequence deduplication belongs to transport; musical gestures live here.
-class Controller {
+// I is the instrument: input(Command) and look(), the current InstrumentSnapshot by
+// value (desktop) or by reference (Seed, where a copy would not fit on the stack).
+template<class I> class BasicController {
     struct Hold { bool down=false, edited=false, selection=false; int track=0; double time=0; unsigned order=0; };
     std::array<std::array<Hold,44>,16> holds_{};
     struct EncoderGesture { EncoderDivider divider; int control=-1,track=-1,page=-1; unsigned steps=0; };
     std::array<EncoderGesture,16> encoder_gestures_{};
-    Instrument& instrument_;
+    I& instrument_;
     bool recording_=false;
     int selected_=0,changed_=255;
     // Machine picker: strip position by catalog index (ui_catalog.h). Style and boot animation are SETTINGS > SYSTEM options.
@@ -61,7 +63,7 @@ class Controller {
     }
     seq::Editor seq_;int seq_track_=-1;seq::Steps seq_sent_{};View seq_return_=View::Source;
     void seq_load(){
-        InstrumentSnapshot state;instrument_.snapshot(state);const auto& track=state.tracks[selected_];seq::Steps steps{};
+        const auto& state=instrument_.look();const auto& track=state.tracks[selected_];seq::Steps steps{};
         for(int j=0;j<step_count;++j){int lock=track.steps[j].trigger_locks[1];int vel=lock>=0?lock:track.trigger_base[1];steps[j]=track.steps[j].trig?std::max(1,vel):0;}
         seq_.load(steps);seq_sent_=steps;seq_track_=selected_;
     }
@@ -83,7 +85,7 @@ class Controller {
     }
     void open_picker(){
         encoder_gestures_={};
-        InstrumentSnapshot state;instrument_.snapshot(state);
+        const auto& state=instrument_.look();
         pick_cursor_=pick_prev_=state.tracks[selected_].machine;pick_moved_=pick_flash_=-1e9;
         page_=View::Picker;changed_=255;
         for(auto& session_holds:holds_)for(int i=7;i<23;++i)session_holds[i]={};
@@ -101,7 +103,7 @@ class Controller {
         auto L=ui::strip(pick_sort_);int tabs=ui::tab_counts[pick_sort_],tab=ui::tab_of(pick_cursor_,pick_sort_);
         int next=picker_style_==1?std::clamp(tab+delta,0,tabs-1):(tab+delta+tabs)%tabs;
         if(next==tab)return;
-        InstrumentSnapshot state;instrument_.snapshot(state);int assigned=state.tracks[selected_].machine;
+        const auto& state=instrument_.look();int assigned=state.tracks[selected_].machine;
         if(ui::tab_of(assigned,pick_sort_)==next){pick_to(assigned,now);return;}
         for(int i=0;i<L.count;++i)if(ui::tab_of(L.items[i],pick_sort_)==next){pick_to(L.items[i],now);return;}
     }
@@ -123,7 +125,7 @@ class Controller {
     void leave_settings(){page_=set_return_;set_confirm_=false;changed_=255;encoder_gestures_={};}
     void enter(int screen){set_screen_=screen;set_cursor_=0;set_first_=0;set_confirm_=false;}
     void open_rename(){
-        InstrumentSnapshot st;instrument_.snapshot(st);bool end=false;
+        const auto& st=instrument_.look();bool end=false;
         for(int i=0;i<ui::name_length;++i){int c=end?0:st.pattern_name[i];if(!c)end=true;c=std::toupper(c);name_[i]=(c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='-'||c=='.'||c=='/'||c==':'?char(c):' ';}
         enter(3);name_scramble_time_=-1e9;name_spin_time_=-1e9;
     }
@@ -188,7 +190,7 @@ class Controller {
     }
     void settle_boot(double now){if(page_==View::Boot&&now-boot_start_>=boot_seconds)page_=boot_return_;}
 public:
-    explicit Controller(Instrument& instrument):instrument_(instrument){}
+    explicit BasicController(I& instrument):instrument_(instrument){}
     StorageRequest take_storage_request(){auto r=storage_request_;storage_request_={};return r;}
     // Storage results are toasts: 1 saved, 2 reloaded, 3 no saved pattern, 4 storage error. The host passes its clock (seconds).
     void storage_notice(int session,int code){(void)session;if(code>=1&&code<=4)toast(5+code,last_now_);}
@@ -232,7 +234,7 @@ public:
                         if(button==Button::Right)win_scope_=1;
                         if(win_scope_&&(button==Button::Up||button==Button::Down))win_track_=(win_track_+(button==Button::Up?1:15))%16;
                         if(button==Button::No){
-                            InstrumentSnapshot st;instrument_.snapshot(st);
+                            const auto& st=instrument_.look();
                             if(holds[int(Button::Shift)].down&&win_scope_&&((accent?st.accent[1]:st.slide[1])>>win_track_&1))return instrument_.input({CommandKind::Flag,win_track_,0,accent?4:5,1});
                             close_window();
                         }
@@ -326,7 +328,7 @@ public:
         if(page_==View::Boot){page_=boot_return_;return true;}
         if(has_window(session)&&(window_==Window::Accent||window_==Window::Slide)){
             if(control==8){
-                if(window_==Window::Accent){InstrumentSnapshot st;instrument_.snapshot(st);win_flash_=now;return instrument_.input({CommandKind::AccentAmount,0,0,0,std::clamp(st.accent_amount+(delta>0?1:-1),0,15)});}
+                if(window_==Window::Accent){const auto& st=instrument_.look();win_flash_=now;return instrument_.input({CommandKind::AccentAmount,0,0,0,std::clamp(st.accent_amount+(delta>0?1:-1),0,15)});}
                 return true;   // SLIDE has no data control: locks are edited on their own pages
             }
             return true;
@@ -382,7 +384,7 @@ public:
         v.name_spin=name_spin_;v.name_spin_age=age10(name_spin_time_);v.name_scramble_age=age10(name_scramble_time_);
         {double age=(now-ui_toast_time_)*1000;if(ui_toast_&&age>=0&&age<65535&&(!v.toast||age<v.toast_age)){v.toast=ui_toast_;v.toast_age=int(age);}}
         if(has_window(session)&&(window_==Window::Accent||window_==Window::Slide)){
-            InstrumentSnapshot st;instrument_.snapshot(st);bool accent=window_==Window::Accent;const auto& a=accent?st.accent:st.slide;
+            const auto& st=instrument_.look();bool accent=window_==Window::Accent;const auto& a=accent?st.accent:st.slide;
             int track=win_scope_?win_track_:selected_;
             v.win_scope=win_scope_;v.win_track=win_track_;v.win_cursor=win_cursor_;v.win_level=st.accent_amount;
             v.win_steps=win_scope_?((a[1]>>win_track_&1)?a[2+win_track_]:a[0]):a[0];v.win_own=a[1];
@@ -395,4 +397,5 @@ public:
         return v;
     }
 };
+using Controller=BasicController<Instrument>;
 }

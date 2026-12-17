@@ -1,0 +1,9 @@
+{
+  "name": "md-voice-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "sh build.sh",
+    "dev": "node tools/serve.mjs"
+  }
+}
