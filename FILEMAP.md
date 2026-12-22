@@ -49,5 +49,5 @@
 | `simulator/README.md` | Emulator launch and controls |
 | `simulator/display/README.md` | Shared display renderer and binary contract |
 | `simulator/voice-lab/` | Browser A/B of a voice: desktop (exact) against the trimmed Seed build, with knobs, crossfader and A−B ([use](simulator/voice-lab/README.md)) |
-| `reference/` | Source voices, manuals, panel artwork and datasheets |
+| `reference/` | Source voices, manuals and datasheets |
 | `docs/archive/` | Historical hardware/prototype evidence; not current instructions |

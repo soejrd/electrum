@@ -25,4 +25,8 @@ The macOS emulator runs sixteen tracks with 30 MD drum machines, twelve M2K synt
 - [File map](FILEMAP.md): where information and code live
 - [Agent guide](CLAUDE.md): how to work in this repository (firmware: [firmware/CLAUDE.md](firmware/CLAUDE.md))
 - [Task board](TASKS.md): work and dependencies
-- [Reference material](reference/): manuals, artwork and datasheets
+- [Reference material](reference/): manuals and datasheets
+
+## License
+
+GPL-3.0, see [LICENSE](LICENSE): the firmware contains GPL-3.0 code from [MONO2K](firmware/vendor-src/mono2k/README.md) and [Hortator](firmware/vendor-src/hortator/README.md). Files marked MIT, and DaisySP, keep their own MIT notice.

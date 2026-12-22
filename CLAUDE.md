@@ -18,7 +18,7 @@ Standalone sixteen-track drum machine inspired by the Elektron Machinedrum. Dais
 | `firmware/vendor-src/` | Tracked imported third-party sources (DaisySP subset, MONO2K, Hortator) with licenses/provenance |
 | `firmware/vendor/` | **Ignored** local toolchain checkouts (libDaisy, Arm GNU toolchain, SuperCollider). Never commit |
 | `simulator/` | Desktop emulator: Python host (`native.py`), browser panel, shared display renderer (`display/`) and terminal regressions (`tests/`) |
-| `reference/` | Manuals, datasheets, panel artwork and MD voice sources; `reference/out/` holds private tables |
+| `reference/` | Manuals, datasheets and MD voice sources; `reference/out/` holds private tables |
 | `hardware/`, `docs/hardware/`, `scripts/hardware/` | EasyEDA/PCB/enclosure sources and circuit documentation |
 | `docs/archive/` | Historical evidence only; not current specification |
 

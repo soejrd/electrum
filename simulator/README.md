@@ -30,7 +30,7 @@ Storage is local in ignored `firmware/state/`: working checkpoints are separate 
 
 ## Development
 
-[Firmware README](../firmware/README.md) owns architecture, build and interaction checks. `native.py` manages transport sessions and projects C++ snapshots; `app.js` handles physical input/feedback, `connection.js` requests/reconnect, `manifest.js` hit regions and `style.css` presentation. Artwork: `reference/electrum-0.40.svg`; SYNTH's physical ID remains `source`.
+[Firmware README](../firmware/README.md) owns architecture, build and interaction checks. `native.py` manages transport sessions and projects C++ snapshots; `app.js` handles physical input/feedback, `connection.js` requests/reconnect, `manifest.js` hit regions and `style.css` presentation. Artwork: `panel/electrum-0.40.svg`; SYNTH's physical ID remains `source`.
 
 Pixels come from the [shared C renderer](display/README.md). After display changes run `sh simulator/display/build.sh`, `node simulator/display/test.mjs`, `node simulator/playground/tools/parity.mjs` (C renderer against the JS reference, `lib/final.js`) and `node simulator/tests/display_pages.mjs` (adapter packing and the SEQ model). Browser/listening acceptance is separate from terminal checks.
 

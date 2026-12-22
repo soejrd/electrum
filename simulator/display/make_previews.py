@@ -5,7 +5,7 @@ import json
 here=Path(__file__).resolve().parent
 frames=(here/'native-frames.bin').read_bytes()
 fixtures=json.loads((here/'fixtures.json').read_text())
-reference=Image.open(here.parent.parent/'reference/md-display-01.png').convert('RGB')
+reference=Image.open(here.parent/'panel/md-display-01.png').convert('RGB')
 canvas=Image.new('RGB',(1072,1200),(25,29,29));draw=ImageDraw.Draw(canvas)
 for row,index in enumerate([0,2,3,5]):
     frame=frames[index*1024:(index+1)*1024];image=Image.new('1',(128,64))
