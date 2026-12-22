@@ -30,6 +30,8 @@ volume pot are not fitted yet, so the arrows do tempo and volume.
 | SYNTH + YES | **Presets** (until the DATA encoder is fitted). YES loads one on the track, SHIFT + YES saves this track's sound, SHIFT + NO deletes, LEFT / RIGHT jump five |
 | Hold a step in RECORD, SYNTH + YES | **Preset lock**: YES gives that step the preset, SHIFT + NO takes it away. The title says which step; press another step to choose that one |
 | PATTERN + YES | **Kits**: the same list for all sixteen tracks. TRX and 808 are always there |
+| Hold FX, UP / DOWN | **DRIVE** of the track, until the encoders are fitted; hold to go faster. With a step held in RECORD it is a lock on that step |
+| Hold FX, LEFT / RIGHT | **TYPE**: OVER, RAT, FUZZ, FOLD |
 | LEFT / RIGHT, UP / DOWN | Tempo, volume; hold to repeat |
 | PERFORM | Accent window |
 | SHIFT + SETTING | **Save the project.** Everything not saved is lost without power |
@@ -42,7 +44,7 @@ A new pattern has these machines: TRX BD SD CP CH OH CB CL MA RS CY XT, EFM BD S
 Each pattern keeps its own. A machine starts with its default SOURCE settings. When a pattern
 change brings another machine to a track, the old sound fades out in 1.5 ms at step one.
 
-**Not there yet:** editing sounds and effects (this needs the encoders), parameter locks,
+**Not there yet:** editing sounds and effects other than DRIVE and TYPE (this needs the encoders), other parameter locks,
 conditions and retriggers. The player follows the SOURCE page and SRR, BITS, DRIVE,
 BIAS, TONE and TYPE of the FX page, with their locks; levels, sends and all other pages are fixed, so those pages show defaults that do not all match what sounds.
 

@@ -104,6 +104,23 @@ static void drive_sounds(){
 }
 int main(int argc,char** argv){
     compare_with_beat_player();drive_sounds();
+    {   // Holding FX, the arrows turn DRIVE and TYPE of the track, or lock them on a held step; the rest stays.
+        Panel p;const auto& look=[&]()->const md::InstrumentSnapshot&{return p.session->instrument().look();};
+        const auto fx=[&](int t,int c){return look().tracks[t].extra_base[0][c];};
+        const int tempo=look().tempo;const unsigned volume=p.session->volume();
+        p.tap(3);p.down(FX);p.tap(UP);p.tap(UP);p.tap(DOWN);assert(fx(2,1)==1&&p.screen()[40]==int(md::View::Fx)&&p.screen()[6]==0&&p.screen()[5]==1);
+        p.down(UP);p.run(3.5);p.up(UP);assert(fx(2,1)==127);
+        for(int type:{1,2,3,3}){p.tap(RIGHT);assert(fx(2,6)==type&&p.screen()[6]==3&&p.screen()[5]==type);}
+        p.down(LEFT);p.run(1.5);p.up(LEFT);assert(fx(2,6)==2);   // one for each press
+        p.down(DOWN);p.run(.1);p.up(FX);p.run(1);p.up(DOWN);
+        assert(fx(2,1)==126&&fx(1,1)==0&&look().tempo==tempo&&p.session->volume()==volume);
+        p.tap(UP);assert(p.session->volume()==volume+1&&fx(2,1)==126);p.run(3);assert(p.screen()[6]==255);
+        const unsigned trigs=p.trigs(2);p.tap(RECORD);p.down(5);p.down(FX);p.tap(UP);p.tap(RIGHT);p.up(FX);p.up(5);p.tap(RECORD);
+        const auto& k=look().tracks[2];assert(k.steps[4].extra_locks[0][1]==127&&k.steps[4].extra_locks[0][6]==3&&fx(2,1)==126&&p.trigs(2)==trigs);
+        p.with(SHIFT,SETTING);p.run(.1);Panel again(p.flash);const auto& kept=again.session->instrument().look().tracks[2];
+        assert(kept.extra_base[0][1]==126&&kept.extra_base[0][6]==2&&kept.steps[4].extra_locks[0][1]==127);
+        p.run(1);p.tap(PLAY);p.run(p.bar());p.down(FX);p.down(DOWN);p.run(4);p.up(DOWN);p.up(FX);assert(fx(2,1)==0);assert(p.session->instrument().playing());
+    }
     {   // Every machine can be chosen and sounds; changing while it plays needs no gap and gives the room back.
         Panel p;p.down(PATTERN);p.tap(RIGHT);p.tap(1);p.up(PATTERN);
         p.tap(RECORD);p.tap(1);p.tap(9);p.tap(RECORD);p.tap(PLAY);p.run(.05);

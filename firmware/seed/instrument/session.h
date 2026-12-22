@@ -83,6 +83,7 @@ private:
     unsigned volume_=5,step_=0;
     double step_at_=-1,repeat_at_=0,volume_until_=0,settle_at_=0;
     int arrow_=0,notice_=0;
+    bool arrow_fx_=false,repeating_=false;         // the arrow turns DRIVE or TYPE; it is held long enough to repeat
     void change(unsigned sw,bool down,double now);
     bool free_arrows(double now) const;
     void nudge(int sw,double now);

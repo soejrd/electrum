@@ -453,7 +453,13 @@ bool PanelInstrument::input(const md::Command& c){
             int& base=p.tracks[c.track].source_base[c.control];int& v=c.kind==K::SourceBase?base:step.source_locks[c.control];
             const PackedSound* const sound=c.kind==K::SourceLock?store_.pool().get(step.sound):nullptr;
             v=std::clamp((v<0?sound?int(sound->value[0][c.control]):base:v)+(c.value?1:-1),0,127);send_sounds();break;}
-        default:break; // AMP, filters, effects and their locks: not on the board yet
+        case K::FxBase:case K::FxLock:{
+            if(c.control/8!=3)break;       // only the FX page sounds so far
+            const int i=c.control%8;
+            int& base=p.tracks[c.track].extra_base[0][i];int& v=c.kind==K::FxBase?base:step.extra_locks[0][i];
+            const PackedSound* const sound=c.kind==K::FxLock?store_.pool().get(step.sound):nullptr;
+            v=std::clamp((v<0?sound?int(sound->value[4][i]):base:v)+(c.value%2?1:-1),md::fx_min(3,i),md::fx_max(3,i));send_sounds();break;}
+        default:break; // AMP, filters, other effects and their locks: not on the board yet
     }
     return true;
 }
@@ -474,6 +480,12 @@ bool PanelSession::free_arrows(double now) const {
     return (v.window==0||md::Window(v.window)==md::Window::Notice)&&(page==V::Source||page==V::Trigger||page==V::Filter||page==V::Resonator||page==V::Amp||page==V::Fx||page==V::Lfo1||page==V::Lfo2);
 }
 void PanelSession::nudge(int sw,double now){
+    if(arrow_fx_){   // until the encoders are fitted: turns the ones of DRIVE and TYPE
+        const bool type=sw==SW_LEFT||sw==SW_RIGHT;
+        const int clicks=type?8:repeating_?3:1;      // eight clicks are one TYPE
+        for(int i=0;i<clicks;++i)controller_.encoder(0,type?3:0,sw==SW_RIGHT||sw==SW_UP?1:-1,now);
+        return;
+    }
     if(sw==SW_LEFT||sw==SW_RIGHT){instrument_.input({md::CommandKind::Tempo,0,0,0,sw==SW_RIGHT});return;}
     if(sw==SW_UP&&volume_<10)++volume_;
     if(sw==SW_DOWN&&volume_>0)--volume_;
@@ -482,12 +494,17 @@ void PanelSession::nudge(int sw,double now){
 void PanelSession::change(unsigned sw,bool down,double now){
     const auto is_held=[&](unsigned s){return (held_>>s&1)!=0;};
     if(int(sw)==arrow_&&!down){arrow_=0;return;}
+    if(sw==SW_FX&&!down&&arrow_fx_)arrow_=0;      // or it would go on with the volume or the tempo
     if(down&&sw==SW_PLAY&&is_held(SW_SHIFT)){
         const auto v=controller_.view(0,now);const auto window=md::Window(v.window);
         // In the ACCENT and SLIDE windows it clears the steps shown there instead.
         if(window!=md::Window::Accent&&window!=md::Window::Slide){instrument_.clear(v.recording?v.selected:-1);return;}
     }
-    if(down&&(sw==SW_LEFT||sw==SW_RIGHT||sw==SW_UP||sw==SW_DOWN)&&free_arrows(now)){arrow_=int(sw);repeat_at_=now+.4;nudge(arrow_,now);return;}
+    if(down&&(sw==SW_LEFT||sw==SW_RIGHT||sw==SW_UP||sw==SW_DOWN)&&free_arrows(now)){
+        arrow_=int(sw);repeat_at_=now+.4;repeating_=false;
+        arrow_fx_=is_held(SW_FX)&&md::View(controller_.view(0,now).page)==md::View::Fx;
+        nudge(arrow_,now);return;
+    }
     const int button=button_of(sw);
     if(button<0)return;
     controller_.button(0,md::Button(button),down,now);
@@ -503,7 +520,8 @@ void PanelSession::tick(unsigned step,double now){
     instrument_.follow(step);
     if(notice_){controller_.storage_notice(0,notice_,now);notice_=0;}
     if(now>=settle_at_){settle_at_=now+.25;instrument_.settle();}
-    while(arrow_&&now>=repeat_at_){nudge(arrow_,now);repeat_at_=std::max(repeat_at_+.06,now);}
+    if(arrow_fx_&&(arrow_==SW_LEFT||arrow_==SW_RIGHT))repeat_at_=now+1;   // one TYPE for each press
+    while(arrow_&&now>=repeat_at_){repeating_=true;nudge(arrow_,now);repeat_at_=std::max(repeat_at_+.06,now);}
 }
 
 // LED chain: 0-15 steps, 16-19 the four small ones from right to left, 20-24 pages
@@ -572,6 +590,7 @@ void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const 
         out[12+i]=std::uint8_t(base[i]);out[20+i]=lock[i]<0?255:std::uint8_t(lock[i]);out[28+i]=std::uint8_t(lock[i]<0?base[i]:lock[i]);
         if(lock[i]>=0)out[9]|=std::uint8_t(1<<i);
     }
+    if(v.changed>=0&&v.changed<8){out[6]=std::uint8_t(v.changed);out[5]=out[28+v.changed];}
     out[36]=std::uint8_t(k.amp_base[7]);out[37]=std::uint8_t(k.extra_base[0][3]);out[38]=std::uint8_t(k.extra_base[0][4]);
     // Picker (as simulator/native.py): style/sort, machine IDs under the cursor now and before the last move, move age.
     out[39]=255;out[40]=std::uint8_t(v.page);out[41]=std::uint8_t(v.folder);out[42]=machines[v.cursor].id;out[43]=machines[v.family].id;out[44]=std::uint8_t(v.column);
