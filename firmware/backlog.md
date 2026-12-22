@@ -9,6 +9,9 @@ Items that are decided but not scheduled.
 - Physical MASTER pot is not connected.
 - FILL button: panel test against a real pattern (only unit-tested so far).
 
+## Name
+- Boot animation still spells ELEKTRUM; the project is called Electrum. Change the logo glyph K to C in `simulator/display` and the playground, then rebuild the WASM and rerun the parity checks.
+
 ## Sound
 - Track FX drive types (SOFT, SCRM, DIST, FUZZ, FOLD, HARD): model circuits more faithfully, listen by ear, measure cost per track on Seed. See `docs/firmware/signal/fx-mod-mixer.md`.
 - TONE and BITS were never auditioned; tune their ranges by ear.
