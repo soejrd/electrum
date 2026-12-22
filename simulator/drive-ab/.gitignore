@@ -1,4 +1,4 @@
 drive.wasm
-*.wav
+/voices/
 insert.inc
 lab.o

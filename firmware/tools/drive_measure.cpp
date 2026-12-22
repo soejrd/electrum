@@ -2,7 +2,8 @@
 // Measures the candidate drive types (core/drive.h) against the ones the instrument has (TrackInsert) and against the
 // diode circuits of a Tube Screamer and a RAT, solved at 16 times the sample rate.
 //   drive_measure levels         the table core/drive_levels.inc (build with it, then run again: it corrects itself)
-//   drive_measure clips <folder> dry loops for the listening page, 16-bit mono
+//   drive_measure clips <folder> a loop of every machine for the listening page, 16-bit mono, as it enters the drive;
+//                                fade-<n>.wav, the AMP envelope that follows the drive; voices.json, their levels
 //   drive_measure                everything else
 #include "../seed/instrument/voice_pool.h"
 #include "core/drive.h"
@@ -21,7 +22,8 @@ struct Part { const char* name;const char* machine;unsigned hits[2];int control,
 constexpr Part parts[]={
     {"kick","808_BD",{0x1111,0x5111},-1,0},{"snare","TRX_SD",{0x1010,0x9010},-1,0},{"hats","TRX_CH",{0x5555,0xD555},-1,0},
     {"clap","EFM_CP",{0x1010,0x1010},-1,0},{"tom","TRX_XT",{0x0448,0x2448},-1,0},{"bass","SWAV_SAW",{0x2449,0x1249},-1,0}};
-static Clip play(const Part& part){
+static float raw_peak=0;   // of the last loop, before play() brings it to 0.7
+static Clip play(const Part& part,Clip* fade=nullptr){       // with fade: the envelope goes there and not into the sound
     auto slow=std::make_unique<SoundGrid::Slow>();auto grid=std::make_unique<SoundGrid>(*slow);
     auto p=std::make_unique<md::InstrumentSnapshot>();std::memset(static_cast<void*>(p.get()),0,sizeof *p);
     int id=-1;for(int m=0;m<md::machine_count;++m)if(!std::strcmp(md::machine_names[m],part.machine))id=m;
@@ -31,15 +33,16 @@ static Clip play(const Part& part){
     grid->load(0,*p);
     auto& m=*grid->sounds[0].voice[0].load()->machine;md::Controls base;for(int c=0;c<8;++c)base[c]=std::uint8_t(k.source_base[c]);
     md::Amp amp;amp.controls(md::amp_defaults,128);
-    Clip out(2*length);
+    Clip out(2*length);if(fade)fade->assign(2*length,1);
     for(unsigned s=0;s<64;++s){       // twice, so that the second time carries the tails of the first
         if(part.hits[s/16%2]>>(s%16)&1){md::Hit h;h.trigger.velocity=s%4?90:110;h.trigger.gate_samples=step;h.lock_mask=255;h.locks=base;m.note_on(h,base);amp.trigger(step);}
-        for(unsigned at=0;at<step;at+=16){float x[16]{};m.render(x,16);amp.process(x,16);std::copy_n(x,16,out.begin()+s*step+at);}
+        for(unsigned at=0;at<step;at+=16){float x[16]{};m.render(x,16);amp.process(fade?&(*fade)[s*step+at]:x,16);std::copy_n(x,16,out.begin()+s*step+at);}
         if(part.hits[s/16%2]>>(s%16)&1)m.note_off();
     }
     out.erase(out.begin(),out.begin()+length);
+    if(fade)fade->erase(fade->begin(),fade->begin()+length);
     float peak=0;for(float x:out)peak=std::max(peak,std::fabs(x));
-    for(float& x:out)x*=.7f/peak;
+    raw_peak=peak;if(peak>1e-4f)for(float& x:out)x*=.7f/peak;
     return out;
 }
 // Loudness as ITU-R BS.1770 weighs it, ungated.
@@ -108,10 +111,31 @@ static void save(const std::string& path,const Clip& x){
     for(float v:x)u16(std::uint16_t(std::int16_t(std::lround(std::clamp(v,-1.f,1.f)*32767))));
     std::fclose(f);
 }
+static void clips_of_all(const std::string& folder){
+    FILE* list=std::fopen((folder+"/voices.json").c_str(),"w");if(!list){std::perror("voices.json");std::exit(1);}
+    const char* comma="[";std::vector<unsigned> patterns;
+    for(int m=0;m<md::machine_count;++m){
+        const std::string name=md::machine_names[m],end=name.substr(name.find_first_of("_+")+1);
+        const auto is=[&](std::initializer_list<const char*> l){for(const char* e:l)if(end==e)return true;return false;};
+        Part p{"",md::machine_names[m],{0x0448,0x2448},-1,0};                                            // toms, bells, cymbals
+        if(is({"BD","KICK","B2"}))p.hits[0]=0x1111,p.hits[1]=0x5111;
+        else if(is({"SD","CP","RS","CL","NOIS"}))p.hits[0]=0x1010,p.hits[1]=0x9010;
+        else if(is({"CH","HH","MA"}))p.hits[0]=0x5555,p.hits[1]=0xD555;
+        else if(name.find("SWAV")==0||name.find("FM+")==0||is({"6581","SIN","WAV","6"}))p.hits[0]=0x2449,p.hits[1]=0x1249;
+        Clip fade;const Clip x=play(p,&fade);std::printf("%-10s peak %.3f%s\n",name.c_str(),double(raw_peak),raw_peak>1e-4f?"":"  silent, left out");
+        if(raw_peak<=1e-4f)continue;
+        std::string file=name;for(char& c:file)if(c=='+')c='-';
+        save(folder+"/"+file+".wav",x);
+        std::size_t n=0;while(n<patterns.size()&&patterns[n]!=p.hits[0])++n;
+        if(n==patterns.size()){patterns.push_back(p.hits[0]);save(folder+"/fade-"+std::to_string(n)+".wav",fade);}
+        std::fprintf(list,"%s{\"name\":\"%s\",\"level\":%.4f,\"fade\":%d}",comma,name.c_str(),double(raw_peak/.7f),int(n));comma=",\n";
+    }
+    std::fputs("]\n",list);std::fclose(list);
+}
 int main(int argc,char** argv){
-    std::vector<Clip> clips;for(const auto& p:parts)clips.push_back(play(p));
     const std::string mode=argc>1?argv[1]:"";
-    if(mode=="clips"&&argc>2){for(std::size_t i=0;i<clips.size();++i)save(std::string(argv[2])+"/"+parts[i].name+".wav",clips[i]);return 0;}
+    if(mode=="clips"&&argc>2){clips_of_all(argv[2]);return 0;}
+    std::vector<Clip> clips;for(const auto& p:parts)clips.push_back(play(p));
     if(mode=="levels"){
         for(int t=0;t<6;++t){
             std::printf("{");
