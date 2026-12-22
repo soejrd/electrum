@@ -50,7 +50,7 @@ int main(){
         auto big=made(5000);assert(!a.store.encode(*big,0));               // too many locks: refused, not cut off
         assert(a.store.remove(4)&&!a.store.exists(4)&&a.store.free()==free);Store c(f);assert(!c.store.exists(4)&&c.store.exists(3));
     }
-    {   // Preset locks travel with their pattern; the pool is made again from the flash. Old records still read.
+    {   // Preset locks travel with their pattern; the pool is made again from the flash.
         FakeFlash f;Store a(f);auto p=made(40);auto& pool=a.store.pool();
         const auto sound=[](int n){PackedSound s{};s.name[0]=char('A'+n);s.machine=std::uint8_t(id_of(n));for(auto& g:s.value)for(auto& v:g)v=std::uint8_t(n*3);return s;};
         for(int i=0;i<40;++i)p->tracks[i%16].steps[i*7%16].sound=pool.add(sound(i%16));
@@ -63,6 +63,19 @@ int main(){
         }
         p->tracks[0].steps[15].sound=pool.add(sound(16));assert(!a.store.encode(*p,0));                // a seventeenth sound: refused
         pool.sweep();pool.keep(*got);const unsigned room=pool.room();pool.sweep();pool.keep(*p);assert(room<SoundPool::size&&pool.room()==SoundPool::size-17);
+    }
+    {   // A project of the first record version, which ended before the preset locks, still loads.
+        FakeFlash f;Store a(f);auto p=made(40);assert(save(a.store,1,{{3,p.get()}}));
+        const auto crc=[](const std::uint8_t* b,std::size_t n){std::uint32_t c=~0u;while(n--){c^=*b++;for(int i=0;i<8;++i)c=c&1?c>>1^0xEDB88320u:c>>1;}return ~c;};
+        const auto put=[](std::uint8_t* b,std::uint32_t v){for(int i=0;i<4;++i)b[i]=std::uint8_t(v>>8*i);};
+        const auto root=a.store.root(1);std::uint8_t* const r=f.bytes.data()+root.sector[3]*4096u;
+        const unsigned size=(r[10]|r[11]<<8)-3u;assert(r[8]==2);r[8]=1;r[10]=std::uint8_t(size);r[11]=std::uint8_t(size>>8);
+        const std::uint32_t check=crc(r+8,size-8);put(r+4,check);
+        for(unsigned s=0;s<ProjectStore::sectors;++s){
+            auto* b=f.bytes.data()+s*4096;if(std::memcmp(b,"EPRJ",4))continue;
+            put(b+offsetof(ProjectStore::Root,record)+12,check);put(b+4,crc(b+8,sizeof(ProjectStore::Root)-8));
+        }
+        Store b(f);assert(!b.store.read_only()&&b.store.exists(1)&&b.store.read(b.store.root(1),3,*got,swing)&&swing==7&&same(*p,*got));
     }
     {   // Libraries: whole pages, next to the projects; losing power leaves the old or the new list.
         std::vector<PackedSound> all(md::preset_slots),read(md::preset_slots);
