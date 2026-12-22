@@ -13,9 +13,9 @@ static const int seq_folder_start[5]={0,6,10,13,17};
 static const char *const seq_preset_names[20]={"4FLR","BACK","OFFB","8THS","16TH","SYNC","4FLR","BROKN","HALF","SYNC","BACK","GHOST","ROLL","8THS","OFFB","16TH","SWING","CLAP","TOMS","CLAVE"};
 static const int seq_preset_folder[20]={0,0,0,0,0,0,1,1,1,1,2,2,2,3,3,3,3,4,4,4};
 /* Toast IDs (state byte 99). 10 = ASSIGNED is composed from the track and its machine: "TRACK nn  FAM ROLE". */
-static const char *const toast_texts[27]={"","SEQ WRITTEN","LIVE ON","LIVE OFF","UNDONE","CLEARED","SAVED","RELOADED","NO SAVED PATTERN","STORAGE ERROR",
+static const char *const toast_texts[30]={"","SEQ WRITTEN","LIVE ON","LIVE OFF","UNDONE","CLEARED","SAVED","RELOADED","NO SAVED PATTERN","STORAGE ERROR",
     "","SORT BY SOUND","SORT BY ENGINE","RENAMED","NAME IS EMPTY","SETTING SAVED","COPIED","PASTED","NOTHING COPIED",
-    "LOADED","WRITE PROTECTED","EMPTY SLOT","SLOT IN USE","DELETED","PROTECTED","UNPROTECTED","PROJECT IN USE"};
+    "LOADED","WRITE PROTECTED","EMPTY SLOT","SLOT IN USE","DELETED","PROTECTED","UNPROTECTED","PROJECT IN USE","PRESET LOCKED","LOCK REMOVED","NO ROOM"};
 #define SEQ_TOAST_MS 1500
 static int seq_hits(int v){return (v*16+63)/127;}
 static int seq_rot(int v){return v*16/128-8;}

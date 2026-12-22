@@ -10,7 +10,8 @@ volume pot are not fitted yet, so the arrows do tempo and volume.
 - `voice_pool.h` holds the voices of the pattern that plays and of the queued one. The main loop
   builds a voice before the audio callback sees it. `machine_mix.h` has the fixed level and sends
   of each machine. `instrument.lds` says which code and tables go to which memory.
-- `store.*` keeps projects in the Seed's flash; `flash_writer.h` does the writing.
+- `sounds.h` has the bytes of a preset and a kit, and the project's pool of preset-lock sounds.
+- `store.*` keeps projects and both libraries in the Seed's flash; `flash_writer.h` does the writing.
 - The **panel** ([g0/instrument](../../g0/instrument/README.md)) reports held buttons and
   draws the screen and lights the Seed asks for (`g0/common/link.h`).
 
@@ -26,6 +27,9 @@ volume pot are not fitted yet, so the arrows do tempo and volume.
 | SHIFT + PATTERN | The same without holding: steps 9 to 16 choose the bank, then a step the pattern |
 | SHIFT + PLAY | Clear the pattern, or in RECORD the track; again brings it back |
 | SHIFT + step, SHIFT + TRACK | Mute a track / mute window (TRACK twice: global or pattern mutes) |
+| SYNTH + YES | **Presets** (until the DATA encoder is fitted). YES loads one on the track, SHIFT + YES saves this track's sound, SHIFT + NO deletes, LEFT / RIGHT jump five |
+| Hold a step in RECORD, SYNTH + YES | **Preset lock**: YES gives that step the preset, SHIFT + NO takes it away. The title says which step; press another step to choose that one |
+| PATTERN + YES | **Kits**: the same list for all sixteen tracks. TRX and 808 are always there |
 | LEFT / RIGHT, UP / DOWN | Tempo, volume; hold to repeat |
 | PERFORM | Accent window |
 | SHIFT + SETTING | **Save the project.** Everything not saved is lost without power |
@@ -38,9 +42,20 @@ A new pattern has these machines: TRX BD SD CP CH OH CB CL MA RS CY XT, EFM BD S
 Each pattern keeps its own. A machine starts with its default SOURCE settings. When a pattern
 change brings another machine to a track, the old sound fades out in 1.5 ms at step one.
 
-**Not there yet:** editing sounds and effects (this needs the encoders), locks, conditions and
-retriggers, and presets. The player follows the SOURCE page and its locks; levels, sends and all
+**Not there yet:** editing sounds and effects (this needs the encoders), parameter locks,
+conditions and retriggers. The player follows the SOURCE page and its locks; levels, sends and all
 other pages are fixed, so those pages show defaults that do not all match what sounds.
+
+## Presets, preset locks and kits
+
+- A preset is a machine with its SYNTH, FILTER, RESONATOR, AMP, FX and LFO pages. A kit is that for sixteen tracks, plus
+  the mixer and master pages. Only the machine and its SOURCE settings sound so far; the rest is kept for later.
+- Loading either keeps the steps. The library holds 2048 presets and 128 kits, shared by all projects, and is written
+  at once, so the sound stops briefly. What a pattern loaded is its own copy.
+- A preset lock copies the preset into the project's pool, and changing or deleting the preset later does not reach it.
+  The pool is not shown and forgets sounds that no step uses. A pattern can lock sixteen different presets.
+- A lock on an empty step also sets the step. Clearing the step takes the lock away. SOURCE locks of that step go
+  on top of the preset. The locked sound rings on until the track's next hit.
 
 ## Saving
 
@@ -75,7 +90,8 @@ else: stray bytes can hang it until the power is cycled.
 power failing at every step, and `tests/instrument_panel_test.cpp`), and the program builds. **Saving, the flash
 driver and the timings above have not run on a board yet.**
 
-Also 22 December 2026, desktop only: all 59 machines, the 808 voices included, can be chosen and sound, and the
+Also 22 December 2026, desktop only: presets, preset locks and kits work through the buttons and survive a restart and
+power failing at every step of a library save. All 59 machines, the 808 voices included, can be chosen and sound, and the
 sixteen usual voices are sample for sample what the beat player of panel-beat gives. The program fits with 95% of SRAM,
 90% of ITCM and 82% of its flash space in use. **The processor load of the added machines on the board is not measured.**
 The report every ten seconds over USB (`audio| avg … peak …`) shows it. The 808 code runs from ITCM; EFM CP RS CB CY,

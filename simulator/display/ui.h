@@ -217,7 +217,7 @@ static const char *const root_items[4]={"PROJECT","PATTERN","RENAME","SYSTEM"}; 
 #define PROJECT_COUNT 7
 static const char *const project_items[PROJECT_COUNT]={"SAVE","SAVE AS","LOAD","NEW","RENAME","PROTECT","DELETE"};
 static const char *const browse_titles[4]={"SAVE AS","LOAD PROJECT","NEW PROJECT","DELETE PROJECT"},*const browse_ok[4]={"SAVE","LOAD","NEW","DELETE"};
-static const char *const name_titles[5]={"RENAME","SAVE AS","NEW PROJECT","RENAME PROJECT","SAVE PRESET"};
+static const char *const name_titles[6]={"RENAME","SAVE AS","NEW PROJECT","RENAME PROJECT","SAVE PRESET","SAVE KIT"};
 #define SYSTEM_COUNT 7
 static const char *const system_items[SYSTEM_COUNT]={"DISPLAY","SCREEN SAVER","LEDS","COLOURS","PICKER","BOOT ANIM","VERSION"};
 static const char *const saver_names[4]={"OFF","1 MIN","5 MIN","15 MIN"};
@@ -314,7 +314,7 @@ static int settings_screen(uint8_t *fb,const uint8_t *s,int screen,int sel,int f
     }else if(screen==3){
         int cur=imin(NAME_LEN-1,sel),scr=s[121]*10;unsigned t=s[87]|((unsigned)s[88]<<8)|((unsigned)s[89]<<16);
         char right[8];right[0]=0;istr(right,cur+1);scat(right,"/12");
-        title_bar(fb,name_titles[imin(first,4)],right,1);
+        title_bar(fb,name_titles[imin(first,5)],right,1);
         char ch[NAME_LEN];
         for(int i=0;i<NAME_LEN;i++){int c=s[107+i];ch[i]=c>=32&&c<127&&name_char_index(c)>=0?(char)c:' ';}
         for(int i=0;i<NAME_LEN;i++){
@@ -348,13 +348,15 @@ static int settings_screen(uint8_t *fb,const uint8_t *s,int screen,int sel,int f
     }else{text(fb,4,25,"UNKNOWN VIEW",1,5);return -3;}
     return 0;
 }
-/* ---- PRESETS (view 18): the preset library. 92..93 cursor, 94 | 97<<8 first row, 108..109 count, 95 confirm open, 96 on OK;
+/* ---- PRESETS (view 18): the preset library, or the kits (98). 7 step that YES locks (255: the whole track). 92..93 cursor, 94 | 97<<8 first row, 108..109 count, 95 confirm open, 96 on OK;
  * rows as in long_list, 107..118 are only read while the confirmation is open and then hold the name (the count is not drawn). ---- */
 static int presets_view(uint8_t *fb,const uint8_t *s){
-    if(s[95]){char chip[NAME_LEN+1];name_text(chip,s);title_bar(fb,"PRESETS","",1);confirm_box(fb,"DELETE PRESET","CANNOT BE UNDONE",chip,"DELETE",s[96]&1);}
+    if(s[95]){char chip[NAME_LEN+1];name_text(chip,s);title_bar(fb,s[98]?"KITS":"PRESETS","",1);confirm_box(fb,s[98]?"DELETE KIT":"DELETE PRESET","CANNOT BE UNDONE",chip,"DELETE",s[96]&1);}
     else{
         int count=imin(2048,s[108]|(s[109]<<8)),sel=imin(s[92]|(s[93]<<8),count?count-1:0),first=imin(s[94]|(s[97]<<8),2047);
-        long_list(fb,s,"PRESETS",count,sel,first);
+        char title[24]="LOCK STEP ",step[4]={0};
+        if(s[7]<16){istr(step,s[7]+1);scat(title,step);}
+        long_list(fb,s,s[98]?"KITS":s[7]<16?title:"PRESETS",count,sel,first);
         if(!count){ctext(fb,64,26,"NO PRESETS YET",1);ctext(fb,64,37,"SHIFT+YES SAVES THIS SOUND",1);}
     }
     toast_overlay(fb,s);

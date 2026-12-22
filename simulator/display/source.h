@@ -40,13 +40,14 @@ enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD
 126 slide direction (0 none, 1 deeper, 2 back), 127 slide age (10 ms, done at 14), 128..130 screen, cursor and first row it left.
  SETTINGS also has screens 4 PROJECT and 5 the project slots: five visible rows of twelve characters in 12..35 and 50..85, their flags in
  102..106 (bit 0 used, 1 protected, 2 loaded), 131 slots mode (0 SAVE AS, 1 LOAD, 2 NEW, 3 DELETE), 132 bit 0 projects exist, 1 unsaved changes,
- 2 protected. For screen 3, byte 94 is the title (0 RENAME, 1 SAVE AS, 2 NEW PROJECT, 3 RENAME PROJECT, 4 SAVE PRESET).
+ 2 protected. For screen 3, byte 94 is the title (0 RENAME, 1 SAVE AS, 2 NEW PROJECT, 3 RENAME PROJECT, 4 SAVE PRESET, 5 SAVE KIT).
  A confirmation on screen 5 names the project in 107..118.
- PRESETS (view 18, v6): 92..93 cursor, 94 and 97 first row (low, high), 108..109 count, 95 delete confirmation (name in 107..118), 96 confirm on OK; rows as above.
+ PRESETS (view 18, v6): 92..93 cursor, 94 and 97 first row (low, high), 108..109 count, 95 delete confirmation (name in 107..118), 96 confirm on OK, 98 list (0 presets, 1 kits); 7 step a preset is locked to; rows as above.
  PATTERN window (window ID 6, v6): 107 waiting for a bank, 108 queued pattern (255 none), 109 playing pattern, 110 bank, 111..112 patterns with steps.
  toast on any view: 99 id (0 none, 1 SEQ WRITTEN, 2 LIVE ON, 3 LIVE OFF, 4 UNDONE, 5 CLEARED, 6 SAVED, 7 RELOADED, 8 NO SAVED PATTERN, 9 STORAGE ERROR,
  10 ASSIGNED = "TRACK nn  FAM ROLE" from bytes 2/3, 11 SORT BY SOUND, 12 SORT BY ENGINE, 13 RENAMED, 14 NAME IS EMPTY, 15 SETTING SAVED, 16 COPIED, 17 PASTED, 18 NOTHING COPIED,
- 19 LOADED, 20 WRITE PROTECTED, 21 EMPTY SLOT, 22 SLOT IN USE, 23 DELETED, 24 PROTECTED, 25 UNPROTECTED, 26 PROJECT IN USE), 100..101 age in ms (shown below 1500).
+ 19 LOADED, 20 WRITE PROTECTED, 21 EMPTY SLOT, 22 SLOT IN USE, 23 DELETED, 24 PROTECTED, 25 UNPROTECTED, 26 PROJECT IN USE,
+ 27 PRESET LOCKED, 28 LOCK REMOVED, 29 NO ROOM), 100..101 age in ms (shown below 1500).
  Pages with page dials (TRIGGER, FILTER, RESONATOR, AMP, FX, DELAY, REVERB, MASTER, LFO 1/2) draw them over the base frame; locks are
  inverted on the finished tile. Enum values are indices (LFO MULT 0..23, DEST 0..38, WAVE 0..6, MODE 0..4).
  */

@@ -44,10 +44,14 @@ public:
             ++step_;next_+=length;
         }
         float dry[block]{},dsend[block]{},rsend[block]{},x[block];
-        const auto& sounds=own.sounds[own.live.load(std::memory_order_relaxed)];
+        const unsigned side=own.live.load(std::memory_order_relaxed);
+        const auto& sounds=own.sounds[side];
         for(unsigned t=0;t<tracks;++t){
             Track& k=tracks_[t];
-            Voice* const voice=sounds.voice[t].load(std::memory_order_acquire);
+            // A preset lock can bring another machine for one hit; it sounds on until the next.
+            Voice* const usual=sounds.voice[t].load(std::memory_order_acquire);
+            const bool hit=trig_at[t]>=0;
+            Voice* const voice=hit?own.at(side,t,trig_step[t]):k.voice&&k.voice!=usual&&own.guest(side,t,k.voice)?k.voice:usual;
             const auto mix=[&](const Voice& v){
                 const auto& m=machine_mix[v.id];
                 for(unsigned i=0;i<frames;++i){const float y=x[i];dry[i]+=y*m.level;dsend[i]+=y*m.delay;rsend[i]+=y*m.reverb;}
@@ -64,8 +68,7 @@ public:
             if(!voice)continue;
             const std::uint32_t base[2]={sounds.source[t][0].load(std::memory_order_relaxed),sounds.source[t][1].load(std::memory_order_relaxed)};
             md::Controls controls;std::memcpy(controls.data(),base,8);
-            if(base[0]!=k.base[0]||base[1]!=k.base[1]){k.base[0]=base[0];k.base[1]=base[1];voice->machine->set_base(controls);}
-            const bool hit=trig_at[t]>=0;
+            if(voice==usual&&(base[0]!=k.base[0]||base[1]!=k.base[1])){k.base[0]=base[0];k.base[1]=base[1];voice->machine->set_base(controls);}
             const unsigned at=hit?unsigned(trig_at[t]):frames;
             sound(k,x,at);
             if(hit){
@@ -73,6 +76,7 @@ public:
                 // An MD voice glides to its controls. One that was only just set up gets them all with the hit.
                 std::uint8_t lock[8];
                 for(int i=0;i<2;++i){const std::uint32_t w=sounds.lock[t][trig_step[t]][i].load(std::memory_order_relaxed);std::memcpy(lock+4*i,&w,4);}
+                if(voice!=usual){for(int c=0;c<8;++c)controls[c]=std::min<std::uint8_t>(lock[c],127);voice->machine->set_base(controls);}
                 for(int c=0;c<8;++c)if(lock[c]<128||k.age<settled){h.lock_mask|=std::uint8_t(1<<c);h.locks[c]=lock[c]<128?lock[c]:controls[c];}
                 voice->machine->note_on(h,controls);++hits_;
                 sound(k,x+at,frames-at);

@@ -21,7 +21,7 @@ namespace md {
 constexpr int track_count = 16, step_count = 16;
 enum class CommandKind { Play, Stop, SourceBase, ToggleStep, SourceLock, Mute, Tempo, TriggerBase, TriggerLock, AssignMachine, ToggleMuteMask, PatternTransfer, FxBase, FxLock, MasterBase, MasterLock, SetStep, Flag, AccentAmount, SlideValue, Fill, NameChar, FlagMask };   // Mute, ToggleMuteMask: control 0 global, 1 pattern; FlagMask: control 0/1 ACCENT ALL/track, 2/3 SLIDE ALL/track, value = step mask; NameChar: step = position (0..15), value = ASCII (0 ends the name)
 struct Command { CommandKind kind; int track=0, step=0, control=0, value=0; };
-struct StepSnapshot { int trig; int source_locks[8]; int trigger_locks[8]; int filter_locks[8],resonator_locks[8],amp_locks[8]; int extra_locks[4][8]; };
+struct StepSnapshot { int trig; int source_locks[8]; int trigger_locks[8]; int filter_locks[8],resonator_locks[8],amp_locks[8]; int extra_locks[4][8]; int sound; };   // sound: preset lock, a number the host gives out; 0 = none
 struct TrackSnapshot { int muted;   /* bit0 global (project), bit1 pattern */ int machine; int source_base[8]; int trigger_base[8]; int filter_base[8],resonator_base[8],amp_base[8]; int extra_base[4][8]; StepSnapshot steps[step_count]; };
 struct InstrumentSnapshot { int playing, step, tempo; TrackSnapshot tracks[track_count]; int master_base[global_page_count][8],master_locks[step_count][global_page_count][8]; int pattern_name[33]; int accent_amount, accent[18], slide[18]; int pattern, queued; };   // pattern 0..127 playing now, queued -1 = none
 static_assert(sizeof(InstrumentSnapshot) % sizeof(int) == 0);

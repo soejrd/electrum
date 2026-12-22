@@ -239,6 +239,74 @@ int main(int argc,char** argv){
         for(int i=0;i<4;++i)p.tap(NO);
         p.with(SHIFT,PATTERN);assert(p.screen()[45]==6&&p.lights()[8]==LIGHT_PLAYHEAD);p.tap(16);p.tap(16);assert(p.session->instrument().current()==127&&p.screen()[45]==0);
     }
+    {   // Presets, preset locks and kits, through the buttons.
+        Panel p;const auto text=[&](Panel& x,int row){auto s=x.screen();std::string t;for(int i=row*12;i<row*12+12;++i)t+=char(s[i<24?12+i:26+i]);return t;};
+        const auto look=[](Panel& x)->const md::TrackSnapshot&{return x.session->instrument().look().tracks[0];};
+        const auto kick=machine("TRX_BD"),bass=machine("808_BD");
+        p.down(PATTERN);p.tap(RIGHT);p.tap(1);p.up(PATTERN);p.tap(1);
+        p.with(SYNTH,YES);assert(p.view()==18&&p.screen()[108]==0);p.tap(YES);p.tap(NO);assert(p.view()==0);
+        // Save the 808 kick and a cowbell: SHIFT+YES in the list, then the name.
+        p.session->input({md::CommandKind::AssignMachine,0,0,0,bass});
+        for(int i=0;i<20;++i)p.session->input({md::CommandKind::SourceBase,0,0,0,1});
+        const int tune=look(p).source_base[0];
+        p.with(SYNTH,YES);p.with(SHIFT,YES);assert(p.view()==17&&p.screen()[94]==4);p.tap(YES);assert(p.screen()[99]==6&&p.view()==18&&p.screen()[108]==1&&text(p,0)=="808 BD      ");
+        p.session->input({md::CommandKind::AssignMachine,0,0,0,machine("EFM_CB")});
+        p.with(SHIFT,YES);p.tap(YES);assert(p.screen()[108]==2);p.tap(NO);
+        {Panel q(p.flash);assert(q.session->instrument().catalogue().preset_count==2);}      // kept without saving the project
+        p.session->input({md::CommandKind::AssignMachine,0,0,0,kick});
+        // Lock the 808 kick to step 5 of a plain kick.
+        p.tap(RECORD);p.tap(1);
+        p.down(5);p.with(SYNTH,YES);auto s=p.screen();assert(s[40]==18&&s[7]==4&&s[98]==0);p.up(5);assert(p.trigs(0)==1&&p.screen()[7]==4);
+        p.tap(UP);p.tap(YES);assert(p.screen()[99]==27&&p.trigs(0)==0x11&&look(p).machine==kick);
+        p.tap(NO);p.down(5);p.run(.6);s=p.screen();assert(s[7]==4&&s[3]==id_of(bass)&&s[12]==tune);p.up(5);
+        assert(p.trigs(0)==0x11);
+        p.tap(PLAY);p.run(.1);assert(p.player->sounding(0)==kick);p.run(p.bar()*.25);assert(p.player->sounding(0)==bass);
+        p.run(p.bar()*.75-.05);assert(p.player->sounding(0)==kick&&p.hits(4*p.bar())==8);
+        // Another pattern and back, with the locked sound in both.
+        p.with(PATTERN,2);p.run(1.2*p.bar());assert(p.session->instrument().current()==17);p.with(PATTERN,1);p.run(1.4*p.bar());
+        assert(p.session->instrument().current()==16&&p.player->sounding(0)==bass);p.tap(STOP);
+        // Deleting the preset does not reach the lock. It is saved with the project.
+        p.with(SYNTH,YES);p.tap(UP);p.with(SHIFT,NO);assert(p.screen()[95]==1);p.tap(RIGHT);p.tap(YES);s=p.screen();assert(s[99]==23&&s[108]==1&&text(p,0)=="EFM CB      ");p.tap(NO);
+        p.with(SHIFT,SETTING);assert(p.screen()[99]==6);
+        {
+            Panel q(p.flash);assert(q.session->instrument().catalogue().preset_count==1&&q.session->instrument().current()==16);
+            const auto* x=q.session->instrument().sound(look(q).steps[4].sound);assert(x&&x->machine==id_of(bass)&&x->value[0][0]==tune);
+            q.run(.3);assert(!q.session->instrument().catalogue().changed);
+            q.tap(PLAY);q.run(q.bar()*.3);assert(q.player->sounding(0)==bass);
+        }
+        // Take the lock away; the hit stays. With the list open another step can be chosen.
+        const unsigned spare=p.player->own.spare();
+        p.down(5);p.with(SYNTH,YES);p.with(SHIFT,NO);p.up(5);assert(p.screen()[99]==28&&p.trigs(0)==0x11&&look(p).steps[4].sound==0);p.run(.05);assert(p.player->own.spare()==spare+1);
+        p.tap(9);assert(p.screen()[7]==8);p.tap(YES);assert(p.trigs(0)==0x111&&look(p).steps[8].sound);
+        p.tap(NO);p.tap(9);p.tap(9);assert(p.trigs(0)==0x111&&look(p).steps[8].sound==0);p.tap(RECORD);
+        // Without a held step YES loads the sound on the track.
+        p.with(SYNTH,YES);p.tap(YES);assert(p.screen()[99]==19&&look(p).machine==machine("EFM_CB")&&p.trigs(0)==0x111);p.tap(NO);
+        // Kits: PATTERN+YES. The 808 is there; steps stay.
+        p.with(PATTERN,YES);s=p.screen();assert(s[40]==18&&s[98]==1&&s[108]==2&&text(p,1)=="808         "&&s[102]==3);
+        p.tap(DOWN);p.tap(YES);assert(p.screen()[99]==19&&look(p).machine==bass&&p.trigs(0)==0x111&&p.session->instrument().look().tracks[2].machine==machine("808_CP"));
+        p.with(SHIFT,NO);assert(p.screen()[99]==20&&p.screen()[95]==0);
+        p.session->input({md::CommandKind::AssignMachine,3,0,0,kick});p.with(SHIFT,YES);p.screen();p.tap(YES);assert(p.screen()[99]==6&&p.screen()[108]==3);
+        p.tap(UP);p.tap(YES);assert(look(p).machine==kick);p.tap(DOWN);p.tap(DOWN);p.tap(YES);assert(look(p).machine==bass&&p.session->instrument().look().tracks[3].machine==kick);
+        {Panel q(p.flash);assert(q.session->instrument().catalogue().kit_count==3);}
+        p.with(SHIFT,NO);assert(p.screen()[95]==1);p.tap(RIGHT);p.tap(YES);assert(p.screen()[99]==23&&p.screen()[108]==2);
+        // A failed write says so and the list is as it was.
+        p.flash->power=2;p.with(SHIFT,YES);p.tap(YES);p.flash->power=-1;assert(p.screen()[99]==9&&p.screen()[108]==2);
+    }
+    {   // The most a pattern can ask for: sixteen large voices and sixteen large preset locks, in two patterns.
+        Panel p;md::StorageRequest r;r.action=md::StorageAction::SavePreset;const int cc=machine("PI_CC");
+        for(int i=0;i<17;++i){r.track=0;p.session->input({md::CommandKind::AssignMachine,0,0,0,cc});for(int n=0;n<=i;++n)p.session->input({md::CommandKind::SourceBase,0,0,0,1});r.name[0]=char('A'+i);assert(p.session->store(r)==1);}
+        for(int pattern:{2,1}){
+            p.with(PATTERN,pattern);
+            for(int t=0;t<16;++t){
+                p.session->input({md::CommandKind::AssignMachine,t,0,0,machine(pattern==1?"PI_RC":"PI_HH")});
+                r.action=md::StorageAction::LockPreset;r.track=t;r.slot=t;r.steps=0x10;assert(p.session->store(r)==27);
+            }
+            r.slot=16;r.track=3;r.steps=2;assert(p.session->store(r)==29&&p.session->instrument().look().tracks[3].steps[1].sound==0);
+        }
+        p.run(.1);p.tap(PLAY);while((p.player->steps_played()&15)!=4)p.run(.005);for(unsigned t=0;t<16;++t)assert(p.player->sounding(t)==cc);
+        p.with(PATTERN,2);p.run(1.05*p.bar());assert(p.session->instrument().current()==1);while((p.player->steps_played()&15)!=4)p.run(.005);for(unsigned t=0;t<16;++t)assert(p.player->sounding(t)==cc);
+        assert(p.peak<=1);
+    }
     if(argc>1){
         const unsigned columns=4,rows=unsigned((pictures.size()+columns-1)/columns),w=columns*132,h=rows*68;
         std::vector<std::uint8_t> out(w*h,90);

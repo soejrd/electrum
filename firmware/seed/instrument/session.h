@@ -12,7 +12,8 @@
 class PanelInstrument {
 public:
     static constexpr unsigned pattern_count=md::project_patterns;   // a new project: bank A the sixteen TRX beats, the rest empty
-    struct Memory { md::InstrumentSnapshot patterns[pattern_count],kept[pattern_count],undo,blank,spare; std::uint8_t swing[pattern_count]; std::uint32_t saved[pattern_count]; ProjectStore::Memory store; md::Catalogue catalogue; };
+    struct Memory { md::InstrumentSnapshot patterns[pattern_count],kept[pattern_count],undo,blank,spare; std::uint8_t swing[pattern_count]; std::uint32_t saved[pattern_count]; ProjectStore::Memory store; md::Catalogue catalogue;
+        PackedSound preset[md::preset_slots]; PackedKit kit[md::kit_slots]; unsigned presets,kits; };   // the libraries; factory kits first
     PanelInstrument(Memory& memory,SoundGrid& grid,FlashPort& flash):m_(memory),grid_(grid),store_(flash,memory.store){}
     void init();                                   // opens the project saved or loaded last
     const md::InstrumentSnapshot& look() const {return m_.patterns[current_];}
@@ -23,6 +24,7 @@ public:
     void settle();                                 // notes whether the current pattern differs from the saved one
     const md::Catalogue& catalogue() const {return m_.catalogue;}
     const ProjectStore& store() const {return store_;}
+    const PackedSound* sound(int number) const {return store_.pool().get(number);}   // of a preset lock
     void clear(int track);                         // trigs of one track, or all (-1); again to undo
     bool playing() const {return playing_;}
     unsigned current() const {return current_;}
@@ -46,6 +48,8 @@ private:
     void send_sounds();
     bool withdraw();                               // the queued pattern; false when it went live just now
     int partly(const md::StorageRequest&);         // reloads the kit, a sound or a page
+    bool keep_library(ProjectStore::Library);
+    int lock_sound(int track,unsigned steps,int preset);   // preset -1 takes the locks away
     void carry_over(unsigned from,unsigned to);
     void replace(const md::InstrumentSnapshot&,unsigned swing);
     void factory(unsigned pattern,md::InstrumentSnapshot&,std::uint8_t& swing) const;

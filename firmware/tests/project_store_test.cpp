@@ -50,6 +50,37 @@ int main(){
         auto big=made(5000);assert(!a.store.encode(*big,0));               // too many locks: refused, not cut off
         assert(a.store.remove(4)&&!a.store.exists(4)&&a.store.free()==free);Store c(f);assert(!c.store.exists(4)&&c.store.exists(3));
     }
+    {   // Preset locks travel with their pattern; the pool is made again from the flash. Old records still read.
+        FakeFlash f;Store a(f);auto p=made(40);auto& pool=a.store.pool();
+        const auto sound=[](int n){PackedSound s{};s.name[0]=char('A'+n);s.machine=std::uint8_t(id_of(n));for(auto& g:s.value)for(auto& v:g)v=std::uint8_t(n*3);return s;};
+        for(int i=0;i<40;++i)p->tracks[i%16].steps[i*7%16].sound=pool.add(sound(i%16));
+        assert(pool.add(sound(3))==4&&pool.room()==SoundPool::size-16);
+        assert(save(a.store,2,{{9,p.get()}}));
+        Store b(f);b.store.pool().add(sound(20));assert(b.store.read(b.store.root(2),9,*got,swing));   // other numbers, the same sounds
+        for(int t=0;t<16;++t)for(int s=0;s<16;++s){
+            const auto* x=pool.get(p->tracks[t].steps[s].sound);const auto* y=b.store.pool().get(got->tracks[t].steps[s].sound);
+            assert(!x==!y&&(!x||!std::memcmp(x,y,sizeof *x)));
+        }
+        p->tracks[0].steps[15].sound=pool.add(sound(16));assert(!a.store.encode(*p,0));                // a seventeenth sound: refused
+        pool.sweep();pool.keep(*got);const unsigned room=pool.room();pool.sweep();pool.keep(*p);assert(room<SoundPool::size&&pool.room()==SoundPool::size-17);
+    }
+    {   // Libraries: whole pages, next to the projects; losing power leaves the old or the new list.
+        std::vector<PackedSound> all(md::preset_slots),read(md::preset_slots);
+        for(auto& s:all)for(auto& b:s.name)b=char(dice());
+        FakeFlash f;{Store a(f);auto p=made(9);assert(save(a.store,0,{{0,p.get()}})&&a.store.write_library(ProjectStore::Presets,all.data(),200,sizeof(PackedSound)));}
+        for(unsigned count:{0u,1u,58u,59u,60u,2048u}){
+            Store a(f);assert(a.store.write_library(ProjectStore::Presets,all.data(),count,sizeof(PackedSound)));
+            Store b(f);assert(b.store.read_library(ProjectStore::Presets,read.data(),md::preset_slots,sizeof(PackedSound))==count&&!std::memcmp(all.data(),read.data(),count*sizeof(PackedSound)));
+            assert(b.store.newest()==0&&b.store.read_library(ProjectStore::Kits,read.data(),1,sizeof(PackedKit))==0);
+        }
+        {Store a(f);assert(a.store.write_library(ProjectStore::Presets,all.data(),70,sizeof(PackedSound)));f.erased=0;assert(a.store.write_library(ProjectStore::Presets,all.data(),71,sizeof(PackedSound))&&f.erased==2);}
+        FakeFlash whole=f;long total;{Store s(whole);whole.steps=0;assert(s.store.write_library(ProjectStore::Presets,all.data(),72,sizeof(PackedSound)));total=whole.steps;}
+        for(long at=0;at<total;++at){
+            FakeFlash g=f;{Store s(g);g.power=at;assert(!s.store.write_library(ProjectStore::Presets,all.data(),72,sizeof(PackedSound)));g.power=-1;}
+            Store s(g);const unsigned n=s.store.read_library(ProjectStore::Presets,read.data(),md::preset_slots,sizeof(PackedSound));
+            assert((n==71||n==72)&&!std::memcmp(all.data(),read.data(),n*sizeof(PackedSound))&&s.store.read(s.store.root(0),0,*got,swing));
+        }
+    }
     {   // Power fails at every step of a save, of a first save and of a delete.
         auto p=made(30),q=made(60),r=made(90);
         FakeFlash before;{Store s(before);assert(save(s.store,0,{{0,p.get()},{1,p.get()}}));assert(save(s.store,1,{{0,p.get()}}));for(int i=0;i<3;++i)assert(save(s.store,1,{{5,i&1?q.get():p.get()}}));}

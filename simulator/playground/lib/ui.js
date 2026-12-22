@@ -54,7 +54,7 @@ export function drawMute(fb, muted, pending, mode = 0, other = 0) {
 // ---------------------------------------------------------------- toasts
 export const TOASTS = ['', 'SEQ WRITTEN', 'LIVE ON', 'LIVE OFF', 'UNDONE', 'CLEARED', 'SAVED', 'RELOADED', 'NO SAVED PATTERN', 'STORAGE ERROR',
   '', 'SORT BY SOUND', 'SORT BY ENGINE', 'RENAMED', 'NAME IS EMPTY', 'SETTING SAVED', 'COPIED', 'PASTED', 'NOTHING COPIED',
-  'LOADED', 'WRITE PROTECTED', 'EMPTY SLOT', 'SLOT IN USE', 'DELETED', 'PROTECTED', 'UNPROTECTED', 'PROJECT IN USE'];
+  'LOADED', 'WRITE PROTECTED', 'EMPTY SLOT', 'SLOT IN USE', 'DELETED', 'PROTECTED', 'UNPROTECTED', 'PROJECT IN USE', 'PRESET LOCKED', 'LOCK REMOVED', 'NO ROOM'];
 const two = n => String(Math.min(99, n)).padStart(2, '0');
 /** Toast id 10 = ASSIGNED: "TRACK nn  FAM ROLE" of the track's machine. */
 export function toastText(s) {
@@ -236,7 +236,7 @@ export const SET_SCREENS = ['SETTINGS', 'PATTERN', 'SYSTEM', 'RENAME', 'PROJECT'
 export const ROOT_ITEMS = ['PROJECT', 'PATTERN', 'RENAME', 'SYSTEM'];   // PROJECT only when byte 132 bit 0 says there are projects
 const PROJECT_ITEMS = ['SAVE', 'SAVE AS', 'LOAD', 'NEW', 'RENAME', 'PROTECT', 'DELETE'];
 const BROWSE_TITLES = ['SAVE AS', 'LOAD PROJECT', 'NEW PROJECT', 'DELETE PROJECT'], BROWSE_OK = ['SAVE', 'LOAD', 'NEW', 'DELETE'];
-const NAME_TITLES = ['RENAME', 'SAVE AS', 'NEW PROJECT', 'RENAME PROJECT', 'SAVE PRESET'];
+const NAME_TITLES = ['RENAME', 'SAVE AS', 'NEW PROJECT', 'RENAME PROJECT', 'SAVE PRESET', 'SAVE KIT'];
 export const SYSTEM_ITEMS = ['DISPLAY', 'SCREEN SAVER', 'LEDS', 'COLOURS', 'PICKER', 'BOOT ANIM', 'VERSION'];
 export const SAVER_NAMES = ['OFF', '1 MIN', '5 MIN', '15 MIN'];
 export const COLOUR_NAMES = ['CITRUS', 'EMBER', 'AMBER', 'LAGOON', 'ICE', 'DUSK', 'MINT', 'RAINBOW'];
@@ -275,12 +275,12 @@ function longList(fb, s, title, count, sel, first) {
   }
   if (count > ROWS) scrollbar(fb, 123, ROW0, 53, count, sel, ROWS);
 }
-/** PRESETS (view 18). */
+/** PRESETS or KITS (view 18). */
 export function drawPresets(fb, s) {
-  if (s[95]) { titleBar(fb, 'PRESETS', '', true); confirmBox(fb, 'DELETE PRESET', 'CANNOT BE UNDONE', nameText(s), 'DELETE', s[96] & 1); }
+  if (s[95]) { titleBar(fb, s[98] ? 'KITS' : 'PRESETS', '', true); confirmBox(fb, s[98] ? 'DELETE KIT' : 'DELETE PRESET', 'CANNOT BE UNDONE', nameText(s), 'DELETE', s[96] & 1); }
   else {
     const count = Math.min(2048, s[108] | (s[109] << 8)), sel = Math.min(s[92] | (s[93] << 8), count ? count - 1 : 0), first = Math.min(s[94] | (s[97] << 8), 2047);
-    longList(fb, s, 'PRESETS', count, sel, first);
+    longList(fb, s, s[98] ? 'KITS' : s[7] < 16 ? 'LOCK STEP ' + (s[7] + 1) : 'PRESETS', count, sel, first);
     if (!count) { centerP(fb, 64, 26, 'NO PRESETS YET', 1); centerP(fb, 64, 37, 'SHIFT+YES SAVES THIS SOUND', 1); }
   }
   toastOverlay(fb, s); return 0;
@@ -332,7 +332,7 @@ function drawSettingsScreen(fb, s, screen, sel, first) {
     if (s[95]) confirmBox(fb, PCOLS[c0] + ' PATTERN', c0 ? 'REVERT TO SAVED COPY' : 'WRITE THE SAVED COPY', PWHAT[r0], PCOLS[c0], s[96] & 1);
   } else if (screen === 3) {
     const cur = Math.min(NAMELEN - 1, sel), t = s[87] | (s[88] << 8) | (s[89] << 16), scr = s[121] * 10;
-    titleBar(fb, NAME_TITLES[Math.min(first, 4)], (cur + 1) + '/' + NAMELEN, true);
+    titleBar(fb, NAME_TITLES[Math.min(first, 5)], (cur + 1) + '/' + NAMELEN, true);
     const ch = i => { const c = s[107 + i]; return c >= 32 && c < 127 && NAME_CHARS.includes(String.fromCharCode(c)) ? String.fromCharCode(c) : ' '; };
     const shown = i => s[121] !== 255 && scr < 100 + i * 20 && ch(i) !== ' ' ? NAME_CHARS[1 + ((i * 7 + idiv(t, 40) * 13) % 36)] : ch(i);
     const X = i => 5 + i * 10, Y = 25;
