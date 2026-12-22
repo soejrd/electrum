@@ -20,3 +20,6 @@ __pycache__/
 
 # Claude Code personal settings
 /.claude/settings.local.json
+
+# Local only: MD voice sources, tables, manuals and datasheets. Never commit.
+/reference/
