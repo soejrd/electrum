@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FX setup cycling, switch routing/types, bank cycling, bus locks and migration."""
+"""FX setup cycling, switch types, bank cycling, bus locks and migration."""
 import ctypes as C
 import json
 import pathlib
@@ -7,6 +7,7 @@ import sys
 import tempfile
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 from native import Application
+from legacy import legacy_pattern
 
 with tempfile.TemporaryDirectory() as directory:
  app=Application(audio=False,data_dir=directory);seq=0
@@ -65,29 +66,28 @@ with tempfile.TemporaryDirectory() as directory:
   app.call('setup','release');assert state()['display']['windowId']==0
   tap('fx');tap('record');app.storage_action(3);before=capture();app.close()
   app=Application(audio=False,data_dir=directory);assert capture()==before
-  # Schema 8 reserved controls become POST/SOFT, with absent new locks/settings.
-  legacy=json.loads(json.dumps(before));legacy['schema_version']=8
-  del legacy['kit']['send_fx'];del legacy['sequence']['send_fx_locks']
+  # Schema 8 kept slots 5-7 reserved; schema 10 made them neutral TONE, SOFT and BITS off.
+  legacy=legacy_pattern(before,8)
   for track in legacy['kit']['tracks']:track['fx'][5:8]=[0,0,0]
   for track in legacy['sequence']['tracks']:
    for step in track['steps']:step['fx_locks'][5:8]=[None,None,None]
-  migrated=load(legacy);assert migrated['schema_version']==9
-  assert migrated['kit']['tracks'][0]['fx'][5:8]==[1,0,0]
+  migrated=load(legacy);assert migrated['schema_version']==12
+  assert migrated['kit']['tracks'][0]['fx'][5:8]==[64,0,0]
   assert migrated['kit']['send_fx'][0]==[24,1,127,46,0,127,0,100]
   for field,page,c,bad in [('send_fx',0,0,0),('send_fx',0,0,129),('send_fx',0,1,2)]:
    invalid=json.loads(json.dumps(before));invalid['kit'][field][page][c]=bad
    assert not app.valid_pattern(json.dumps(invalid).encode());assert capture()==migrated
   invalid=json.loads(json.dumps(before));invalid['sequence']['send_fx_locks'][15][0][0]=0
   assert not app.valid_pattern(json.dumps(invalid).encode())
-  # SRR must move across the real filter, with an audible result.
-  p=migrated;p['kit']['tracks'][0]['fx']=[100,0,64,0,0,0,0,0];p['kit']['tracks'][0]['filter'][1]=60
-  load(p);tap('play');pre=render(8192);tap('stop')
-  p['kit']['tracks'][0]['fx'][5]=1;load(p);tap('play');post=render(8192);tap('stop')
-  assert any(abs(a-b)>1e-5 for a,b in zip(pre,post))
+  # TONE is bipolar around 64 and must be audible on the track insert.
+  p=migrated;p['kit']['tracks'][0]['fx']=[100,0,64,0,0,64,0,0];p['kit']['tracks'][0]['filter'][1]=60
+  load(p);tap('play');neutral=render(8192);tap('stop')
+  p['kit']['tracks'][0]['fx'][5]=127;load(p);tap('play');bright=render(8192);tap('stop')
+  assert any(abs(a-b)>1e-5 for a,b in zip(neutral,bright))
   # Shared effect automation runs even on a master step with no track trigs.
   p['sequence']['send_fx_locks'][0][0][0]=48
   load(p);tap('play');one=render(2048);tap('stop');load(p);tap('play');chunks=[]
   for _ in range(32):chunks.extend(render(64))
   assert one==chunks
-  print('PASS direct FX setup cycling, mixer/master/compressor navigation, routing/type switches, shared bus locks/reload, schema-8 migration and routed audio')
+  print('PASS direct FX setup cycling, mixer/master/compressor navigation, TONE/type switches, shared bus locks/reload, schema-8 migration and routed audio')
  finally:app.close()

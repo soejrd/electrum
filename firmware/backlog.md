@@ -20,5 +20,4 @@ Items that are decided but not scheduled.
 - Preset library stays as is for now; extend when more presets are needed.
 
 ## Tests and hardware
-- Python live tests (`simulator/tests/native_*.py`) were updated for the new FX/MASTER layout but never run: `libmd_live` cannot be linked in the Linux sandbox. Run them on the Mac.
 - Nothing is measured or tested on the Seed yet (CPU per track, memory, audio).

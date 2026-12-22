@@ -7,6 +7,7 @@ import sys
 import tempfile
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 from native import Application
+from legacy import legacy_pattern
 
 with tempfile.TemporaryDirectory() as directory:
  app=Application(audio=False,data_dir=directory);seq=0
@@ -51,17 +52,11 @@ with tempfile.TemporaryDirectory() as directory:
   assert p['sequence']['master_locks'][3][1][0]==126
   # Separate kit/sequence ownership, round trip and schema-7 migration defaults.
   app.storage_action(3);before=capture();app.close();app=Application(audio=False,data_dir=directory);assert capture()==before
-  legacy=json.loads(json.dumps(before));legacy['schema_version']=7
-  del legacy['kit']['master'];del legacy['sequence']['master_locks'];del legacy['kit']['send_fx'];del legacy['sequence']['send_fx_locks']
-  for track in legacy['kit']['tracks']:
-   for key in ('fx','lfo1','lfo2','level'):del track[key]
-  for track in legacy['sequence']['tracks']:
-   for step in track['steps']:
-    for key in ('fx_locks','lfo1_locks','lfo2_locks','level_locks'):del step[key]
+  legacy=legacy_pattern(before,7)
   migrated=json.loads(app.pattern_transfer(json.dumps(legacy).encode()))
-  assert migrated['schema_version']==9;assert migrated['kit']['tracks'][0]['fx']==[0,0,64,0,0,1,0,0]
+  assert migrated['schema_version']==12;assert migrated['kit']['tracks'][0]['fx']==[0,0,64,0,0,64,0,0]
   assert migrated['kit']['tracks'][0]['level'][0]==100
-  for key,index,bad in [('fx',0,128),('lfo1',3,39),('lfo2',6,5),('level',1,1)]:
+  for key,index,bad in [('fx',0,128),('lfo1',3,41),('lfo2',6,5),('level',1,1)]:
    invalid=json.loads(json.dumps(before));invalid['kit']['tracks'][15][key][index]=bad
    assert not app.valid_pattern(json.dumps(invalid).encode());assert capture()==migrated
   # LFO modulation changes sound without modifying any stored bases or locks.

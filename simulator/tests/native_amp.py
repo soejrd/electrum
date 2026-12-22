@@ -7,15 +7,8 @@ import sys
 import tempfile
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 from native import Application
+from legacy import legacy_pattern
 
-def strip_new(pattern):
- pattern['kit'].pop('master',None);pattern['sequence'].pop('master_locks',None)
- pattern['kit'].pop('send_fx',None);pattern['sequence'].pop('send_fx_locks',None)
- for track in pattern['kit']['tracks']:
-  for field in ('fx','lfo1','lfo2','level'):track.pop(field,None)
- for track in pattern['sequence']['tracks']:
-  for step in track['steps']:
-   for field in ('fx_locks','lfo1_locks','lfo2_locks','level_locks'):step.pop(field,None)
 
 with tempfile.TemporaryDirectory() as directory:
  app=Application(audio=False,data_dir=directory);seq=0
@@ -58,20 +51,17 @@ with tempfile.TemporaryDirectory() as directory:
   assert state()['tracks'][0]['base'][0]==0
   tap('record');app.storage_action(3);before=json.loads(app.pattern_transfer());app.close()
   app=Application(audio=False,data_dir=directory);assert json.loads(app.pattern_transfer())==before
-  legacy=json.loads(json.dumps(before));legacy['schema_version']=5;strip_new(legacy)
+  legacy=legacy_pattern(before,5)
   legacy['kit']['tracks'][0]['amp'][4]=0
   legacy['sequence']['tracks'][0]['steps'][0]['amp_locks'][4]=7
   upgraded=json.loads(app.pattern_transfer(json.dumps(legacy).encode()))
-  assert upgraded['schema_version']==9
+  assert upgraded['schema_version']==12
   assert upgraded['kit']['tracks'][0]['amp'][4]==1
   assert upgraded['sequence']['tracks'][0]['steps'][0]['amp_locks'][4]==8
   legacy['schema_version']=6;legacy['kit']['tracks'][0]['amp'][4]=127
   upgraded=json.loads(app.pattern_transfer(json.dumps(legacy).encode()))
   assert upgraded['kit']['tracks'][0]['amp'][4]==127
-  old=json.loads(json.dumps(before));old['schema_version']=4;strip_new(old)
-  for t in old['kit']['tracks']:del t['amp']
-  for t in old['sequence']['tracks']:
-   for step in t['steps']:del step['amp_locks']
+  old=legacy_pattern(before,4)
   migrated=json.loads(app.pattern_transfer(json.dumps(old).encode()));assert migrated['kit']['tracks'][0]['amp']==[0,100,0,64,0,0,64,127]
   app.call('amp','release');flush()
   print('PASS AMP controls, mode divider, sync stepping, locks, page reload, durable storage, schema-4 migration and session release')
