@@ -189,13 +189,18 @@ static int picker_view(uint8_t *fb,const uint8_t *s){
 /* ---- SETTINGS (view 17) ----
  * 92 screen (0 SETTINGS, 1 PATTERN, 2 SYSTEM, 3 RENAME); 93 cursor (list row, PATTERN cell row*2+column, RENAME character);
  * 94 first visible row; 95 confirm open; 96 confirm on OK; 97 picker style; 98 boot animation; 107..118 RENAME characters;
- * 119 wheel direction (1 up, 2 down); 120 time since the wheel turned and 121 time since SHIFT+YES (10 ms, 255 none).
- * Frame time 87..89, toast 99..101. */
+ * 119 wheel direction (1 up, 2 down); 120 time since the wheel turned and 121 time since SHIFT+YES (10 ms, 255 none);
+ * panel look 122 display (0..9), 123 screen saver (0 OFF, 1, 5, 15 MIN), 124 LEDs (0..9), 125 LED colours (0..7);
+ * slide between levels 126 direction (0 none, 1 deeper, 2 back), 127 its age (10 ms, done at 14), 128..130 the screen,
+ * cursor and first row it left. Frame time 87..89, toast 99..101. */
 static const char name_chars[]=" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-./:";
 #define NAME_CHAR_COUNT 41
 #define NAME_LEN 12
 static const char *const root_items[3]={"PATTERN","RENAME","SYSTEM"};
-static const char *const system_items[3]={"PICKER","BOOT ANIM","VERSION"};
+#define SYSTEM_COUNT 7
+static const char *const system_items[SYSTEM_COUNT]={"DISPLAY","SCREEN SAVER","LEDS","COLOURS","PICKER","BOOT ANIM","VERSION"};
+static const char *const saver_names[4]={"OFF","1 MIN","5 MIN","15 MIN"};
+static const char *const colour_names[8]={"CITRUS","EMBER","AMBER","LAGOON","ICE","DUSK","MINT","RAINBOW"};
 static const char *const picker_styles[2]={"TABS","CAROUSEL"},*const boot_styles[2]={"OFF","BURST"};
 static const char *const pattern_rows[3]={"ALL","KIT","SEQ"},*const pattern_cols[2]={"SAVE","RELOAD"},*const pattern_what[3]={"WHOLE PATTERN","KIT DATA","SEQUENCE DATA"};
 #define FIRMWARE_VERSION "0.1.0"
@@ -214,6 +219,15 @@ static void list_frame(uint8_t *fb,const char *title,const char *const *items,in
     for(int r=0;r<5;r++){int i=first+r;if(i>=count)break;int y=10+r*11,on=i==sel;
         if(on)rrect(fb,0,y,121,9,1);
         textp(fb,4,y+2,items[i],!on);}
+    if(count>5)scrollbar(fb,123,10,53,count,sel,5);
+}
+/* A SYSTEM value at the right of its row; returns where it starts. Levels: ten bars, filled up to the value. */
+static int system_value(uint8_t *fb,const uint8_t *s,int i,int y,int ink){
+    if(i==0||i==2){int v=imin(9,s[i?124:122]),x=113-39+1;
+        for(int k=0;k<10;k++){if(k<=v)rect(fb,x+k*4,y+2,3,5,ink);else rect(fb,x+k*4,y+6,3,1,ink);}
+        return x;}
+    const char *v=i==1?saver_names[s[123]&3]:i==3?colour_names[s[125]&7]:i==4?picker_styles[s[97]&1]:boot_styles[s[98]&1];
+    int x=113-textp_width(v)+1;textp(fb,x,y+2,v,ink);return x;
 }
 static void confirm_box(uint8_t *fb,const char *title,const char *line,const char *chip,const char *ok,int sel){
     const int y0=4;window_chrome(fb,12,y0,100,52,title);
@@ -224,16 +238,17 @@ static void confirm_box(uint8_t *fb,const char *title,const char *line,const cha
         ctext(fb,x+22,y+2,i?ok:"CANCEL",!on);}
 }
 static int name_char_index(int c){for(int i=0;i<NAME_CHAR_COUNT;i++)if(name_chars[i]==c)return i;return -1;}
-static int settings_view(uint8_t *fb,const uint8_t *s){
-    int screen=s[92],sel=s[93],first=s[94];
-    if(screen==0||screen==2){
-        int row=imin(sel,2);
-        list_frame(fb,screen?"SYSTEM":"SETTINGS",screen?system_items:root_items,3,row,imin(first,2),screen==2);
-        for(int r=0;r<5;r++){int i=imin(first,2)+r;if(i>=3)break;int y=10+r*11,on=i==row,ink=!on;
-            if(!screen){chev_r(fb,114,y+2,ink);continue;}
-            if(i==2){textr(fb,116,y+2,FIRMWARE_VERSION,ink);continue;}
-            const char *v=i==0?picker_styles[s[97]&1]:boot_styles[s[98]&1];int x=113-textp_width(v)+1;
-            textp(fb,x,y+2,v,ink);if(on){tri_l(fb,x-5,y+2,0);tri_r(fb,116,y+2,0);}
+static int settings_screen(uint8_t *fb,const uint8_t *s,int screen,int sel,int first){
+    if(screen==0){
+        int row=imin(sel,2),top=imin(first,2);
+        list_frame(fb,"SETTINGS",root_items,3,row,top,0);
+        for(int r=0;r<5;r++){int i=top+r;if(i>=3)break;chev_r(fb,114,10+r*11+2,i!=row);}
+    }else if(screen==2){
+        int row=imin(sel,SYSTEM_COUNT-1),top=imin(first,SYSTEM_COUNT-5);
+        list_frame(fb,"SYSTEM",system_items,SYSTEM_COUNT,row,top,1);
+        for(int r=0;r<5;r++){int i=top+r,y=10+r*11,on=i==row,ink=!on;
+            if(i==SYSTEM_COUNT-1){textr(fb,116,y+2,FIRMWARE_VERSION,ink);continue;}
+            int x=system_value(fb,s,i,y,ink);if(on){tri_l(fb,x-5,y+2,0);tri_r(fb,116,y+2,0);}
         }
     }else if(screen==1){
         int r0=imin(2,sel>>1),c0=sel&1;char foot[32];foot[0]=0;
@@ -271,7 +286,21 @@ static int settings_view(uint8_t *fb,const uint8_t *s){
         textp(fb,3,56,"SHIFT+YES RANDOM",1);
         textr(fb,124,56,"YES DONE",1);
     }else{text(fb,4,25,"UNKNOWN VIEW",1,5);return -3;}
-    toast_overlay(fb,s);
     return 0;
+}
+/* Moving between levels slides the new screen in over 140 ms: from the right going deeper, from the left going back.
+ * A page of the frame buffer holds one byte per column, so the slide moves whole bytes. */
+static int settings_view(uint8_t *fb,const uint8_t *s){
+    static uint8_t now_shown[MD_DISPLAY_BYTES],left_behind[MD_DISPLAY_BYTES];
+    int result=settings_screen(fb,s,s[92],s[93],s[94]);
+    if(!result&&(s[126]==1||s[126]==2)&&s[127]<14&&s[128]<=3){
+        for(int i=0;i<MD_DISPLAY_BYTES;i++){now_shown[i]=fb[i];left_behind[i]=0;}
+        settings_screen(left_behind,s,s[128],s[129],s[130]);
+        int d=s[126]==1?1:-1,off=d*(128-128*s[127]*10/140);
+        for(int p=0;p<8;p++)for(int x=0;x<128;x++){int nx=x-off,ox=nx+d*128;
+            fb[p*128+x]=nx>=0&&nx<128?now_shown[p*128+nx]:ox>=0&&ox<128?left_behind[p*128+ox]:0;}
+    }
+    toast_overlay(fb,s);
+    return result;
 }
 #endif

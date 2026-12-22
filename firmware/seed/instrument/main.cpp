@@ -30,7 +30,25 @@ static void audio(daisy::AudioHandle::InputBuffer, daisy::AudioHandle::OutputBuf
 // Buttons: what the panel reports, plus what the computer holds down for testing.
 static std::uint64_t panel_switches = 0, computer_switches = 0, tapped = 0;
 static std::uint32_t heard_at = 0, reports = 0, damaged = 0;
+static int panel_look[4] = {-1, -1, -1, -1}; // display, screen saver, LEDs, colours, as the panel keeps them
+// "!sDDSSLLCCKK": the panel's look in hex, then the check over those eight digits. Once a second.
+static bool look_line(const char* text) {
+    if(std::strlen(text) != 12) return true;
+    const auto digit = [](char c) { return c >= '0' && c <= '9' ? c - '0' : c >= 'A' && c <= 'F' ? c - 'A' + 10 : -1; };
+    std::uint8_t sum = 0;
+    int v[5];
+    for(int i = 0; i < 5; ++i) {
+        const int hi = digit(text[2 + 2 * i]), lo = digit(text[3 + 2 * i]);
+        if(hi < 0 || lo < 0) { ++damaged; return true; }
+        v[i] = hi << 4 | lo;
+        if(i < 4) { sum = link_check(sum, std::uint8_t(text[2 + 2 * i])); sum = link_check(sum, std::uint8_t(text[3 + 2 * i])); }
+    }
+    if(v[4] != sum) { ++damaged; return true; }
+    for(int i = 0; i < 4; ++i) panel_look[i] = v[i];
+    return true;
+}
 static bool panel_line(const char* text) {
+    if(text[0] == '!' && text[1] == 's') return look_line(text);
     if(text[0] != '!' || text[1] != 'h') return false;
     std::uint64_t v = 0;
     std::uint8_t sum = 0;
@@ -108,6 +126,7 @@ int main() {
         if(now_ms - heard_at > 1000) panel_switches = 0; // panel silent: let go of everything, keep playing
         if(tap_until && std::int32_t(now_ms - tap_until) >= 0) { tap_until = 0; computer_switches &= ~tapped; tapped = 0; }
         session.held(panel_switches | computer_switches, now);
+        if(panel_look[0] >= 0) { session.panel_look(panel_look[0], panel_look[1], panel_look[2], panel_look[3]); panel_look[0] = -1; }
         session.tick(player->steps_played() & 15u, now);
         player->request({std::uint8_t(session.instrument().playing() ? BeatPlayer::own_beat : 0), std::uint8_t(session.volume()),
                          std::uint16_t(session.instrument().look().tempo)});

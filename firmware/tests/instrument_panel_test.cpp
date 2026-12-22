@@ -103,6 +103,13 @@ int main(int argc,char** argv){
         p.tap(SYNTH);p.with(SHIFT,SYNTH);assert(p.view()==2&&p.screen()[42]==p.screen()[3]); // picker, on the track's machine
         p.tap(NO);assert(p.view()==0);
         p.tap(SETTING);assert(p.view()==17&&p.screen()[92]==0);p.tap(NO);assert(p.view()==0);
+        // SETTINGS > SYSTEM edits the look the panel keeps: the panel's report seeds it, edits ride on bytes 122..125.
+        p.session->panel_look(7,2,3,5);
+        p.tap(SETTING);p.tap(DOWN);p.tap(DOWN);p.tap(YES);
+        {auto s=p.screen();assert(s[92]==2&&s[122]==7&&s[123]==2&&s[124]==3&&s[125]==5&&s[126]==1&&s[127]<14&&s[128]==0);}
+        p.tap(RIGHT);p.session->panel_look(0,0,0,0);assert(p.screen()[122]==8); // the menu's edit wins while it is open
+        p.run(.2);assert(p.screen()[127]>=14); // the slide is over
+        p.tap(NO);assert(p.screen()[92]==0&&p.screen()[126]==2);p.tap(NO);assert(p.view()==0);
         // A panel that falls silent lets go of everything.
         p.down(SHIFT);p.down(TRACK);p.switches=0;p.run(.1);p.tap(NO);p.tap(4);assert(p.screen()[2]==4);
     }

@@ -221,7 +221,9 @@ function titleBar(fb, title, right, back) {
 const ROW0 = 10, PITCH = 11, ROWS = 5, ROWW = 121;
 export const SET_SCREENS = ['SETTINGS', 'PATTERN', 'SYSTEM', 'RENAME'];
 export const ROOT_ITEMS = ['PATTERN', 'RENAME', 'SYSTEM'];
-export const SYSTEM_ITEMS = ['PICKER', 'BOOT ANIM', 'VERSION'];
+export const SYSTEM_ITEMS = ['DISPLAY', 'SCREEN SAVER', 'LEDS', 'COLOURS', 'PICKER', 'BOOT ANIM', 'VERSION'];
+export const SAVER_NAMES = ['OFF', '1 MIN', '5 MIN', '15 MIN'];
+export const COLOUR_NAMES = ['CITRUS', 'EMBER', 'AMBER', 'LAGOON', 'ICE', 'DUSK', 'MINT', 'RAINBOW'];
 export const PICKER_STYLES = ['TABS', 'CAROUSEL'], BOOT_STYLES = ['OFF', 'BURST'];
 export const VERSION = '0.1.0';
 export const NAME_CHARS = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-./:', NAMELEN = 12;
@@ -244,15 +246,33 @@ const nameOf = s => { let n = ''; for (let i = 54; i < 87 && s[i]; i++) n += Str
 /** SETTINGS state (view 17): 92 screen (0 SETTINGS, 1 PATTERN, 2 SYSTEM, 3 RENAME), 93 cursor (list row, PATTERN cell row*2+column,
  *  RENAME character), 94 first visible row, 95 confirm open, 96 confirm on OK, 97 picker style, 98 boot animation,
  *  107..118 RENAME characters, 119 wheel direction (1 up, 2 down), 120 time since the wheel turned and 121 time since SHIFT+YES
- *  (10 ms, 255 none). Pattern name 54..86, frame time 87..89, toast 99..101. */
+ *  (10 ms, 255 none), panel look 122 display (0..9) 123 screen saver 124 LEDs (0..9) 125 LED colours, slide 126 direction
+ *  (1 deeper, 2 back) 127 age (10 ms, done at 14) 128..130 screen, cursor, first row it left.
+ *  Pattern name 54..86, frame time 87..89, toast 99..101. */
+function systemValue(fb, s, i, y, ink) {
+  if (i === 0 || i === 2) { const v = Math.min(9, s[i ? 124 : 122]), x = 113 - 39 + 1;
+    for (let k = 0; k < 10; k++) { if (k <= v) rect(fb, x + k * 4, y + 2, 3, 5, ink); else rect(fb, x + k * 4, y + 6, 3, 1, ink); }
+    return x; }
+  const v = i === 1 ? SAVER_NAMES[s[123] & 3] : i === 3 ? COLOUR_NAMES[s[125] & 7] : i === 4 ? PICKER_STYLES[s[97] & 1] : BOOT_STYLES[s[98] & 1];
+  const x = 113 - textPWidth(v) + 1; textP(fb, x, y + 2, v, ink); return x;
+}
 export function drawSettings(fb, s) {
-  const screen = s[92], sel = s[93], first = s[94];
+  const result = drawSettingsScreen(fb, s, s[92], s[93], s[94]);
+  if (!result && (s[126] === 1 || s[126] === 2) && s[127] < 14 && s[128] <= 3) {
+    const now = fb.slice(), left = createFb(); drawSettingsScreen(left, s, s[128], s[129], s[130]);
+    const d = s[126] === 1 ? 1 : -1, off = d * (128 - idiv(128 * s[127] * 10, 140));
+    for (let p = 0; p < 8; p++) for (let x = 0; x < 128; x++) { const nx = x - off, ox = nx + d * 128;
+      fb[p * 128 + x] = nx >= 0 && nx < 128 ? now[p * 128 + nx] : ox >= 0 && ox < 128 ? left[p * 128 + ox] : 0; }
+  }
+  toastOverlay(fb, s);
+  return result;
+}
+function drawSettingsScreen(fb, s, screen, sel, first) {
   if (screen === 0) list(fb, 'SETTINGS', ROOT_ITEMS, Math.min(sel, 2), Math.min(first, 2), false, (i, y, on) => chevR(fb, 114, y + 2, on ? 0 : 1));
-  else if (screen === 2) list(fb, 'SYSTEM', SYSTEM_ITEMS, Math.min(sel, 2), Math.min(first, 2), true, (i, y, on) => {
+  else if (screen === 2) list(fb, 'SYSTEM', SYSTEM_ITEMS, Math.min(sel, 6), Math.min(first, 2), true, (i, y, on) => {
     const ink = on ? 0 : 1;
-    if (i === 2) { rightP(fb, 116, y + 2, VERSION, ink); return; }
-    const v = i === 0 ? PICKER_STYLES[s[97] & 1] : BOOT_STYLES[s[98] & 1], w = textPWidth(v), x = 113 - w + 1;
-    textP(fb, x, y + 2, v, ink); if (on) { triL(fb, x - 5, y + 2, 0); triR(fb, 116, y + 2, 0); }
+    if (i === 6) { rightP(fb, 116, y + 2, VERSION, ink); return; }
+    const x = systemValue(fb, s, i, y, ink); if (on) { triL(fb, x - 5, y + 2, 0); triR(fb, 116, y + 2, 0); }
   });
   else if (screen === 1) {
     const r0 = Math.min(2, sel >> 1), c0 = sel & 1;
@@ -286,7 +306,6 @@ export function drawSettings(fb, s) {
     textP(fb, 3, 56, 'SHIFT+YES RANDOM', 1);
     rightP(fb, 124, 56, 'YES DONE', 1);
   } else { textP(fb, 4, 25, 'UNKNOWN VIEW', 1); return -3; }
-  toastOverlay(fb, s);
   return 0;
 }
 export {nameOf};

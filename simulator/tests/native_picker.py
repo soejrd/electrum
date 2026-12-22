@@ -45,7 +45,9 @@ try:
     chord('shift','yes');assert display()['pickerFolder']==0 and display()['toast']==11
     tap('no');assert snap()['page']=='source'
     # CAROUSEL: the encoder and up/down run through the whole strip, left/right jump a tab (clamped).
-    tap('setting');tap('down');tap('down');tap('yes');tap('yes') # SYSTEM, PICKER toggles to CAROUSEL
+    tap('setting');tap('down');tap('down');tap('yes') # SYSTEM
+    for _ in range(4):tap('down')
+    tap('yes') # PICKER toggles to CAROUSEL
     assert display()['setPicker']==1;tap('setting')
     open_picker();assert display()['pickerFolder']==1 and cursor()=='FM+STAT'
     for _ in range(len(MACHINES)+3):tap('up')

@@ -7,15 +7,8 @@ import sys
 import tempfile
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 from native import Application,filter_cutoff_hz
+from legacy import legacy_pattern
 
-def strip_new(pattern):
- pattern['kit'].pop('master',None);pattern['sequence'].pop('master_locks',None)
- pattern['kit'].pop('send_fx',None);pattern['sequence'].pop('send_fx_locks',None)
- for track in pattern['kit']['tracks']:
-  for field in ('fx','lfo1','lfo2','level'):track.pop(field,None)
- for track in pattern['sequence']['tracks']:
-  for step in track['steps']:
-   for field in ('fx_locks','lfo1_locks','lfo2_locks','level_locks'):step.pop(field,None)
 assert filter_cutoff_hz(0)==20
 assert filter_cutoff_hz(127)==14700
 assert filter_cutoff_hz(254)==14700
@@ -100,22 +93,19 @@ with tempfile.TemporaryDirectory() as directory:
   event('step-1',False);assert len(state()['tracks'][0]['steps'][0]['locks'])==8
   res_locks=json.loads(app.pattern_transfer())['sequence']['tracks'][0]['steps'][0]['resonator_locks']
   assert [state()['tracks'][0]['steps'][0]['locks'][str(i)] for i in range(8)]==[res_locks[c] for c in res_order]
-  before=json.loads(app.pattern_transfer());assert before['schema_version']==9
+  before=json.loads(app.pattern_transfer());assert before['schema_version']==12
   app.storage_action(3);app.pattern_transfer();app.close()
   app=Application(audio=False,data_dir=directory)
   assert json.loads(app.pattern_transfer())==before
   # Legacy KEYF/ATTACK never becomes EXCITE, nor LPQ/WENV DELAY/DRIVE.
-  old=json.loads(json.dumps(before));old['schema_version']=2;strip_new(old)
-  for t in old['kit']['tracks']:del t['amp']
-  for t in old['sequence']['tracks']:
-   for step in t['steps']:del step['amp_locks']
+  old=legacy_pattern(before,2)
   old['kit']['tracks'][0]['resonator'][7]=127
   old['sequence']['tracks'][0]['steps'][0]['resonator_locks'][7]=64
   old['kit']['tracks'][0]['filter'][2:4]=[17,53]
   old['kit']['tracks'][0]['filter'][7]=99
   old['sequence']['tracks'][0]['steps'][0]['filter_locks'][3]=77
   upgraded=json.loads(app.pattern_transfer(json.dumps(old).encode()))
-  assert upgraded['schema_version']==9
+  assert upgraded['schema_version']==12
   assert upgraded['kit']['tracks'][0]['resonator'][:7]==old['kit']['tracks'][0]['resonator'][:7]
   assert upgraded['kit']['tracks'][0]['resonator'][7]==64
   assert upgraded['sequence']['tracks'][0]['steps'][0]['resonator_locks'][7] is None
@@ -129,12 +119,9 @@ with tempfile.TemporaryDirectory() as directory:
    invalid=json.loads(json.dumps(old));invalid['kit']['tracks'][0]['resonator'][7]=bad
    assert not app.valid_pattern(json.dumps(invalid).encode())
   # Version 1 files retain every old setting, introducing only new defaults.
-  legacy=json.loads(json.dumps(before));legacy['schema_version']=1;strip_new(legacy)
-  for t in legacy['kit']['tracks']:del t['filter'];del t['resonator'];del t['amp']
-  for t in legacy['sequence']['tracks']:
-   for step in t['steps']:del step['filter_locks'];del step['resonator_locks'];del step['amp_locks']
+  legacy=legacy_pattern(before,1)
   payload=json.dumps(legacy).encode();assert app.valid_pattern(payload)
-  migrated=json.loads(app.pattern_transfer(payload));assert migrated['schema_version']==9
+  migrated=json.loads(app.pattern_transfer(payload));assert migrated['schema_version']==12
   assert migrated['kit']['tracks'][0]['filter']==[0,127,0,0,0,32,64,0]
   assert migrated['sequence']['tracks'][0]['steps'][0]['filter_locks']==[None]*8
   for bad in (128,-1,True):

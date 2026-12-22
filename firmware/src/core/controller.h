@@ -14,7 +14,8 @@ struct StorageRequest { StorageAction action=StorageAction::None; int track=0; }
 struct ControlView { int recording, selected, view, edit_step, page, changed, folder, cursor, family, column, window, pending;
     int seq_mode, seq_sel, seq_live, seq_pick, seq_folder, seq_item, seq_column, seq_value0, seq_value1, seq_value2, seq_value3, toast, toast_age;
     int win_scope, win_track, win_cursor, win_level, win_steps, win_own, win_age, win_v[16];
-    int pick_flash, boot_ms, set_screen, set_cursor, set_first, set_confirm, set_ok, set_picker, set_boot, name[12], name_spin, name_spin_age, name_scramble_age; };   // ACCENT / SLIDE window
+    int pick_flash, boot_ms, set_screen, set_cursor, set_first, set_confirm, set_ok, set_picker, set_boot, name[12], name_spin, name_spin_age, name_scramble_age;
+    int set_display, set_saver, set_leds, set_colours, slide_dir, slide_age, slide_screen, slide_cursor, slide_first; };   // ACCENT / SLIDE window
 // Control-owner module. Time is supplied by the host in monotonic seconds.
 // Session lifecycle/sequence deduplication belongs to transport; musical gestures live here.
 // I is the instrument: input(Command) and look(), the current InstrumentSnapshot by
@@ -32,6 +33,12 @@ template<class I> class BasicController {
     bool boot_anim_=true;double boot_start_=-1e9;View boot_return_=View::Source;
     // SETTINGS: screen 0 root, 1 PATTERN, 2 SYSTEM, 3 RENAME.
     int set_screen_=0,set_cursor_=0,set_first_=0,set_ok_=0;bool set_confirm_=false;View set_return_=View::Source;
+    // SYSTEM rows: DISPLAY, SCREEN SAVER, LEDS, COLOURS, PICKER, BOOT ANIM, VERSION. The first four are the panel's look
+    // (display level 0..9, saver 0 OFF/1/5/15 MIN, LED level 0..9, LED colours 0..7): the panel applies and keeps them.
+    static constexpr int system_rows=7;
+    int look_display_=4,look_saver_=0,look_leds_=4,look_colours_=0;
+    // Slide between levels: 1 deeper, 2 back, from the screen/cursor/first row left at slide_time_.
+    int slide_dir_=0,slide_screen_=0,slide_cursor_=0,slide_first_=0;double slide_time_=-1e9;
     std::array<char,ui::name_length> name_{};int name_spin_=0;double name_spin_time_=-1e9,name_scramble_time_=-1e9;unsigned name_seed_=0x2545F491u;
     int ui_toast_=0;double ui_toast_time_=-1e9,last_now_=0;   // last_now_: host clock of the latest button/encoder (storage results follow one)
     static constexpr double boot_seconds=1.73;
@@ -121,9 +128,13 @@ template<class I> class BasicController {
         return true;
     }
     // ---- SETTINGS ----
-    void open_settings(){set_return_=page_==View::Settings||page_==View::Boot?View::Source:page_;page_=View::Settings;set_screen_=0;set_cursor_=0;set_first_=0;set_confirm_=false;changed_=255;encoder_gestures_={};}
+    void open_settings(){set_return_=page_==View::Settings||page_==View::Boot?View::Source:page_;page_=View::Settings;set_screen_=0;set_cursor_=0;set_first_=0;set_confirm_=false;slide_time_=-1e9;changed_=255;encoder_gestures_={};}
     void leave_settings(){page_=set_return_;set_confirm_=false;changed_=255;encoder_gestures_={};}
-    void enter(int screen){set_screen_=screen;set_cursor_=0;set_first_=0;set_confirm_=false;}
+    void enter(int screen){
+        slide_dir_=screen==0?2:1;slide_screen_=set_screen_;slide_cursor_=set_cursor_;slide_first_=set_first_;slide_time_=last_now_;
+        set_screen_=screen;set_cursor_=0;set_first_=0;set_confirm_=false;
+    }
+    void follow(){set_first_=std::clamp(set_first_,std::max(0,set_cursor_-4),set_cursor_);}
     void open_rename(){
         const auto& st=instrument_.look();bool end=false;
         for(int i=0;i<ui::name_length;++i){int c=end?0:st.pattern_name[i];if(!c)end=true;c=std::toupper(c);name_[i]=(c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='-'||c=='.'||c=='/'||c==':'?char(c):' ';}
@@ -142,8 +153,12 @@ template<class I> class BasicController {
         toast(13,now);enter(0);set_cursor_=1;return true;
     }
     void option(int row,int delta,double now){
-        if(row==0)picker_style_=std::clamp(picker_style_+delta,0,1);
-        if(row==1)boot_anim_=delta>0;
+        if(row==0)look_display_=std::clamp(look_display_+delta,0,9);
+        if(row==1)look_saver_=std::clamp(look_saver_+delta,0,3);
+        if(row==2)look_leds_=std::clamp(look_leds_+delta,0,9);
+        if(row==3)look_colours_=std::clamp(look_colours_+delta,0,7);
+        if(row==4)picker_style_=std::clamp(picker_style_+delta,0,1);
+        if(row==5)boot_anim_=delta>0;
         (void)now;
     }
     bool settings_button(Button button,bool shift,double now){
@@ -172,11 +187,13 @@ template<class I> class BasicController {
             if(no){enter(0);set_cursor_=0;}
             if(yes){set_confirm_=true;set_ok_=0;}
         }else if(set_screen_==2){
-            if(up||down)set_cursor_=std::clamp(set_cursor_+(down?1:-1),0,2);
-            if((left||right)&&set_cursor_<2)option(set_cursor_,right?1:-1,now);
-            if(yes&&set_cursor_==0)picker_style_^=1;
-            if(yes&&set_cursor_==1){if(!boot_anim_)boot_anim_=true;else start_boot(now,View::Settings);}
-            if(no){enter(0);set_cursor_=2;}
+            const int last=system_rows-1;
+            if(up||down)set_cursor_=std::clamp(set_cursor_+(down?1:-1),0,last);
+            if((left||right)&&set_cursor_<last)option(set_cursor_,right?1:-1,now);
+            if(yes&&set_cursor_==4)picker_style_^=1;
+            if(yes&&set_cursor_==5){if(!boot_anim_)boot_anim_=true;else start_boot(now,View::Settings);}
+            if(no||(left&&set_cursor_==last)){enter(0);set_cursor_=2;}
+            else follow();
         }else{
             if(left)set_cursor_=std::max(0,set_cursor_-1);
             if(right)set_cursor_=std::min(ui::name_length-1,set_cursor_+1);
@@ -197,6 +214,11 @@ public:
     // Power-on (or SETTINGS > SYSTEM > BOOT ANIM preview): BURST runs for boot_seconds or until any button or encoder.
     void start_boot(double now,View back=View::Source){if(!boot_anim_&&back==View::Source)return;boot_return_=back;boot_start_=now;page_=View::Boot;}
     int picker_style() const {return picker_style_;}
+    // The panel reports the look it keeps; while SETTINGS is open the controller's own edits win.
+    void set_panel_look(int display,int saver,int leds,int colours){
+        if(page_==View::Settings)return;
+        look_display_=std::clamp(display,0,9);look_saver_=std::clamp(saver,0,3);look_leds_=std::clamp(leds,0,9);look_colours_=std::clamp(colours,0,7);
+    }
     void set_picker_style(int style){picker_style_=std::clamp(style,0,1);}
     void release(int session){ if(session>=0 && session<16){holds_[session]={};pending_[session]=0;encoder_gestures_[session]={};if(window_owner_==session)close_window();} }
     bool button(int session,Button button,bool down,double now) {
@@ -342,7 +364,7 @@ public:
             int d=delta>0?1:-1;
             if(set_screen_==0||(set_screen_==1&&!set_confirm_))set_cursor_=std::clamp(set_cursor_+d,0,set_screen_?5:2);
             else if(set_screen_==1)set_ok_=d>0;
-            else if(set_screen_==2){if(set_cursor_<2)option(set_cursor_,d,now);}
+            else if(set_screen_==2){if(set_cursor_<system_rows-1)option(set_cursor_,d,now);}
             else spin(d,now);
             return true;
         }
@@ -380,6 +402,8 @@ public:
         v.boot_ms=int(std::clamp((now-boot_start_)*1000,0.0,65535.0));
         v.folder=picker_style_|(pick_sort_<<1);v.cursor=pick_cursor_;v.family=pick_prev_;v.column=age10(pick_moved_);v.pick_flash=age10(pick_flash_);
         v.set_screen=set_screen_;v.set_cursor=set_cursor_;v.set_first=set_first_;v.set_confirm=set_confirm_;v.set_ok=set_ok_;v.set_picker=picker_style_;v.set_boot=boot_anim_;
+        v.set_display=look_display_;v.set_saver=look_saver_;v.set_leds=look_leds_;v.set_colours=look_colours_;
+        v.slide_dir=slide_dir_;v.slide_age=age10(slide_time_);v.slide_screen=slide_screen_;v.slide_cursor=slide_cursor_;v.slide_first=slide_first_;
         for(int i=0;i<ui::name_length;++i)v.name[i]=name_[i];
         v.name_spin=name_spin_;v.name_spin_age=age10(name_spin_time_);v.name_scramble_age=age10(name_scramble_time_);
         {double age=(now-ui_toast_time_)*1000;if(ui_toast_&&age>=0&&age<65535&&(!v.toast||age<v.toast_age)){v.toast=ui_toast_;v.toast_age=int(age);}}

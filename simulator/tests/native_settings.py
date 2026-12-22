@@ -28,14 +28,24 @@ try:
     tap('filter');tap('setting');d=display();assert d['viewId']==17 and d['setScreen']==0 and d['setCursor']==0
     tap('up');assert display()['setCursor']==0;tap('down');tap('down');tap('down');assert display()['setCursor']==2
     tap('no');assert snap()['page']=='filter'
-    # SYSTEM: PICKER and BOOT ANIM change with left/right; YES on BOOT ANIM previews it and returns to SYSTEM.
-    tap('setting');tap('down');tap('down');tap('yes');d=display();assert d['setScreen']==2 and d['setPicker']==0 and d['setBoot']==1
-    tap('right');assert display()['setPicker']==1;tap('left');assert display()['setPicker']==0
-    tap('down');tap('left');assert display()['setBoot']==0
+    # SYSTEM: DISPLAY / SCREEN SAVER / LEDS / COLOURS (the panel's look), PICKER and BOOT ANIM change with left/right;
+    # entering slides in from the right, going back from the left; seven rows scroll five at a time.
+    tap('setting');tap('down');tap('down');tap('yes');d=display()
+    assert d['setScreen']==2 and d['setCursor']==0 and d['setDisplay']==4 and d['setPicker']==0 and d['setBoot']==1
+    assert d['slideDir']==1 and d['slideScreen']==0 and d['slideCursor']==2 and d['slideAge']<14
+    tap('right');assert display()['setDisplay']==5;tap('left');tap('left');assert display()['setDisplay']==3
+    tap('down');tap('right');assert display()['setSaver']==1
+    tap('down');tap('left');assert display()['setLeds']==3
+    tap('down')
+    for _ in range(9):tap('right')
+    assert display()['setColours']==7
+    tap('down');tap('right');d=display();assert d['setPicker']==1 and d['setFirst']==0;tap('left');assert display()['setPicker']==0
+    tap('down');d=display();assert d['setCursor']==5 and d['setFirst']==1;tap('left');assert display()['setBoot']==0
     tap('yes');assert display()['setBoot']==1 and snap()['page']=='settings' # YES while OFF switches it on
     tap('yes');assert snap()['page']=='boot' # YES while on previews the animation
-    tap('up');d=display();assert snap()['page']=='settings' and d['setScreen']==2 and d['setCursor']==1 # any key returns to SYSTEM
-    tap('no');assert display()['setScreen']==0 and display()['setCursor']==2
+    tap('up');d=display();assert snap()['page']=='settings' and d['setScreen']==2 and d['setCursor']==5 # any key returns to SYSTEM
+    tap('down');d=display();assert d['setCursor']==6 and d['setFirst']==2;tap('right');assert display()['setScreen']==2
+    tap('no');d=display();assert d['setScreen']==0 and d['setCursor']==2 and d['slideDir']==2 and d['slideScreen']==2
     # RENAME: 12 characters, wheel, SHIFT+YES random name, YES writes the pattern name.
     tap('up');assert display()['setCursor']==1;tap('yes');d=display()
     assert d['setScreen']==3 and d['name']=='UNTITLED    ' and d['setCursor']==0

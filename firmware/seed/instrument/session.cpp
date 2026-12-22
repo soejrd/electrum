@@ -315,6 +315,8 @@ void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const 
         out[97]=std::uint8_t(v.set_picker);out[98]=std::uint8_t(v.set_boot);
         for(int i=0;i<12;++i)out[107+i]=std::uint8_t(v.name[i]?v.name[i]:32);
         out[119]=std::uint8_t(v.name_spin);out[120]=std::uint8_t(v.name_spin_age);out[121]=std::uint8_t(v.name_scramble_age);
+        out[122]=std::uint8_t(v.set_display);out[123]=std::uint8_t(v.set_saver);out[124]=std::uint8_t(v.set_leds);out[125]=std::uint8_t(v.set_colours);
+        out[126]=std::uint8_t(v.slide_dir);out[127]=std::uint8_t(v.slide_age);out[128]=std::uint8_t(v.slide_screen);out[129]=std::uint8_t(v.slide_cursor);out[130]=std::uint8_t(v.slide_first);
     }
     if(v.window>=4){
         out[107]=std::uint8_t(v.win_scope);out[108]=std::uint8_t(v.win_track);out[109]=std::uint8_t(v.win_cursor);out[110]=std::uint8_t(v.win_level);
