@@ -122,6 +122,8 @@ target_include_directories(md_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_compile_options(md_core PRIVATE -Wall -Wextra -Wpedantic)
 add_executable(md_core_render tools/md_core_render.cpp)
 target_link_libraries(md_core_render PRIVATE md_core)
+add_executable(drive_measure tools/drive_measure.cpp seed/instrument/store.cpp)
+target_link_libraries(drive_measure PRIVATE md_core)
 
 include(CTest)
 if(BUILD_TESTING)
