@@ -28,11 +28,11 @@ public:
 #include "drive_levels.inc"
     };
     void reset(){                             // after controls(): at rest there is no sound
-        pre_=post_=env_=dc_=tone_lp_=0;before_=bias_;
-        for(auto& y:y_)y=bias_;
+        pre_=post_=env_=dc_=tone_lp_=0;before_=0;
+        for(auto& y:y_)y=0;
         for(auto& x:x_)x=0;
-        for(auto& p:p_)p=rest_;
-        for(auto& q:q_)q=rest_;
+        for(auto& p:p_)p=0;
+        for(auto& q:q_)q=0;
     }
     void controls(int drive,int bias,int tone,int type){
         on_=drive>0;type_=type<0?0:type>=types?types-1:type;
@@ -40,11 +40,10 @@ public:
         const float d=float(drive)/127.f;
         gain_=s.least+(s.most-s.least)*d*d;
         pre_a_=pole(s.pre_hz);post_a_=pole(s.post_hz);
-        bias_=float(bias-64)/64.f*.8f*__builtin_sqrtf(fast::max(1,gain_));   // so that it still counts at the top
-        rest_=mean(type_,bias_,bias_);
+        bias_=float(bias-64)/64.f*.4f;
         const float at=float(drive)/16.f;const int i=int(at);
         const float db=level[type_][i]+(level[type_][i+1<points?i+1:i]-level[type_][i])*(at-float(i));
-        out_=fast::exp2(db*(1/6.0206f));
+        out_=fast::exp2(db*(1/6.0206f))*(1+.8f*bias_*bias_);       // lopsided waves carry less
         const int t=tone-64;tone_dark_=t<0;tone_on_=t!=0;
         tone_a_=t<0?pole(20000.f*fast::exp2(float(t)*(5.6438562f/64.f))):pole(1000);   // as TrackInsert
         tone_g_=t<0?0:float(t)/32.f;tone_norm_=1/(1+tone_g_*.5f);
@@ -93,18 +92,19 @@ private:
         float y1=y_[0],y2=y_[1],y3=y_[2],x1=x_[0],x2=x_[1],x3=x_[2],x4=x_[3],p1=p_[0],p2=p_[1],p3=p_[2],q1=q_[0],q2=q_[1];
         const float gain=gain_,low=gain*s.pre_low,high=gain*s.pre_high,out=out_;
         const bool lopsided=type==Fuzz||bias_!=0;
+        const float lean=gain*(type==Fuzz?bias_-.1f:bias_);   // FUZZ: a loud hit charges the input capacitor and pushes the bias away
         for(unsigned i=0;i<n;++i){
             const float x=io[i];
             pre+=pre_a_*(x-pre);
-            float y=low*pre+high*(x-pre)+bias_;
-            if(type==Fuzz){                  // a loud hit charges the input capacitor and pushes the bias away
+            float y=low*pre+high*(x-pre);
+            if(lopsided){                    // BIAS follows the level: a fixed offset would swallow the quiet tail
                 const float a=__builtin_fabsf(x);
-                env+=(a>env?.03f:.0006f)*(a-env);y-=.1f*gain*env;
+                env+=(a>env?.03f:.0015f)*(a-env);y+=lean*env;
             }
             // Cubic half-way point, the clipper over both halves, then a seven-tap half-band filter back down.
             const float half=(9*(y2+y1)-y3-y)*(1/16.f);
             const float p=mean(type,before,half),q=mean(type,half,y1);
-            float c=.5f*q2+(9/32.f)*(p2+p1)-(1/32.f)*(p3+p)-rest_;
+            float c=.5f*q2+(9/32.f)*(p2+p1)-(1/32.f)*(p3+p);
             before=y1;y3=y2;y2=y1;y1=y;p3=p2;p2=p1;p1=p;q2=q1;q1=q;
             if(s.clean!=0)c+=s.clean*(.75f*x3+.25f*x4);
             x4=x3;x3=x2;x2=x1;x1=x;
@@ -116,7 +116,7 @@ private:
         y_[0]=y1;y_[1]=y2;y_[2]=y3;x_[0]=x1;x_[1]=x2;x_[2]=x3;x_[3]=x4;p_[0]=p1;p_[1]=p2;p_[2]=p3;q_[0]=q1;q_[1]=q2;
     }
     bool on_=false,tone_on_=false,tone_dark_=false;int type_=0;
-    float gain_=1,out_=1,bias_=0,rest_=0,pre_a_=1,post_a_=1,tone_a_=1,tone_g_=0,tone_norm_=1;
+    float gain_=1,out_=1,bias_=0,pre_a_=1,post_a_=1,tone_a_=1,tone_g_=0,tone_norm_=1;
     float pre_=0,post_=0,before_=0,env_=0,dc_=0,tone_lp_=0,y_[3]={},x_[4]={},p_[3]={},q_[2]={};
 };
 }
