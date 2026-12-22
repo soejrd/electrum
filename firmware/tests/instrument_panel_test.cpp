@@ -3,6 +3,7 @@
 // also writes the screens as one PGM picture.
 #include "../seed/panel-beat/beat_player.h"
 #include "../seed/instrument/session.h"
+#include "fake_flash.h"
 extern "C" {
 #include "../../simulator/display/source.h"
 }
@@ -11,16 +12,18 @@ extern "C" {
 #include <cstdio>
 #include <initializer_list>
 #include <memory>
+#include <string>
 #include <vector>
 enum { SHIFT=17,TRACK,PATTERN,FILL,PERFORM,TRIGGER,SYNTH,FILTER,FX,MOD,SETTING,LEFT=32,DOWN,RIGHT,YES,UP,NO,PLAY=42,STOP,RECORD };
 static std::vector<std::vector<std::uint8_t>> pictures;
 struct Panel {
+    std::shared_ptr<FakeFlash> flash;
     std::vector<float> delay=std::vector<float>(BenchSends::delay_floats),reverb=std::vector<float>(BenchSends::reverb_floats);
     std::unique_ptr<BeatPlayer> player=std::make_unique<BeatPlayer>();
     std::unique_ptr<PanelInstrument::Memory> memory=std::make_unique<PanelInstrument::Memory>();
     std::unique_ptr<PanelSession> session;
     std::uint64_t switches=0;double now=1;float peak=0;
-    Panel(){assert(player->init(delay.data(),reverb.data()));session=std::make_unique<PanelSession>(*memory,player->own);session->init();run(.01);}
+    explicit Panel(std::shared_ptr<FakeFlash> f=std::make_shared<FakeFlash>()):flash(std::move(f)){assert(player->init(delay.data(),reverb.data()));session=std::make_unique<PanelSession>(*memory,player->own,*flash);session->init();run(.01);}
     void run(double seconds){ // the main loop and the audio callback
         for(const double end=now+seconds;now<end;now+=64/44100.){
             session->held(switches,now);session->tick(player->steps_played()&15,now);
@@ -116,13 +119,51 @@ int main(int argc,char** argv){
         p.tap(SETTING);assert(p.view()==17&&p.screen()[92]==0);p.tap(NO);assert(p.view()==0);
         // SETTINGS > SYSTEM edits the look the panel keeps: the panel's report seeds it, edits ride on bytes 122..125.
         p.session->panel_look(7,2,3,5);
-        p.tap(SETTING);p.tap(DOWN);p.tap(DOWN);p.tap(YES);
+        p.tap(SETTING);for(int i=0;i<3;++i)p.tap(DOWN);p.tap(YES);
         {auto s=p.screen();assert(s[92]==2&&s[122]==7&&s[123]==2&&s[124]==3&&s[125]==5&&s[126]==1&&s[127]<14&&s[128]==0);}
         p.tap(RIGHT);p.session->panel_look(0,0,0,0);assert(p.screen()[122]==8); // the menu's edit wins while it is open
         p.run(.2);assert(p.screen()[127]>=14); // the slide is over
         p.tap(NO);assert(p.screen()[92]==0&&p.screen()[126]==2);p.tap(NO);assert(p.view()==0);
         // A panel that falls silent lets go of everything.
         p.down(SHIFT);p.down(TRACK);p.switches=0;p.run(.1);p.tap(NO);p.tap(4);assert(p.screen()[2]==4);
+    }
+    {   // Saving: SHIFT+SETTING keeps the project over a restart; SHIFT+YES alone does not.
+        Panel p;const auto text=[&](Panel& x,int row){auto s=x.screen();std::string t;for(int i=row*12;i<row*12+12;++i)t+=char(s[i<24?12+i:26+i]);return t;};
+        const auto changed=[](Panel& x){x.run(.3);return x.session->instrument().catalogue().changed;};
+        assert(!changed(p)&&p.flash->erased==0);
+        p.down(PATTERN);p.tap(RIGHT);p.tap(RIGHT);p.tap(5);p.up(PATTERN);assert(p.session->instrument().current()==36);
+        p.tap(RECORD);p.tap(1);p.tap(9);p.tap(RIGHT);p.with(SHIFT,2);assert(changed(p)&&p.trigs(0)==0x101);
+        p.with(SHIFT,YES);{Panel q(p.flash);assert(q.session->instrument().current()==0);}
+        p.with(SHIFT,SETTING);assert(p.screen()[99]==6&&!changed(p));
+        const unsigned first=p.flash->erased;assert(first==18);        // sixteen beats, this pattern, the root
+        p.tap(3);p.with(SHIFT,SETTING);assert(p.flash->erased==first+2);
+        p.tap(5);assert(changed(p));p.tap(5);assert(!changed(p));        // back as it was
+        {
+            Panel q(p.flash);const auto& i=q.session->instrument();
+            assert(i.current()==36&&q.trigs(0)==0x105&&i.look().tempo==121&&i.look().tracks[1].muted==1&&!changed(q));
+            q.tap(PLAY);assert(q.hits(q.bar()*4)>=11);
+            q.tap(RECORD);q.tap(2);q.with(SHIFT,NO);assert(q.trigs(0)==0x105&&q.screen()[99]==7);   // without a temporary save: the saved one
+            q.with(PATTERN,1);q.run(q.bar()*1.2);assert(i.current()==32);
+        }
+        // SAVE AS in slot 2 through the menu, then back to project 1.
+        p.tap(5);p.tap(SETTING);p.tap(YES);assert(p.screen()[92]==4);p.tap(DOWN);p.tap(YES);assert(p.screen()[92]==5&&text(p,0)=="PROJECT 1   ");
+        p.tap(DOWN);p.tap(YES);assert(p.screen()[92]==3&&p.screen()[94]==1);p.tap(UP);p.tap(YES);assert(p.screen()[99]==6);
+        assert(p.session->instrument().catalogue().project==1&&!changed(p)&&p.trigs(0)==0x115);
+        {Panel q(p.flash);assert(q.session->instrument().catalogue().project==1&&q.trigs(0)==0x115);}
+        p.tap(DOWN);p.tap(YES);assert(p.screen()[92]==5&&p.screen()[131]==1&&text(p,1)=="QROJECT 1   "&&p.screen()[103]==5);
+        p.tap(UP);p.tap(YES);assert(p.screen()[99]==19&&p.session->instrument().catalogue().project==0&&p.session->instrument().current()==0);
+        {Panel q(p.flash);assert(q.session->instrument().catalogue().project==0);q.down(PATTERN);q.tap(RIGHT);q.tap(RIGHT);q.tap(5);q.up(PATTERN);assert(q.trigs(0)==0x105);}
+        // Protect it: no more saving. Delete the other one.
+        p.tap(NO);assert(p.screen()[92]==4);for(int i=0;i<3;++i)p.tap(DOWN);p.tap(YES);assert(p.screen()[99]==24);
+        p.with(SHIFT,SETTING);assert(p.screen()[99]==20);
+        p.tap(DOWN);p.tap(YES);p.tap(DOWN);p.tap(YES);assert(p.screen()[95]==1);p.tap(RIGHT);p.tap(YES);assert(p.screen()[99]==23);
+        {Panel q(p.flash);const auto& c=q.session->instrument().catalogue();assert(c.project==0&&c.projects[0].flags==3&&c.projects[1].flags==0);}
+        // A write that fails says so and the project is still there.
+        p.tap(NO);p.tap(UP);p.tap(YES);assert(p.screen()[99]==25);p.flash->power=3;p.tap(YES);assert(p.screen()[99]==9);
+        p.flash->power=-1;{Panel q(p.flash);assert(q.session->instrument().catalogue().projects[0].flags==1);}
+        // SHIFT+PATTERN stays open and asks for the bank first.
+        for(int i=0;i<4;++i)p.tap(NO);
+        p.with(SHIFT,PATTERN);assert(p.screen()[45]==6&&p.lights()[8]==LIGHT_PLAYHEAD);p.tap(16);p.tap(16);assert(p.session->instrument().current()==127&&p.screen()[45]==0);
     }
     if(argc>1){
         const unsigned columns=4,rows=unsigned((pictures.size()+columns-1)/columns),w=columns*132,h=rows*68;

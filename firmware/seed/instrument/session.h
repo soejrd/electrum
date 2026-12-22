@@ -5,20 +5,24 @@
 #include "../panel-beat/pattern_grid.h"
 #include "../../g0/common/link.h"
 #include "core/controller.h"
+#include "store.h"
+#include <bitset>
 
 // Holds the patterns and carries out the Controller's commands.
 class PanelInstrument {
 public:
-    static constexpr unsigned pattern_count=32;   // bank A: the sixteen TRX beats, bank B: empty
-    struct Memory { md::InstrumentSnapshot patterns[pattern_count],saved[pattern_count],undo; std::uint8_t swing[pattern_count]; };
-    PanelInstrument(Memory& memory,PatternGrid& grid):m_(memory),grid_(grid){}
-    void init();
+    static constexpr unsigned pattern_count=md::project_patterns;   // a new project: bank A the sixteen TRX beats, the rest empty
+    struct Memory { md::InstrumentSnapshot patterns[pattern_count],kept[pattern_count],undo,blank,spare; std::uint8_t swing[pattern_count]; std::uint32_t saved[pattern_count]; ProjectStore::Memory store; md::Catalogue catalogue; };
+    PanelInstrument(Memory& memory,PatternGrid& grid,FlashPort& flash):m_(memory),grid_(grid),store_(flash,memory.store){}
+    void init();                                   // opens the project saved or loaded last
     const md::InstrumentSnapshot& look() const {return m_.patterns[current_];}
     bool input(const md::Command&);
     void select(unsigned pattern);                 // at the first step while playing
     void follow(unsigned step);                    // step now sounding; takes over a queued pattern
-    void save(){m_.saved[current_]=m_.patterns[current_];has_saved_|=1u<<current_;}
-    bool reload();
+    int storage(const md::StorageRequest&);        // carries it out; the code for the controller's notice
+    void settle();                                 // notes whether the current pattern differs from the saved one
+    const md::Catalogue& catalogue() const {return m_.catalogue;}
+    const ProjectStore& store() const {return store_;}
     void clear(int track);                         // trigs of one track, or all (-1); again to undo
     bool playing() const {return playing_;}
     unsigned current() const {return current_;}
@@ -28,7 +32,10 @@ private:
     Memory& m_;
     PatternGrid& grid_;
     unsigned current_=0,queued_=pattern_count,step_=0;
-    std::uint32_t has_saved_=0;
+    ProjectStore store_;
+    std::bitset<pattern_count> kept_,changed_;     // has a temporary save; differs from the saved project
+    unsigned saved_mutes_=0;
+    bool touched_=false;
     int cleared_=-2;                               // what `undo` would bring back
     bool playing_=false;
     static int velocity(const md::InstrumentSnapshot&,int track,int step);
@@ -36,12 +43,21 @@ private:
     void send_all(const md::InstrumentSnapshot&,PatternGrid::Side&,unsigned swing);
     void send_mutes();
     void carry_over(unsigned from,unsigned to);
+    void replace(const md::InstrumentSnapshot&,unsigned swing);
+    void factory(unsigned pattern,md::InstrumentSnapshot&,std::uint8_t& swing) const;
+    void base(unsigned pattern,md::InstrumentSnapshot&,std::uint8_t& swing) const;   // as in the saved project
+    std::uint32_t check(const md::InstrumentSnapshot&,unsigned swing);
+    void open(unsigned slot,unsigned current,unsigned mutes);
+    bool write(unsigned slot,const char* name,bool locked,int only);   // only: one pattern, -1 all changes, -2 none
+    bool make(unsigned slot,const char* name);
+    bool locked() const {return m_.catalogue.projects[m_.catalogue.project].flags&2;}
+    void list();
 };
 
 class PanelSession {
 public:
-    PanelSession(PanelInstrument::Memory& memory,PatternGrid& grid):instrument_(memory,grid),controller_(instrument_){}
-    void init(){instrument_.init();}
+    PanelSession(PanelInstrument::Memory& memory,PatternGrid& grid,FlashPort& flash):instrument_(memory,grid,flash),controller_(instrument_){}
+    void init(){instrument_.init();controller_.set_catalogue(&instrument_.catalogue());}
     void boot(double now){controller_.start_boot(now);}   // BURST animation when the panel first answers
     void panel_look(int display,int saver,int leds,int colours){controller_.set_panel_look(display,saver,leds,colours);}   // what the panel keeps
     void held(std::uint64_t switches,double now);  // bit = SW number; presses and releases follow from changes
@@ -54,11 +70,11 @@ private:
     PanelInstrument instrument_;
     md::BasicController<PanelInstrument> controller_;
     std::uint64_t held_=0;
-    unsigned volume_=5,bank_=0,step_=0;
-    double step_at_=-1,repeat_at_=0,volume_until_=0,notice_at_=0;
-    int arrow_=0;
+    unsigned volume_=5,step_=0;
+    double step_at_=-1,repeat_at_=0,volume_until_=0,settle_at_=0;
+    int arrow_=0,notice_=0;
     void change(unsigned sw,bool down,double now);
     bool free_arrows(double now) const;
     void nudge(int sw,double now);
-    void storage(double now);
+    void storage();
 };

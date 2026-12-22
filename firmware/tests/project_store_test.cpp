@@ -1,0 +1,93 @@
+// SPDX-License-Identifier: MIT
+// Projects in the Seed's flash, on a pretend chip: every value survives, a save that loses power at any moment
+// leaves the old or the new project, and damage never shows up as a pattern.
+#include "fake_flash.h"
+#include <cstdio>
+#include <cstring>
+#include <memory>
+#include <random>
+using Snapshot=md::InstrumentSnapshot;
+static std::mt19937 dice(5);
+static int roll(int n){return int(dice()%unsigned(n));}
+static void fill(Snapshot& p,int locks){
+    std::memset(&p,0,sizeof p);p.step=-1;p.queued=-1;p.tempo=30+roll(271);p.accent_amount=roll(16);
+    for(int i=0;i<32;++i)p.pattern_name[i]=32+roll(90);
+    for(int i=0;i<18;++i){p.accent[i]=roll(65536);p.slide[i]=roll(65536);}
+    for(auto& g:p.master_base)for(int& v:g)v=roll(128);
+    for(auto& s:p.master_locks)for(auto& g:s)for(int& v:g)v=-1;
+    for(auto& t:p.tracks){
+        t.muted=roll(2)*2;t.machine=roll(md::machine_count);
+        for(int c=0;c<8;++c){t.source_base[c]=roll(128);t.trigger_base[c]=roll(129);t.filter_base[c]=roll(128);t.resonator_base[c]=roll(128);t.amp_base[c]=roll(128);for(auto& x:t.extra_base)x[c]=roll(128);}
+        for(auto& s:t.steps){
+            s.trig=roll(2);
+            for(int c=0;c<8;++c)s.source_locks[c]=s.trigger_locks[c]=s.filter_locks[c]=s.resonator_locks[c]=s.amp_locks[c]=-1;
+            for(auto& x:s.extra_locks)for(int& v:x)v=-1;
+        }
+    }
+    for(int i=0;i<locks;++i){
+        auto& s=p.tracks[roll(16)].steps[roll(16)];const int c=roll(8),v=roll(128);
+        switch(roll(6)){case 0:s.source_locks[c]=v;break;case 1:s.trigger_locks[c]=v;break;case 2:s.filter_locks[c]=v;break;case 3:s.resonator_locks[c]=v;break;case 4:s.amp_locks[c]=v;break;default:s.extra_locks[roll(4)][c]=v;}
+        if(i%8==0)p.master_locks[roll(16)][roll(md::global_page_count)][c]=v;
+    }
+}
+struct Store { std::unique_ptr<ProjectStore::Memory> memory=std::make_unique<ProjectStore::Memory>();ProjectStore store;explicit Store(FakeFlash& f):store(f,*memory){store.scan();} };
+static bool same(const Snapshot& a,const Snapshot& b){return !std::memcmp(&a,&b,sizeof a);}
+static bool save(ProjectStore& s,unsigned slot,std::initializer_list<std::pair<unsigned,const Snapshot*>> patterns){
+    s.start(s.exists(slot)?&s.root(slot):nullptr);s.draft().slot=std::uint8_t(slot);std::strcpy(s.draft().name,"TEST");
+    for(const auto& [n,p]:patterns)if(!s.encode(*p,7)||!s.put(n)){s.abandon();return false;}
+    return s.commit();
+}
+static std::unique_ptr<Snapshot> made(int locks){auto p=std::make_unique<Snapshot>();fill(*p,locks);return p;}
+int main(){
+    auto got=std::make_unique<Snapshot>();std::uint8_t swing=0;
+    {   // Every value comes back, also after a restart. Equal patterns share a sector.
+        FakeFlash f;Store a(f);assert(a.store.newest()==-1&&a.store.free()==ProjectStore::sectors);
+        for(int i=0;i<40;++i){auto p=made(i*20);assert(save(a.store,3,{{unsigned(i),p.get()}}));Store b(f);assert(b.store.newest()==3&&b.store.read(b.store.root(3),unsigned(i),*got,swing)&&swing==7&&same(*p,*got));}
+        assert(a.store.free()==ProjectStore::sectors-41);
+        auto p=made(5);const unsigned free=a.store.free();
+        assert(save(a.store,4,{{0,p.get()},{1,p.get()},{127,p.get()}})&&a.store.free()==free-2);
+        assert(!a.store.read(a.store.root(4),2,*got,swing));
+        auto big=made(5000);assert(!a.store.encode(*big,0));               // too many locks: refused, not cut off
+        assert(a.store.remove(4)&&!a.store.exists(4)&&a.store.free()==free);Store c(f);assert(!c.store.exists(4)&&c.store.exists(3));
+    }
+    {   // Power fails at every step of a save, of a first save and of a delete.
+        auto p=made(30),q=made(60),r=made(90);
+        FakeFlash before;{Store s(before);assert(save(s.store,0,{{0,p.get()},{1,p.get()}}));assert(save(s.store,1,{{0,p.get()}}));for(int i=0;i<3;++i)assert(save(s.store,1,{{5,i&1?q.get():p.get()}}));}
+        for(int kind=0;kind<3;++kind){
+            const auto act=[&](ProjectStore& s){return kind==0?save(s,0,{{0,q.get()},{2,r.get()}}):kind==1?save(s,9,{{0,q.get()}}):s.remove(1);};
+            FakeFlash whole=before;long total;{Store s(whole);whole.steps=0;assert(act(s.store));total=whole.steps;}
+            assert(total>(kind==2?1:20));int old=0,fresh=0;
+            for(long at=0;at<total;++at){
+                FakeFlash f=before;{Store s(f);f.power=at;act(s.store);f.power=-1;assert(!f.open);}
+                Store s(f);
+                assert(s.store.exists(0)&&s.store.read(s.store.root(0),1,*got,swing)&&same(*got,*p));
+                if(kind==0){
+                    const bool two=s.store.read(s.store.root(0),2,*got,swing);
+                    if(two){assert(same(*got,*r));++fresh;}else ++old;
+                    assert(s.store.read(s.store.root(0),0,*got,swing)&&same(*got,two?*q:*p));
+                }else if(kind==1)assert(!s.store.exists(9)||(s.store.read(s.store.root(9),0,*got,swing)&&same(*got,*q)));
+                else if(s.store.exists(1))assert(s.store.read(s.store.root(1),5,*got,swing)&&same(*got,*p)); // never an older version
+                assert(act(s.store)||kind==2);                             // and it can be done again
+            }
+            if(kind==0)assert(old&&!fresh);                              // the last step completes the root
+        }
+    }
+    {   // A broken sector is passed over; a full chip refuses and keeps what is there.
+        FakeFlash f;f.broken=0;Store a(f);auto p=made(10);assert(save(a.store,0,{{0,p.get()}}));Store b(f);assert(b.store.read(b.store.root(0),0,*got,swing)&&same(*p,*got));
+        unsigned slot=1;bool room=true;
+        for(;room;++slot)for(unsigned n=0;n<128&&room;n+=4){auto w=made(3),x=made(3),y=made(3),z=made(3);room=save(b.store,slot,{{n,w.get()},{n+1,x.get()},{n+2,y.get()},{n+3,z.get()}});}
+        assert(b.store.free()<6);Store c(f);assert(c.store.exists(0)&&c.store.exists(1)&&c.store.free()==b.store.free());
+        assert(c.store.read(c.store.root(0),0,*got,swing)&&same(*p,*got));
+    }
+    {   // Saving again and again uses all sectors in turn.
+        FakeFlash f;Store a(f);auto p=made(1),q=made(2);for(int i=0;i<384;++i)assert(save(a.store,0,{{0,i&1?p.get():q.get()}}));assert(f.erased==768);
+        // Damage to the newest root goes back to an earlier whole one; other bytes never become a project.
+        const auto number=a.store.root(0).number;
+        for(unsigned s=0;s<ProjectStore::sectors;++s){auto* b=f.bytes.data()+s*4096;if(!std::memcmp(b,"EPRJ",4)&&!std::memcmp(b+12,&number,4))b[100]^=4;}
+        Store b(f);assert(b.store.exists(0)&&b.store.root(0).number==number-1);
+        // The same when a pattern of it is damaged: the save before it, not a project with a hole.
+        f.bytes[b.store.root(0).sector[0]*4096u+50]^=1;Store d(f);assert(d.store.exists(0)&&d.store.root(0).number==number-2&&d.store.read(d.store.root(0),0,*got,swing));
+        FakeFlash noise;for(auto& x:noise.bytes)x=std::uint8_t(dice());Store c(noise);assert(c.store.newest()==-1&&save(c.store,0,{{0,p.get()}}));
+    }
+    std::puts("project store: ok");
+}

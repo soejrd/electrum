@@ -4,6 +4,7 @@
 #include "util/CpuLoadMeter.h"
 #include "../panel-beat/beat_player.h"
 #include "session.h"
+#include "flash_writer.h"
 #include <cstdlib>
 #include <cstring>
 #include <new>
@@ -20,10 +21,24 @@ static_assert(block_size*147<=BeatPlayer::block*160);
 
 #include "../panel-beat/memory_setup.h"
 
+static Hush hush;
+static FlashWriter flash_writer(hush);
+
 __attribute__((section(".text.panel_audio")))
 static void audio(daisy::AudioHandle::InputBuffer, daisy::AudioHandle::OutputBuffer out, size_t size) {
     load.OnBlockStart();
-    for(size_t i = 0; i < size; ++i) player->output_frame(out[0][i], out[1][i]);
+    const bool quiet = hush.wanted.load(std::memory_order_relaxed);
+    bool silent = true;
+    for(size_t i = 0; i < size; ++i) {
+        if(quiet && hush.gain <= 0) { out[0][i] = out[1][i] = 0; continue; }
+        silent = false;
+        player->output_frame(out[0][i], out[1][i]);
+        if(quiet || hush.gain < 1) { // 5 ms down or up
+            hush.gain = std::clamp(hush.gain + (quiet ? -1.f / 256 : 1.f / 256), 0.f, 1.f);
+            out[0][i] *= hush.gain; out[1][i] *= hush.gain;
+        }
+    }
+    if(silent) hush.silent.fetch_add(1, std::memory_order_relaxed);
     load.OnBlockEnd();
 }
 
@@ -91,6 +106,8 @@ static void show_state(const PanelSession& session, double now) { // for tests f
     screen[86] = 0;
     Log::PrintLine("state| %s  bpm %u  page %u  window %u  volume %u  lights %s", reinterpret_cast<const char*>(screen + 54),
                    unsigned(screen[10] | screen[11] << 8) / 10, unsigned(screen[40]), unsigned(screen[45]), session.volume(), codes);
+    const auto& c = session.instrument().catalogue();
+    Log::PrintLine("project| %d %s%s  free sectors %u", c.project + 1, c.projects[c.project].name, c.changed ? " (changed)" : "", session.instrument().store().free());
 }
 
 int main() {
@@ -103,18 +120,26 @@ int main() {
     panel.init();
     player = new(player_storage) BeatPlayer;
     const bool ready = player->init(delay_memory, reverb_memory);
-    PanelSession& session = *new(session_storage) PanelSession(pattern_memory, player->own);
+    PanelSession& session = *new(session_storage) PanelSession(pattern_memory, player->own, flash_writer);
+    flash_writer.init();
     session.init();
     load.Init(seed.AudioSampleRate(), block_size);
     static daisy::GPIO headphones;
     if(ready) {
         seed.StartAudio(audio);
+        flash_writer.sounding = true;
         seed.DelayMs(300);
         headphones.Init(daisy::seed::D7, daisy::GPIO::Mode::OUTPUT); // PAM8908 enable, after the codec runs
         headphones.Write(true);
     }
-    std::uint8_t lights[LINK_LIGHT_BYTES] = {}, screen[LINK_SCREEN_BYTES] = {};
+    static std::uint8_t lights[LINK_LIGHT_BYTES] = {};
+    std::uint8_t screen[LINK_SCREEN_BYTES] = {};
     std::uint32_t lights_at = 0, screen_at = 0, reported = daisy::System::GetNow(), longest = 0, last = daisy::System::GetUs(), tap_until = 0;
+    flash_writer.between = [] { // a panel that hears nothing for 1.5 s says so
+        while(!sender.idle()) sender.pump();
+        sender.start(LINK_LIGHTS, lights, sizeof lights);
+        while(!sender.idle()) sender.pump();
+    };
     bool loading = false; // the panel chip waits in its ROM loader, which any other byte would confuse
     for(;;) {
         relay();

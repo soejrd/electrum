@@ -6,7 +6,7 @@
   firmware/scripts/flash-board.py --no-build   load what was built last
   firmware/scripts/flash-board.py --panel      only the panel, from the Seed program already on the board
 
-Replaces the programs on the board. Patterns made on the board are lost. macOS; needs dfu-util.
+Replaces the programs on the board. Saved projects stay; anything not saved is lost. macOS; needs dfu-util.
 """
 import glob
 import os

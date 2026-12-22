@@ -16,7 +16,8 @@ int button_of(unsigned sw){
         case SW_LEFT:return int(B::Left);case SW_DOWN:return int(B::Down);case SW_RIGHT:return int(B::Right);case SW_YES:return int(B::Yes);case SW_UP:return int(B::Up);case SW_NO:return int(B::No);
         case SW_PLAY:return int(B::Play);case SW_STOP:return int(B::Stop);case SW_RECORD:return int(B::Record);
         case SW_SETTING:return int(B::Setting);
-        default:return -1; // PATTERN is handled here
+        case SW_PATTERN:return int(B::Pattern);
+        default:return -1;
     }
 }
 constexpr const char* own_machines[16]={"TRX_BD","TRX_SD","TRX_CP","TRX_CH","TRX_OH","TRX_CB","TRX_CL","TRX_MA","TRX_RS","TRX_CY","TRX_XT","EFM_BD","EFM_SD","EFM_HH","EFM_XT","PI_MT"};
@@ -53,17 +54,157 @@ void name(md::InstrumentSnapshot& p,unsigned n,const char* text){
 unsigned step_mask(const int (&a)[18],int track){return unsigned(a[1]>>track&1?a[2+track]:a[0]);}
 }
 
-void PanelInstrument::init(){
-    for(unsigned n=0;n<pattern_count;++n){
-        auto& p=m_.patterns[n];blank(p);m_.swing[n]=0;
-        name(p,n,n<TRX_BEATS?beats[n].name:"EMPTY");
-        if(n>=TRX_BEATS)continue;
-        p.tempo=beats[n].bpm;m_.swing[n]=beats[n].swing;
-        for(unsigned t=0;t<BEAT_EFM_BD;++t)for(unsigned s=0;s<16;++s)if(const int v=beat_hit(n,t,s)){
-            p.tracks[t].steps[s].trig=1;p.tracks[t].steps[s].trigger_locks[1]=v==base_velocity?-1:v;
-        }
+void PanelInstrument::factory(unsigned n,md::InstrumentSnapshot& p,std::uint8_t& swing) const {
+    p=m_.blank;swing=0;
+    name(p,n,n<TRX_BEATS?beats[n].name:"EMPTY");
+    if(n>=TRX_BEATS)return;
+    p.tempo=beats[n].bpm;swing=beats[n].swing;
+    for(unsigned t=0;t<BEAT_EFM_BD;++t)for(unsigned s=0;s<16;++s)if(const int v=beat_hit(n,t,s)){
+        p.tracks[t].steps[s].trig=1;p.tracks[t].steps[s].trigger_locks[1]=v==base_velocity?-1:v;
     }
-    send_mutes();send_all(look(),grid_.now(),m_.swing[current_]);
+}
+void PanelInstrument::base(unsigned n,md::InstrumentSnapshot& p,std::uint8_t& swing) const {
+    const unsigned slot=unsigned(m_.catalogue.project);
+    if(!store_.exists(slot)||!store_.read(store_.root(slot),n,p,swing))factory(n,p,swing);
+}
+std::uint32_t PanelInstrument::check(const md::InstrumentSnapshot& p,unsigned swing){return store_.encode(p,swing)?store_.encoded_check():0;}
+void PanelInstrument::init(){
+    blank(m_.blank);store_.scan();
+    std::memset(static_cast<void*>(&m_.catalogue),0,sizeof m_.catalogue);   // SDRAM starts with noise
+    const int slot=store_.newest();
+    if(slot>=0)open(unsigned(slot),store_.root(unsigned(slot)).current,store_.root(unsigned(slot)).mutes);
+    else open(0,0,0);   // project 1 with the beats; it reaches the flash with the first save
+}
+void PanelInstrument::open(unsigned slot,unsigned current,unsigned mutes){
+    if(queued_<pattern_count){grid_.withdraw();queued_=pattern_count;}
+    playing_=false;m_.catalogue.project=int(slot);
+    for(unsigned n=0;n<pattern_count;++n){
+        base(n,m_.patterns[n],m_.swing[n]);
+        m_.saved[n]=check(m_.patterns[n],m_.swing[n]);
+        m_.catalogue.used[n]=used(n);
+    }
+    kept_.reset();changed_.reset();touched_=false;cleared_=-2;
+    current_=current;saved_mutes_=mutes;
+    auto& p=m_.patterns[current_];
+    for(int t=0;t<16;++t)p.tracks[t].muted=(p.tracks[t].muted&2)|int(mutes>>t&1);
+    p.pattern=int(current_);p.queued=-1;
+    send_mutes();send_all(p,grid_.now(),m_.swing[current_]);list();
+}
+void PanelInstrument::list(){
+    auto& c=m_.catalogue;
+    for(unsigned i=0;i<ProjectStore::slots;++i){
+        auto& slot=c.projects[i];slot={};
+        if(!store_.exists(i))continue;
+        std::memcpy(slot.name,store_.root(i).name,md::title_length);slot.flags=store_.root(i).locked?3:1;
+    }
+    auto& own=c.projects[c.project];
+    if(!own.flags){std::strcpy(own.name,"PROJECT 1");own.flags=1;}
+}
+void PanelInstrument::settle(){
+    if(touched_){
+        touched_=false;
+        changed_[current_]=check(look(),m_.swing[current_])!=m_.saved[current_];
+        m_.catalogue.used[current_]=used(current_);
+    }
+    m_.catalogue.changed=changed_.any()||mutes(look(),0)!=saved_mutes_;
+}
+bool PanelInstrument::write(unsigned slot,const char* title,bool locked,int only){
+    const unsigned own=unsigned(m_.catalogue.project);
+    store_.start(store_.exists(own)?&store_.root(own):nullptr);
+    auto& d=store_.draft();
+    d.slot=std::uint8_t(slot);d.locked=locked;d.current=std::uint8_t(current_);
+    if(only==-1)d.mutes=std::uint16_t(mutes(look(),0));
+    std::memset(d.name,0,sizeof d.name);
+    for(int i=0;i<md::title_length&&title[i];++i)d.name[i]=title[i];
+    for(unsigned n=0;n<pattern_count;++n){
+        const bool mine=changed_[n]&&(only==-1||only==int(n));
+        // The beats are written once, so that later firmware with other beats leaves the project alone.
+        if(!mine&&(n>=TRX_BEATS||d.sector[n]!=ProjectStore::none))continue;
+        const md::InstrumentSnapshot* p=&m_.patterns[n];std::uint8_t swing=m_.swing[n];
+        if(!mine){base(n,m_.spare,swing);p=&m_.spare;}
+        else if(n>=TRX_BEATS){
+            std::uint8_t none;factory(n,m_.spare,none);
+            if(check(m_.spare,none)==check(*p,swing)){d.sector[n]=ProjectStore::none;d.record[n]=0;continue;}   // empty again
+        }
+        if(!store_.encode(*p,swing)||!store_.put(n)){store_.abandon();return false;}
+    }
+    return store_.commit();
+}
+bool PanelInstrument::make(unsigned slot,const char* title){
+    store_.start(nullptr);
+    auto& d=store_.draft();
+    d.slot=std::uint8_t(slot);
+    for(int i=0;i<md::title_length&&title[i];++i)d.name[i]=title[i];
+    for(unsigned n=0;n<TRX_BEATS;++n){
+        std::uint8_t swing;factory(n,m_.spare,swing);
+        if(!store_.encode(m_.spare,swing)||!store_.put(n)){store_.abandon();return false;}
+    }
+    return store_.commit();
+}
+int PanelInstrument::storage(const md::StorageRequest& r){
+    using A=md::StorageAction;
+    enum { Saved=1,Reloaded,Nothing,Failed,Renamed=13,Loaded=19,Protected=20,Empty=21,InUse=22,Deleted=23,Locked=24,Unlocked=25,Own=26 };
+    touched_=true;settle();
+    auto& c=m_.catalogue;
+    const unsigned own=unsigned(c.project),slot=unsigned(r.slot);
+    const char* const title=c.projects[own].name;
+    const auto stored=[&](int only){   // the working patterns are the saved ones now
+        for(unsigned n=0;n<pattern_count;++n)if(changed_[n]&&(only<0||only==int(n))){m_.saved[n]=check(m_.patterns[n],m_.swing[n]);changed_[n]=false;}
+        if(only<0)saved_mutes_=mutes(look(),0);
+        list();settle();
+    };
+    if(r.action>=A::SaveProjectAs&&r.action<=A::DeleteProject&&slot>=ProjectStore::slots)return Failed;
+    switch(r.action){
+        case A::SelectPattern:select(slot);return 0;
+        case A::TempSave:m_.kept[current_]=look();kept_[current_]=true;return Saved;
+        case A::TempReload:
+            if(kept_[current_])replace(m_.kept[current_],m_.swing[current_]);
+            else{std::uint8_t swing;base(current_,m_.spare,swing);replace(m_.spare,swing);}
+            return Reloaded;
+        case A::ReloadWhole:case A::ReloadSequence:{
+            std::uint8_t swing;base(current_,m_.spare,swing);
+            if(r.action==A::ReloadSequence)std::copy_n(look().pattern_name,33,m_.spare.pattern_name);
+            replace(m_.spare,swing);return Reloaded;}
+        case A::SaveWhole:case A::SaveSequence:
+            if(locked())return Protected;
+            if(!write(own,title,false,int(current_)))return Failed;
+            stored(int(current_));return Saved;
+        case A::SaveKit:return locked()?Protected:Saved;   // sounds are fixed on the board so far: always as saved
+        case A::SaveProject:
+            if(locked())return Protected;
+            if(!write(own,title,false,-1))return Failed;
+            stored(-1);return Saved;
+        case A::SaveProjectAs:
+            if(c.projects[slot].flags&2)return Protected;
+            if(!write(slot,r.name,false,-1))return Failed;
+            c.project=int(slot);stored(-1);return Saved;
+        case A::LoadProject:
+            if(!store_.exists(slot))return Empty;
+            // Written again unchanged, so that it is the one that opens at the next start.
+            store_.start(&store_.root(slot));store_.draft().current=0;
+            if(!store_.commit()&&!store_.read_only())return Failed;
+            open(slot,0,store_.root(slot).mutes);return Loaded;
+        case A::NewProject:
+            if(c.projects[slot].flags&1)return InUse;
+            if(!make(slot,r.name))return Failed;
+            open(slot,0,0);return Loaded;
+        case A::RenameProject:
+            if(locked())return Protected;
+            if(!write(own,r.name,false,-2))return Failed;
+            list();return Renamed;
+        case A::ProtectProject:{
+            const bool lock=!locked();
+            if(!write(own,title,lock,-2))return Failed;
+            list();return lock?Locked:Unlocked;}
+        case A::DeleteProject:
+            if(slot==own)return Own;
+            if(c.projects[slot].flags&2)return Protected;
+            if(!store_.exists(slot))return Empty;
+            if(!store_.remove(slot))return Failed;
+            list();return Deleted;
+        case A::SavePreset:case A::LoadPreset:case A::DeletePreset:return Failed;   // no presets on the board yet
+        default:return Reloaded;                           // one page of a sound: fixed so far
+    }
 }
 int PanelInstrument::velocity(const md::InstrumentSnapshot& p,int t,int s){
     const auto& step=p.tracks[t].steps[s];
@@ -84,36 +225,39 @@ void PanelInstrument::send_mutes(){
 }
 // Global mutes (bit 0) belong to the whole instrument, pattern mutes (bit 1) to their pattern.
 void PanelInstrument::carry_over(unsigned from,unsigned to){
+    settle();
     auto& p=m_.patterns[to];
     for(int t=0;t<16;++t)p.tracks[t].muted=(p.tracks[t].muted&2)|(m_.patterns[from].tracks[t].muted&1);
-    p.playing=playing_;p.step=playing_?int(step_):-1;current_=to;cleared_=-2;
+    p.playing=playing_;p.step=playing_?int(step_):-1;p.pattern=int(to);p.queued=-1;current_=to;cleared_=-2;
 }
 void PanelInstrument::select(unsigned n){
     if(n>=pattern_count)return;
     if(queued_<pattern_count){
         if(!grid_.withdraw())carry_over(current_,queued_);   // it went live just now
-        queued_=pattern_count;
+        queued_=pattern_count;m_.patterns[current_].queued=-1;
     }
     if(n==current_)return;
     if(!playing_){carry_over(current_,n);send_all(look(),grid_.now(),m_.swing[n]);return;}
     send_all(m_.patterns[n],grid_.next(),m_.swing[n]);
-    queued_=n;grid_.queue();
+    queued_=n;m_.patterns[current_].queued=int(n);grid_.queue();
 }
 void PanelInstrument::follow(unsigned step){
     step_=step;
     if(queued_<pattern_count&&!grid_.queued.load(std::memory_order_acquire)){carry_over(current_,queued_);queued_=pattern_count;}
     auto& p=m_.patterns[current_];p.playing=playing_;p.step=playing_?int(step):-1;
 }
-bool PanelInstrument::reload(){
-    if(!(has_saved_>>current_&1))return false;
+// Another version of the current pattern; global mutes and the transport stay.
+void PanelInstrument::replace(const md::InstrumentSnapshot& from,unsigned swing){
     auto& p=m_.patterns[current_];
     int muted[16];for(int t=0;t<16;++t)muted[t]=p.tracks[t].muted;
-    p=m_.saved[current_];
+    const int queued=p.queued;
+    p=from;m_.swing[current_]=std::uint8_t(swing);
     for(int t=0;t<16;++t)p.tracks[t].muted=(p.tracks[t].muted&2)|(muted[t]&1);
-    cleared_=-2;send_all(p,grid_.now(),m_.swing[current_]);
-    return true;
+    p.playing=playing_;p.step=playing_?int(step_):-1;p.pattern=int(current_);p.queued=queued;
+    cleared_=-2;touched_=true;send_all(p,grid_.now(),m_.swing[current_]);
 }
 void PanelInstrument::clear(int track){
+    touched_=true;
     auto& p=m_.patterns[current_];
     if(cleared_==track){
         for(int t=0;t<16;++t)if(track<0||t==track)std::memcpy(p.tracks[t].steps,m_.undo.tracks[t].steps,sizeof p.tracks[t].steps);
@@ -134,6 +278,7 @@ bool PanelInstrument::input(const md::Command& c){
     if(c.track<0||c.track>=16||c.step<0||c.step>=16)return false;
     auto& p=m_.patterns[current_];
     auto& step=p.tracks[c.track].steps[c.step];
+    if(c.kind!=K::Play&&c.kind!=K::Stop)touched_=true;
     switch(c.kind){
         case K::Play:
             // A pattern still waiting for the first step starts now.
@@ -194,13 +339,6 @@ void PanelSession::nudge(int sw,double now){
 void PanelSession::change(unsigned sw,bool down,double now){
     const auto is_held=[&](unsigned s){return (held_>>s&1)!=0;};
     if(int(sw)==arrow_&&!down){arrow_=0;return;}
-    if(sw==SW_PATTERN){if(down)bank_=(instrument_.queued()<PanelInstrument::pattern_count?instrument_.queued():instrument_.current())/16;return;}
-    if(down&&is_held(SW_PATTERN)){
-        if(sw<=16)instrument_.select(bank_*16+sw-1);
-        if(sw==SW_LEFT)bank_=0;
-        if(sw==SW_RIGHT)bank_=1;
-        return;
-    }
     if(down&&sw==SW_PLAY&&is_held(SW_SHIFT)){
         const auto v=controller_.view(0,now);const auto window=md::Window(v.window);
         // In the ACCENT and SLIDE windows it clears the steps shown there instead.
@@ -210,20 +348,18 @@ void PanelSession::change(unsigned sw,bool down,double now){
     const int button=button_of(sw);
     if(button<0)return;
     controller_.button(0,md::Button(button),down,now);
-    storage(now);
+    storage();
 }
-void PanelSession::storage(double now){
+void PanelSession::storage(){
     const auto request=controller_.take_storage_request();
-    using A=md::StorageAction;
-    if(request.action==A::None)return;
-    int code=3; // nothing saved
-    if(request.action==A::TempSave){instrument_.save();code=1;}
-    else if(request.action==A::TempReload&&instrument_.reload())code=2;
-    controller_.storage_notice(0,code);notice_at_=now;
+    if(request.action==md::StorageAction::None)return;
+    notice_=instrument_.storage(request);   // shown from the next tick: a save takes time
 }
 void PanelSession::tick(unsigned step,double now){
     if(step!=step_||step_at_<0){step_=step;step_at_=now;}
     instrument_.follow(step);
+    if(notice_){controller_.storage_notice(0,notice_,now);notice_=0;}
+    if(now>=settle_at_){settle_at_=now+.25;instrument_.settle();}
     while(arrow_&&now>=repeat_at_){nudge(arrow_,now);repeat_at_=std::max(repeat_at_+.06,now);}
 }
 
@@ -234,9 +370,10 @@ void PanelSession::lights(std::uint8_t out[LINK_LIGHT_BYTES],double now) const {
     const auto& p=instrument_.look();const auto v=controller_.view(0,now);
     const bool playing=instrument_.playing(),blink=std::fmod(now,.4)<.2;
     const auto window=md::Window(v.window);
-    if(held_>>SW_PATTERN&1)for(unsigned i=0;i<16;++i){
-        const unsigned n=bank_*16+i;
-        out[i]=n==instrument_.queued()?(blink?LIGHT_TRIG:LIGHT_OFF):n==instrument_.current()?LIGHT_PLAYHEAD:instrument_.used(n)?LIGHT_DIM:LIGHT_OFF;
+    if(window==md::Window::Pattern)for(unsigned i=0;i<16;++i){
+        const unsigned n=unsigned(v.win_level)*16+i;
+        if(v.win_scope)out[i]=i<8?LIGHT_OFF:int(i-8)==v.win_level?LIGHT_PLAYHEAD:LIGHT_DIM;   // choosing a bank: steps 9 to 16
+        else out[i]=n==instrument_.queued()?(blink?LIGHT_TRIG:LIGHT_OFF):n==instrument_.current()?LIGHT_PLAYHEAD:v.win_steps>>i&1?LIGHT_DIM:LIGHT_OFF;
     }else if(now<volume_until_)for(unsigned i=0;i<volume_;++i)out[i]=LIGHT_LEVEL;
     else if(window==md::Window::Mute)for(int t=0;t<16;++t)out[t]=(v.pending>>t&1)?(blink?LIGHT_TRIG:LIGHT_OFF):p.tracks[t].muted>>v.mute_mode&1?LIGHT_OFF:p.tracks[t].muted?LIGHT_DIM:LIGHT_LEVEL;
     else if(window==md::Window::Accent||window==md::Window::Slide)for(int s=0;s<16;++s)out[s]=playing&&s==int(step_)?LIGHT_PLAYHEAD:(v.win_steps>>s&1)?LIGHT_TRIG:LIGHT_OFF;
@@ -293,9 +430,8 @@ void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const 
     // Picker (as simulator/native.py): style/sort, machine IDs under the cursor now and before the last move, move age.
     out[39]=255;out[40]=std::uint8_t(v.page);out[41]=std::uint8_t(v.folder);out[42]=machines[v.cursor].id;out[43]=machines[v.family].id;out[44]=std::uint8_t(v.column);
     put16(46,mutes(p,v.mute_mode));
-    int toast=v.toast,age=v.toast_age;
-    if(md::Window(v.window)==md::Window::Notice){toast=5+(v.pending&7);age=int((now-notice_at_)*1000);} // a toast, as in app.js
-    else{out[45]=std::uint8_t(v.window);put16(48,unsigned(v.pending));}
+    const int toast=v.toast,age=v.toast_age;
+    out[45]=std::uint8_t(v.window);put16(48,unsigned(v.pending));
     if(page==V::Filter){
         const auto hz=[](int x){return unsigned(std::lround(20*std::exp2(std::clamp(x,0,127)*std::log2(14700.f/20)/127)));};
         const int low=out[32],high=low+out[33];
@@ -324,6 +460,11 @@ void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const 
         out[119]=std::uint8_t(v.name_spin);out[120]=std::uint8_t(v.name_spin_age);out[121]=std::uint8_t(v.name_scramble_age);
         out[122]=std::uint8_t(v.set_display);out[123]=std::uint8_t(v.set_saver);out[124]=std::uint8_t(v.set_leds);out[125]=std::uint8_t(v.set_colours);
         out[126]=std::uint8_t(v.slide_dir);out[127]=std::uint8_t(v.slide_age);out[128]=std::uint8_t(v.slide_screen);out[129]=std::uint8_t(v.slide_cursor);out[130]=std::uint8_t(v.slide_first);
+        // The project slots: five visible rows, in bytes this page does not draw.
+        for(int i=0;i<60;++i)out[i<24?12+i:26+i]=std::uint8_t(v.row_text[i]?v.row_text[i]:32);
+        for(int i=0;i<5;++i)out[102+i]=std::uint8_t(v.row_flags[i]);
+        out[131]=std::uint8_t(v.browse_mode);out[132]=std::uint8_t(v.projects);
+        if(v.set_screen==3)out[94]=std::uint8_t(v.name_title);
     }
     if(md::Window(v.window)==md::Window::Mute){out[107]=std::uint8_t(v.mute_mode);put16(108,mutes(p,v.mute_mode^1));}
     if(v.window>=4){

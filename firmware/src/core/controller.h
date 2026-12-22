@@ -378,7 +378,8 @@ public:
     StorageRequest take_storage_request(){auto r=storage_request_;storage_request_={};return r;}
     // Storage results are toasts: 1 saved, 2 reloaded, 3 no saved pattern, 4 storage error. The host passes its clock (seconds).
     // 13 and the codes from 19 on are toast numbers themselves (display/source.h).
-    void storage_notice(int session,int code){(void)session;if(code>=1&&code<=4)toast(5+code,last_now_);else if(code==13||code>=19)toast(code,last_now_);}
+    // now: when the result came, if long after the button.
+    void storage_notice(int session,int code,double now=-1){(void)session;last_now_=std::max(last_now_,now);if(code>=1&&code<=4)toast(5+code,last_now_);else if(code==13||code>=19)toast(code,last_now_);}
     void set_catalogue(const Catalogue* catalogue){catalogue_=catalogue;}
     // Power-on (or SETTINGS > SYSTEM > BOOT ANIM preview): BURST runs for boot_seconds or until any button or encoder.
     void start_boot(double now,View back=View::Source){if(!boot_anim_&&back==View::Source)return;boot_return_=back;boot_start_=now;page_=View::Boot;}
