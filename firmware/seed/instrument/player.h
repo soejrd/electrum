@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: MIT
 #pragma once
-// Plays the pattern of the instrument: any machine on each of the sixteen tracks, through the default AMP page
+// Plays the pattern of the instrument: any machine on each of the sixteen tracks, through SRR, BITS, DRIVE, BIAS,
+// TONE and TYPE of its FX page, the default AMP page
 // and the shared delay and reverb. No hardware access: the same class runs in the desktop test.
 #include "../audio-test/audio_test.h" // BenchSends: shared delay and reverb
 #include "machine_mix.h"
 #include "voice_pool.h"
+#include "core/mix_fx.h"
 
 class InstrumentPlayer {
 public:
@@ -58,14 +60,15 @@ public:
             };
             if(voice!=k.voice){          // another machine: the old one fades out in this block
                 if(k.voice&&!k.amp.idle()){
-                    sound(k,x,frames);
+                    sound(k,x,frames);k.insert.process(x,frames);
                     k.amp.process(x,frames);
                     for(unsigned i=0;i<frames;++i)x[i]*=1-float(i+1)/float(frames);
                     mix(*k.voice);
                 }
-                k.voice=voice;k.amp.reset();k.gate=0;k.age=0;k.base[0]=k.base[1]=~0u;
+                k.voice=voice;k.amp.reset();k.insert.reset();k.gate=0;k.age=0;k.base[0]=k.base[1]=~0u;
             }
             if(!voice)continue;
+            if(!hit&&!k.locked)set_fx(k,sounds.fx[t],nullptr);
             const std::uint32_t base[2]={sounds.source[t][0].load(std::memory_order_relaxed),sounds.source[t][1].load(std::memory_order_relaxed)};
             md::Controls controls;std::memcpy(controls.data(),base,8);
             if(voice==usual&&(base[0]!=k.base[0]||base[1]!=k.base[1])){k.base[0]=base[0];k.base[1]=base[1];voice->machine->set_base(controls);}
@@ -83,8 +86,8 @@ public:
             }
             if(k.age<settled)k.age+=frames;
             if(!hit&&k.amp.idle())continue;   // adds exact zero
-            k.amp.process(x,at);
-            if(hit){k.amp.trigger(unsigned(length));k.amp.process(x+at,frames-at);}
+            k.insert.process(x,at);k.amp.process(x,at);
+            if(hit){set_fx(k,sounds.fx[t],sounds.fx_lock[t][trig_step[t]]);k.insert.process(x+at,frames-at);k.amp.trigger(unsigned(length));k.amp.process(x+at,frames-at);}
             mix(*voice);
         }
         for(unsigned i=0;i<frames;++i){
@@ -114,8 +117,26 @@ private:
         unsigned age=0;             // samples since this voice came, up to `settled`
         std::uint32_t base[2]{};    // what the voice was given
         md::Amp amp;
+        md::TrackInsert insert;
+        std::uint32_t fx[2]={~0u,~0u};   // the FX page the insert has
+        bool locked=false;          // from the last step, until the next hit
     } tracks_[tracks];
     static constexpr unsigned settled=8192;
+    // The FX page of the track, with the locks of a step on top.
+    static void set_fx(Track& k,const std::atomic<std::uint32_t> (&base)[2],const std::atomic<std::uint32_t>* lock){
+        std::uint8_t v[8],l[8];
+        for(int i=0;i<2;++i){
+            const std::uint32_t b=base[i].load(std::memory_order_relaxed),w=lock?lock[i].load(std::memory_order_relaxed):~0u;
+            std::memcpy(v+4*i,&b,4);std::memcpy(l+4*i,&w,4);
+        }
+        k.locked=false;
+        for(int c=0;c<8;++c)if(l[c]<128){v[c]=l[c];k.locked=true;}
+        std::uint32_t now[2];std::memcpy(now,v,8);
+        if(now[0]==k.fx[0]&&now[1]==k.fx[1])return;
+        k.fx[0]=now[0];k.fx[1]=now[1];
+        md::FxValues f;for(int c=0;c<8;++c)f[c]=v[c];
+        k.insert.controls(f);
+    }
     static void sound(Track& k,float* x,unsigned n){
         while(n){
             const unsigned m=k.gate?std::min(k.gate,n):n;

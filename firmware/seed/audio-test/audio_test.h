@@ -219,7 +219,7 @@ private:
     };
     // Chain kit: every track sweeps its filter with the envelope (moderate
     // resonance, filter drive off), LFO1 (sine) moves the filter base and LFO2
-    // (triangle) the pan, the FX insert drives through the six types in turn,
+    // (triangle) the pan, the FX insert drives through the four types in turn,
     // and three tracks ring a resonator (modal, string, chord).
     static void chain_settings(unsigned t,Track& k){
         k.filter={{20,70,40,0,0,50,90,0}};
@@ -227,7 +227,7 @@ private:
         if(t==3){k.reson[0]=4;k.reson[3]=64;}
         if(t==9){k.reson[0]=1;k.reson[3]=64;}
         if(t==11){k.reson[0]=3;k.reson[3]=64;}
-        k.insert_values={{0,40,64,0,0,64,int(t%6),0}};
+        k.insert_values={{0,40,64,0,0,64,int(t%4),0}};
         if(BENCH_LISTEN){k.reson=md::resonator_defaults;k.insert_values=md::track_fx_defaults;}
         k.amp_values=md::amp_defaults;
         md::FxValues l1=md::lfo_defaults,l2=md::lfo_defaults;

@@ -64,17 +64,21 @@ int main(){
         p->tracks[0].steps[15].sound=pool.add(sound(16));assert(!a.store.encode(*p,0));                // a seventeenth sound: refused
         pool.sweep();pool.keep(*got);const unsigned room=pool.room();pool.sweep();pool.keep(*p);assert(room<SoundPool::size&&pool.room()==SoundPool::size-17);
     }
-    {   // A project of the first record version, which ended before the preset locks, still loads.
-        FakeFlash f;Store a(f);auto p=made(40);assert(save(a.store,1,{{3,p.get()}}));
+    for(int old:{1,2}){   // Older record versions still load: 1 ended before the preset locks, 1 and 2 had six drive types.
+        FakeFlash f;Store a(f);auto p=made(40);
+        for(int t=0;t<16;++t){auto& k=p->tracks[t];k.extra_base[0][6]=t%6;for(int s=0;s<16;++s)k.steps[s].extra_locks[0][6]=(t+s)%7-1;}
+        assert(save(a.store,1,{{3,p.get()}}));
         const auto crc=[](const std::uint8_t* b,std::size_t n){std::uint32_t c=~0u;while(n--){c^=*b++;for(int i=0;i<8;++i)c=c&1?c>>1^0xEDB88320u:c>>1;}return ~c;};
         const auto put=[](std::uint8_t* b,std::uint32_t v){for(int i=0;i<4;++i)b[i]=std::uint8_t(v>>8*i);};
         const auto root=a.store.root(1);std::uint8_t* const r=f.bytes.data()+root.sector[3]*4096u;
-        const unsigned size=(r[10]|r[11]<<8)-3u;assert(r[8]==2);r[8]=1;r[10]=std::uint8_t(size);r[11]=std::uint8_t(size>>8);
+        const unsigned size=(r[10]|r[11]<<8)-(old==1?3u:0u);assert(r[8]==3);r[8]=std::uint8_t(old);r[10]=std::uint8_t(size);r[11]=std::uint8_t(size>>8);
         const std::uint32_t check=crc(r+8,size-8);put(r+4,check);
         for(unsigned s=0;s<ProjectStore::sectors;++s){
             auto* b=f.bytes.data()+s*4096;if(std::memcmp(b,"EPRJ",4))continue;
             put(b+offsetof(ProjectStore::Root,record)+12,check);put(b+4,crc(b+8,sizeof(ProjectStore::Root)-8));
         }
+        const auto type=[](int& v){const int to[]={0,0,1,2,3,0};if(v>=0)v=to[v];};
+        for(auto& k:p->tracks){type(k.extra_base[0][6]);for(auto& s:k.steps)type(s.extra_locks[0][6]);}
         Store b(f);assert(!b.store.read_only()&&b.store.exists(1)&&b.store.read(b.store.root(1),3,*got,swing)&&swing==7&&same(*p,*got));
     }
     {   // Libraries: whole pages, next to the projects; losing power leaves the old or the new list.

@@ -185,17 +185,15 @@ static void reverb_send(uint8_t *fb,int x,int y,int v){
     for(int i=0;i<20;i++)for(int j=0;j<15;j++)if((int)((hash8((int)hash8(j*20+i)+j*20+i))>>1)<L)pixel(fb,x+2+i,y+2+j,1);
 }
 /* ---- FX ---- */
-static const char *const DRIVE_TYPES[6]={"SOFT","SCRM","DIST","FUZZ","FOLD","HARD"};
-static int drive_type_index(int v){return v<6?v:imin(5,v*6/128);}
+static const char *const DRIVE_TYPES[4]={"OVER","RAT","FUZZ","FOLD"};
+static int drive_type_index(int v){return v<4?v:imin(3,v*4/128);}
 static int type_y(int type,int i){
     int s=SINT[(i*64/20)&63],a=s<0?-s:s,sg=s<0?-1:1;
     switch(type){
-    case 0:return (s*5+sg*128)/256;
-    case 1:{int q=256-a;return sg*(5-5*q*q/65537);}
-    case 2:return a<30?0:sg*5;
-    case 3:return a<70?0:s>0?5:-2;
-    case 4:{int u=a*9/256;return sg*(u<=5?u:10-u);}
-    default:return sg*imin(3,(a*5+128)/256);
+    case 0:{int q=256-a;return sg*(5-5*q*q/65537);}
+    case 1:return a<30?0:sg*5;
+    case 2:return a<70?0:s>0?5:-2;
+    default:{int u=a*9/256;return sg*(u<=5?u:10-u);}
     }
 }
 static void fx_type_icon(uint8_t *fb,int x,int y,int type){
@@ -373,7 +371,7 @@ static void tile_draw(uint8_t *fb,int page,int i,int x,int y,int v,unsigned t,co
             break;}
         case 1:center_bar(fb,x,y,v);break;
         case 2:spectrum(fb,x,y,v);break;
-        case 3:{int k=drive_type_index(v);fx_type_icon(fb,x+1,y+1,k);type_dots(fb,x,y,6,3,4,k);break;}
+        case 3:{int k=drive_type_index(v);fx_type_icon(fb,x+1,y+1,k);type_dots(fb,x,y,4,3,7,k);break;}
         case 4:delay_send(fb,x,y,v);break;
         case 5:reverb_send(fb,x,y,v);break;
         default:draw_dial(fb,x,y,MD_DIAL_REGULAR,v);

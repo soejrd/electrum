@@ -1,13 +1,11 @@
 // SPDX-License-Identifier: MIT
-// Measures the candidate drive types (core/drive.h) against the ones the instrument has (TrackInsert) and against the
-// diode circuit of a RAT, solved at 16 times the sample rate.
+// Measures the drive types (core/drive.h), and RAT against its diode circuit solved at 16 times the sample rate.
 //   drive_measure levels         the table core/drive_levels.inc (build with it, then run again: it corrects itself)
 //   drive_measure clips <folder> a loop of every machine for the listening page, 16-bit mono, as it enters the drive;
 //                                fade-<n>.wav, the AMP envelope that follows the drive; voices.json, their levels
 //   drive_measure                everything else
 #include "../seed/instrument/voice_pool.h"
 #include "core/drive.h"
-#include "core/mix_fx.h"
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -17,7 +15,6 @@
 using Clip=std::vector<float>;
 constexpr double pi=3.14159265358979323846,fs=44100;
 constexpr const char* type_names[]={"OVER","RAT","FUZZ","FOLD"};
-constexpr int old_type[]={0,2,3,4};
 constexpr unsigned step=5168,length=32*step;   // two bars of sixteenths at 128 bpm
 struct Part { const char* name;const char* machine;unsigned hits[2];int control,value; };
 constexpr Part parts[]={
@@ -56,7 +53,6 @@ static double loud(const Clip& x){
     return 10*std::log10(sum/double(x.size())+1e-20);
 }
 static Clip fresh(Clip x,int type,int drive,int bias=64){md::Drive d;d.controls(drive,bias,64,type);d.reset();for(std::size_t i=0;i<x.size();i+=64)d.process(&x[i],unsigned(std::min<std::size_t>(64,x.size()-i)));return x;}
-static Clip present(Clip x,int type,int drive,int bias=64){md::TrackInsert d;d.controls({{0,drive,bias,0,0,64,old_type[type],0}});for(std::size_t i=0;i<x.size();i+=64)d.process(&x[i],unsigned(std::min<std::size_t>(64,x.size()-i)));return x;}
 // Everything that is not a harmonic of the sine, against all of it.
 template<class F> static double alias(F&& drive){
     constexpr int n=8820;   // 5 Hz bins; 3155 Hz does not divide the sample rate, so aliases miss its harmonics
@@ -149,15 +145,15 @@ int main(int argc,char** argv){
         return 0;
     }
     std::vector<Clip> clips;for(const auto& p:parts)clips.push_back(play(p));
-    std::puts("loudness against the dry sound, dB (now | new), DRIVE 20 64 127");
+    std::puts("loudness against the dry sound, dB, DRIVE 20 64 127");
     for(int t=0;t<md::Drive::types;++t)for(std::size_t i=0;i<clips.size();++i){
         std::printf("%s %-6s",type_names[t],parts[i].name);const double dry=loud(clips[i]);
-        for(int d:{20,64,127})std::printf("  %6.1f | %5.1f",loud(present(clips[i],t,d))-dry,loud(fresh(clips[i],t,d))-dry);
+        for(int d:{20,64,127})std::printf("  %6.1f",loud(fresh(clips[i],t,d))-dry);
         float peak=0;for(float v:fresh(clips[i],t,127,100)){if(!std::isfinite(v)){std::puts("NOT FINITE");return 1;}peak=std::max(peak,std::fabs(v));}
         std::printf("   peak with bias %.2f\n",peak);
     }
-    std::puts("aliasing of a 3155 Hz sine, dB (now | new), DRIVE 20 64 96 127");
-    for(int t=0;t<md::Drive::types;++t){std::printf("%s",type_names[t]);for(int d:{20,64,96,127})std::printf("  %6.1f | %6.1f",alias([&](Clip x){return present(x,t,d);}),alias([&](Clip x){return fresh(x,t,d);}));std::puts("");}
+    std::puts("aliasing of a 3155 Hz sine, dB, DRIVE 20 64 96 127");
+    for(int t=0;t<md::Drive::types;++t){std::printf("%s",type_names[t]);for(int d:{20,64,96,127})std::printf("  %6.1f",alias([&](Clip x){return fresh(x,t,d);}));std::puts("");}
     std::puts("against the circuit, clipping stage only: rms error after matching the level, dB, and mean octave-band difference, dB");
     const int t=md::Drive::Rat;
     for(float gain:{6.f,20.f,60.f})for(std::size_t i:{0u,1u,2u,5u}){
@@ -165,16 +161,15 @@ int main(int argc,char** argv){
         for(float scale=.05f;scale<8;scale*=1.12f){const Clip b=stage(clips[i],t,gain*scale);double ab=0,bb=0,aa=0;for(std::size_t n=1;n<a.size();++n){ab+=double(a[n])*b[n];bb+=double(b[n])*b[n];aa+=double(a[n])*a[n];}const double e=10*std::log10(std::max(1e-9,1-ab*ab/(aa*bb)));if(e<best){best=e;at=scale;g=ab/bb;mine=b;}}
         std::printf("%s gain %2.0f %-6s %6.1f  %4.1f  (input x%.2f)\n",type_names[t],double(gain),parts[i].name,best,bands(a,mine,g),at);
     }
-    std::puts("time on this computer, ns per sample (now | new); only the ratio means something");
+    std::puts("time on this computer, ns per sample");
     for(int t=0;t<md::Drive::types;++t){
-        double ns[2]={1e9,1e9};
-        for(int turn=0;turn<6;++turn)for(int s=0;s<2;++s){
+        double ns=1e9;
+        for(int turn=0;turn<6;++turn){
             const auto start=std::chrono::steady_clock::now();float keep=0;
-            for(int r=0;r<4;++r)for(const auto& c:clips){const Clip y=s?fresh(c,t,90):present(c,t,90);keep+=y[100];}
-            const double e=std::chrono::duration<double,std::nano>(std::chrono::steady_clock::now()-start).count()/(4.*double(clips.size())*length);
+            for(int r=0;r<4;++r)for(const auto& c:clips)keep+=fresh(c,t,90)[100];
+            ns=std::min(ns,std::chrono::duration<double,std::nano>(std::chrono::steady_clock::now()-start).count()/(4.*double(clips.size())*length));
             if(keep==12345)std::puts("");
-            ns[s]=std::min(ns[s],e);
         }
-        std::printf("%s  %5.2f | %5.2f\n",type_names[t],ns[0],ns[1]);
+        std::printf("%s  %5.2f\n",type_names[t],ns);
     }
 }

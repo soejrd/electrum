@@ -43,13 +43,14 @@ Each pattern keeps its own. A machine starts with its default SOURCE settings. W
 change brings another machine to a track, the old sound fades out in 1.5 ms at step one.
 
 **Not there yet:** editing sounds and effects (this needs the encoders), parameter locks,
-conditions and retriggers. The player follows the SOURCE page and its locks; levels, sends and all
-other pages are fixed, so those pages show defaults that do not all match what sounds.
+conditions and retriggers. The player follows the SOURCE page and SRR, BITS, DRIVE,
+BIAS, TONE and TYPE of the FX page, with their locks; levels, sends and all other pages are fixed, so those pages show defaults that do not all match what sounds.
 
 ## Presets, preset locks and kits
 
 - A preset is a machine with its SYNTH, FILTER, RESONATOR, AMP, FX and LFO pages. A kit is that for sixteen tracks, plus
-  the mixer and master pages. Only the machine and its SOURCE settings sound so far; the rest is kept for later.
+  the mixer and master pages. Only the machine, its SOURCE settings and the drive, rate and bits of its FX page
+  sound so far; the rest is kept for later.
 - Loading either keeps the steps. The library holds 2048 presets and 128 kits, shared by all projects, and is written
   at once, so the sound stops briefly. What a pattern loaded is its own copy.
 - A preset lock copies the preset into the project's pool, and changing or deleting the preset later does not reach it.
@@ -92,9 +93,9 @@ driver and the timings above have not run on a board yet.**
 
 Also 22 December 2026, desktop only: presets, preset locks and kits work through the buttons and survive a restart and
 power failing at every step of a library save. All 59 machines, the 808 voices included, can be chosen and sound, and the
-sixteen usual voices are sample for sample what the beat player of panel-beat gives. The program fits with 95% of SRAM,
-90% of ITCM and 82% of its flash space in use. **The processor load of the added machines on the board is not measured.**
-The report every ten seconds over USB (`audio| avg … peak …`) shows it. The 808 code runs from ITCM; EFM CP RS CB CY,
+sixteen usual voices are sample for sample what the beat player of panel-beat gives. The program fits with 97% of SRAM,
+99% of ITCM and 82% of its flash space in use. **The processor load of the added machines on the board is not measured.**
+The drive types cost nothing while DRIVE is 0; their load is not measured either. The report every ten seconds over USB (`audio| avg … peak …`) shows it. The 808 code runs from ITCM; EFM CP RS CB CY,
 TRX B2 XC, PI and M2K run from AXI SRAM. The rest of this section is from 14 December 2026, with the earlier player.
 
 Desktop (`tests/instrument_panel_test.cpp`): programs, plays, mutes, clears and switches

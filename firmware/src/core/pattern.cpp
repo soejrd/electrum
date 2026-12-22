@@ -93,7 +93,7 @@ bool valid_pattern(const Pattern& p){
 }
 std::string encode_pattern(const Pattern& p){
     if(!valid_pattern(p))throw std::runtime_error("Invalid pattern values");
-    std::ostringstream o;o<<"{\"schema_version\":13,\"name\":\"";
+    std::ostringstream o;o<<"{\"schema_version\":14,\"name\":\"";
     for(char c:p.name){if(!c)break;if(c=='"'||c=='\\')o<<'\\';o<<c;}
     o<<"\",\"kit\":{\"tracks\":[";
     for(int t=0;t<16;++t){if(t)o<<',';o<<"{\"machine\":\""<<machine_key(p.tracks[t].machine)<<"\",\"source\":";numbers(o,p.tracks[t].source);o<<",\"filter\":";numbers(o,p.tracks[t].filter);o<<",\"resonator\":";numbers(o,p.tracks[t].resonator);o<<",\"amp\":";numbers(o,p.tracks[t].amp);for(int page=0;page<4;++page){o<<",\""<<(page==0?"fx":page==1?"lfo1":page==2?"lfo2":"level")<<"\":";numbers(o,p.tracks[t].extra[page]);}o<<'}';}
@@ -106,7 +106,7 @@ bool decode_pattern(const std::string& text,Pattern& out,std::string& error){
     try{
         if(text.size()>256*1024)throw std::runtime_error("Pattern file too large");
         Reader reader{text};auto root=reader.value();reader.space();if(reader.pos!=text.size())reader.fail();
-        fields(root,{"schema_version","name","kit","sequence"});int version=root.at("schema_version").number();if(version<1||version>13)throw std::runtime_error("Unsupported pattern version");
+        fields(root,{"schema_version","name","kit","sequence"});int version=root.at("schema_version").number();if(version<1||version>14)throw std::runtime_error("Unsupported pattern version");
         Pattern p;const auto& name=root.at("name");if(name.kind!=Json::String||name.string.size()>32)throw std::runtime_error("Invalid pattern name");for(unsigned char c:name.string)if(c<32||c>126)throw std::runtime_error("Invalid pattern name");p.name.fill(0);std::copy(name.string.begin(),name.string.end(),p.name.begin());
         auto& kit=root.at("kit");if(version>=9)fields(kit,{"tracks","master","send_fx"});else if(version>=8)fields(kit,{"tracks","master"});else fields(kit,{"tracks"});const auto& kits=array(kit.at("tracks"),16);
         auto& seq=root.at("sequence");if(version>=13)fields(seq,{"bpm","tracks","master_locks","send_fx_locks","accent_amount","accent","slide","mutes"});else if(version>=11)fields(seq,{"bpm","tracks","master_locks","send_fx_locks","accent_amount","accent","slide"});else if(version>=9)fields(seq,{"bpm","tracks","master_locks","send_fx_locks"});else if(version>=8)fields(seq,{"bpm","tracks","master_locks"});else fields(seq,{"bpm","tracks"});p.tempo=seq.at("bpm").number();const auto& tracks=array(seq.at("tracks"),16);
@@ -123,6 +123,10 @@ bool decode_pattern(const std::string& text,Pattern& out,std::string& error){
             const auto& ml=array(seq.at("master_locks"),16);for(int step=0;step<16;++step){const auto& pages=array(ml[step],2);for(int page=0;page<2;++page)read_numbers(pages[page],p.master_locks[step][page],true);}
             const char* bases[]={"fx","lfo1","lfo2","level"};const char* locks[]={"fx_locks","lfo1_locks","lfo2_locks","level_locks"};
             for(int t=0;t<16;++t)for(int page=0;page<4;++page){read_numbers(kits[t].at(bases[page]),p.tracks[t].extra[page]);const auto& steps=array(tracks[t].at("steps"),16);for(int step=0;step<16;++step)read_numbers(steps[step].at(locks[page]),p.tracks[t].steps[step].extra_locks[page],true);}
+        }
+        if(version>=10&&version<14)for(auto& track:p.tracks){
+            const auto type=[](int& v){if(v>5)throw std::runtime_error("Legacy drive type out of range");v=migrate_drive_type(v);};
+            type(track.extra[0][6]);for(auto& step:track.steps)type(step.extra_locks[0][6]);
         }
         if(version==8)for(auto& track:p.tracks){
             for(int c=5;c<8;++c){if(track.extra[0][c]!=0)throw std::runtime_error("Legacy FX reserved value");for(auto& step:track.steps)if(step.extra_locks[0][c]!=-1&&step.extra_locks[0][c]!=0)throw std::runtime_error("Legacy FX reserved lock");}
@@ -152,7 +156,7 @@ bool decode_pattern(const std::string& text,Pattern& out,std::string& error){
         }
         if(version<10)for(auto& track:p.tracks){
             // Schema 10: CURVE became BIAS, PRE/POST became TONE, drive types were reordered, BITS is new.
-            const int type_map[3]={0,5,4};
+            const int type_map[3]={0,0,3};   // SOFT HARD FOLD, as schema 14 has them
             track.extra[0][2]=64;track.extra[0][5]=64;track.extra[0][6]=type_map[std::clamp(track.extra[0][6],0,2)];
             for(auto& step:track.steps){auto& l=step.extra_locks[0];l[2]=l[5]=-1;if(l[6]>=0)l[6]=type_map[std::clamp(l[6],0,2)];}
         }
@@ -160,7 +164,7 @@ bool decode_pattern(const std::string& text,Pattern& out,std::string& error){
     }catch(const std::exception& e){error=e.what();return false;}
 }
 std::string encode_preset(const Preset& preset){
-    const auto& t=preset.sound;std::ostringstream o;o<<"{\"preset_version\":1,\"name\":\"";
+    const auto& t=preset.sound;std::ostringstream o;o<<"{\"preset_version\":2,\"name\":\"";
     for(char c:preset.name){if(!c)break;if(c<32||c>126||c=='"'||c=='\\')throw std::runtime_error("Invalid preset name");o<<c;}
     o<<"\",\"machine\":\""<<machine_key(t.machine)<<"\",\"source\":";numbers(o,t.source);o<<",\"filter\":";numbers(o,t.filter);o<<",\"resonator\":";numbers(o,t.resonator);o<<",\"amp\":";numbers(o,t.amp);
     o<<",\"fx\":";numbers(o,t.extra[0]);o<<",\"lfo1\":";numbers(o,t.extra[1]);o<<",\"lfo2\":";numbers(o,t.extra[2]);o<<'}';return o.str();
@@ -170,7 +174,7 @@ bool decode_preset(const std::string& text,Preset& out,std::string& error){
         if(text.size()>4096)throw std::runtime_error("Preset too large");
         Reader reader{text};auto root=reader.value();reader.space();if(reader.pos!=text.size())reader.fail();
         fields(root,{"preset_version","name","machine","source","filter","resonator","amp","fx","lfo1","lfo2"});
-        if(root.at("preset_version").number()!=1)throw std::runtime_error("Unsupported preset version");
+        const int version=root.at("preset_version").number();if(version<1||version>2)throw std::runtime_error("Unsupported preset version");
         const auto& name=root.at("name");if(name.kind!=Json::String||name.string.empty()||name.string.size()>std::size_t(title_length))throw std::runtime_error("Invalid preset name");
         for(unsigned char c:name.string)if(c<32||c>126||c=='"'||c=='\\')throw std::runtime_error("Invalid preset name");
         Preset p;std::copy(name.string.begin(),name.string.end(),p.name.begin());
@@ -180,6 +184,7 @@ bool decode_preset(const std::string& text,Preset& out,std::string& error){
         auto& t=p.sound;t.machine=machine;
         read_numbers(root.at("source"),t.source);read_numbers(root.at("filter"),t.filter);read_numbers(root.at("resonator"),t.resonator);read_numbers(root.at("amp"),t.amp);
         read_numbers(root.at("fx"),t.extra[0]);read_numbers(root.at("lfo1"),t.extra[1]);read_numbers(root.at("lfo2"),t.extra[2]);
+        if(version<2)t.extra[0][6]=t.extra[0][6]>5?127:migrate_drive_type(t.extra[0][6]);
         Pattern check;check.tracks[0]=t;if(!valid_pattern(check))throw std::runtime_error("Preset values out of range");
         out=p;error.clear();return true;
     }catch(const std::exception& e){error=e.what();return false;}

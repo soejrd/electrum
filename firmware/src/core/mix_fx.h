@@ -2,44 +2,22 @@
 #pragma once
 #include "fx_parameters.h"
 #include "fast_math.h"
+#include "drive.h"
 #include <cstdint>
 #include <vector>
 namespace md {
 // All storage is prepared at construction. Audio processing never allocates.
+// The FX page of a track: SRR -> BITS -> DRIVE (type, bias) -> TONE.
 class TrackInsert {
-    // Chain inside the insert: SRR -> BITS -> DRIVE(type, bias) -> TONE.
-    float held_=0; unsigned remaining_=0,period_=1;float gain_=1,norm_=1,bias_=0,levels_=0,inv_levels_=0,tone_norm_=1;
-    bool drive_=false,tone_on_=false; int type_=0;
-    float lp_=0,prev_=0,tone_lp_=0,tone_a_=1,tone_g_=0,bias_dc_=0;
-    static constexpr float rate=44100.f;
-    static float curve(int type,float y){
-        float a=std::abs(y);
-        switch(type){
-        // tanh and exp via fast_math.h (absolute error < 3e-7).
-        case 0:return fast::tanh(y);                                  // SOFT: rounded, odd harmonics
-        case 1:{float z=2*y+.3f*y*a;return fast::tanh(z)*.8f;}          // SCRM: biased tube-like scream
-        case 2:return 1.6f*y/std::sqrt(1+2.56f*y*y);                    // DIST: algebraic, tighter than SOFT
-        case 3:return std::copysign(1-fast::exp(-3*a),y);               // FUZZ: exponential, gated feel
-        case 4:{float f=y+1;f-=4*fast::floor(f*.25f);return 1-std::abs(f-2);} // FOLD: (y+1) mod 4
-        default:return fast::clamp(y,-1.f,1.f);                          // HARD
-        }
-    }
-    float shape(float y)const{return curve(type_,y);}
+    float held_=0; unsigned remaining_=0,period_=1;float levels_=0,inv_levels_=0;
+    Drive drive_;
 public:
-    void reset(){held_=0;remaining_=0;lp_=prev_=tone_lp_=0;}
+    void reset(){held_=0;remaining_=0;drive_.reset();}
     void controls(const FxValues& v){
         period_=v[0]?1+unsigned(v[0]*v[0]/127):1;
-        drive_=v[1]!=0;gain_=1+15*v[1]/127.f;norm_=1/std::sqrt(gain_);
-        bias_=(v[2]-64)/64.f*.8f;
-        type_=std::clamp(v[6],0,5);
-        bias_dc_=shape(bias_);
         levels_=v[7]?std::exp2(std::max(1.f,15-13*v[7]/127.f)):0;   // v 1..127 = 15..2 bits of magnitude
         inv_levels_=levels_>0?1/levels_:0;
-        int t=v[5]-64;tone_on_=t!=0;
-        if(t<0){float fc=20000.f*std::pow(.02f,-t/64.f);tone_a_=1-std::exp(-6.2831853f*fc/rate);tone_g_=0;}
-        else{tone_a_=1-std::exp(-6.2831853f*1000.f/rate);tone_g_=t/64.f*2;}
-        tone_norm_=1/(1+tone_g_*.5f);
-        tone_dark_=t<0;
+        drive_.controls(v[1],v[2],v[5],v[6]);
     }
     float reduce(float x){
         if(period_>1){if(!remaining_){held_=x;remaining_=period_;}--remaining_;x=held_;}
@@ -47,54 +25,32 @@ public:
         if(levels_>0)x=std::round(x*levels_)*inv_levels_;
         return x;
     }
-    float distort(float x){
-        if(drive_){
-            // 2x oversampling (linear interpolation, averaged) keeps the clipper from folding hard into aliasing.
-            float mid=.5f*(prev_+x);prev_=x;
-            float a=(shape(mid*gain_+bias_)-bias_dc_)*norm_,b=(shape(x*gain_+bias_)-bias_dc_)*norm_;
-            x=.5f*(a+b);
-        }
-        if(tone_on_){
-            tone_lp_+=tone_a_*(x-tone_lp_);
-            x=tone_dark_?tone_lp_:(x+tone_g_*(x-tone_lp_))*tone_norm_;
-        }
-        return x;
-    }
+    float distort(float x){drive_.process(&x,1);return x;}
     float process(float x){return distort(reduce(x));}
-    // Block form of process(): same arithmetic, with the drive type chosen
-    // once per block instead of per sample. controls() only between blocks.
+    // The same as n calls of process(). controls() only between blocks.
     void process(float* io,unsigned n){
         // SRR and BITS off (the usual case): reduce() only tracks the input.
         if(period_>1||levels_>0)for(unsigned i=0;i<n;++i)io[i]=reduce(io[i]);
         else if(n){held_=io[n-1];remaining_=0;}
-        if(drive_){
-            switch(type_){
-            case 0:drive_block<0>(io,n);break;
-            case 1:drive_block<1>(io,n);break;
-            case 2:drive_block<2>(io,n);break;
-            case 3:drive_block<3>(io,n);break;
-            case 4:drive_block<4>(io,n);break;
-            default:drive_block<5>(io,n);break;
-            }
-        }
-        if(tone_on_){
-            float lp=tone_lp_;
-            if(tone_dark_)for(unsigned i=0;i<n;++i){lp+=tone_a_*(io[i]-lp);io[i]=lp;}
-            else for(unsigned i=0;i<n;++i){const float x=io[i];lp+=tone_a_*(x-lp);io[i]=(x+tone_g_*(x-lp))*tone_norm_;}
-            tone_lp_=lp;
-        }
+        drive_.process(io,n);
     }
-private:
-    template<int type> void drive_block(float* io,unsigned n){
-        const float gain=gain_,bias=bias_,dc=bias_dc_,norm=norm_;float prev=prev_;
+};
+
+// DRIVE of the master: tanh, twice oversampled by linear interpolation.
+class MasterDrive {
+    float gain_=1,norm_=1,prev_=0;bool on_=false;
+public:
+    void reset(){prev_=0;}
+    void controls(int drive){on_=drive!=0;gain_=1+15*drive/127.f;norm_=1/std::sqrt(gain_);}
+    void process(float* io,unsigned n){
+        if(!on_)return;
+        const float gain=gain_,norm=norm_;float prev=prev_;
         for(unsigned i=0;i<n;++i){
             const float x=io[i],mid=.5f*(prev+x);prev=x;
-            float a=(curve(type,mid*gain+bias)-dc)*norm,b=(curve(type,x*gain+bias)-dc)*norm;
-            io[i]=.5f*(a+b);
+            io[i]=.5f*(fast::tanh(mid*gain)*norm+fast::tanh(x*gain)*norm);
         }
         prev_=prev;
     }
-    bool tone_dark_=false;
 };
 
 class Lfo {
@@ -265,11 +221,11 @@ public:
 
 class MasterProcessor {
     float envelope_=0,filtered_=0,attack_=0,release_=0,threshold_=1,ratio_=2,makeup_=1,mix_=0,filter_=0,coefficient_=0,inv_threshold_=1,exponent_=-.5f;
-    TrackInsert drive_,drive_right_; // the insert keeps per-channel state
+    MasterDrive drive_,drive_right_;
 public:
     void reset(){envelope_=filtered_=0;drive_.reset();drive_right_.reset();}
     void controls(const FxValues& master,const FxValues& comp){
-        drive_.controls(FxValues{{0,master[1],64,0,0,64,0,0}});drive_right_=drive_;
+        drive_.controls(master[1]);drive_right_=drive_;
         threshold_=std::pow(10.f,(-60+60*comp[0]/127.f)/20);
         attack_=std::exp(-1.f/(44100*.0001f*std::pow(1000.f,comp[1]/127.f)));
         release_=std::exp(-1.f/(44100*.01f*std::pow(300.f,comp[2]/127.f)));
@@ -279,7 +235,7 @@ public:
         filter_=float(comp[6]-64);coefficient_=1-std::exp(-6.2831853f*(20*std::pow(500.f,std::abs(filter_)/64))/44100);
     }
     void process(float& l,float& r,float sidechain,bool external){
-        l=drive_.process(l);r=drive_right_.process(r);
+        drive_.process(&l,1);drive_right_.process(&r,1);
         compress(l,r,sidechain,external);
     }
     // Stereo bus with internal detection. Drive is independent per channel.

@@ -27,7 +27,7 @@ inline constexpr std::array<int,8> amp_controls{{0,1,3,2,4,5,6,7}};
 inline constexpr FxValues amp_defaults{{0,100,0,64,0,0,64,127}};
 inline constexpr int track_page_count=7;
 // Stable storage: SRR, drive, BIAS, delay send, reverb send, TONE, drive type, BITS.
-// Types: SOFT SCRM DIST FUZZ FOLD HARD. BIAS/TONE 64 = neutral, BITS 0 = off.
+// Types: OVER RAT FUZZ FOLD. BIAS/TONE 64 = neutral, BITS 0 = off.
 inline constexpr FxValues track_fx_defaults{{0,0,64,0,0,64,0,0}};
 // Physical A-H: DRIVE BIAS TONE TYPE / DEL REV SRR BITS.
 inline constexpr std::array<int,8> track_fx_controls{{1,2,5,6,3,4,0,7}};
@@ -62,9 +62,11 @@ inline int migrate_amp_frequency(int old){
     float hz=.5f*std::pow(32000.f,(old-8)/119.f);
     return std::clamp(9+int(std::lround(118.f*std::log(hz/.25f)/std::log(12000.f))),9,127);
 }
+// Drive types before pattern schema 14: SOFT SCRM DIST FUZZ FOLD HARD.
+inline int migrate_drive_type(int old){constexpr int to[]={0,0,1,2,3,0};return old<0||old>5?old:to[old];}
 inline int fx_min(int page,int control){return page==1&&control==1?24:0;}
 inline int fx_max(int page,int control){
-    if(page==3)return control==6?5:127;
+    if(page==3)return control==6?3:127;
     if(page==4||page==5)return control==1?23:control==3?40:control==4?6:control==6?4:127;
     if(page==6)return control==0?127:0;
     return page==2&&control==2?2:page==1?(control==0?4:control==1?96:127):127;

@@ -330,7 +330,7 @@ private:
             // Mild rate and bit reduction on percussion, clean transients on kicks.
             const bool percussion=i%4==2;
             // Use the lighter oversampled drive curves for the two toms and snares.
-            constexpr int types[]={0,5,2,4,4,5,2,5};
+            constexpr int types[]={0,0,1,3,3,0,1,0};
             insert.controls({{percussion?12:0,18,64,0,0,percussion?57:68,types[i],percussion?25:0}});
             tempo(bpm);
         }

@@ -38,18 +38,32 @@ int main(){
     TrackInsert insert;insert.controls(track_fx_defaults);
     for(float x:{-.7f,0.f,.3f,2.f})assert(insert.process(x)==x);
     auto f=track_fx_defaults;f[0]=127;insert.controls(f);insert.reset();assert(insert.process(.3f)==.3f);assert(insert.process(.8f)==.3f);
-    f[0]=0;f[1]=100;f[2]=0;insert.controls(f);float soft=insert.process(.5f);f[2]=127;insert.controls(f);float hard=insert.process(.5f);assert(std::abs(soft-hard)>.01f);
-    for(int curve=0;curve<128;++curve){f[2]=curve;insert.controls(f);for(float x:{-8.f,0.f,8.f})assert(std::isfinite(insert.process(x)));}
-    // Six drive types: all finite over the full range, pairwise different, silent-in/silent-out, off when DRIVE is 0.
-    float types[6];for(int type=0;type<6;++type){f=track_fx_defaults;f[1]=30;f[6]=type;insert.controls(f);insert.reset();types[type]=insert.process(.3f);
-        for(int bias:{0,64,127})for(int tone:{0,64,127}){f[2]=bias;f[5]=tone;insert.controls(f);insert.reset();for(float x:{-8.f,0.f,8.f,.2f})assert(std::isfinite(insert.process(x)));}}
-    for(int i=0;i<6;++i)for(int j=i+1;j<6;++j)if(std::abs(types[i]-types[j])<=1e-3f)std::cerr<<i<<" "<<j<<" "<<types[i]<<" "<<types[j]<<"\n";
-    for(int i=0;i<6;++i)for(int j=i+1;j<6;++j)assert(std::abs(types[i]-types[j])>1e-3f);
-    f=track_fx_defaults;f[1]=100;insert.controls(f);insert.reset();assert(insert.process(0.f)==0.f);
-    f[1]=0;for(int type=0;type<6;++type){f[6]=type;insert.controls(f);assert(insert.distort(.123f)==.123f);}
-    // BIAS 64 is symmetric; BIAS away from 64 clips asymmetrically but removes the resulting DC offset at rest.
-    f=track_fx_defaults;f[1]=100;insert.controls(f);insert.reset();float pos=insert.process(.5f);insert.reset();float neg=insert.process(-.5f);assert(std::abs(pos+neg)<1e-3f);
-    f[2]=120;insert.controls(f);insert.reset();pos=insert.process(.5f);insert.reset();neg=insert.process(-.5f);assert(std::abs(pos+neg)>.01f);insert.reset();assert(std::abs(insert.process(0.f))<1e-6f);
+    // Four drive types on a fading 200 Hz sine: finite over the whole range, all different, more drive is a fuller wave,
+    // and BIAS adds even harmonics without shortening the decay.
+    struct Shape { double rms=0,peak=0,odd=0,mean=0;int length=0; };
+    auto shape=[&](FxValues v,float level=.5f){
+        TrackInsert d;d.controls(v);d.reset();Shape r;double window=0,loudest=0;std::vector<double> e;float half[4410]{};
+        for(int i=0;i<44100;++i){
+            const float y=d.process(level*std::exp(-i/11025.f)*std::sin(i*2*3.14159265f*200/44100));assert(std::isfinite(y));
+            if(i<4410)half[i]=y;
+            r.rms+=y*y;r.mean+=y;r.peak=std::max<double>(r.peak,std::abs(y));window+=y*y;
+            if(i%441==440){e.push_back(window);loudest=std::max(loudest,window);window=0;}
+        }
+        for(double w:e)r.length+=w>loudest/100;
+        // A lopsided wave is not its own negative half a turn later (110.25 samples).
+        for(int i=2205;i<4299;++i)r.odd+=std::abs(half[i]+.75f*half[i+110]+.25f*half[i+111]);
+        return r;
+    };
+    double rms[4];
+    for(int type=0;type<4;++type){
+        f=track_fx_defaults;f[6]=type;f[1]=1;const Shape low=shape(f);f[1]=127;const Shape high=shape(f);rms[type]=high.rms;
+        assert(high.peak/std::sqrt(high.rms)<.75*low.peak/std::sqrt(low.rms)&&high.peak<1&&std::abs(high.mean)/44100<.01);
+        for(int bias:{0,127}){f[2]=bias;const Shape lopsided=shape(f);assert(lopsided.length>=.8*high.length&&lopsided.odd>1.5*high.odd&&std::abs(lopsided.mean)/44100<.01);}
+        for(int drive:{0,1,64,127})for(int bias:{0,64,127})for(int tone:{0,64,127}){f[1]=drive;f[2]=bias;f[5]=tone;shape(f,8);}
+        f=track_fx_defaults;f[1]=100;f[2]=127;f[6]=type;insert.controls(f);insert.reset();for(int i=0;i<200;++i)assert(insert.process(0.f)==0.f);   // silence stays silence
+        f[1]=0;f[2]=0;insert.controls(f);assert(insert.distort(.123f)==.123f);      // off when DRIVE is 0
+    }
+    for(int i=0;i<4;++i)for(int j=i+1;j<4;++j)assert(std::abs(rms[i]-rms[j])>1e-3*rms[i]);
     // TONE: 0 darkens, 127 brightens; 64 is transparent.
     auto tone_energy=[&](int tone){auto g=track_fx_defaults;g[5]=tone;TrackInsert t;t.controls(g);double e=0;for(int i=0;i<4410;++i){float x=std::sin(i*2.f*3.14159265f*8000.f/44100.f);float y=t.process(x);if(i>400)e+=y*y;}return e;};
     assert(tone_energy(0)<tone_energy(64)*.25&&tone_energy(127)>tone_energy(64)*1.5&&std::abs(tone_energy(64)-tone_energy(64))==0);
@@ -101,7 +115,7 @@ int main(){
         }}}
     // Block TrackInsert::process equals per-sample process for every type and tone.
     {unsigned rs=11;auto rn=[&]{rs^=rs<<13;rs^=rs>>17;rs^=rs<<5;return rs;};
-    for(int type=0;type<6;++type)for(int tone:{0,30,64,100})for(int bits:{0,60})for(int srr:{0,20}){
+    for(int type=0;type<4;++type)for(int tone:{0,30,64,100})for(int bits:{0,60})for(int srr:{0,20}){
         FxValues v{{srr,40,50,0,0,tone,type,bits}};TrackInsert p,q;p.controls(v);q.controls(v);
         for(int k=0;k<40;++k){float x[37],y[37];unsigned n=1+rn()%37;
             for(unsigned i=0;i<n;++i)x[i]=y[i]=float(rn()%2001)/1000.f-1;

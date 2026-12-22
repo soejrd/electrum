@@ -4,7 +4,7 @@
 #include <cstring>
 namespace {
 constexpr std::uint32_t root_magic=0x4A525045,record_magic=0x54415045;   // "EPRJ", "EPAT"
-constexpr std::uint16_t root_version=1,record_version=2;   // record 2: preset locks
+constexpr std::uint16_t root_version=1,record_version=3;   // record 2: preset locks, 3: four drive types
 constexpr unsigned page_header=14;                                       // of a library page: the record header, kind, entries
 constexpr unsigned record_header=12;                                     // magic, check, version, size
 std::uint32_t crc(const std::uint8_t* p,std::size_t n){
@@ -38,7 +38,7 @@ template<class Io,class Pattern> void body(Io& io,Pattern& p,int& mutes){
         for(auto& page:t.extra_base)for(auto& v:page)io.u8(v);
     }
 }
-constexpr int lock_count=72;
+constexpr int lock_count=72,drive_type_lock=5*8+6;
 template<class Step> auto& lock(Step& s,int i){
     const int c=i&7;
     switch(i>>3){case 0:return s.source_locks[c];case 1:return s.trigger_locks[c];case 2:return s.filter_locks[c];case 3:return s.resonator_locks[c];case 4:return s.amp_locks[c];default:return s.extra_locks[(i>>3)-5][c];}
@@ -137,8 +137,9 @@ bool ProjectStore::read(const Root& root,unsigned n,md::InstrumentSnapshot& p,st
         for(int m=0;m<machine_total;++m)if(machines[m].id==id)k.machine=m;
         for(int s=0;s<16;++s){k.steps[s].trig=trigs>>s&1;for(int i=0;i<lock_count;++i)lock(k.steps[s],i)=-1;}
     }
+    if(version<3)for(auto& t:p.tracks)t.extra_base[0][6]=md::migrate_drive_type(t.extra_base[0][6]);
     int locks=0,masters=0;in.u16(locks);in.u16(masters);
-    while(in.good&&locks--){int where,i,v;in.u8(where);in.u8(i);in.u8(v);if(!in.good||i>=lock_count)return false;lock(p.tracks[where>>4].steps[where&15],i)=v;}
+    while(in.good&&locks--){int where,i,v;in.u8(where);in.u8(i);in.u8(v);if(!in.good||i>=lock_count)return false;if(version<3&&i==drive_type_lock)v=md::migrate_drive_type(v);lock(p.tracks[where>>4].steps[where&15],i)=v;}
     while(in.good&&masters-->0){int s,i,v;in.u8(s);in.u8(i);in.u8(v);if(!in.good||s>=16||i>=8*md::global_page_count)return false;p.master_locks[s][i>>3][i&7]=v;}
     if(version>1){
         int count=0,used=0,number[SoundPool::per_pattern];in.u8(count);
@@ -146,7 +147,9 @@ bool ProjectStore::read(const Root& root,unsigned n,md::InstrumentSnapshot& p,st
         for(int i=0;i<count;++i){
             PackedSound s;auto* b=reinterpret_cast<std::uint8_t*>(&s);
             for(unsigned n=0;n<sizeof s;++n){in.u8(x);b[n]=std::uint8_t(x);}
-            if(!in.good||!(number[i]=m_.pool.add(s)))return false;
+            if(!in.good)return false;
+            if(version<3)s.value[4][6]=std::uint8_t(md::migrate_drive_type(s.value[4][6]));
+            if(!(number[i]=m_.pool.add(s)))return false;
         }
         in.u16(used);
         while(in.good&&used-->0){int where,i;in.u8(where);in.u8(i);if(!in.good||i>=count)return false;p.tracks[where>>4].steps[where&15].sound=number[i];}
@@ -179,7 +182,13 @@ unsigned ProjectStore::read_library(Library kind,void* entries,unsigned most,uns
         const std::uint8_t* const p=flash_.at(r.sector[n]*sector_bytes);
         if(!record_good(p)||p[12]!=kind||(p[10]|p[11]<<8)!=int(page_header+p[13]*bytes))continue;
         const unsigned here=std::min<unsigned>(p[13],most-count);
-        std::memcpy(to+count*bytes,p+page_header,here*bytes);count+=here;
+        std::memcpy(to+count*bytes,p+page_header,here*bytes);
+        if((p[8]|p[9]<<8)<3)for(unsigned i=count;i<count+here;++i){       // the six drive types of before
+            const auto type=[](std::uint8_t& v){v=std::uint8_t(md::migrate_drive_type(v));};
+            if(kind==Presets)type(reinterpret_cast<PackedSound*>(to)[i].value[4][6]);
+            else for(auto& t:reinterpret_cast<PackedKit*>(to)[i].track)type(t.value[4][6]);
+        }
+        count+=here;
     }
     return count;
 }

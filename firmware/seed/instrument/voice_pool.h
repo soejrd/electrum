@@ -38,6 +38,8 @@ struct SoundGrid : PatternGrid {
         std::atomic<Voice*> voice[tracks]{};
         std::atomic<std::uint32_t> source[tracks][2]{};        // eight controls
         std::atomic<std::uint32_t> lock[tracks][steps][2]{};   // 255 = not locked
+        std::atomic<std::uint32_t> fx[tracks][2]{};            // the FX page, and what a step has instead
+        std::atomic<std::uint32_t> fx_lock[tracks][steps][2]{};
         std::atomic<std::uint8_t> guest[tracks][steps]{};     // a preset lock with another machine: its voice, from 1
     } sounds[2];
     std::atomic<std::uint32_t> blocks{0};                      // counted by the audio callback after each block
@@ -63,11 +65,11 @@ struct SoundGrid : PatternGrid {
                 put(side,t,v);
             }
             auto& s=sounds[side];
-            store(s.source[t],k.source_base);
+            store(s.source[t],k.source_base);store(s.fx[t],k.extra_base[0]);
             for(unsigned i=0;i<steps;++i){
                 const auto& step=k.steps[i];
                 const PackedSound* const sound=pool?pool->get(step.sound):nullptr;
-                if(!sound){store(s.lock[t][i],step.source_locks);invite(side,t,i,nullptr);continue;}
+                if(!sound){store(s.lock[t][i],step.source_locks);store(s.fx_lock[t][i],step.extra_locks[0]);invite(side,t,i,nullptr);continue;}
                 int all[8];for(int c=0;c<8;++c)all[c]=step.source_locks[c]<0?sound->value[0][c]:step.source_locks[c];
                 const int machine=machine_of(sound->machine);
                 Voice* v=nullptr;
@@ -76,7 +78,9 @@ struct SoundGrid : PatternGrid {
                     if(!v)v=build(machine,all);
                     if(!v){whole=false;continue;}
                 }
-                store(s.lock[t][i],all);invite(side,t,i,v);
+                store(s.lock[t][i],all);
+                for(int c=0;c<8;++c)all[c]=step.extra_locks[0][c]<0?sound->value[4][c]:step.extra_locks[0][c];
+                store(s.fx_lock[t][i],all);invite(side,t,i,v);
             }
         }
         return whole;

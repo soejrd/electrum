@@ -36,11 +36,12 @@ SECTIONS
 		. = ALIGN(4);
 	} > QSPIFLASH
 
-	/* Runs in the main loop only; listed first so that the patterns below leave it in QSPI. */
+	/* Runs in the main loop only, but for Drive::controls, when a step changes the FX page: ITCM has no room for it.
+	 * Listed first so that the patterns below leave it in QSPI. */
 	.cold_text :
 	{
 		. = ALIGN(4);
-		*main.o(.text._ZN16InstrumentPlayerC* .text._ZN16InstrumentPlayer4init* .text._ZN9SoundGridC* .text._ZN10BenchSends8controls* .text._ZN10BenchSends6attach* .text._ZN2md3Amp8controls*)
+		*main.o(.text._ZN16InstrumentPlayerC* .text._ZN16InstrumentPlayer4init* .text._ZN9SoundGridC* .text._ZN10BenchSends8controls* .text._ZN10BenchSends6attach* .text._ZN2md3Amp8controls* .text._ZN2md5Drive8controls*)
 		. = ALIGN(4);
 	} > QSPIFLASH
 

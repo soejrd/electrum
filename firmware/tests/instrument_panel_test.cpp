@@ -57,8 +57,9 @@ static void compare_with_beat_player(){
     for(int t=0;t<16;++t){
         const char* const name=BeatPlayer::suffixes[BeatPlayer::own_voice(unsigned(t))];
         auto& k=p->tracks[t];k.machine=machine(name);std::copy_n(md::machine_defaults[k.machine],8,k.source_base);
-        for(auto& s:k.steps)std::fill_n(s.source_locks,8,-1);
-            }
+        std::copy_n(md::track_fx_defaults.begin(),8,k.extra_base[0]);
+        for(auto& s:k.steps){std::fill_n(s.source_locks,8,-1);std::fill_n(s.extra_locks[0],8,-1);}
+    }
     assert(mine->own.load(mine->own.live_side(),*p));
     for(int t=0;t<16;++t){     // as the engine of the beat player starts them
         md::Controls middle,base;middle.fill(64);for(int c=0;c<8;++c)base[c]=std::uint8_t(p->tracks[t].source_base[c]);
@@ -75,8 +76,34 @@ static void compare_with_beat_player(){
     std::printf("against the beat player: peak %.3f, largest difference %g\n",peak,worst);
     assert(old->hits()==mine->hits()&&peak>.1f&&worst<1e-5f);
 }
+// DRIVE of the FX page sounds: on the track, as a lock on one step, and with a preset lock.
+static void drive_sounds(){
+    enum { Off,Base,Lock,Preset };
+    const auto render=[](int what,int type,bool second){
+        std::vector<float> delay(BenchSends::delay_floats),reverb(BenchSends::reverb_floats);
+        auto slow=std::make_unique<SoundGrid::Slow>();auto q=std::make_unique<InstrumentPlayer>(*slow);q->init(delay.data(),reverb.data());
+        auto p=std::make_unique<md::InstrumentSnapshot>();std::memset(static_cast<void*>(p.get()),0,sizeof *p);auto pool=std::make_unique<SoundPool>();
+        for(auto& k:p->tracks){k.machine=machine("EFM_BD");std::copy_n(md::machine_defaults[k.machine],8,k.source_base);std::copy_n(md::track_fx_defaults.begin(),8,k.extra_base[0]);for(auto& s:k.steps){std::fill_n(s.source_locks,8,-1);std::fill_n(s.extra_locks[0],8,-1);}}
+        auto& k=p->tracks[0];
+        if(what==Preset){PackedSound s;std::memset(&s,0,sizeof s);auto other=k;other.extra_base[0][1]=127;other.extra_base[0][6]=type;pack(other,s);k.steps[0].sound=pool->add(s);}
+        if(what==Base){k.extra_base[0][1]=127;k.extra_base[0][6]=type;}
+        if(what==Lock){k.steps[0].extra_locks[0][1]=127;k.steps[0].extra_locks[0][6]=type;}
+        assert(q->own.load(q->own.live_side(),*p,pool.get()));auto& now=q->own.now();for(auto& t:now.velocity)for(auto& v:t)v=0;now.velocity[0][0]=now.velocity[0][8]=100;
+        q->request({true,7,120});std::vector<float> out;
+        for(int b=0;b<1378;++b){float l[64],r[64];q->render(l,r,64);if((b>=689)==second)out.insert(out.end(),l,l+64);}   // steps 0 to 7, or 8 to 15
+        return out;
+    };
+    const auto apart=[](const std::vector<float>& a,const std::vector<float>& b){float d=0;for(std::size_t i=0;i<a.size();++i)d=std::max(d,std::fabs(a[i]-b[i]));return d;};
+    const auto dry=render(Off,0,false),later=render(Off,0,true);
+    for(int type=0;type<4;++type){
+        const auto base=render(Base,type,false);
+        assert(apart(base,dry)>.02f&&apart(render(Base,type,true),later)>.02f);
+        assert(apart(render(Lock,type,false),base)<1e-6f&&apart(render(Preset,type,false),base)<1e-6f);
+        assert(apart(render(Lock,type,true),later)<.02f&&apart(render(Preset,type,true),later)<.02f);  // only the echoes still differ
+    }
+}
 int main(int argc,char** argv){
-    compare_with_beat_player();
+    compare_with_beat_player();drive_sounds();
     {   // Every machine can be chosen and sounds; changing while it plays needs no gap and gives the room back.
         Panel p;p.down(PATTERN);p.tap(RIGHT);p.tap(1);p.up(PATTERN);
         p.tap(RECORD);p.tap(1);p.tap(9);p.tap(RECORD);p.tap(PLAY);p.run(.05);

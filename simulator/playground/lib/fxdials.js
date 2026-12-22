@@ -10,26 +10,24 @@ const centerBar = variants.find(d => d.id === 'center-bar');
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 function plot(fb, x0, n, fy) { let prev = fy(0); for (let i = 1; i <= n; i++) { const y = fy(i); line(fb, x0 + i - 1, prev, x0 + i, y); prev = y; } }
 
-// Six drive types (owner decision), extendable later.
-export const DRIVE_TYPES = ['SOFT', 'SCRM', 'DIST', 'FUZZ', 'FOLD', 'HARD'];
-export const driveTypeIndex = v => v < 6 ? v : Math.min(5, idiv(v * 6, 128));
-const dots = (fb, x, y, n, k) => { for (let i = 0; i < n; i++) { const dx = x + 4 + i * 3; if (i === k) rect(fb, dx - 1, y + 15, 3, 3, 1); else pixel(fb, dx, y + 16, 1); } };
+// Four drive types (owner decision, 22 December 2026).
+export const DRIVE_TYPES = ['OVER', 'RAT', 'FUZZ', 'FOLD'];
+export const driveTypeIndex = v => v < 4 ? v : Math.min(3, idiv(v * 4, 128));
+const dots = (fb, x, y, n, k) => { for (let i = 0; i < n; i++) { const dx = x + 7 + i * 3; if (i === k) rect(fb, dx - 1, y + 15, 3, 3, 1); else pixel(fb, dx, y + 16, 1); } };
 
 // ---------- lo-fi ----------
 const bitsOf = v => 16 - idiv(v * 15, 127);                  // BITS 0 = 16 bit (off) .. 127 = 1 bit
 
 /** TYPE pictograms 22x12: one hand-shaped period per type (amplitude 5px), so each reads differently at a glance.
- *  SOFT plain sine; SCRM rounded shoulders; DIST full square; FUZZ square top, small soft bottom, dead gaps at the
- *  zero crossings; FOLD tops folded back (M / W); HARD sine sliced flat at 3/5 with sharp corners. */
+ *  OVER rounded shoulders; RAT full square; FUZZ square top, small soft bottom, dead gaps at the zero crossings;
+ *  FOLD tops folded back (M / W). */
 function typeY(type, i) {
   const s = SIN[idiv(i * 64, 20) & 63], a = s < 0 ? -s : s, sg = s < 0 ? -1 : 1;   // a 0..256
   switch (type) {
-    case 0: return idiv(s * 5 + sg * 128, 256);
-    case 1: { const q = 256 - a; return sg * (5 - idiv(5 * q * q, 65537)); }                                 // 5 * (1 - (1-a)^2)
-    case 2: return a < 30 ? 0 : sg * 5;
-    case 3: return a < 70 ? 0 : s > 0 ? 5 : -2;
-    case 4: { const u = idiv(a * 9, 256); return sg * (u <= 5 ? u : 10 - u); }                               // folds at 5
-    default: return sg * Math.min(3, idiv(a * 5 + 128, 256));
+    case 0: { const q = 256 - a; return sg * (5 - idiv(5 * q * q, 65537)); }                                 // 5 * (1 - (1-a)^2)
+    case 1: return a < 30 ? 0 : sg * 5;
+    case 2: return a < 70 ? 0 : s > 0 ? 5 : -2;
+    default: { const u = idiv(a * 9, 256); return sg * (u <= 5 ? u : 10 - u); }                               // folds at 5
   }
 }
 function typeIcon(fb, x, y, type) {
@@ -65,8 +63,8 @@ export const FX = {
   TONE: [{id: 'bars', name: 'Spectrum', note: 'Six bands that tilt from dark to bright (as resonator TONE)', draw(fb, x, y, v) {
     for (let i = 0; i < 6; i++) { const h = clamp(8 + idiv((v - 64) * (i * 2 - 5) * 7, 64 * 5), 1, 16); rect(fb, x + 1 + i * 4, y + 18 - h, 3, h, 1); } }}],
   TYPE: [
-    {id: 'wave', name: 'Wave + dots', note: 'Hand-drawn wave per type: SOFT rounded, SCRM soft square, DIST hard square, FUZZ lopsided + gated, FOLD folded tops, HARD sliced tops', label: v => DRIVE_TYPES[driveTypeIndex(v)], draw(fb, x, y, v) {
-      const k = driveTypeIndex(v); typeIcon(fb, x + 1, y + 1, k); dots(fb, x, y, 6, k); }},
+    {id: 'wave', name: 'Wave + dots', note: 'Hand-drawn wave per type: OVER soft square, RAT hard square, FUZZ lopsided + gated, FOLD folded tops', label: v => DRIVE_TYPES[driveTypeIndex(v)], draw(fb, x, y, v) {
+      const k = driveTypeIndex(v); typeIcon(fb, x + 1, y + 1, k); dots(fb, x, y, 4, k); }},
   ],
   DSND: DELAY_SENDS,
   RSND: REVERB_SENDS,

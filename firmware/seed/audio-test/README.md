@@ -99,7 +99,7 @@ EFM_HH 3.4%, sends 5.8%.
 The sixteen-track build also runs the full per-track chain (`BENCH_CHAIN`,
 default on for sixteen tracks): filter swept by its envelope at moderate
 resonance, LFO1 (sine) on filter BASE and LFO2 (triangle) on pan every 16
-frames, an FX-insert drive cycling through the six types, and resonators on
+frames, an FX-insert drive cycling through the four types, and resonators on
 TRX_CH (modal), TRX_RS (string) and TRX_B2 (chord). Each report line then shows
 `mod` (LFO ticks and the 16-frame control updates), `fx` (resonator, filter
 coefficients and filter), `ins` (FX insert) and `amp` (Amp plus the mix) per track. The
