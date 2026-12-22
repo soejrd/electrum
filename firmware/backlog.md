@@ -3,14 +3,10 @@
 Items that are decided but not scheduled.
 
 ## Sequencer and controls
-- ACCENT and SLIDE: copy, paste, clear and undo, as on the Machinedrum (FUNCTION+RECORD / PLAY / STOP, manual pp. 46 and 50). Today NO only closes the window.
 - Mutes: global (project) and pattern mutes with the dual-mode UI (manual p. 27).
 - Project, bank and preset management: saving and loading beyond the pattern save and the fixed preset library.
 - Physical MASTER pot is not connected.
 - FILL button: panel test against a real pattern (only unit-tested so far).
-
-## Name
-- Boot animation still spells ELEKTRUM; the project is called Electrum. Change the logo glyph K to C in `simulator/display` and the playground, then rebuild the WASM and rerun the parity checks.
 
 ## Sound
 - Track FX drive types (SOFT, SCRM, DIST, FUZZ, FOLD, HARD): model circuits more faithfully, listen by ear, measure cost per track on Seed. See `docs/firmware/signal/fx-mod-mixer.md`.

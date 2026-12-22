@@ -18,7 +18,7 @@
 #include <cstring>
 namespace md {
 constexpr int track_count = 16, step_count = 16;
-enum class CommandKind { Play, Stop, SourceBase, ToggleStep, SourceLock, Mute, Tempo, TriggerBase, TriggerLock, AssignMachine, ToggleMuteMask, PatternTransfer, FxBase, FxLock, MasterBase, MasterLock, SetStep, Flag, AccentAmount, SlideValue, Fill, NameChar };   // NameChar: step = position (0..15), value = ASCII (0 ends the name)
+enum class CommandKind { Play, Stop, SourceBase, ToggleStep, SourceLock, Mute, Tempo, TriggerBase, TriggerLock, AssignMachine, ToggleMuteMask, PatternTransfer, FxBase, FxLock, MasterBase, MasterLock, SetStep, Flag, AccentAmount, SlideValue, Fill, NameChar, FlagMask };   // FlagMask: control 0/1 ACCENT ALL/track, 2/3 SLIDE ALL/track, value = step mask; NameChar: step = position (0..15), value = ASCII (0 ends the name)
 struct Command { CommandKind kind; int track=0, step=0, control=0, value=0; };
 struct StepSnapshot { int trig; int source_locks[8]; int trigger_locks[8]; int filter_locks[8],resonator_locks[8],amp_locks[8]; int extra_locks[4][8]; };
 struct TrackSnapshot { int muted; int machine; int source_base[8]; int trigger_base[8]; int filter_base[8],resonator_base[8],amp_base[8]; int extra_base[4][8]; StepSnapshot steps[step_count]; };
@@ -258,7 +258,7 @@ public:
     }
     InstrumentSnapshot look() const {InstrumentSnapshot s;snapshot(s);return s;}
     bool input(Command c) {
-        if(int(c.kind)<0 || int(c.kind)>21 || c.track<0 || c.track>=track_count || c.step<0 || c.step>=step_count || c.control<0 || c.control>=((c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock)?track_page_count*8:(c.kind==CommandKind::MasterBase||c.kind==CommandKind::MasterLock)?global_page_count*8:8) || c.value<0 || c.value>(c.kind==CommandKind::ToggleMuteMask?65535:c.kind==CommandKind::AssignMachine?machine_count-1:c.kind==CommandKind::SetStep||c.kind==CommandKind::SlideValue||c.kind==CommandKind::NameChar?127:c.kind==CommandKind::AccentAmount?15:(c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock)?3:1))return false;
+        if(int(c.kind)<0 || int(c.kind)>22 || c.track<0 || c.track>=track_count || c.step<0 || c.step>=step_count || c.control<0 || c.control>=((c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock)?track_page_count*8:(c.kind==CommandKind::MasterBase||c.kind==CommandKind::MasterLock)?global_page_count*8:8) || c.value<0 || c.value>(c.kind==CommandKind::ToggleMuteMask||c.kind==CommandKind::FlagMask?65535:c.kind==CommandKind::AssignMachine?machine_count-1:c.kind==CommandKind::SetStep||c.kind==CommandKind::SlideValue||c.kind==CommandKind::NameChar?127:c.kind==CommandKind::AccentAmount?15:(c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock)?3:1))return false;
         if((c.kind==CommandKind::TriggerBase || c.kind==CommandKind::TriggerLock) && c.control>=trigger_count)return false;
         unsigned w=write.load(std::memory_order_relaxed),r=read.load(std::memory_order_acquire);
         if(w-r==commands.size()) return false;
@@ -305,6 +305,10 @@ public:
                 if(c.control==0||c.control==2)a[0]^=1<<c.step;
                 else if(c.control==1||c.control==3){if(!(a[1]>>c.track&1)){a[1]|=1<<c.track;a[2+c.track]=a[0];}a[2+c.track]^=1<<c.step;}
                 else if(c.control==4||c.control==5)a[1]&=~(1<<c.track);
+            }
+            if(c.kind==CommandKind::FlagMask&&c.control<4){
+                auto& a=c.control<2?accent_:slide_;
+                if(c.control&1){a[1]|=1<<c.track;a[2+c.track]=c.value;}else a[0]=c.value;
             }
             if(c.kind==CommandKind::AccentAmount)accent_amount_=std::clamp(c.value,0,15);
             if(c.kind==CommandKind::SlideValue){

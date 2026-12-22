@@ -35,7 +35,7 @@ static int sin256(int a){a&=255;int i=a>>2,f=a&3,s0=SINT[i],s1=SINT[(i+1)&63];re
 static int cos256(int a){return sin256(a+64);}
 
 /* ---- BURST boot (view 16, bytes 92..93 = ms since power-on) ---- */
-static const uint8_t logo_rows[8][5]={{15,8,14,8,15},{8,8,8,8,15},{15,8,14,8,15},{9,10,12,10,9},{7,2,2,2,2},{14,9,14,10,9},{9,9,9,9,6},{17,27,21,17,17}};
+static const uint8_t logo_rows[8][5]={{15,8,14,8,15},{8,8,8,8,15},{15,8,14,8,15},{7,8,8,8,7},{7,2,2,2,2},{14,9,14,10,9},{9,9,9,9,6},{17,27,21,17,17}};
 static const uint8_t logo_width[8]={4,4,4,4,3,4,4,5};
 static int logo_lit(int x,int y){
     if(y<14||y>=29)return 0;

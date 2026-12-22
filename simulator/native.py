@@ -84,7 +84,7 @@ class Application:
                 if working or saved:self.pattern_transfer(working or saved)
                 self.last_working=working
             err=lib.md_live_start(self.handle) if audio else 0
-            if audio:lib.md_live_boot(self.handle,time.monotonic()) # ELEKTRUM boot animation on the panel
+            if audio:lib.md_live_boot(self.handle,time.monotonic()) # ELECTRUM boot animation on the panel
             if err:raise RuntimeError(f'Audio output initialization failed: OSStatus {err}')
             self.audio=audio
             if audio and self.files:

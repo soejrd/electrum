@@ -59,6 +59,23 @@ template<class I> class BasicController {
     // SEQ page: the editor owns the generator state; steps are written to the selected track as SetStep commands.
     // ACCENT / SLIDE windows: scope 0 = ALL pattern, 1 = one track's own pattern.
     int win_scope_=0,win_track_=0,win_cursor_=0;double win_flash_=-1e9;
+    // One clipboard for both windows. Repeating a paste or clear right away undoes it, as on the Machinedrum.
+    bool clip_full_=false;int clip_mask_=0;
+    struct WinUndo{Button op=Button::Record;int scope=0,track=0,mask=0;bool own=false;} win_undo_{};   // op Record: nothing to undo
+    bool window_edit(Button op,double now){
+        bool accent=window_==Window::Accent;const auto& st=instrument_.look();const auto& a=accent?st.accent:st.slide;
+        int track=win_scope_?win_track_:0,control=(accent?0:2)+win_scope_;
+        bool own=win_scope_&&(a[1]>>track&1);int mask=own?a[2+track]:a[0];
+        if(op==Button::Record){clip_full_=true;clip_mask_=mask;toast(16,now);return true;}
+        if(win_undo_.op==op&&win_undo_.scope==win_scope_&&win_undo_.track==track){
+            Command back=win_scope_&&!win_undo_.own?Command{CommandKind::Flag,track,0,accent?4:5,1}:Command{CommandKind::FlagMask,track,0,control,win_undo_.mask};
+            if(!instrument_.input(back))return false;
+            win_undo_={};toast(4,now);return true;
+        }
+        if(op==Button::Stop&&!clip_full_){toast(18,now);return true;}
+        if(!instrument_.input({CommandKind::FlagMask,track,0,control,op==Button::Stop?clip_mask_:0}))return false;
+        win_undo_={op,win_scope_,track,mask,own};toast(op==Button::Stop?17:5,now);return true;
+    }
     // First locked value of a step in the order the engine edits it: source, filter, resonator, amp, then the FX/LFO/level pages.
     static int first_lock(const StepSnapshot& s){
         for(int k=0;k<8;++k)if(s.source_locks[k]>=0)return s.source_locks[k];
@@ -83,7 +100,7 @@ template<class I> class BasicController {
     unsigned order_=0;
     bool has_window(int session) const {return window_!=Window::None && window_owner_==session;}
     void close_window(){
-        pending_.fill(0);window_=Window::None;window_owner_=-1;encoder_gestures_={};
+        pending_.fill(0);window_=Window::None;window_owner_=-1;encoder_gestures_={};win_undo_={};
     }
     void open_mute(int session){
         close_window();window_=Window::Mute;window_owner_=session;
@@ -235,6 +252,7 @@ public:
                 if(!same){window_=kind;window_owner_=session;win_scope_=0;win_track_=selected_;for(auto& held:holds_[session])if(held.down)held.edited=true;}
                 h.edited=true;return true;
             }
+            if(has_window(session)&&(window_==Window::Accent||window_==Window::Slide)&&holds[int(Button::Shift)].down&&(button==Button::Record||button==Button::Play||button==Button::Stop)){h.edited=true;return window_edit(button,now);}
             if(button==Button::Fill)return instrument_.input({CommandKind::Fill,0,0,0,1});   // FILL is held
             if(button==Button::Play)return instrument_.input({CommandKind::Play});
             if(button==Button::Stop)return instrument_.input({CommandKind::Stop});
@@ -251,13 +269,13 @@ public:
                     bool accent=window_==Window::Accent;
                     {
                         if(id>=7&&id<23&&holds[int(Button::Shift)].down){win_track_=id-7;win_scope_=1;return true;}   // SHIFT+TRIG picks the track, as on the Machinedrum
-                        if(id>=7&&id<23){win_cursor_=id-7;return instrument_.input({CommandKind::Flag,win_scope_?win_track_:0,id-7,(accent?0:2)+win_scope_,1});}
+                        if(id>=7&&id<23){win_cursor_=id-7;win_undo_={};return instrument_.input({CommandKind::Flag,win_scope_?win_track_:0,id-7,(accent?0:2)+win_scope_,1});}
                         if(button==Button::Left)win_scope_=0;
                         if(button==Button::Right)win_scope_=1;
                         if(win_scope_&&(button==Button::Up||button==Button::Down))win_track_=(win_track_+(button==Button::Up?1:15))%16;
                         if(button==Button::No){
                             const auto& st=instrument_.look();
-                            if(holds[int(Button::Shift)].down&&win_scope_&&((accent?st.accent[1]:st.slide[1])>>win_track_&1))return instrument_.input({CommandKind::Flag,win_track_,0,accent?4:5,1});
+                            if(holds[int(Button::Shift)].down&&win_scope_&&((accent?st.accent[1]:st.slide[1])>>win_track_&1)){win_undo_={};return instrument_.input({CommandKind::Flag,win_track_,0,accent?4:5,1});}
                             close_window();
                         }
                         return true;

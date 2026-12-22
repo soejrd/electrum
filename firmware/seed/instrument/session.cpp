@@ -155,6 +155,10 @@ bool PanelInstrument::input(const md::Command& c){
             else if(c.control==1||c.control==3){if(!(a[1]>>c.track&1)){a[1]|=1<<c.track;a[2+c.track]=a[0];}a[2+c.track]^=1<<c.step;}
             else a[1]&=~(1<<c.track);
             send_all(p,grid_.now(),m_.swing[current_]);break;}
+        case K::FlagMask:{
+            auto& a=c.control<2?p.accent:p.slide;
+            if(c.control&1){a[1]|=1<<c.track;a[2+c.track]=c.value;}else a[0]=c.value;
+            send_all(p,grid_.now(),m_.swing[current_]);break;}
         case K::NameChar:
             if(c.value)p.pattern_name[c.step]=c.value;else for(int i=c.step;i<33;++i)p.pattern_name[i]=0;
             break;
@@ -196,7 +200,9 @@ void PanelSession::change(unsigned sw,bool down,double now){
         return;
     }
     if(down&&sw==SW_PLAY&&is_held(SW_SHIFT)){
-        const auto v=controller_.view(0,now);instrument_.clear(v.recording?v.selected:-1);return;
+        const auto v=controller_.view(0,now);const auto window=md::Window(v.window);
+        // In the ACCENT and SLIDE windows it clears the steps shown there instead.
+        if(window!=md::Window::Accent&&window!=md::Window::Slide){instrument_.clear(v.recording?v.selected:-1);return;}
     }
     if(down&&(sw==SW_LEFT||sw==SW_RIGHT||sw==SW_UP||sw==SW_DOWN)&&free_arrows(now)){arrow_=int(sw);repeat_at_=now+.4;nudge(arrow_,now);return;}
     const int button=button_of(sw);

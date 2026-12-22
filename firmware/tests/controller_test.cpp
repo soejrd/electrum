@@ -55,6 +55,26 @@ int main(){
         press(md::Button(7+4),8);snapshot();assert(snap.slide[0]==1<<4);
         press(md::Button::Filter,9);assert(c.view(0,9.1).window==0&&c.view(0,9.1).page==3);               // a page button leaves and still switches page
     }
+    {   // ACCENT / SLIDE: SHIFT+RECORD copies, SHIFT+STOP pastes, SHIFT+PLAY clears; repeating a paste or clear undoes it.
+        md::Instrument inst;md::Controller c(inst);md::InstrumentSnapshot snap;double t=0;
+        auto snapshot=[&]{inst.render(nullptr,0);inst.snapshot(snap);};
+        auto press=[&](md::Button b){t+=1;assert(c.button(0,b,true,t));assert(c.button(0,b,false,t+.01));snapshot();};
+        auto shifted=[&](md::Button b){assert(c.button(0,md::Button::Shift,true,t+.5));press(b);assert(c.button(0,md::Button::Shift,false,t+.02));};
+        auto toast=[&]{return c.view(0,t+.1).toast;};
+        const int beat=1<<0|1<<4;
+        press(md::Button::Perform);shifted(md::Button::Stop);assert(toast()==18&&snap.accent[0]==0);   // empty clipboard
+        press(md::Button(7));press(md::Button(7+4));shifted(md::Button::Record);assert(toast()==16&&snap.accent[0]==beat);
+        shifted(md::Button::Play);assert(toast()==5&&snap.accent[0]==0&&!snap.playing);
+        shifted(md::Button::Play);assert(toast()==4&&snap.accent[0]==beat);
+        shifted(md::Button::Play);press(md::Button(7+8));shifted(md::Button::Play);assert(toast()==5&&snap.accent[0]==0);   // an edit in between ends the undo
+        press(md::Button::Right);shifted(md::Button::Stop);assert(toast()==17&&(snap.accent[1]&1)&&snap.accent[2]==beat&&snap.accent[0]==0);
+        shifted(md::Button::Stop);assert(toast()==4&&!(snap.accent[1]&1));   // the track follows ALL again
+        press(md::Button(7+2));assert(snap.accent[2]==1<<2);shifted(md::Button::Stop);assert(snap.accent[2]==beat);
+        press(md::Button::Up);shifted(md::Button::Stop);assert(snap.accent[3]==beat);press(md::Button::Down);   // undo does not reach another track
+        shifted(md::Button::Stop);assert(toast()==17&&snap.accent[2]==beat);
+        shifted(md::Button::Perform);assert(c.view(0,t+.1).window==5);shifted(md::Button::Stop);assert(snap.slide[0]==beat);   // one clipboard for both windows
+        press(md::Button::No);press(md::Button::Play);assert(snap.playing);
+    }
     {   // An accented step plays louder: velocity goes up by 6 per accent level.
         auto energy=[&](bool accent){
             md::Instrument inst;

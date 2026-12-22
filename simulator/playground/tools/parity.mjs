@@ -58,7 +58,7 @@ for (const flags of [0, 1, 2, 3]) for (const cur of ids) for (const [prev, age] 
 }
 states.push(pack({viewId: 2, machineId: 99}));
 // toast 10 (ASSIGNED) and the new IDs on pages
-for (let id = 10; id <= 16; id++) for (const view of [0, 3, 15]) states.push(pack({viewId: view, machineId: 128, track: 12}, {99: id, 100: 200, 101: 0}));
+for (let id = 10; id <= 19; id++) for (const view of [0, 3, 15]) states.push(pack({viewId: view, machineId: 128, track: 12}, {99: id, 100: 200, 101: 0}));
 // BURST boot (view 16): every 10 ms of the animation
 for (let ms = 0; ms <= 1800; ms += 10) states.push(pack({viewId: 16}, {92: ms & 255, 93: ms >> 8}));
 for (const ms of [3, 7, 109, 111, 359, 361, 419, 421, 65535]) states.push(pack({viewId: 16}, {92: ms & 255, 93: ms >> 8}));

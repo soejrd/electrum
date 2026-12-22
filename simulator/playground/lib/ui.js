@@ -53,7 +53,7 @@ export function drawMute(fb, muted, pending) {
 
 // ---------------------------------------------------------------- toasts
 export const TOASTS = ['', 'SEQ WRITTEN', 'LIVE ON', 'LIVE OFF', 'UNDONE', 'CLEARED', 'SAVED', 'RELOADED', 'NO SAVED PATTERN', 'STORAGE ERROR',
-  '', 'SORT BY SOUND', 'SORT BY ENGINE', 'RENAMED', 'NAME IS EMPTY', 'SETTING SAVED'];
+  '', 'SORT BY SOUND', 'SORT BY ENGINE', 'RENAMED', 'NAME IS EMPTY', 'SETTING SAVED', 'COPIED', 'PASTED', 'NOTHING COPIED'];
 const two = n => String(Math.min(99, n)).padStart(2, '0');
 /** Toast id 10 = ASSIGNED: "TRACK nn  FAM ROLE" of the track's machine. */
 export function toastText(s) {
@@ -76,12 +76,12 @@ const sin256 = a => { a &= 255; const i = a >> 2, f = a & 3, s0 = SIN[i], s1 = S
 const cos256 = a => sin256(a + 64);
 
 // ---------------------------------------------------------------- BURST boot (view 16)
-const LOGO_GLYPHS = {E: [15, 8, 14, 8, 15], L: [8, 8, 8, 8, 15], K: [9, 10, 12, 10, 9], T: [7, 2, 2, 2, 2], R: [14, 9, 14, 10, 9], U: [9, 9, 9, 9, 6], M: [17, 27, 21, 17, 17]};
-const LOGO_W = {E: 4, L: 4, K: 4, T: 3, R: 4, U: 4, M: 5};
-/** "ELEKTRUM" at 3x from x=5, y=14, own 5-row glyphs with a 1-column gap. */
+const LOGO_GLYPHS = {E: [15, 8, 14, 8, 15], L: [8, 8, 8, 8, 15], C: [7, 8, 8, 8, 7], T: [7, 2, 2, 2, 2], R: [14, 9, 14, 10, 9], U: [9, 9, 9, 9, 6], M: [17, 27, 21, 17, 17]};
+const LOGO_W = {E: 4, L: 4, C: 4, T: 3, R: 4, U: 4, M: 5};
+/** "ELECTRUM" at 3x from x=5, y=14, own 5-row glyphs with a 1-column gap. */
 export function drawLogo(fb) {
   let x = 5;
-  for (const c of 'ELEKTRUM') { const g = LOGO_GLYPHS[c], w = LOGO_W[c];
+  for (const c of 'ELECTRUM') { const g = LOGO_GLYPHS[c], w = LOGO_W[c];
     for (let r = 0; r < 5; r++) for (let k = 0; k < w; k++) if (g[r] & (1 << (w - 1 - k))) rect(fb, x + k * 3, 14 + r * 3, 3, 3, 1);
     x += (w + 1) * 3; }
 }

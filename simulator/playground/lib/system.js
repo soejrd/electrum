@@ -338,7 +338,7 @@ export const settingsMenu = {id: 'settings', name: 'SETTINGS menu',
   }};
 
 export const bootAnim = {id: 'boot', name: 'Boot animation',
-  note: 'ELEKTRUM power-on: a hit in the middle flashes and rings, one particle per logo pixel explodes outward, hangs, then snaps into the word with an exponential ease. Loading ends when the word is complete; no separate loading bar. Timings live in BURST in lib/ui.js (the firmware renderer, display/ui.h, is a port of it).',
+  note: 'ELECTRUM power-on: a hit in the middle flashes and rings, one particle per logo pixel explodes outward, hangs, then snaps into the word with an exponential ease. Loading ends when the word is complete; no separate loading bar. Timings live in BURST in lib/ui.js (the firmware renderer, display/ui.h, is a port of it).',
   hint: 'Any key = replay',
   init: () => ({t0: 0, started: false}),
   input(st, ev, t) { st.t0 = t; },

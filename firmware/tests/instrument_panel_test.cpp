@@ -70,6 +70,10 @@ int main(int argc,char** argv){
         p.with(SHIFT,YES);assert(p.screen()[99]==6);
         p.with(SHIFT,PLAY);assert(p.trigs(0)==0);p.with(SHIFT,PLAY);assert(p.trigs(0)==0x1111);
         p.with(SHIFT,PLAY);p.with(SHIFT,NO);assert(p.trigs(0)==0x1111&&p.trigs(1)==0x1000&&p.screen()[99]==7);
+        // ACCENT: SHIFT+PLAY clears the accents there, not the pattern; copy and paste reach the board's own pattern.
+        const auto accents=[&]{return p.session->instrument().look().accent[0];};
+        p.tap(PERFORM);p.tap(3);p.with(SHIFT,RECORD);p.with(SHIFT,PLAY);assert(accents()==0&&p.trigs(0)==0x1111);
+        p.with(SHIFT,PLAY);assert(accents()==1<<2);p.with(SHIFT,PLAY);p.with(SHIFT,STOP);assert(accents()==1<<2);p.with(SHIFT,PLAY);p.tap(NO);
     }
     {   // Built-in beats as editable patterns: the same hits as the beat player.
         for(unsigned b=0;b<TRX_BEATS;++b){

@@ -51,7 +51,7 @@ export function renderFinal(bytes) {
     const mode = s[92] & 3, p = [[], [], [], []]; p[mode] = [0, 1, 2, 3].map(i => Math.min(127, s[102 + i]));
     const sizes = [6, 4, 3, 4, 3];
     const pick = s[95] & 1 ? {fi: Math.min(4, s[96]), li: Math.min(s[97], sizes[Math.min(4, s[96])] - 1), col: s[98] & 1} : null;
-    drawSeqPage(fb, {mode, p, sel: s[93], live: s[94], pick, listHot: !!(s[95] & 2), toast: s[99] >= 1 && s[99] <= 15 ? toastText(s) : '', toastAge: s[100] | (s[101] << 8)});
+    drawSeqPage(fb, {mode, p, sel: s[93], live: s[94], pick, listHot: !!(s[95] & 2), toast: s[99] >= 1 && s[99] <= 18 ? toastText(s) : '', toastAge: s[100] | (s[101] << 8)});
     return done();
   }
   const page = PAGE_OF_VIEW[view];
