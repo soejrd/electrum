@@ -48,6 +48,7 @@ public:
     Engine& operator=(const Engine&) = delete;
     bool enqueue_hit(std::uint64_t frame, const Hit& hit);
     bool enqueue_base(std::uint64_t frame, const Controls& base);
+    void cancel(){count_=0;} // forget queued events; what sounds keeps sounding
     void modulation(const std::array<int,8>& offsets){modulation_=offsets;}
     bool render(float* mono, std::uint32_t frames);
     void reset(std::uint32_t seed = 1); // cancel events, release/reset voice, seek 0
