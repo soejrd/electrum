@@ -35,13 +35,13 @@ defaults that do not all match what sounds. **Patterns are lost without power.**
 ## Build and load
 
 ```sh
-make -C firmware/g0/instrument GCC_PATH=/tmp/md-arm-gnu/bin
-make -C firmware/seed/instrument LIBDAISY_DIR=/tmp/md-libDaisy GCC_PATH=/tmp/md-arm-gnu/bin -j8
+firmware/scripts/flash-board.py
 ```
 
-Load `build/md_instrument.bin` like the other Seed programs, then send `boot` and `flash`
-to load the panel ([loader](../g0-flasher/README.md)). To go back to the beat player, do
-the same with panel-beat. From the computer, `tap|down|up <SW>` press buttons and `state`
+This builds both programs, loads the Seed and then the panel, over USB-C. `--no-build` and
+`--panel` do less. By hand: load `build/md_instrument.bin` like the other Seed programs, then
+send `boot`, wait ten seconds and send `flash` ([loader](../g0-flasher/README.md)). To go back
+to the beat player, do the same with panel-beat. From the computer, `tap|down|up <SW>` press buttons and `state`
 prints the pattern, page and lights. While the panel chip is in its loader, send it nothing
 else: stray bytes can hang it until the power is cycled.
 

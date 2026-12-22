@@ -7,8 +7,9 @@ Read [README.md](README.md) (architecture, code ownership, storage, limits) and 
 Run from the repository root.
 
 ```sh
-firmware/scripts/check.sh          # configure + build (MDKIT) + ctest + simulator regressions
+firmware/scripts/check.sh          # configure + build (MDKIT) + ctest, and compile both board images
 firmware/scripts/check.sh native   # configure + build + ctest only
+firmware/scripts/check.sh board    # compile the panel and Seed images only
 firmware/scripts/check.sh sim      # simulator Python regressions only (needs a prior build)
 firmware/scripts/check.sh display  # rebuild + test the shared display renderer
 ```
@@ -22,10 +23,11 @@ ctest --test-dir firmware/build/live --output-on-failure -R <name>   # e.g. cont
 python3 simulator/tests/native_<area>.py                             # trigger, picker, mute, reconnect, storage, filter, amp, mix_fx, fx_setup
 ```
 
+- The owner works on the board, not in the emulator ([why and what that means](../CLAUDE.md)). The simulator regressions are optional: run one when a change to shared code could break what it covers and no CTest does.
 - Run the emulator with `simulator/start.sh` (macOS; audio through AudioQueue) and open http://127.0.0.1:8766/simulator/.
 - Machine catalog changes: `python3 firmware/tools/gen_emulator_catalog.py`, then the display checks. The generator owns `machines.json`, `src/core/catalog.h`, the MDKIT registry and `mdkit.cmake`; do not hand-edit those.
 - Display changes: `sh simulator/display/build.sh && node simulator/display/test.mjs` (the WASM build uses Homebrew LLVM/lld; set `WASM_CC`/`WASM_LD` otherwise).
-- Which checks to run: core/DSP change → `native`; Controller/gesture/page/modal change → `native` plus all four interaction regressions (trigger, picker, mute, reconnect); storage/pattern schema → `pattern` test plus `native_storage.py` and `native_projects.py`; anything touching the snapshot or display bytes → `display` too.
+- Which checks to run: any firmware change → `all`; anything touching the snapshot, display bytes or renderer → `display` too. The panel compiles the renderer with `-Werror`, which the desktop build does not.
 
 ### Daisy Seed
 
@@ -37,7 +39,7 @@ ln -sfn "$PWD/firmware/vendor/arm-gnu-toolchain-15.3.rel2" /tmp/md-arm-gnu
 make -C firmware/seed/audio-test LIBDAISY_DIR=/tmp/md-libDaisy GCC_PATH=/tmp/md-arm-gnu/bin -j4
 ```
 
-Report image size and linker RAM usage after a Seed build. **Flashing (`program-dfu`) replaces the firmware on the owner's board: only do it when asked**, and the owner must put the Seed in DFU mode by hand. A compile is not hardware evidence.
+Report image size and linker RAM usage after a Seed build. **Flashing replaces the firmware on the owner's board: only do it when asked**. `firmware/scripts/flash-board.py` does the whole job over USB-C; when a permission check refuses it, give the owner the command. A compile is not hardware evidence.
 
 ## Rules
 

@@ -6,6 +6,12 @@ Standalone sixteen-track drum machine inspired by the Elektron Machinedrum. Dais
 - Firmware rules, build and checks: [firmware/CLAUDE.md](firmware/CLAUDE.md) (loaded automatically when working under `firmware/`).
 - Hardware entry point: [hardware.md](hardware.md).
 
+## How the owner works (22 December 2026)
+
+- **The board is the product.** The owner plays and tests on the device and no longer uses the desktop emulator. Build a feature for the Seed and panel first; it is finished when it runs there. Do not add features to the Python host or browser panel (`simulator/*.py`, `app.js`), do not keep them in step, and do not test in a browser. `simulator/display/` is different: that renderer runs on the panel.
+- Load the board with `firmware/scripts/flash-board.py`. Encoders and the volume pot are not fitted yet, so give new functions a way to be reached with buttons.
+- **Branches:** daily work goes on `develop`. `main` is the version that works on the board; it changes only through a pull request from `develop` that the owner asks for. The repository is public.
+
 ## Repository layout
 
 | Path | What |
@@ -17,7 +23,7 @@ Standalone sixteen-track drum machine inspired by the Elektron Machinedrum. Dais
 | `firmware/tests/` | CTest C/C++ tests |
 | `firmware/vendor-src/` | Tracked imported third-party sources (DaisySP subset, MONO2K, Hortator) with licenses/provenance |
 | `firmware/vendor/` | **Ignored** local toolchain checkouts (libDaisy, Arm GNU toolchain, SuperCollider). Never commit |
-| `simulator/` | Desktop emulator: Python host (`native.py`), browser panel, shared display renderer (`display/`) and terminal regressions (`tests/`) |
+| `simulator/` | Desktop emulator, no longer used by the owner: Python host (`native.py`), browser panel, shared display renderer (`display/`) and terminal regressions (`tests/`) |
 | `reference/` | Manuals, datasheets and MD voice sources; `reference/out/` holds private tables |
 | `hardware/`, `docs/hardware/`, `scripts/hardware/` | EasyEDA/PCB/enclosure sources and circuit documentation |
 | `docs/archive/` | Historical evidence only; not current specification |

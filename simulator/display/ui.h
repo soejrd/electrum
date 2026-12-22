@@ -272,7 +272,9 @@ static void long_list(uint8_t *fb,const uint8_t *s,const char *title,int count,i
         int i=first+r,y=10+r*11,on=i==sel;if(i>=count)break;
         char name[NAME_LEN+1],num[6]={0};row_text(name,s,r);
         if(on)rrect(fb,0,y,121,9,1);
-        if(i<9)scat(num,"0");if(i<99)scat(num,"0");istr(c,i+1);scat(num,c);textp(fb,4,y+2,num,!on);
+        if(i<9)scat(num,"0");
+        if(i<99)scat(num,"0");
+        istr(c,i+1);scat(num,c);textp(fb,4,y+2,num,!on);
         if(s[102+r]&1)textp(fb,24,y+2,name,!on);else hdots_ink(fb,24,y+4,31,!on);
         if(s[102+r]&2)lock_icon(fb,104,y+2,!on);
         if(s[102+r]&4)rect(fb,113,y+3,3,3,!on);
