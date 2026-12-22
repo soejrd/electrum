@@ -2,6 +2,8 @@
 
 ### DIY Drum Machine/Synth
 
+> **Alpha, work in progress.** There is no 1.0 yet. Features, saved pattern formats and hardware files can still change or break.
+
 <img width="1262" height="723" alt="Electrum" src="https://github.com/user-attachments/assets/29725624-38f0-41ca-8430-92627c354bc3" />
 
 A standalone electronic music instrument inspired by the Elektron Machinedrum: sixteen internal tracks, a fixed control panel, stereo audio and USB/MIDI.
