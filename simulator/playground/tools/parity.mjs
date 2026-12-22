@@ -48,7 +48,7 @@ for (const win of [4, 5]) for (const view of [1, 3, 5, 9]) for (let k = 0; k < 4
   states.push(pack({viewId: view, windowId: win}, ext));
 }
 // MUTE window (halo) over pages, plus retired window IDs 2 / 3
-for (const w of [1, 2, 3]) for (let p = 0; p < 16; p++) states.push(pack({viewId: [0, 5, 9, 15][p & 3], windowId: w, muteMask: 0x0f0f ^ (p * 0x111), pendingMuteMask: p * 0x1021}));
+for (const w of [1, 2, 3]) for (let p = 0; p < 16; p++) states.push(pack({viewId: [0, 5, 9, 15][p & 3], windowId: w, muteMask: 0x0f0f ^ (p * 0x111), pendingMuteMask: p * 0x1021}, {107: p & 1, 108: rnd(256), 109: rnd(256)}));
 // machine picker (view 2): both styles and sorts, every machine under the cursor, slides, YES flash and toasts
 const ids = [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 32, 33, 34, 35, 36, 37, 38, 39, 64, 65, 66, 67, 68, 69, 70, 71, 72, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 7];
 for (const flags of [0, 1, 2, 3]) for (const cur of ids) for (const [prev, age] of [[cur, 255], [ids[(ids.indexOf(cur) + 1) % ids.length], 0], [ids[(ids.indexOf(cur) + 7) % ids.length], 4], [16, 12], [140, 30]]) {

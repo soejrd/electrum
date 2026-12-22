@@ -7,12 +7,12 @@
 
 struct PatternGrid {
     static constexpr unsigned tracks=16,steps=16;
-    struct Side { std::atomic<std::uint8_t> velocity[tracks][steps]{}; std::atomic<std::uint8_t> swing{0}; };
+    struct Side { std::atomic<std::uint8_t> velocity[tracks][steps]{}; std::atomic<std::uint8_t> swing{0}; std::atomic<std::uint16_t> muted{0}; };   // muted: pattern mutes, so they change with the pattern
     Side sides[2];
     std::atomic<std::uint8_t> live{0};
     std::atomic<bool> queued{false};
     std::atomic<bool> restart{false};       // back to the first step while playing
-    std::atomic<std::uint16_t> muted{0};    // no new hits; what sounds rings out
+    std::atomic<std::uint16_t> muted{0};    // global mutes: no new hits; what sounds rings out
     // Main loop. False: the queued side went live just before this call.
     bool withdraw(){ return queued.exchange(false,std::memory_order_acq_rel); }
     Side& now(){ return sides[live.load(std::memory_order_acquire)]; }
@@ -21,7 +21,8 @@ struct PatternGrid {
     // Audio callback.
     void turn(){ if(queued.exchange(false,std::memory_order_acq_rel))live.store(live.load(std::memory_order_relaxed)^1u,std::memory_order_release); }
     int hit(unsigned track,unsigned step) const {
-        if(muted.load(std::memory_order_relaxed)>>track&1)return 0;
-        return sides[live.load(std::memory_order_relaxed)].velocity[track][step].load(std::memory_order_relaxed);
+        const Side& side=sides[live.load(std::memory_order_relaxed)];
+        if((muted.load(std::memory_order_relaxed)|side.muted.load(std::memory_order_relaxed))>>track&1)return 0;
+        return side.velocity[track][step].load(std::memory_order_relaxed);
     }
 };

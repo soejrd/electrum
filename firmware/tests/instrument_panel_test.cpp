@@ -63,6 +63,13 @@ int main(int argc,char** argv){
         p.down(SHIFT);p.tap(1);p.tap(2);assert(p.hits(p.bar()*4)==16);p.up(SHIFT);p.run(.1);assert(p.hits(p.bar()*4)==4);
         p.tap(NO);assert(p.screen()[45]==0);p.with(SHIFT,1);
         p.tap(STOP);p.run(.1);assert(p.hits(1)==0);
+        // Pattern mutes stay with their pattern, global mutes follow to the next one.
+        p.down(SHIFT);p.tap(TRACK);p.tap(TRACK);p.up(SHIFT);assert(p.screen()[45]==1&&p.screen()[107]==1);p.screen();
+        const auto muted=[&](int t){return p.session->instrument().look().tracks[t].muted;};
+        const int global=muted(0);p.tap(1);assert(muted(0)==(global|2));p.tap(NO);
+        p.with(PATTERN,2);assert(muted(0)==global);p.with(PATTERN,1);assert(muted(0)==(global|2));
+        p.with(SHIFT,1);assert(muted(0)==global);
+        p.down(SHIFT);p.tap(TRACK);p.tap(TRACK);p.up(SHIFT);assert(p.screen()[107]==0);p.tap(NO);
         // PLAY starts at step one, also while playing.
         p.tap(PLAY);p.run(.2);p.tap(PLAY);assert((p.player->steps_played()&15)==0);
         p.tap(STOP);

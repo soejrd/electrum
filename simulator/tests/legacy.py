@@ -6,6 +6,7 @@ def legacy_pattern(pattern,version):
  old=copy.deepcopy(pattern);old['schema_version']=version
  kit,sequence=old['kit'],old['sequence']
  steps=[step for track in sequence['tracks'] for step in track['steps']]
+ if version<13:del sequence['mutes']
  if version<12: # four trigger values: LEN 16 = one step, COND 100 = always
   for track in sequence['tracks']:track['trigger']=track['trigger'][:2]+[16,100]
   for step in steps:step['trigger_locks']=step['trigger_locks'][:2]+[None,None]

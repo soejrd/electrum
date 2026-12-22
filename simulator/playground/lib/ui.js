@@ -41,12 +41,12 @@ export function windowChrome(fb, x, y, w, h, title) {
 function plus(fb, x, y) { rect(fb, x, y + 2, 5, 1, 1); rect(fb, x + 2, y, 1, 5, 1); }
 function cross(fb, x, y) { for (let k = 0; k < 5; k++) { pixel(fb, x + k, y + k, 1); pixel(fb, x + 4 - k, y + k, 1); } }
 function number(fb, centre, y, v, on) { const s = String(Math.min(999, v)); text(fb, centre - idiv(s.length * 4 - 1, 2) - 1, y, s, on, 4); }
-/** MUTE (window 1): one row of 16 tracks. Audible = ring, muted = "-", pending "+" (will unmute) / "X" (will mute). */
-export function drawMute(fb, muted, pending) {
-  windowChrome(fb, 10, 14, 107, 35, 'MUTE');
+/** MUTE (window 1): one row of 16 tracks, mode 0 GLOBAL / 1 PATTERN. Audible = ring (with a bar when the other mode mutes it), muted = "-", pending "+" (will unmute) / "X" (will mute). */
+export function drawMute(fb, muted, pending, mode = 0, other = 0) {
+  windowChrome(fb, 10, 14, 107, 35, mode ? 'PATTERN MUTE' : 'GLOBAL MUTE');
   for (let i = 0; i < 16; i++) {
     const x = 16 + i * 6, y = 28, m = (muted >> i) & 1, p = (pending >> i) & 1;
-    if (p) { if (m) plus(fb, x, y); else cross(fb, x, y); } else if (m) rect(fb, x, y + 2, 5, 1, 1); else frame(fb, x, y, 5, 5, 1);
+    if (p) { if (m) plus(fb, x, y); else cross(fb, x, y); } else if (m) rect(fb, x, y + 2, 5, 1, 1); else { frame(fb, x, y, 5, 5, 1); if ((other >> i) & 1) rect(fb, x + 1, y + 2, 3, 1, 1); }
     if (i % 4 === 0) number(fb, x + 2, y + 9, i + 1, 1);
   }
 }

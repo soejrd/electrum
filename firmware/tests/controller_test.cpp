@@ -75,6 +75,28 @@ int main(){
         shifted(md::Button::Perform);assert(c.view(0,t+.1).window==5);shifted(md::Button::Stop);assert(snap.slide[0]==beat);   // one clipboard for both windows
         press(md::Button::No);press(md::Button::Play);assert(snap.playing);
     }
+    {   // MUTE: global and pattern mutes are separate; a quick second SHIFT+TRACK or LEFT/RIGHT changes mode, a later one closes.
+        md::Instrument inst;md::Controller c(inst);md::InstrumentSnapshot snap;
+        auto snapshot=[&]{inst.render(nullptr,0);inst.snapshot(snap);};
+        auto press=[&](md::Button b,double t){assert(c.button(0,b,true,t));assert(c.button(0,b,false,t+.01));snapshot();};
+        auto shifted=[&](md::Button b,double t){assert(c.button(0,md::Button::Shift,true,t-.05));press(b,t);assert(c.button(0,md::Button::Shift,false,t+.05));snapshot();};
+        const auto step=[](int n){return md::Button(6+n);};
+        shifted(step(1),1);assert(snap.tracks[0].muted==1);
+        shifted(md::Button::Track,2);assert(c.view(0,2.1).window==1&&c.view(0,2.1).mute_mode==0);
+        shifted(md::Button::Track,2.2);assert(c.view(0,2.3).window==1&&c.view(0,2.3).mute_mode==1);
+        press(step(1),3);press(step(2),3.1);assert(snap.tracks[0].muted==3&&snap.tracks[1].muted==2);
+        assert(c.button(0,md::Button::Shift,true,4));press(step(2),4.1);press(step(3),4.2);assert(snap.tracks[2].muted==0&&c.view(0,4.3).pending==6);
+        assert(c.button(0,md::Button::Shift,false,4.4));snapshot();assert(snap.tracks[1].muted==0&&snap.tracks[2].muted==2);
+        shifted(md::Button::Track,5);assert(c.view(0,5.1).window==0);
+        shifted(step(4),6);assert(snap.tracks[3].muted==2);   // the last mode is remembered
+        shifted(md::Button::Track,7);assert(c.view(0,7.1).mute_mode==1);press(md::Button::Left,8);assert(c.view(0,8.1).mute_mode==0);
+        press(step(1),9);assert(snap.tracks[0].muted==2);press(md::Button::No,10);assert(c.view(0,10.1).window==0);
+        auto energy=[&](int control){
+            md::Instrument i;i.input({md::CommandKind::Mute,0,0,control});i.input({md::CommandKind::Mute,1,0,control});i.input({md::CommandKind::Mute,2,0,control});i.input({md::CommandKind::Play});
+            std::vector<float> out(44100*2);for(int n=0;n<44100;n+=256)i.render(out.data()+n*2,std::min(256,44100-n));double e=0;for(float v:out)e+=v*v;return e;
+        };
+        assert(energy(0)==0&&energy(1)==0);
+    }
     {   // An accented step plays louder: velocity goes up by 6 per accent level.
         auto energy=[&](bool accent){
             md::Instrument inst;

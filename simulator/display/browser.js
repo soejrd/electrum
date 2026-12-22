@@ -23,6 +23,7 @@ export function packState(state) {
   bytes[111]=(state.winSteps??0)&255;bytes[112]=(state.winSteps??0)>>8;bytes[113]=(state.winOwn??0)&255;bytes[114]=(state.winOwn??0)>>8;
   const wage=Math.min(65535,state.winAge??65535);bytes[115]=wage&255;bytes[116]=wage>>8;
   for(let i=0;i<16;i++)bytes[117+i]=state.winValues?.[i]??255;
+  if(state.windowId===1){const other=state.otherMuteMask??0;bytes[107]=state.muteMode??0;bytes[108]=other&255;bytes[109]=other>>8;}
   // Picker YES flash (view 2), BURST boot clock (view 16) and SETTINGS (view 17) reuse the SEQ / window bytes of other views.
   bytes[91]=state.pickerFlash??255;
   if(state.viewId===16){const ms=Math.min(65535,state.bootMs??0);bytes[92]=ms&255;bytes[93]=ms>>8;}

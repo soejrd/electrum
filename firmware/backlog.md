@@ -3,7 +3,6 @@
 Items that are decided but not scheduled.
 
 ## Sequencer and controls
-- Mutes: global (project) and pattern mutes with the dual-mode UI (manual p. 27).
 - Project, bank and preset management: saving and loading beyond the pattern save and the fixed preset library.
 - Physical MASTER pot is not connected.
 - FILL button: panel test against a real pattern (only unit-tested so far).

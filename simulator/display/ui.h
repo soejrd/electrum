@@ -15,13 +15,14 @@ static void bigtext(uint8_t *fb,int x,int y,const char *s,int scale,int on){
 static void hdots_ink(uint8_t *fb,int x,int y,int w,int on){for(int i=0;i<w;i+=2)pixel(fb,x+i,y,on);}
 
 /* ---- MUTE (window 1) ---- */
-static void mute_window(uint8_t *fb,unsigned muted,unsigned pending){
-    window_chrome(fb,10,14,107,35,"MUTE");
+/* mode 0 GLOBAL (project), 1 PATTERN. A ring with a bar: audible here, silenced by the other mode. */
+static void mute_window(uint8_t *fb,unsigned muted,unsigned pending,int mode,unsigned other){
+    window_chrome(fb,10,14,107,35,mode?"PATTERN MUTE":"GLOBAL MUTE");
     for(int i=0;i<16;i++){
         int x=16+i*6,y=28;unsigned bit=1u<<i;
         if(pending&bit){if(muted&bit){rect(fb,x,y+2,5,1,1);rect(fb,x+2,y,1,5,1);}else for(int k=0;k<5;k++){pixel(fb,x+k,y+k,1);pixel(fb,x+4-k,y+k,1);}}
         else if(muted&bit)rect(fb,x,y+2,5,1,1);
-        else frame_(fb,x,y,5,5);
+        else{frame_(fb,x,y,5,5);if(other&bit)rect(fb,x+1,y+2,3,1,1);}
         if(i%4==0)number(fb,x+2,y+9,(unsigned)i+1,1);
     }
 }

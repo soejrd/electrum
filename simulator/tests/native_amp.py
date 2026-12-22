@@ -55,7 +55,7 @@ with tempfile.TemporaryDirectory() as directory:
   legacy['kit']['tracks'][0]['amp'][4]=0
   legacy['sequence']['tracks'][0]['steps'][0]['amp_locks'][4]=7
   upgraded=json.loads(app.pattern_transfer(json.dumps(legacy).encode()))
-  assert upgraded['schema_version']==12
+  assert upgraded['schema_version']==13
   assert upgraded['kit']['tracks'][0]['amp'][4]==1
   assert upgraded['sequence']['tracks'][0]['steps'][0]['amp_locks'][4]==8
   legacy['schema_version']=6;legacy['kit']['tracks'][0]['amp'][4]=127

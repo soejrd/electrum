@@ -30,6 +30,7 @@ enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD
  SEQ page (view 15, drawn over the TRIGGER frame): 92 mode (0 EUCL,1 GRID,2 XFRM,3 PRST), 93 selected slot (0..7, 255 none),
  94 live, 95 bit0 pick (encoder pushed) / bit1 preset list open, 96 pick folder, 97 pick item, 98 pick column (0 folders, 1 items),
  102..105 the four values of the current mode (0..127);
+ MUTE window (window ID 1, v6): 46..49 are the shown mode, 107 mode (0 GLOBAL, 1 PATTERN), 108..109 tracks muted by the other mode;
  ACCENT / SLIDE windows (window ID 4 / 5, v6): 107 tab (0 ALL, 1 TRACK), 108 track 0..15, 109 cursor step, 110 accent level 0..15,
  111..112 steps shown (bit per step), 113..114 tracks with their own pattern, 115..116 level chip age in ms (shown below 1000), 117..132 slide values (255 none);
  BOOT (view 16, v6): 92..93 ms since power-on (BURST, done after 1730). SETTINGS (view 17, v6): 92 screen (0 SETTINGS, 1 PATTERN, 2 SYSTEM,

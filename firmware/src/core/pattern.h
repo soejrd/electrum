@@ -28,6 +28,7 @@ struct Pattern {
     int tempo=120;
     // ACCENT and SLIDE step patterns: [0] ALL mask, [1] bit per track that has its own pattern, [2+t] that track's mask. Accent amount 0..15.
     int accent_amount=8;std::array<int,18> accent{},slide{};
+    int mutes=0;   // pattern mutes, bit per track; global mutes belong to the project and are not stored here
     std::array<PatternTrack,pattern_tracks> tracks{};
 };
 enum class PatternPart { Whole, Kit, Sequence, SourcePage, TriggerPage, Preset, FilterPage, ResonatorPage, AmpPage, FxPage, Lfo1Page, Lfo2Page, MixerPage, MasterPage, CompressorPage, DelayPage, ReverbPage };

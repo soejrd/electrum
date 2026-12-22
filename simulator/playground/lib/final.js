@@ -29,7 +29,7 @@ export function renderFinal(bytes) {
   const windows = fb => {
     if (fb.result || !s[1] || s[0] < 4 || !s[45]) return fb;
     if ((s[45] === 4 || s[45] === 5) && v6) stepWindow(fb);
-    else if (s[45] === 1) drawMute(fb, s[46] | (s[47] << 8), s[48] | (s[49] << 8));
+    else if (s[45] === 1) drawMute(fb, s[46] | (s[47] << 8), s[48] | (s[49] << 8), s[0] >= 6 ? s[107] & 1 : 0, s[0] >= 6 ? s[108] | (s[109] << 8) : 0);
     else fb.result = -4;
     return fb;
   };

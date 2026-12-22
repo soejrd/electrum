@@ -18,10 +18,10 @@
 #include <cstring>
 namespace md {
 constexpr int track_count = 16, step_count = 16;
-enum class CommandKind { Play, Stop, SourceBase, ToggleStep, SourceLock, Mute, Tempo, TriggerBase, TriggerLock, AssignMachine, ToggleMuteMask, PatternTransfer, FxBase, FxLock, MasterBase, MasterLock, SetStep, Flag, AccentAmount, SlideValue, Fill, NameChar, FlagMask };   // FlagMask: control 0/1 ACCENT ALL/track, 2/3 SLIDE ALL/track, value = step mask; NameChar: step = position (0..15), value = ASCII (0 ends the name)
+enum class CommandKind { Play, Stop, SourceBase, ToggleStep, SourceLock, Mute, Tempo, TriggerBase, TriggerLock, AssignMachine, ToggleMuteMask, PatternTransfer, FxBase, FxLock, MasterBase, MasterLock, SetStep, Flag, AccentAmount, SlideValue, Fill, NameChar, FlagMask };   // Mute, ToggleMuteMask: control 0 global, 1 pattern; FlagMask: control 0/1 ACCENT ALL/track, 2/3 SLIDE ALL/track, value = step mask; NameChar: step = position (0..15), value = ASCII (0 ends the name)
 struct Command { CommandKind kind; int track=0, step=0, control=0, value=0; };
 struct StepSnapshot { int trig; int source_locks[8]; int trigger_locks[8]; int filter_locks[8],resonator_locks[8],amp_locks[8]; int extra_locks[4][8]; };
-struct TrackSnapshot { int muted; int machine; int source_base[8]; int trigger_base[8]; int filter_base[8],resonator_base[8],amp_base[8]; int extra_base[4][8]; StepSnapshot steps[step_count]; };
+struct TrackSnapshot { int muted;   /* bit0 global (project), bit1 pattern */ int machine; int source_base[8]; int trigger_base[8]; int filter_base[8],resonator_base[8],amp_base[8]; int extra_base[4][8]; StepSnapshot steps[step_count]; };
 struct InstrumentSnapshot { int playing, step, tempo; TrackSnapshot tracks[track_count]; int master_base[global_page_count][8],master_locks[step_count][global_page_count][8]; int pattern_name[33]; int accent_amount, accent[18], slide[18]; };
 static_assert(sizeof(InstrumentSnapshot) % sizeof(int) == 0);
 
@@ -123,7 +123,7 @@ private:
     PatternPart transfer_part_=PatternPart::Whole;
     int transfer_track_=0;
     void capture_pattern(Pattern& p) const {
-        p.name=name_;p.tempo=tempo;p.accent_amount=accent_amount_;p.accent=accent_;p.slide=slide_;p.master=master_base_;p.master_locks=master_locks_;
+        p.name=name_;p.tempo=tempo;p.accent_amount=accent_amount_;p.accent=accent_;p.slide=slide_;p.mutes=0;for(int t=0;t<track_count;++t)p.mutes|=(mute[t]>>1&1)<<t;p.master=master_base_;p.master_locks=master_locks_;
         for(int t=0;t<track_count;++t){auto& track=p.tracks[t];track.machine=assignments[t];track.filter=fx_base_[t][0];track.resonator=fx_base_[t][1];track.amp=fx_base_[t][2];for(int p=0;p<4;++p)track.extra[p]=fx_base_[t][p+3];
             for(int c=0;c<8;++c)track.source[c]=base[t][c];
             for(int c=0;c<trigger_count;++c)track.trigger[c]=trigger_base[t][c];
@@ -135,7 +135,7 @@ private:
     void apply_pattern(const Pattern& p,PatternPart part,int target) {
         bool whole=part==PatternPart::Whole,kit=whole||part==PatternPart::Kit,sequence=whole||part==PatternPart::Sequence;
         if(whole)name_=p.name;
-        if(sequence){accent_amount_=p.accent_amount;accent_=p.accent;slide_=p.slide;}
+        if(sequence){accent_amount_=p.accent_amount;accent_=p.accent;slide_=p.slide;for(int t=0;t<track_count;++t)mute[t]=(mute[t]&1)|(p.mutes>>t&1)<<1;}
         if(kit)master_base_=p.master;
         if(part==PatternPart::MasterPage)master_base_[0]=p.master[0];
         if(part==PatternPart::CompressorPage)master_base_[1]=p.master[1];
@@ -283,7 +283,7 @@ public:
                 int p=c.control/8,k=c.control%8;int& v=c.kind==CommandKind::MasterBase?master_base_[p][k]:master_locks_[c.step][p][k];v=std::clamp((v<0?master_base_[p][k]:v)+(c.value?1:-1),master_min(p,k),master_max(p,k));
                 if(c.kind==CommandKind::MasterBase){master_effective_[p][k]=v;master_.controls(master_effective_[0],master_effective_[1]);sends_.controls(master_effective_[2],master_effective_[3],tempo);}
             }
-            if(c.kind==CommandKind::ToggleMuteMask)for(int t=0;t<track_count;++t)if(c.value&(1<<t))mute[t]=!mute[t];
+            if(c.kind==CommandKind::ToggleMuteMask)for(int t=0;t<track_count;++t)if(c.value&(1<<t))mute[t]^=1<<(c.control&1);
             if(c.kind==CommandKind::AssignMachine){
                 // All candidate instances are prepared before audio starts.
                 int t=c.track;reset_track(t);assignments[t]=c.value;voices[t]=machine_pool[t*machine_count+c.value].get();
@@ -318,7 +318,7 @@ public:
                 if(lock)*lock=std::clamp(c.value,lo,hi);
             }
             if(c.kind==CommandKind::SourceLock) {int& v=locks[c.track][c.step][c.control];v=std::clamp((v<0?int(base[c.track][c.control]):v)+(c.value?1:-1),0,127);}
-            if(c.kind==CommandKind::Mute) mute[c.track]=!mute[c.track];
+            if(c.kind==CommandKind::Mute) mute[c.track]^=1<<(c.control&1);
             if(c.kind==CommandKind::TriggerBase || c.kind==CommandKind::TriggerLock){
                 int& v=c.kind==CommandKind::TriggerBase?trigger_base[c.track][c.control]:trigger_locks[c.track][c.step][c.control];
                 int now=v<0?trigger_base[c.track][c.control]:v,dir=c.value?1:-1;

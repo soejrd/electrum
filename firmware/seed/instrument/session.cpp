@@ -22,6 +22,7 @@ int button_of(unsigned sw){
 constexpr const char* own_machines[16]={"TRX_BD","TRX_SD","TRX_CP","TRX_CH","TRX_OH","TRX_CB","TRX_CL","TRX_MA","TRX_RS","TRX_CY","TRX_XT","EFM_BD","EFM_SD","EFM_HH","EFM_XT","PI_MT"};
 constexpr int base_velocity=100;
 int machine_index(const char* name){for(int i=0;i<md::machine_count;++i)if(!std::strcmp(md::machine_names[i],name))return i;return 0;}
+unsigned mutes(const md::InstrumentSnapshot& p,int bit){unsigned mask=0;for(int t=0;t<16;++t)mask|=unsigned(p.tracks[t].muted>>bit&1)<<t;return mask;}   // bit 0 global, 1 pattern
 void blank(md::InstrumentSnapshot& p){
     std::memset(&p,0,sizeof p);
     p.step=-1;p.tempo=120;p.accent_amount=4;
@@ -74,16 +75,17 @@ int PanelInstrument::velocity(const md::InstrumentSnapshot& p,int t,int s){
 void PanelInstrument::send_step(int t,int s){grid_.now().velocity[t][s].store(std::uint8_t(velocity(look(),t,s)),std::memory_order_relaxed);}
 void PanelInstrument::send_all(const md::InstrumentSnapshot& p,PatternGrid::Side& side,unsigned swing){
     for(int t=0;t<16;++t)for(int s=0;s<16;++s)side.velocity[t][s].store(std::uint8_t(velocity(p,t,s)),std::memory_order_relaxed);
+    side.muted.store(std::uint16_t(mutes(p,1)),std::memory_order_relaxed);
     side.swing.store(std::uint8_t(swing),std::memory_order_relaxed);
 }
 void PanelInstrument::send_mutes(){
-    unsigned mask=0;for(int t=0;t<16;++t)mask|=unsigned(look().tracks[t].muted!=0)<<t;
-    grid_.muted.store(std::uint16_t(mask),std::memory_order_relaxed);
+    grid_.muted.store(std::uint16_t(mutes(look(),0)),std::memory_order_relaxed);
+    grid_.now().muted.store(std::uint16_t(mutes(look(),1)),std::memory_order_relaxed);
 }
-// Mutes belong to the whole instrument, not to a pattern.
+// Global mutes (bit 0) belong to the whole instrument, pattern mutes (bit 1) to their pattern.
 void PanelInstrument::carry_over(unsigned from,unsigned to){
     auto& p=m_.patterns[to];
-    for(int t=0;t<16;++t)p.tracks[t].muted=m_.patterns[from].tracks[t].muted;
+    for(int t=0;t<16;++t)p.tracks[t].muted=(p.tracks[t].muted&2)|(m_.patterns[from].tracks[t].muted&1);
     p.playing=playing_;p.step=playing_?int(step_):-1;current_=to;cleared_=-2;
 }
 void PanelInstrument::select(unsigned n){
@@ -107,7 +109,7 @@ bool PanelInstrument::reload(){
     auto& p=m_.patterns[current_];
     int muted[16];for(int t=0;t<16;++t)muted[t]=p.tracks[t].muted;
     p=m_.saved[current_];
-    for(int t=0;t<16;++t)p.tracks[t].muted=muted[t];
+    for(int t=0;t<16;++t)p.tracks[t].muted=(p.tracks[t].muted&2)|(muted[t]&1);
     cleared_=-2;send_all(p,grid_.now(),m_.swing[current_]);
     return true;
 }
@@ -146,8 +148,8 @@ bool PanelInstrument::input(const md::Command& c){
             if(!c.control||c.value<=0){if(step.trig)unlock(step);}
             else{step.trig=1;step.trigger_locks[1]=c.value==p.tracks[c.track].trigger_base[1]?-1:std::clamp(c.value,0,127);}
             cleared_=-2;send_step(c.track,c.step);break;
-        case K::Mute:p.tracks[c.track].muted=!p.tracks[c.track].muted;send_mutes();break;
-        case K::ToggleMuteMask:for(int t=0;t<16;++t)if(c.value>>t&1)p.tracks[t].muted=!p.tracks[t].muted;send_mutes();break;
+        case K::Mute:p.tracks[c.track].muted^=1<<(c.control&1);send_mutes();break;
+        case K::ToggleMuteMask:for(int t=0;t<16;++t)if(c.value>>t&1)p.tracks[t].muted^=1<<(c.control&1);send_mutes();break;
         case K::Tempo:p.tempo=std::clamp(p.tempo+(c.value?1:-1),30,300);break;
         case K::Flag:{
             auto& a=(c.control==0||c.control==1||c.control==4)?p.accent:p.slide;
@@ -236,7 +238,7 @@ void PanelSession::lights(std::uint8_t out[LINK_LIGHT_BYTES],double now) const {
         const unsigned n=bank_*16+i;
         out[i]=n==instrument_.queued()?(blink?LIGHT_TRIG:LIGHT_OFF):n==instrument_.current()?LIGHT_PLAYHEAD:instrument_.used(n)?LIGHT_DIM:LIGHT_OFF;
     }else if(now<volume_until_)for(unsigned i=0;i<volume_;++i)out[i]=LIGHT_LEVEL;
-    else if(window==md::Window::Mute)for(int t=0;t<16;++t)out[t]=(v.pending>>t&1)?(blink?LIGHT_TRIG:LIGHT_OFF):p.tracks[t].muted?LIGHT_OFF:LIGHT_LEVEL;
+    else if(window==md::Window::Mute)for(int t=0;t<16;++t)out[t]=(v.pending>>t&1)?(blink?LIGHT_TRIG:LIGHT_OFF):p.tracks[t].muted>>v.mute_mode&1?LIGHT_OFF:p.tracks[t].muted?LIGHT_DIM:LIGHT_LEVEL;
     else if(window==md::Window::Accent||window==md::Window::Slide)for(int s=0;s<16;++s)out[s]=playing&&s==int(step_)?LIGHT_PLAYHEAD:(v.win_steps>>s&1)?LIGHT_TRIG:LIGHT_OFF;
     else if(v.recording||md::View(v.page)==md::View::Seq)for(int s=0;s<16;++s)out[s]=playing&&s==int(step_)?LIGHT_PLAYHEAD:p.tracks[v.view].steps[s].trig?LIGHT_TRIG:LIGHT_OFF;
     else for(int t=0;t<16;++t)out[t]=playing&&now-step_at_<.07&&p.tracks[t].steps[step_].trig&&!p.tracks[t].muted?LIGHT_HIT:t==v.selected?LIGHT_DIM:LIGHT_OFF;
@@ -290,8 +292,7 @@ void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const 
     out[36]=std::uint8_t(k.amp_base[7]);out[37]=std::uint8_t(k.extra_base[0][3]);out[38]=std::uint8_t(k.extra_base[0][4]);
     // Picker (as simulator/native.py): style/sort, machine IDs under the cursor now and before the last move, move age.
     out[39]=255;out[40]=std::uint8_t(v.page);out[41]=std::uint8_t(v.folder);out[42]=machines[v.cursor].id;out[43]=machines[v.family].id;out[44]=std::uint8_t(v.column);
-    unsigned muted=0;for(int t=0;t<16;++t)muted|=unsigned(p.tracks[t].muted!=0)<<t;
-    put16(46,muted);
+    put16(46,mutes(p,v.mute_mode));
     int toast=v.toast,age=v.toast_age;
     if(md::Window(v.window)==md::Window::Notice){toast=5+(v.pending&7);age=int((now-notice_at_)*1000);} // a toast, as in app.js
     else{out[45]=std::uint8_t(v.window);put16(48,unsigned(v.pending));}
@@ -324,6 +325,7 @@ void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const 
         out[122]=std::uint8_t(v.set_display);out[123]=std::uint8_t(v.set_saver);out[124]=std::uint8_t(v.set_leds);out[125]=std::uint8_t(v.set_colours);
         out[126]=std::uint8_t(v.slide_dir);out[127]=std::uint8_t(v.slide_age);out[128]=std::uint8_t(v.slide_screen);out[129]=std::uint8_t(v.slide_cursor);out[130]=std::uint8_t(v.slide_first);
     }
+    if(md::Window(v.window)==md::Window::Mute){out[107]=std::uint8_t(v.mute_mode);put16(108,mutes(p,v.mute_mode^1));}
     if(v.window>=4){
         out[107]=std::uint8_t(v.win_scope);out[108]=std::uint8_t(v.win_track);out[109]=std::uint8_t(v.win_cursor);out[110]=std::uint8_t(v.win_level);
         put16(111,unsigned(v.win_steps));put16(113,unsigned(v.win_own));put16(115,unsigned(std::min(v.win_age,1000)));

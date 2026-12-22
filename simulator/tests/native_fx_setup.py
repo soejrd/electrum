@@ -71,7 +71,7 @@ with tempfile.TemporaryDirectory() as directory:
   for track in legacy['kit']['tracks']:track['fx'][5:8]=[0,0,0]
   for track in legacy['sequence']['tracks']:
    for step in track['steps']:step['fx_locks'][5:8]=[None,None,None]
-  migrated=load(legacy);assert migrated['schema_version']==12
+  migrated=load(legacy);assert migrated['schema_version']==13
   assert migrated['kit']['tracks'][0]['fx'][5:8]==[64,0,0]
   assert migrated['kit']['send_fx'][0]==[24,1,127,46,0,127,0,100]
   for field,page,c,bad in [('send_fx',0,0,0),('send_fx',0,0,129),('send_fx',0,1,2)]:

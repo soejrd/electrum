@@ -15,7 +15,7 @@ struct ControlView { int recording, selected, view, edit_step, page, changed, fo
     int seq_mode, seq_sel, seq_live, seq_pick, seq_folder, seq_item, seq_column, seq_value0, seq_value1, seq_value2, seq_value3, toast, toast_age;
     int win_scope, win_track, win_cursor, win_level, win_steps, win_own, win_age, win_v[16];
     int pick_flash, boot_ms, set_screen, set_cursor, set_first, set_confirm, set_ok, set_picker, set_boot, name[12], name_spin, name_spin_age, name_scramble_age;
-    int set_display, set_saver, set_leds, set_colours, slide_dir, slide_age, slide_screen, slide_cursor, slide_first; };   // ACCENT / SLIDE window
+    int set_display, set_saver, set_leds, set_colours, slide_dir, slide_age, slide_screen, slide_cursor, slide_first, mute_mode; };   // ACCENT / SLIDE window
 // Control-owner module. Time is supplied by the host in monotonic seconds.
 // Session lifecycle/sequence deduplication belongs to transport; musical gestures live here.
 // I is the instrument: input(Command) and look(), the current InstrumentSnapshot by
@@ -46,6 +46,9 @@ template<class I> class BasicController {
     Window window_=Window::None;
     int window_owner_=-1;
     std::array<unsigned,16> pending_{};
+    // MUTE: 0 global (project), 1 pattern; the last used one opens first and is what SHIFT+TRIG toggles.
+    int mute_mode_=0;double mute_opened_=-1e9;
+    static constexpr double double_press=.35;
     StorageRequest storage_request_{};
     bool request_storage(StorageAction action){
         if(storage_request_.action!=StorageAction::None)return false;
@@ -256,11 +259,17 @@ public:
             if(button==Button::Fill)return instrument_.input({CommandKind::Fill,0,0,0,1});   // FILL is held
             if(button==Button::Play)return instrument_.input({CommandKind::Play});
             if(button==Button::Stop)return instrument_.input({CommandKind::Stop});
-            if(button==Button::Track && holds[int(Button::Shift)].down){open_mute(session);return true;}
+            if(button==Button::Track && holds[int(Button::Shift)].down){
+                // Twice quickly: the other mode. Otherwise the same keys close the window again.
+                bool open=has_window(session)&&window_==Window::Mute;
+                if(open&&now-mute_opened_<double_press){mute_mode_^=1;pending_[session]=0;mute_opened_=-1e9;h.edited=true;return true;}
+                if(open){close_window();h.edited=true;return true;}
+                open_mute(session);mute_opened_=now;return true;
+            }
             if(id>=7 && id<23 && ((has_window(session)&&window_==Window::Mute) || (!has_window(session)&&holds[int(Button::Shift)].down))){
                 h.edited=h.selection=true;int track=id-7;
                 if(has_window(session) && holds[int(Button::Shift)].down){pending_[session]^=1u<<track;return true;}
-                return instrument_.input({CommandKind::Mute,track});
+                return instrument_.input({CommandKind::Mute,track,0,mute_mode_});
             }
             if(has_window(session)&&(window_==Window::Accent||window_==Window::Slide)&&(button==Button::Source||button==Button::Trigger||button==Button::Filter||button==Button::Amp||button==Button::Fx||button==Button::Mod||button==Button::Setting||button==Button::Track))close_window();
             if(has_window(session)){
@@ -280,7 +289,8 @@ public:
                         }
                         return true;
                     }
-                }else if(button==Button::No||button==Button::Yes)close_window();
+                }else if(window_==Window::Mute&&(button==Button::Left||button==Button::Right)){mute_mode_=button==Button::Right;pending_[session]=0;}
+                else if(button==Button::No||button==Button::Yes)close_window();
                 return true;
             }
             if(page_==View::Settings){
@@ -355,7 +365,7 @@ public:
             if(button==Button::Fill)return instrument_.input({CommandKind::Fill,0,0,0,0});
             if(button==Button::Shift && pending_[session]){
                 unsigned mask=pending_[session];pending_[session]=0;
-                return instrument_.input({CommandKind::ToggleMuteMask,0,0,0,int(mask)});
+                return instrument_.input({CommandKind::ToggleMuteMask,0,0,mute_mode_,int(mask)});
             }
             if(previous.down && recording_ && id>=7 && id<23 && page_!=View::Picker && !previous.edited && now-previous.time<.5)return instrument_.input({CommandKind::ToggleStep,previous.track,id-7});
         }
@@ -411,7 +421,7 @@ public:
         changed_=control;changed_until_=now+2;return true;
     }
     ControlView view(int session,double now) const {
-        ControlView v{};v.recording=recording_;v.selected=selected_;v.view=selected_;v.edit_step=-1;v.page=int(page_);v.changed=now<changed_until_?changed_:255;v.window=has_window(session)?int(window_):0;
+        ControlView v{};v.mute_mode=mute_mode_;v.recording=recording_;v.selected=selected_;v.view=selected_;v.edit_step=-1;v.page=int(page_);v.changed=now<changed_until_?changed_:255;v.window=has_window(session)?int(window_):0;
         {auto d=seq_.display(now*1000);v.seq_mode=d.mode;v.seq_sel=d.sel;v.seq_live=d.live;v.seq_pick=d.pick;v.seq_folder=d.pick_folder;v.seq_item=d.pick_item;v.seq_column=d.pick_column;
          v.seq_value0=d.values[0];v.seq_value1=d.values[1];v.seq_value2=d.values[2];v.seq_value3=d.values[3];v.toast=d.toast;v.toast_age=d.toast_age;}
         if(has_window(session)&&window_==Window::Mute)v.pending=int(pending_[session]);

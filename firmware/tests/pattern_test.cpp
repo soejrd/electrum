@@ -14,24 +14,24 @@ int main(){
     }
     p.tempo=173;p.name.fill(0);std::strcpy(p.name.data(),"A \"quoted\" \\ name");
     p.master[0][1]=42;p.master_locks[3][1][0]=23;
-    p.accent_amount=5;p.accent[0]=0x1111;p.accent[1]=4;p.accent[2+2]=0xF0F0;p.slide[0]=0x0808;p.tracks[2].extra[0][1]=70;p.tracks[2].extra[1][3]=38;p.tracks[2].extra[3][0]=83;p.tracks[2].steps[5].extra_locks[2][7]=25;
+    p.accent_amount=5;p.accent[0]=0x1111;p.accent[1]=4;p.accent[2+2]=0xF0F0;p.slide[0]=0x0808;p.mutes=0x8002;p.tracks[2].extra[0][1]=70;p.tracks[2].extra[1][3]=38;p.tracks[2].extra[3][0]=83;p.tracks[2].steps[5].extra_locks[2][7]=25;
     std::string json=md::encode_pattern(p),error;md::Pattern decoded;
     assert(md::decode_pattern(json,decoded,error));assert(md::encode_pattern(decoded)==json);
     for(int machine=0;machine<md::machine_count;++machine){p.tracks[0].machine=machine;assert(md::decode_pattern(md::encode_pattern(p),decoded,error));assert(decoded.tracks[0].machine==machine);}
     auto reject=[&](const std::string& bad){auto before=md::encode_pattern(decoded);assert(!md::decode_pattern(bad,decoded,error));assert(!error.empty());assert(md::encode_pattern(decoded)==before);};
     reject(json+"junk");reject(json.substr(0,json.size()/2));reject(std::string(256*1024+1,' '));
-    for(auto pair:{std::pair<const char*,const char*>{"\"schema_version\":12","\"schema_version\":13"},{"\"schema_version\":12","\"schema_version\":true"},{"\"bpm\":173","\"bpm\":301"},{"\"bpm\":173","\"bpm\":173.0"},{"\"bpm\":173","\"bpm\":0173"},{"\"bpm\":173","\"bpm\":173,\"bpm\":120"},{"\"trig\":false","\"trig\":0"},{"\"source_locks\":[0,","\"source_locks\":[128,"},{"\"source_locks\":[0,","\"source_locks\":[-1,"},{"md:EFM_BD","md:UNKNOWN"}}){auto bad=json;auto pos=bad.find(pair.first);assert(pos!=std::string::npos);bad.replace(pos,std::strlen(pair.first),pair.second);reject(bad);}
-    reject("{\"schema_version\":12}");
+    for(auto pair:{std::pair<const char*,const char*>{"\"schema_version\":13","\"schema_version\":14"},{"\"schema_version\":13","\"schema_version\":true"},{"\"bpm\":173","\"bpm\":301"},{"\"bpm\":173","\"bpm\":173.0"},{"\"bpm\":173","\"bpm\":0173"},{"\"bpm\":173","\"bpm\":173,\"bpm\":120"},{"\"trig\":false","\"trig\":0"},{"\"source_locks\":[0,","\"source_locks\":[128,"},{"\"source_locks\":[0,","\"source_locks\":[-1,"},{"md:EFM_BD","md:UNKNOWN"}}){auto bad=json;auto pos=bad.find(pair.first);assert(pos!=std::string::npos);bad.replace(pos,std::strlen(pair.first),pair.second);reject(bad);}
+    reject("{\"schema_version\":13}");
     {   // Schema 9 -> 10: CURVE became BIAS, PRE/POST became TONE, drive types were reordered.
         md::Pattern old=p;auto& fx=old.tracks[1].extra[0];fx[2]=10;fx[5]=0;fx[6]=1;old.tracks[1].steps[3].extra_locks[0][6]=2;old.tracks[1].steps[3].extra_locks[0][2]=5;
-        std::string text=md::encode_pattern(old);auto at=text.find("\"schema_version\":12");assert(at!=std::string::npos);text.replace(at,19,"\"schema_version\":9");text.erase(text.find(",\"accent_amount\""));text+="}}\n";
+        std::string text=md::encode_pattern(old);auto at=text.find("\"schema_version\":13");assert(at!=std::string::npos);text.replace(at,19,"\"schema_version\":9");text.erase(text.find(",\"accent_amount\""));text+="}}\n";
         for(const char* key:{"\"trigger\":[","\"trigger_locks\":["})for(size_t from=0;(from=text.find(key,from))!=std::string::npos;){   // schema 9 stored four trigger values
             size_t open=from+std::strlen(key),close=text.find(']',open),pos=open;for(int n=0;n<4;++n)pos=text.find(',',pos)+1;
             text.erase(pos-1,close-pos+1);from=open;}
         md::Pattern migrated;if(!md::decode_pattern(text,migrated,error))std::cerr<<error<<"\n";const auto& m=migrated.tracks[1];
         assert(m.trigger[0]==1&&m.trigger[1]==126&&m.trigger[2]==0&&m.trigger[3]==29&&m.trigger[5]==32&&m.trigger[6]==64&&m.steps[3].trigger_locks[3]==22&&m.steps[3].trigger_locks[6]==-1);
         assert(m.extra[0][2]==64&&m.extra[0][5]==64&&m.extra[0][6]==5&&m.steps[3].extra_locks[0][6]==4&&m.steps[3].extra_locks[0][2]==-1);
-        assert(md::encode_pattern(migrated).find("\"schema_version\":12")!=std::string::npos);
+        assert(md::encode_pattern(migrated).find("\"schema_version\":13")!=std::string::npos);
     }
     md::Pattern saved,edited=p;edited.tempo=142;
     auto kit=md::merge_pattern(saved,edited,md::PatternPart::Kit);assert(kit.tempo==saved.tempo);assert(kit.tracks[2].source==edited.tracks[2].source);assert(kit.tracks[2].trigger==saved.tracks[2].trigger);
@@ -45,7 +45,8 @@ int main(){
     instrument.render(nullptr,0);assert(instrument.finish_pattern(capture));assert(capture.tracks[0].source[0]==md::machine_defaults[0][0]+1);
     assert(instrument.input({md::CommandKind::Mute,0}));assert(instrument.input({md::CommandKind::Play}));
     assert(instrument.begin_pattern(&p));instrument.render(nullptr,0);assert(instrument.finish_pattern(capture));assert(md::encode_pattern(capture)==md::encode_pattern(p));
-    md::InstrumentSnapshot state;instrument.snapshot(state);assert(state.playing);assert(state.tracks[0].muted); // transient/global state excluded
+    md::InstrumentSnapshot state;instrument.snapshot(state);assert(state.playing);assert(state.tracks[0].muted==1); // transport and global mutes excluded
+    assert(state.tracks[1].muted==2&&state.tracks[15].muted==2&&state.tracks[2].muted==0); // pattern mutes come with the pattern
     md::Pattern invalid=p;invalid.tracks[15].trigger[3]=128;assert(!instrument.begin_pattern(&invalid));
     // Whole replacement does not partially apply on an invalid last track.
     assert(instrument.begin_pattern());instrument.render(nullptr,0);assert(instrument.finish_pattern(capture));assert(md::encode_pattern(capture)==md::encode_pattern(p));

@@ -20,7 +20,7 @@ volume pot are not fitted yet, so the arrows do tempo and volume.
 | PATTERN + step | Choose a pattern; while playing it changes at step one |
 | PATTERN + LEFT / RIGHT | Bank A: the sixteen TRX beats, to edit / bank B: sixteen empty patterns |
 | SHIFT + PLAY | Clear the pattern, or in RECORD the track; again brings it back |
-| SHIFT + step, SHIFT + TRACK | Mute a track / mute window |
+| SHIFT + step, SHIFT + TRACK | Mute a track / mute window (TRACK twice: global or pattern mutes) |
 | LEFT / RIGHT, UP / DOWN | Tempo, volume; hold to repeat |
 | PERFORM | Accent window |
 | SHIFT + YES / NO | Keep the pattern as it is now / go back to that |
