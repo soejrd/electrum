@@ -39,6 +39,7 @@
 | `firmware/src/core/pattern.*`, `simulator/storage.py` | Portable pattern codec/restore points and desktop durable file adapter |
 | `firmware/machines.json` | Generated playable catalog (MD and M2K) |
 | `firmware/vendor-src/mono2k/` | Imported engines, license and provenance |
+| `firmware/vendor-src/8w8/` | TR-808 voice circuits from 8W8 (GPL-3.0 + attribution terms), float-converted by `firmware/tools/vendor_8w8.py`; wrapped by `firmware/src/core/tr808.*` |
 | `firmware/docs/dependency-audit.*` | Generated private-table dependency inventory |
 | `firmware/g0/` | Panel STM32G0B1 bench programs: LED/power test, light show with button test, OLED diagnosis screens, shared `common/` |
 | `firmware/seed/g0-flasher/` | Seed program that loads the panel STM32 through USB-C |

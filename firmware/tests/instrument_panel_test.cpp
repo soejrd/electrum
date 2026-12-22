@@ -2,6 +2,7 @@
 // lights are on. The Seed's session and player run here unchanged. With a file name it
 // also writes the screens as one PGM picture.
 #include "../seed/panel-beat/beat_player.h"
+#include "../seed/instrument/player.h"
 #include "../seed/instrument/session.h"
 #include "fake_flash.h"
 extern "C" {
@@ -19,15 +20,16 @@ static std::vector<std::vector<std::uint8_t>> pictures;
 struct Panel {
     std::shared_ptr<FakeFlash> flash;
     std::vector<float> delay=std::vector<float>(BenchSends::delay_floats),reverb=std::vector<float>(BenchSends::reverb_floats);
-    std::unique_ptr<BeatPlayer> player=std::make_unique<BeatPlayer>();
+    std::unique_ptr<SoundGrid::Slow> slow=std::make_unique<SoundGrid::Slow>();
+    std::unique_ptr<InstrumentPlayer> player=std::make_unique<InstrumentPlayer>(*slow);
     std::unique_ptr<PanelInstrument::Memory> memory=std::make_unique<PanelInstrument::Memory>();
     std::unique_ptr<PanelSession> session;
     std::uint64_t switches=0;double now=1;float peak=0;
-    explicit Panel(std::shared_ptr<FakeFlash> f=std::make_shared<FakeFlash>()):flash(std::move(f)){assert(player->init(delay.data(),reverb.data()));session=std::make_unique<PanelSession>(*memory,player->own,*flash);session->init();run(.01);}
+    explicit Panel(std::shared_ptr<FakeFlash> f=std::make_shared<FakeFlash>()):flash(std::move(f)){player->init(delay.data(),reverb.data());session=std::make_unique<PanelSession>(*memory,player->own,*flash);session->init();run(.01);}
     void run(double seconds){ // the main loop and the audio callback
         for(const double end=now+seconds;now<end;now+=64/44100.){
             session->held(switches,now);session->tick(player->steps_played()&15,now);
-            player->request({std::uint8_t(session->instrument().playing()?BeatPlayer::own_beat:0),std::uint8_t(session->volume()),std::uint16_t(session->instrument().look().tempo)});
+            player->request({session->instrument().playing(),std::uint8_t(session->volume()),std::uint16_t(session->instrument().look().tempo)});
             float l[64],r[64];player->render(l,r,64);for(float x:l)peak=std::max(peak,std::fabs(x));
         }
     }
@@ -45,7 +47,79 @@ struct Panel {
     int view(){return screen()[40];}
     unsigned trigs(int track){unsigned m=0;for(int s=0;s<16;++s)m|=unsigned(session->instrument().look().tracks[track].steps[s].trig)<<s;return m;}
 };
+static int machine(const char* name){for(int i=0;i<md::machine_count;++i)if(!std::strcmp(md::machine_names[i],name))return i;assert(false);return -1;}
+// The sixteen usual voices sound exactly as in the beat player this one came from.
+static void compare_with_beat_player(){
+    std::vector<float> memory[4];for(int i=0;i<4;++i)memory[i].resize(i&1?BenchSends::reverb_floats:BenchSends::delay_floats);
+    auto old=std::make_unique<BeatPlayer>();assert(old->init(memory[0].data(),memory[1].data()));
+    auto slow=std::make_unique<SoundGrid::Slow>();auto mine=std::make_unique<InstrumentPlayer>(*slow);mine->init(memory[2].data(),memory[3].data());
+    auto p=std::make_unique<md::InstrumentSnapshot>();std::memset(static_cast<void*>(p.get()),0,sizeof *p);
+    for(int t=0;t<16;++t){
+        const char* const name=BeatPlayer::suffixes[BeatPlayer::own_voice(unsigned(t))];
+        auto& k=p->tracks[t];k.machine=machine(name);std::copy_n(md::machine_defaults[k.machine],8,k.source_base);
+        for(auto& s:k.steps)std::fill_n(s.source_locks,8,-1);
+            }
+    assert(mine->own.load(mine->own.live_side(),*p));
+    for(int t=0;t<16;++t){     // as the engine of the beat player starts them
+        md::Controls middle,base;middle.fill(64);for(int c=0;c<8;++c)base[c]=std::uint8_t(p->tracks[t].source_base[c]);
+        auto& m=*mine->own.sounds[mine->own.live_side()].voice[t].load()->machine;m.reset();m.set_base(middle);m.set_base(base);
+    }
+    float worst=0,peak=0;
+    for(int b=0;b<4000;++b){
+        const bool play=b<3000;
+        if(b==400)for(int t=0;t<16;++t)for(int s=0;s<16;++s)if((s*7+t*3)%5==0)for(PatternGrid* g:{static_cast<PatternGrid*>(&old->own),static_cast<PatternGrid*>(&mine->own)})g->now().velocity[t][s]=std::uint8_t(60+t+s);
+        old->request({std::uint8_t(play?BeatPlayer::own_beat:0),7,133});mine->request({play,7,133});
+        float a[2][64],c[2][64];old->render(a[0],a[1],64);mine->render(c[0],c[1],64);
+        for(int i=0;i<64;++i)for(int s=0;s<2;++s){worst=std::max(worst,std::fabs(a[s][i]-c[s][i]));peak=std::max(peak,std::fabs(a[s][i]));}
+    }
+    std::printf("against the beat player: peak %.3f, largest difference %g\n",peak,worst);
+    assert(old->hits()==mine->hits()&&peak>.1f&&worst<1e-5f);
+}
 int main(int argc,char** argv){
+    compare_with_beat_player();
+    {   // Every machine can be chosen and sounds; changing while it plays needs no gap and gives the room back.
+        Panel p;p.down(PATTERN);p.tap(RIGHT);p.tap(1);p.up(PATTERN);
+        p.tap(RECORD);p.tap(1);p.tap(9);p.tap(RECORD);p.tap(PLAY);p.run(.05);
+        const unsigned spare=p.player->own.spare();
+        std::vector<bool> seen(md::machine_count);
+        for(int m=0;m<md::machine_count;++m){
+            const auto strip=md::ui::strip(0);const int id=strip.items[m];   // the whole list, in the order of the picker
+            assert(p.session->input({md::CommandKind::AssignMachine,0,0,0,id}));
+            p.run(.02);assert(p.player->sounding(0)==id&&p.player->own.spare()==spare);
+            p.run(p.bar());p.peak=0;p.run(p.bar());
+            if(!(p.peak>.002f)||!(p.peak<=1))std::printf("%s peak %g\n",md::machine_names[id],p.peak);
+            assert(p.peak>.002f&&p.peak<=1);seen[id]=true;
+        }
+        for(bool s:seen)assert(s);
+    }
+    {   // The 808 kick through the buttons: SHIFT+SYNTH, down the KICK list, YES. Defaults and locks go with the machine.
+        Panel p;p.tap(1);p.with(SHIFT,SYNTH);
+        for(int i=0;i<4;++i)p.tap(DOWN);
+        p.screen();p.tap(YES);const auto& k=p.session->instrument().look().tracks[0];
+        assert(k.machine==machine("808_BD")&&k.source_base[2]==87);p.screen();p.tap(NO);p.screen();
+        p.run(.1);assert(p.player->sounding(0)==machine("808_BD"));
+        // Another pattern keeps its own machines; while playing the change comes at step one.
+        p.tap(PLAY);p.run(p.bar()*.3);p.with(PATTERN,2);assert(p.player->sounding(0)==machine("808_BD"));
+        p.run(p.bar());assert(p.session->instrument().current()==1&&p.player->sounding(0)==machine("TRX_BD"));
+        p.with(PATTERN,1);p.with(PATTERN,2);p.with(PATTERN,1);p.run(1.3*p.bar());   // cancelled and asked again
+        assert(p.session->instrument().current()==0&&p.player->sounding(0)==machine("808_BD"));p.tap(STOP);
+        // SETTINGS > PATTERN: SAVE KIT keeps the sounds and not the steps.
+        md::StorageRequest r;
+        const unsigned steps=p.trigs(0);p.tap(RECORD);p.tap(3);p.tap(RECORD);assert(p.trigs(0)==(steps^4u));
+        r.action=md::StorageAction::SaveKit;assert(p.session->store(r)==1);assert(p.trigs(0)==(steps^4u)&&p.session->instrument().catalogue().changed);
+        {Panel q(p.flash);q.run(.02);assert(q.trigs(0)==steps&&q.player->sounding(0)==machine("808_BD"));}
+        p.session->input({md::CommandKind::AssignMachine,0,0,0,machine("PI_BD")});
+        r.action=md::StorageAction::SaveSequence;assert(p.session->store(r)==1);
+        {Panel q(p.flash);q.run(.02);assert(q.trigs(0)==(steps^4u)&&q.player->sounding(0)==machine("808_BD"));}
+        r.action=md::StorageAction::ReloadPreset;assert(p.session->store(r)==2);p.run(.3);
+        assert(p.player->sounding(0)==machine("808_BD")&&p.trigs(0)==(steps^4u)&&!p.session->instrument().catalogue().changed);
+    }
+    {   // Sixteen of the largest voices, and a queued pattern with sixteen others: the slower memory takes the rest.
+        Panel p;for(int t=0;t<16;++t)p.session->input({md::CommandKind::AssignMachine,t,0,0,machine("PI_RC")});
+        p.with(PATTERN,2);for(int t=0;t<16;++t)p.session->input({md::CommandKind::AssignMachine,t,0,0,machine("PI_CC")});
+        p.run(.05);p.tap(PLAY);p.run(.1);p.with(PATTERN,1);p.run(1.5*p.bar());
+        for(unsigned t=0;t<16;++t)assert(p.player->sounding(t)==machine("PI_RC"));
+    }
     {   // An empty pattern: program a kick on every beat and a snare, then listen.
         Panel p;p.down(PATTERN);p.tap(RIGHT);p.tap(1);p.up(PATTERN);
         assert(p.session->instrument().current()==16&&p.trigs(0)==0);

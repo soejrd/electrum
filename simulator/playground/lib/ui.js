@@ -124,16 +124,16 @@ export function drawBoot(fb, ms) {
 // ---------------------------------------------------------------- machine picker (view 2)
 const SHORT = {BD: 'KICK', B2: 'KICK 2', SD: 'SNARE', XT: 'TOM', MT: 'TOM', CP: 'CLAP', RS: 'RIM', CB: 'COWBELL', CH: 'CL HAT', OH: 'OP HAT', HH: 'HIHAT',
   CY: 'CYMBAL', RC: 'RIDE', CC: 'CRASH', MA: 'MARACAS', CL: 'CLAVES', XC: 'CONGA', ML: 'METAL',
-  STAT: 'STATIC', PAR: 'PARALLEL', DYN: 'DYNAMIC', SIN: 'SINE', NOIS: 'NOISE', PERC: 'PERC', 6581: '6581', SAW: 'SAW', PUL: 'PULSE', ENS: 'ENSEMBLE', WAV: 'WAVE', 6: 'VOX 6', KICK: 'KICK'};
-export const PICK_TABS = [['KICK', 'SNARE', 'TOM', 'HAT', 'CYMBAL', 'PERC', 'SYNTH'], ['TRX', 'EFM', 'PI', 'M2K']];
-const FAM_ORDER = ['TRX', 'EFM', 'PI', 'BOHM', 'FM+', 'GND', 'SID', 'SWAV', 'DIGI', 'VOX'];
-const isMD = f => f === 'TRX' || f === 'EFM' || f === 'PI';
+  STAT: 'STATIC', PAR: 'PARALLEL', DYN: 'DYNAMIC', SIN: 'SINE', NOIS: 'NOISE', PERC: 'PERC', 6581: '6581', SAW: 'SAW', PUL: 'PULSE', ENS: 'ENSEMBLE', WAV: 'WAVE', LT: 'LO TOM', HT: 'HI TOM', LC: 'LO CONGA', MC: 'MD CONGA', HC: 'HI CONGA', 6: 'VOX 6', KICK: 'KICK'};
+export const PICK_TABS = [['KICK', 'SNARE', 'TOM', 'HAT', 'CYMBAL', 'PERC', 'SYNTH'], ['TRX', 'EFM', 'PI', '808', 'M2K']];
+const FAM_ORDER = ['TRX', 'EFM', 'PI', '808', 'BOHM', 'FM+', 'GND', 'SID', 'SWAV', 'DIGI', 'VOX'];
+const isMD = f => f === 'TRX' || f === 'EFM' || f === 'PI' || f === '808';
 export function soundOf(family, role) {
   if (family === 'BOHM') return 0; if (!isMD(family)) return 6;
-  return ['BD', 'B2', 'KICK'].includes(role) ? 0 : role === 'SD' ? 1 : ['XT', 'MT', 'XC'].includes(role) ? 2 : ['CH', 'OH', 'HH'].includes(role) ? 3
-    : ['CY', 'RC', 'CC'].includes(role) ? 4 : ['CP', 'RS', 'CB', 'MA', 'CL', 'ML'].includes(role) ? 5 : 6;
+  return ['BD', 'B2', 'KICK'].includes(role) ? 0 : role === 'SD' ? 1 : ['XT', 'MT', 'XC', 'LT', 'HT'].includes(role) ? 2 : ['CH', 'OH', 'HH'].includes(role) ? 3
+    : ['CY', 'RC', 'CC'].includes(role) ? 4 : ['CP', 'RS', 'CB', 'MA', 'CL', 'ML', 'LC', 'MC', 'HC'].includes(role) ? 5 : 6;
 }
-export const engineOf = family => family === 'TRX' ? 0 : family === 'EFM' ? 1 : family === 'PI' ? 2 : 3;
+export const engineOf = family => family === 'TRX' ? 0 : family === 'EFM' ? 1 : family === 'PI' ? 2 : family === '808' ? 3 : 4;
 export const tabOf = (m, sort) => sort ? engineOf(m.family) : soundOf(m.family, m.role);
 /** One continuous strip of machines[] indices, tab by tab; inside a tab by family (FAM_ORDER) then id. */
 export function pickerStrip(sort) {
@@ -189,7 +189,7 @@ export function drawPicker(fb, s) {
       icon(fb, X0 + 2, y + 1, soundOf(m.family, m.role), ink);
       const a = sort ? shortOf(m) : m.family, b = sort ? '' : shortOf(m);
       textP(fb, X0 + 12, y + 2, a, ink); if (b) textP(fb, X0 + 12 + Math.max(19, textPWidth(a) + 5), y + 2, b, ink);
-      if (sort && engineOf(m.family) === 3) textP(fb, X0 + 90 - textPWidth(m.family), y + 2, m.family, ink);
+      if (sort && engineOf(m.family) === 4) textP(fb, X0 + 90 - textPWidth(m.family), y + 2, m.family, ink);
       if (inTab[i] === assigned) rect(fb, X0 + 95, y + 3, 3, 3, ink);
     }
     if (inTab.length > 5) scrollbar(fb, 123, 10, 53, inTab.length, k, 5);

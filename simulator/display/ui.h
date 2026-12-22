@@ -88,34 +88,34 @@ static void boot_view(uint8_t *fb,int ms){
  * 43 machine ID under the cursor before the last move; 44 time since that move in 10 ms (255 settled); 91 time since YES in 10 ms
  * (255 none); toast 99..101. */
 #define MACHINE_COUNT ((int)(sizeof machines/sizeof *machines))
-static const char *const pick_tabs[2][7]={{"KICK","SNARE","TOM","HAT","CYMBAL","PERC","SYNTH"},{"TRX","EFM","PI","M2K",0,0,0}};
-static const int pick_tab_count[2]={7,4};
-static const char *const fam_order[10]={"TRX","EFM","PI","BOHM","FM+","GND","SID","SWAV","DIGI","VOX"};
+static const char *const pick_tabs[2][7]={{"KICK","SNARE","TOM","HAT","CYMBAL","PERC","SYNTH"},{"TRX","EFM","PI","808","M2K",0,0}};
+static const int pick_tab_count[2]={7,5};
+static const char *const fam_order[11]={"TRX","EFM","PI","808","BOHM","FM+","GND","SID","SWAV","DIGI","VOX"};
 static const char *const short_names[][2]={{"BD","KICK"},{"B2","KICK 2"},{"SD","SNARE"},{"XT","TOM"},{"MT","TOM"},{"CP","CLAP"},{"RS","RIM"},{"CB","COWBELL"},
     {"CH","CL HAT"},{"OH","OP HAT"},{"HH","HIHAT"},{"CY","CYMBAL"},{"RC","RIDE"},{"CC","CRASH"},{"MA","MARACAS"},{"CL","CLAVES"},{"XC","CONGA"},{"ML","METAL"},
     {"STAT","STATIC"},{"PAR","PARALLEL"},{"DYN","DYNAMIC"},{"SIN","SINE"},{"NOIS","NOISE"},{"PERC","PERC"},{"6581","6581"},{"SAW","SAW"},{"PUL","PULSE"},
-    {"ENS","ENSEMBLE"},{"WAV","WAVE"},{"6","VOX 6"},{"KICK","KICK"}};
+    {"ENS","ENSEMBLE"},{"WAV","WAVE"},{"LT","LO TOM"},{"HT","HI TOM"},{"LC","LO CONGA"},{"MC","MD CONGA"},{"HC","HI CONGA"},{"6","VOX 6"},{"KICK","KICK"}};
 static const uint8_t icons[7][7]={{0x3e,0x41,0x49,0x5d,0x49,0x41,0x3e},{0x41,0x22,0x14,0x7f,0x55,0x55,0x7f},{0x3e,0x7f,0x41,0x41,0x3e,0x14,0x22},
     {0x3e,0x08,0x3e,0x08,0x08,0x08,0x2a},{0x08,0x3e,0x7f,0x08,0x08,0x08,0x1c},{0x0e,0x1f,0x1f,0x0e,0x10,0x20,0x40},{0x00,0x30,0x48,0x49,0x05,0x02,0x00}};
 static void icon(uint8_t *fb,int x,int y,int cat,int on,int s){
     for(int r=0;r<7;r++)for(int k=0;k<7;k++)if(icons[cat][r]&(0x40>>k))rect(fb,x+k*s,y+r*s,s,s,on);
 }
-static int is_md(const char *f){return streq(f,"TRX")||streq(f,"EFM")||streq(f,"PI");}
+static int is_md(const char *f){return streq(f,"TRX")||streq(f,"EFM")||streq(f,"PI")||streq(f,"808");}
 static int sound_of(int m){
     const char *f=machines[m].family,*r=machines[m].role;
     if(streq(f,"BOHM"))return 0;
     if(!is_md(f))return 6;
     if(streq(r,"BD")||streq(r,"B2")||streq(r,"KICK"))return 0;
     if(streq(r,"SD"))return 1;
-    if(streq(r,"XT")||streq(r,"MT")||streq(r,"XC"))return 2;
+    if(streq(r,"XT")||streq(r,"MT")||streq(r,"XC")||streq(r,"LT")||streq(r,"HT"))return 2;
     if(streq(r,"CH")||streq(r,"OH")||streq(r,"HH"))return 3;
     if(streq(r,"CY")||streq(r,"RC")||streq(r,"CC"))return 4;
-    if(streq(r,"CP")||streq(r,"RS")||streq(r,"CB")||streq(r,"MA")||streq(r,"CL")||streq(r,"ML"))return 5;
+    if(streq(r,"CP")||streq(r,"RS")||streq(r,"CB")||streq(r,"MA")||streq(r,"CL")||streq(r,"ML")||streq(r,"LC")||streq(r,"MC")||streq(r,"HC"))return 5;
     return 6;
 }
-static int engine_of(int m){const char *f=machines[m].family;return streq(f,"TRX")?0:streq(f,"EFM")?1:streq(f,"PI")?2:3;}
+static int engine_of(int m){const char *f=machines[m].family;return streq(f,"TRX")?0:streq(f,"EFM")?1:streq(f,"PI")?2:streq(f,"808")?3:4;}
 static int tab_of(int m,int sort){return sort?engine_of(m):sound_of(m);}
-static int fam_rank(int m){for(int i=0;i<10;i++)if(streq(machines[m].family,fam_order[i]))return i;return -1;}
+static int fam_rank(int m){for(int i=0;i<11;i++)if(streq(machines[m].family,fam_order[i]))return i;return -1;}
 static const char *short_of(int m){for(unsigned i=0;i<sizeof short_names/sizeof *short_names;i++)if(streq(machines[m].role,short_names[i][0]))return short_names[i][1];return machines[m].role;}
 /* One strip of machines[] indices, tab by tab; inside a tab by family order then ID. */
 static int picker_strip(int sort,int *out){
@@ -169,7 +169,7 @@ static int picker_view(uint8_t *fb,const uint8_t *s){
             icon(fb,PICK_X0+2,y+1,sound_of(m),ink,1);
             const char *a=sort?short_of(m):machines[m].family,*b=sort?"":short_of(m);
             textp(fb,PICK_X0+12,y+2,a,ink);if(b[0])textp(fb,PICK_X0+12+imax(19,textp_width(a)+5),y+2,b,ink);
-            if(sort&&engine_of(m)==3)textp(fb,PICK_X0+90-textp_width(machines[m].family),y+2,machines[m].family,ink);
+            if(sort&&engine_of(m)==4)textp(fb,PICK_X0+90-textp_width(machines[m].family),y+2,machines[m].family,ink);
             if(m==assigned)rect(fb,PICK_X0+95,y+3,3,3,ink);
         }
         if(cnt>5)scrollbar(fb,123,10,53,cnt,k,5);

@@ -1,8 +1,8 @@
 #pragma once
 // The instrument as the panel sees it: patterns, the emulator's own button rules,
 // and what the screen and lights show. Runs in the main loop; the audio callback only
-// reads the PatternGrid. No hardware access: the desktop test runs the same class.
-#include "../panel-beat/pattern_grid.h"
+// reads the SoundGrid. No hardware access: the desktop test runs the same class.
+#include "voice_pool.h"
 #include "../../g0/common/link.h"
 #include "core/controller.h"
 #include "store.h"
@@ -13,7 +13,7 @@ class PanelInstrument {
 public:
     static constexpr unsigned pattern_count=md::project_patterns;   // a new project: bank A the sixteen TRX beats, the rest empty
     struct Memory { md::InstrumentSnapshot patterns[pattern_count],kept[pattern_count],undo,blank,spare; std::uint8_t swing[pattern_count]; std::uint32_t saved[pattern_count]; ProjectStore::Memory store; md::Catalogue catalogue; };
-    PanelInstrument(Memory& memory,PatternGrid& grid,FlashPort& flash):m_(memory),grid_(grid),store_(flash,memory.store){}
+    PanelInstrument(Memory& memory,SoundGrid& grid,FlashPort& flash):m_(memory),grid_(grid),store_(flash,memory.store){}
     void init();                                   // opens the project saved or loaded last
     const md::InstrumentSnapshot& look() const {return m_.patterns[current_];}
     bool input(const md::Command&);
@@ -30,7 +30,8 @@ public:
     bool used(unsigned pattern) const;
 private:
     Memory& m_;
-    PatternGrid& grid_;
+    SoundGrid& grid_;
+    bool sounds_wait_=false,queue_waits_=false;    // voices still to build, for this pattern or the queued one
     unsigned current_=0,queued_=pattern_count,step_=0;
     ProjectStore store_;
     std::bitset<pattern_count> kept_,changed_;     // has a temporary save; differs from the saved project
@@ -42,6 +43,9 @@ private:
     void send_step(int track,int step);
     void send_all(const md::InstrumentSnapshot&,PatternGrid::Side&,unsigned swing);
     void send_mutes();
+    void send_sounds();
+    bool withdraw();                               // the queued pattern; false when it went live just now
+    int partly(const md::StorageRequest&);         // reloads the kit, a sound or a page
     void carry_over(unsigned from,unsigned to);
     void replace(const md::InstrumentSnapshot&,unsigned swing);
     void factory(unsigned pattern,md::InstrumentSnapshot&,std::uint8_t& swing) const;
@@ -56,7 +60,7 @@ private:
 
 class PanelSession {
 public:
-    PanelSession(PanelInstrument::Memory& memory,PatternGrid& grid,FlashPort& flash):instrument_(memory,grid,flash),controller_(instrument_){}
+    PanelSession(PanelInstrument::Memory& memory,SoundGrid& grid,FlashPort& flash):instrument_(memory,grid,flash),controller_(instrument_){}
     void init(){instrument_.init();controller_.set_catalogue(&instrument_.catalogue());}
     void boot(double now){controller_.start_boot(now);}   // BURST animation when the panel first answers
     void panel_look(int display,int saver,int leds,int colours){controller_.set_panel_look(display,saver,leds,colours);}   // what the panel keeps
@@ -66,6 +70,8 @@ public:
     void screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const;
     const PanelInstrument& instrument() const {return instrument_;}
     unsigned volume() const {return volume_;}      // 0..10
+    bool input(const md::Command& c){return instrument_.input(c);}            // for tests
+    int store(const md::StorageRequest& r){return instrument_.storage(r);}   // for tests
 private:
     PanelInstrument instrument_;
     md::BasicController<PanelInstrument> controller_;

@@ -25,7 +25,7 @@ try:
     assert snap()['tracks'][0]['sourceBase']==[0,64,32,127,35,14,64,24]
     open_picker();d=display()
     assert d['viewId']==2 and d['pickerFolder']==0 and cursor()=='EFM_BD' # TABS, sorted by SOUND, on the track's machine
-    # TABS: up/down stay inside the KICK tab (TRX BD, TRX B2, EFM BD, PI BD, BOHM KICK)
+    # TABS: up/down stay inside the KICK tab (TRX BD, TRX B2, EFM BD, PI BD, 808 BD, BOHM KICK)
     tap('up');assert cursor()=='TRX_B2';tap('up');tap('up');assert cursor()=='TRX_BD' # clamps at the first kick
     for _ in range(9):tap('down')
     assert cursor()=='BOHM_KICK'
@@ -37,9 +37,9 @@ try:
     tap('right');tap('right');assert cursor()=='TRX_SD'
     tap('yes');flush();assert snap()['tracks'][0]['machine']=='TRX_SD'
     d=display();assert d['viewId']==2 and d['toast']==10 and d['pickerFlash']<255 and d['machineId']==ID['TRX_SD']
-    # SHIFT+YES sorts by ENGINE: tabs TRX/EFM/PI/M2K, the cursor keeps its machine.
+    # SHIFT+YES sorts by ENGINE: tabs TRX/EFM/PI/808/M2K, the cursor keeps its machine.
     chord('shift','yes');d=display();assert d['pickerFolder']==2 and d['toast']==12 and cursor()=='TRX_SD'
-    tap('right');assert cursor()=='EFM_BD';tap('right');assert cursor()=='PI_BD';tap('right');assert cursor()=='BOHM_KICK' # M2K tab starts with BOHM
+    tap('right');assert cursor()=='EFM_BD';tap('right');assert cursor()=='PI_BD';tap('right');assert cursor()=='808_BD';tap('right');assert cursor()=='BOHM_KICK' # M2K tab starts with BOHM
     tap('down');assert cursor()=='FM+STAT'
     tap('yes');flush();assert snap()['tracks'][0]['machine']=='FM+STAT'
     chord('shift','yes');assert display()['pickerFolder']==0 and display()['toast']==11

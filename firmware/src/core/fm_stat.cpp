@@ -10,7 +10,7 @@ static inline int64_t mul_sh(int32_t a,int32_t b,int sh){return (int64_t(a)*b)>>
 static inline uint32_t mulu_hi(uint32_t a,uint32_t b,int sh){return uint32_t((uint64_t(a)*b)>>sh);}
 static inline uint64_t mul2_q15(int32_t s,int32_t a,int32_t b){return uint64_t(uint32_t((int64_t(s)*b)>>15))<<32 | uint32_t((int64_t(s)*a)>>15);}
 static inline int32_t sinp(uint32_t ph){uint32_t i=ph>>22,f=(ph>>6)&65535;int32_t a=T_SIN[i],b=T_SIN[i+1];return a+(((b-a)*int32_t(f))>>16);}
-static uint32_t inc_of(int32_t pq6){pq6=std::clamp(pq6,0,140*64);int32_t oct=pq6/768,r=pq6-oct*768,sh=10-oct;if(sh>=0)return T_INC_TOP[r]>>sh;uint32_t v=T_INC_TOP[r];return v>(0x7fffffffu>>(-sh-1))?0x7fffffffu:v<<-sh;}
+static uint32_t inc_of(int32_t pq6){pq6=std::clamp<int32_t>(pq6,0,140*64);int32_t oct=pq6/768,r=pq6-oct*768,sh=10-oct;if(sh>=0)return T_INC_TOP[r]>>sh;uint32_t v=T_INC_TOP[r];return v>(0x7fffffffu>>(-sh-1))?0x7fffffffu:v<<-sh;}
 template<class T> int32_t P8(const T* t,int i){return t->eff[i]*256;}
 template<class T> int32_t P7(const T* t,int i){return P8(t,i)>>8;}
 template<class T> int32_t PB8(const T* t,int i){return P8(t,i)-64*256;}

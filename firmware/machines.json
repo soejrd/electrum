@@ -997,5 +997,345 @@
       40,
       80
     ]
+  },
+  {
+    "name": "808_BD",
+    "id": 141,
+    "controls": [
+      "TUNE",
+      "ATK",
+      "DEC",
+      "TONE",
+      "DRIV",
+      "DIST",
+      "LEV"
+    ],
+    "defaults": [
+      64,
+      24,
+      87,
+      42,
+      0,
+      0,
+      64,
+      64
+    ]
+  },
+  {
+    "name": "808_SD",
+    "id": 142,
+    "controls": [
+      "TUNE",
+      "DEC",
+      "SNAP",
+      "DRIV",
+      "DIST",
+      "LEV"
+    ],
+    "defaults": [
+      64,
+      108,
+      89,
+      0,
+      0,
+      64,
+      64,
+      64
+    ]
+  },
+  {
+    "name": "808_LT",
+    "id": 143,
+    "controls": [
+      "TUNE",
+      "DEC",
+      "DRIV",
+      "DIST",
+      "LEV"
+    ],
+    "defaults": [
+      64,
+      68,
+      0,
+      0,
+      64,
+      64,
+      64,
+      64
+    ]
+  },
+  {
+    "name": "808_MT",
+    "id": 144,
+    "controls": [
+      "TUNE",
+      "DEC",
+      "DRIV",
+      "DIST",
+      "LEV"
+    ],
+    "defaults": [
+      64,
+      56,
+      0,
+      0,
+      64,
+      64,
+      64,
+      64
+    ]
+  },
+  {
+    "name": "808_HT",
+    "id": 145,
+    "controls": [
+      "TUNE",
+      "DEC",
+      "DRIV",
+      "DIST",
+      "LEV"
+    ],
+    "defaults": [
+      64,
+      53,
+      0,
+      0,
+      64,
+      64,
+      64,
+      64
+    ]
+  },
+  {
+    "name": "808_LC",
+    "id": 146,
+    "controls": [
+      "TUNE",
+      "DEC",
+      "DRIV",
+      "DIST",
+      "LEV"
+    ],
+    "defaults": [
+      64,
+      58,
+      0,
+      0,
+      64,
+      64,
+      64,
+      64
+    ]
+  },
+  {
+    "name": "808_MC",
+    "id": 147,
+    "controls": [
+      "TUNE",
+      "DEC",
+      "DRIV",
+      "DIST",
+      "LEV"
+    ],
+    "defaults": [
+      64,
+      36,
+      0,
+      0,
+      64,
+      64,
+      64,
+      64
+    ]
+  },
+  {
+    "name": "808_HC",
+    "id": 148,
+    "controls": [
+      "TUNE",
+      "DEC",
+      "DRIV",
+      "DIST",
+      "LEV"
+    ],
+    "defaults": [
+      64,
+      34,
+      0,
+      0,
+      64,
+      64,
+      64,
+      64
+    ]
+  },
+  {
+    "name": "808_RS",
+    "id": 149,
+    "controls": [
+      "TUNE",
+      "DEC",
+      "DRIV",
+      "DIST",
+      "LEV"
+    ],
+    "defaults": [
+      64,
+      40,
+      0,
+      0,
+      64,
+      64,
+      64,
+      64
+    ]
+  },
+  {
+    "name": "808_CL",
+    "id": 150,
+    "controls": [
+      "TUNE",
+      "DEC",
+      "DRIV",
+      "DIST",
+      "LEV"
+    ],
+    "defaults": [
+      64,
+      64,
+      0,
+      0,
+      64,
+      64,
+      64,
+      64
+    ]
+  },
+  {
+    "name": "808_MA",
+    "id": 151,
+    "controls": [
+      "TUNE",
+      "ATK",
+      "DEC",
+      "DRIV",
+      "DIST",
+      "LEV"
+    ],
+    "defaults": [
+      64,
+      32,
+      51,
+      0,
+      0,
+      64,
+      64,
+      64
+    ]
+  },
+  {
+    "name": "808_CP",
+    "id": 152,
+    "controls": [
+      "TUNE",
+      "DEC",
+      "DRIV",
+      "DIST",
+      "LEV"
+    ],
+    "defaults": [
+      64,
+      64,
+      0,
+      0,
+      64,
+      64,
+      64,
+      64
+    ]
+  },
+  {
+    "name": "808_CB",
+    "id": 153,
+    "controls": [
+      "TUNE",
+      "DEC",
+      "DRIV",
+      "DIST",
+      "LEV"
+    ],
+    "defaults": [
+      64,
+      62,
+      0,
+      0,
+      64,
+      64,
+      64,
+      64
+    ]
+  },
+  {
+    "name": "808_CH",
+    "id": 154,
+    "controls": [
+      "TUNE",
+      "DEC",
+      "DRIV",
+      "DIST",
+      "LEV"
+    ],
+    "defaults": [
+      64,
+      47,
+      0,
+      0,
+      64,
+      64,
+      64,
+      64
+    ]
+  },
+  {
+    "name": "808_OH",
+    "id": 155,
+    "controls": [
+      "TUNE",
+      "DEC",
+      "DRIV",
+      "DIST",
+      "LEV"
+    ],
+    "defaults": [
+      64,
+      74,
+      0,
+      0,
+      64,
+      64,
+      64,
+      64
+    ]
+  },
+  {
+    "name": "808_CY",
+    "id": 156,
+    "controls": [
+      "TUNE",
+      "DEC",
+      "DRIV",
+      "DIST",
+      "LEV"
+    ],
+    "defaults": [
+      64,
+      70,
+      0,
+      0,
+      64,
+      64,
+      64,
+      64
+    ]
   }
 ]

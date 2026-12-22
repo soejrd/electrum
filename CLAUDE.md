@@ -21,7 +21,7 @@ Standalone sixteen-track drum machine inspired by the Elektron Machinedrum. Dais
 | `firmware/seed/` | Daisy Seed targets (libDaisy Makefile builds) |
 | `firmware/tools/` | Desktop hosts and generators (`md_live.cpp`, `gen_emulator_catalog.py`, …) |
 | `firmware/tests/` | CTest C/C++ tests |
-| `firmware/vendor-src/` | Tracked imported third-party sources (DaisySP subset, MONO2K, Hortator) with licenses/provenance |
+| `firmware/vendor-src/` | Tracked imported third-party sources (DaisySP subset, MONO2K, Hortator, 8W8 TR-808 circuits) with licenses/provenance |
 | `firmware/vendor/` | **Ignored** local toolchain checkouts (libDaisy, Arm GNU toolchain, SuperCollider). Never commit |
 | `simulator/` | Desktop emulator, no longer used by the owner: Python host (`native.py`), browser panel, shared display renderer (`display/`) and terminal regressions (`tests/`) |
 | `reference/` | Manuals, datasheets and MD voice sources; `reference/out/` holds private tables |

@@ -9,6 +9,7 @@
 #include "mix_fx.h"
 #include "mono_synth.h"
 #include "bohm_kick.h"
+#include "tr808.h"
 #include <array>
 #include <atomic>
 #include <algorithm>
@@ -271,6 +272,7 @@ public:
             for(int m=0;m<machine_count;++m){
                 if(m==2)machine_pool[t*machine_count+m]=std::make_unique<md::FmStat>();
                 else if(m==bohm_index)machine_pool[t*machine_count+m]=std::make_unique<md::BohmKick>();
+                else if(m>=tr808_first&&m<tr808_first+tr808_count)machine_pool[t*machine_count+m]=std::make_unique<md::Tr808>(m-tr808_first);
                 else if(mono_models[m]>=0)machine_pool[t*machine_count+m]=std::make_unique<md::MonoSynth>(mono_models[m]);
                 else {const char* name=machine_names[m];auto& storage=memory[t*machine_count+m];storage.resize((md::EfmBd::required_bytes(name)+sizeof(std::max_align_t)-1)/sizeof(std::max_align_t));machine_pool[t*machine_count+m]=std::make_unique<md::EfmBd>(storage.data(),storage.size()*sizeof(std::max_align_t),name);}
             }

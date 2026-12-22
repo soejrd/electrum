@@ -4,9 +4,12 @@ Program beats with the panel buttons and play them from the Seed. Encoders and t
 volume pot are not fitted yet, so the arrows do tempo and volume.
 
 - The **Seed** keeps the patterns, runs the emulator's own button rules
-  (`src/core/controller.h`) and plays through the optimized player of
-  [panel-beat](../panel-beat/README.md). `session.*` joins these and is tested on the
-  desktop; `main.cpp` is the hardware side.
+  (`src/core/controller.h`) and plays them through `player.h`: any of the 59 machines on each
+  track, then the default AMP page and the shared delay and reverb. `session.*` joins these and
+  is tested on the desktop; `main.cpp` is the hardware side.
+- `voice_pool.h` holds the voices of the pattern that plays and of the queued one. The main loop
+  builds a voice before the audio callback sees it. `machine_mix.h` has the fixed level and sends
+  of each machine. `instrument.lds` says which code and tables go to which memory.
 - `store.*` keeps projects in the Seed's flash; `flash_writer.h` does the writing.
 - The **panel** ([g0/instrument](../../g0/instrument/README.md)) reports held buttons and
   draws the screen and lights the Seed asks for (`g0/common/link.h`).
@@ -28,13 +31,16 @@ volume pot are not fitted yet, so the arrows do tempo and volume.
 | SHIFT + SETTING | **Save the project.** Everything not saved is lost without power |
 | SETTING, PROJECT | Save as, load, new, rename, write protect and delete projects |
 | SHIFT + YES / NO | Keep the pattern for now, without saving / go back to that, or else to the saved one |
+| SHIFT + SYNTH | **Choose a machine** for the track: arrows, then YES. SHIFT + YES sorts by sound or by engine; NO goes back |
 | SYNTH, TRIGGER, FILTER, FX, MOD | Look at the pages |
 
-Tracks: TRX BD SD CP CH OH CB CL MA RS CY XT, EFM BD SD HH XT, PI MT.
+A new pattern has these machines: TRX BD SD CP CH OH CB CL MA RS CY XT, EFM BD SD HH XT, PI MT.
+Each pattern keeps its own. A machine starts with its default SOURCE settings. When a pattern
+change brings another machine to a track, the old sound fades out in 1.5 ms at step one.
 
-**Not there yet:** choosing sounds, editing sounds and effects, locks, conditions and
-retriggers, and presets. Sounds, levels and sends are fixed, so the pages show
-defaults that do not all match what sounds.
+**Not there yet:** editing sounds and effects (this needs the encoders), locks, conditions and
+retriggers, and presets. The player follows the SOURCE page and its locks; levels, sends and all
+other pages are fixed, so those pages show defaults that do not all match what sounds.
 
 ## Saving
 
@@ -48,7 +54,7 @@ the projects alone.
   also stores the sixteen beats.
 - Losing power during a save leaves the project as it was before.
 - The board starts with the project that was saved or loaded last. Loading stops playback and writes one sector.
-- SETTINGS > PATTERN saves or reloads one pattern. KIT has nothing to do yet, because the sounds are fixed.
+- SETTINGS > PATTERN saves or reloads one pattern. KIT does only its machines and sounds, SEQUENCE only its steps.
 
 ## Build and load
 
@@ -67,7 +73,13 @@ else: stray bytes can hang it until the power is cycled.
 
 22 December 2026: projects and saving pass on the desktop (`tests/project_store_test.cpp` on a pretend chip, with
 power failing at every step, and `tests/instrument_panel_test.cpp`), and the program builds. **Saving, the flash
-driver and the timings above have not run on a board yet.** The rest of this section is from 14 December 2026.
+driver and the timings above have not run on a board yet.**
+
+Also 22 December 2026, desktop only: all 59 machines, the 808 voices included, can be chosen and sound, and the
+sixteen usual voices are sample for sample what the beat player of panel-beat gives. The program fits with 95% of SRAM,
+90% of ITCM and 82% of its flash space in use. **The processor load of the added machines on the board is not measured.**
+The report every ten seconds over USB (`audio| avg … peak …`) shows it. The 808 code runs from ITCM; EFM CP RS CB CY,
+TRX B2 XC, PI and M2K run from AXI SRAM. The rest of this section is from 14 December 2026, with the earlier player.
 
 Desktop (`tests/instrument_panel_test.cpp`): programs, plays, mutes, clears and switches
 patterns through button presses and draws every page. Board: both programs run.

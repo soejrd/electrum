@@ -16,7 +16,7 @@ The carrier uses a header-mounted **Daisy Seed Rev5** for audio/sequencing and *
 
 ## Firmware
 
-The macOS emulator runs sixteen tracks with 30 MD drum machines, twelve M2K synth machines and a Bohm-style kick at 44.1 kHz, with SOURCE/TRIGGER two FILTER pages, AMP, track FX, two LFOs and a mixer, locks, machine selection and mute. Run `simulator/start.sh`; the active pattern supports desktop save/reload and working-state recovery. Seed and G0B1 execution remain unvalidated.
+The macOS emulator runs sixteen tracks with 30 MD drum machines, twelve M2K synth machines, a Bohm-style kick and sixteen TR-808 voices (8W8 by A Thousand Details) at 44.1 kHz, with SOURCE/TRIGGER two FILTER pages, AMP, track FX, two LFOs and a mixer, locks, machine selection and mute. Run `simulator/start.sh`; the active pattern supports desktop save/reload and working-state recovery. Seed and G0B1 execution remain unvalidated.
 
 - [Firmware development](firmware/README.md): architecture, build and checks
 - [Emulator controls](simulator/README.md)
@@ -31,4 +31,6 @@ The macOS emulator runs sixteen tracks with 30 MD drum machines, twelve M2K synt
 
 ## License
 
-GPL-3.0, see [LICENSE](LICENSE): the firmware contains GPL-3.0 code from [MONO2K](firmware/vendor-src/mono2k/README.md) and [Hortator](firmware/vendor-src/hortator/README.md). Files marked MIT, and DaisySP, keep their own MIT notice.
+GPL-3.0, see [LICENSE](LICENSE): the firmware contains GPL-3.0 code from [MONO2K](firmware/vendor-src/mono2k/README.md) and [Hortator](firmware/vendor-src/hortator/README.md), and a modified version of the voice circuits of
+8W8 by A Thousand Details - https://github.com/athousanddetails/schwung-8W8
+(GPL-3.0 with [additional terms](firmware/vendor-src/8w8/NOTICE)). Files marked MIT, and DaisySP, keep their own MIT notice.

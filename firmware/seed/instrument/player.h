@@ -1,0 +1,152 @@
+// SPDX-License-Identifier: MIT
+#pragma once
+// Plays the pattern of the instrument: any machine on each of the sixteen tracks, through the default AMP page
+// and the shared delay and reverb. No hardware access: the same class runs in the desktop test.
+#include "../audio-test/audio_test.h" // BenchSends: shared delay and reverb
+#include "machine_mix.h"
+#include "voice_pool.h"
+
+class InstrumentPlayer {
+public:
+    static constexpr unsigned tracks=PatternGrid::tracks,block=64;
+    SoundGrid own;
+    explicit InstrumentPlayer(SoundGrid::Slow& slow):own(slow){}
+    // Request from the main loop, applied at the next block.
+    struct Request { bool play=false; std::uint8_t volume=5; std::uint16_t bpm=120; };
+    void request(Request r){wanted_.store(std::uint32_t(r.play)|std::uint32_t(r.volume)<<8|std::uint32_t(r.bpm)<<16,std::memory_order_relaxed);}
+    // Counts played steps; the low four bits are the step now sounding.
+    std::uint32_t steps_played() const {return played_.load(std::memory_order_relaxed);}
+    unsigned hits() const {return hits_;}
+    int sounding(unsigned track) const {return tracks_[track].voice?tracks_[track].voice->id:-1;}   // for tests
+
+    void init(float* delay_memory,float* reverb_memory){
+        sends_.attach(delay_memory,reverb_memory);
+        sends_.controls(md::delay_defaults,md::reverb_defaults,int(bpm_));
+        for(auto& k:tracks_)k.amp.controls(md::amp_defaults,int(bpm_));
+    }
+    void render(float* left,float* right,unsigned frames){
+        apply();
+        if(!playing_)own.turn();
+        int trig_at[tracks];std::fill_n(trig_at,tracks,-1);
+        std::uint8_t velocity[tracks],trig_step[tracks];
+        const double length=44100.*60/bpm_/4;
+        while(playing_){
+            const unsigned step=step_&15;
+            const unsigned swing=own.sides[own.live.load(std::memory_order_relaxed)].swing.load(std::memory_order_relaxed);
+            const double at=next_+(step&1?length*swing*.01:0);
+            if(at>=double(frame_+frames))break;
+            if(step==0)own.turn();
+            const unsigned f=unsigned(std::max<std::uint64_t>(std::uint64_t(at),frame_)-frame_);
+            for(unsigned t=0;t<tracks;++t)if(const int v=own.hit(t,step)){
+                trig_at[t]=int(f);velocity[t]=std::uint8_t(v);trig_step[t]=std::uint8_t(step);
+            }
+            played_.store(count_++<<4|step,std::memory_order_relaxed);
+            ++step_;next_+=length;
+        }
+        float dry[block]{},dsend[block]{},rsend[block]{},x[block];
+        const auto& sounds=own.sounds[own.live.load(std::memory_order_relaxed)];
+        for(unsigned t=0;t<tracks;++t){
+            Track& k=tracks_[t];
+            Voice* const voice=sounds.voice[t].load(std::memory_order_acquire);
+            const auto mix=[&](const Voice& v){
+                const auto& m=machine_mix[v.id];
+                for(unsigned i=0;i<frames;++i){const float y=x[i];dry[i]+=y*m.level;dsend[i]+=y*m.delay;rsend[i]+=y*m.reverb;}
+            };
+            if(voice!=k.voice){          // another machine: the old one fades out in this block
+                if(k.voice&&!k.amp.idle()){
+                    sound(k,x,frames);
+                    k.amp.process(x,frames);
+                    for(unsigned i=0;i<frames;++i)x[i]*=1-float(i+1)/float(frames);
+                    mix(*k.voice);
+                }
+                k.voice=voice;k.amp.reset();k.gate=0;k.age=0;k.base[0]=k.base[1]=~0u;
+            }
+            if(!voice)continue;
+            const std::uint32_t base[2]={sounds.source[t][0].load(std::memory_order_relaxed),sounds.source[t][1].load(std::memory_order_relaxed)};
+            md::Controls controls;std::memcpy(controls.data(),base,8);
+            if(base[0]!=k.base[0]||base[1]!=k.base[1]){k.base[0]=base[0];k.base[1]=base[1];voice->machine->set_base(controls);}
+            const bool hit=trig_at[t]>=0;
+            const unsigned at=hit?unsigned(trig_at[t]):frames;
+            sound(k,x,at);
+            if(hit){
+                md::Hit h;h.trigger.velocity=velocity[t];h.trigger.gate_samples=k.gate=std::max(1u,unsigned(length));
+                // An MD voice glides to its controls. One that was only just set up gets them all with the hit.
+                std::uint8_t lock[8];
+                for(int i=0;i<2;++i){const std::uint32_t w=sounds.lock[t][trig_step[t]][i].load(std::memory_order_relaxed);std::memcpy(lock+4*i,&w,4);}
+                for(int c=0;c<8;++c)if(lock[c]<128||k.age<settled){h.lock_mask|=std::uint8_t(1<<c);h.locks[c]=lock[c]<128?lock[c]:controls[c];}
+                voice->machine->note_on(h,controls);++hits_;
+                sound(k,x+at,frames-at);
+            }
+            if(k.age<settled)k.age+=frames;
+            if(!hit&&k.amp.idle())continue;   // adds exact zero
+            k.amp.process(x,at);
+            if(hit){k.amp.trigger(unsigned(length));k.amp.process(x+at,frames-at);}
+            mix(*voice);
+        }
+        for(unsigned i=0;i<frames;++i){
+            float dl,dr,rl,rr;
+            sends_.process(dsend[i],dsend[i],rsend[i],rsend[i],dl,dr,rl,rr);
+            gain_+=.002f*(target_-gain_);
+            left[i]=limit((dry[i]+dl+rl)*gain_);right[i]=limit((dry[i]+dr+rr)*gain_);
+        }
+        frame_+=frames;
+        own.blocks.fetch_add(1,std::memory_order_release);
+    }
+    // 44.1 -> 48 kHz, linear, as in the bench beat.
+    void output_frame(float& left,float& right){
+        left=previous_[0]+(current_[0]-previous_[0])*(phase_/160.f);
+        right=previous_[1]+(current_[1]-previous_[1])*(phase_/160.f);
+        phase_+=147;
+        if(phase_>=160){
+            phase_-=160;previous_[0]=current_[0];previous_[1]=current_[1];
+            if(out_pos_==block){render(out_[0],out_[1],block);out_pos_=0;}
+            current_[0]=out_[0][out_pos_];current_[1]=out_[1][out_pos_];++out_pos_;
+        }
+    }
+private:
+    struct Track {
+        Voice* voice=nullptr;
+        unsigned gate=0;            // samples until the note is let go
+        unsigned age=0;             // samples since this voice came, up to `settled`
+        std::uint32_t base[2]{};    // what the voice was given
+        md::Amp amp;
+    } tracks_[tracks];
+    static constexpr unsigned settled=8192;
+    static void sound(Track& k,float* x,unsigned n){
+        while(n){
+            const unsigned m=k.gate?std::min(k.gate,n):n;
+            k.voice->machine->render(x,m);
+            x+=m;n-=m;
+            if(k.gate&&!(k.gate-=m))k.voice->machine->note_off();
+        }
+    }
+    inline static constexpr float volumes[11]={0,.03f,.05f,.08f,.12f,.18f,.25f,.35f,.48f,.62f,.8f};
+    static float limit(float x){ // straight up to 0.7, then bends towards 1
+        const float a=std::fabs(x);
+        if(a<=.7f)return x;
+        const float y=1-.09f/(a-.4f);
+        return x<0?-y:y;
+    }
+    void apply(){
+        if(own.restart.exchange(false,std::memory_order_acq_rel)&&playing_){step_=0;next_=double(frame_);}
+        const std::uint32_t w=wanted_.load(std::memory_order_relaxed);
+        if(w==applied_)return;
+        applied_=w;
+        target_=volumes[std::min(w>>8&255,std::uint32_t(10))];
+        const unsigned bpm=std::clamp<unsigned>(w>>16,30,300);
+        if(bpm!=bpm_){bpm_=bpm;sends_.tempo(md::delay_defaults,int(bpm));}
+        const bool play=w&1;
+        if(play&&!playing_){step_=0;next_=double(frame_);}   // a stop keeps the tails
+        playing_=play;
+    }
+    BenchSends sends_;
+    std::atomic<std::uint32_t> wanted_{0},played_{0};
+    std::uint32_t applied_=0,count_=1;
+    unsigned step_=0,bpm_=128,hits_=0;
+    bool playing_=false;
+    std::uint64_t frame_=0;
+    double next_=0;
+    float gain_=0,target_=0;
+    float out_[2][block]{},previous_[2]{},current_[2]{};
+    unsigned out_pos_=block,phase_=0;
+};

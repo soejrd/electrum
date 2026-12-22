@@ -42,5 +42,21 @@ static const struct { unsigned char id; const char *family,*role; const char *la
  {137,"SWAV","ENS",{"PCH2","PCH3","PCH4","WAVE","PW","CHRL","CHRW","TUNE"}},
  {138,"DIGI","WAV",{"WAVE","SCAN","STIM","SYNC","BITS","DTUN","MIX2","STEP"}},
  {139,"VOX","6",{"VOC1","VOC2","V-SW","VOIC","CONS","CLEN","CVOL","TUNE"}},
- {140,"BOHM","KICK",{"PTCH","CURV","COLR","ATK","SUS","LEN","TDEC","TTON"}}
+ {140,"BOHM","KICK",{"PTCH","CURV","COLR","ATK","SUS","LEN","TDEC","TTON"}},
+ {141,"808","BD",{"TUNE","ATK","DEC","TONE","DRIV","DIST","LEV",""}},
+ {142,"808","SD",{"TUNE","DEC","SNAP","DRIV","DIST","LEV","",""}},
+ {143,"808","LT",{"TUNE","DEC","DRIV","DIST","LEV","","",""}},
+ {144,"808","MT",{"TUNE","DEC","DRIV","DIST","LEV","","",""}},
+ {145,"808","HT",{"TUNE","DEC","DRIV","DIST","LEV","","",""}},
+ {146,"808","LC",{"TUNE","DEC","DRIV","DIST","LEV","","",""}},
+ {147,"808","MC",{"TUNE","DEC","DRIV","DIST","LEV","","",""}},
+ {148,"808","HC",{"TUNE","DEC","DRIV","DIST","LEV","","",""}},
+ {149,"808","RS",{"TUNE","DEC","DRIV","DIST","LEV","","",""}},
+ {150,"808","CL",{"TUNE","DEC","DRIV","DIST","LEV","","",""}},
+ {151,"808","MA",{"TUNE","ATK","DEC","DRIV","DIST","LEV","",""}},
+ {152,"808","CP",{"TUNE","DEC","DRIV","DIST","LEV","","",""}},
+ {153,"808","CB",{"TUNE","DEC","DRIV","DIST","LEV","","",""}},
+ {154,"808","CH",{"TUNE","DEC","DRIV","DIST","LEV","","",""}},
+ {155,"808","OH",{"TUNE","DEC","DRIV","DIST","LEV","","",""}},
+ {156,"808","CY",{"TUNE","DEC","DRIV","DIST","LEV","","",""}}
 };

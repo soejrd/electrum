@@ -2,7 +2,7 @@
 // Also carries the panel firmware and the loader commands of ../g0-flasher.
 #include "../g0-flasher/panel_loader.h"
 #include "util/CpuLoadMeter.h"
-#include "../panel-beat/beat_player.h"
+#include "player.h"
 #include "session.h"
 #include "flash_writer.h"
 #include <cstdlib>
@@ -10,14 +10,15 @@
 #include <new>
 
 static daisy::CpuLoadMeter load;
-alignas(BeatPlayer) static unsigned char player_storage[sizeof(BeatPlayer)]; // built after the tables are in SDRAM
-static BeatPlayer* player = nullptr;
+alignas(InstrumentPlayer) static unsigned char player_storage[sizeof(InstrumentPlayer)]; // built after the tables are in SDRAM
+static InstrumentPlayer* player = nullptr;
+static SoundGrid::Slow DSY_SDRAM_BSS slow_voices;
 static float DSY_SDRAM_BSS delay_memory[BenchSends::delay_floats];
 static float DTCM_MEM_SECTION reverb_memory[BenchSends::reverb_floats];
 static PanelInstrument::Memory DSY_SDRAM_BSS pattern_memory;
 alignas(PanelSession) static unsigned char DSY_SDRAM_BSS session_storage[sizeof(PanelSession)]; // main loop only
 static constexpr size_t block_size = 68; // 62 or 63 engine frames
-static_assert(block_size*147<=BeatPlayer::block*160);
+static_assert(block_size*147<=InstrumentPlayer::block*160);
 
 #include "../panel-beat/memory_setup.h"
 
@@ -118,20 +119,18 @@ int main() {
     seed.SetAudioSampleRate(daisy::SaiHandle::Config::SampleRate::SAI_48KHZ);
     seed.SetAudioBlockSize(block_size);
     panel.init();
-    player = new(player_storage) BeatPlayer;
-    const bool ready = player->init(delay_memory, reverb_memory);
+    player = new(player_storage) InstrumentPlayer(slow_voices);
+    player->init(delay_memory, reverb_memory);
     PanelSession& session = *new(session_storage) PanelSession(pattern_memory, player->own, flash_writer);
     flash_writer.init();
     session.init();
     load.Init(seed.AudioSampleRate(), block_size);
     static daisy::GPIO headphones;
-    if(ready) {
-        seed.StartAudio(audio);
-        flash_writer.sounding = true;
-        seed.DelayMs(300);
-        headphones.Init(daisy::seed::D7, daisy::GPIO::Mode::OUTPUT); // PAM8908 enable, after the codec runs
-        headphones.Write(true);
-    }
+    seed.StartAudio(audio);
+    flash_writer.sounding = true;
+    seed.DelayMs(300);
+    headphones.Init(daisy::seed::D7, daisy::GPIO::Mode::OUTPUT); // PAM8908 enable, after the codec runs
+    headphones.Write(true);
     static std::uint8_t lights[LINK_LIGHT_BYTES] = {};
     std::uint8_t screen[LINK_SCREEN_BYTES] = {};
     std::uint32_t lights_at = 0, screen_at = 0, reported = daisy::System::GetNow(), longest = 0, last = daisy::System::GetUs(), tap_until = 0;
@@ -153,7 +152,7 @@ int main() {
         session.held(panel_switches | computer_switches, now);
         if(panel_look[0] >= 0) { session.panel_look(panel_look[0], panel_look[1], panel_look[2], panel_look[3]); panel_look[0] = -1; }
         session.tick(player->steps_played() & 15u, now);
-        player->request({std::uint8_t(session.instrument().playing() ? BeatPlayer::own_beat : 0), std::uint8_t(session.volume()),
+        player->request({session.instrument().playing(), std::uint8_t(session.volume()),
                          std::uint16_t(session.instrument().look().tempo)});
         seed.SetLed(session.instrument().playing() ? (player->steps_played() & 3u) == 0 : now_ms % 1000 < 100);
         const bool listening = heard_at && now_ms - heard_at < 2000 && !loading; // only an instrument panel reports
@@ -175,9 +174,8 @@ int main() {
         }
         if(now_ms - reported >= 10000) {
             reported = now_ms;
-            if(ready) say("audio| avg %d%% peak %d%% hits %u  panel reports %u damaged %u  longest loop %u us", int(load.GetAvgCpuLoad() * 100),
+            say("audio| avg %d%% peak %d%% hits %u  panel reports %u damaged %u  longest loop %u us", int(load.GetAvgCpuLoad() * 100),
                                      int(load.GetMaxCpuLoad() * 100), player->hits(), unsigned(reports), unsigned(damaged), unsigned(longest));
-            else say("audio| VOICES FAILED TO START");
             load.Reset(); reports = damaged = longest = 0;
         }
         if(!line_ready) continue;

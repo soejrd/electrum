@@ -15,18 +15,18 @@ const centerP = (fb, cx, y, s, on = 1) => textP(fb, cx - idiv(textPWidth(s), 2),
 // ---- catalogue ----
 const SHORT = {BD: 'KICK', B2: 'KICK 2', SD: 'SNARE', XT: 'TOM', MT: 'TOM', CP: 'CLAP', RS: 'RIM', CB: 'COWBELL', CH: 'CL HAT', OH: 'OP HAT', HH: 'HIHAT',
   CY: 'CYMBAL', RC: 'RIDE', CC: 'CRASH', MA: 'MARACAS', CL: 'CLAVES', XC: 'CONGA', ML: 'METAL',
-  STAT: 'STATIC', PAR: 'PARALLEL', DYN: 'DYNAMIC', SIN: 'SINE', NOIS: 'NOISE', PERC: 'PERC', 6581: '6581', SAW: 'SAW', PUL: 'PULSE', ENS: 'ENSEMBLE', WAV: 'WAVE', 6: 'VOX 6', KICK: 'KICK'};
-const CAT_OF = r => ['BD', 'B2', 'KICK'].includes(r) ? 'KICK' : r === 'SD' ? 'SNARE' : ['XT', 'MT', 'XC'].includes(r) ? 'TOM' : ['CH', 'OH', 'HH'].includes(r) ? 'HAT'
-  : ['CY', 'RC', 'CC'].includes(r) ? 'CYMBAL' : ['CP', 'RS', 'CB', 'MA', 'CL', 'ML'].includes(r) ? 'PERC' : 'SYNTH';
-const FAM_ORDER = ['TRX', 'EFM', 'PI', 'BOHM', 'FM+', 'GND', 'SID', 'SWAV', 'DIGI', 'VOX'];
-const isMD = f => ['TRX', 'EFM', 'PI'].includes(f);
+  STAT: 'STATIC', PAR: 'PARALLEL', DYN: 'DYNAMIC', SIN: 'SINE', NOIS: 'NOISE', PERC: 'PERC', 6581: '6581', SAW: 'SAW', PUL: 'PULSE', ENS: 'ENSEMBLE', WAV: 'WAVE', LT: 'LO TOM', HT: 'HI TOM', LC: 'LO CONGA', MC: 'MD CONGA', HC: 'HI CONGA', 6: 'VOX 6', KICK: 'KICK'};
+const CAT_OF = r => ['BD', 'B2', 'KICK'].includes(r) ? 'KICK' : r === 'SD' ? 'SNARE' : ['XT', 'MT', 'XC', 'LT', 'HT'].includes(r) ? 'TOM' : ['CH', 'OH', 'HH'].includes(r) ? 'HAT'
+  : ['CY', 'RC', 'CC'].includes(r) ? 'CYMBAL' : ['CP', 'RS', 'CB', 'MA', 'CL', 'ML', 'LC', 'MC', 'HC'].includes(r) ? 'PERC' : 'SYNTH';
+const FAM_ORDER = ['TRX', 'EFM', 'PI', '808', 'BOHM', 'FM+', 'GND', 'SID', 'SWAV', 'DIGI', 'VOX'];
+const isMD = f => ['TRX', 'EFM', 'PI', '808'].includes(f);
 const M = machines.map(m => ({id: m.id, fam: m.family, role: m.role, short: SHORT[m.role] || m.role,
   cat: m.family === 'BOHM' ? 'KICK' : isMD(m.family) ? CAT_OF(m.role) : 'SYNTH', eng: isMD(m.family) ? m.family : 'M2K'}))
   .sort((a, b) => FAM_ORDER.indexOf(a.fam) - FAM_ORDER.indexOf(b.fam) || a.id - b.id);
 const byId = id => M.find(m => m.id === id);
 export const SORTS = {
   SOUND: {tabs: ['KICK', 'SNARE', 'TOM', 'HAT', 'CYMBAL', 'PERC', 'SYNTH'], key: m => m.cat},
-  ENGINE: {tabs: ['TRX', 'EFM', 'PI', 'M2K'], key: m => m.eng},
+  ENGINE: {tabs: ['TRX', 'EFM', 'PI', '808', 'M2K'], key: m => m.eng},
 };
 // one continuous strip, ordered tab by tab
 const strip = sort => SORTS[sort].tabs.flatMap(tab => M.filter(m => SORTS[sort].key(m) === tab));

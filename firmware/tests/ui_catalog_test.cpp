@@ -15,12 +15,13 @@ int main(){
         for(int v:seen)assert(v==1);
     }
     auto sound=ui::strip(0);   // SOUND: the KICK tab holds every engine's kick, TRX first, BOHM last
-    const char* kicks[]={"TRX_BD","TRX_B2","EFM_BD","PI_BD","BOHM_KICK"};
-    for(int i=0;i<5;++i)assert(sound.items[i]==find(kicks[i]));
+    const char* kicks[]={"TRX_BD","TRX_B2","EFM_BD","PI_BD","808_BD","BOHM_KICK"};
+    for(int i=0;i<6;++i)assert(sound.items[i]==find(kicks[i]));
     assert(ui::tab_of(find("FM+STAT"),0)==6&&ui::tab_of(find("PI_RC"),0)==4&&ui::tab_of(find("EFM_HH"),0)==3&&ui::tab_of(find("TRX_CP"),0)==5);
-    auto engine=ui::strip(1);  // ENGINE: TRX, EFM, PI, then M2K starting with BOHM
-    assert(engine.items[0]==find("TRX_BD")&&ui::tab_of(find("BOHM_KICK"),1)==3);
-    assert(engine.items[engine.position(find("PI_HH"))+1]==find("BOHM_KICK"));
+    auto engine=ui::strip(1);  // ENGINE: TRX, EFM, PI, 808, then M2K starting with BOHM
+    assert(engine.items[0]==find("TRX_BD")&&ui::tab_of(find("BOHM_KICK"),1)==4);
+    assert(engine.items[engine.position(find("PI_HH"))+1]==find("808_BD")&&engine.items[engine.position(find("808_CY"))+1]==find("BOHM_KICK"));
+    assert(ui::tab_of(find("808_HT"),0)==2&&ui::tab_of(find("808_LC"),0)==5&&ui::tab_of(find("808_OH"),0)==3);
     assert(engine.items[engine.position(find("BOHM_KICK"))+1]==find("FM+STAT"));
     unsigned seed=1;int distinct=0;char last[ui::name_length]={};
     for(int n=0;n<200;++n){
