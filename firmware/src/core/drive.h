@@ -9,23 +9,21 @@
 namespace md {
 class Drive {
 public:
-    enum Type { Soft, Scream, Dist, Fuzz, Fold, Hard, types };
+    enum Type { Over, Rat, Fuzz, Fold, types };
     struct Shape {
         float pre_hz,pre_low,pre_high;       // gains below and above the split, before the clipper
-        float least,most;                    // gain at DRIVE 1 and 127
+        float least,most;                    // gain at DRIVE 0 and 127; rises with the square, as DIST of TRX-B2 does (1 to 118)
         float post_hz,post_high;             // gain above the split, after the clipper
         float clean;                         // input added after the clipper
     };
     static constexpr Shape shapes[types]={
-        {1500,1.f,1.7f, .8f,12.f, 1500,.59f, 0},      // SOFT: tape, the highs saturate first and are turned back after
-        {720,0.f,1.f, 6.f,60.f, 3000,.35f, 1.6f},      // SCRM: only the mids clip, the clean low end stays (Tube Screamer)
-        {1500,1.f,3.f, 1.5f,60.f, 3200,.2f, 0},       // DIST: treble into two diodes, dark after them (RAT)
-        {2500,1.f,.9f, 3.f,100.f, 3000,.35f, 0},      // FUZZ: lopsided, and starved by loud hits
-        {4000,1.f,.6f, .9f,12.f, 9000,.6f, 0},        // FOLD: sine folder
-        {110,.6f,1.f, 1.f,24.f, 20000,1.f, 0},        // HARD: clean clipping, bright
+        {150,.8f,1.f, .7f,120.f, 6000,.7f, 0},        // OVER: soft knee when low, close to a square at the top
+        {1500,1.f,3.f, 1.f,240.f, 3200,.3f, 0},       // RAT: treble into two diodes, dark after them
+        {2500,1.f,.9f, 2.f,600.f, 4000,.45f, 0},      // FUZZ: lopsided, and starved by loud hits
+        {4000,1.f,.6f, .8f,40.f, 9000,.6f, 0},        // FOLD: sine folder
     };
     static constexpr int points=9;
-    // Level in dB at DRIVE 0, 16 ... 128 that keeps drum hits as loud as they came in (tools/drive_measure.cpp).
+    // Level in dB at DRIVE 0, 16 ... 128: as loud as the dry voices at 0, rising to 4 dB more (tools/drive_measure.cpp).
     static constexpr float level[types][points]={
 #include "drive_levels.inc"
     };
@@ -40,9 +38,10 @@ public:
         on_=drive>0;type_=type<0?0:type>=types?types-1:type;
         const Shape& s=shapes[type_];
         const float d=float(drive)/127.f;
-        gain_=s.least*fast::pow(s.most/s.least,d);
+        gain_=s.least+(s.most-s.least)*d*d;
         pre_a_=pole(s.pre_hz);post_a_=pole(s.post_hz);
-        bias_=float(bias-64)/64.f*.8f;rest_=mean(type_,bias_,bias_);
+        bias_=float(bias-64)/64.f*.8f*__builtin_sqrtf(fast::max(1,gain_));   // so that it still counts at the top
+        rest_=mean(type_,bias_,bias_);
         const float at=float(drive)/16.f;const int i=int(at);
         const float db=level[type_][i]+(level[type_][i+1<points?i+1:i]-level[type_][i])*(at-float(i));
         out_=fast::exp2(db*(1/6.0206f));
@@ -52,8 +51,7 @@ public:
     }
     void process(float* io,unsigned n){
         if(on_)switch(type_){
-            case Soft:run<Soft>(io,n);break;case Scream:run<Scream>(io,n);break;case Dist:run<Dist>(io,n);break;
-            case Fuzz:run<Fuzz>(io,n);break;case Fold:run<Fold>(io,n);break;default:run<Hard>(io,n);
+            case Over:run<Over>(io,n);break;case Rat:run<Rat>(io,n);break;case Fuzz:run<Fuzz>(io,n);break;default:run<Fold>(io,n);
         }
         if(tone_on_)for(unsigned i=0;i<n;++i){
             const float x=io[i];tone_lp_+=tone_a_*(x-tone_lp_);
@@ -66,8 +64,7 @@ public:
         const auto bend=[&](float p,float q){return (p+q)/(root(p)+root(q));};
         const float mid=.5f*(a+b),d=b-a,wide=__builtin_fabsf(d);
         switch(type){
-        case Soft:return bend(a,b);
-        case Scream:case Dist:return .7f*bend(a,b)+.3f*bend(a*.12f,b*.12f);       // diodes: a knee, then a slow rise
+        case Rat:return .7f*bend(a,b)+.3f*bend(a*.12f,b*.12f);       // diodes: a knee, then a slow rise
         case Fuzz:{
             constexpr float k=1.8f;
             if(a>=0&&b>=0)return bend(a,b);
@@ -80,13 +77,11 @@ public:
             const float h=.5f*d,sinc=wide<.02f?1.f:fast::sin_turns(h*.15915494f)/h;
             return fast::sin_turns(mid*.15915494f)*sinc;
         }
-        default:{
-            const auto inside=[](float v){return __builtin_fabsf(v)<=1;};
-            if(inside(a)&&inside(b))return mid;
+        default:{                             // y(2-|y|), flat from 1: one step of the Digitakt II's curve, which takes three
             if(a>=1&&b>=1)return 1;
             if(a<=-1&&b<=-1)return -1;
-            if(wide<.02f)return fast::clamp(mid,-1,1);
-            const auto area=[&](float v){return inside(v)?.5f*v*v:__builtin_fabsf(v)-.5f;};
+            if(wide<.02f){const float m=fast::clamp(mid,-1,1);return m*(2-__builtin_fabsf(m));}
+            const auto area=[](float v){v=__builtin_fabsf(v);return v<1?v*v*(1-v*(1/3.f)):v-1/3.f;};
             return (area(b)-area(a))/d;
         }}
     }
@@ -104,7 +99,7 @@ private:
             float y=low*pre+high*(x-pre)+bias_;
             if(type==Fuzz){                  // a loud hit charges the input capacitor and pushes the bias away
                 const float a=__builtin_fabsf(x);
-                env+=(a>env?.03f:.0006f)*(a-env);y-=.35f*gain*env;
+                env+=(a>env?.03f:.0006f)*(a-env);y-=.1f*gain*env;
             }
             // Cubic half-way point, the clipper over both halves, then a seven-tap half-band filter back down.
             const float half=(9*(y2+y1)-y3-y)*(1/16.f);

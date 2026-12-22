@@ -1,10 +1,7 @@
 // SPDX-License-Identifier: MIT
-// The drive the instrument has (TrackInsert, taken from mix_fx.h by build.sh) and the new one (core/drive.h) over one loop.
+// The drive of the last listening round (taken from git by build.sh) and the new one (core/drive.h) over one loop.
 #include "core/drive.h"
-namespace md {
-struct FxValues { int v[8];int operator[](int i)const{return v[i];} };
-#include "insert.inc"
-}
+#include "last.inc"
 float std::exp(float x){return md::fast::exp(x);}
 float std::exp2(float x){return md::fast::exp2(x);}
 float std::pow(float a,float b){return md::fast::pow(a,b);}
@@ -21,7 +18,8 @@ float* lab_fade(){return fade;}
 float* lab_out(int which){return wet[which];}
 void lab_render(unsigned n,int type,int drive,int bias,int tone){
     if(n>most)n=most;
-    md::TrackInsert now;now.reset();now.controls({{0,drive,bias,0,0,tone,type,0}});loop(now,wet[0],n);
+    constexpr int before[]={last::Drive::Soft,last::Drive::Dist,last::Drive::Fuzz,last::Drive::Fold};
+    last::Drive now;now.controls(drive,bias,tone,before[type&3]);now.reset();loop(now,wet[0],n);
     md::Drive fresh;fresh.controls(drive,bias,tone,type);fresh.reset();loop(fresh,wet[1],n);
 }
 }

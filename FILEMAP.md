@@ -50,6 +50,6 @@
 | `simulator/README.md` | Emulator launch and controls |
 | `simulator/display/README.md` | Shared display renderer and binary contract |
 | `simulator/voice-lab/` | Browser A/B of a voice: desktop (exact) against the trimmed Seed build, with knobs, crossfader and A−B ([use](simulator/voice-lab/README.md)) |
-| `simulator/drive-ab/` | Drive section of the Filter A/B listening page: the drive types now against the new ones in `core/drive.h`, built with `build.sh` |
+| `simulator/drive-ab/` | Drive section of the Filter A/B listening page: the drive types of the last round against the ones in `core/drive.h`, built with `build.sh` |
 | `reference/` | Source voices, manuals and datasheets |
 | `docs/archive/` | Historical hardware/prototype evidence; not current instructions |

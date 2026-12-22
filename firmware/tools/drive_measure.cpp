@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Measures the candidate drive types (core/drive.h) against the ones the instrument has (TrackInsert) and against the
-// diode circuits of a Tube Screamer and a RAT, solved at 16 times the sample rate.
+// diode circuit of a RAT, solved at 16 times the sample rate.
 //   drive_measure levels         the table core/drive_levels.inc (build with it, then run again: it corrects itself)
 //   drive_measure clips <folder> a loop of every machine for the listening page, 16-bit mono, as it enters the drive;
 //                                fade-<n>.wav, the AMP envelope that follows the drive; voices.json, their levels
@@ -16,7 +16,8 @@
 #include <vector>
 using Clip=std::vector<float>;
 constexpr double pi=3.14159265358979323846,fs=44100;
-constexpr const char* type_names[]={"SOFT","SCRM","DIST","FUZZ","FOLD","HARD"};
+constexpr const char* type_names[]={"OVER","RAT","FUZZ","FOLD"};
+constexpr int old_type[]={0,2,3,4};
 constexpr unsigned step=5168,length=32*step;   // two bars of sixteenths at 128 bpm
 struct Part { const char* name;const char* machine;unsigned hits[2];int control,value; };
 constexpr Part parts[]={
@@ -55,7 +56,7 @@ static double loud(const Clip& x){
     return 10*std::log10(sum/double(x.size())+1e-20);
 }
 static Clip fresh(Clip x,int type,int drive,int bias=64){md::Drive d;d.controls(drive,bias,64,type);d.reset();for(std::size_t i=0;i<x.size();i+=64)d.process(&x[i],unsigned(std::min<std::size_t>(64,x.size()-i)));return x;}
-static Clip present(Clip x,int type,int drive,int bias=64){md::TrackInsert d;d.controls({{0,drive,bias,0,0,64,type,0}});for(std::size_t i=0;i<x.size();i+=64)d.process(&x[i],unsigned(std::min<std::size_t>(64,x.size()-i)));return x;}
+static Clip present(Clip x,int type,int drive,int bias=64){md::TrackInsert d;d.controls({{0,drive,bias,0,0,64,old_type[type],0}});for(std::size_t i=0;i<x.size();i+=64)d.process(&x[i],unsigned(std::min<std::size_t>(64,x.size()-i)));return x;}
 // Everything that is not a harmonic of the sine, against all of it.
 template<class F> static double alias(F&& drive){
     constexpr int n=8820;   // 5 Hz bins; 3155 Hz does not divide the sample rate, so aliases miss its harmonics
@@ -67,7 +68,7 @@ template<class F> static double alias(F&& drive){
     return 10*std::log10(std::max(all-own,1e-20)/all);
 }
 // The clipping stage alone, 1 = half a volt. Implicit steps, Newton for the diodes.
-static Clip circuit(const Clip& x,int type,float gain){
+static Clip circuit(const Clip& x,float gain){
     constexpr int over=16;const double h=1/(fs*over),is=2.52e-9,vt=.0454,volt=.5;
     double v=0,held=0,before=0;Clip out(x.size());
     double down=0;
@@ -75,10 +76,7 @@ static Clip circuit(const Clip& x,int type,float gain){
         for(int k=1;k<=over;++k){
             const double in=volt*(before+(x[i]-before)*k/over);
             double drive,g,c;
-            if(type==md::Drive::Scream){          // 4.7k and 47n to ground; 51p, the pot and two diodes in the feedback
-                const double r=4700,cap=47e-9;held+=(in-held)*h/(r*cap+h);
-                drive=(in-held)/r;g=1/(gain*r);c=51e-12;
-            }else{held+=(in-held)*(1-std::exp(-2*pi*1500*h));   // the amplifier's two gains, its rails, then 1k into the diodes
+            {held+=(in-held)*(1-std::exp(-2*pi*1500*h));   // the amplifier's two gains, its rails, then 1k into the diodes
                 const double y=std::clamp(gain*(held+3*(in-held)),-4.5,4.5);drive=y/1000;g=1/1000.;c=0;}
             const double old=v;
             for(int n=0;n<60;++n){const double e=std::exp(std::clamp(v/vt,-40.,40.)),f=g*v+c/h*(v-old)+is*(e-1/e)-drive,s=g+c/h+is/vt*(e+1/e),move=std::clamp(f/s,-.05,.05);v-=move;if(std::fabs(move)<1e-9)break;}
@@ -111,17 +109,22 @@ static void save(const std::string& path,const Clip& x){
     for(float v:x)u16(std::uint16_t(std::int16_t(std::lround(std::clamp(v,-1.f,1.f)*32767))));
     std::fclose(f);
 }
+static Part part_of(int m){
+    const std::string name=md::machine_names[m],end=name.substr(name.find_first_of("_+")+1);
+    const auto is=[&](std::initializer_list<const char*> l){for(const char* e:l)if(end==e)return true;return false;};
+    Part p{"",md::machine_names[m],{0x0448,0x2448},-1,0};                                            // toms, bells, cymbals
+    if(is({"BD","KICK","B2"}))p.hits[0]=0x1111,p.hits[1]=0x5111;
+    else if(is({"SD","CP","RS","CL","NOIS"}))p.hits[0]=0x1010,p.hits[1]=0x9010;
+    else if(is({"CH","HH","MA"}))p.hits[0]=0x5555,p.hits[1]=0xD555;
+    else if(name.find("SWAV")==0||name.find("FM+")==0||is({"6581","SIN","WAV","6"}))p.hits[0]=0x2449,p.hits[1]=0x1249;
+    return p;
+}
+static Clip faded(Clip x,const Clip& fade){for(std::size_t i=0;i<x.size();++i)x[i]*=fade[i];return x;}
 static void clips_of_all(const std::string& folder){
     FILE* list=std::fopen((folder+"/voices.json").c_str(),"w");if(!list){std::perror("voices.json");std::exit(1);}
     const char* comma="[";std::vector<unsigned> patterns;
     for(int m=0;m<md::machine_count;++m){
-        const std::string name=md::machine_names[m],end=name.substr(name.find_first_of("_+")+1);
-        const auto is=[&](std::initializer_list<const char*> l){for(const char* e:l)if(end==e)return true;return false;};
-        Part p{"",md::machine_names[m],{0x0448,0x2448},-1,0};                                            // toms, bells, cymbals
-        if(is({"BD","KICK","B2"}))p.hits[0]=0x1111,p.hits[1]=0x5111;
-        else if(is({"SD","CP","RS","CL","NOIS"}))p.hits[0]=0x1010,p.hits[1]=0x9010;
-        else if(is({"CH","HH","MA"}))p.hits[0]=0x5555,p.hits[1]=0xD555;
-        else if(name.find("SWAV")==0||name.find("FM+")==0||is({"6581","SIN","WAV","6"}))p.hits[0]=0x2449,p.hits[1]=0x1249;
+        const std::string name=md::machine_names[m];const Part p=part_of(m);
         Clip fade;const Clip x=play(p,&fade);std::printf("%-10s peak %.3f%s\n",name.c_str(),double(raw_peak),raw_peak>1e-4f?"":"  silent, left out");
         if(raw_peak<=1e-4f)continue;
         std::string file=name;for(char& c:file)if(c=='+')c='-';
@@ -135,32 +138,35 @@ static void clips_of_all(const std::string& folder){
 int main(int argc,char** argv){
     const std::string mode=argc>1?argv[1]:"";
     if(mode=="clips"&&argc>2){clips_of_all(argv[2]);return 0;}
-    std::vector<Clip> clips;for(const auto& p:parts)clips.push_back(play(p));
     if(mode=="levels"){
-        for(int t=0;t<6;++t){
+        std::vector<Clip> all,fades;std::vector<double> dry;
+        for(int m=0;m<md::machine_count;++m){Clip fade,x=play(part_of(m),&fade);for(float& v:x)v*=raw_peak/.7f;fades.push_back(fade);dry.push_back(loud(faded(x,fade)));all.push_back(std::move(x));}
+        for(int t=0;t<md::Drive::types;++t){
             std::printf("{");
-            for(int p=0;p<9;++p){const int d=std::clamp(p*16,1,127);double off=0;for(const auto& c:clips)off+=loud(c)-loud(fresh(c,t,d));std::printf("%s%.2ff",p?",":"",double(md::Drive::level[t][p])+off/double(clips.size()));}
+            for(int p=0;p<md::Drive::points;++p){const int d=std::clamp(p*16,1,127);double off=0;for(std::size_t i=0;i<all.size();++i)off+=dry[i]-loud(faded(fresh(all[i],t,d),fades[i]));std::printf("%s%.2ff",p?",":"",double(md::Drive::level[t][p])+4*d/127.+off/double(all.size()));}
             std::printf("},\n");
         }
         return 0;
     }
+    std::vector<Clip> clips;for(const auto& p:parts)clips.push_back(play(p));
     std::puts("loudness against the dry sound, dB (now | new), DRIVE 20 64 127");
-    for(int t=0;t<6;++t)for(std::size_t i=0;i<clips.size();++i){
+    for(int t=0;t<md::Drive::types;++t)for(std::size_t i=0;i<clips.size();++i){
         std::printf("%s %-6s",type_names[t],parts[i].name);const double dry=loud(clips[i]);
         for(int d:{20,64,127})std::printf("  %6.1f | %5.1f",loud(present(clips[i],t,d))-dry,loud(fresh(clips[i],t,d))-dry);
         float peak=0;for(float v:fresh(clips[i],t,127,100)){if(!std::isfinite(v)){std::puts("NOT FINITE");return 1;}peak=std::max(peak,std::fabs(v));}
         std::printf("   peak with bias %.2f\n",peak);
     }
     std::puts("aliasing of a 3155 Hz sine, dB (now | new), DRIVE 20 64 96 127");
-    for(int t=0;t<6;++t){std::printf("%s",type_names[t]);for(int d:{20,64,96,127})std::printf("  %6.1f | %6.1f",alias([&](Clip x){return present(x,t,d);}),alias([&](Clip x){return fresh(x,t,d);}));std::puts("");}
+    for(int t=0;t<md::Drive::types;++t){std::printf("%s",type_names[t]);for(int d:{20,64,96,127})std::printf("  %6.1f | %6.1f",alias([&](Clip x){return present(x,t,d);}),alias([&](Clip x){return fresh(x,t,d);}));std::puts("");}
     std::puts("against the circuit, clipping stage only: rms error after matching the level, dB, and mean octave-band difference, dB");
-    for(int t:{md::Drive::Scream,md::Drive::Dist})for(float gain:{6.f,20.f,60.f})for(std::size_t i:{0u,1u,2u,5u}){
-        const Clip a=circuit(clips[i],t,gain);double best=1e9,at=0,g=0;Clip mine;
+    const int t=md::Drive::Rat;
+    for(float gain:{6.f,20.f,60.f})for(std::size_t i:{0u,1u,2u,5u}){
+        const Clip a=circuit(clips[i],gain);double best=1e9,at=0,g=0;Clip mine;
         for(float scale=.05f;scale<8;scale*=1.12f){const Clip b=stage(clips[i],t,gain*scale);double ab=0,bb=0,aa=0;for(std::size_t n=1;n<a.size();++n){ab+=double(a[n])*b[n];bb+=double(b[n])*b[n];aa+=double(a[n])*a[n];}const double e=10*std::log10(std::max(1e-9,1-ab*ab/(aa*bb)));if(e<best){best=e;at=scale;g=ab/bb;mine=b;}}
         std::printf("%s gain %2.0f %-6s %6.1f  %4.1f  (input x%.2f)\n",type_names[t],double(gain),parts[i].name,best,bands(a,mine,g),at);
     }
     std::puts("time on this computer, ns per sample (now | new); only the ratio means something");
-    for(int t=0;t<6;++t){
+    for(int t=0;t<md::Drive::types;++t){
         double ns[2]={1e9,1e9};
         for(int turn=0;turn<6;++turn)for(int s=0;s<2;++s){
             const auto start=std::chrono::steady_clock::now();float keep=0;

@@ -1,14 +1,14 @@
 // The drive section of the Filter A/B page. Renders the loop through both drives on every change and swaps it in place.
 {
-const types=['SOFT','SCRM','DIST','FUZZ','FOLD','HARD'];
+const types=['OVER','RAT','FUZZ','FOLD'];
 const families=[['EFM',/^EFM/],['TRX',/^TRX/],['PI',/^PI/],['808',/^808/],['Synths and the rest',/./]];
 const box=document.getElementById('drive'),$=q=>box.querySelector(q);
 const pick=(name,list)=>`<div class="row" id="drive-${name}">${list.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('')}</div>`;
 const knob=(id,name,min,max,value)=>`<label class="knob" for="drive-${id}"><span>${name}</span><input type="range" id="drive-${id}" min="${min}" max="${max}" value="${value}"><output>${value}</output></label>`;
 box.innerHTML=`<div class="row" id="drive-sound"><label for="drive-voice">Voice</label><select id="drive-voice"></select><button data-step="-1" aria-label="Previous voice">‹</button><button data-step="1" aria-label="Next voice">›</button></div>${pick('type',types)}
 ${knob('amount','DRIVE',0,127,64)}${knob('bias','BIAS',0,127,64)}${knob('tone','TONE',0,127,64)}
-<div class="row" id="drive-play"><button data-v="0" class="a">A · now</button><button data-v="1" class="b">B · new</button><button data-v="2" class="x">No drive</button><button data-v="-1">Stop</button></div>
-<div class="row"><label><input type="checkbox" id="drive-match" checked> Same loudness</label><label><input type="checkbox" id="drive-blind"> Blind: hide which is which</label></div>
+<div class="row" id="drive-play"><button data-v="0" class="a">A · last round</button><button data-v="1" class="b">B · new</button><button data-v="2" class="x">No drive</button><button data-v="-1">Stop</button></div>
+<div class="row"><label><input type="checkbox" id="drive-match"> Same loudness</label><label><input type="checkbox" id="drive-blind"> Blind: hide which is which</label></div>
 <div class="note" id="drive-note" role="status">Loading…</div>`;
 const note=$('#drive-note'),blind=$('#drive-blind'),match=$('#drive-match');
 let voices=[],order=[],dry=null,fade=null,wanted=0,type=0,heard=1,flip=false,on=false,context,x,playing=null,timer=0;
@@ -50,7 +50,7 @@ function render(){
   const gains=match.checked?levels.map(l=>levels[2]/l):[1,1,1];
   let peak=0;parts.forEach((p,i)=>{for(const v of p)peak=Math.max(peak,Math.abs(v)*gains[i]);});
   const all=Math.min(.95/peak,.15/levels[2]);   // as loud for every voice
-  if(!blind.checked&&value('amount'))note.textContent=`Before matching, A is ${(20*Math.log10(levels[0]/levels[2])).toFixed(1)} dB and B is ${(20*Math.log10(levels[1]/levels[2])).toFixed(1)} dB against no drive.`;
+  if(!blind.checked&&value('amount'))note.textContent=`${match.checked?'Before matching, ':''}A is ${(20*Math.log10(levels[0]/levels[2])).toFixed(1)} dB and B is ${(20*Math.log10(levels[1]/levels[2])).toFixed(1)} dB against no drive.`;
   else note.textContent=blind.checked?'X and Y are shuffled. Untick Blind to see which was which.':'DRIVE at 0 is off, so A and B are the same.';
   return {parts,gains:gains.map(g=>g*all)};
 }
@@ -68,7 +68,7 @@ function silence(now){if(!playing)return;const p=playing;p.out.gain.cancelSchedu
 function hear(){playing.taps.forEach((t,i)=>t.gain.setTargetAtTime(i===real()?playing.gains[i]:0,context.currentTime,.004));}
 function changed(){clearTimeout(timer);timer=setTimeout(()=>{if(on)start();else if(dry)render();},25);}
 function stop(){on=false;if(context)silence(context.currentTime);mark('play',-1);}
-const names=()=>{const b=box.querySelectorAll('#drive-play button');[['A · now','a'],['B · new','b']].forEach(([n,c],i)=>{b[i].textContent=blind.checked?'XY'[i]:n;b[i].className=blind.checked?'x':c;});mark('play',on?heard:-1);};
+const names=()=>{const b=box.querySelectorAll('#drive-play button');[['A · last round','a'],['B · new','b']].forEach(([n,c],i)=>{b[i].textContent=blind.checked?'XY'[i]:n;b[i].className=blind.checked?'x':c;});mark('play',on?heard:-1);};
 box.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;const row=b.parentElement.id;
   if(b.dataset.step){const n=order.length;if(n)choose(order[(order.indexOf($('#drive-voice').value)+ +b.dataset.step+n)%n]).catch(failed);return;}
@@ -85,7 +85,7 @@ box.addEventListener('click',async e=>{
 box.addEventListener('input',e=>{if(e.target.type==='range'){e.target.nextElementSibling.textContent=e.target.value;changed();}});
 match.onchange=changed;
 $('#drive-voice').onchange=e=>choose(e.target.value).catch(failed);
-blind.onchange=()=>{const was=flip;if(blind.checked)flip=Math.random()<.5;names();if(on)hear();if(dry)render();if(!blind.checked)note.textContent=`X was ${was?'B, the new one':'A, the one you have now'}.`;};
+blind.onchange=()=>{const was=flip;if(blind.checked)flip=Math.random()<.5;names();if(on)hear();if(dry)render();if(!blind.checked)note.textContent=`X was ${was?'B, the new one':'A, last round'}.`;};
 window.addEventListener('filter-start',stop);
 mark('type',0);
 }

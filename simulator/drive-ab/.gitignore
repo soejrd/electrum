@@ -1,4 +1,5 @@
 drive.wasm
 /voices/
-insert.inc
+last.inc
+last_levels.inc
 lab.o
