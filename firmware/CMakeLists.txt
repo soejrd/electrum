@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# MD controller voice UGens - standalone SuperCollider plugin.
+# Electrum voice UGens - standalone SuperCollider plugin.
 #
 # Builds one .scx/.so containing the md_voice C voices and their UGen wrappers.
 # The reference voice sources are compiled as-is; this project only adds the

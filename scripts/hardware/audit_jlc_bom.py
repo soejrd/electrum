@@ -18,7 +18,7 @@ import urllib.request
 
 def lookup(code):
     url = 'https://jlcsearch.tscircuit.com/api/search?' + urllib.parse.urlencode({'q': code, 'limit': 20, 'full': 'true'})
-    req = urllib.request.Request(url, headers={'User-Agent': 'MD-controller-BOM-audit/1.0'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'Electrum-BOM-audit/1.0'})
     with urllib.request.urlopen(req, timeout=20) as response:
         payload = json.load(response)
     matches = [x for x in payload.get('components', []) if str(x.get('lcsc')) == code[1:]]

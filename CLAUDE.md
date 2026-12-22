@@ -1,4 +1,4 @@
-# MD Controller
+# Electrum
 
 Standalone sixteen-track drum machine inspired by the Elektron Machinedrum. Daisy Seed Rev5 (STM32H750) runs audio and sequencing; an STM32G0B1RCT6 runs the panel. Hardware is largely drawn; current focus is **firmware**.
 
