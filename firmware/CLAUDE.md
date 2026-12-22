@@ -25,7 +25,7 @@ python3 simulator/tests/native_<area>.py                             # trigger, 
 - Run the emulator with `simulator/start.sh` (macOS; audio through AudioQueue) and open http://127.0.0.1:8766/simulator/.
 - Machine catalog changes: `python3 firmware/tools/gen_emulator_catalog.py`, then the display checks. The generator owns `machines.json`, `src/core/catalog.h`, the MDKIT registry and `mdkit.cmake`; do not hand-edit those.
 - Display changes: `sh simulator/display/build.sh && node simulator/display/test.mjs` (the WASM build uses Homebrew LLVM/lld; set `WASM_CC`/`WASM_LD` otherwise).
-- Which checks to run: core/DSP change → `native`; Controller/gesture/page/modal change → `native` plus all four interaction regressions (trigger, picker, mute, reconnect); storage/pattern schema → `pattern` test plus `native_storage.py`; anything touching the snapshot or display bytes → `display` too.
+- Which checks to run: core/DSP change → `native`; Controller/gesture/page/modal change → `native` plus all four interaction regressions (trigger, picker, mute, reconnect); storage/pattern schema → `pattern` test plus `native_storage.py` and `native_projects.py`; anything touching the snapshot or display bytes → `display` too.
 
 ### Daisy Seed
 

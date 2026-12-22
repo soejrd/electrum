@@ -35,6 +35,19 @@ export function packState(state) {
     bytes[122]=state.setDisplay??4;bytes[123]=state.setSaver??0;bytes[124]=state.setLeds??4;bytes[125]=state.setColours??0;
     bytes[126]=state.slideDir??0;bytes[127]=state.slideAge??255;bytes[128]=state.slideScreen??0;bytes[129]=state.slideCursor??0;bytes[130]=state.slideFirst??0;
   }
+  // Projects and presets (display/source.h): five visible rows of a long list, reusing bytes that these views do not draw.
+  if(state.viewId===17||state.viewId===18){
+    for(let i=0;i<60;i++)bytes[i<24?12+i:26+i]=(state.rowText?.[Math.floor(i/12)]??'').charCodeAt(i%12)||32;
+    for(let r=0;r<5;r++)bytes[102+r]=state.rowFlags?.[r]??0;
+    bytes[131]=state.browseMode??0;bytes[132]=state.projects??0;
+    if(state.viewId===17&&state.setScreen===3)bytes[94]=state.nameTitle??0;
+  }
+  if(state.viewId===18){
+    const c=state.listCursor??0,f=state.listFirst??0,n=state.listCount??0;
+    bytes[92]=c&255;bytes[93]=c>>8;bytes[94]=f&255;bytes[97]=f>>8;bytes[95]=state.setConfirm?1:0;bytes[96]=state.setOk?1:0;
+    if(state.setConfirm)for(let i=0;i<12;i++)bytes[107+i]=(state.name??'').charCodeAt(i)||32;
+    else{bytes[108]=n&255;bytes[109]=n>>8;}
+  }
   return bytes;
 }
 export function renderBytes(bytes) {

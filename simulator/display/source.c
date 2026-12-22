@@ -207,6 +207,7 @@ static int render_view(const uint8_t *s,uint8_t *fb) {
     if(s[0]>=4 && s[40]==MD_VIEW_PICKER)return picker_view(fb,s);
     if(s[0]>=6 && s[40]==MD_VIEW_BOOT){boot_view(fb,s[92]|(s[93]<<8));return 0;}
     if(s[0]>=6 && s[40]==MD_VIEW_SETTINGS)return settings_view(fb,s);
+    if(s[0]>=6 && s[40]==MD_VIEW_PRESETS)return presets_view(fb,s);
     int machine=machine_of(s);
     if(machine<0) { text(fb,4,25,"UNKNOWN MACHINE",1,5); return -2; }
     header_for(fb,s,machines[machine].family,machines[machine].role);
@@ -345,6 +346,7 @@ int md_source_render(const uint8_t s[MD_DISPLAY_STATE_BYTES],uint8_t fb[MD_DISPL
     if(!result&&s[1]&&s[0]>=6&&view_of(s)!=MD_VIEW_PICKER&&view_of(s)<=MD_VIEW_SEQ)compose_pages(fb,s);
     if(result || !s[1] || s[0]<4 || !s[45])return result;
     if((s[45]==4||s[45]==5)&&s[0]>=6){step_window(fb,s,s[45]==5);return result;}
+    if(s[45]==6&&s[0]>=6){pattern_window(fb,s[107]&1,s[108],s[109],s[110]&7,s[111]|((unsigned)s[112]<<8));return result;}
     if(s[45]!=1)return -4;
     mute_window(fb,s[46]|(s[47]<<8),s[48]|(s[49]<<8),s[0]>=6&&(s[107]&1),s[0]>=6?s[108]|(s[109]<<8):0);
     return result;

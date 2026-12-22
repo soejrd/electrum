@@ -115,7 +115,7 @@ target_link_libraries(md_render PRIVATE md_voices)
 add_executable(md_bench tools/md_bench.c)
 target_link_libraries(md_bench PRIVATE md_voices)
 
-add_library(md_core STATIC src/core/track_fx.cpp vendor-src/daisysp/Filters/svf.cpp src/core/pattern.cpp src/core/engine.cpp src/core/efm_bd.cpp src/core/fm_stat.cpp src/core/mono_synth.cpp src/core/bohm_kick.cpp vendor-src/mono2k/synth.c src/md_voice_mono2k.c)
+add_library(md_core STATIC src/core/track_fx.cpp vendor-src/daisysp/Filters/svf.cpp src/core/pattern.cpp src/core/project.cpp src/core/engine.cpp src/core/efm_bd.cpp src/core/fm_stat.cpp src/core/mono_synth.cpp src/core/bohm_kick.cpp vendor-src/mono2k/synth.c src/md_voice_mono2k.c)
 target_link_libraries(md_core PUBLIC md_voices)
 target_include_directories(md_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/vendor-src/daisysp" "${CMAKE_CURRENT_SOURCE_DIR}/vendor-src/daisysp/Utility")
 target_include_directories(md_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")

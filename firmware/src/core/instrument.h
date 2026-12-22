@@ -121,13 +121,13 @@ private:
     std::atomic<int> transfer_state_{0};
     bool transfer_replace_=false;
     PatternPart transfer_part_=PatternPart::Whole;
-    int transfer_id_=0;
+    int transfer_id_=0,transfer_expects_=-1;
     // Changing to another pattern: at once when stopped, else at the first step. A track's old sound rings until the track's next hit;
     // the new machine and settings are taken over there (adopt_sound). States: 0 idle, 1 queued, 2 changed (outgoing_ is ready for the
     // control owner), 3 control owner is writing, 4 audio owner is changing.
     Pattern incoming_{},outgoing_{};
     std::atomic<int> change_state_{0},incoming_id_{-1};
-    int pattern_id_=0,outgoing_id_=0;
+    std::atomic<int> pattern_id_{0};int outgoing_id_=0;
     bool skipped_first_=false;double horizon_=0;
     std::array<bool,track_count> waiting_{},ring_mute_{};
     void adopt_sound(int t){
@@ -233,10 +233,11 @@ private:
 public:
     // Control owner submits once, then polls. The command queue establishes
     // ordering with edits; audio publishes completion before control reads data.
-    bool begin_pattern(const Pattern* replacement=nullptr,PatternPart part=PatternPart::Whole,int track=0){
+    // expects: replace only while that pattern number is playing (-1: whichever is); finish_pattern tells which one it was.
+    bool begin_pattern(const Pattern* replacement=nullptr,PatternPart part=PatternPart::Whole,int track=0,int expects=-1){
         if(transfer_state_.load()!=0||track<0||track>=track_count||int(part)<0||int(part)>16)return false;
         if(replacement&&!valid_pattern(*replacement))return false;
-        transfer_replace_=replacement!=nullptr;transfer_part_=part;transfer_track_=track;
+        transfer_replace_=replacement!=nullptr;transfer_part_=part;transfer_track_=track;transfer_expects_=expects;
         if(replacement)transfer_=*replacement;
         transfer_state_.store(1);
         if(!input({CommandKind::PatternTransfer})){transfer_state_.store(0);return false;}
@@ -253,6 +254,7 @@ public:
         int from=0;if(!change_state_.compare_exchange_strong(from,3)){from=1;if(!change_state_.compare_exchange_strong(from,3))return false;}
         incoming_=p;incoming_id_.store(id);change_state_.store(1);return true;
     }
+    int current_pattern()const{return pattern_id_.load();}   // ahead of the snapshot right after a change
     bool cancel_change(){int queued=1;return change_state_.compare_exchange_strong(queued,0);}
     // After a change: the pattern that was left, with its last edits.
     bool finish_change(Pattern& left,int& id){
@@ -330,7 +332,7 @@ public:
         while(r!=w) {
             auto c=commands[r++%commands.size()];
             if(c.kind==CommandKind::PatternTransfer){
-                if(transfer_replace_)apply_pattern(transfer_,transfer_part_,transfer_track_);
+                if(transfer_replace_&&(transfer_expects_<0||transfer_expects_==pattern_id_))apply_pattern(transfer_,transfer_part_,transfer_track_);
                 capture_pattern(transfer_);transfer_id_=pattern_id_;transfer_state_.store(2);
             }
             if(c.kind==CommandKind::FxBase||c.kind==CommandKind::FxLock){

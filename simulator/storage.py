@@ -7,6 +7,7 @@ import pathlib
 import tempfile
 
 MAX_BYTES = 256 * 1024
+BIG_BYTES = 128 * MAX_BYTES # a project holds 128 patterns; the preset library is smaller
 
 class PatternFiles:
     """Two committed generations per object; incomplete writes never replace either.
@@ -28,6 +29,20 @@ class PatternFiles:
     def close(self):
         self.lock_file.close()
 
+    @staticmethod
+    def _limit(kind):
+        return BIG_BYTES if kind.startswith('project-') or kind == 'presets' else MAX_BYTES
+
+    def exists(self, kind):
+        return any((self.directory / f'{kind}.{slot}.json').exists() for slot in (0, 1))
+
+    def kinds(self, prefix):
+        return sorted({path.name.rsplit('.', 2)[0] for path in self.directory.glob(f'{prefix}*.[01].json')})
+
+    def remove(self, kind):
+        for slot in (0, 1):
+            (self.directory / f'{kind}.{slot}.json').unlink(missing_ok=True)
+
     def _read(self, kind, validate):
         valid = []
         exists = False
@@ -37,7 +52,7 @@ class PatternFiles:
                 continue
             exists = True
             try:
-                if path.stat().st_size > MAX_BYTES:
+                if path.stat().st_size > self._limit(kind):
                     continue
                 envelope = json.loads(path.read_bytes())
                 payload = envelope['pattern'].encode('utf-8')
@@ -73,7 +88,7 @@ class PatternFiles:
         slot = 1-valid[-1][1] if valid else 0
         digest = hashlib.sha256(str(generation).encode()+b'\n'+payload).hexdigest()
         data = json.dumps(dict(generation=generation,sha256=digest,pattern=payload.decode('utf-8')),separators=(',',':')).encode()
-        if len(data) > MAX_BYTES:
+        if len(data) > self._limit(kind):
             raise ValueError('Pattern file too large')
         target = self.directory / f'{kind}.{slot}.json'
         fd, name = tempfile.mkstemp(prefix=f'.{kind}-',dir=self.directory)

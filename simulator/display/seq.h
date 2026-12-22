@@ -13,8 +13,9 @@ static const int seq_folder_start[5]={0,6,10,13,17};
 static const char *const seq_preset_names[20]={"4FLR","BACK","OFFB","8THS","16TH","SYNC","4FLR","BROKN","HALF","SYNC","BACK","GHOST","ROLL","8THS","OFFB","16TH","SWING","CLAP","TOMS","CLAVE"};
 static const int seq_preset_folder[20]={0,0,0,0,0,0,1,1,1,1,2,2,2,3,3,3,3,4,4,4};
 /* Toast IDs (state byte 99). 10 = ASSIGNED is composed from the track and its machine: "TRACK nn  FAM ROLE". */
-static const char *const toast_texts[19]={"","SEQ WRITTEN","LIVE ON","LIVE OFF","UNDONE","CLEARED","SAVED","RELOADED","NO SAVED PATTERN","STORAGE ERROR",
-    "","SORT BY SOUND","SORT BY ENGINE","RENAMED","NAME IS EMPTY","SETTING SAVED","COPIED","PASTED","NOTHING COPIED"};
+static const char *const toast_texts[27]={"","SEQ WRITTEN","LIVE ON","LIVE OFF","UNDONE","CLEARED","SAVED","RELOADED","NO SAVED PATTERN","STORAGE ERROR",
+    "","SORT BY SOUND","SORT BY ENGINE","RENAMED","NAME IS EMPTY","SETTING SAVED","COPIED","PASTED","NOTHING COPIED",
+    "LOADED","WRITE PROTECTED","EMPTY SLOT","SLOT IN USE","DELETED","PROTECTED","UNPROTECTED","PROJECT IN USE"};
 #define SEQ_TOAST_MS 1500
 static int seq_hits(int v){return (v*16+63)/127;}
 static int seq_rot(int v){return v*16/128-8;}
@@ -63,7 +64,7 @@ static void draw_toast(uint8_t *fb,const char *str,int age){
 /* Toast on its own: the SEQ page uses it, and so can menus and overlays on any other page. */
 static void toast_overlay(uint8_t *fb,const uint8_t *s){
     int id=s[99],age=s[100]|(s[101]<<8);char str[40];str[0]=0;
-    if(id<1||id>18||age>=SEQ_TOAST_MS)return;
+    if(id<1||id>26||age>=SEQ_TOAST_MS)return;
     if(id==10){
         int m=-1;for(int i=0;i<(int)(sizeof machines/sizeof *machines);i++)if(machines[i].id==s[3])m=i;
         if(m<0)return;

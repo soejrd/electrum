@@ -33,8 +33,8 @@ with tempfile.TemporaryDirectory() as directory:
     def view():return app.call('storage')['snapshot']['display']['viewId']
     try:
         initial=capture()
-        # Missing restore point is harmless and visible.
-        chord('shift','no');assert notice()==3;assert capture()==initial
+        # Without a temporary save the saved project is the restore point.
+        edit();chord('shift','no');assert notice()==2;assert capture()==initial
         chord('shift','setting');assert notice()==1
         saved=capture();edit();assert capture()!=saved
         chord('shift','no');assert notice()==2;assert capture()==saved
@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory() as directory:
         chord('trigger','no');assert capture()['sequence']['tracks'][0]['trigger']==temporary['sequence']['tracks'][0]['trigger']
         # SETTINGS > PATTERN grid, confirmation and cancel: no modal editing leaks.
         tap('setting');assert view()==17 and app.call('storage')['snapshot']['display']['setScreen']==0
-        tap('yes');assert app.call('storage')['snapshot']['display']['setScreen']==1
+        tap('down');tap('yes');assert app.call('storage')['snapshot']['display']['setScreen']==1
         tap('down');tap('yes') # KIT / SAVE, confirmation (CANCEL selected)
         assert app.call('storage')['snapshot']['display']['setConfirm']==1
         before=capture();tap('step-4');tap('yes');assert capture()==before # YES on CANCEL does nothing
@@ -55,9 +55,9 @@ with tempfile.TemporaryDirectory() as directory:
         assert app.call('storage')['snapshot']['display']['setConfirm']==0
         tap('no');tap('no');assert view()!=17 # PATTERN -> SETTINGS -> back to the page
         # Confirmed menu save and permanent menu reload are reachable physically.
-        tap('setting');tap('yes');tap('yes');tap('right');tap('yes');assert notice()==1;tap('setting');assert view()!=17
+        tap('setting');tap('down');tap('yes');tap('yes');tap('right');tap('yes');assert notice()==1;tap('setting');assert view()!=17
         menu_saved=capture();edit()
-        tap('setting');tap('yes');tap('right');tap('yes');tap('right');tap('yes');assert notice()==2;assert capture()==menu_saved
+        tap('setting');tap('down');tap('yes');tap('right');tap('yes');tap('right');tap('yes');assert notice()==2;assert capture()==menu_saved
         tap('setting');assert view()!=17
         # Track-preset reload restores sound without touching its sequence.
         edit();before_track=capture();chord('track','step-1','no')
@@ -67,9 +67,9 @@ with tempfile.TemporaryDirectory() as directory:
         before=capture()
         # Save kit preserves the permanent sequence. Save sequence preserves kit.
         app.storage_action(4)
-        disk=json.loads(app.files.load('saved',app.valid_pattern));assert disk['kit']==before['kit'];assert disk['sequence']==saved['sequence']
+        disk=app.projects._read(0)['patterns'][0];assert disk['kit']==before['kit'];assert disk['sequence']==saved['sequence']
         edit();app.command(6,value=1);flush();current=capture();app.storage_action(5)
-        disk2=json.loads(app.files.load('saved',app.valid_pattern));assert disk2['kit']==disk['kit'];assert disk2['sequence']==current['sequence']
+        disk2=app.projects._read(0)['patterns'][0];assert disk2['kit']==disk['kit'];assert disk2['sequence']==current['sequence']
         app.storage_action(7);assert capture()['kit']==disk2['kit'];assert capture()['sequence']==current['sequence']
         # Failed save cannot advance the permanent baseline or change live data.
         edit();before=capture()

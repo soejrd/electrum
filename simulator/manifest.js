@@ -20,4 +20,4 @@ export const leds=[
  ...Array.from({length:4},(_,i)=>({id:`led-bank-${i+1}`,x:1982+35*i,y:560}))
 ];
 
-export const pageLed = page => ({trigger:'led-page-1',source:'led-page-2',picker:'led-page-2',filter:'led-page-3',resonator:'led-page-3',amp:'led-page-3',fx:'led-page-4',delay:'led-page-4',reverb:'led-page-4',lfo1:'led-page-5',lfo2:'led-page-5',mixer1:'led-page-5',mixer2:'led-page-5',master:'led-page-5',compressor:'led-page-5'})[page];
+export const pageLed = page => ({trigger:'led-page-1',source:'led-page-2',picker:'led-page-2',presets:'led-page-2',filter:'led-page-3',resonator:'led-page-3',amp:'led-page-3',fx:'led-page-4',delay:'led-page-4',reverb:'led-page-4',lfo1:'led-page-5',lfo2:'led-page-5',mixer1:'led-page-5',mixer2:'led-page-5',master:'led-page-5',compressor:'led-page-5'})[page];

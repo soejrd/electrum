@@ -38,7 +38,9 @@ bool decode_pattern(const std::string&,Pattern&,std::string& error);
 }
 namespace md {
 // Restore points are portable state, separate from OS files and live DSP.
-enum class StorageAction { None, TempSave, TempReload, SaveWhole, SaveKit, SaveSequence, ReloadWhole, ReloadKit, ReloadSequence, ReloadSource, ReloadTrigger, ReloadPreset, ReloadFilter, ReloadResonator, ReloadAmp, ReloadFx, ReloadLfo1, ReloadLfo2, ReloadMixer, ReloadMaster, ReloadCompressor, ReloadDelay, ReloadReverb };
+enum class StorageAction { None, TempSave, TempReload, SaveWhole, SaveKit, SaveSequence, ReloadWhole, ReloadKit, ReloadSequence, ReloadSource, ReloadTrigger, ReloadPreset, ReloadFilter, ReloadResonator, ReloadAmp, ReloadFx, ReloadLfo1, ReloadLfo2, ReloadMixer, ReloadMaster, ReloadCompressor, ReloadDelay, ReloadReverb,
+    // With projects (project.h). slot: pattern, project or preset number; name where one is asked for.
+    SelectPattern, SaveProject, SaveProjectAs, LoadProject, NewProject, RenameProject, ProtectProject, DeleteProject, SavePreset, LoadPreset, DeletePreset };
 class PatternHistory {
     Pattern saved_{},temporary_{};
     bool has_saved_=false,has_temporary_=false;

@@ -3,7 +3,9 @@
 Items that are decided but not scheduled.
 
 ## Sequencer and controls
-- Project, bank and preset management: saving and loading beyond the pattern save and the fixed preset library.
+- Projects, banks and presets on the Seed: a flash storage adapter; the desktop has them.
+- Preset locks with the 128-preset project pool, and a kit library.
+- PRESET in grid RECORD: held TRIG+PRESET stores a step's sound.
 - Physical MASTER pot is not connected.
 - FILL button: panel test against a real pattern (only unit-tested so far).
 

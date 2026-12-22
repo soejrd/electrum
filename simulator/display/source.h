@@ -6,7 +6,7 @@
 #define MD_DISPLAY_HEIGHT 64
 #define MD_DISPLAY_BYTES 1024
 #define MD_DISPLAY_STATE_BYTES 133
-enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD_VIEW_FILTER=3, MD_VIEW_RESONATOR=4, MD_VIEW_AMP=5, MD_VIEW_FX=6, MD_VIEW_LFO1=7, MD_VIEW_LFO2=8, MD_VIEW_MIXER1=9, MD_VIEW_MIXER2=10, MD_VIEW_MASTER=11, MD_VIEW_COMPRESSOR=12, MD_VIEW_DELAY=13, MD_VIEW_REVERB=14, MD_VIEW_SEQ=15, MD_VIEW_BOOT=16, MD_VIEW_SETTINGS=17 };
+enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD_VIEW_FILTER=3, MD_VIEW_RESONATOR=4, MD_VIEW_AMP=5, MD_VIEW_FX=6, MD_VIEW_LFO1=7, MD_VIEW_LFO2=8, MD_VIEW_MIXER1=9, MD_VIEW_MIXER2=10, MD_VIEW_MASTER=11, MD_VIEW_COMPRESSOR=12, MD_VIEW_DELAY=13, MD_VIEW_REVERB=14, MD_VIEW_SEQ=15, MD_VIEW_BOOT=16, MD_VIEW_SETTINGS=17, MD_VIEW_PRESETS=18 };
 /* Byte ABI, deliberately independent of struct padding/endian on each target.
  0 version=6 (legacy 2/3/4/5 accepted); 1 connected; 2 track(1..99); 3 machine ID; 4 playing;
  5 transient edited value(0..127); 6 selected parameter(0..7,255 none);
@@ -38,8 +38,15 @@ enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD
  98 boot animation, 107..118 RENAME characters, 119 wheel direction (1 up, 2 down), 120 wheel and 121 SHIFT+YES ages (10 ms, 255 none),
 122 display level (0..9), 123 screen saver (0 OFF, 1 1 MIN, 2 5 MIN, 3 15 MIN), 124 LED level (0..9), 125 LED colours (0..7),
 126 slide direction (0 none, 1 deeper, 2 back), 127 slide age (10 ms, done at 14), 128..130 screen, cursor and first row it left.
+ SETTINGS also has screens 4 PROJECT and 5 the project slots: five visible rows of twelve characters in 12..35 and 50..85, their flags in
+ 102..106 (bit 0 used, 1 protected, 2 loaded), 131 slots mode (0 SAVE AS, 1 LOAD, 2 NEW, 3 DELETE), 132 bit 0 projects exist, 1 unsaved changes,
+ 2 protected. For screen 3, byte 94 is the title (0 RENAME, 1 SAVE AS, 2 NEW PROJECT, 3 RENAME PROJECT, 4 SAVE PRESET).
+ A confirmation on screen 5 names the project in 107..118.
+ PRESETS (view 18, v6): 92..93 cursor, 94 and 97 first row (low, high), 108..109 count, 95 delete confirmation (name in 107..118), 96 confirm on OK; rows as above.
+ PATTERN window (window ID 6, v6): 107 waiting for a bank, 108 queued pattern (255 none), 109 playing pattern, 110 bank, 111..112 patterns with steps.
  toast on any view: 99 id (0 none, 1 SEQ WRITTEN, 2 LIVE ON, 3 LIVE OFF, 4 UNDONE, 5 CLEARED, 6 SAVED, 7 RELOADED, 8 NO SAVED PATTERN, 9 STORAGE ERROR,
- 10 ASSIGNED = "TRACK nn  FAM ROLE" from bytes 2/3, 11 SORT BY SOUND, 12 SORT BY ENGINE, 13 RENAMED, 14 NAME IS EMPTY, 15 SETTING SAVED, 16 COPIED, 17 PASTED, 18 NOTHING COPIED), 100..101 age in ms (shown below 1500).
+ 10 ASSIGNED = "TRACK nn  FAM ROLE" from bytes 2/3, 11 SORT BY SOUND, 12 SORT BY ENGINE, 13 RENAMED, 14 NAME IS EMPTY, 15 SETTING SAVED, 16 COPIED, 17 PASTED, 18 NOTHING COPIED,
+ 19 LOADED, 20 WRITE PROTECTED, 21 EMPTY SLOT, 22 SLOT IN USE, 23 DELETED, 24 PROTECTED, 25 UNPROTECTED, 26 PROJECT IN USE), 100..101 age in ms (shown below 1500).
  Pages with page dials (TRIGGER, FILTER, RESONATOR, AMP, FX, DELAY, REVERB, MASTER, LFO 1/2) draw them over the base frame; locks are
  inverted on the finished tile. Enum values are indices (LFO MULT 0..23, DEST 0..38, WAVE 0..6, MODE 0..4).
  */

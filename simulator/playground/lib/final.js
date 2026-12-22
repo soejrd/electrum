@@ -8,7 +8,7 @@ import {PAGES, defaultChoices, drawPageDials} from './pagedials.js';
 import {drawLfoPage} from './lfo.js';
 import {drawSeqPage} from './seqpage.js';
 import {patterns} from './patterns.js';
-import {drawMute, drawPicker, drawBoot, drawSettings, toastOverlay, toastText} from './ui.js';
+import {drawMute, drawPicker, drawBoot, drawSettings, drawPresets, drawPatternWindow, toastOverlay, toastText} from './ui.js';
 
 export const STATE_BYTES = 133;
 const PAGE_OF_VIEW = {1: 'TRIG', 3: 'FILTER', 4: 'RESONATOR', 5: 'AMP', 6: 'FX', 13: 'DELAY', 14: 'REVERB', 11: 'MASTER'};
@@ -30,12 +30,13 @@ export function renderFinal(bytes) {
     if (fb.result || !s[1] || s[0] < 4 || !s[45]) return fb;
     if ((s[45] === 4 || s[45] === 5) && v6) stepWindow(fb);
     else if (s[45] === 1) drawMute(fb, s[46] | (s[47] << 8), s[48] | (s[49] << 8), s[0] >= 6 ? s[107] & 1 : 0, s[0] >= 6 ? s[108] | (s[109] << 8) : 0);
+    else if (s[45] === 6 && v6) drawPatternWindow(fb, s[107] & 1, s[108], s[109], s[110] & 7, s[111] | (s[112] << 8));
     else fb.result = -4;
     return fb;
   };
-  if (s[1] && s[0] >= 2 && s[0] <= 6 && ((s[0] >= 4 && view === 2) || (v6 && (view === 16 || view === 17)))) {
+  if (s[1] && s[0] >= 2 && s[0] <= 6 && ((s[0] >= 4 && view === 2) || (v6 && (view === 16 || view === 17 || view === 18)))) {
     const fb = createFb();
-    fb.result = view === 2 ? drawPicker(fb, s) : view === 16 ? (drawBoot(fb, s[92] | (s[93] << 8)), 0) : drawSettings(fb, s);
+    fb.result = view === 2 ? drawPicker(fb, s) : view === 16 ? (drawBoot(fb, s[92] | (s[93] << 8)), 0) : view === 17 ? drawSettings(fb, s) : drawPresets(fb, s);
     return windows(fb);
   }
   const base = s.slice(0, 87);
@@ -51,7 +52,7 @@ export function renderFinal(bytes) {
     const mode = s[92] & 3, p = [[], [], [], []]; p[mode] = [0, 1, 2, 3].map(i => Math.min(127, s[102 + i]));
     const sizes = [6, 4, 3, 4, 3];
     const pick = s[95] & 1 ? {fi: Math.min(4, s[96]), li: Math.min(s[97], sizes[Math.min(4, s[96])] - 1), col: s[98] & 1} : null;
-    drawSeqPage(fb, {mode, p, sel: s[93], live: s[94], pick, listHot: !!(s[95] & 2), toast: s[99] >= 1 && s[99] <= 18 ? toastText(s) : '', toastAge: s[100] | (s[101] << 8)});
+    drawSeqPage(fb, {mode, p, sel: s[93], live: s[94], pick, listHot: !!(s[95] & 2), toast: s[99] >= 1 && s[99] <= 26 ? toastText(s) : '', toastAge: s[100] | (s[101] << 8)});
     return done();
   }
   const page = PAGE_OF_VIEW[view];

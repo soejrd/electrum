@@ -53,7 +53,8 @@ export function drawMute(fb, muted, pending, mode = 0, other = 0) {
 
 // ---------------------------------------------------------------- toasts
 export const TOASTS = ['', 'SEQ WRITTEN', 'LIVE ON', 'LIVE OFF', 'UNDONE', 'CLEARED', 'SAVED', 'RELOADED', 'NO SAVED PATTERN', 'STORAGE ERROR',
-  '', 'SORT BY SOUND', 'SORT BY ENGINE', 'RENAMED', 'NAME IS EMPTY', 'SETTING SAVED', 'COPIED', 'PASTED', 'NOTHING COPIED'];
+  '', 'SORT BY SOUND', 'SORT BY ENGINE', 'RENAMED', 'NAME IS EMPTY', 'SETTING SAVED', 'COPIED', 'PASTED', 'NOTHING COPIED',
+  'LOADED', 'WRITE PROTECTED', 'EMPTY SLOT', 'SLOT IN USE', 'DELETED', 'PROTECTED', 'UNPROTECTED', 'PROJECT IN USE'];
 const two = n => String(Math.min(99, n)).padStart(2, '0');
 /** Toast id 10 = ASSIGNED: "TRACK nn  FAM ROLE" of the track's machine. */
 export function toastText(s) {
@@ -63,6 +64,18 @@ export function toastText(s) {
 export function toastOverlay(fb, s) {
   const id = s[99], age = s[100] | (s[101] << 8), str = id >= 1 && id < TOASTS.length ? toastText(s) : '';
   if (str && age < TOAST_MS) drawToast(fb, str, age);
+}
+
+/** PATTERN (window 6): one bank. Box = has steps, dot = empty, filled = playing, X = queued; choose = waiting for a bank on steps 9-16. */
+export function drawPatternWindow(fb, choose, queued, current, bank, used) {
+  windowChrome(fb, 10, 14, 107, 35, choose ? 'BANK' : 'PATTERN ' + String.fromCharCode(65 + bank));
+  for (let i = 0; i < 16; i++) {
+    const x = 16 + i * 6, y = 28, n = bank * 16 + i;
+    if (choose) { if (i >= 8) { text(fb, x, y, String.fromCharCode(57 + i), 1, 5); if (i - 8 === bank) rect(fb, x, y + 7, 4, 1, 1); } continue; }
+    if (n === current) rect(fb, x, y, 5, 5, 1); else if (n === queued) cross(fb, x, y);
+    else if ((used >> i) & 1) frame(fb, x, y, 5, 5, 1); else pixel(fb, x + 2, y + 2, 1);
+    if (i % 4 === 0) number(fb, x + 2, y + 9, i + 1, 1);
+  }
 }
 
 // ---------------------------------------------------------------- easing tables (Q8)
@@ -219,8 +232,11 @@ function titleBar(fb, title, right, back) {
   textP(fb, x, 2, title, 0); if (right) rightP(fb, 125, 2, right, 0);
 }
 const ROW0 = 10, PITCH = 11, ROWS = 5, ROWW = 121;
-export const SET_SCREENS = ['SETTINGS', 'PATTERN', 'SYSTEM', 'RENAME'];
-export const ROOT_ITEMS = ['PATTERN', 'RENAME', 'SYSTEM'];
+export const SET_SCREENS = ['SETTINGS', 'PATTERN', 'SYSTEM', 'RENAME', 'PROJECT', 'PROJECT SLOTS'];
+export const ROOT_ITEMS = ['PROJECT', 'PATTERN', 'RENAME', 'SYSTEM'];   // PROJECT only when byte 132 bit 0 says there are projects
+const PROJECT_ITEMS = ['SAVE', 'SAVE AS', 'LOAD', 'NEW', 'RENAME', 'PROTECT', 'DELETE'];
+const BROWSE_TITLES = ['SAVE AS', 'LOAD PROJECT', 'NEW PROJECT', 'DELETE PROJECT'], BROWSE_OK = ['SAVE', 'LOAD', 'NEW', 'DELETE'];
+const NAME_TITLES = ['RENAME', 'SAVE AS', 'NEW PROJECT', 'RENAME PROJECT', 'SAVE PRESET'];
 export const SYSTEM_ITEMS = ['DISPLAY', 'SCREEN SAVER', 'LEDS', 'COLOURS', 'PICKER', 'BOOT ANIM', 'VERSION'];
 export const SAVER_NAMES = ['OFF', '1 MIN', '5 MIN', '15 MIN'];
 export const COLOUR_NAMES = ['CITRUS', 'EMBER', 'AMBER', 'LAGOON', 'ICE', 'DUSK', 'MINT', 'RAINBOW'];
@@ -242,6 +258,33 @@ function confirmBox(fb, title, line, chip, ok, sel) {
     if (on) { rframe(fb, x - 2, y - 2, 48, 13, 1); rrect(fb, x, y, 44, 9, 1); } else rframe(fb, x, y, 44, 9, 1);
     centerP(fb, x + 22, y + 2, i ? ok : 'CANCEL', on ? 0 : 1); }
 }
+const trimmed = codes => codes.map(c => String.fromCharCode(c)).join('').replace(/ +$/, '');
+const rowText = (s, r) => trimmed(Array.from({length: NAMELEN}, (_, k) => { const i = r * NAMELEN + k, c = s[i < 24 ? 12 + i : 26 + i]; return c >= 32 && c < 127 ? c : 32; }));
+const nameText = s => trimmed(Array.from({length: NAMELEN}, (_, k) => { const c = s[107 + k]; return c > 32 && c < 127 ? c : 32; }));
+function lockIcon(fb, x, y, on) { rect(fb, x + 1, y, 3, 1, on); pixel(fb, x + 1, y + 1, on); pixel(fb, x + 3, y + 1, on); rect(fb, x, y + 2, 5, 3, on); }
+/** Long lists send only their five visible rows (display/source.h): text in 12..35 and 50..85, flags in 102..106. */
+function longList(fb, s, title, count, sel, first) {
+  titleBar(fb, title, (count ? sel + 1 : 0) + '/' + count, true);
+  for (let r = 0; r < ROWS; r++) {
+    const i = first + r, y = ROW0 + r * PITCH, on = i === sel, ink = on ? 0 : 1, flags = s[102 + r]; if (i >= count) break;
+    if (on) rrect(fb, 0, y, ROWW, 9, 1);
+    textP(fb, 4, y + 2, String(i + 1).padStart(3, '0'), ink);
+    if (flags & 1) textP(fb, 24, y + 2, rowText(s, r), ink); else hdots(fb, 24, y + 4, 31, ink);
+    if (flags & 2) lockIcon(fb, 104, y + 2, ink);
+    if (flags & 4) rect(fb, 113, y + 3, 3, 3, ink);
+  }
+  if (count > ROWS) scrollbar(fb, 123, ROW0, 53, count, sel, ROWS);
+}
+/** PRESETS (view 18). */
+export function drawPresets(fb, s) {
+  if (s[95]) { titleBar(fb, 'PRESETS', '', true); confirmBox(fb, 'DELETE PRESET', 'CANNOT BE UNDONE', nameText(s), 'DELETE', s[96] & 1); }
+  else {
+    const count = Math.min(2048, s[108] | (s[109] << 8)), sel = Math.min(s[92] | (s[93] << 8), count ? count - 1 : 0), first = Math.min(s[94] | (s[97] << 8), 2047);
+    longList(fb, s, 'PRESETS', count, sel, first);
+    if (!count) { centerP(fb, 64, 26, 'NO PRESETS YET', 1); centerP(fb, 64, 37, 'SHIFT+YES SAVES THIS SOUND', 1); }
+  }
+  toastOverlay(fb, s); return 0;
+}
 const nameOf = s => { let n = ''; for (let i = 54; i < 87 && s[i]; i++) n += String.fromCharCode(s[i]); return n; };
 /** SETTINGS state (view 17): 92 screen (0 SETTINGS, 1 PATTERN, 2 SYSTEM, 3 RENAME), 93 cursor (list row, PATTERN cell row*2+column,
  *  RENAME character), 94 first visible row, 95 confirm open, 96 confirm on OK, 97 picker style, 98 boot animation,
@@ -258,7 +301,7 @@ function systemValue(fb, s, i, y, ink) {
 }
 export function drawSettings(fb, s) {
   const result = drawSettingsScreen(fb, s, s[92], s[93], s[94]);
-  if (!result && (s[126] === 1 || s[126] === 2) && s[127] < 14 && s[128] <= 3) {
+  if (!result && (s[126] === 1 || s[126] === 2) && s[127] < 14 && s[128] <= 5) {
     const now = fb.slice(), left = createFb(); drawSettingsScreen(left, s, s[128], s[129], s[130]);
     const d = s[126] === 1 ? 1 : -1, off = d * (128 - idiv(128 * s[127] * 10, 140));
     for (let p = 0; p < 8; p++) for (let x = 0; x < 128; x++) { const nx = x - off, ox = nx + d * 128;
@@ -268,7 +311,8 @@ export function drawSettings(fb, s) {
   return result;
 }
 function drawSettingsScreen(fb, s, screen, sel, first) {
-  if (screen === 0) list(fb, 'SETTINGS', ROOT_ITEMS, Math.min(sel, 2), Math.min(first, 2), false, (i, y, on) => chevR(fb, 114, y + 2, on ? 0 : 1));
+  const rootItems = ROOT_ITEMS.slice(s[132] & 1 ? 0 : 1), last = rootItems.length - 1;
+  if (screen === 0) list(fb, 'SETTINGS', rootItems, Math.min(sel, last), Math.min(first, last), false, (i, y, on) => chevR(fb, 114, y + 2, on ? 0 : 1));
   else if (screen === 2) list(fb, 'SYSTEM', SYSTEM_ITEMS, Math.min(sel, 6), Math.min(first, 2), true, (i, y, on) => {
     const ink = on ? 0 : 1;
     if (i === 6) { rightP(fb, 116, y + 2, VERSION, ink); return; }
@@ -288,7 +332,7 @@ function drawSettingsScreen(fb, s, screen, sel, first) {
     if (s[95]) confirmBox(fb, PCOLS[c0] + ' PATTERN', c0 ? 'REVERT TO SAVED COPY' : 'WRITE THE SAVED COPY', PWHAT[r0], PCOLS[c0], s[96] & 1);
   } else if (screen === 3) {
     const cur = Math.min(NAMELEN - 1, sel), t = s[87] | (s[88] << 8) | (s[89] << 16), scr = s[121] * 10;
-    titleBar(fb, 'RENAME', (cur + 1) + '/' + NAMELEN, true);
+    titleBar(fb, NAME_TITLES[Math.min(first, 4)], (cur + 1) + '/' + NAMELEN, true);
     const ch = i => { const c = s[107 + i]; return c >= 32 && c < 127 && NAME_CHARS.includes(String.fromCharCode(c)) ? String.fromCharCode(c) : ' '; };
     const shown = i => s[121] !== 255 && scr < 100 + i * 20 && ch(i) !== ' ' ? NAME_CHARS[1 + ((i * 7 + idiv(t, 40) * 13) % 36)] : ch(i);
     const X = i => 5 + i * 10, Y = 25;
@@ -305,6 +349,14 @@ function drawSettingsScreen(fb, s, screen, sel, first) {
     rect(fb, 0, 52, 128, 1, 1);
     textP(fb, 3, 56, 'SHIFT+YES RANDOM', 1);
     rightP(fb, 124, 56, 'YES DONE', 1);
+  } else if (screen === 4) list(fb, 'PROJECT', PROJECT_ITEMS, Math.min(sel, 6), Math.min(first, 2), true, (i, y, on) => {
+    const ink = on ? 0 : 1;
+    if (i === 0) rightP(fb, 116, y + 2, s[132] & 2 ? 'CHANGED' : 'SAVED', ink); else if (i === 5) rightP(fb, 116, y + 2, s[132] & 4 ? 'ON' : 'OFF', ink); else chevR(fb, 114, y + 2, ink);
+  });
+  else if (screen === 5) {
+    const mode = s[131] & 3;
+    longList(fb, s, BROWSE_TITLES[mode], 128, Math.min(sel, 127), Math.min(first, 123));
+    if (s[95]) confirmBox(fb, BROWSE_TITLES[mode], mode === 0 ? 'REPLACE PROJECT' : mode === 3 ? 'CANNOT BE UNDONE' : 'DISCARD CHANGES TO', nameText(s), BROWSE_OK[mode], s[96] & 1);
   } else { textP(fb, 4, 25, 'UNKNOWN VIEW', 1); return -3; }
   return 0;
 }

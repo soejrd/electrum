@@ -58,7 +58,7 @@ for (const flags of [0, 1, 2, 3]) for (const cur of ids) for (const [prev, age] 
 }
 states.push(pack({viewId: 2, machineId: 99}));
 // toast 10 (ASSIGNED) and the new IDs on pages
-for (let id = 10; id <= 19; id++) for (const view of [0, 3, 15]) states.push(pack({viewId: view, machineId: 128, track: 12}, {99: id, 100: 200, 101: 0}));
+for (let id = 10; id <= 27; id++) for (const view of [0, 3, 15]) states.push(pack({viewId: view, machineId: 128, track: 12}, {99: id, 100: 200, 101: 0}));
 // BURST boot (view 16): every 10 ms of the animation
 for (let ms = 0; ms <= 1800; ms += 10) states.push(pack({viewId: 16}, {92: ms & 255, 93: ms >> 8}));
 for (const ms of [3, 7, 109, 111, 359, 361, 419, 421, 65535]) states.push(pack({viewId: 16}, {92: ms & 255, 93: ms >> 8}));
@@ -70,6 +70,18 @@ for (let screen = 0; screen < 5; screen++) for (let sel = 0; sel < 13; sel++) fo
   name.forEach((c, i) => ext[107 + i] = rnd(9) ? c : rnd(256));
   states.push(pack({viewId: 17, patternName: 'DEMO PATTERN'}, ext));
 }
+// PROJECT menu, project slots, name titles, PRESETS (view 18) and the PATTERN window
+for (let n = 0; n < 1500; n++) {
+  const view = n % 3 ? 17 : 18, first = rnd(view === 17 ? 124 : 2040), sel = first + rnd(5), count = [0, 3, 57, 2048][rnd(4)], ext = {};
+  for (let i = 0; i < 60; i++) ext[i < 24 ? 12 + i : 26 + i] = rnd(4) ? 65 + rnd(26) : rnd(256);
+  for (let i = 0; i < 12; i++) ext[107 + i] = rnd(4) ? 65 + rnd(26) : 32;
+  for (let i = 0; i < 5; i++) ext[102 + i] = rnd(8);
+  Object.assign(ext, {95: rnd(3) ? 0 : 1, 96: rnd(2), 131: rnd(4), 132: rnd(8), 99: rnd(4) ? 0 : rnd(28), 100: rnd(256), 101: rnd(4)});
+  if (view === 17) { const screen = [0, 3, 4, 5, 5][rnd(5)]; Object.assign(ext, {92: screen, 93: screen === 5 ? sel : rnd(12), 94: screen === 5 ? first : rnd(6), 126: rnd(3), 127: rnd(20), 128: rnd(6), 129: rnd(12), 130: rnd(4)}); }
+  else Object.assign(ext, {92: sel & 255, 93: sel >> 8, 94: first & 255, 97: first >> 8}, ext[95] ? {} : {108: count & 255, 109: count >> 8});
+  states.push(pack({viewId: view}, ext));
+}
+for (let n = 0; n < 200; n++) states.push(pack({viewId: rnd(16), windowId: 6}, {107: rnd(2), 108: rnd(2) ? 255 : rnd(128), 109: rnd(128), 110: rnd(8), 111: rnd(256), 112: rnd(256)}));
 // random junk, including the extension bytes
 for (let n = 0; n < 1500; n++) { const b = new Uint8Array(STATE_BYTES); for (let i = 0; i < STATE_BYTES; i++) b[i] = rnd(256); if (n % 3) { b[0] = 6; b[1] = 1; b[3] = n % 2 ? 32 : 17; b[40] %= 18; b[39] %= 9; b[89] &= 7; b[53] &= 1; b[51] &= 63; } states.push(b); }
 let bad = 0;

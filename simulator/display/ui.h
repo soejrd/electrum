@@ -27,6 +27,22 @@ static void mute_window(uint8_t *fb,unsigned muted,unsigned pending,int mode,uns
     }
 }
 
+/* ---- PATTERN (window 6): one bank of sixteen. Box = has steps, dot = empty, filled = playing, X = starts at the next first step.
+ * choose 1: SHIFT+PATTERN is waiting for a bank on steps 9-16. ---- */
+static void pattern_window(uint8_t *fb,int choose,int queued,int current,int bank,unsigned used){
+    char title[16]={0};scat(title,choose?"BANK":"PATTERN ");if(!choose){char b[2]={(char)('A'+bank),0};scat(title,b);}
+    window_chrome(fb,10,14,107,35,title);
+    for(int i=0;i<16;i++){
+        int x=16+i*6,y=28,n=bank*16+i;
+        if(choose){if(i>=8){char b[2]={(char)('A'+i-8),0};text_base(fb,x,y,b,1,5);if(i-8==bank)rect(fb,x,y+7,4,1,1);}continue;}
+        if(n==current)rect(fb,x,y,5,5,1);
+        else if(n==queued)for(int k=0;k<5;k++){pixel(fb,x+k,y+k,1);pixel(fb,x+4-k,y+k,1);}
+        else if(used>>i&1)frame_(fb,x,y,5,5);
+        else pixel(fb,x+2,y+2,1);
+        if(i%4==0)number(fb,x+2,y+9,(unsigned)i+1,1);
+    }
+}
+
 /* ---- easing (Q8) ---- */
 static const int16_t ease_out[81]={0,22,43,61,78,94,108,121,132,143,153,162,170,177,184,191,196,201,206,210,214,218,221,224,227,230,232,234,236,238,239,241,242,243,244,245,246,247,248,249,249,250,250,251,251,252,252,252,253,253,253,254,254,254,254,254,254,255,255,255,255,255,255,255,255,255,255,255,255,256,256,256,256,256,256,256,256,256,256,256,256};
 static const int16_t ease_expo[65]={0,0,0,0,0,0,0,1,1,1,1,1,2,2,3,3,4,5,6,8,10,12,15,18,23,28,35,43,54,67,83,103,128,153,173,189,202,213,221,228,233,238,241,244,246,248,250,251,252,253,253,254,254,255,255,255,255,255,256,256,256,256,256,256,256};
@@ -197,7 +213,11 @@ static int picker_view(uint8_t *fb,const uint8_t *s){
 static const char name_chars[]=" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-./:";
 #define NAME_CHAR_COUNT 41
 #define NAME_LEN 12
-static const char *const root_items[3]={"PATTERN","RENAME","SYSTEM"};
+static const char *const root_items[4]={"PROJECT","PATTERN","RENAME","SYSTEM"};   /* PROJECT only when byte 132 bit 0 says there are projects */
+#define PROJECT_COUNT 7
+static const char *const project_items[PROJECT_COUNT]={"SAVE","SAVE AS","LOAD","NEW","RENAME","PROTECT","DELETE"};
+static const char *const browse_titles[4]={"SAVE AS","LOAD PROJECT","NEW PROJECT","DELETE PROJECT"},*const browse_ok[4]={"SAVE","LOAD","NEW","DELETE"};
+static const char *const name_titles[5]={"RENAME","SAVE AS","NEW PROJECT","RENAME PROJECT","SAVE PRESET"};
 #define SYSTEM_COUNT 7
 static const char *const system_items[SYSTEM_COUNT]={"DISPLAY","SCREEN SAVER","LEDS","COLOURS","PICKER","BOOT ANIM","VERSION"};
 static const char *const saver_names[4]={"OFF","1 MIN","5 MIN","15 MIN"};
@@ -238,12 +258,37 @@ static void confirm_box(uint8_t *fb,const char *title,const char *line,const cha
         if(on){rframe(fb,x-2,y-2,48,13);rrect(fb,x,y,44,9,1);}else rframe(fb,x,y,44,9);
         ctext(fb,x+22,y+2,i?ok:"CANCEL",!on);}
 }
+/* Long lists send only their five visible rows: twelve characters each in bytes 12..35 and 50..85, flags in 102..106
+ * (bit 0 used, 1 protected, 2 loaded). */
+static void row_text(char out[NAME_LEN+1],const uint8_t *s,int r){
+    for(int k=0;k<NAME_LEN;k++){int i=r*NAME_LEN+k,c=s[i<24?12+i:26+i];out[k]=c>=32&&c<127?(char)c:' ';}
+    out[NAME_LEN]=0;for(int k=NAME_LEN-1;k>=0&&out[k]==' ';k--)out[k]=0;
+}
+static void lock_icon(uint8_t *fb,int x,int y,int on){rect(fb,x+1,y,3,1,on);pixel(fb,x+1,y+1,on);pixel(fb,x+3,y+1,on);rect(fb,x,y+2,5,3,on);}
+static void long_list(uint8_t *fb,const uint8_t *s,const char *title,int count,int sel,int first){
+    char right[12]={0},c[6]={0};istr(right,count?sel+1:0);scat(right,"/");istr(c,count);scat(right,c);
+    title_bar(fb,title,right,1);
+    for(int r=0;r<5;r++){
+        int i=first+r,y=10+r*11,on=i==sel;if(i>=count)break;
+        char name[NAME_LEN+1],num[6]={0};row_text(name,s,r);
+        if(on)rrect(fb,0,y,121,9,1);
+        if(i<9)scat(num,"0");if(i<99)scat(num,"0");istr(c,i+1);scat(num,c);textp(fb,4,y+2,num,!on);
+        if(s[102+r]&1)textp(fb,24,y+2,name,!on);else hdots_ink(fb,24,y+4,31,!on);
+        if(s[102+r]&2)lock_icon(fb,104,y+2,!on);
+        if(s[102+r]&4)rect(fb,113,y+3,3,3,!on);
+    }
+    if(count>5)scrollbar(fb,123,10,53,count,sel,5);
+}
+static void name_text(char out[NAME_LEN+1],const uint8_t *s){
+    for(int k=0;k<NAME_LEN;k++){int c=s[107+k];out[k]=c>32&&c<127?(char)c:' ';}
+    out[NAME_LEN]=0;for(int k=NAME_LEN-1;k>=0&&out[k]==' ';k--)out[k]=0;
+}
 static int name_char_index(int c){for(int i=0;i<NAME_CHAR_COUNT;i++)if(name_chars[i]==c)return i;return -1;}
 static int settings_screen(uint8_t *fb,const uint8_t *s,int screen,int sel,int first){
     if(screen==0){
-        int row=imin(sel,2),top=imin(first,2);
-        list_frame(fb,"SETTINGS",root_items,3,row,top,0);
-        for(int r=0;r<5;r++){int i=top+r;if(i>=3)break;chev_r(fb,114,10+r*11+2,i!=row);}
+        int skip=!(s[132]&1),n=4-skip,row=imin(sel,n-1),top=imin(first,n-1);
+        list_frame(fb,"SETTINGS",root_items+skip,n,row,top,0);
+        for(int r=0;r<5;r++){int i=top+r;if(i>=n)break;chev_r(fb,114,10+r*11+2,i!=row);}
     }else if(screen==2){
         int row=imin(sel,SYSTEM_COUNT-1),top=imin(first,SYSTEM_COUNT-5);
         list_frame(fb,"SYSTEM",system_items,SYSTEM_COUNT,row,top,1);
@@ -267,7 +312,7 @@ static int settings_screen(uint8_t *fb,const uint8_t *s,int screen,int sel,int f
     }else if(screen==3){
         int cur=imin(NAME_LEN-1,sel),scr=s[121]*10;unsigned t=s[87]|((unsigned)s[88]<<8)|((unsigned)s[89]<<16);
         char right[8];right[0]=0;istr(right,cur+1);scat(right,"/12");
-        title_bar(fb,"RENAME",right,1);
+        title_bar(fb,name_titles[imin(first,4)],right,1);
         char ch[NAME_LEN];
         for(int i=0;i<NAME_LEN;i++){int c=s[107+i];ch[i]=c>=32&&c<127&&name_char_index(c)>=0?(char)c:' ';}
         for(int i=0;i<NAME_LEN;i++){
@@ -286,7 +331,31 @@ static int settings_screen(uint8_t *fb,const uint8_t *s,int screen,int sel,int f
         rect(fb,0,52,128,1,1);
         textp(fb,3,56,"SHIFT+YES RANDOM",1);
         textr(fb,124,56,"YES DONE",1);
+    }else if(screen==4){
+        int row=imin(sel,PROJECT_COUNT-1),top=imin(first,PROJECT_COUNT-5);
+        list_frame(fb,"PROJECT",project_items,PROJECT_COUNT,row,top,1);
+        for(int r=0;r<5;r++){int i=top+r,y=10+r*11,ink=i!=row;
+            if(i==0)textr(fb,116,y+2,s[132]&2?"CHANGED":"SAVED",ink);
+            else if(i==5)textr(fb,116,y+2,s[132]&4?"ON":"OFF",ink);
+            else chev_r(fb,114,y+2,ink);}
+    }else if(screen==5){
+        int mode=s[131]&3;
+        long_list(fb,s,browse_titles[mode],128,imin(sel,127),imin(first,123));
+        if(s[95]){char chip[NAME_LEN+1];name_text(chip,s);
+            confirm_box(fb,browse_titles[mode],mode==0?"REPLACE PROJECT":mode==3?"CANNOT BE UNDONE":"DISCARD CHANGES TO",chip,browse_ok[mode],s[96]&1);}
     }else{text(fb,4,25,"UNKNOWN VIEW",1,5);return -3;}
+    return 0;
+}
+/* ---- PRESETS (view 18): the preset library. 92..93 cursor, 94 | 97<<8 first row, 108..109 count, 95 confirm open, 96 on OK;
+ * rows as in long_list, 107..118 are only read while the confirmation is open and then hold the name (the count is not drawn). ---- */
+static int presets_view(uint8_t *fb,const uint8_t *s){
+    if(s[95]){char chip[NAME_LEN+1];name_text(chip,s);title_bar(fb,"PRESETS","",1);confirm_box(fb,"DELETE PRESET","CANNOT BE UNDONE",chip,"DELETE",s[96]&1);}
+    else{
+        int count=imin(2048,s[108]|(s[109]<<8)),sel=imin(s[92]|(s[93]<<8),count?count-1:0),first=imin(s[94]|(s[97]<<8),2047);
+        long_list(fb,s,"PRESETS",count,sel,first);
+        if(!count){ctext(fb,64,26,"NO PRESETS YET",1);ctext(fb,64,37,"SHIFT+YES SAVES THIS SOUND",1);}
+    }
+    toast_overlay(fb,s);
     return 0;
 }
 /* Moving between levels slides the new screen in over 140 ms: from the right going deeper, from the left going back.
@@ -294,7 +363,7 @@ static int settings_screen(uint8_t *fb,const uint8_t *s,int screen,int sel,int f
 static int settings_view(uint8_t *fb,const uint8_t *s){
     static uint8_t now_shown[MD_DISPLAY_BYTES],left_behind[MD_DISPLAY_BYTES];
     int result=settings_screen(fb,s,s[92],s[93],s[94]);
-    if(!result&&(s[126]==1||s[126]==2)&&s[127]<14&&s[128]<=3){
+    if(!result&&(s[126]==1||s[126]==2)&&s[127]<14&&s[128]<=5){
         for(int i=0;i<MD_DISPLAY_BYTES;i++){now_shown[i]=fb[i];left_behind[i]=0;}
         settings_screen(left_behind,s,s[128],s[129],s[130]);
         int d=s[126]==1?1:-1,off=d*(128-128*s[127]*10/140);

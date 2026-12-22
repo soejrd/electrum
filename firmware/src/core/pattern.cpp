@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "pattern.h"
+#include "project.h"
 #include "catalog.h"
 #include <map>
 #include <vector>
@@ -155,6 +156,31 @@ bool decode_pattern(const std::string& text,Pattern& out,std::string& error){
             track.extra[0][2]=64;track.extra[0][5]=64;track.extra[0][6]=type_map[std::clamp(track.extra[0][6],0,2)];
             for(auto& step:track.steps){auto& l=step.extra_locks[0];l[2]=l[5]=-1;if(l[6]>=0)l[6]=type_map[std::clamp(l[6],0,2)];}
         }
+        out=p;error.clear();return true;
+    }catch(const std::exception& e){error=e.what();return false;}
+}
+std::string encode_preset(const Preset& preset){
+    const auto& t=preset.sound;std::ostringstream o;o<<"{\"preset_version\":1,\"name\":\"";
+    for(char c:preset.name){if(!c)break;if(c<32||c>126||c=='"'||c=='\\')throw std::runtime_error("Invalid preset name");o<<c;}
+    o<<"\",\"machine\":\""<<machine_key(t.machine)<<"\",\"source\":";numbers(o,t.source);o<<",\"filter\":";numbers(o,t.filter);o<<",\"resonator\":";numbers(o,t.resonator);o<<",\"amp\":";numbers(o,t.amp);
+    o<<",\"fx\":";numbers(o,t.extra[0]);o<<",\"lfo1\":";numbers(o,t.extra[1]);o<<",\"lfo2\":";numbers(o,t.extra[2]);o<<'}';return o.str();
+}
+bool decode_preset(const std::string& text,Preset& out,std::string& error){
+    try{
+        if(text.size()>4096)throw std::runtime_error("Preset too large");
+        Reader reader{text};auto root=reader.value();reader.space();if(reader.pos!=text.size())reader.fail();
+        fields(root,{"preset_version","name","machine","source","filter","resonator","amp","fx","lfo1","lfo2"});
+        if(root.at("preset_version").number()!=1)throw std::runtime_error("Unsupported preset version");
+        const auto& name=root.at("name");if(name.kind!=Json::String||name.string.empty()||name.string.size()>std::size_t(title_length))throw std::runtime_error("Invalid preset name");
+        for(unsigned char c:name.string)if(c<32||c>126||c=='"'||c=='\\')throw std::runtime_error("Invalid preset name");
+        Preset p;std::copy(name.string.begin(),name.string.end(),p.name.begin());
+        const auto& key=root.at("machine");int machine=-1;
+        for(int m=0;m<machine_count;++m)if(key.kind==Json::String&&key.string==machine_key(m))machine=m;
+        if(machine<0)throw std::runtime_error("Unknown machine");
+        auto& t=p.sound;t.machine=machine;
+        read_numbers(root.at("source"),t.source);read_numbers(root.at("filter"),t.filter);read_numbers(root.at("resonator"),t.resonator);read_numbers(root.at("amp"),t.amp);
+        read_numbers(root.at("fx"),t.extra[0]);read_numbers(root.at("lfo1"),t.extra[1]);read_numbers(root.at("lfo2"),t.extra[2]);
+        Pattern check;check.tracks[0]=t;if(!valid_pattern(check))throw std::runtime_error("Preset values out of range");
         out=p;error.clear();return true;
     }catch(const std::exception& e){error=e.what();return false;}
 }
