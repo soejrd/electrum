@@ -163,8 +163,81 @@ static void pages_sound(){
     assert(power(play([](P&){},2,"TRX_CP",.95f).left,half,end)<.05f*power(dry.left,half,end));
     assert(play([](P&){},2,"TRX_CP",.8f).left==dry.left);
 }
+// The punch-in effects: a kick on the beat and a hat between, a key held from `from` to `to`.
+struct Take { Sound sound;unsigned hits=0; };
+static Take punch(unsigned keys,double from=1.03,double to=2,double seconds=4,bool hats=true){
+    std::vector<float> delay(InstrumentPlayer::Sends::delay_floats),reverb(InstrumentPlayer::Sends::reverb_floats);
+    auto slow=std::make_unique<SoundGrid::Slow>();auto fast=std::make_unique<SoundGrid::Fast>();auto q=std::make_unique<InstrumentPlayer>(*slow,*fast);q->init(delay.data(),reverb.data());
+    auto p=std::make_unique<md::InstrumentSnapshot>();std::memset(static_cast<void*>(p.get()),0,sizeof *p);neutral(*p);p->timing=md::default_timing();
+    for(int t=0;t<16;++t){auto& k=p->tracks[t];k.machine=machine(t?"TRX_CH":"TRX_BD");std::copy_n(md::machine_defaults[k.machine],8,k.source_base);neutral(k);for(auto& x:k.steps)md::clear_step(x);}
+    const unsigned side=q->own.live_side();assert(q->own.load(side,*p));q->own.sounds[side].timing.write(p->timing);
+    auto& now=q->own.now();for(int i=0;i<16;i+=4){now.velocity[0][i]=100;if(hats)now.velocity[1][i+2]=100;}
+    q->request({true,7,120});
+    Take out;unsigned before=0;
+    for(int b=0;b<int(seconds*44100/64);++b){
+        const double at=b*64/44100.;const bool on=at>=from&&at<to;q->own.punch=std::uint16_t(on?keys:0);
+        if(at<from)before=q->hits();
+        float l[64],r[64];q->render(l,r,64);for(float x:l)assert(std::isfinite(x)&&std::fabs(x)<=1);
+        if(on)out.hits=q->hits()-before;
+        out.sound.left.insert(out.sound.left.end(),l,l+64);out.sound.right.insert(out.sound.right.end(),r,r+64);
+    }
+    return out;
+}
+static void punch_ins(){
+    using P=md::PunchFx;const Take dry=punch(0);const auto& d=dry.sound.left;
+    const auto at=[](double t){return std::size_t(t*44100);};
+    const auto far=[&](const std::vector<float>& x,double from,double to){float m=0;for(std::size_t i=at(from);i<std::min({at(to),x.size(),d.size()});++i)m=std::max(m,std::fabs(x[i]-d[i]));return m;};
+    for(int k=0;k<P::key_count;++k){
+        const Take t=punch(P::bit(k));const auto& x=t.sound.left;
+        std::printf("punch %2d: before %g, held %g, after %g, last second %g, hits %u of %u\n",k,far(x,0,1.02),far(x,1.04,2),far(x,2.3,3),far(x,3,4),t.hits,dry.hits);
+        assert(far(x,0,1.02)==0&&far(x,1.04,2)>.02f);
+        if(k<=P::HighPass||k==P::OctUp||k==P::Crush)assert(far(x,2.7,4)<1e-4f&&t.hits==dry.hits);       // the beat went on underneath
+        else assert(std::fabs(power(x,at(3),at(4))/power(d,at(3),at(4))-1)<.1f);
+    }
+    // REPEAT: the piece from the last line of the grid, again and again.
+    const double lengths[4]={.25,.125,.0625,.25/3};
+    for(int k=0;k<4;++k){
+        const auto x=punch(P::bit(k),1.03,3).sound.left;const long n=std::lround(lengths[k]*44100);const std::size_t start=std::size_t(std::llround(std::floor(1.03/lengths[k])*lengths[k]*44100));
+        float worst=0;for(std::size_t i=start+std::size_t(n)*2;i<at(2.9);++i)worst=std::max(worst,std::fabs(x[i]-x[i-std::size_t(n)]));
+        std::printf("repeat %d: difference between turns %g\n",k,worst);assert(worst<2e-3f);
+    }
+    {   // Just before the beat it waits for the beat; it also holds for longer than the memory of the mix is.
+        const auto early=punch(P::bit(P::Repeat8),.97,2).sound.left;assert(far(early,0,1.2)<1e-3f);
+        const auto x=punch(P::bit(P::Repeat8),1.03,18,19).sound.left;const std::size_t n=11025;
+        assert(power(x,at(16),at(17))>.5f*power(x,at(3),at(4)));for(std::size_t i=at(16);i<at(17);++i)assert(std::fabs(x[i]-x[i-n])<2e-3f);
+    }
+    {   // REVERSE: what was just heard, backwards. TAPE: slower and slower within a beat, then silence.
+        const auto x=punch(P::bit(P::Reverse)).sound.left;const std::size_t press=std::size_t(std::ceil(1.03*44100/64))*64;float worst=0;
+        for(std::size_t i=300;i<30000;++i)worst=std::max(worst,std::fabs(x[press+i]-d[press-1-i]));std::printf("reverse: %g\n",worst);assert(worst<2e-3f);
+        assert(power(punch(P::bit(P::TapeStop)).sound.left,at(1.55),at(1.98))<1e-4f);
+    }
+    // Filters: which end is left.
+    const float rough=roughness({d.begin()+long(at(1.2)),d.begin()+long(at(2))});
+    const auto held=[&](int k){const auto x=punch(P::bit(k)).sound.left;return roughness({x.begin()+long(at(1.2)),x.begin()+long(at(2))});};
+    std::printf("roughness %g low %g high %g\n",rough,held(P::LowPass),held(P::HighPass));
+    assert(held(P::LowPass)<.6f*rough&&held(P::HighPass)>1.5f*rough);
+    // Octaves: how often the kick's tail crosses zero.
+    const auto pitch=[&](unsigned keys){const auto x=punch(keys,1.4,2.6,3,false).sound.left;float n=0;for(std::size_t i=at(2.1);i<at(2.35);++i)n+=(x[i]>0)!=(x[i-1]>0);return n;};
+    const float usual=pitch(0),down=pitch(P::bit(P::OctDown)),up=pitch(P::bit(P::OctUp));std::printf("crossings %g down %g up %g\n",usual,down,up);
+    assert(std::fabs(down/usual-.5f)<.2f&&up>1.6f*usual&&up<2.5f*usual);
+    // DEC: the energy late in the kick. STUTTER and ARP: how many hits.
+    const auto tail=[&](unsigned keys){return power(punch(keys,1.4,2.6,3,false).sound.left,at(2.15),at(2.45));};
+    std::printf("tail %g short %g long %g\n",tail(0),tail(P::bit(P::DecShort)),tail(P::bit(P::DecLong)));
+    assert(tail(P::bit(P::DecShort))<.2f*tail(0)&&tail(P::bit(P::DecLong))>1.2f*tail(0));
+    const auto hits=[&](int k){return punch(P::bit(k),1.03,3.03,4,false).hits;};
+    std::printf("hits %u %u %u\n",hits(P::Stutter8),hits(P::Stutter16),hits(P::Arp));
+    assert(hits(P::Stutter8)==8&&(hits(P::Stutter16)==16||hits(P::Stutter16)==17)&&hits(P::Arp)==hits(P::Stutter16));
+    for(unsigned keys=1;keys<65536;keys=keys*5+3)punch(keys,.4,1.2,1.5);          // any keys together
+    // And by the buttons.
+    Panel p;p.tap(PLAY);p.run(.3);p.tap(PERFORM);assert(p.screen()[45]==9);
+    const auto keys=[&]{return p.player->own.punch.load();};
+    p.down(2);assert(keys()==2&&p.lights()[1]==LIGHT_PLAYHEAD&&p.lights()[0]==LIGHT_DIM&&p.screen()[111]==2);p.down(16);assert(keys()==0x8002&&p.screen()[112]==0x80);p.run(.3);
+    p.up(2);assert(keys()==0x8000);p.tap(PERFORM);assert(!keys()&&p.screen()[45]==0);p.up(16);assert(!keys());
+    p.tap(PERFORM);p.down(1);p.tap(FILTER);assert(!keys()&&p.screen()[45]==0&&p.view()==int(md::View::Filter));p.up(1);
+    const unsigned trigs=p.trigs(0);p.tap(RECORD);p.tap(PERFORM);p.tap(2);p.tap(PERFORM);assert(p.trigs(0)==trigs);
+}
 int main(int argc,char** argv){
-    compare_with_beat_player();drive_sounds();pages_sound();
+    compare_with_beat_player();drive_sounds();pages_sound();punch_ins();
     {   // Holding FX, the arrows turn DRIVE and TYPE of the track, or lock them on a held step; the rest stays.
         Panel p;const auto& look=[&]()->const md::InstrumentSnapshot&{return p.session->instrument().look();};
         const auto fx=[&](int t,int c){return look().tracks[t].extra_base[0][c];};
@@ -261,7 +334,7 @@ int main(int argc,char** argv){
         p.with(SHIFT,PLAY);p.with(SHIFT,NO);assert(p.trigs(0)==0x1111&&p.trigs(1)==0x1000&&p.screen()[99]==7);
         // ACCENT: SHIFT+PLAY clears the accents there, not the pattern; copy and paste reach the board's own pattern.
         const auto accents=[&]{return p.session->instrument().look().accent[0];};
-        p.tap(PERFORM);p.tap(3);p.with(SHIFT,RECORD);p.with(SHIFT,PLAY);assert(accents()==0&&p.trigs(0)==0x1111);
+        p.with(SHIFT,PERFORM);p.tap(3);p.with(SHIFT,RECORD);p.with(SHIFT,PLAY);assert(accents()==0&&p.trigs(0)==0x1111);
         p.with(SHIFT,PLAY);assert(accents()==1<<2);p.with(SHIFT,PLAY);p.with(SHIFT,STOP);assert(accents()==1<<2);p.with(SHIFT,PLAY);p.tap(NO);
     }
     {   // Built-in beats as editable patterns: the same hits as the beat player.
@@ -287,7 +360,7 @@ int main(int argc,char** argv){
         p.tap(RIGHT);assert(p.session->instrument().look().tempo==bpm+1);p.down(LEFT);p.run(1);p.up(LEFT);assert(p.session->instrument().look().tempo<bpm-5);
         p.tap(UP);assert(p.session->volume()==6&&p.lights()[5]==LIGHT_LEVEL&&p.lights()[6]==LIGHT_OFF);
         p.down(DOWN);p.run(2);p.up(DOWN);assert(p.session->volume()==0);
-        p.tap(PERFORM);assert(p.screen()[45]==4);p.tap(3);assert(p.player->own.hit(3,2)==55+24);p.tap(3);assert(p.player->own.hit(3,2)==55);p.tap(PERFORM);
+        p.with(SHIFT,PERFORM);assert(p.screen()[45]==4);p.tap(3);assert(p.player->own.hit(3,2)==55+24);p.tap(3);assert(p.player->own.hit(3,2)==55);p.tap(NO);
         const int want[][2]={{TRIGGER,1},{SYNTH,0},{FILTER,3},{FILTER,4},{FX,6},{MOD,7},{MOD,8}};
         for(const auto& w:want){p.tap(w[0]);assert(p.view()==w[1]);}
         p.with(SHIFT,FILTER);assert(p.view()==5);p.with(SHIFT,FX);assert(p.view()==13);p.with(SHIFT,FX);assert(p.view()==14);
@@ -414,7 +487,7 @@ int main(int argc,char** argv){
         p.tap(1);p.tap(RECORD);assert(p.screen()[39]==0x31&&p.lights()[19]==LIGHT_TRIG&&p.lights()[17]==LIGHT_DIM&&p.lights()[16]==LIGHT_OFF);
         p.tap(FILL);assert(p.screen()[39]==0x32);const auto before=all(0);p.tap(3);assert(all(0)==(before^1ull<<18));
         assert(p.lights()[2]==(all(0)>>18&1?LIGHT_TRIG:LIGHT_OFF));p.down(3);p.run(.6);assert(p.screen()[7]==18);p.up(3);p.tap(3);assert(all(0)==before);
-        p.tap(PERFORM);assert(p.screen()[45]==4&&p.screen()[39]==0x32);p.tap(1);assert(look().accent[0]==1ull<<16);p.with(SHIFT,PLAY);assert(!look().accent[0]);p.with(SHIFT,PLAY);assert(look().accent[0]==1ull<<16);p.tap(1);p.tap(PERFORM);
+        p.with(SHIFT,PERFORM);assert(p.screen()[45]==4&&p.screen()[39]==0x32);p.tap(1);assert(look().accent[0]==1ull<<16);p.with(SHIFT,PLAY);assert(!look().accent[0]);p.with(SHIFT,PLAY);assert(look().accent[0]==1ull<<16);p.tap(1);p.tap(PERFORM);
         p.with(SHIFT,TRIGGER);p.tap(YES);assert((all(0)&0xFFFF0000FFFFull)==(before&0xFFFF0000FFFFull));p.tap(NO);assert(all(0)==before);p.with(SHIFT,TRIGGER);
         p.tap(FILL);p.tap(FILL);assert(p.screen()[39]==0x31);p.tap(RECORD);
         // It plays all of it, comes back from the flash, and the next pattern waits for its end.

@@ -8,7 +8,7 @@
 namespace md {
 enum class View { Source=0, Trigger=1, Picker=2, Filter=3, Resonator=4, Amp=5, Fx=6, Lfo1=7, Lfo2=8, Mixer1=9, Mixer2=10, Master=11, Compressor=12, Delay=13, Reverb=14, Seq=15, Boot=16, Settings=17, Presets=18 };
 enum class Button { Play, Stop, Record, Track, Shift, Source, Trigger, Step0, Yes=23, No, Up, Down, Left, Right, Setting, Filter, Amp, Fx, Mod, EncA=34, Perform=42, Fill=43, Pattern=44, Data=45 };   // EncA..EncA+7: encoder pushes; Data: the LEVEL/DATA push
-enum class Window { None, Mute, Storage, Notice, Accent, Slide, Pattern, PageSetup, Tempo };
+enum class Window { None, Mute, Storage, Notice, Accent, Slide, Pattern, PageSetup, Tempo, Punch };
 struct StorageRequest { StorageAction action=StorageAction::None; int track=0,slot=0; char name[title_length+1]={}; std::uint64_t steps=0; };
 // Picker: folder = bit0 style (TABS/CAROUSEL) + bit1 sort (SOUND/ENGINE), cursor = catalog index under the cursor, family = catalog index
 // before the last move, column = time since that move in 10 ms (255 settled).
@@ -84,6 +84,7 @@ template<class I> class BasicController {
     View page_=View::Source;
     // The sixteen step keys show one page of the pattern; FILL is the PAGE key while steps are edited.
     int grid_page_=0;
+    unsigned punched_=0;
     int pages()const{
         const Timing& t=instrument_.look().timing;
         if(window_==Window::Accent||window_==Window::Slide)return win_scope_?t.pages_of(win_track_):(t.longest()+page_steps-1)/page_steps;
@@ -211,7 +212,7 @@ template<class I> class BasicController {
     double changed_until_=0;
     unsigned order_=0;
     bool has_window(int session) const {return window_!=Window::None && window_owner_==session;}
-    void close_window(){
+    void close_window(){punched_=0;
         pending_.fill(0);window_=Window::None;window_owner_=-1;encoder_gestures_={};win_undo_={};
     }
     void open_mute(int session){
@@ -514,9 +515,11 @@ public:
             h={true,false,false,selected_,now,++order_,grid_page()};
             if(page_==View::Boot){page_=boot_return_;h.edited=true;return true;}   // any key skips the animation
             if(button==Button::Perform){
-                Window kind=holds[int(Button::Shift)].down?Window::Slide:Window::Accent;
-                bool same=has_window(session)&&window_==kind;close_window();
-                if(!same){window_=kind;window_owner_=session;win_scope_=0;win_track_=selected_;for(auto& held:holds_[session])if(held.down)held.edited=true;}
+                // PUNCH IN; with SHIFT: ACCENT, SLIDE, closed.
+                const Window open=has_window(session)?window_:Window::None;
+                const Window kind=!holds[int(Button::Shift)].down?(open==Window::Punch?Window::None:Window::Punch):open==Window::Accent?Window::Slide:open==Window::Slide?Window::None:Window::Accent;
+                close_window();
+                if(kind!=Window::None){window_=kind;window_owner_=session;win_scope_=0;win_track_=selected_;for(auto& held:holds_[session])if(held.down)held.edited=true;}
                 h.edited=true;return true;
             }
             if(has_window(session)&&(window_==Window::Accent||window_==Window::Slide)&&holds[int(Button::Shift)].down&&(button==Button::Record||button==Button::Play||button==Button::Stop)){h.edited=true;return window_edit(button,now);}
@@ -551,9 +554,11 @@ public:
             if(pattern_window){h.edited=h.selection=true;return select_button(session,button);}
             const bool setup=has_window(session)&&(window_==Window::PageSetup||window_==Window::Tempo);
             if(((has_window(session)&&(window_==Window::Accent||window_==Window::Slide))||setup)&&(button==Button::Source||button==Button::Trigger||button==Button::Filter||button==Button::Amp||button==Button::Fx||button==Button::Mod||button==Button::Setting||(button==Button::Track&&!setup)))close_window();
+            else if(has_window(session)&&window_==Window::Punch&&(button==Button::Source||button==Button::Trigger||button==Button::Filter||button==Button::Amp||button==Button::Fx||button==Button::Mod||button==Button::Setting))close_window();
             else if(setup){h.edited=h.selection=true;return setup_button(session,button);}
             if(has_window(session)){
                 h.edited=true;
+                if(window_==Window::Punch&&id>=7&&id<23){h.selection=true;punched_|=1u<<(id-7);return true;}
                 if(window_==Window::Accent||window_==Window::Slide){
                     bool accent=window_==Window::Accent;
                     {
@@ -645,6 +650,7 @@ public:
             }
         } else {
             auto previous=h;h={};
+            if(id>=7&&id<23)punched_&=~(1u<<(id-7));
             if(button==Button::Fill)return previous.edited||instrument_.input({CommandKind::Fill,0,0,0,0});
             if(button==Button::Pattern&&has_window(session)&&window_==Window::Pattern&&!pattern_stays_)close_window();
             if(button==Button::Shift && pending_[session]){
@@ -713,12 +719,14 @@ public:
         if(!edited && !instrument_.input({master?CommandKind::MasterBase:fx?CommandKind::FxBase:page_==View::Trigger?CommandKind::TriggerBase:CommandKind::SourceBase,edit_track,0,encoded,value}))return false;
         changed_=control;changed_until_=now+2;return true;
     }
+    unsigned punched() const {return punched_;}      // one bit for each punch-in effect whose key is held, core/punch_fx.h
     ControlView view(int session,double now) const {
         ControlView v{};v.mute_mode=mute_mode_;v.recording=recording_;v.selected=selected_;v.view=selected_;v.edit_step=-1;v.page=int(page_);v.changed=now<changed_until_?changed_:255;v.window=has_window(session)?int(window_):0;
         v.grid_page=grid_page();v.grid_pages=pages();
         {auto d=seq_.display(now*1000);v.seq_mode=d.mode;v.seq_sel=d.sel;v.seq_live=d.live;v.seq_pick=d.pick;v.seq_folder=d.pick_folder;v.seq_item=d.pick_item;v.seq_column=d.pick_column;
          v.seq_value0=d.values[0];v.seq_value1=d.values[1];v.seq_value2=d.values[2];v.seq_value3=d.values[3];v.toast=d.toast;v.toast_age=d.toast_age;}
         if(has_window(session)&&window_==Window::Mute)v.pending=int(pending_[session]);
+        if(has_window(session)&&window_==Window::Punch)v.win_steps=int(punched_);
         auto age10=[now](double t){double a=(now-t)*100;return a<0||a>=255?255:int(a);};
         if(page_==View::Boot&&now-boot_start_>=boot_seconds)v.page=int(boot_return_);
         v.boot_ms=int(std::clamp((now-boot_start_)*1000,0.0,65535.0));

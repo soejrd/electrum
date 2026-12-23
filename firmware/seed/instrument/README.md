@@ -37,7 +37,8 @@ volume pot are not fitted yet, so the arrows do tempo and volume.
 | Hold FX, UP / DOWN | **DRIVE** of the track, until the encoders are fitted; hold to go faster. With a step held in RECORD it is a lock on that step |
 | Hold FX, LEFT / RIGHT | **TYPE**: OVER, RAT, FUZZ, FOLD |
 | LEFT / RIGHT, UP / DOWN | Tempo, volume; hold to repeat |
-| PERFORM | Accent window |
+| PERFORM | **PUNCH IN**: each step key is an effect for as long as it is held ([below](#punch-in-effects)) |
+| SHIFT + PERFORM | Accent window, then slide window, then closed |
 | SHIFT + SETTING | **Save the project.** Everything not saved is lost without power |
 | SETTING, PROJECT | Save as, load, new, rename, write protect and delete projects |
 | SHIFT + YES / NO | Keep the pattern for now, without saving / go back to that, or else to the saved one |
@@ -81,6 +82,27 @@ The TRIGGER page works for the track and as locks on steps: ROOT, VEL, LEN, COND
 - RTRG 1 to 8 hits with RATE between them play once GATE is not at its first setting. A track keeps up to eight steps'
   retriggers going; with more the oldest stops. When another pattern takes over they all stop.
 - MICR moves a step up to half a step earlier or later. A step that is earlier than the first one of a pattern plays on time the first time.
+
+## Punch-in effects
+
+PERFORM opens the window, and PERFORM, YES, NO or a page button closes it. The pattern goes on underneath, so letting go lands on
+the beat where it would have been. Nothing is stored. Several keys can be held together.
+
+| Step | Name | While held |
+| --- | --- | --- |
+| 1 to 4 | RPT 8, 16, 32, 3 | Repeats the last 1/8, 1/16, 1/32 or 1/16 triplet of the mix, from the grid. Another of these four cuts the same sound shorter or longer |
+| 5 | REV | The mix backwards, from where you press |
+| 6 | TAPE | Slows down to silence within a beat |
+| 7, 8 | LOW, HIGH | Low-pass to 400 Hz, high-pass to 1.3 kHz, gliding in and out |
+| 9 | OCT- | Every machine an octave lower and twice as long |
+| 10 | OCT+ | The mix an octave higher, about 20 ms late |
+| 11, 12 | DEC-, DEC+ | Short plucks; longer decays from the next hit on |
+| 13, 14 | STUT 8, 16 | Strikes the hits that sounded last again, in 1/8 or 1/16. The pattern waits |
+| 15 | ARP | The same hits one at a time in 1/16, up and down in fifths and octaves |
+| 16 | CRUSH | Fewer bits and a lower sample rate |
+
+Of steps 1 to 6 the one pressed last counts. REPEAT loops recorded sound; STUTTER plays the machines again. The idea of these two
+kinds, and of returning to the beat, is from JIANT FM; the code is our own (`src/core/punch_fx.h` and `player.h`).
 
 ## Presets, preset locks and kits
 
@@ -132,8 +154,8 @@ Also 22 December 2026, desktop only: presets, preset locks and kits work through
 power failing at every step of a library save. All 59 machines, the 808 voices included, can be chosen and sound, and the
 sixteen usual voices are what the beat player of panel-beat gives, to within rounding (1e-7).
 23 December 2026, desktop only: patterns of 64 steps, lengths and speeds, both windows by button presses, and loading of
-records from the three earlier layouts, and conditions, retriggers, MICR and GATE, and the sound, locks and saving of every other page, and the order in which stages
-are left out under load. Both programs build; SRAM is 95% full, ITCM 93%, DTCM 66% and the flash space 84%.
+records from the three earlier layouts, and conditions, retriggers, MICR and GATE, and the sound, locks and saving of every other page, the order in which stages
+are left out under load, and each punch-in effect. Both programs build; SRAM is 96% full, ITCM 94%, DTCM 66% and the flash space 84%.
 **The processor load of the added machines and of the pages is not measured on the board**, nor is CPU FULL tried there. `left out` in the
 report below counts what is left out.
 The drive types cost nothing while DRIVE is 0; their load is not measured either. The report every ten seconds over USB (`audio| avg … peak …`) shows it. The 808 code runs from ITCM; EFM CP RS CB CY,

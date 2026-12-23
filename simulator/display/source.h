@@ -16,7 +16,7 @@ enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD
  (0..127,255 unavailable); 39 displayed bar(1..8,255 unavailable), or from 0x11 on: pages of the track (high four bits, 1..4) and the page the step keys show (low, from 1); 40 explicit view ID in v4;
  PICKER (view 2, ui.h): 41 bit0 style (0 TABS, 1 CAROUSEL) / bit1 sort (0 SOUND, 1 ENGINE); 42 machine ID under the cursor; 43 machine ID under
  the cursor before the last move; 44 time since that move in 10 ms (255 settled); 91 time since YES in 10 ms (255 none). The track header shows byte 3.
- 45 overlay window ID (0 none, 1 mute, 4 accent, 5 slide, 6 pattern, 7 page setup, 8 tempo; 2 and 3, the old storage and notice boxes, are retired and return -4);
+ 45 overlay window ID (0 none, 1 mute, 4 accent, 5 slide, 6 pattern, 7 page setup, 8 tempo, 9 punch in; 2 and 3, the old storage and notice boxes, are retired and return -4);
  46..47 muted track mask; 48..49 pending toggle mask (little endian).
  50..51 nominal lower filter cutoff Hz; 52..53 nominal upper cutoff Hz,
  little-endian uint16, 0 unavailable, 65535 bypass/OPEN (v5 only). Supplied by
@@ -47,6 +47,7 @@ enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD
  PAGE SETUP window (window ID 7, v6): 107 PER TRACK, 108 track 0..15, 109 field (0 LENGTH, 1 SPEED, 2 CHANGE, 3 RESET), 110 length 1..64,
  111 speed (0..6: 1/8X 1/4X 1/2X 3/4X 1X 3/2X 2X), 112..113 CHANGE (0 OFF), 114..115 RESET (0 INF).
  TEMPO window (window ID 8, v6): 109 field (0 BPM, 1 SWING), 110 swing 50..80; the tempo is in 10..11.
+ PUNCH IN window (window ID 9, v6): 111..112 the step keys that are held.
  toast on any view: 99 id (0 none, 1 SEQ WRITTEN, 2 LIVE ON, 3 LIVE OFF, 4 UNDONE, 5 CLEARED, 6 SAVED, 7 RELOADED, 8 NO SAVED PATTERN, 9 STORAGE ERROR,
  10 ASSIGNED = "TRACK nn  FAM ROLE" from bytes 2/3, 11 SORT BY SOUND, 12 SORT BY ENGINE, 13 RENAMED, 14 NAME IS EMPTY, 15 SETTING SAVED, 16 COPIED, 17 PASTED, 18 NOTHING COPIED,
  19 LOADED, 20 WRITE PROTECTED, 21 EMPTY SLOT, 22 SLOT IN USE, 23 DELETED, 24 PROTECTED, 25 UNPROTECTED, 26 PROJECT IN USE,

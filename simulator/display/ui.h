@@ -102,6 +102,17 @@ static void page_setup_window(uint8_t *fb,const uint8_t *s){
     }
     ctext(fb,64,57,own?"SHIFT+YES: PER PATTERN":"SHIFT+YES: PER TRACK",1);
 }
+/* 111..112 the keys that are held. One field for each step key, in the order of core/punch_fx.h */
+static const char *const punch_names[16]={"RPT 8","RPT 16","RPT 32","RPT 3","REV","TAPE","LOW","HIGH","OCT-","OCT+","DEC-","DEC+","STUT 8","STUT16","ARP","CRUSH"};
+static void punch_window(uint8_t *fb,const uint8_t *s){
+    unsigned held=s[111]|((unsigned)s[112]<<8);
+    rect(fb,0,0,128,64,0);rect(fb,0,0,128,8,1);ctext(fb,64,2,"PUNCH IN",0);
+    for(int i=0;i<16;i++){
+        int x=i%4*32,y=9+i/4*14,on=held>>i&1;
+        if(on)rect(fb,x+1,y+1,30,12,1);else rrect(fb,x+1,y+1,30,12,0),rframe(fb,x+1,y+1,30,12);
+        ctext(fb,x+16,y+5,punch_names[i],!on);
+    }
+}
 /* 10..11 tempo, 109 field, 110 swing 50..80 */
 static void tempo_window(uint8_t *fb,const uint8_t *s){
     int swing=clampi(s[110],50,80);char bpm[6]={0},percent[4]={0};

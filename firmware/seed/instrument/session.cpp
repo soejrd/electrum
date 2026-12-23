@@ -601,7 +601,7 @@ void PanelSession::storage(){
 }
 void PanelSession::tick(const PanelInstrument::Playhead& at,double now){
     for(int t=0;t<16;++t)if(at.track[t]!=at_.track[t])step_at_[t]=now;
-    at_=at;instrument_.follow(at);
+    at_=at;instrument_.follow(at);instrument_.punch(controller_.punched());
     if(notice_){controller_.storage_notice(0,notice_,now);notice_=0;}
     if(now>=settle_at_){settle_at_=now+.25;instrument_.settle();}
     if(arrow_fx_&&(arrow_==SW_LEFT||arrow_==SW_RIGHT))repeat_at_=now+1;   // one TYPE for each press
@@ -621,6 +621,7 @@ void PanelSession::lights(std::uint8_t out[LINK_LIGHT_BYTES],double now) const {
         else out[i]=n==instrument_.queued()?(blink?LIGHT_TRIG:LIGHT_OFF):n==instrument_.current()?LIGHT_PLAYHEAD:v.win_steps>>i&1?LIGHT_DIM:LIGHT_OFF;
     }else if(now<volume_until_)for(unsigned i=0;i<volume_;++i)out[i]=LIGHT_LEVEL;
     else if(window==md::Window::Mute)for(int t=0;t<16;++t)out[t]=(v.pending>>t&1)?(blink?LIGHT_TRIG:LIGHT_OFF):p.tracks[t].muted>>v.mute_mode&1?LIGHT_OFF:p.tracks[t].muted?LIGHT_DIM:LIGHT_LEVEL;
+    else if(window==md::Window::Punch)for(int s=0;s<16;++s)out[s]=v.win_steps>>s&1?LIGHT_PLAYHEAD:LIGHT_DIM;
     else if(window==md::Window::PageSetup){          // the length: steps on its last page, and the pages
         const int length=v.win_v[0]-(v.grid_pages-1)*md::page_steps;
         for(int s=0;s<16;++s)out[s]=s<length?LIGHT_LEVEL:LIGHT_OFF;

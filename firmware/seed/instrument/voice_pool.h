@@ -11,6 +11,7 @@
 #include "core/instrument.h"
 #include "core/mono_synth.h"
 #include "core/track_fx.h"
+#include "core/punch_fx.h"
 #include "core/tr808.h"
 #include "core/trigger_params.h"
 #include "sounds.h"
@@ -65,7 +66,7 @@ struct SoundGrid : StepGrid<md::max_steps> {
         std::atomic<std::uint8_t> has[tracks][steps];         // one bit for each page that has a lock on this step
         std::atomic<std::uint8_t> guest[tracks][steps];       // a preset lock with another machine: its voice, from 1
     };
-    struct Slow { alignas(64) unsigned char room[large_count-large_fast][large_bytes]; Locks locks[2]; alignas(64) unsigned char filter[tracks][(sizeof(md::TrackFx)+63)/64*64]; };
+    struct Slow { alignas(64) unsigned char room[large_count-large_fast][large_bytes]; Locks locks[2]; alignas(64) unsigned char filter[tracks][(sizeof(md::TrackFx)+63)/64*64]; float punch[md::PunchFx::floats]; };
     struct Fast { alignas(64) unsigned char room[large_first][large_bytes]; };
     struct Sounds {
         std::atomic<Voice*> voice[tracks]{};
@@ -77,6 +78,7 @@ struct SoundGrid : StepGrid<md::max_steps> {
         std::atomic<std::uint32_t> version{0};                 // counts changes of the values above and of the shared locks
     } sounds[2];
     Locks (&locks)[2];
+    std::atomic<std::uint16_t> punch{0};                      // the punch-in effects whose keys are held, md::PunchFx::Key
     std::atomic<bool> fill{false};                             // FILL is held
     std::atomic<std::uint32_t> blocks{0};                      // counted by the audio callback after each block
 

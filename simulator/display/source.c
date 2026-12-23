@@ -350,6 +350,7 @@ int md_source_render(const uint8_t s[MD_DISPLAY_STATE_BYTES],uint8_t fb[MD_DISPL
     if(s[45]==6&&s[0]>=6){pattern_window(fb,s[107]&1,s[108],s[109],s[110]&7,s[111]|((unsigned)s[112]<<8));return result;}
     if(s[45]==7&&s[0]>=6){page_setup_window(fb,s);return result;}
     if(s[45]==8&&s[0]>=6){tempo_window(fb,s);return result;}
+    if(s[45]==9&&s[0]>=6){punch_window(fb,s);return result;}
     if(s[45]!=1)return -4;
     mute_window(fb,s[46]|(s[47]<<8),s[48]|(s[49]<<8),s[0]>=6&&(s[107]&1),s[0]>=6?s[108]|(s[109]<<8):0);
     return result;

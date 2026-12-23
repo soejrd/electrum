@@ -20,6 +20,7 @@ public:
     bool input(const md::Command&);
     void select(unsigned pattern);                 // at the first step while playing
     using Playhead=InstrumentPlayer::Playhead;
+    void punch(unsigned keys){grid_.punch.store(std::uint16_t(keys),std::memory_order_relaxed);}
     void follow(const Playhead&);                  // the steps now sounding; takes over a queued pattern
     int storage(const md::StorageRequest&);        // carries it out; the code for the controller's notice
     void settle();                                 // notes whether the current pattern differs from the saved one

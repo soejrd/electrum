@@ -20,7 +20,7 @@ public:
     using Sends=FixedSends<176401,11026>;        // TIME up to four beats at 30 BPM: 128 at 60 and up, less below that
     static constexpr unsigned tracks=SoundGrid::tracks,block=64;
     SoundGrid own;
-    InstrumentPlayer(SoundGrid::Slow& slow,SoundGrid::Fast& fast):own(slow,fast){for(unsigned t=0;t<tracks;++t)tracks_[t].filter=new(slow.filter[t]) md::TrackFx;}
+    InstrumentPlayer(SoundGrid::Slow& slow,SoundGrid::Fast& fast):own(slow,fast){for(unsigned t=0;t<tracks;++t)tracks_[t].filter=new(slow.filter[t]) md::TrackFx;punch_.attach(slow.punch);}
     // Request from the main loop, applied at the next block.
     struct Request { bool play=false; std::uint8_t volume=5; std::uint16_t bpm=120; };
     void request(Request r){wanted_.store(std::uint32_t(r.play)|std::uint32_t(r.volume)<<8|std::uint32_t(r.bpm)<<16,std::memory_order_relaxed);}
@@ -56,8 +56,9 @@ public:
     void render(float* left,float* right,unsigned frames){
         apply();
         if(!playing_)own.turn();
+        punched_=own.punch.load(std::memory_order_relaxed);
         Now now[tracks];
-        if(playing_)steps(frames,now);
+        if(playing_){steps(frames,now);strike(frames,now);}
         Bus bus{};
         float x[block];
         const unsigned side=own.live.load(std::memory_order_relaxed);
@@ -77,7 +78,7 @@ public:
                     for(unsigned i=0;i<frames;++i)x[i]*=1-float(i+1)/float(frames);
                     mix(bus,k,t,x,0,frames);
                 }
-                k.voice=voice;k.amp.reset();k.insert.reset();k.gate=0;k.age=0;k.base[0]=k.base[1]=~0u;
+                k.speed=whole;k.voice=voice;k.amp.reset();k.insert.reset();k.gate=0;k.age=0;k.base[0]=k.base[1]=~0u;
             }
             if(!voice)continue;
             voice->machine->external_note(tracks_[(t+tracks-1)%tracks].note);
@@ -87,15 +88,18 @@ public:
             if(voice==usual&&(base[0]!=k.base[0]||base[1]!=k.base[1])){k.base[0]=base[0];k.base[1]=base[1];k.sounding=controls;voice->machine->set_base(controls);}
             else if(k.moving&&!hit)move_source(k);
             const unsigned at=hit?unsigned(now[t].at):frames;
+            speed(k,k.tune);
             sound(k,x,at);
             if(hit){
-                md::Hit h;h.trigger.velocity=now[t].velocity;h.trigger.note=now[t].note;h.trigger.gate_samples=k.gate=now[t].gate;k.note=now[t].note;
+                k.tune=now[t].tune;speed(k,k.tune);k.pluck=1;
+                md::Hit h;h.trigger.velocity=now[t].velocity;h.trigger.note=now[t].note;h.trigger.gate_samples=k.gate=k.speed==whole?now[t].gate:std::max(1u,unsigned(std::uint64_t(now[t].gate)*k.speed>>16));k.note=now[t].note;
                 // An MD voice glides to its controls. One that was only just set up gets them all with the hit.
                 std::uint8_t lock[8];
                 for(int i=0;i<2;++i){const std::uint32_t w=locks.source[t][now[t].step][i].load(std::memory_order_relaxed);std::memcpy(lock+4*i,&w,4);}
                 if(voice!=usual){for(int c=0;c<8;++c)controls[c]=std::min<std::uint8_t>(lock[c],127);voice->machine->set_base(controls);}
                 k.sounding=controls;
                 for(int c=0;c<8;++c)if(lock[c]<128||k.age<settled){h.lock_mask|=std::uint8_t(1<<c);k.sounding[c]=h.locks[c]=lock[c]<128?lock[c]:controls[c];}
+                if(const int c=decay_control(voice->id);c>=0&&(punched_&P::bit(P::DecLong))){h.lock_mask|=std::uint8_t(1<<c);k.sounding[c]=h.locks[c]=std::uint8_t(std::min(127,k.sounding[c]+40));}
                 voice->machine->note_on(h,controls);++hits_;
                 sound(k,x+at,frames-at);
             }
@@ -116,6 +120,7 @@ public:
             left[i]=bus.dry[0][i]+dl+rl;right[i]=bus.dry[1][i]+dr+rr;
         }
         if(mastered_)finish(left,right,bus.key,frames);
+        punch(left,right,frames);
         for(unsigned i=0;i<frames;++i){
             gain_+=.002f*(target_-gain_);
             left[i]=limit(left[i]*gain_);right[i]=limit(right[i]*gain_);
@@ -136,14 +141,60 @@ public:
     }
 private:
     // The hit of a track in this block, if any.
-    struct Now { int at=-1; std::uint8_t velocity=0,note=60,step=0; unsigned gate=1; };
+    struct Now { int at=-1; std::uint8_t velocity=0,note=60,step=0; std::int8_t tune=0; unsigned gate=1; };
+    using P=md::PunchFx;
+    // The hits that sounded last together, for STUTTER and ARP.
+    struct Struck { std::uint8_t velocity,note,step; } struck_[tracks]{};
+    unsigned struck_mask_=0,strikes_=0;
+    double struck_at_=0,strike_=0,line_=0;          // line_: a sixteenth without swing
+    bool striking_=false;
+    double sixteenth() const {return 44100.*60/bpm_/4;}
+    // While STUTTER is held those hits come again and the pattern waits; ARP gives them one at a time, up and down in fifths and octaves.
+    ELECTRUM_AXI(".axi_code.strike")
+    void strike(unsigned frames,Now (&now)[tracks]){
+        const bool arp=punched_&P::bit(P::Arp),short_=punched_&P::bit(P::Stutter16),on=arp||short_||(punched_&P::bit(P::Stutter8));
+        if(!on||!struck_mask_){
+            for(unsigned t=0;t<tracks;++t)if(now[t].at>=0){
+                const double at=double(frame_)+now[t].at;
+                if(at-struck_at_>sixteenth()/2){struck_mask_=0;struck_at_=at;}
+                struck_mask_|=1u<<t;struck_[t]={now[t].velocity,now[t].note,now[t].step};
+            }
+            striking_=false;return;
+        }
+        const double length=arp||short_?sixteenth():2*sixteenth(),here=double(frame_);
+        if(!striking_||length!=strike_length_){         // from the next line of the grid, or at once just after one
+            const double last=line_+std::floor((here-line_)/length)*length;
+            strike_=here-last<.2*length&&here-struck_at_>.5*length?here:last+length;      // not when they only just sounded: that would be a flam
+            if(!striking_)strikes_=0;
+            striking_=true;strike_length_=length;
+        }
+        for(auto& n:now)n.at=-1;
+        if(strike_>=here+frames)return;
+        const int at=int(std::max(0.,strike_-here));
+        static constexpr std::int8_t climb[8]={0,7,12,7,0,-5,-12,-5};
+        unsigned count=0;for(unsigned t=0;t<tracks;++t)count+=struck_mask_>>t&1;
+        unsigned nth=0;
+        for(unsigned t=0;t<tracks;++t)if(struck_mask_>>t&1){
+            if(arp&&nth++!=strikes_%count)continue;
+            if(!own.hit(t,struck_[t].step))continue;       // muted or cleared meanwhile
+            now[t]={at,struck_[t].velocity,struck_[t].note,struck_[t].step,arp?climb[strikes_%8]:std::int8_t(0),std::max(1u,unsigned(length/2))};
+        }
+        ++strikes_;
+        const double line=line_+std::floor((strike_-line_)/length+.5)*length;     // back on the grid after a first one that came late
+        strike_=line+length;
+    }
+    double strike_length_=0;
+    // The control of a machine that makes it ring longer, or -1.
+    static constexpr int decay_control(int id){return id==2||id==6||(id>=31&&id<=41)?-1:id==42?5:id==43||id==53?2:1;}
+    ELECTRUM_AXI(".axi_code.punch")
+    void punch(float* left,float* right,unsigned n){punch_.process(left,right,n,punched_,line_,sixteenth(),double(frame_));}
     // The hits a step still has to give: one, or as many as its retrigger asks for.
     struct Train { double at=0; float period=0; std::uint32_t gate=1,last=1; std::uint8_t left=0,note=60,step=0; bool fresh=false; };
     static constexpr unsigned trains=8;             // per track; with more, the oldest stops
     Train trains_[tracks][trains];
     int early_[tracks]{};                           // the step that got its hits ahead of time, -1 = none
     std::uint32_t random_=1;
-    void forget(){for(auto& t:trains_)for(auto& n:t)n.left=0;std::fill_n(early_,tracks,-1);}
+    void forget(){struck_mask_=0;for(auto& t:trains_)for(auto& n:t)n.left=0;std::fill_n(early_,tracks,-1);}
     // The TRIGGER page as a step has it.
     void trigger_page(unsigned t,unsigned step,std::uint8_t (&v)[8]) const {
         const unsigned side=own.live.load(std::memory_order_relaxed);std::uint8_t l[8];
@@ -199,6 +250,7 @@ private:
                 auto& word=track_step_[t>>2];const unsigned shift=8*(t&3);const std::uint32_t old=word.load(std::memory_order_relaxed);
                 word.store((old&~(255u<<shift))|((((old>>shift)+64)&192u)|step)<<shift,std::memory_order_relaxed);
             }
+            if(lanes>>md::StepClock::master&1&&!(clock_.step(md::StepClock::master)&1))line_=due_;
             if(lanes>>md::StepClock::master&1){shared_step_=clock_.step(md::StepClock::master);played_.store(count_++<<6|unsigned(shared_step_),std::memory_order_relaxed);}
             clock_.advance(length);due_=clock_.due(length,timing_);
         }
@@ -222,6 +274,7 @@ private:
     static constexpr unsigned page_count=SoundGrid::pages;
     enum { Filter,Resonator,AmpPage,Fx,Lfo1,Lfo2,Level };
     using Values=std::array<md::FxValues,page_count>;
+    static constexpr std::uint32_t whole=65536;
     struct Track {
         Voice* voice=nullptr;
         unsigned gate=0;            // samples until the note is let go
@@ -231,6 +284,9 @@ private:
         bool lfos=false,moving=false;                // an LFO does something; the SOURCE page is moved by one
         bool filtered=false,filter_wanted=false;     // the filter and resonator run; their pages are not neutral
         std::uint8_t linger=0;      // blocks they go on after that
+        std::int8_t tune=0;         // semitones from ARP, until the next hit
+        std::uint32_t speed=whole,part=0;   // the voice runs slower or faster (65536 = as it is) and is read between two samples
+        float before=0,after=0,pluck=1;     // those two samples; the short decay of DEC-
         unsigned age=0;             // samples since this voice came, up to `settled`
         std::uint32_t base[2]{};    // what the voice was given
         md::Controls sounding{},moved{};    // the same with the locks of the last hit, and with the LFOs
@@ -257,6 +313,7 @@ private:
             }
             for(int c=0;c<8;++c)k.value[g][c]=std::clamp<int>(l[c]<128?l[c]:v[c],md::fx_min(int(g),c),md::fx_max(int(g),c));
         }
+        if(step>=0&&(punched_&P::bit(P::DecLong)))k.value[AmpPage][1]=std::min(127,k.value[AmpPage][1]+20);
         k.lfos=false;
         for(int l=0;l<2;++l){k.lfo[l].controls(k.value[Lfo1+l],int(bpm_));k.lfos|=k.value[Lfo1+l][3]!=0&&k.value[Lfo1+l][7]!=64;}
         apply(k,true);
@@ -293,9 +350,15 @@ private:
     void move_source(Track& k){k.voice->machine->set_base(k.moved);if(!k.lfos)k.moving=false;}
     // All that follows the voice, up to the mixer.
     void stages(Track& k,unsigned t,float* x,unsigned n){
+        if(k.pluck<1||(punched_&P::bit(P::DecShort)))pluck(k,x,n);
         k.left_out=t+relief_>=tracks;
         if(!k.lfos&&!k.filtered&&!k.filter_wanted){k.insert.process(x,n);k.amp.process(x,n);return;}
         wet(k,x,n);
+    }
+    ELECTRUM_AXI(".axi_code.pluck")
+    void pluck(Track& k,float* x,unsigned n){
+        const bool on=punched_&P::bit(P::DecShort);
+        for(unsigned i=0;i<n;++i){x[i]*=k.pluck;k.pluck=on?k.pluck*.9994f:std::min(1.f,k.pluck+1/256.f);}     // 38 ms; all back when the key is let go
     }
     ELECTRUM_AXI(".axi_code.wet")
     void wet(Track& k,float* x,unsigned n){
@@ -353,7 +416,25 @@ private:
             left[i]=l*volume;right[i]=r*volume;
         }
     }
-    static void sound(Track& k,float* x,unsigned n){
+    static void sound(Track& k,float* x,unsigned n){if(k.speed==whole)raw(k,x,n);else bent(k,x,n);}
+    // An octave down is the voice at half its speed: lower and longer, for any machine.
+    void speed(Track& k,int tune){
+        const bool down=punched_&P::bit(P::OctDown);
+        if(!tune&&!down){k.speed=whole;return;}
+        if(k.speed==whole){k.part=0;k.before=k.after=0;}
+        k.speed=std::uint32_t(std::lround(65536*std::exp2((tune-(down?12:0))/12.f)));
+    }
+    ELECTRUM_AXI(".axi_code.bent")
+    static void bent(Track& k,float* x,unsigned n){
+        float y[2*block+2];
+        raw(k,y,unsigned((k.part+std::uint64_t(n)*k.speed)>>16));
+        const float* from=y;
+        for(unsigned i=0;i<n;++i){
+            x[i]=k.before+(k.after-k.before)*(float(k.part)*(1/65536.f));
+            for(k.part+=k.speed;k.part>=whole;k.part-=whole){k.before=k.after;k.after=*from++;}
+        }
+    }
+    static void raw(Track& k,float* x,unsigned n){
         while(n){
             const unsigned m=k.gate?std::min(k.gate,n):n;
             k.voice->machine->render(x,m);
@@ -385,6 +466,8 @@ private:
     // From the first step; a pattern that waits for it starts now.
     void start(){own.turn();forget();clock_.start(double(frame_));retimed_=true;}
     Sends sends_;
+    md::PunchFx punch_;
+    unsigned punched_=0;
     md::MasterProcessor master_;
     std::array<md::FxValues,md::global_page_count> shared_=md::master_page_defaults;
     std::uint32_t version_=~0u;

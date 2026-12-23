@@ -38,11 +38,11 @@ int main(){
         int before=count();assert(c.encoder(0,3,1,8));assert(c.encoder(0,3,1,8.1));assert(c.encoder(0,3,1,8.2));assert(count()!=before);
         press(md::Button::Trigger,9);assert(c.view(0,9.1).page==1);   // plain TRIGGER leaves the page
     }
-    {   // ACCENT (PERFORM) and SLIDE (SHIFT+PERFORM) windows write the pattern data; accent raises the velocity of its steps.
+    {   // ACCENT (SHIFT+PERFORM) and SLIDE (again) windows write the pattern data; accent raises the velocity of its steps.
         md::Instrument inst;md::Controller c(inst);md::InstrumentSnapshot snap;
         auto press=[&](md::Button b,double t){assert(c.button(0,b,true,t));assert(c.button(0,b,false,t+.01));};
         auto snapshot=[&]{inst.render(nullptr,0);inst.snapshot(snap);};
-        press(md::Button::Perform,0);assert(c.view(0,.1).window==4);
+        assert(c.button(0,md::Button::Shift,true,-.1));press(md::Button::Perform,0);assert(c.button(0,md::Button::Shift,false,.05));assert(c.view(0,.1).window==4);
         press(md::Button(7+3),1);snapshot();assert(snap.accent[0]==1<<3);assert((c.view(0,1.1).win_steps)==1<<3&&c.view(0,1.1).win_cursor==3);
         assert(c.encoder(0,8,1,2));snapshot();assert(snap.accent_amount==9);assert(c.view(0,2.1).win_age<1000);
         press(md::Button::Right,3);assert(c.button(0,md::Button::Shift,true,3.1));press(md::Button(7+1),3.2);assert(c.button(0,md::Button::Shift,false,3.3));press(md::Button(7+5),4);snapshot();   // own pattern for track 1: copy of ALL, then step 5 toggled
@@ -51,7 +51,7 @@ int main(){
         assert(!(snap.accent[1]&2));assert(c.view(0,5.1).window==4);   // SHIFT+NO: track follows ALL again, window stays
         press(md::Button::Right,5.5);assert(c.button(0,md::Button::Shift,true,5.55));press(md::Button(7+2),5.6);assert(c.button(0,md::Button::Shift,false,5.65));press(md::Button(7+6),5.7);snapshot();assert(snap.accent[1]&4);
         press(md::Button::No,6);assert(c.view(0,6.1).window==0);snapshot();assert(snap.accent[1]&4);        // plain NO only closes; nothing is cleared
-        assert(c.button(0,md::Button::Shift,true,7));press(md::Button::Perform,7.1);assert(c.button(0,md::Button::Shift,false,7.2));assert(c.view(0,7.3).window==5);
+        assert(c.button(0,md::Button::Shift,true,7));press(md::Button::Perform,7.05);press(md::Button::Perform,7.1);assert(c.button(0,md::Button::Shift,false,7.2));assert(c.view(0,7.3).window==5);
         press(md::Button(7+4),8);snapshot();assert(snap.slide[0]==1<<4);
         press(md::Button::Filter,9);assert(c.view(0,9.1).window==0&&c.view(0,9.1).page==3);               // a page button leaves and still switches page
     }
@@ -62,7 +62,7 @@ int main(){
         auto shifted=[&](md::Button b){assert(c.button(0,md::Button::Shift,true,t+.5));press(b);assert(c.button(0,md::Button::Shift,false,t+.02));};
         auto toast=[&]{return c.view(0,t+.1).toast;};
         const int beat=1<<0|1<<4;
-        press(md::Button::Perform);shifted(md::Button::Stop);assert(toast()==18&&snap.accent[0]==0);   // empty clipboard
+        shifted(md::Button::Perform);shifted(md::Button::Stop);assert(toast()==18&&snap.accent[0]==0);   // empty clipboard
         press(md::Button(7));press(md::Button(7+4));shifted(md::Button::Record);assert(toast()==16&&snap.accent[0]==beat);
         shifted(md::Button::Play);assert(toast()==5&&snap.accent[0]==0&&!snap.playing);
         shifted(md::Button::Play);assert(toast()==4&&snap.accent[0]==beat);
