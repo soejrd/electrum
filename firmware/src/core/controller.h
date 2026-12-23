@@ -658,6 +658,8 @@ public:
         }
         return true;
     }
+    // Shows a value of the page as if its encoder had just been turned.
+    void point(int control,double now){changed_=control;changed_until_=now+2;}
     bool encoder(int session,int control,int delta,double now) {
         if(session<0||session>=16||control<0||control>8)return false;
         if(!delta)return true;

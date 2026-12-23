@@ -57,7 +57,7 @@ static void compare_with_beat_player(){
     for(int t=0;t<16;++t){
         const char* const name=BeatPlayer::suffixes[BeatPlayer::own_voice(unsigned(t))];
         auto& k=p->tracks[t];k.machine=machine(name);std::copy_n(md::machine_defaults[k.machine],8,k.source_base);
-        std::copy_n(md::track_fx_defaults.begin(),8,k.extra_base[0]);
+        std::copy_n(md::track_fx_defaults.begin(),8,k.extra_base[0]);std::copy_n(md::trigger_defaults.begin(),8,k.trigger_base);
         for(auto& s:k.steps)md::clear_step(s);
     }
     p->timing=md::default_timing();mine->own.sounds[mine->own.live_side()].timing.write(p->timing);
@@ -84,7 +84,7 @@ static void drive_sounds(){
         std::vector<float> delay(BenchSends::delay_floats),reverb(BenchSends::reverb_floats);
         auto slow=std::make_unique<SoundGrid::Slow>();auto q=std::make_unique<InstrumentPlayer>(*slow);q->init(delay.data(),reverb.data());
         auto p=std::make_unique<md::InstrumentSnapshot>();std::memset(static_cast<void*>(p.get()),0,sizeof *p);auto pool=std::make_unique<SoundPool>();
-        for(auto& k:p->tracks){k.machine=machine("EFM_BD");std::copy_n(md::machine_defaults[k.machine],8,k.source_base);std::copy_n(md::track_fx_defaults.begin(),8,k.extra_base[0]);for(auto& s:k.steps)md::clear_step(s);}
+        for(auto& k:p->tracks){k.machine=machine("EFM_BD");std::copy_n(md::machine_defaults[k.machine],8,k.source_base);std::copy_n(md::track_fx_defaults.begin(),8,k.extra_base[0]);std::copy_n(md::trigger_defaults.begin(),8,k.trigger_base);for(auto& s:k.steps)md::clear_step(s);}
         auto& k=p->tracks[0];
         if(what==Preset){PackedSound s;std::memset(&s,0,sizeof s);auto other=k;other.extra_base[0][1]=127;other.extra_base[0][6]=type;pack(other,s);k.steps[0].sound=std::int16_t(pool->add(s));}
         if(what==Base){k.extra_base[0][1]=127;k.extra_base[0][6]=type;}
@@ -395,6 +395,49 @@ int main(int argc,char** argv){
             q.session->input({md::CommandKind::SetStep,0,1,1,100});q.session->input({md::CommandKind::Timing,0,0,int(md::TimingField::Swing),value});
             q.run(.1);const auto from=q.player->hits();q.session->input({md::CommandKind::Play});const double start=q.now;while(q.player->hits()==from)q.run(.001);return (q.now-start)/(q.bar()/16);};
         assert(std::fabs(second(50)-1)<.04&&std::fabs(second(75)-1.5)<.04);
+    }
+    {   // The TRIGGER page: conditions, FILL, chance, retriggers, late and early hits, REST, and all of it as locks on a step.
+        const auto count=[](std::initializer_list<std::array<int,2>> locks,int bars,bool fill=false,int base=-1,int value=0){
+            Panel p;const auto send=[&](md::CommandKind k,int s,int c,int v){p.session->input({k,0,s,c,v});};
+            for(int t=0;t<16;++t)for(int i=0;i<16;++i)p.session->input({md::CommandKind::SetStep,t,i,0,0});
+            send(md::CommandKind::SetStep,4,1,100);
+            for(const auto& l:locks)for(int i=0;i<l[1];++i)send(md::CommandKind::TriggerLock,4,l[0],1);
+            for(int i=0;i<value;++i)send(md::CommandKind::TriggerBase,0,base,1);
+            if(fill)p.down(FILL);
+            p.tap(PLAY);std::vector<int> per;for(int b=0;b<bars;++b)per.push_back(int(p.hits(p.bar()-(b?0:.05))));
+            return per;
+        };
+        using Hits=std::vector<int>;
+        assert((count({},4)==Hits{1,1,1,1}));
+        assert((count({{3,5}},4)==Hits{1,0,1,0})&&(count({{3,6}},4)==Hits{0,1,0,1})&&(count({{3,12}},8)==Hits{0,0,1,0,0,0,1,0}));   // 1:2 2:2 3:4
+        assert((count({{3,16}},3)==Hits{1,0,0})&&(count({{3,17}},3)==Hits{0,1,1}));
+        assert((count({{3,14}},2)==Hits{0,0})&&(count({{3,14}},2,true)==Hits{1,1})&&(count({{3,15}},2,true)==Hits{0,0}));
+        assert((count({},2,false,3,5)==Hits{1,0}));                      // the track's own COND
+        int half=0;for(int n:count({{3,2}},200))half+=n;assert(half>70&&half<130);
+        assert((count({{7,1}},2)==Hits{1,1})&&(count({{7,1},{4,3}},2)==Hits{4,4})&&(count({{7,3},{4,3}},2)==Hits{0,0}));  // GATE on, RTRG 4; REST
+        half=0;for(int n:count({{7,1},{4,3},{3,2}},100)){assert(n==0||n==4);half+=n==4;}assert(half>30&&half<70);           // one chance for all four
+        {   // By buttons: SHIFT with the arrows chooses a value of the page and turns it, on the track or for held steps.
+            Panel p;const auto track=[&]()->const md::TrackSnapshot&{return p.session->instrument().look().tracks[0];};
+            const int bpm=p.session->instrument().look().tempo;const unsigned volume=p.session->volume(),trigs=p.trigs(0);
+            p.tap(1);p.tap(TRIGGER);p.with(SHIFT,RIGHT);assert(p.screen()[6]==0);
+            for(int i=0;i<3;++i)p.with(SHIFT,RIGHT);
+            assert(p.screen()[6]==3);p.with(SHIFT,UP);p.with(SHIFT,UP);p.with(SHIFT,DOWN);assert(md::eidx(track().trigger_base[3],md::cond_count)==1);
+            p.with(SHIFT,DOWN);assert(track().trigger_base[3]==0);
+            p.tap(RECORD);p.down(5);for(int i=0;i<5;++i)p.with(SHIFT,UP);
+            p.with(SHIFT,RIGHT);p.with(SHIFT,UP);p.up(5);assert(md::eidx(track().steps[4].trigger_locks[3],md::cond_count)==5&&track().steps[4].trigger_locks[4]>=0&&track().trigger_base[3]==0);
+            assert(p.trigs(0)==trigs&&p.session->instrument().look().tempo==bpm&&p.session->volume()==volume);
+            p.tap(RECORD);p.with(SHIFT,LEFT);p.with(SHIFT,LEFT);assert(p.screen()[6]==2);
+            p.down(SHIFT);p.down(UP);p.run(1);p.up(SHIFT);const int len=track().trigger_base[2];assert(len>30);p.run(1);p.up(UP);assert(track().trigger_base[2]==len);
+            p.tap(SYNTH);p.with(SHIFT,UP);assert(track().source_base[0]==md::machine_defaults[track().machine][0]+1);
+            p.with(SHIFT,SETTING);p.run(.1);Panel q(p.flash);assert(md::eidx(q.session->instrument().look().tracks[0].steps[4].trigger_locks[3],md::cond_count)==5);
+        }
+        // MICR: exactly half a step late or almost half a step early, also for the first step.
+        const auto when=[](int step,int micro){
+            Panel p;for(int t=0;t<16;++t)for(int i=0;i<16;++i)p.session->input({md::CommandKind::SetStep,t,i,0,0});
+            p.session->input({md::CommandKind::SetStep,0,step,1,100});for(int i=0;i<std::abs(micro);++i)p.session->input({md::CommandKind::TriggerLock,0,step,6,micro>0});
+            p.session->input({md::CommandKind::Timing,0,0,int(md::TimingField::Swing),50});p.run(.1);p.session->input({md::CommandKind::Play});const double start=p.now;p.run(.9*p.bar());
+            const auto from=p.player->hits();while(p.player->hits()==from)p.run(.001);return (p.now-start)/(p.bar()/16)-16;};
+        assert(std::fabs(when(4,0)-4)<.05&&std::fabs(when(4,63)-4.49)<.05&&std::fabs(when(4,-64)-3.5)<.05&&std::fabs(when(0,-64)+.5)<.05);
     }
     {   // The most a pattern can ask for: sixteen large voices and sixteen large preset locks, in two patterns.
         Panel p;md::StorageRequest r;r.action=md::StorageAction::SavePreset;const int cc=machine("PI_CC");

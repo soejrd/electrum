@@ -424,6 +424,7 @@ bool PanelInstrument::input(const md::Command& c){
     auto& p=m_.patterns[current_];
     auto& step=p.tracks[c.track].steps[c.step];
     if(c.kind!=K::Play&&c.kind!=K::Stop)touched_=true;
+    ++edits_;
     switch(c.kind){
         case K::Play:
             // A pattern still waiting for the first step starts now.
@@ -475,6 +476,13 @@ bool PanelInstrument::input(const md::Command& c){
             const int v=std::clamp((c.kind==K::SourceBase?base:lock>=0?lock:sound?int(sound->value[0][c.control]):base)+(c.value?1:-1),0,127);
             if(c.kind==K::SourceBase)base=v;else lock=std::int8_t(v);
             send_sounds();break;}
+        case K::TriggerBase:case K::TriggerLock:{
+            if(c.control<0||c.control>=md::trigger_count)return false;
+            int& base=p.tracks[c.track].trigger_base[c.control];auto& lock=step.trigger_locks[c.control];
+            const int v=md::turn_trigger(c.control,c.kind==K::TriggerBase||lock<0?base:lock,c.value?1:-1);
+            if(c.kind==K::TriggerBase)base=v;else lock=std::int8_t(v);
+            send_now();send_sounds();break;}
+        case K::Fill:grid_.fill.store(c.value!=0,std::memory_order_relaxed);break;
         case K::FxBase:case K::FxLock:{
             if(c.control/8!=3)break;       // only the FX page sounds so far
             const int i=c.control%8;
@@ -503,7 +511,31 @@ bool PanelSession::free_arrows(double now) const {
     using V=md::View;const V page=V(v.page);
     return (v.window==0||md::Window(v.window)==md::Window::Notice)&&(page==V::Source||page==V::Trigger||page==V::Filter||page==V::Resonator||page==V::Amp||page==V::Fx||page==V::Lfo1||page==V::Lfo2);
 }
+int PanelSession::knobs(double now) const {
+    const auto v=controller_.view(0,now);
+    if(v.window!=0&&md::Window(v.window)!=md::Window::Notice)return 0;
+    using V=md::View;
+    switch(V(v.page)){
+        case V::Source:case V::Trigger:case V::Filter:case V::Resonator:case V::Amp:case V::Fx:case V::Lfo1:case V::Lfo2:
+        case V::Mixer1:case V::Mixer2:case V::Compressor:case V::Delay:case V::Reverb:return 8;
+        case V::Master:return 2;
+        default:return 0;
+    }
+}
+void PanelSession::turn(int control,int direction,double now){
+    const unsigned before=instrument_.edits();
+    for(int n=0;n<8&&instrument_.edits()==before;++n)controller_.encoder(0,control,direction,now);   // a short list takes eight clicks for one step
+}
 void PanelSession::nudge(int sw,double now){
+    if(arrow_knob_){
+        const int count=knobs(now),page=controller_.view(0,now).page;
+        if(!count){arrow_=0;return;}
+        if(page!=knob_page_){knob_page_=page;knob_=0;if(sw==SW_LEFT||sw==SW_RIGHT){controller_.point(knob_,now);return;}}   // first shows where it is
+        if(sw==SW_LEFT||sw==SW_RIGHT){knob_=(knob_+(sw==SW_RIGHT?1:count-1))%count;controller_.point(knob_,now);return;}
+        const bool list=md::View(page)==md::View::Trigger&&knob_>=3&&knob_!=6;
+        for(int i=repeating_&&!list?2:1;i>0;--i)turn(knob_,sw==SW_UP?1:-1,now);
+        return;
+    }
     if(arrow_window_){   // PAGE SETUP and TEMPO: the value moves on while the arrow is held
         const auto window=md::Window(controller_.view(0,now).window);
         if(window!=md::Window::PageSetup&&window!=md::Window::Tempo){arrow_=0;return;}
@@ -524,7 +556,7 @@ void PanelSession::nudge(int sw,double now){
 void PanelSession::change(unsigned sw,bool down,double now){
     const auto is_held=[&](unsigned s){return (held_>>s&1)!=0;};
     if(int(sw)==arrow_&&!down){arrow_=0;return;}
-    if(sw==SW_FX&&!down&&arrow_fx_)arrow_=0;      // or it would go on with the volume or the tempo
+    if((sw==SW_FX&&!down&&arrow_fx_)||(sw==SW_SHIFT&&!down&&arrow_knob_))arrow_=0;      // or it would go on with the volume or the tempo
     if(down&&sw==SW_PLAY&&is_held(SW_SHIFT)){
         const auto v=controller_.view(0,now);const auto window=md::Window(v.window);
         // In the ACCENT and SLIDE windows it clears the steps shown there instead.
@@ -532,11 +564,15 @@ void PanelSession::change(unsigned sw,bool down,double now){
     }
     const auto open=md::Window(controller_.view(0,now).window);
     if(down&&(sw==SW_UP||sw==SW_DOWN)&&(open==md::Window::PageSetup||open==md::Window::Tempo)){
-        arrow_=int(sw);repeat_at_=now+.4;repeating_=arrow_fx_=false;arrow_window_=true;
+        arrow_=int(sw);repeat_at_=now+.4;repeating_=arrow_fx_=arrow_knob_=false;arrow_window_=true;
+        nudge(arrow_,now);return;
+    }
+    if(down&&(sw==SW_LEFT||sw==SW_RIGHT||sw==SW_UP||sw==SW_DOWN)&&is_held(SW_SHIFT)&&knobs(now)){
+        arrow_=int(sw);repeat_at_=now+.4;repeating_=arrow_fx_=arrow_window_=false;arrow_knob_=true;
         nudge(arrow_,now);return;
     }
     if(down&&(sw==SW_LEFT||sw==SW_RIGHT||sw==SW_UP||sw==SW_DOWN)&&free_arrows(now)){
-        arrow_=int(sw);repeat_at_=now+.4;repeating_=arrow_window_=false;
+        arrow_=int(sw);repeat_at_=now+.4;repeating_=arrow_window_=arrow_knob_=false;
         arrow_fx_=is_held(SW_FX)&&md::View(controller_.view(0,now).page)==md::View::Fx;
         nudge(arrow_,now);return;
     }
@@ -556,7 +592,7 @@ void PanelSession::tick(const PanelInstrument::Playhead& at,double now){
     if(notice_){controller_.storage_notice(0,notice_,now);notice_=0;}
     if(now>=settle_at_){settle_at_=now+.25;instrument_.settle();}
     if(arrow_fx_&&(arrow_==SW_LEFT||arrow_==SW_RIGHT))repeat_at_=now+1;   // one TYPE for each press
-    while(arrow_&&now>=repeat_at_){repeating_=true;nudge(arrow_,now);repeat_at_=std::max(repeat_at_+.06,now);}
+    while(arrow_&&now>=repeat_at_){repeating_=true;nudge(arrow_,now);repeat_at_=std::max(repeat_at_+(arrow_knob_&&(arrow_==SW_LEFT||arrow_==SW_RIGHT)?.25:.06),now);}
 }
 
 // LED chain: 0-15 steps, 16-19 the four small ones from right to left, 20-24 pages

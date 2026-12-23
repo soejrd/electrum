@@ -30,6 +30,6 @@ Milestone: a playable sixteen-track Seed Rev5 instrument with G0B1 panel, qualif
 
 Lengths, speeds and swing are built and tested on the desktop ([use](firmware/seed/instrument/README.md#length-speed-and-swing)); left: try them on the board.
 
-Later sequencing work: microtiming, loop conditions/retriggers, swing/slide/accent, lock bypass, machine locks, live recording, custom fill and samples. Resolve the corresponding open requirements before splitting these into tasks.
+Later sequencing work: microtiming, swing/slide/accent, lock bypass, machine locks, live recording, custom fill and samples. Resolve the corresponding open requirements before splitting these into tasks.
 
 Choose one bounded task before implementation; settle its open behavior first. Keep checks and limitations with the owning task/circuit instead of appending a running development diary here.

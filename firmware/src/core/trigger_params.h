@@ -19,6 +19,12 @@ inline int pulses_of(int v){return 1+v*8/128;}
 inline constexpr int cond_count=18;
 inline constexpr int cond_percent[5]={100,75,50,25,12};
 inline constexpr int cond_loop[9][2]={{1,2},{2,2},{1,3},{2,3},{3,3},{1,4},{2,4},{3,4},{4,4}};
+// One click of the knob; enumerations go to the next option.
+inline int turn_trigger(int control,int now,int direction){
+    constexpr int options[trigger_count]={0,0,0,cond_count,8,8,0,4};
+    if(const int n=options[control])return eraw(std::clamp(eidx(now,n)+direction,0,n-1),n);
+    return std::clamp(now+direction,0,127);
+}
 inline int trigger_min(int){return 0;}
 inline int trigger_max(int){return 127;}
 // Schema 11 and older stored LEN as sixteenths of a step (1..127) and COND as a probability percentage.

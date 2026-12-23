@@ -32,6 +32,8 @@ volume pot are not fitted yet, so the arrows do tempo and volume.
 | SYNTH + YES | **Presets** (until the DATA encoder is fitted). YES loads one on the track, SHIFT + YES saves this track's sound, SHIFT + NO deletes, LEFT / RIGHT jump five |
 | Hold a step in RECORD, SYNTH + YES | **Preset lock**: YES gives that step the preset, SHIFT + NO takes it away. The title says which step; press another step to choose that one |
 | PATTERN + YES | **Kits**: the same list for all sixteen tracks. TRX and 808 are always there |
+| SHIFT + LEFT / RIGHT, UP / DOWN | On any page: **choose a value, and turn it**, as its encoder would. With steps held in RECORD (press the step first) it is a lock on them |
+| FILL | Held, not in RECORD: steps with the condition FILL play, those with NFILL do not |
 | Hold FX, UP / DOWN | **DRIVE** of the track, until the encoders are fitted; hold to go faster. With a step held in RECORD it is a lock on that step |
 | Hold FX, LEFT / RIGHT | **TYPE**: OVER, RAT, FUZZ, FOLD |
 | LEFT / RIGHT, UP / DOWN | Tempo, volume; hold to repeat |
@@ -46,8 +48,7 @@ A new pattern has these machines: TRX BD SD CP CH OH CB CL MA RS CY XT, EFM BD S
 Each pattern keeps its own. A machine starts with its default SOURCE settings. When a pattern
 change brings another machine to a track, the old sound fades out in 1.5 ms at step one.
 
-**Not there yet:** editing sounds and effects other than DRIVE and TYPE (this needs the encoders), other parameter locks,
-conditions and retriggers. The player follows the SOURCE page and SRR, BITS, DRIVE,
+**Not there yet:** the FILTER, AMP, MOD, mixer and send pages do not sound and cannot be changed. The player follows the TRIGGER and SOURCE pages and SRR, BITS, DRIVE,
 BIAS, TONE and TYPE of the FX page, with their locks; levels, sends and all other pages are fixed, so those pages show defaults that do not all match what sounds.
 
 ## Length, speed and swing
@@ -64,6 +65,16 @@ field, UP / DOWN change it and repeat while held; YES or NO closes.
   many steps a chosen pattern may take over (OFF: at RESET). With RESET at INF and CHANGE OFF another pattern waits for good, as on the Digitone.
 - **TEMPO**: BPM and SWING, 50 to 80%. SHIFT with UP / DOWN goes by ten, for swing by five.
 - Differences from the Digitone II: 64 steps instead of 128, and this keyboard has no PAGE or TEMPO key, so FILL does both.
+
+## Conditions and retriggers
+
+The TRIGGER page works for the track and as locks on steps: ROOT, VEL, LEN, COND / RTRG, RATE, MICR, GATE.
+
+- COND: ALL, a chance (P75 P50 P25 P12), a turn of the loop (1:2 to 4:4), FILL, NFILL, 1ST, N1ST. The loop is that of the track.
+  A chance is taken once for a step with all its retriggers. PRE, NEI and LST of the Digitone are not there.
+- RTRG 1 to 8 hits with RATE between them play once GATE is not at its first setting. A track keeps up to eight steps'
+  retriggers going; with more the oldest stops. When another pattern takes over they all stop.
+- MICR moves a step up to half a step earlier or later. A step that is earlier than the first one of a pattern plays on time the first time.
 
 ## Presets, preset locks and kits
 
@@ -117,7 +128,7 @@ power failing at every step of a library save. All 59 machines, the 808 voices i
 sixteen usual voices are sample for sample what the beat player of panel-beat gives. The program fits with 97% of SRAM,
 99% of ITCM and 83% of its flash space in use. 
 23 December 2026, desktop only: patterns of 64 steps, lengths and speeds, both windows by button presses, and loading of
-records from the three earlier layouts. A sixteen-step pattern is still sample for sample the beat player's. Both programs build.
+records from the three earlier layouts, and conditions, retriggers, MICR and GATE. A sixteen-step pattern is still sample for sample the beat player's. Both programs build.
 **The processor load of the added machines on the board is not measured.**
 The drive types cost nothing while DRIVE is 0; their load is not measured either. The report every ten seconds over USB (`audio| avg … peak …`) shows it. The 808 code runs from ITCM; EFM CP RS CB CY,
 TRX B2 XC, PI and M2K run from AXI SRAM. The rest of this section is from 14 December 2026, with the earlier player.

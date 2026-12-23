@@ -31,6 +31,7 @@ public:
     unsigned current() const {return current_;}
     unsigned queued() const {return queued_;}      // pattern_count = none
     bool used(unsigned pattern) const;
+    unsigned edits() const {return edits_;}        // counts what input() took
 private:
     Memory& m_;
     SoundGrid& grid_;
@@ -41,6 +42,7 @@ private:
     std::bitset<pattern_count> kept_,changed_;     // has a temporary save; differs from the saved project
     unsigned saved_mutes_=0;
     bool touched_=false,full_=false;               // full_: the last save had a pattern with more locks than a record holds
+    unsigned edits_=0;
     int cleared_=-2;                               // what `undo` would bring back
     bool playing_=false;
     static int velocity(const md::InstrumentSnapshot&,int track,int step);
@@ -89,9 +91,12 @@ private:
     PanelInstrument::Playhead at_;
     double step_at_[16]={-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1},repeat_at_=0,volume_until_=0,settle_at_=0;
     int arrow_=0,notice_=0;
-    bool arrow_fx_=false,arrow_window_=false,repeating_=false;   // the arrow turns DRIVE or TYPE, or a value of PAGE SETUP or TEMPO; it is held long enough to repeat
+    int knob_=0,knob_page_=-1;                     // the value of the page that SHIFT with the arrows turns
+    bool arrow_knob_=false,arrow_fx_=false,arrow_window_=false,repeating_=false;   // the arrow turns DRIVE or TYPE, or a value of PAGE SETUP or TEMPO; it is held long enough to repeat
     void change(unsigned sw,bool down,double now);
     bool free_arrows(double now) const;
     void nudge(int sw,double now);
+    void turn(int control,int direction,double now);   // one step of a value, as from its encoder
+    int knobs(double now) const;                   // how many the page has, 0 = none here
     void storage();
 };

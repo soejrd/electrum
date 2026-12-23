@@ -400,10 +400,7 @@ public:
             if(c.kind==CommandKind::Mute) toggle_mute(c.track,c.control&1);
             if(c.kind==CommandKind::TriggerBase || c.kind==CommandKind::TriggerLock){
                 std::int8_t& lock=trigger_locks[c.track][c.step][c.control];int& base_value=trigger_base[c.track][c.control];
-                int now=c.kind==CommandKind::TriggerBase||lock<0?base_value:lock,dir=c.value?1:-1,v;
-                static const int options[trigger_count]={0,0,0,cond_count,8,8,0,4};   // enumerations move one option per detent
-                if(options[c.control]){int n=options[c.control],i=std::clamp(eidx(now,n)+dir,0,n-1);v=eraw(i,n);}
-                else v=std::clamp(now+dir,0,127);
+                const int v=turn_trigger(c.control,c.kind==CommandKind::TriggerBase||lock<0?base_value:lock,c.value?1:-1);
                 if(c.kind==CommandKind::TriggerBase)base_value=v;else lock=std::int8_t(v);
             }
             if(c.kind==CommandKind::Fill)fill_=c.value!=0;

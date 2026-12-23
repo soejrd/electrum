@@ -11,6 +11,7 @@
 #include "core/instrument.h"
 #include "core/mono_synth.h"
 #include "core/tr808.h"
+#include "core/trigger_params.h"
 #include "sounds.h"
 #include <algorithm>
 #include <atomic>
@@ -58,7 +59,7 @@ struct SoundGrid : StepGrid<md::max_steps> {
     static constexpr unsigned small_count=40,large_count=76,large_fast=12;
     static_assert(large_count>=2*(tracks+SoundPool::per_pattern)&&small_count+large_count<255);
     struct Locks {   // in the slower memory: only hits read them. Not set here, that memory starts later
-        std::atomic<std::uint32_t> source[tracks][steps][2],fx[tracks][steps][2];   // four values each, 255 = not locked
+        std::atomic<std::uint32_t> source[tracks][steps][2],fx[tracks][steps][2],trigger[tracks][steps][2];   // four values each, 255 = not locked
         std::atomic<std::uint8_t> guest[tracks][steps];       // a preset lock with another machine: its voice, from 1
     };
     struct Slow { alignas(64) unsigned char room[large_count-large_fast][large_bytes]; Locks locks[2]; };
@@ -66,9 +67,11 @@ struct SoundGrid : StepGrid<md::max_steps> {
         std::atomic<Voice*> voice[tracks]{};
         std::atomic<std::uint32_t> source[tracks][2]{};        // eight controls
         std::atomic<std::uint32_t> fx[tracks][2]{};            // the FX page
+        std::atomic<std::uint32_t> trigger[tracks][2]{};       // the TRIGGER page; VEL is in the grid
         SharedTiming timing;
     } sounds[2];
     Locks (&locks)[2];
+    std::atomic<bool> fill{false};                             // FILL is held
     std::atomic<std::uint32_t> blocks{0};                      // counted by the audio callback after each block
 
     explicit SoundGrid(Slow& slow):locks(slow.locks){
@@ -76,8 +79,10 @@ struct SoundGrid : StepGrid<md::max_steps> {
         for(unsigned i=0;i<small_count;++i)voices_[i].room=small_[i];
         for(unsigned i=0;i<large_count;++i)voices_[small_count+i].room=i<large_fast?large_[i]:slow.room[i-large_fast];
         for(auto& v:voices_)v.left=0u-2u;
+        int plain[8];std::copy_n(md::trigger_defaults.begin(),8,plain);
+        for(auto& s:sounds)for(auto& t:s.trigger)store(t,plain);
         for(auto& l:locks)for(unsigned t=0;t<tracks;++t)for(unsigned i=0;i<steps;++i){
-            for(int w=0;w<2;++w){l.source[t][i][w].store(~0u,std::memory_order_relaxed);l.fx[t][i][w].store(~0u,std::memory_order_relaxed);}
+            for(int w=0;w<2;++w){l.trigger[t][i][w].store(~0u,std::memory_order_relaxed);l.source[t][i][w].store(~0u,std::memory_order_relaxed);l.fx[t][i][w].store(~0u,std::memory_order_relaxed);}
             l.guest[t][i].store(0,std::memory_order_relaxed);
         }
     }
@@ -96,9 +101,10 @@ struct SoundGrid : StepGrid<md::max_steps> {
                 put(side,t,v);
             }
             auto& s=sounds[side];auto& own=locks[side];
-            store(s.source[t],k.source_base);store(s.fx[t],k.extra_base[0]);
+            store(s.source[t],k.source_base);store(s.fx[t],k.extra_base[0]);store(s.trigger[t],k.trigger_base);
             for(unsigned i=0;i<steps;++i){
                 const auto& step=k.steps[i];
+                store(own.trigger[t][i],step.trigger_locks);
                 const PackedSound* const sound=pool?pool->get(step.sound):nullptr;
                 if(!sound){store(own.source[t][i],step.source_locks);store(own.fx[t][i],step.extra_locks[0]);invite(side,t,i,nullptr);continue;}
                 int all[8];for(int c=0;c<8;++c)all[c]=step.source_locks[c]<0?sound->value[0][c]:step.source_locks[c];
