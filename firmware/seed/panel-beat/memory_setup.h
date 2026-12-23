@@ -12,6 +12,7 @@ __attribute__((constructor(101))) static void fast_copy() {
     __DSB();
     for(unsigned char *d = _sitcm_text, *s = _siitcm_text; d != _eitcm_text;) *d++ = *s++;
     for(unsigned char *d = _sd2_tables, *s = _sid2_tables; d != _ed2_tables;) *d++ = *s++;
+    SCB_CleanDCache(); SCB_InvalidateICache(); // code that was copied to AXI SRAM with .data
     __DSB(); __ISB();
 }
 static void copy_tables() { // once the SDRAM runs, before any voice is built

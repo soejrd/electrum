@@ -8,6 +8,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <new>
+#include <type_traits>
 
 static daisy::CpuLoadMeter load;
 static float per_block = 0; // one over the timer ticks between two callbacks
@@ -17,8 +18,11 @@ static SoundGrid::Slow DSY_SDRAM_BSS slow_voices;
 static SoundGrid::Fast DTCM_MEM_SECTION fast_voices;
 static float DSY_SDRAM_BSS delay_memory[InstrumentPlayer::Sends::delay_floats];
 static float DTCM_MEM_SECTION reverb_memory[InstrumentPlayer::Sends::reverb_floats];
-static PanelInstrument::Memory DSY_SDRAM_BSS pattern_memory;
+alignas(PanelInstrument::Memory) static unsigned char DSY_SDRAM_BSS pattern_storage[sizeof(PanelInstrument::Memory)];
 alignas(PanelSession) static unsigned char DSY_SDRAM_BSS session_storage[sizeof(PanelSession)]; // main loop only
+// The SDRAM does not answer before seed.Init(). An object there that has something to construct would stop the board before USB
+// comes up, so those are bytes here and are built in main().
+static_assert(std::is_trivially_default_constructible_v<SoundGrid::Slow> && std::is_trivially_default_constructible_v<SoundGrid::Fast>);
 static constexpr size_t block_size = 68; // 62 or 63 engine frames
 static_assert(block_size*147<=InstrumentPlayer::block*160);
 
@@ -125,7 +129,7 @@ int main() {
     panel.init();
     player = new(player_storage) InstrumentPlayer(slow_voices, fast_voices);
     player->init(delay_memory, reverb_memory);
-    PanelSession& session = *new(session_storage) PanelSession(pattern_memory, player->own, flash_writer);
+    PanelSession& session = *new(session_storage) PanelSession(*new(pattern_storage) PanelInstrument::Memory, player->own, flash_writer);
     flash_writer.init();
     session.init();
     load.Init(seed.AudioSampleRate(), block_size);
