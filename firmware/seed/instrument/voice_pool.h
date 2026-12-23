@@ -24,31 +24,62 @@ struct Voice {
     std::uint32_t left=0;           // blocks played when a pattern last let go of it
 };
 
-// The steps of PatternGrid with the machine and SOURCE settings of each track.
-struct SoundGrid : PatternGrid {
+// The timing of a pattern in whole words, so that the callback reads it while the main loop changes it.
+class SharedTiming {
+public:
+    void write(const md::Timing& t){
+        std::uint8_t b[40]={std::uint8_t(t.per_track),std::uint8_t(t.length),std::uint8_t(t.speed),std::uint8_t(t.swing),
+            std::uint8_t(t.change),std::uint8_t(t.change>>8),std::uint8_t(t.reset),std::uint8_t(t.reset>>8)};
+        for(int i=0;i<16;++i){b[8+i]=std::uint8_t(t.track_length[i]);b[24+i]=std::uint8_t(t.track_speed[i]);}
+        std::uint32_t w[10];std::memcpy(w,b,40);
+        for(int i=0;i<10;++i)word_[i].store(w[i],std::memory_order_relaxed);
+    }
+    // False when it is still what `seen` holds.
+    bool read(md::Timing& t,std::uint32_t (&seen)[10]) const {
+        bool same=true;
+        for(int i=0;i<10;++i){const std::uint32_t w=word_[i].load(std::memory_order_relaxed);same&=w==seen[i];seen[i]=w;}
+        if(same)return false;
+        std::uint8_t b[40];std::memcpy(b,seen,40);
+        t.per_track=b[0];t.length=b[1];t.speed=b[2];t.swing=b[3];t.change=b[4]|b[5]<<8;t.reset=b[6]|b[7]<<8;
+        for(int i=0;i<16;++i){t.track_length[i]=b[8+i];t.track_speed[i]=b[24+i];}
+        return true;
+    }
+private:
+    std::atomic<std::uint32_t> word_[10]{};
+};
+
+// The steps with the machine and SOURCE settings of each track.
+struct SoundGrid : StepGrid<md::max_steps> {
     static constexpr std::size_t header=64;   // for the adapter object of an MD voice, before the voice itself
     static constexpr std::size_t small_bytes=(std::max({sizeof(md::MonoSynth),sizeof(md::Tr808),sizeof(md::BohmKick),sizeof(md::FmStat),header+1920})+63)/64*64;
     static constexpr std::size_t large_bytes=(header+13008+63)/64*64;   // PI RC, CC and HH on a 64-bit computer
-    // Two patterns of sixteen tracks with up to sixteen preset locks, and some to change sounds with. The large ones
+    // Two patterns of sixteen tracks with up to sixteen different preset locks, and some to change sounds with. The large ones
     // are for PI voices, and for others when the small ones run out; past the first ones they are in slower memory.
     static constexpr unsigned small_count=40,large_count=76,large_fast=12;
     static_assert(large_count>=2*(tracks+SoundPool::per_pattern)&&small_count+large_count<255);
-    struct Slow { alignas(64) unsigned char room[large_count-large_fast][large_bytes]; };
+    struct Locks {   // in the slower memory: only hits read them. Not set here, that memory starts later
+        std::atomic<std::uint32_t> source[tracks][steps][2],fx[tracks][steps][2];   // four values each, 255 = not locked
+        std::atomic<std::uint8_t> guest[tracks][steps];       // a preset lock with another machine: its voice, from 1
+    };
+    struct Slow { alignas(64) unsigned char room[large_count-large_fast][large_bytes]; Locks locks[2]; };
     struct Sounds {
         std::atomic<Voice*> voice[tracks]{};
         std::atomic<std::uint32_t> source[tracks][2]{};        // eight controls
-        std::atomic<std::uint32_t> lock[tracks][steps][2]{};   // 255 = not locked
-        std::atomic<std::uint32_t> fx[tracks][2]{};            // the FX page, and what a step has instead
-        std::atomic<std::uint32_t> fx_lock[tracks][steps][2]{};
-        std::atomic<std::uint8_t> guest[tracks][steps]{};     // a preset lock with another machine: its voice, from 1
+        std::atomic<std::uint32_t> fx[tracks][2]{};            // the FX page
+        SharedTiming timing;
     } sounds[2];
+    Locks (&locks)[2];
     std::atomic<std::uint32_t> blocks{0};                      // counted by the audio callback after each block
 
-    explicit SoundGrid(Slow& slow){
+    explicit SoundGrid(Slow& slow):locks(slow.locks){
         static_assert(sizeof(md::EfmBd)<=header);
         for(unsigned i=0;i<small_count;++i)voices_[i].room=small_[i];
         for(unsigned i=0;i<large_count;++i)voices_[small_count+i].room=i<large_fast?large_[i]:slow.room[i-large_fast];
         for(auto& v:voices_)v.left=0u-2u;
+        for(auto& l:locks)for(unsigned t=0;t<tracks;++t)for(unsigned i=0;i<steps;++i){
+            for(int w=0;w<2;++w){l.source[t][i][w].store(~0u,std::memory_order_relaxed);l.fx[t][i][w].store(~0u,std::memory_order_relaxed);}
+            l.guest[t][i].store(0,std::memory_order_relaxed);
+        }
     }
     unsigned live_side() const {return live.load(std::memory_order_acquire);}
     // Main loop. False when a voice has to wait until the callback lets go of another; then call it again.
@@ -64,12 +95,12 @@ struct SoundGrid : PatternGrid {
                 if(!v){whole=false;continue;}
                 put(side,t,v);
             }
-            auto& s=sounds[side];
+            auto& s=sounds[side];auto& own=locks[side];
             store(s.source[t],k.source_base);store(s.fx[t],k.extra_base[0]);
             for(unsigned i=0;i<steps;++i){
                 const auto& step=k.steps[i];
                 const PackedSound* const sound=pool?pool->get(step.sound):nullptr;
-                if(!sound){store(s.lock[t][i],step.source_locks);store(s.fx_lock[t][i],step.extra_locks[0]);invite(side,t,i,nullptr);continue;}
+                if(!sound){store(own.source[t][i],step.source_locks);store(own.fx[t][i],step.extra_locks[0]);invite(side,t,i,nullptr);continue;}
                 int all[8];for(int c=0;c<8;++c)all[c]=step.source_locks[c]<0?sound->value[0][c]:step.source_locks[c];
                 const int machine=machine_of(sound->machine);
                 Voice* v=nullptr;
@@ -78,9 +109,9 @@ struct SoundGrid : PatternGrid {
                     if(!v)v=build(machine,all);
                     if(!v){whole=false;continue;}
                 }
-                store(s.lock[t][i],all);
+                store(own.source[t][i],all);
                 for(int c=0;c<8;++c)all[c]=step.extra_locks[0][c]<0?sound->value[4][c]:step.extra_locks[0][c];
-                store(s.fx_lock[t][i],all);invite(side,t,i,v);
+                store(own.fx[t][i],all);invite(side,t,i,v);
             }
         }
         return whole;
@@ -88,11 +119,12 @@ struct SoundGrid : PatternGrid {
     void unload(unsigned side){for(unsigned t=0;t<tracks;++t){put(side,t,nullptr);for(unsigned i=0;i<steps;++i)invite(side,t,i,nullptr);}}
     // The voice for a hit, and whether a voice that rings still belongs to the track.
     Voice* at(unsigned side,unsigned t,unsigned step){
-        const unsigned n=sounds[side].guest[t][step].load(std::memory_order_acquire);
+        const unsigned n=locks[side].guest[t][step].load(std::memory_order_acquire);
         return n?&voices_[n-1]:sounds[side].voice[t].load(std::memory_order_acquire);
     }
     bool guest(unsigned side,unsigned t,const Voice* v) const {
-        for(const auto& g:sounds[side].guest[t])if(const unsigned n=g.load(std::memory_order_acquire);n&&&voices_[n-1]==v)return true;
+        if(guests_[side][t].load(std::memory_order_acquire)==0)return false;
+        for(const auto& g:locks[side].guest[t])if(const unsigned n=g.load(std::memory_order_acquire);n&&&voices_[n-1]==v)return true;
         return false;
     }
     // Main loop, for tests: voices no pattern uses.
@@ -100,16 +132,17 @@ struct SoundGrid : PatternGrid {
 private:
     alignas(64) unsigned char small_[small_count][small_bytes],large_[large_fast][large_bytes];
     Voice voices_[small_count+large_count];
+    std::atomic<std::uint8_t> guests_[2][tracks]{};           // how many steps have a guest: most often none, and then nothing has to look
 
-    static void store(std::atomic<std::uint32_t> (&to)[2],const int (&from)[8]){
-        std::uint8_t b[8];for(int c=0;c<8;++c)b[c]=from[c]<0?255:std::uint8_t(std::min(from[c],127));
+    template<class Value> static void store(std::atomic<std::uint32_t> (&to)[2],const Value (&from)[8]){
+        std::uint8_t b[8];for(int c=0;c<8;++c)b[c]=from[c]<0?255:std::uint8_t(std::min<int>(from[c],127));
         std::uint32_t w[2];std::memcpy(w,b,8);
         for(int i=0;i<2;++i)to[i].store(w[i],std::memory_order_relaxed);
     }
     bool wanted(const Voice* v) const {
         for(const auto& s:sounds)for(const auto& x:s.voice)if(x.load(std::memory_order_relaxed)==v)return true;
         const unsigned n=unsigned(v-voices_)+1;
-        for(const auto& s:sounds)for(const auto& t:s.guest)for(const auto& g:t)if(g.load(std::memory_order_relaxed)==n)return true;
+        for(unsigned s=0;s<2;++s)for(unsigned t=0;t<tracks;++t)if(guests_[s][t].load(std::memory_order_relaxed))for(const auto& g:locks[s].guest[t])if(g.load(std::memory_order_relaxed)==n)return true;
         return false;
     }
     void put(unsigned side,unsigned t,Voice* v){
@@ -119,16 +152,20 @@ private:
         if(old)old->left=blocks.load(std::memory_order_acquire);
     }
     void invite(unsigned side,unsigned t,unsigned step,const Voice* v){
-        auto& g=sounds[side].guest[t][step];
+        auto& g=locks[side].guest[t][step];
         const unsigned old=g.load(std::memory_order_relaxed),n=v?unsigned(v-voices_)+1:0;
         if(old==n)return;
+        auto& count=guests_[side][t];
+        if(!old)count.store(std::uint8_t(count.load(std::memory_order_relaxed)+1),std::memory_order_release);
+        else if(!n)count.store(std::uint8_t(count.load(std::memory_order_relaxed)-1),std::memory_order_release);
         g.store(std::uint8_t(n),std::memory_order_release);
         if(old)voices_[old-1].left=blocks.load(std::memory_order_acquire);
     }
     // A track sounds one voice at a time, so its preset locks share one per machine, in both patterns.
     Voice* find(unsigned t,int id){
-        for(auto& s:sounds){
-            for(const auto& g:s.guest[t])if(const unsigned n=g.load(std::memory_order_relaxed);n&&voices_[n-1].id==id)return &voices_[n-1];
+        for(unsigned side=0;side<2;++side){
+            auto& s=sounds[side];
+            if(guests_[side][t].load(std::memory_order_relaxed))for(const auto& g:locks[side].guest[t])if(const unsigned n=g.load(std::memory_order_relaxed);n&&voices_[n-1].id==id)return &voices_[n-1];
             Voice* const v=s.voice[t].load(std::memory_order_relaxed);
             if(v&&v->id==id)return v;
         }

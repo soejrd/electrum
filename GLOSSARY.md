@@ -29,6 +29,12 @@ An individual trigger's timing offset before or after its grid position.
 **Master pattern cycle**:
 The pattern-level cycle that provides a boundary for queued pattern changes, independent of individual tracks' lengths and rates.
 
+**PAGE SETUP**:
+The window for the length and speed of the pattern or of each track, after the Digitone II.
+
+**CHANGE / RESET**:
+With per-track settings: after how many steps another pattern may take over, and after how many all tracks start again together.
+
 **Send bus**:
 A shared audio effect input, such as delay or reverb, that receives separately controlled sends from multiple tracks.
 

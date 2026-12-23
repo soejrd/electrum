@@ -10,13 +10,13 @@ enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD
 /* Byte ABI, deliberately independent of struct padding/endian on each target.
  0 version=6 (legacy 2/3/4/5 accepted); 1 connected; 2 track(1..99); 3 machine ID; 4 playing;
  5 transient edited value(0..127); 6 selected parameter(0..7,255 none);
- 7 edit step(0..15,255 none); 8 locks enabled; 9 stored lock bitmask;
+ 7 edit step(0..63,255 none); 8 locks enabled; 9 stored lock bitmask;
  10..11 tempo in tenths, little endian; 12..19 base; 20..27 stored lock;
  28..35 application-resolved effective values; 36 volume,37 delay,38 reverb
- (0..127,255 unavailable); 39 displayed bar(1..8,255 unavailable); 40 explicit view ID in v4;
+ (0..127,255 unavailable); 39 displayed bar(1..8,255 unavailable), or from 0x11 on: pages of the track (high four bits, 1..4) and the page the step keys show (low, from 1); 40 explicit view ID in v4;
  PICKER (view 2, ui.h): 41 bit0 style (0 TABS, 1 CAROUSEL) / bit1 sort (0 SOUND, 1 ENGINE); 42 machine ID under the cursor; 43 machine ID under
  the cursor before the last move; 44 time since that move in 10 ms (255 settled); 91 time since YES in 10 ms (255 none). The track header shows byte 3.
- 45 overlay window ID (0 none, 1 mute, 4 accent, 5 slide; 2 and 3, the old storage and notice boxes, are retired and return -4);
+ 45 overlay window ID (0 none, 1 mute, 4 accent, 5 slide, 6 pattern, 7 page setup, 8 tempo; 2 and 3, the old storage and notice boxes, are retired and return -4);
  46..47 muted track mask; 48..49 pending toggle mask (little endian).
  50..51 nominal lower filter cutoff Hz; 52..53 nominal upper cutoff Hz,
  little-endian uint16, 0 unavailable, 65535 bypass/OPEN (v5 only). Supplied by
@@ -31,7 +31,7 @@ enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD
  94 live, 95 bit0 pick (encoder pushed) / bit1 preset list open, 96 pick folder, 97 pick item, 98 pick column (0 folders, 1 items),
  102..105 the four values of the current mode (0..127);
  MUTE window (window ID 1, v6): 46..49 are the shown mode, 107 mode (0 GLOBAL, 1 PATTERN), 108..109 tracks muted by the other mode;
- ACCENT / SLIDE windows (window ID 4 / 5, v6): 107 tab (0 ALL, 1 TRACK), 108 track 0..15, 109 cursor step, 110 accent level 0..15,
+ ACCENT / SLIDE windows (window ID 4 / 5, v6): 107 tab (0 ALL, 1 TRACK), 108 track 0..15, 109 cursor step, 110 accent level 0..15 (all of the page in 39),
  111..112 steps shown (bit per step), 113..114 tracks with their own pattern, 115..116 level chip age in ms (shown below 1000), 117..132 slide values (255 none);
  BOOT (view 16, v6): 92..93 ms since power-on (BURST, done after 1730). SETTINGS (view 17, v6): 92 screen (0 SETTINGS, 1 PATTERN, 2 SYSTEM,
  3 RENAME), 93 cursor (list row, PATTERN cell row*2+column, RENAME character), 94 first row, 95 confirm open, 96 confirm on OK, 97 picker style,
@@ -44,6 +44,9 @@ enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD
  A confirmation on screen 5 names the project in 107..118.
  PRESETS (view 18, v6): 92..93 cursor, 94 and 97 first row (low, high), 108..109 count, 95 delete confirmation (name in 107..118), 96 confirm on OK, 98 list (0 presets, 1 kits); 7 step a preset is locked to; rows as above.
  PATTERN window (window ID 6, v6): 107 waiting for a bank, 108 queued pattern (255 none), 109 playing pattern, 110 bank, 111..112 patterns with steps.
+ PAGE SETUP window (window ID 7, v6): 107 PER TRACK, 108 track 0..15, 109 field (0 LENGTH, 1 SPEED, 2 CHANGE, 3 RESET), 110 length 1..64,
+ 111 speed (0..6: 1/8X 1/4X 1/2X 3/4X 1X 3/2X 2X), 112..113 CHANGE (0 OFF), 114..115 RESET (0 INF).
+ TEMPO window (window ID 8, v6): 109 field (0 BPM, 1 SWING), 110 swing 50..80; the tempo is in 10..11.
  toast on any view: 99 id (0 none, 1 SEQ WRITTEN, 2 LIVE ON, 3 LIVE OFF, 4 UNDONE, 5 CLEARED, 6 SAVED, 7 RELOADED, 8 NO SAVED PATTERN, 9 STORAGE ERROR,
  10 ASSIGNED = "TRACK nn  FAM ROLE" from bytes 2/3, 11 SORT BY SOUND, 12 SORT BY ENGINE, 13 RENAMED, 14 NAME IS EMPTY, 15 SETTING SAVED, 16 COPIED, 17 PASTED, 18 NOTHING COPIED,
  19 LOADED, 20 WRITE PROTECTED, 21 EMPTY SLOT, 22 SLOT IN USE, 23 DELETED, 24 PROTECTED, 25 UNPROTECTED, 26 PROJECT IN USE,

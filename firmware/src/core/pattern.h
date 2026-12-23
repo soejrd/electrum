@@ -3,15 +3,19 @@
 #include <array>
 #include <string>
 #include "fx_parameters.h"
+#include "step_clock.h"
 #include "trigger_params.h"
 namespace md {
-constexpr int pattern_tracks=16, pattern_steps=16;
+constexpr int pattern_tracks=16, pattern_steps=max_steps;
+// Locks of a step, one byte each: -1 = none.
+using Locks=std::array<std::int8_t,8>;
+constexpr Locks no_locks{{-1,-1,-1,-1,-1,-1,-1,-1}};
+// Step patterns of ACCENT and SLIDE, bit = step: [0] ALL, [1] bit per track that has its own, [2+t] that track's.
+using StepMasks=std::array<std::uint64_t,18>;
 struct PatternStep {
     int trig=0;
-    std::array<FxValues,4> extra_locks=[] {std::array<FxValues,4> a{};for(auto& v:a)v.fill(-1);return a;}();
-    FxValues filter_locks{{-1,-1,-1,-1,-1,-1,-1,-1}},resonator_locks{{-1,-1,-1,-1,-1,-1,-1,-1}},amp_locks{{-1,-1,-1,-1,-1,-1,-1,-1}};
-    std::array<int,8> source_locks{{-1,-1,-1,-1,-1,-1,-1,-1}};
-    std::array<int,8> trigger_locks{{-1,-1,-1,-1,-1,-1,-1,-1}};
+    std::array<Locks,4> extra_locks{{no_locks,no_locks,no_locks,no_locks}};
+    Locks filter_locks=no_locks,resonator_locks=no_locks,amp_locks=no_locks,source_locks=no_locks,trigger_locks=no_locks;
 };
 struct PatternTrack {
     int machine=0;
@@ -23,16 +27,18 @@ struct PatternTrack {
 };
 struct Pattern {
     std::array<FxValues,global_page_count> master=master_page_defaults;
-    std::array<std::array<FxValues,global_page_count>,pattern_steps> master_locks=[] {std::array<std::array<FxValues,global_page_count>,pattern_steps> a{};for(auto& s:a)for(auto& v:s)v.fill(-1);return a;}();
+    std::array<std::array<Locks,global_page_count>,pattern_steps> master_locks=[] {std::array<std::array<Locks,global_page_count>,pattern_steps> a{};for(auto& s:a)s.fill(no_locks);return a;}();
     std::array<char,33> name{{'U','N','T','I','T','L','E','D',0}};
     int tempo=120;
-    // ACCENT and SLIDE step patterns: [0] ALL mask, [1] bit per track that has its own pattern, [2+t] that track's mask. Accent amount 0..15.
-    int accent_amount=8;std::array<int,18> accent{},slide{};
+    int accent_amount=8;StepMasks accent{},slide{};   // amount 0..15
+    Timing timing=default_timing();
     int mutes=0;   // pattern mutes, bit per track; global mutes belong to the project and are not stored here
     std::array<PatternTrack,pattern_tracks> tracks{};
 };
 enum class PatternPart { Whole, Kit, Sequence, SourcePage, TriggerPage, Preset, FilterPage, ResonatorPage, AmpPage, FxPage, Lfo1Page, Lfo2Page, MixerPage, MasterPage, CompressorPage, DelayPage, ReverbPage };
 bool valid_pattern(const Pattern&);
+// PAGE SETUP made a pattern longer: page `to` of an accent or slide pattern becomes a copy of page `from`, if it is empty.
+inline void extend_mask(std::uint64_t& mask,int from,int to){if(!(mask>>to*page_steps&0xFFFF))mask|=(mask>>from*page_steps&0xFFFF)<<to*page_steps;}
 std::string encode_pattern(const Pattern&);
 bool decode_pattern(const std::string&,Pattern&,std::string& error);
 }

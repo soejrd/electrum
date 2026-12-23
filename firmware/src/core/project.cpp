@@ -3,7 +3,6 @@
 #include "catalog.h"
 #include "../../g0/common/beats.h"
 #include <algorithm>
-#include <cmath>
 #include <cstdio>
 #include <cstring>
 namespace md {
@@ -21,12 +20,10 @@ Pattern factory_pattern(int n){
     char name[33]={};std::snprintf(name,sizeof name,"%s",beat?beats[n].name:"EMPTY");std::copy(name,name+33,p.name.begin());
     if(!beat)return p;
     p.tempo=beats[n].bpm;
-    // There is no swing setting yet: the late sixteenths are MICR locks (128 = one step).
-    const int late=64+int(std::lround(beats[n].swing*1.28));
+    p.timing.swing=beat_swing(beats[n].swing);
     for(int t=0;t<BEAT_EFM_BD;++t)for(int s=0;s<16;++s)if(const int v=beat_hit(unsigned(n),unsigned(t),unsigned(s))){
         auto& step=p.tracks[std::size_t(t)].steps[std::size_t(s)];step.trig=1;
-        if(v!=base_velocity)step.trigger_locks[1]=v;
-        if((s&1)&&late!=64)step.trigger_locks[6]=late;
+        if(v!=base_velocity)step.trigger_locks[1]=std::int8_t(v);
     }
     return p;
 }

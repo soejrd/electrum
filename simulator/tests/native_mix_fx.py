@@ -54,7 +54,7 @@ with tempfile.TemporaryDirectory() as directory:
   app.storage_action(3);before=capture();app.close();app=Application(audio=False,data_dir=directory);assert capture()==before
   legacy=legacy_pattern(before,7)
   migrated=json.loads(app.pattern_transfer(json.dumps(legacy).encode()))
-  assert migrated['schema_version']==14;assert migrated['kit']['tracks'][0]['fx']==[0,0,64,0,0,64,0,0]
+  assert migrated['schema_version']==15;assert migrated['kit']['tracks'][0]['fx']==[0,0,64,0,0,64,0,0]
   assert migrated['kit']['tracks'][0]['level'][0]==100
   for key,index,bad in [('fx',0,128),('lfo1',3,41),('lfo2',6,5),('level',1,1)]:
    invalid=json.loads(json.dumps(before));invalid['kit']['tracks'][15][key][index]=bad

@@ -64,7 +64,7 @@ static void draw_toast(uint8_t *fb,const char *str,int age){
 /* Toast on its own: the SEQ page uses it, and so can menus and overlays on any other page. */
 static void toast_overlay(uint8_t *fb,const uint8_t *s){
     int id=s[99],age=s[100]|(s[101]<<8);char str[40];str[0]=0;
-    if(id<1||id>26||age>=SEQ_TOAST_MS)return;
+    if(id<1||id>29||age>=SEQ_TOAST_MS)return;
     if(id==10){
         int m=-1;for(int i=0;i<(int)(sizeof machines/sizeof *machines);i++)if(machines[i].id==s[3])m=i;
         if(m<0)return;
@@ -141,7 +141,10 @@ static void tab_bar(uint8_t *fb,const uint8_t *s){
 static void step_window(uint8_t *fb,const uint8_t *s,int slide){
     unsigned steps=s[111]|((unsigned)s[112]<<8),own=s[113]|((unsigned)s[114]<<8);
     int cur=s[109]&15,scope=s[107]!=0,trk=imin(15,s[108]),amt=imin(15,s[110]);
-    window_chrome(fb,6,6,116,51,slide?"SLIDE":"ACCENT");tab_bar(fb,s);
+    int page=s[39]>>4>1&&s[39]<=0x44?(s[39]&15)-1:0;char title[12]={0};
+    scat(title,slide?"SLIDE":"ACCENT");
+    if(s[39]>>4>1&&s[39]<=0x44){char at[5]={' ',(char)('1'+page),':',(char)('0'+(s[39]>>4)),0};scat(title,at);}
+    window_chrome(fb,6,6,116,51,title);tab_bar(fb,s);
     if(!slide){
         for(int t=0;t<16;t++){int x=step_x(t);
             if(own&(1u<<t))rect(fb,x,18,5,5,1);else frame_(fb,x,18,5,5);
@@ -164,7 +167,7 @@ static void step_window(uint8_t *fb,const uint8_t *s,int slide){
     for(int k=0;k<n;k++){int i=nodes[k],x0=step_x(i)+2,x1=k+1<n?step_x(nodes[k+1])+2:step_x(15)+2,y0=46-val[i]*17/127;
         if(((steps>>i)&1)&&k+1<n)fline(fb,x0,y0,x1,46-val[nodes[k+1]]*17/127,1);else hdots(fb,x0,y0,x1-x0);}
     for(int k=0;k<n;k++){int i=nodes[k],x=step_x(i)+2,y=46-val[i]*17/127;rrect(fb,x-1,y-1,3,3,1);if(i==cur)rframe(fb,x-3,y-3,7,7);}
-    char buf[24]="STEP ";char num[4];istr(num,cur+1);scat(buf,num);
+    char buf[24]="STEP ";char num[4];istr(num,page*16+cur+1);scat(buf,num);
     /* ALL applies to every track, so there is no single lock to name; the lock readout belongs to the TRACK tab. */
     if(!scope)scat(buf,((steps>>cur)&1)?"  SLIDE":"");
     else scat(buf,val[cur]<=127?(((steps>>cur)&1)?"  SLIDE":"  HOLD"):"  NO LOCK");

@@ -21,8 +21,10 @@ volume pot are not fitted yet, so the arrows do tempo and volume.
 | --- | --- |
 | PLAY / STOP | Start from step one / stop |
 | RECORD | Step editing on or off; tap steps to set or clear them |
+| SHIFT + FILL | **PAGE SETUP**, then **TEMPO** with SWING, then closed ([below](#length-speed-and-swing)) |
+| FILL, in RECORD | **PAGE**: the next sixteen steps of a pattern longer than sixteen. The four small lights and the top right of the screen (`2:4`) show the page |
 | Steps, not in RECORD | Choose a track. In RECORD: TRACK + step |
-| PATTERN + step | Choose a pattern; while playing it changes at step one |
+| PATTERN + step | Choose a pattern; while playing it changes at the end of the pattern, or as CHANGE says |
 | PATTERN + LEFT / RIGHT | Bank A to H. A new project has the sixteen TRX beats in bank A, the rest is empty |
 | SHIFT + PATTERN | The same without holding: steps 9 to 16 choose the bank, then a step the pattern |
 | SHIFT + PLAY | Clear the pattern, or in RECORD the track; again brings it back |
@@ -48,6 +50,21 @@ change brings another machine to a track, the old sound fades out in 1.5 ms at s
 conditions and retriggers. The player follows the SOURCE page and SRR, BITS, DRIVE,
 BIAS, TONE and TYPE of the FX page, with their locks; levels, sends and all other pages are fixed, so those pages show defaults that do not all match what sounds.
 
+## Length, speed and swing
+
+Up to 64 steps, after the Digitone II (manual 10.11 and 7.5). Both windows also work without encoders. LEFT / RIGHT choose a
+field, UP / DOWN change it and repeat while held; YES or NO closes.
+
+- **PAGE SETUP**, for the whole pattern: LENGTH 1 to 64 and SPEED 1/8, 1/4, 1/2, 3/4, 1, 3/2 or 2 times the tempo. FILL goes to
+  16, 32, 48, 64 and back to 16. A step key sets the end within the last page. SHIFT with UP / DOWN goes by eight steps.
+- A pattern that grows gets a copy of what it had on each new page that is still empty. Making it shorter keeps the steps
+  behind the end for later.
+- SHIFT + YES changes to **PER TRACK** and back. The tracks start with the pattern's length and speed. SHIFT or TRACK with a
+  step key chooses the track. RESET says after how many steps all tracks start again together (INF: never), and CHANGE after how
+  many steps a chosen pattern may take over (OFF: at RESET). With RESET at INF and CHANGE OFF another pattern waits for good, as on the Digitone.
+- **TEMPO**: BPM and SWING, 50 to 80%. SHIFT with UP / DOWN goes by ten, for swing by five.
+- Differences from the Digitone II: 64 steps instead of 128, and this keyboard has no PAGE or TEMPO key, so FILL does both.
+
 ## Presets, preset locks and kits
 
 - A preset is a machine with its SYNTH, FILTER, RESONATOR, AMP, FX and LFO pages. A kit is that for sixteen tracks, plus
@@ -70,6 +87,8 @@ the projects alone.
 - The sound fades out and the pattern stands still while saving, then goes on. By the chip's typical figures this is
   about a tenth of a second for one changed pattern, and one to two seconds for the first save of a project, which
   also stores the sixteen beats.
+- A pattern has to fit in 4 KB. Trigs always do; parameter locks take about 2200 bytes at most. With more, saving
+  says NO ROOM and nothing is written. Projects from before the long patterns load as they were.
 - Losing power during a save leaves the project as it was before.
 - The board starts with the project that was saved or loaded last. Loading stops playback and writes one sector.
 - SETTINGS > PATTERN saves or reloads one pattern. KIT does only its machines and sounds, SEQUENCE only its steps.
@@ -96,7 +115,10 @@ driver and the timings above have not run on a board yet.**
 Also 22 December 2026, desktop only: presets, preset locks and kits work through the buttons and survive a restart and
 power failing at every step of a library save. All 59 machines, the 808 voices included, can be chosen and sound, and the
 sixteen usual voices are sample for sample what the beat player of panel-beat gives. The program fits with 97% of SRAM,
-99% of ITCM and 82% of its flash space in use. **The processor load of the added machines on the board is not measured.**
+99% of ITCM and 83% of its flash space in use. 
+23 December 2026, desktop only: patterns of 64 steps, lengths and speeds, both windows by button presses, and loading of
+records from the three earlier layouts. A sixteen-step pattern is still sample for sample the beat player's. Both programs build.
+**The processor load of the added machines on the board is not measured.**
 The drive types cost nothing while DRIVE is 0; their load is not measured either. The report every ten seconds over USB (`audio| avg … peak …`) shows it. The 808 code runs from ITCM; EFM CP RS CB CY,
 TRX B2 XC, PI and M2K run from AXI SRAM. The rest of this section is from 14 December 2026, with the earlier player.
 

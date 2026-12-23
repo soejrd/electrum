@@ -6,6 +6,11 @@ def legacy_pattern(pattern,version):
  old=copy.deepcopy(pattern);old['schema_version']=version
  kit,sequence=old['kit'],old['sequence']
  steps=[step for track in sequence['tracks'] for step in track['steps']]
+ if version<15: # sixteen steps, without lengths and speeds; accents and slides as numbers
+  del sequence['timing']
+  for track in sequence['tracks']:del track['length'],track['speed'];del track['steps'][16:]
+  for key in ('master_locks','send_fx_locks'):del sequence[key][16:]
+  for key in ('accent','slide'):sequence[key]=[int(mask,16) for mask in sequence[key]]
  if version<13:del sequence['mutes']
  if version<12: # four trigger values: LEN 16 = one step, COND 100 = always
   for track in sequence['tracks']:track['trigger']=track['trigger'][:2]+[16,100]

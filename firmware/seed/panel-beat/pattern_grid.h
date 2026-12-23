@@ -5,8 +5,8 @@
 #include <atomic>
 #include <cstdint>
 
-struct PatternGrid {
-    static constexpr unsigned tracks=16,steps=16;
+template<unsigned step_count> struct StepGrid {
+    static constexpr unsigned tracks=16,steps=step_count;
     struct Side { std::atomic<std::uint8_t> velocity[tracks][steps]{}; std::atomic<std::uint8_t> swing{0}; std::atomic<std::uint16_t> muted{0}; };   // muted: pattern mutes, so they change with the pattern
     Side sides[2];
     std::atomic<std::uint8_t> live{0};
@@ -19,10 +19,14 @@ struct PatternGrid {
     Side& next(){ return sides[live.load(std::memory_order_acquire)^1u]; }
     void queue(){ queued.store(true,std::memory_order_release); }
     // Audio callback.
-    void turn(){ if(queued.exchange(false,std::memory_order_acq_rel))live.store(live.load(std::memory_order_relaxed)^1u,std::memory_order_release); }
+    bool turn(){                            // true: another pattern
+        if(!queued.exchange(false,std::memory_order_acq_rel))return false;
+        live.store(live.load(std::memory_order_relaxed)^1u,std::memory_order_release);return true;
+    }
     int hit(unsigned track,unsigned step) const {
         const Side& side=sides[live.load(std::memory_order_relaxed)];
         if((muted.load(std::memory_order_relaxed)|side.muted.load(std::memory_order_relaxed))>>track&1)return 0;
         return side.velocity[track][step].load(std::memory_order_relaxed);
     }
 };
+using PatternGrid=StepGrid<16>;

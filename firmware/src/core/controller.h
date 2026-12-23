@@ -8,8 +8,8 @@
 namespace md {
 enum class View { Source=0, Trigger=1, Picker=2, Filter=3, Resonator=4, Amp=5, Fx=6, Lfo1=7, Lfo2=8, Mixer1=9, Mixer2=10, Master=11, Compressor=12, Delay=13, Reverb=14, Seq=15, Boot=16, Settings=17, Presets=18 };
 enum class Button { Play, Stop, Record, Track, Shift, Source, Trigger, Step0, Yes=23, No, Up, Down, Left, Right, Setting, Filter, Amp, Fx, Mod, EncA=34, Perform=42, Fill=43, Pattern=44, Data=45 };   // EncA..EncA+7: encoder pushes; Data: the LEVEL/DATA push
-enum class Window { None, Mute, Storage, Notice, Accent, Slide, Pattern };
-struct StorageRequest { StorageAction action=StorageAction::None; int track=0,slot=0; char name[title_length+1]={}; unsigned steps=0; };
+enum class Window { None, Mute, Storage, Notice, Accent, Slide, Pattern, PageSetup, Tempo };
+struct StorageRequest { StorageAction action=StorageAction::None; int track=0,slot=0; char name[title_length+1]={}; std::uint64_t steps=0; };
 // Picker: folder = bit0 style (TABS/CAROUSEL) + bit1 sort (SOUND/ENGINE), cursor = catalog index under the cursor, family = catalog index
 // before the last move, column = time since that move in 10 ms (255 settled).
 struct ControlView { int recording, selected, view, edit_step, page, changed, folder, cursor, family, column, window, pending;
@@ -17,16 +17,18 @@ struct ControlView { int recording, selected, view, edit_step, page, changed, fo
     int win_scope, win_track, win_cursor, win_level, win_steps, win_own, win_age, win_v[16];
     int pick_flash, boot_ms, set_screen, set_cursor, set_first, set_confirm, set_ok, set_picker, set_boot, name[12], name_spin, name_spin_age, name_scramble_age;
     int set_display, set_saver, set_leds, set_colours, slide_dir, slide_age, slide_screen, slide_cursor, slide_first, mute_mode;
-    int name_title, browse_mode, projects, list_cursor, list_first, list_count, row_flags[5], row_text[5*title_length], list_kind; };   // projects: bit0 exist, bit1 unsaved changes, bit2 protected   // ACCENT / SLIDE window
+    int name_title, browse_mode, projects, list_cursor, list_first, list_count, row_flags[5], row_text[5*title_length], list_kind, grid_page, grid_pages; };   // projects: bit0 exist, bit1 unsaved changes, bit2 protected   // ACCENT / SLIDE window
+// PAGE SETUP window: win_scope = PER TRACK, win_cursor = field, win_v[0..3] = LENGTH SPEED CHANGE RESET. TEMPO: win_cursor = field, win_v[0] = SWING.
+// edit_step counts through all pages; win_steps and win_v belong to page grid_page of grid_pages.
 // Control-owner module. Time is supplied by the host in monotonic seconds.
 // Session lifecycle/sequence deduplication belongs to transport; musical gestures live here.
 // I is the instrument: input(Command) and look(), the current InstrumentSnapshot by
 // value (desktop) or by reference (Seed, where a copy would not fit on the stack).
 template<class I> class BasicController {
-    struct Hold { bool down=false, edited=false, selection=false; int track=0; double time=0; unsigned order=0; };
+    struct Hold { bool down=false, edited=false, selection=false; int track=0; double time=0; unsigned order=0; int page=0; };
     static constexpr int button_count=46;
     std::array<std::array<Hold,button_count>,16> holds_{};
-    struct EncoderGesture { EncoderDivider divider; int control=-1,track=-1,page=-1; unsigned steps=0; };
+    struct EncoderGesture { EncoderDivider divider; int control=-1,track=-1,page=-1; std::uint64_t steps=0; };
     std::array<EncoderGesture,16> encoder_gestures_{};
     I& instrument_;
     bool recording_=false;
@@ -60,7 +62,7 @@ template<class I> class BasicController {
     enum { Presets, Kits };
     int browse_=0,name_use_=0,name_slot_=0;bool name_from_presets_=false;
     // The PRESETS page lists sounds or kits. lock_steps_: the held steps that YES gives the sound to, instead of the track.
-    int list_=Presets,list_cursor_[2]={},list_first_[2]={};unsigned lock_steps_=0;View preset_return_=View::Source;
+    int list_=Presets,list_cursor_[2]={},list_first_[2]={};std::uint64_t lock_steps_=0;View preset_return_=View::Source;
     bool library()const{return catalogue_&&catalogue_->library;}
     int list_size()const{return list_==Kits?catalogue_->kit_count:catalogue_->preset_count;}
     int bank_=0;bool bank_choose_=false,pattern_stays_=false;
@@ -80,25 +82,111 @@ template<class I> class BasicController {
     std::array<View,16> filter_origin_{};
     std::array<View,16> fx_origin_{},mod_origin_{};
     View page_=View::Source;
+    // The sixteen step keys show one page of the pattern; FILL is the PAGE key while steps are edited.
+    int grid_page_=0;
+    int pages()const{
+        const Timing& t=instrument_.look().timing;
+        if(window_==Window::Accent||window_==Window::Slide)return win_scope_?t.pages_of(win_track_):(t.longest()+page_steps-1)/page_steps;
+        return t.pages_of(selected_);
+    }
+    int grid_page()const{return std::min(grid_page_,pages()-1);}
+    bool shows_grid(int session)const{return has_window(session)?window_==Window::Accent||window_==Window::Slide:page_==View::Seq||recording_;}
+    // PAGE SETUP and TEMPO, after the Digitone II (step_clock.h). SHIFT+FILL: PAGE SETUP, TEMPO, closed.
+    int setup_cursor_=0,tempo_cursor_=0;
+    bool open_setup(int session){
+        const Window kind=!has_window(session)||(window_!=Window::PageSetup&&window_!=Window::Tempo)?Window::PageSetup:window_==Window::PageSetup?Window::Tempo:Window::None;
+        close_window();window_=kind;window_owner_=kind==Window::None?-1:session;
+        const int fields=instrument_.look().timing.per_track?4:2;
+        setup_cursor_=std::min(setup_cursor_,fields-1);
+        for(auto& h:holds_[session])if(h.down)h.edited=true;
+        return true;
+    }
+    bool timing_command(TimingField field,int value){return instrument_.input({CommandKind::Timing,selected_,0,int(field),value});}
+    // New pages get a copy of the trigs that were there: 1 to 2, 2 to 4 pages double the pattern.
+    bool set_length(int value){
+        const Timing& t=instrument_.look().timing;const bool own=t.per_track;value=std::clamp(value,1,max_steps);
+        for(int page=t.pages_of(selected_);page<(value+page_steps-1)/page_steps;++page)
+            if(!instrument_.input({CommandKind::ExtendPage,selected_,page,page==3?1:0,own?0:1}))return false;
+        return timing_command(own?TimingField::TrackLength:TimingField::Length,value);
+    }
+    static int musical(int value,int direction){
+        static constexpr int stops[]={1,2,4,6,8,12,16,24,32,48,64,96,128,192,256,384,512,768,1024};
+        if(direction>0){for(int v:stops)if(v>value)return v;return longest_cycle;}
+        for(int i=int(std::size(stops))-1;i>=0;--i)if(stops[i]<value)return stops[i];
+        return 1;
+    }
+    bool change_setup(int field,int direction,bool big){
+        const Timing& t=instrument_.look().timing;
+        const auto stepped=[&](int v){return big?musical(v,direction):v+direction;};
+        if(field==0)return set_length(stepped(t.length_of(selected_)));
+        if(field==1)return timing_command(t.per_track?TimingField::TrackSpeed:TimingField::Speed,std::clamp(t.speed_of(selected_)+direction,0,speed_count-1));
+        if(!t.per_track)return true;
+        // CHANGE runs OFF, 1 .. 1024; RESET runs 1 .. 1024, INF. Both are 0 in Timing.
+        if(field==2)return timing_command(TimingField::Change,direction<0&&t.change<=1?0:std::min(stepped(t.change),longest_cycle));
+        if(!t.reset)return direction>0||timing_command(TimingField::Reset,longest_cycle);
+        return timing_command(TimingField::Reset,direction>0&&t.reset==longest_cycle?0:std::clamp(stepped(t.reset),1,longest_cycle));
+    }
+    bool toggle_per_track(){
+        const Timing& t=instrument_.look().timing;
+        if(t.per_track){setup_cursor_=std::min(setup_cursor_,1);return timing_command(TimingField::PerTrack,0);}
+        // Tracks that were never set start as the pattern is, so that the switch itself changes nothing.
+        bool unset=t.reset==page_steps&&!t.change;for(int i=0;i<track_count;++i)unset&=t.track_length[i]==page_steps&&t.track_speed[i]==speed_normal;
+        if(unset){
+            const int length=t.length,speed=t.speed;
+            for(int i=0;i<track_count;++i)if(!instrument_.input({CommandKind::Timing,i,0,int(TimingField::TrackLength),length})||!instrument_.input({CommandKind::Timing,i,0,int(TimingField::TrackSpeed),speed}))return false;
+            if(!timing_command(TimingField::Reset,(length*speed_ticks[speed]+ticks_per_step-1)/ticks_per_step))return false;
+        }
+        return timing_command(TimingField::PerTrack,1);
+    }
+    bool change_tempo(int field,int direction,bool big){
+        if(field)return timing_command(TimingField::Swing,std::clamp(instrument_.look().timing.swing+direction*(big?5:1),swing_least,swing_most));
+        for(int i=0;i<(big?10:1);++i)if(!instrument_.input({CommandKind::Tempo,0,0,0,direction>0}))return false;
+        return true;
+    }
+    bool setup_button(int session,Button button){
+        const int step=int(button)-7;const bool shift=holds_[session][int(Button::Shift)].down;
+        const bool up=button==Button::Up,down=button==Button::Down,tempo=window_==Window::Tempo;
+        const Timing& t=instrument_.look().timing;
+        if(button==Button::Track)return true;                    // held: the step keys choose the track
+        if(step>=0&&step<16){
+            if(shift||holds_[session][int(Button::Track)].down)selected_=step;
+            else if(!tempo)return set_length((t.pages_of(selected_)-1)*page_steps+step+1);
+            return true;
+        }
+        if(tempo){
+            if(button==Button::Left)tempo_cursor_=0;
+            if(button==Button::Right)tempo_cursor_=1;
+            if(up||down)return change_tempo(tempo_cursor_,up?1:-1,shift);
+        }else{
+            if(button==Button::Left)setup_cursor_=std::max(0,setup_cursor_-1);
+            if(button==Button::Right)setup_cursor_=std::min(t.per_track?3:1,setup_cursor_+1);
+            if(up||down)return change_setup(setup_cursor_,up?1:-1,shift);
+            if(button==Button::Fill)return set_length((t.length_of(selected_)/page_steps%max_pages+1)*page_steps);   // to the end of the page, or one more
+            if(button==Button::Yes&&shift)return toggle_per_track();
+        }
+        if(button==Button::Yes||button==Button::No)close_window();
+        return true;
+    }
     // SEQ page: the editor owns the generator state; steps are written to the selected track as SetStep commands.
     // ACCENT / SLIDE windows: scope 0 = ALL pattern, 1 = one track's own pattern.
     int win_scope_=0,win_track_=0,win_cursor_=0;double win_flash_=-1e9;
     // One clipboard for both windows. Repeating a paste or clear right away undoes it, as on the Machinedrum.
-    bool clip_full_=false;int clip_mask_=0;
-    struct WinUndo{Button op=Button::Record;int scope=0,track=0,mask=0;bool own=false;} win_undo_{};   // op Record: nothing to undo
+    bool clip_full_=false;int clip_mask_=0;   // one page
+    struct WinUndo{Button op=Button::Record;int scope=0,track=0,mask=0;bool own=false;int page=0;} win_undo_{};   // op Record: nothing to undo
     bool window_edit(Button op,double now){
         bool accent=window_==Window::Accent;const auto& st=instrument_.look();const auto& a=accent?st.accent:st.slide;
         int track=win_scope_?win_track_:0,control=(accent?0:2)+win_scope_;
-        bool own=win_scope_&&(a[1]>>track&1);int mask=own?a[2+track]:a[0];
+        const int page=grid_page(),first=page*page_steps;
+        bool own=win_scope_&&(a[1]>>track&1);int mask=int((own?a[2+track]:a[0])>>first&0xFFFF);
         if(op==Button::Record){clip_full_=true;clip_mask_=mask;toast(16,now);return true;}
-        if(win_undo_.op==op&&win_undo_.scope==win_scope_&&win_undo_.track==track){
-            Command back=win_scope_&&!win_undo_.own?Command{CommandKind::Flag,track,0,accent?4:5,1}:Command{CommandKind::FlagMask,track,0,control,win_undo_.mask};
+        if(win_undo_.op==op&&win_undo_.scope==win_scope_&&win_undo_.track==track&&win_undo_.page==page){
+            Command back=win_scope_&&!win_undo_.own?Command{CommandKind::Flag,track,0,accent?4:5,1}:Command{CommandKind::FlagMask,track,first,control,win_undo_.mask};
             if(!instrument_.input(back))return false;
             win_undo_={};toast(4,now);return true;
         }
         if(op==Button::Stop&&!clip_full_){toast(18,now);return true;}
-        if(!instrument_.input({CommandKind::FlagMask,track,0,control,op==Button::Stop?clip_mask_:0}))return false;
-        win_undo_={op,win_scope_,track,mask,own};toast(op==Button::Stop?17:5,now);return true;
+        if(!instrument_.input({CommandKind::FlagMask,track,first,control,op==Button::Stop?clip_mask_:0}))return false;
+        win_undo_={op,win_scope_,track,mask,own,page};toast(op==Button::Stop?17:5,now);return true;
     }
     // First locked value of a step in the order the engine edits it: source, filter, resonator, amp, then the FX/LFO/level pages.
     static int first_lock(const StepSnapshot& s){
@@ -109,16 +197,16 @@ template<class I> class BasicController {
         for(int p=0;p<4;++p)for(int k=0;k<8;++k)if(s.extra_locks[p][k]>=0)return s.extra_locks[p][k];
         return -1;
     }
-    seq::Editor seq_;int seq_track_=-1;seq::Steps seq_sent_{};View seq_return_=View::Source;
+    seq::Editor seq_;int seq_track_=-1,seq_page_=0;seq::Steps seq_sent_{};View seq_return_=View::Source;
     void seq_load(){
-        const auto& state=instrument_.look();const auto& track=state.tracks[selected_];seq::Steps steps{};
-        for(int j=0;j<step_count;++j){int lock=track.steps[j].trigger_locks[1];int vel=lock>=0?lock:track.trigger_base[1];steps[j]=track.steps[j].trig?std::max(1,vel):0;}
+        const auto& track=instrument_.look().tracks[selected_];seq::Steps steps{};seq_page_=grid_page();
+        for(int j=0;j<page_steps;++j){const auto& step=track.steps[seq_page_*page_steps+j];int lock=step.trigger_locks[1];int vel=lock>=0?lock:track.trigger_base[1];steps[j]=step.trig?std::max(1,vel):0;}
         seq_.load(steps);seq_sent_=steps;seq_track_=selected_;
     }
-    void seq_sync(){if(seq_track_!=selected_)seq_load();}
+    void seq_sync(){if(seq_track_!=selected_||seq_page_!=grid_page())seq_load();}
     void seq_apply(){
         const auto& cur=seq_.steps();
-        for(int j=0;j<step_count;++j)if(cur[j]!=seq_sent_[j]&&instrument_.input({CommandKind::SetStep,selected_,j,cur[j]>0,cur[j]}))seq_sent_[j]=cur[j];
+        for(int j=0;j<page_steps;++j)if(cur[j]!=seq_sent_[j]&&instrument_.input({CommandKind::SetStep,selected_,seq_page_*page_steps+j,cur[j]>0,cur[j]}))seq_sent_[j]=cur[j];
     }
     double changed_until_=0;
     unsigned order_=0;
@@ -191,9 +279,9 @@ template<class I> class BasicController {
         open_name(name_from_presets_&&list_==Kits?NameKit:NamePreset,0,text);slide_time_=-1e9;
     }
     // Steps of the grid that are held for a lock.
-    unsigned held_steps(int session)const{
-        unsigned mask=0;const auto& holds=holds_[session];
-        if(recording_&&!holds[int(Button::Track)].down)for(int s=0;s<step_count;++s)if(holds[7+s].down&&!holds[7+s].selection)mask|=1u<<s;
+    std::uint64_t held_steps(int session)const{
+        std::uint64_t mask=0;const auto& holds=holds_[session];
+        if(recording_&&!holds[int(Button::Track)].down)for(int s=0;s<page_steps;++s)if(holds[7+s].down&&!holds[7+s].selection)mask|=std::uint64_t(1)<<(holds[7+s].page*page_steps+s);
         return mask;
     }
     void open_presets(int session,int list=Presets){
@@ -423,7 +511,7 @@ public:
         if(down) {
             if(h.down)return true;
             last_now_=now;settle_boot(now);
-            h={true,false,false,selected_,now,++order_};
+            h={true,false,false,selected_,now,++order_,grid_page()};
             if(page_==View::Boot){page_=boot_return_;h.edited=true;return true;}   // any key skips the animation
             if(button==Button::Perform){
                 Window kind=holds[int(Button::Shift)].down?Window::Slide:Window::Accent;
@@ -439,7 +527,12 @@ public:
                 if(page_==View::Picker||page_==View::Settings||(page_==View::Presets&&!shift))button=Button::Yes;
                 else{for(auto& held:holds)if(held.down)held.edited=true;if(shift)open_save_preset();else open_presets(session);return true;}
             }
-            if(button==Button::Fill)return instrument_.input({CommandKind::Fill,0,0,0,1});   // FILL is held
+            if(button==Button::Fill){   // SHIFT: PAGE SETUP and TEMPO; PAGE while steps are edited; else FILL, for as long as it is held
+                if(holds[int(Button::Shift)].down){h.edited=true;return open_setup(session);}
+                if(has_window(session)&&window_==Window::PageSetup){h.edited=true;return setup_button(session,button);}
+                if(shows_grid(session)&&pages()>1){h.edited=true;grid_page_=(grid_page()+1)%pages();win_undo_={};return true;}
+                return instrument_.input({CommandKind::Fill,0,0,0,1});
+            }
             const bool pattern_window=has_window(session)&&window_==Window::Pattern;
             if(button==Button::Play)return instrument_.input({CommandKind::Play});
             if(button==Button::Stop)return instrument_.input({CommandKind::Stop});
@@ -456,14 +549,16 @@ public:
                 return instrument_.input({CommandKind::Mute,track,0,mute_mode_});
             }
             if(pattern_window){h.edited=h.selection=true;return select_button(session,button);}
-            if(has_window(session)&&(window_==Window::Accent||window_==Window::Slide)&&(button==Button::Source||button==Button::Trigger||button==Button::Filter||button==Button::Amp||button==Button::Fx||button==Button::Mod||button==Button::Setting||button==Button::Track))close_window();
+            const bool setup=has_window(session)&&(window_==Window::PageSetup||window_==Window::Tempo);
+            if(((has_window(session)&&(window_==Window::Accent||window_==Window::Slide))||setup)&&(button==Button::Source||button==Button::Trigger||button==Button::Filter||button==Button::Amp||button==Button::Fx||button==Button::Mod||button==Button::Setting||(button==Button::Track&&!setup)))close_window();
+            else if(setup){h.edited=h.selection=true;return setup_button(session,button);}
             if(has_window(session)){
                 h.edited=true;
                 if(window_==Window::Accent||window_==Window::Slide){
                     bool accent=window_==Window::Accent;
                     {
                         if(id>=7&&id<23&&holds[int(Button::Shift)].down){win_track_=id-7;win_scope_=1;return true;}   // SHIFT+TRIG picks the track, as on the Machinedrum
-                        if(id>=7&&id<23){win_cursor_=id-7;win_undo_={};return instrument_.input({CommandKind::Flag,win_scope_?win_track_:0,id-7,(accent?0:2)+win_scope_,1});}
+                        if(id>=7&&id<23){win_cursor_=id-7;win_undo_={};return instrument_.input({CommandKind::Flag,win_scope_?win_track_:0,h.page*page_steps+id-7,(accent?0:2)+win_scope_,1});}
                         if(button==Button::Left)win_scope_=0;
                         if(button==Button::Right)win_scope_=1;
                         if(win_scope_&&(button==Button::Up||button==Button::Down))win_track_=(win_track_+(button==Button::Up?1:15))%16;
@@ -550,13 +645,16 @@ public:
             }
         } else {
             auto previous=h;h={};
-            if(button==Button::Fill)return instrument_.input({CommandKind::Fill,0,0,0,0});
+            if(button==Button::Fill)return previous.edited||instrument_.input({CommandKind::Fill,0,0,0,0});
             if(button==Button::Pattern&&has_window(session)&&window_==Window::Pattern&&!pattern_stays_)close_window();
             if(button==Button::Shift && pending_[session]){
                 unsigned mask=pending_[session];pending_[session]=0;
                 return instrument_.input({CommandKind::ToggleMuteMask,0,0,mute_mode_,int(mask)});
             }
-            if(previous.down && recording_ && id>=7 && id<23 && page_!=View::Picker && page_!=View::Presets && !previous.edited && now-previous.time<.5)return instrument_.input({CommandKind::ToggleStep,previous.track,id-7});
+            if(previous.down && recording_ && id>=7 && id<23 && page_!=View::Picker && page_!=View::Presets && !previous.edited && now-previous.time<.5){
+                const int step=previous.page*page_steps+id-7;      // steps after the end of the track cannot be set
+                if(step<instrument_.look().timing.length_of(previous.track))return instrument_.input({CommandKind::ToggleStep,previous.track,step});
+            }
         }
         return true;
     }
@@ -572,7 +670,10 @@ public:
             }
             return true;
         }
-        if(has_window(session)){
+        if(has_window(session)){   // E to H as printed in the window; TEMPO: A and D
+            const Timing& t=instrument_.look().timing;const int direction=delta>0?1:-1;
+            if(window_==Window::PageSetup&&(control==8||(control>=4&&control-4<(t.per_track?4:2)))){if(control<8)setup_cursor_=control-4;return change_setup(setup_cursor_,direction,holds_[session][int(Button::Shift)].down);}
+            if(window_==Window::Tempo&&(control==8||control==0||control==3)){if(control<8)tempo_cursor_=control==3;return change_tempo(tempo_cursor_,direction,holds_[session][int(Button::Shift)].down);}
             return true;
         }
         if(page_==View::Picker){if(control==8)pick_move(delta>0?1:-1,now);return true;}
@@ -599,20 +700,20 @@ public:
         if(page_==View::Master&&control>=4)return true;
         int edit_track=mixer?(page_==View::Mixer2?8:0)+control:selected_;
         auto& holds=holds_[session];if(page_==View::Amp&&control==4&&holds[int(Button::Shift)].down)value+=2;bool edited=false;
-        unsigned steps=0;
-        if(recording_&&!holds[int(Button::Track)].down)for(int s=0;s<step_count;++s)
-            if(holds[7+s].down&&!holds[7+s].selection){steps|=1u<<s;holds[7+s].edited=true;}
+        const std::uint64_t steps=held_steps(session);
+        for(int s=0;s<page_steps;++s)if(steps&&holds[7+s].down&&!holds[7+s].selection)holds[7+s].edited=true;
         auto& gesture=encoder_gestures_[session];
         if(gesture.control!=control||gesture.track!=edit_track||gesture.page!=int(page_)||gesture.steps!=steps)
             gesture={EncoderDivider{},control,edit_track,int(page_),steps};
         int divisor=master?encoder_divisor(master_min(encoded/8,encoded%8),master_max(encoded/8,encoded%8)):fx?encoder_divisor(fx_min(encoded/8,encoded%8),fx_max(encoded/8,encoded%8)):1;
         if(!gesture.divider.step(delta>0?1:-1,divisor))return true;
-        if(recording_ && !holds[int(Button::Track)].down)for(int s=0;s<step_count;++s){auto& h=holds[7+s];if(h.down && !h.selection){h.edited=true;edited=true;if(!instrument_.input({master?CommandKind::MasterLock:fx?CommandKind::FxLock:page_==View::Trigger?CommandKind::TriggerLock:CommandKind::SourceLock,mixer?edit_track:h.track,s,encoded,value}))return false;}}
+        if(recording_ && !holds[int(Button::Track)].down)for(int s=0;s<page_steps;++s){auto& h=holds[7+s];if(h.down && !h.selection){h.edited=true;edited=true;if(!instrument_.input({master?CommandKind::MasterLock:fx?CommandKind::FxLock:page_==View::Trigger?CommandKind::TriggerLock:CommandKind::SourceLock,mixer?edit_track:h.track,h.page*page_steps+s,encoded,value}))return false;}}
         if(!edited && !instrument_.input({master?CommandKind::MasterBase:fx?CommandKind::FxBase:page_==View::Trigger?CommandKind::TriggerBase:CommandKind::SourceBase,edit_track,0,encoded,value}))return false;
         changed_=control;changed_until_=now+2;return true;
     }
     ControlView view(int session,double now) const {
         ControlView v{};v.mute_mode=mute_mode_;v.recording=recording_;v.selected=selected_;v.view=selected_;v.edit_step=-1;v.page=int(page_);v.changed=now<changed_until_?changed_:255;v.window=has_window(session)?int(window_):0;
+        v.grid_page=grid_page();v.grid_pages=pages();
         {auto d=seq_.display(now*1000);v.seq_mode=d.mode;v.seq_sel=d.sel;v.seq_live=d.live;v.seq_pick=d.pick;v.seq_folder=d.pick_folder;v.seq_item=d.pick_item;v.seq_column=d.pick_column;
          v.seq_value0=d.values[0];v.seq_value1=d.values[1];v.seq_value2=d.values[2];v.seq_value3=d.values[3];v.toast=d.toast;v.toast_age=d.toast_age;}
         if(has_window(session)&&window_==Window::Mute)v.pending=int(pending_[session]);
@@ -630,9 +731,15 @@ public:
             const auto& st=instrument_.look();bool accent=window_==Window::Accent;const auto& a=accent?st.accent:st.slide;
             int track=win_scope_?win_track_:selected_;
             v.win_scope=win_scope_;v.win_track=win_track_;v.win_cursor=win_cursor_;v.win_level=st.accent_amount;
-            v.win_steps=win_scope_?((a[1]>>win_track_&1)?a[2+win_track_]:a[0]):a[0];v.win_own=a[1];
+            const int first=v.grid_page*page_steps;
+            v.win_steps=int((win_scope_&&(a[1]>>win_track_&1)?a[2+win_track_]:a[0])>>first&0xFFFF);v.win_own=int(a[1]);
             v.win_age=int(std::min(65535.0,std::max(0.0,(now-win_flash_)*1000)));
-            for(int i=0;i<16;++i){v.win_v[i]=255;if(!accent&&win_scope_){int l=first_lock(st.tracks[track].steps[i]);if(l>=0)v.win_v[i]=l;}}
+            for(int i=0;i<16;++i){v.win_v[i]=255;if(!accent&&win_scope_){int l=first_lock(st.tracks[track].steps[first+i]);if(l>=0)v.win_v[i]=l;}}
+        }
+        if(has_window(session)&&(window_==Window::PageSetup||window_==Window::Tempo)){
+            const Timing& t=instrument_.look().timing;const bool tempo=window_==Window::Tempo;
+            v.win_scope=t.per_track;v.win_track=selected_;v.win_cursor=tempo?tempo_cursor_:setup_cursor_;
+            v.win_v[0]=tempo?t.swing:t.length_of(selected_);v.win_v[1]=t.speed_of(selected_);v.win_v[2]=t.change;v.win_v[3]=t.reset;
         }
         v.name_title=name_use_;v.browse_mode=browse_;
         if(catalogue_){
@@ -658,7 +765,7 @@ public:
         if(session<0||session>=16)return v;
         if(page_==View::Presets){for(int s=step_count-1;s>=0;--s)if(lock_steps_>>s&1)v.edit_step=s;return v;}
         const auto& holds=holds_[session];unsigned order=0;
-        if(!has_window(session) && page_!=View::Picker && recording_ && !holds[int(Button::Track)].down)for(int s=0;s<step_count;++s){const auto& h=holds[7+s];if(h.down && !h.selection && h.order>order){order=h.order;v.view=h.track;v.edit_step=s;}}
+        if(!has_window(session) && page_!=View::Picker && recording_ && !holds[int(Button::Track)].down)for(int s=0;s<page_steps;++s){const auto& h=holds[7+s];if(h.down && !h.selection && h.order>order){order=h.order;v.view=h.track;v.edit_step=h.page*page_steps+s;}}
         return v;
     }
 };

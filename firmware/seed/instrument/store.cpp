@@ -4,7 +4,7 @@
 #include <cstring>
 namespace {
 constexpr std::uint32_t root_magic=0x4A525045,record_magic=0x54415045;   // "EPRJ", "EPAT"
-constexpr std::uint16_t root_version=1,record_version=3;   // record 2: preset locks, 3: four drive types
+constexpr std::uint16_t root_version=1,record_version=4;   // record 2: preset locks, 3: four drive types, 4: 64 steps and their timing
 constexpr unsigned page_header=14;                                       // of a library page: the record header, kind, entries
 constexpr unsigned record_header=12;                                     // magic, check, version, size
 std::uint32_t crc(const std::uint8_t* p,std::size_t n){
@@ -21,23 +21,37 @@ struct Writer {
     std::uint8_t* at;std::uint8_t* end;bool good=true;
     void u8(int v){if(at==end||v<0||v>255){good=false;return;}*at++=std::uint8_t(v);}
     void u16(int v){u8(v&255);u8(v>>8);}
+    void steps(std::uint64_t v){              // which bytes are not zero, then those
+        int some=0;for(int i=0;i<8;++i)some|=((v>>8*i&255)!=0)<<i;
+        u8(some);for(int i=0;i<8;++i)if(some>>i&1)u8(int(v>>8*i&255));
+    }
 };
 struct Reader {
     const std::uint8_t* at;const std::uint8_t* end;bool good=true;
     void u8(int& v){if(at==end){good=false;v=0;return;}v=*at++;}
     void u16(int& v){int a,b;u8(a);u8(b);v=a|b<<8;}
+    void steps(std::uint64_t& v){int some,x;v=0;u8(some);for(int i=0;i<8;++i)if(some>>i&1){u8(x);v|=std::uint64_t(x)<<8*i;}}
 };
 // The one list of what a record holds, for writing and reading alike.
 template<class Io,class Pattern> void body(Io& io,Pattern& p,int& mutes){
     for(int i=0;i<32;++i)io.u8(p.pattern_name[i]);
     io.u16(p.tempo);io.u8(p.accent_amount);io.u16(mutes);
-    for(int i=0;i<18;++i){io.u16(p.accent[i]);io.u16(p.slide[i]);}
+}
+template<class Io,class Pattern> void bases(Io& io,Pattern& p){
     for(auto& page:p.master_base)for(auto& v:page)io.u8(v);
     for(auto& t:p.tracks){
         for(int c=0;c<8;++c){io.u8(t.source_base[c]);io.u8(t.trigger_base[c]);io.u8(t.filter_base[c]);io.u8(t.resonator_base[c]);io.u8(t.amp_base[c]);}
         for(auto& page:t.extra_base)for(auto& v:page)io.u8(v);
     }
 }
+template<class Io,class T> void times(Io& io,T& t){
+    io.u8(t.per_track);io.u8(t.length);io.u8(t.speed);io.u8(t.swing);io.u16(t.change);io.u16(t.reset);
+    for(int i=0;i<16;++i){io.u8(t.track_length[i]);io.u8(t.track_speed[i]);}
+}
+// Controls 0..71 are the locks of a step, 72 the place of its preset lock in the list of the record. The locks of
+// the shared pages are 73..104 of the first track.
+constexpr int sound_lock=72,master_lock=73,control_count=master_lock+8*md::global_page_count;
+static_assert(control_count<=128);
 constexpr int lock_count=72,drive_type_lock=5*8+6;
 template<class Step> auto& lock(Step& s,int i){
     const int c=i&7;
@@ -86,41 +100,102 @@ void unpack(const PackedKit& k,md::InstrumentSnapshot& p){
     for(int g=0;g<md::global_page_count;++g)ints(k.master[g],p.master_base[g]);
 }
 
+namespace {
+// The sounds and locks of a record from version 4 on, to its end.
+bool read_locks(Reader& in,md::InstrumentSnapshot& p,SoundPool& pool){
+    int count=0,x=0,number[SoundPool::per_pattern];in.u8(count);
+    if(!in.good||count>int(SoundPool::per_pattern))return false;
+    for(int i=0;i<count;++i){
+        PackedSound s;auto* b=reinterpret_cast<std::uint8_t*>(&s);
+        for(unsigned n=0;n<sizeof s;++n){in.u8(x);b[n]=std::uint8_t(x);}
+        if(!in.good||!(number[i]=pool.add(s)))return false;
+    }
+    const auto set=[&](int t,int i,int s,int v){
+        if(!in.good||i>=(t?master_lock:control_count)||v>127)return false;
+        if(i<lock_count)lock(p.tracks[t].steps[s],i)=std::int8_t(v);
+        else if(i==sound_lock){if(v>=count)return false;p.tracks[t].steps[s].sound=std::int16_t(number[v]);}
+        else p.master_locks[s][(i-master_lock)>>3][(i-master_lock)&7]=std::int8_t(v);
+        return true;
+    };
+    int groups=0,singles=0;in.u16(groups);in.u16(singles);
+    while(in.good&&groups-->0){
+        int head,v=0;in.u16(head);
+        std::uint64_t mask=0;
+        for(int g=0;g<md::max_pages;++g)if(head>>(11+g)&1){in.u16(x);mask|=std::uint64_t(x)<<16*g;}
+        const bool equal=head>>15&1;if(equal)in.u8(v);
+        for(int s=0;s<md::step_count;++s)if(mask>>s&1){if(!equal)in.u8(v);if(!set(head>>7&15,head&127,s,v))return false;}
+    }
+    while(in.good&&singles-->0){
+        int a,b,c;in.u8(a);in.u8(b);in.u8(c);const unsigned one=unsigned(a|b<<8|c<<16);
+        if(!set(int(one>>6&15),int(one>>10&127),int(one&63),int(one>>17)))return false;
+    }
+    return in.good&&in.at==in.end;
+}
+}
 std::uint32_t ProjectStore::check(const std::uint8_t* r){return get32(r+4);}
-bool ProjectStore::encode(const md::InstrumentSnapshot& p,unsigned swing){
+bool ProjectStore::encode(const md::InstrumentSnapshot& p){
     std::uint8_t* const r=m_.buffer;
     Writer w{r+record_header,r+sector_bytes};
     int mutes=0;
     for(int t=0;t<16;++t)mutes|=(p.tracks[t].muted>>1&1)<<t;
-    body(w,p,mutes);w.u8(int(swing));
+    body(w,p,mutes);bases(w,p);times(w,p.timing);
+    for(const auto* a:{p.accent,p.slide}){w.steps(a[0]);w.u16(int(a[1]&0xFFFF));for(int t=0;t<16;++t)if(a[1]>>t&1)w.steps(a[2+t]);}
     for(const auto& t:p.tracks){
-        int trigs=0;for(int s=0;s<16;++s)trigs|=(t.steps[s].trig!=0)<<s;
-        w.u8(machines[t.machine].id);w.u16(trigs);
+        std::uint64_t trigs=0;for(int s=0;s<md::step_count;++s)trigs|=std::uint64_t(t.steps[s].trig!=0)<<s;
+        w.u8(machines[t.machine].id);w.steps(trigs);
     }
-    // Locks: only those that are set, as track and step, control, value; then the master locks.
-    std::uint8_t* const counts=w.at;w.u16(0);w.u16(0);
-    int locks=0,masters=0;
-    for(int t=0;t<16;++t)for(int s=0;s<16;++s)for(int i=0;i<lock_count;++i)if(const int v=lock(p.tracks[t].steps[s],i);v>=0){w.u8(t<<4|s);w.u8(i);w.u8(v);++locks;}
-    for(int s=0;s<16;++s)for(int g=0;g<md::global_page_count;++g)for(int c=0;c<8;++c)if(const int v=p.master_locks[s][g][c];v>=0){w.u8(s);w.u8(g*8+c);w.u8(v);++masters;}
-    // Preset locks: the sounds they name, then track and step with the place in that list.
-    int sounds[SoundPool::per_pattern],count=0,used=0;
+    // Preset locks: the sounds they name; the steps have the place in that list.
+    int sounds[SoundPool::per_pattern],count=0;
     const auto place=[&](int n){int i=0;while(i<count&&sounds[i]!=n)++i;return i;};
     for(const auto& t:p.tracks)for(const auto& s:t.steps)if(m_.pool.get(s.sound)){
-        ++used;
         if(place(s.sound)<count)continue;
         if(count==int(SoundPool::per_pattern))return false;
         sounds[count++]=s.sound;
     }
     w.u8(count);
     for(int i=0;i<count;++i){const auto* b=reinterpret_cast<const std::uint8_t*>(m_.pool.get(sounds[i]));for(unsigned n=0;n<sizeof(PackedSound);++n)w.u8(b[n]);}
-    w.u16(used);
-    for(int t=0;t<16;++t)for(int s=0;s<16;++s)if(const int n=p.tracks[t].steps[s].sound;m_.pool.get(n)){w.u8(t<<4|s);w.u8(place(n));}
+    // The locks of one control on one track are a group: where, which steps, then their values, or one value for all.
+    // When that takes more room, each is a single one: ten bits track and step, seven control, seven value.
+    std::uint8_t* const counts=w.at;w.u16(0);w.u16(0);
+    int groups=0,singles=0;
+    for(int pass=0;pass<2;++pass)for(int t=0;t<16;++t){
+        const auto& steps=p.tracks[t].steps;
+        std::uint64_t locked=0;
+        for(int s=0;s<md::step_count;++s){
+            std::uint32_t all=~0u,word;const auto* b=reinterpret_cast<const std::uint8_t*>(steps[s].source_locks);
+            for(int i=0;i<lock_count;i+=4){std::memcpy(&word,b+i,4);all&=word;}
+            if(all!=~0u||steps[s].sound)locked|=std::uint64_t(1)<<s;
+        }
+        for(int i=0;i<(t?master_lock:control_count);++i){
+            if(i<master_lock&&!locked)continue;
+            std::uint8_t value[md::step_count];std::uint64_t mask=0;int n=0;bool equal=true;
+            for(int s=0;s<md::step_count;++s){
+                if(i<master_lock&&!(locked>>s&1))continue;
+                const int v=i<lock_count?lock(steps[s],i):i==sound_lock?(m_.pool.get(steps[s].sound)?place(steps[s].sound):-1):p.master_locks[s][(i-master_lock)>>3][(i-master_lock)&7];
+                if(v<0)continue;
+                value[n]=std::uint8_t(v);equal&=v==value[0];++n;mask|=std::uint64_t(1)<<s;
+            }
+            if(!n)continue;
+            int pages=0,page_count=0;for(int g=0;g<md::max_pages;++g)if(mask>>16*g&0xFFFF){pages|=1<<g;++page_count;}
+            const bool group=2+2*page_count+(equal?1:n)<3*n;
+            if(group!=(pass==0))continue;
+            if(group){
+                w.u16((t<<7|i)|pages<<11|int(equal)<<15);
+                for(int g=0;g<md::max_pages;++g)if(pages>>g&1)w.u16(int(mask>>16*g&0xFFFF));
+                for(int k=0;k<(equal?1:n);++k)w.u8(value[k]);
+                ++groups;
+            }else for(int s=0,k=0;s<md::step_count;++s)if(mask>>s&1){
+                const unsigned x=unsigned(t<<6|s)|unsigned(i)<<10|unsigned(value[k++])<<17;
+                w.u8(x&255);w.u8(x>>8&255);w.u8(x>>16&255);++singles;
+            }
+        }
+    }
     if(!w.good)return false;
-    Writer c{counts,counts+4};c.u16(locks);c.u16(masters);
+    Writer c{counts,counts+4};c.u16(groups);c.u16(singles);
     seal(r,unsigned(w.at-r));
     return true;
 }
-bool ProjectStore::read(const Root& root,unsigned n,md::InstrumentSnapshot& p,std::uint8_t& swing) const {
+bool ProjectStore::read(const Root& root,unsigned n,md::InstrumentSnapshot& p) const {
     if(root.sector[n]>=sectors)return false;
     const std::uint8_t* const r=flash_.at(root.sector[n]*sector_bytes);
     const int version=r[8]|r[9]<<8;
@@ -128,19 +203,28 @@ bool ProjectStore::read(const Root& root,unsigned n,md::InstrumentSnapshot& p,st
     Reader in{r+record_header,r+(r[10]|r[11]<<8)};
     std::memset(&p,0,sizeof p);
     int mutes=0,x=0;
-    body(in,p,mutes);in.u8(x);swing=std::uint8_t(x);
-    p.step=-1;p.queued=-1;p.tempo=std::clamp(p.tempo,30,300);p.accent_amount=std::min(p.accent_amount,15);
-    for(auto& s:p.master_locks)for(auto& g:s)for(int& v:g)v=-1;
+    body(in,p,mutes);
+    p.timing=md::default_timing();
+    if(version<4)for(int i=0;i<18;++i){in.u16(x);p.accent[i]=unsigned(x);in.u16(x);p.slide[i]=unsigned(x);}
+    bases(in,p);
+    if(version<4){in.u8(x);p.timing.swing=std::clamp(md::beat_swing(x),md::swing_least,md::swing_most);}
+    else{
+        times(in,p.timing);if(!md::valid_timing(p.timing))return false;
+        for(auto* a:{p.accent,p.slide}){in.steps(a[0]);in.u16(x);a[1]=unsigned(x);for(int t=0;t<16;++t)if(x>>t&1)in.steps(a[2+t]);}
+    }
+    p.step=-1;std::fill_n(p.track_step,16,-1);p.queued=-1;p.tempo=std::clamp(p.tempo,30,300);p.accent_amount=std::min(p.accent_amount,15);
+    std::memset(p.master_locks,-1,sizeof p.master_locks);
     for(int t=0;t<16;++t){
         auto& k=p.tracks[t];k.muted=(mutes>>t&1)<<1;
-        int id=0,trigs=0;in.u8(id);in.u16(trigs);
+        int id=0;std::uint64_t trigs=0;in.u8(id);if(version<4){in.u16(x);trigs=unsigned(x);}else in.steps(trigs);
         for(int m=0;m<machine_total;++m)if(machines[m].id==id)k.machine=m;
-        for(int s=0;s<16;++s){k.steps[s].trig=trigs>>s&1;for(int i=0;i<lock_count;++i)lock(k.steps[s],i)=-1;}
+        for(int s=0;s<md::step_count;++s){md::clear_step(k.steps[s]);k.steps[s].trig=trigs>>s&1;}
     }
     if(version<3)for(auto& t:p.tracks)t.extra_base[0][6]=md::migrate_drive_type(t.extra_base[0][6]);
+    if(version>=4)return in.good&&read_locks(in,p,m_.pool);
     int locks=0,masters=0;in.u16(locks);in.u16(masters);
-    while(in.good&&locks--){int where,i,v;in.u8(where);in.u8(i);in.u8(v);if(!in.good||i>=lock_count)return false;if(version<3&&i==drive_type_lock)v=md::migrate_drive_type(v);lock(p.tracks[where>>4].steps[where&15],i)=v;}
-    while(in.good&&masters-->0){int s,i,v;in.u8(s);in.u8(i);in.u8(v);if(!in.good||s>=16||i>=8*md::global_page_count)return false;p.master_locks[s][i>>3][i&7]=v;}
+    while(in.good&&locks--){int where,i,v;in.u8(where);in.u8(i);in.u8(v);if(!in.good||i>=lock_count)return false;if(version<3&&i==drive_type_lock)v=md::migrate_drive_type(v);if(v>127)return false;lock(p.tracks[where>>4].steps[where&15],i)=std::int8_t(v);}
+    while(in.good&&masters-->0){int s,i,v;in.u8(s);in.u8(i);in.u8(v);if(!in.good||s>=16||i>=8*md::global_page_count||v>127)return false;p.master_locks[s][i>>3][i&7]=std::int8_t(v);}
     if(version>1){
         int count=0,used=0,number[SoundPool::per_pattern];in.u8(count);
         if(!in.good||count>int(SoundPool::per_pattern))return false;
@@ -152,7 +236,7 @@ bool ProjectStore::read(const Root& root,unsigned n,md::InstrumentSnapshot& p,st
             if(!(number[i]=m_.pool.add(s)))return false;
         }
         in.u16(used);
-        while(in.good&&used-->0){int where,i;in.u8(where);in.u8(i);if(!in.good||i>=count)return false;p.tracks[where>>4].steps[where&15].sound=number[i];}
+        while(in.good&&used-->0){int where,i;in.u8(where);in.u8(i);if(!in.good||i>=count)return false;p.tracks[where>>4].steps[where&15].sound=std::int16_t(number[i]);}
     }
     return in.good&&in.at==in.end;
 }

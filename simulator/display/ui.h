@@ -43,6 +43,93 @@ static void pattern_window(uint8_t *fb,int choose,int queued,int current,int ban
     }
 }
 
+/* ---- PAGE SETUP (window 7) and TEMPO (window 8), full screen, after the Digitone II: the manual's 10.11 and 7.5.
+ * The letters are the encoders. The field that UP and DOWN change has its name inverted. ---- */
+/* Tall figures, 5 by 9. */
+static const struct{char c;uint8_t row[9];} tall[]={
+    {'0',{0x0e,0x1b,0x1b,0x1b,0x1b,0x1b,0x1b,0x1b,0x0e}},
+    {'1',{0x06,0x0e,0x1e,0x06,0x06,0x06,0x06,0x06,0x06}},
+    {'2',{0x0e,0x1b,0x03,0x03,0x06,0x0c,0x18,0x18,0x1f}},
+    {'3',{0x0e,0x1b,0x03,0x03,0x06,0x03,0x03,0x1b,0x0e}},
+    {'4',{0x1b,0x1b,0x1b,0x1b,0x1f,0x03,0x03,0x03,0x03}},
+    {'5',{0x1f,0x18,0x18,0x1e,0x03,0x03,0x03,0x1b,0x0e}},
+    {'6',{0x0e,0x1b,0x18,0x1e,0x1b,0x1b,0x1b,0x1b,0x0e}},
+    {'7',{0x1f,0x03,0x03,0x06,0x06,0x06,0x0c,0x0c,0x0c}},
+    {'8',{0x0e,0x1b,0x1b,0x1b,0x0e,0x1b,0x1b,0x1b,0x0e}},
+    {'9',{0x0e,0x1b,0x1b,0x1b,0x0f,0x03,0x03,0x1b,0x0e}},
+    {'/',{0x01,0x01,0x03,0x02,0x06,0x04,0x0c,0x08,0x18}},
+    {'F',{0x1f,0x18,0x18,0x18,0x1e,0x18,0x18,0x18,0x18}},
+    {'I',{0x1e,0x0c,0x0c,0x0c,0x0c,0x0c,0x0c,0x0c,0x1e}},
+    {'N',{0x19,0x1d,0x1d,0x1f,0x17,0x17,0x13,0x13,0x13}}};
+static int tall_width(const char *s){int n=0;while(s[n])n++;return n*6;}
+static void tall_text(uint8_t *fb,int x,int y,const char *s){
+    for(;*s;s++,x+=6)for(unsigned g=0;g<sizeof tall/sizeof *tall;g++)if(tall[g].c==(*s=='O'?'0':*s))
+        for(int r=0;r<9;r++)for(int k=0;k<5;k++)if(tall[g].row[r]>>(4-k)&1)pixel(fb,x+k,y+r,1);
+}
+static void bracket(uint8_t *fb,int x0,int x1,const char *name){
+    int w=textp_width(name)+4,x=(x0+x1-w)/2+1;
+    rect(fb,x0,18,x1-x0+1,1,1);rect(fb,x0,18,1,5,1);rect(fb,x1,18,1,5,1);
+    rect(fb,x,15,w,7,1);textp(fb,x+2,16,name,0);
+}
+static void setup_field(uint8_t *fb,int cx,const char *name,char knob,int on,const char *value,const char *small){
+    int w=textp_width(name),x=cx-w/2;
+    if(on)rect(fb,x-1,24,w+2,7,1);
+    textp(fb,x,25,name,!on);
+    int big=tall_width(value),all=big+(small[0]?textp_width(small):0);
+    x=cx-all/2;tall_text(fb,x,33,value);textp(fb,x+big,37,small,1);
+    char k[2]={knob,0};text_base(fb,cx-2,46,k,1,5);
+    for(int s=0;s<2;s++){int px=s?cx+5:cx-5,in=s?-1:1;rect(fb,px,47,1,3,1);pixel(fb,px+in,46,1);pixel(fb,px+in,50,1);}
+}
+static const char *const speed_names[7]={"1/8","1/4","1/2","3/4","1","3/2","2"};
+/* 107 PER TRACK, 108 track 0..15, 109 field, 110 length, 111 speed 0..6, 112..113 CHANGE (0 OFF), 114..115 RESET (0 INF) */
+static void page_setup_window(uint8_t *fb,const uint8_t *s){
+    int own=s[107]!=0,field=s[109],length=clampi(s[110],1,64),change=s[112]|(s[113]<<8),reset=s[114]|(s[115]<<8);
+    char steps[4]={0},of[5]="/",room[4]={0};
+    istr(steps,length);istr(room,(length+15)/16*16);scat(of,room);
+    rect(fb,0,0,128,64,0);rect(fb,0,0,128,8,1);ctext(fb,64,2,"SEQUENCER PAGE SETUP",0);
+    const char *speed=speed_names[imin(6,s[111])];
+    if(own){
+        char name[8]="TRK.",n[4]={0},value[6]={0};istr(n,imin(15,s[108])+1);scat(name,n);
+        bracket(fb,18,51,name);bracket(fb,76,118,"PATTERN");
+        setup_field(fb,18,"LENGTH",'E',field==0,steps,of);setup_field(fb,51,"SPEED",'F',field==1,speed,"X");
+        if(change)istr(value,change);else scat(value,"OFF");
+        setup_field(fb,82,"CHANGE",'G',field==2,value,"");
+        value[0]=0;if(reset)istr(value,reset);else scat(value,"INF");
+        setup_field(fb,113,"RESET",'H',field==3,value,"");
+    }else{
+        bracket(fb,41,87,"PATTERN");
+        setup_field(fb,41,"LENGTH",'E',field==0,steps,of);setup_field(fb,87,"SPEED",'F',field==1,speed,"X");
+    }
+    ctext(fb,64,57,own?"SHIFT+YES: PER PATTERN":"SHIFT+YES: PER TRACK",1);
+}
+/* 10..11 tempo, 109 field, 110 swing 50..80 */
+static void tempo_window(uint8_t *fb,const uint8_t *s){
+    int swing=clampi(s[110],50,80);char bpm[6]={0},percent[4]={0};
+    istr(bpm,(s[10]|(s[11]<<8))/10);istr(percent,swing);
+    rect(fb,0,0,128,64,0);rect(fb,0,0,128,8,1);
+    ctext(fb,32,2,"TEMPO",0);ctext(fb,96,2,"SWING",0);
+    for(int y=0;y<44;y+=2)pixel(fb,64,y,y>=8);
+    int digits=0;while(bpm[digits])digits++;
+    bigtext(fb,33-digits*15/2,14,bpm,3,1);
+    if(s[109]==0)rect(fb,24,35,textp_width("BPM")+2,7,1);
+    textp(fb,25,36,"BPM",s[109]!=0);
+    for(int i=0;i<3;i++){                         /* three beamed notes, the middle one as late as the swing */
+        int x=82+i*13+(i==1?(swing-50)*13/50:0);
+        rect(fb,x,15,1,14,1);rect(fb,x-3,28,4,3,1);pixel(fb,x-3,28,0);pixel(fb,x-3,30,0);
+    }
+    rect(fb,82,14,27,2,1);
+    int w=textp_width(percent)+7,x=96-w/2,on=s[109]==1;
+    if(on)rect(fb,x-1,35,w+1,7,1);
+    textp(fb,x,36,percent,!on);x+=w-6;
+    pixel(fb,x,36,!on);pixel(fb,x+4,40,!on);for(int i=0;i<5;i++)pixel(fb,x+4-i,36+i,!on);
+    hdots(fb,4,45,120);
+    for(int i=0;i<8;i++){                         /* eight sixteenths where they fall */
+        int at=8+i*14+(i&1?(swing-50)*28/100:0);
+        rect(fb,at,i%4?54:51,2,i%4?5:8,1);
+    }
+    rect(fb,4,60,120,1,1);
+}
+
 /* ---- easing (Q8) ---- */
 static const int16_t ease_out[81]={0,22,43,61,78,94,108,121,132,143,153,162,170,177,184,191,196,201,206,210,214,218,221,224,227,230,232,234,236,238,239,241,242,243,244,245,246,247,248,249,249,250,250,251,251,252,252,252,253,253,253,254,254,254,254,254,254,255,255,255,255,255,255,255,255,255,255,255,255,256,256,256,256,256,256,256,256,256,256,256,256};
 static const int16_t ease_expo[65]={0,0,0,0,0,0,0,1,1,1,1,1,2,2,3,3,4,5,6,8,10,12,15,18,23,28,35,43,54,67,83,103,128,153,173,189,202,213,221,228,233,238,241,244,246,248,250,251,252,253,253,254,254,255,255,255,255,255,256,256,256,256,256,256,256};
@@ -355,8 +442,8 @@ static int presets_view(uint8_t *fb,const uint8_t *s){
     else{
         int count=imin(2048,s[108]|(s[109]<<8)),sel=imin(s[92]|(s[93]<<8),count?count-1:0),first=imin(s[94]|(s[97]<<8),2047);
         char title[24]="LOCK STEP ",step[4]={0};
-        if(s[7]<16){istr(step,s[7]+1);scat(title,step);}
-        long_list(fb,s,s[98]?"KITS":s[7]<16?title:"PRESETS",count,sel,first);
+        if(s[7]<64){istr(step,s[7]+1);scat(title,step);}
+        long_list(fb,s,s[98]?"KITS":s[7]<64?title:"PRESETS",count,sel,first);
         if(!count){ctext(fb,64,26,"NO PRESETS YET",1);ctext(fb,64,37,"SHIFT+YES SAVES THIS SOUND",1);}
     }
     toast_overlay(fb,s);

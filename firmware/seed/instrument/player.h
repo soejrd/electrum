@@ -10,14 +10,21 @@
 
 class InstrumentPlayer {
 public:
-    static constexpr unsigned tracks=PatternGrid::tracks,block=64;
+    static constexpr unsigned tracks=SoundGrid::tracks,block=64;
     SoundGrid own;
     explicit InstrumentPlayer(SoundGrid::Slow& slow):own(slow){}
     // Request from the main loop, applied at the next block.
     struct Request { bool play=false; std::uint8_t volume=5; std::uint16_t bpm=120; };
     void request(Request r){wanted_.store(std::uint32_t(r.play)|std::uint32_t(r.volume)<<8|std::uint32_t(r.bpm)<<16,std::memory_order_relaxed);}
-    // Counts played steps; the low four bits are the step now sounding.
+    // Counts played steps of the pattern as a whole; the low six bits are the step now sounding.
     std::uint32_t steps_played() const {return played_.load(std::memory_order_relaxed);}
+    // Where every track is: its step in the low six bits, above that two that change with every step.
+    struct Playhead { std::uint8_t step=0,track[tracks]{}; };
+    Playhead playhead() const {
+        Playhead p;p.step=std::uint8_t(steps_played()&63);
+        for(unsigned t=0;t<tracks;++t)p.track[t]=std::uint8_t(track_step_[t>>2].load(std::memory_order_relaxed)>>8*(t&3));
+        return p;
+    }
     unsigned hits() const {return hits_;}
     int sounding(unsigned track) const {return tracks_[track].voice?tracks_[track].voice->id:-1;}   // for tests
 
@@ -31,23 +38,10 @@ public:
         if(!playing_)own.turn();
         int trig_at[tracks];std::fill_n(trig_at,tracks,-1);
         std::uint8_t velocity[tracks],trig_step[tracks];
-        const double length=44100.*60/bpm_/4;
-        while(playing_){
-            const unsigned step=step_&15;
-            const unsigned swing=own.sides[own.live.load(std::memory_order_relaxed)].swing.load(std::memory_order_relaxed);
-            const double at=next_+(step&1?length*swing*.01:0);
-            if(at>=double(frame_+frames))break;
-            if(step==0)own.turn();
-            const unsigned f=unsigned(std::max<std::uint64_t>(std::uint64_t(at),frame_)-frame_);
-            for(unsigned t=0;t<tracks;++t)if(const int v=own.hit(t,step)){
-                trig_at[t]=int(f);velocity[t]=std::uint8_t(v);trig_step[t]=std::uint8_t(step);
-            }
-            played_.store(count_++<<4|step,std::memory_order_relaxed);
-            ++step_;next_+=length;
-        }
+        if(playing_)steps(frames,trig_at,velocity,trig_step);
         float dry[block]{},dsend[block]{},rsend[block]{},x[block];
         const unsigned side=own.live.load(std::memory_order_relaxed);
-        const auto& sounds=own.sounds[side];
+        const auto& sounds=own.sounds[side];const auto& locks=own.locks[side];
         for(unsigned t=0;t<tracks;++t){
             Track& k=tracks_[t];
             // A preset lock can bring another machine for one hit; it sounds on until the next.
@@ -75,10 +69,10 @@ public:
             const unsigned at=hit?unsigned(trig_at[t]):frames;
             sound(k,x,at);
             if(hit){
-                md::Hit h;h.trigger.velocity=velocity[t];h.trigger.gate_samples=k.gate=std::max(1u,unsigned(length));
+                md::Hit h;h.trigger.velocity=velocity[t];h.trigger.gate_samples=k.gate=std::max(1u,step_length(t));
                 // An MD voice glides to its controls. One that was only just set up gets them all with the hit.
                 std::uint8_t lock[8];
-                for(int i=0;i<2;++i){const std::uint32_t w=sounds.lock[t][trig_step[t]][i].load(std::memory_order_relaxed);std::memcpy(lock+4*i,&w,4);}
+                for(int i=0;i<2;++i){const std::uint32_t w=locks.source[t][trig_step[t]][i].load(std::memory_order_relaxed);std::memcpy(lock+4*i,&w,4);}
                 if(voice!=usual){for(int c=0;c<8;++c)controls[c]=std::min<std::uint8_t>(lock[c],127);voice->machine->set_base(controls);}
                 for(int c=0;c<8;++c)if(lock[c]<128||k.age<settled){h.lock_mask|=std::uint8_t(1<<c);h.locks[c]=lock[c]<128?lock[c]:controls[c];}
                 voice->machine->note_on(h,controls);++hits_;
@@ -87,7 +81,7 @@ public:
             if(k.age<settled)k.age+=frames;
             if(!hit&&k.amp.idle())continue;   // adds exact zero
             k.insert.process(x,at);k.amp.process(x,at);
-            if(hit){set_fx(k,sounds.fx[t],sounds.fx_lock[t][trig_step[t]]);k.insert.process(x+at,frames-at);k.amp.trigger(unsigned(length));k.amp.process(x+at,frames-at);}
+            if(hit){set_fx(k,sounds.fx[t],locks.fx[t][trig_step[t]]);k.insert.process(x+at,frames-at);k.amp.trigger(step_length(t));k.amp.process(x+at,frames-at);}
             mix(*voice);
         }
         for(unsigned i=0;i<frames;++i){
@@ -111,6 +105,33 @@ public:
         }
     }
 private:
+    // The steps that start in this block. Apart from the rest, for the board's memory: instrument.lds has no room for it in ITCM.
+#ifdef __arm__
+    [[gnu::noinline,gnu::flatten,gnu::section(".axi_code.steps")]]
+#endif
+    void steps(unsigned frames,int* trig_at,std::uint8_t* velocity,std::uint8_t* trig_step){
+        const double length=44100.*60/bpm_/4;
+        if(own.sounds[own.live.load(std::memory_order_relaxed)].timing.read(timing_,seen_)||retimed_){retimed_=false;due_=clock_.due(length,timing_);}
+        while(playing_&&due_<double(frame_+frames)){
+            if(clock_.change_point(timing_)&&own.turn()){          // another pattern starts here, at its own length and speed
+                const double at=clock_.time(0,length,timing_,true);
+                own.sounds[own.live.load(std::memory_order_relaxed)].timing.read(timing_,seen_);
+                clock_.start(at);
+            }
+            const unsigned lanes=clock_.arrive(length,timing_);
+            if(lanes){
+                const unsigned f=unsigned(std::max<std::uint64_t>(std::uint64_t(due_),frame_)-frame_);
+                for(unsigned t=0;t<tracks;++t)if(lanes>>t&1){
+                    const unsigned step=unsigned(clock_.step(int(t)));
+                    if(const int v=own.hit(t,step)){trig_at[t]=int(f);velocity[t]=std::uint8_t(v);trig_step[t]=std::uint8_t(step);}
+                    auto& word=track_step_[t>>2];const unsigned shift=8*(t&3);const std::uint32_t old=word.load(std::memory_order_relaxed);
+                    word.store((old&~(255u<<shift))|((((old>>shift)+64)&192u)|step)<<shift,std::memory_order_relaxed);
+                }
+                if(lanes>>md::StepClock::master&1)played_.store(count_++<<6|unsigned(clock_.step(md::StepClock::master)),std::memory_order_relaxed);
+            }
+            clock_.advance(length);due_=clock_.due(length,timing_);
+        }
+    }
     struct Track {
         Voice* voice=nullptr;
         unsigned gate=0;            // samples until the note is let go
@@ -122,6 +143,7 @@ private:
         bool locked=false;          // from the last step, until the next hit
     } tracks_[tracks];
     static constexpr unsigned settled=8192;
+    unsigned step_length(unsigned t) const {return unsigned(44100.*60/bpm_/4*md::StepClock::ticks_of(int(t),timing_)/md::ticks_per_step);}
     // The FX page of the track, with the locks of a step on top.
     static void set_fx(Track& k,const std::atomic<std::uint32_t> (&base)[2],const std::atomic<std::uint32_t>* lock){
         std::uint8_t v[8],l[8];
@@ -153,24 +175,30 @@ private:
         return x<0?-y:y;
     }
     void apply(){
-        if(own.restart.exchange(false,std::memory_order_acq_rel)&&playing_){step_=0;next_=double(frame_);}
+        if(own.restart.exchange(false,std::memory_order_acq_rel)&&playing_)start();
         const std::uint32_t w=wanted_.load(std::memory_order_relaxed);
         if(w==applied_)return;
         applied_=w;
         target_=volumes[std::min(w>>8&255,std::uint32_t(10))];
         const unsigned bpm=std::clamp<unsigned>(w>>16,30,300);
-        if(bpm!=bpm_){bpm_=bpm;sends_.tempo(md::delay_defaults,int(bpm));}
+        if(bpm!=bpm_){bpm_=bpm;retimed_=true;sends_.tempo(md::delay_defaults,int(bpm));}
         const bool play=w&1;
-        if(play&&!playing_){step_=0;next_=double(frame_);}   // a stop keeps the tails
+        if(play&&!playing_)start();   // a stop keeps the tails
         playing_=play;
     }
+    // From the first step; a pattern that waits for it starts now.
+    void start(){own.turn();clock_.start(double(frame_));retimed_=true;}
     BenchSends sends_;
+    md::StepClock clock_;
+    md::Timing timing_=md::default_timing();
+    std::uint32_t seen_[10]{};
+    std::atomic<std::uint32_t> track_step_[tracks/4]{};
     std::atomic<std::uint32_t> wanted_{0},played_{0};
     std::uint32_t applied_=0,count_=1;
-    unsigned step_=0,bpm_=128,hits_=0;
-    bool playing_=false;
+    unsigned bpm_=128,hits_=0;
+    bool playing_=false,retimed_=false;
     std::uint64_t frame_=0;
-    double next_=0;
+    double due_=0;
     float gain_=0,target_=0;
     float out_[2][block]{},previous_[2]{},current_[2]{};
     unsigned out_pos_=block,phase_=0;

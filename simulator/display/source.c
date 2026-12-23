@@ -231,6 +231,7 @@ static int render_view(const uint8_t *s,uint8_t *fb) {
     }
     rect(fb,96,0,15,7,1);rect(fb,112,0,16,7,1);
     char count[4]={(char)((s[0]==2||s[0]>=6)&&s[39]>=1&&s[39]<=8?'0'+s[39]:'-'),':','8',0};
+    if(s[0]>=6&&s[39]>=0x11&&s[39]<=0x44){count[0]=(char)('0'+(s[39]&15));count[2]=(char)('0'+(s[39]>>4));}
     text(fb,96,1,count,0,4);
     number(fb,119,1,(unsigned)(s[10]|((unsigned)s[11]<<8))/10,0);
     if(mixer){mixer_bars(fb,s,view);return 0;}
@@ -347,6 +348,8 @@ int md_source_render(const uint8_t s[MD_DISPLAY_STATE_BYTES],uint8_t fb[MD_DISPL
     if(result || !s[1] || s[0]<4 || !s[45])return result;
     if((s[45]==4||s[45]==5)&&s[0]>=6){step_window(fb,s,s[45]==5);return result;}
     if(s[45]==6&&s[0]>=6){pattern_window(fb,s[107]&1,s[108],s[109],s[110]&7,s[111]|((unsigned)s[112]<<8));return result;}
+    if(s[45]==7&&s[0]>=6){page_setup_window(fb,s);return result;}
+    if(s[45]==8&&s[0]>=6){tempo_window(fb,s);return result;}
     if(s[45]!=1)return -4;
     mute_window(fb,s[46]|(s[47]<<8),s[48]|(s[49]<<8),s[0]>=6&&(s[107]&1),s[0]>=6?s[108]|(s[109]<<8):0);
     return result;

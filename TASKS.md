@@ -28,6 +28,8 @@ Milestone: a playable sixteen-track Seed Rev5 instrument with G0B1 panel, qualif
 | U02 | Shared-port firmware updates | Verify ROM DFU via preferred micro-USB link or Daisy extdfu for header USB; large-image QSPI boot/partition and interrupted-update recovery; G0 SWD/bootloader separately |
 | V03 | Playable-hardware acceptance | V01/P05/A03/H01; jam checklist, sustained load and owner review; USB acceptance reported separately |
 
-Later sequencing work: independent lengths/rates, microtiming, queued patterns/banks, loop conditions/retriggers, swing/slide/accent, lock bypass, machine locks, live recording, custom fill and samples. Resolve the corresponding open requirements before splitting these into tasks.
+Lengths, speeds and swing are built and tested on the desktop ([use](firmware/seed/instrument/README.md#length-speed-and-swing)); left: try them on the board.
+
+Later sequencing work: microtiming, loop conditions/retriggers, swing/slide/accent, lock bypass, machine locks, live recording, custom fill and samples. Resolve the corresponding open requirements before splitting these into tasks.
 
 Choose one bounded task before implementation; settle its open behavior first. Keep checks and limitations with the owning task/circuit instead of appending a running development diary here.

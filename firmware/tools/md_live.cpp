@@ -36,7 +36,7 @@ int md_live_start(void* p) {
     #endif
 }
 int md_live_input(void* p,int kind,int track,int step,int control,int value) {
-    if(kind<0||kind>20||kind==11||track<0||track>=md::track_count||step<0||step>15||control<0||control>((kind==12||kind==13)?55:(kind==14||kind==15)?31:7)||value<0||value>65535)return 0;
+    if(kind<0||kind>20||kind==11||track<0||track>=md::track_count||step<0||step>=md::step_count||control<0||control>((kind==12||kind==13)?55:(kind==14||kind==15)?31:7)||value<0||value>65535)return 0;
     if((kind==2||kind==4||kind==16)&&value>127)return 0;
     if(kind==16&&control>1)return 0;
     if(kind==17&&(control>5||value>1))return 0;

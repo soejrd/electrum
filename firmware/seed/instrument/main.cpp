@@ -151,7 +151,7 @@ int main() {
         if(tap_until && std::int32_t(now_ms - tap_until) >= 0) { tap_until = 0; computer_switches &= ~tapped; tapped = 0; }
         session.held(panel_switches | computer_switches, now);
         if(panel_look[0] >= 0) { session.panel_look(panel_look[0], panel_look[1], panel_look[2], panel_look[3]); panel_look[0] = -1; }
-        session.tick(player->steps_played() & 15u, now);
+        session.tick(player->playhead(), now);
         player->request({session.instrument().playing(), std::uint8_t(session.volume()),
                          std::uint16_t(session.instrument().look().tempo)});
         seed.SetLed(session.instrument().playing() ? (player->steps_played() & 3u) == 0 : now_ms % 1000 < 100);

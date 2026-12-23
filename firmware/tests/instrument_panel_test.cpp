@@ -28,7 +28,7 @@ struct Panel {
     explicit Panel(std::shared_ptr<FakeFlash> f=std::make_shared<FakeFlash>()):flash(std::move(f)){player->init(delay.data(),reverb.data());session=std::make_unique<PanelSession>(*memory,player->own,*flash);session->init();run(.01);}
     void run(double seconds){ // the main loop and the audio callback
         for(const double end=now+seconds;now<end;now+=64/44100.){
-            session->held(switches,now);session->tick(player->steps_played()&15,now);
+            session->held(switches,now);session->tick(player->playhead(),now);
             player->request({session->instrument().playing(),std::uint8_t(session->volume()),std::uint16_t(session->instrument().look().tempo)});
             float l[64],r[64];player->render(l,r,64);for(float x:l)peak=std::max(peak,std::fabs(x));
         }
@@ -58,8 +58,9 @@ static void compare_with_beat_player(){
         const char* const name=BeatPlayer::suffixes[BeatPlayer::own_voice(unsigned(t))];
         auto& k=p->tracks[t];k.machine=machine(name);std::copy_n(md::machine_defaults[k.machine],8,k.source_base);
         std::copy_n(md::track_fx_defaults.begin(),8,k.extra_base[0]);
-        for(auto& s:k.steps){std::fill_n(s.source_locks,8,-1);std::fill_n(s.extra_locks[0],8,-1);}
+        for(auto& s:k.steps)md::clear_step(s);
     }
+    p->timing=md::default_timing();mine->own.sounds[mine->own.live_side()].timing.write(p->timing);
     assert(mine->own.load(mine->own.live_side(),*p));
     for(int t=0;t<16;++t){     // as the engine of the beat player starts them
         md::Controls middle,base;middle.fill(64);for(int c=0;c<8;++c)base[c]=std::uint8_t(p->tracks[t].source_base[c]);
@@ -68,7 +69,7 @@ static void compare_with_beat_player(){
     float worst=0,peak=0;
     for(int b=0;b<4000;++b){
         const bool play=b<3000;
-        if(b==400)for(int t=0;t<16;++t)for(int s=0;s<16;++s)if((s*7+t*3)%5==0)for(PatternGrid* g:{static_cast<PatternGrid*>(&old->own),static_cast<PatternGrid*>(&mine->own)})g->now().velocity[t][s]=std::uint8_t(60+t+s);
+        if(b==400)for(int t=0;t<16;++t)for(int s=0;s<16;++s)if((s*7+t*3)%5==0){old->own.now().velocity[t][s]=std::uint8_t(60+t+s);mine->own.now().velocity[t][s]=std::uint8_t(60+t+s);}
         old->request({std::uint8_t(play?BeatPlayer::own_beat:0),7,133});mine->request({play,7,133});
         float a[2][64],c[2][64];old->render(a[0],a[1],64);mine->render(c[0],c[1],64);
         for(int i=0;i<64;++i)for(int s=0;s<2;++s){worst=std::max(worst,std::fabs(a[s][i]-c[s][i]));peak=std::max(peak,std::fabs(a[s][i]));}
@@ -83,12 +84,12 @@ static void drive_sounds(){
         std::vector<float> delay(BenchSends::delay_floats),reverb(BenchSends::reverb_floats);
         auto slow=std::make_unique<SoundGrid::Slow>();auto q=std::make_unique<InstrumentPlayer>(*slow);q->init(delay.data(),reverb.data());
         auto p=std::make_unique<md::InstrumentSnapshot>();std::memset(static_cast<void*>(p.get()),0,sizeof *p);auto pool=std::make_unique<SoundPool>();
-        for(auto& k:p->tracks){k.machine=machine("EFM_BD");std::copy_n(md::machine_defaults[k.machine],8,k.source_base);std::copy_n(md::track_fx_defaults.begin(),8,k.extra_base[0]);for(auto& s:k.steps){std::fill_n(s.source_locks,8,-1);std::fill_n(s.extra_locks[0],8,-1);}}
+        for(auto& k:p->tracks){k.machine=machine("EFM_BD");std::copy_n(md::machine_defaults[k.machine],8,k.source_base);std::copy_n(md::track_fx_defaults.begin(),8,k.extra_base[0]);for(auto& s:k.steps)md::clear_step(s);}
         auto& k=p->tracks[0];
-        if(what==Preset){PackedSound s;std::memset(&s,0,sizeof s);auto other=k;other.extra_base[0][1]=127;other.extra_base[0][6]=type;pack(other,s);k.steps[0].sound=pool->add(s);}
+        if(what==Preset){PackedSound s;std::memset(&s,0,sizeof s);auto other=k;other.extra_base[0][1]=127;other.extra_base[0][6]=type;pack(other,s);k.steps[0].sound=std::int16_t(pool->add(s));}
         if(what==Base){k.extra_base[0][1]=127;k.extra_base[0][6]=type;}
-        if(what==Lock){k.steps[0].extra_locks[0][1]=127;k.steps[0].extra_locks[0][6]=type;}
-        assert(q->own.load(q->own.live_side(),*p,pool.get()));auto& now=q->own.now();for(auto& t:now.velocity)for(auto& v:t)v=0;now.velocity[0][0]=now.velocity[0][8]=100;
+        if(what==Lock){k.steps[0].extra_locks[0][1]=127;k.steps[0].extra_locks[0][6]=std::int8_t(type);}
+        assert(q->own.load(q->own.live_side(),*p,pool.get()));p->timing=md::default_timing();q->own.sounds[q->own.live_side()].timing.write(p->timing);auto& now=q->own.now();for(auto& t:now.velocity)for(auto& v:t)v=0;now.velocity[0][0]=now.velocity[0][8]=100;
         q->request({true,7,120});std::vector<float> out;
         for(int b=0;b<1378;++b){float l[64],r[64];q->render(l,r,64);if((b>=689)==second)out.insert(out.end(),l,l+64);}   // steps 0 to 7, or 8 to 15
         return out;
@@ -335,6 +336,65 @@ int main(int argc,char** argv){
         p.with(SHIFT,NO);assert(p.screen()[95]==1);p.tap(RIGHT);p.tap(YES);assert(p.screen()[99]==23&&p.screen()[108]==2);
         // A failed write says so and the list is as it was.
         p.flash->power=2;p.with(SHIFT,YES);p.tap(YES);p.flash->power=-1;assert(p.screen()[99]==9&&p.screen()[108]==2);
+    }
+    {   // PAGE SETUP: SHIFT+FILL, then FILL for whole pages, step keys, arrows. New pages are copies; FILL turns the page while recording.
+        Panel p;const auto look=[&]()->const md::InstrumentSnapshot&{return p.session->instrument().look();};
+        const auto all=[&](int t){std::uint64_t m=0;for(int s=0;s<64;++s)m|=std::uint64_t(look().tracks[t].steps[s].trig)<<s;return m;};
+        const std::uint64_t kick=all(0);assert(kick&&!(kick>>16));
+        p.with(SHIFT,FILL);auto s=p.screen();assert(s[45]==7&&s[107]==0&&s[109]==0&&s[110]==16&&s[111]==4&&s[39]==0x11);
+        p.tap(FILL);assert(look().timing.length==32&&all(0)==(kick|kick<<16));
+        p.tap(FILL);p.tap(FILL);assert(look().timing.length==64&&all(0)==(kick|kick<<16|kick<<32|kick<<48));
+        p.tap(8);s=p.screen();assert(look().timing.length==56&&s[110]==56&&s[39]==0x41);
+        auto l=p.lights();assert(l[7]==LIGHT_LEVEL&&l[8]==LIGHT_OFF);
+        p.tap(UP);assert(look().timing.length==57);p.with(SHIFT,DOWN);assert(look().timing.length==48);p.with(SHIFT,UP);assert(look().timing.length==64);
+        p.down(DOWN);p.run(1);p.up(DOWN);assert(look().timing.length<60&&look().timing.length>40);const int held=look().timing.length;p.run(1);assert(look().timing.length==held);
+        p.tap(FILL);assert(look().timing.length==64);p.tap(FILL);assert(look().timing.length==16&&all(0)>>48);p.tap(FILL);p.tap(FILL);
+        p.tap(RIGHT);p.tap(UP);assert(look().timing.speed==5&&p.screen()[109]==1);p.tap(DOWN);p.tap(NO);assert(p.screen()[45]==0);
+        // Three pages: page two, step three is step nineteen.
+        p.tap(1);p.tap(RECORD);assert(p.screen()[39]==0x31&&p.lights()[19]==LIGHT_TRIG&&p.lights()[17]==LIGHT_DIM&&p.lights()[16]==LIGHT_OFF);
+        p.tap(FILL);assert(p.screen()[39]==0x32);const auto before=all(0);p.tap(3);assert(all(0)==(before^1ull<<18));
+        assert(p.lights()[2]==(all(0)>>18&1?LIGHT_TRIG:LIGHT_OFF));p.down(3);p.run(.6);assert(p.screen()[7]==18);p.up(3);p.tap(3);assert(all(0)==before);
+        p.tap(PERFORM);assert(p.screen()[45]==4&&p.screen()[39]==0x32);p.tap(1);assert(look().accent[0]==1ull<<16);p.with(SHIFT,PLAY);assert(!look().accent[0]);p.with(SHIFT,PLAY);assert(look().accent[0]==1ull<<16);p.tap(1);p.tap(PERFORM);
+        p.with(SHIFT,TRIGGER);p.tap(YES);assert((all(0)&0xFFFF0000FFFFull)==(before&0xFFFF0000FFFFull));p.tap(NO);assert(all(0)==before);p.with(SHIFT,TRIGGER);
+        p.tap(FILL);p.tap(FILL);assert(p.screen()[39]==0x31);p.tap(RECORD);
+        // It plays all of it, comes back from the flash, and the next pattern waits for its end.
+        int count=0;for(int t=0;t<16;++t)for(int i=0;i<48;++i)count+=int(all(t)>>i&1);
+        p.tap(PLAY);p.run(.5);const int got=int(p.hits(3*p.bar()));assert(std::abs(got-count)<=4);p.tap(STOP);
+        p.with(SHIFT,SETTING);p.run(.1);{Panel q(p.flash);assert(q.session->instrument().look().timing.length==48);for(int i=0;i<64;++i)assert(q.session->instrument().look().tracks[0].steps[i].trig==int(before>>i&1));}
+        p.run(.2);p.tap(PLAY);p.run(.3*p.bar());p.with(PATTERN,2);p.run(1.5*p.bar());assert(p.session->instrument().current()==0);p.run(1.3*p.bar());assert(p.session->instrument().current()==1);p.tap(STOP);
+    }
+    {   // PER TRACK: the switch changes nothing by itself; then each track has its own length and speed, with RESET and CHANGE.
+        Panel p;const auto look=[&]()->const md::InstrumentSnapshot&{return p.session->instrument().look();};
+        for(int t=0;t<16;++t)for(int i=0;i<16;++i)p.session->input({md::CommandKind::SetStep,t,i,0,0});
+        for(int t=0;t<3;++t)p.session->input({md::CommandKind::SetStep,t,0,1,100});
+        const auto hits=[&](double bars){p.tap(STOP);p.run(.1);p.tap(PLAY);return p.hits(bars*p.bar()-.045);};
+        p.with(SHIFT,FILL);p.tap(FILL);const int length=look().timing.length;p.with(SHIFT,YES);auto s=p.screen();
+        assert(length==32&&s[107]==1&&s[110]==32&&s[114]==32&&look().timing.track_length[15]==32&&look().tracks[0].steps[16].trig);
+        assert(hits(2)==6);
+        p.tap(4);assert(look().timing.track_length[0]==20);p.with(TRACK,2);assert(p.screen()[108]==1&&p.screen()[110]==32);
+        for(int i=0;i<8;++i)p.with(SHIFT,DOWN);
+        assert(look().timing.track_length[1]==1&&look().timing.track_length[0]==20);   // a hit on every step
+        p.with(TRACK,3);p.tap(RIGHT);p.tap(UP);p.tap(UP);assert(look().timing.track_speed[2]==6);
+        assert(hits(2)==3+32+4);                         // 0 16 20; every step; twice as fast
+        p.tap(RIGHT);p.tap(RIGHT);p.tap(RIGHT);assert(p.screen()[109]==3);p.with(SHIFT,DOWN);assert(look().timing.reset==24);p.with(SHIFT,DOWN);assert(look().timing.reset==16);
+        assert(hits(2)==2+32+4);                         // from the start after sixteen
+        for(int i=0;i<15;++i)p.with(SHIFT,UP);
+        assert(look().timing.reset==0&&p.screen()[114]==0);p.tap(DOWN);assert(look().timing.reset==1024);p.tap(UP);
+        // Without RESET another pattern starts only at CHANGE.
+        p.tap(NO);p.tap(STOP);p.tap(PLAY);p.with(PATTERN,2);p.run(4*p.bar());assert(p.session->instrument().current()==0);
+        p.with(SHIFT,FILL);p.tap(LEFT);p.tap(LEFT);p.tap(LEFT);p.tap(RIGHT);p.tap(RIGHT);assert(p.screen()[109]==2);p.tap(UP);p.tap(NO);p.run(.1*p.bar());assert(p.session->instrument().current()==1);   // CHANGE 1
+    }
+    {   // TEMPO: tempo and swing, with the arrows. The late sixteenths move, nothing else.
+        Panel p;const auto look=[&]()->const md::InstrumentSnapshot&{return p.session->instrument().look();};
+        const int bpm=look().tempo;p.with(SHIFT,FILL);p.with(SHIFT,FILL);auto s=p.screen();assert(s[45]==8&&s[109]==0);
+        p.tap(UP);assert(look().tempo==bpm+1);p.with(SHIFT,DOWN);assert(look().tempo==bpm-9);
+        const int swing=look().timing.swing;p.tap(RIGHT);p.tap(UP);assert(look().timing.swing==swing+1&&p.screen()[110]==swing+1&&look().tempo==bpm-9);
+        p.down(UP);p.run(3);p.up(UP);assert(look().timing.swing==80);p.with(SHIFT,FILL);assert(p.screen()[45]==0);
+        const auto second=[&](int value){       // when the second step sounds
+            Panel q;for(int t=0;t<16;++t)for(int i=0;i<16;++i)q.session->input({md::CommandKind::SetStep,t,i,0,0});
+            q.session->input({md::CommandKind::SetStep,0,1,1,100});q.session->input({md::CommandKind::Timing,0,0,int(md::TimingField::Swing),value});
+            q.run(.1);const auto from=q.player->hits();q.session->input({md::CommandKind::Play});const double start=q.now;while(q.player->hits()==from)q.run(.001);return (q.now-start)/(q.bar()/16);};
+        assert(std::fabs(second(50)-1)<.04&&std::fabs(second(75)-1.5)<.04);
     }
     {   // The most a pattern can ask for: sixteen large voices and sixteen large preset locks, in two patterns.
         Panel p;md::StorageRequest r;r.action=md::StorageAction::SavePreset;const int cc=machine("PI_CC");

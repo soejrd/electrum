@@ -50,9 +50,9 @@ public:
 
     static std::uint32_t check(const std::uint8_t* record);
     // The record of a pattern in the memory's buffer; false when it does not fit.
-    bool encode(const md::InstrumentSnapshot&,unsigned swing);
+    bool encode(const md::InstrumentSnapshot&);
     std::uint32_t encoded_check() const {return check(m_.buffer);}
-    bool read(const Root&,unsigned pattern,md::InstrumentSnapshot&,std::uint8_t& swing) const;
+    bool read(const Root&,unsigned pattern,md::InstrumentSnapshot&) const;
 
     SoundPool& pool() const {return m_.pool;}
     // A whole library: equal entries of plain bytes. Pages that did not change are not written again.

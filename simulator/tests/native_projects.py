@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory() as directory:
         event('pattern',True);d=display();assert d['windowId']==6 and d['winLevel']==0 and d['winCursor']==0 and d['winTrack']==255 and d['winSteps']==0xffff
         tap('right');assert display()['winSteps']==0
         tap('left','step-3');event('pattern',False);s=snap();assert s['display']['windowId']==0 and s['pattern']==2 and s['patternName']=='HOUSE'
-        steps=capture()['sequence']['tracks'][7]['steps'];assert steps[1]['trig'] and steps[1]['trigger_locks'][6]==82 and steps[2]['trigger_locks'][6] is None # swing as MICR locks
+        sequence=capture()['sequence'];steps=sequence['tracks'][7]['steps'];assert steps[1]['trig'] and steps[1]['trigger_locks'][6] is None and sequence['timing']['swing']==57
         # Edits stay with their pattern. SHIFT+PATTERN: bank on steps 9-16, then the pattern.
         tempo();chord('shift','pattern');assert display()['winScope']==1
         tap('step-16');d=display();assert d['winScope']==0 and d['winLevel']==7

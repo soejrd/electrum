@@ -144,6 +144,7 @@ SECTIONS
 		PROVIDE(__data_start__ = _sdata);
 		*(.data)
 		*(.data*)
+		*(.axi_code*)
 		*md_pi_*.o(.text .text*) *md_efm_*.o(.text .text*) *md_trx_*.o(.text .text*)
 		*tr808.o(.text .text*) *synth.o(.text .text*) *mono_synth.o(.text .text*) *bohm_kick.o(.text .text*) *fm_stat.o(.text .text*)
 		. = ALIGN(4);
