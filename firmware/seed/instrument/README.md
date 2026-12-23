@@ -170,8 +170,10 @@ sixteen usual voices are what the beat player of panel-beat gives, to within rou
 23 December 2026, desktop only: patterns of 64 steps, lengths and speeds, both windows by button presses, and loading of
 records from the three earlier layouts, and conditions, retriggers, MICR and GATE, and the sound, locks and saving of every other page, the order in which stages
 are left out under load, each punch-in effect, and live recording. Both programs build; SRAM is 97% full, ITCM 94%, DTCM 66% and the flash space 84%.
-**The processor load of the added machines and of the pages is not measured on the board**, nor is CPU FULL tried there. `left out` in the
-report below counts what is left out.
+**Measured on the board, 23 December 2026** (commit f1c02f1, over USB): Seed and panel load and start. Processor load 15% stopped; pattern A01
+at 128 BPM 24% average, 32% peak; with OCT+ and CRUSH held 31%, 37%; with OCT- and STUTTER 1/16 held 22%, 28%. Nothing was left out and no
+panel report was damaged. **Not measured yet:** the added machines, filters, resonators and LFOs on many tracks, CPU FULL, and how
+anything sounds. `left out` in the report below counts what is left out.
 The drive types cost nothing while DRIVE is 0; their load is not measured either. The report every ten seconds over USB (`audio| avg … peak …`) shows it. The 808 code runs from ITCM; EFM CP RS CB CY,
 TRX B2 XC, PI and M2K run from AXI SRAM. The rest of this section is from 14 December 2026, with the earlier player.
 
