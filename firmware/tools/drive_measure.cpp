@@ -22,7 +22,7 @@ constexpr Part parts[]={
     {"clap","EFM_CP",{0x1010,0x1010},-1,0},{"tom","TRX_XT",{0x0448,0x2448},-1,0},{"bass","SWAV_SAW",{0x2449,0x1249},-1,0}};
 static float raw_peak=0;   // of the last loop, before play() brings it to 0.7
 static Clip play(const Part& part,Clip* fade=nullptr){       // with fade: the envelope goes there and not into the sound
-    auto slow=std::make_unique<SoundGrid::Slow>();auto grid=std::make_unique<SoundGrid>(*slow);
+    auto slow=std::make_unique<SoundGrid::Slow>();auto fast=std::make_unique<SoundGrid::Fast>();auto grid=std::make_unique<SoundGrid>(*slow,*fast);
     auto p=std::make_unique<md::InstrumentSnapshot>();std::memset(static_cast<void*>(p.get()),0,sizeof *p);
     int id=-1;for(int m=0;m<md::machine_count;++m)if(!std::strcmp(md::machine_names[m],part.machine))id=m;
     if(id<0){std::fprintf(stderr,"no machine %s\n",part.machine);std::exit(1);}

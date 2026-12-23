@@ -41,7 +41,7 @@ SECTIONS
 	.cold_text :
 	{
 		. = ALIGN(4);
-		*main.o(.text._ZN16InstrumentPlayerC* .text._ZN16InstrumentPlayer4init* .text._ZN9SoundGridC* .text._ZN10BenchSends8controls* .text._ZN10BenchSends6attach* .text._ZN2md3Amp8controls* .text._ZN2md5Drive8controls*)
+		*main.o(.text._ZN16InstrumentPlayerC* .text._ZN16InstrumentPlayer4init* .text._ZN9SoundGridC* .text._ZN10FixedSends*8controls* .text._ZN10FixedSends*6attach* .text._ZN2md3Amp8controls* .text._ZN2md5Drive8controls*)
 		. = ALIGN(4);
 	} > QSPIFLASH
 
@@ -55,7 +55,7 @@ SECTIONS
 		*md_efm_bd.o(.text .text*) *md_efm_sd.o(.text .text*) *md_efm_hh.o(.text .text*) *md_efm_xt.o(.text .text*)
 		*efm_bd.o(.text .text*)
 		*md_voice_instance.o(.text .text*)
-		*main.o(.text.flash_operation .text.panel_audio .text._ZN10BenchSends* .text._ZN16InstrumentPlayer* .text._ZN2md*)
+		*main.o(.text.flash_operation .text.panel_audio .text._ZN10FixedSends* .text._ZN16InstrumentPlayer* .text._ZN2md*)
 		*tr808.o(.text._ZZN2md5tr808* .text._ZNSt8__detail* .text._ZSt10__do_visit* .text._ZN2w8* .text._ZL11w8_shape*)
 		. = ALIGN(4);
 		_eitcm_text = .;
@@ -67,8 +67,8 @@ SECTIONS
 		. = ALIGN(4);
 		_stext = .;
 
-		*(EXCLUDE_FILE(*md_pi_*.o *md_efm_*.o *md_trx_*.o *tr808.o *synth.o *mono_synth.o *bohm_kick.o *fm_stat.o) .text)
-		*(EXCLUDE_FILE(*md_pi_*.o *md_efm_*.o *md_trx_*.o *tr808.o *synth.o *mono_synth.o *bohm_kick.o *fm_stat.o) .text*)
+		*(EXCLUDE_FILE(*md_pi_*.o *md_efm_*.o *md_trx_*.o *tr808.o *track_fx.o *synth.o *mono_synth.o *bohm_kick.o *fm_stat.o) .text)
+		*(EXCLUDE_FILE(*md_pi_*.o *md_efm_*.o *md_trx_*.o *tr808.o *track_fx.o *synth.o *mono_synth.o *bohm_kick.o *fm_stat.o) .text*)
 		*(EXCLUDE_FILE(*md_trx_*.o *md_efm_*.o *md_pi_*.o *synth.o) .rodata)
 		*(EXCLUDE_FILE(*md_trx_*.o *md_efm_*.o *md_pi_*.o *synth.o) .rodata*)
 		*(.glue_7)
@@ -146,7 +146,7 @@ SECTIONS
 		*(.data*)
 		*(.axi_code*)
 		*md_pi_*.o(.text .text*) *md_efm_*.o(.text .text*) *md_trx_*.o(.text .text*)
-		*tr808.o(.text .text*) *synth.o(.text .text*) *mono_synth.o(.text .text*) *bohm_kick.o(.text .text*) *fm_stat.o(.text .text*)
+		*tr808.o(.text .text*) *track_fx.o(.text .text*) *synth.o(.text .text*) *mono_synth.o(.text .text*) *bohm_kick.o(.text .text*) *fm_stat.o(.text .text*)
 		. = ALIGN(4);
 		_edata = .;
 

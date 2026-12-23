@@ -86,7 +86,7 @@ public:
     }
 private:
     static float pole(float hz){return 1-fast::exp(-6.2831853f*hz/44100.f);}
-    template<int type> void run(float* io,unsigned n){
+    template<int type> MD_ROOMY_CODE void run(float* io,unsigned n){
         constexpr Shape s=shapes[type];
         float pre=pre_,post=post_,env=env_,dc=dc_,before=before_;
         float y1=y_[0],y2=y_[1],y3=y_[2],x1=x_[0],x2=x_[1],x3=x_[2],x4=x_[3],p1=p_[0],p2=p_[1],p3=p_[2],q1=q_[0],q2=q_[1];

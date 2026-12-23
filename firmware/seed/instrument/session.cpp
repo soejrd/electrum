@@ -317,7 +317,12 @@ int PanelInstrument::partly(const md::StorageRequest& r){
         case A::ReloadKit:copy_kit(m_.undo,m_.spare);break;
         case A::ReloadPreset:copy_sound(m_.undo.tracks[t],m_.spare.tracks[t]);break;
         case A::ReloadSource:m_.spare.tracks[t].machine=m_.undo.tracks[t].machine;std::copy_n(m_.undo.tracks[t].source_base,8,m_.spare.tracks[t].source_base);break;
-        default:return 2;                      // a page that cannot be changed here yet is as it was saved
+        case A::ReloadTrigger:std::copy_n(m_.undo.tracks[t].trigger_base,8,m_.spare.tracks[t].trigger_base);break;
+        case A::ReloadMaster:case A::ReloadCompressor:case A::ReloadDelay:case A::ReloadReverb:{
+            const int g=int(r.action)-int(A::ReloadMaster);std::copy_n(m_.undo.master_base[g],8,m_.spare.master_base[g]);break;}
+        case A::ReloadFilter:case A::ReloadResonator:case A::ReloadAmp:case A::ReloadFx:case A::ReloadLfo1:case A::ReloadLfo2:case A::ReloadMixer:{
+            const unsigned g=unsigned(r.action)-unsigned(A::ReloadFilter);std::copy_n(SoundGrid::base_of(m_.undo.tracks[t],g),8,SoundGrid::base_of(m_.spare.tracks[t],g));break;}
+        default:return 2;
     }
     replace(m_.spare);return 2;
 }
@@ -484,14 +489,22 @@ bool PanelInstrument::input(const md::Command& c){
             send_now();send_sounds();break;}
         case K::Fill:grid_.fill.store(c.value!=0,std::memory_order_relaxed);break;
         case K::FxBase:case K::FxLock:{
-            if(c.control/8!=3)break;       // only the FX page sounds so far
-            const int i=c.control%8;
-            int& base=p.tracks[c.track].extra_base[0][i];auto& lock=step.extra_locks[0][i];
-            const PackedSound* const sound=c.kind==K::FxLock?store_.pool().get(step.sound):nullptr;
-            const int v=std::clamp((c.kind==K::FxBase?base:lock>=0?lock:sound?int(sound->value[4][i]):base)+(c.value%2?1:-1),md::fx_min(3,i),md::fx_max(3,i));
+            const int page=c.control/8,i=c.control%8;
+            if(c.control<0||page>=md::track_page_count)return false;
+            int& base=SoundGrid::base_of(p.tracks[c.track],unsigned(page))[i];auto& lock=SoundGrid::lock_of(step,unsigned(page))[i];
+            const PackedSound* const sound=c.kind==K::FxLock&&page<md::track_page_count-1?store_.pool().get(step.sound):nullptr;
+            const int old=c.kind==K::FxBase?base:lock>=0?lock:sound?int(sound->value[1+page][i]):base;
+            const int v=page==2&&i==4?md::amp_frequency_step(old,p.tempo,c.value%2,c.value>=2):std::clamp(old+(c.value%2?1:-1),md::fx_min(page,i),md::fx_max(page,i));
             if(c.kind==K::FxBase)base=v;else lock=std::int8_t(v);
             send_sounds();break;}
-        default:break; // AMP, filters, other effects and their locks: not on the board yet
+        case K::MasterBase:case K::MasterLock:{
+            const int page=c.control/8,i=c.control%8;
+            if(c.control<0||page>=md::global_page_count)return false;
+            int& base=p.master_base[page][i];auto& lock=p.master_locks[c.step][page][i];
+            const int v=std::clamp((c.kind==K::MasterBase||lock<0?base:lock)+(c.value?1:-1),md::master_min(page,i),md::master_max(page,i));
+            if(c.kind==K::MasterBase)base=v;else lock=std::int8_t(std::min(v,127));
+            send_sounds();break;}
+        default:break; // SLIDE: not on the board yet
     }
     return true;
 }
@@ -694,6 +707,7 @@ void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const 
     out[92]=std::uint8_t(v.seq_mode);out[93]=std::uint8_t(v.seq_sel);out[94]=std::uint8_t(v.seq_live);out[95]=std::uint8_t(v.seq_pick);
     out[96]=std::uint8_t(v.seq_folder);out[97]=std::uint8_t(v.seq_item);out[98]=std::uint8_t(v.seq_column);
     if(toast&&age<1500){out[99]=std::uint8_t(toast);put16(100,unsigned(std::max(age,0)));} // an old toast is simply gone
+    else if(relief_&&now-relieved_<1.5){out[99]=30;put16(100,unsigned(std::max(0.,(now-relieved_)*1000)));}
     out[102]=std::uint8_t(v.seq_value0);out[103]=std::uint8_t(v.seq_value1);out[104]=std::uint8_t(v.seq_value2);out[105]=std::uint8_t(v.seq_value3);
     // Picker flash, BURST boot clock (view 16) and SETTINGS (view 17) reuse the SEQ / window bytes (display/browser.js).
     out[91]=std::uint8_t(v.pick_flash);

@@ -1,19 +1,26 @@
 // SPDX-License-Identifier: MIT
 #pragma once
-// Plays the pattern of the instrument: any machine on each of the sixteen tracks, through SRR, BITS, DRIVE, BIAS,
-// TONE and TYPE of its FX page, the default AMP page
-// and the shared delay and reverb. No hardware access: the same class runs in the desktop test.
+// Plays the pattern of the instrument: any machine on each of the sixteen tracks, through its RESONATOR, FILTER, FX and
+// AMP pages with two LFOs, then the mixer, the shared delay and reverb and the master. A stage at its neutral setting is left out. No hardware access: the same class runs in the desktop test.
 #include "../audio-test/audio_test.h" // BenchSends: shared delay and reverb
 #include "machine_mix.h"
 #include "voice_pool.h"
 #include "core/mix_fx.h"
 #include "core/trigger_params.h"
 
+// Code that has no room in ITCM and runs from the main RAM, see instrument.lds.
+#ifdef __arm__
+#define ELECTRUM_AXI(name) [[gnu::noinline,gnu::flatten,gnu::section(name)]]
+#else
+#define ELECTRUM_AXI(name)
+#endif
+
 class InstrumentPlayer {
 public:
+    using Sends=FixedSends<176401,11026>;        // TIME up to four beats at 30 BPM: 128 at 60 and up, less below that
     static constexpr unsigned tracks=SoundGrid::tracks,block=64;
     SoundGrid own;
-    explicit InstrumentPlayer(SoundGrid::Slow& slow):own(slow){}
+    InstrumentPlayer(SoundGrid::Slow& slow,SoundGrid::Fast& fast):own(slow,fast){for(unsigned t=0;t<tracks;++t)tracks_[t].filter=new(slow.filter[t]) md::TrackFx;}
     // Request from the main loop, applied at the next block.
     struct Request { bool play=false; std::uint8_t volume=5; std::uint16_t bpm=120; };
     void request(Request r){wanted_.store(std::uint32_t(r.play)|std::uint32_t(r.volume)<<8|std::uint32_t(r.bpm)<<16,std::memory_order_relaxed);}
@@ -32,41 +39,53 @@ public:
     void init(float* delay_memory,float* reverb_memory){
         sends_.attach(delay_memory,reverb_memory);
         sends_.controls(md::delay_defaults,md::reverb_defaults,int(bpm_));
-        for(auto& k:tracks_)k.amp.controls(md::amp_defaults,int(bpm_));
+        for(unsigned t=0;t<tracks;++t){
+            Track& k=tracks_[t];k.amp.controls(md::amp_defaults,int(bpm_));
+            for(unsigned l=0;l<2;++l)k.lfo[l].reset(t*2+l+1);
+        }
     }
+    // After each callback: the share of its time that it took. When it stays too high the player leaves stages out, the filters and
+    // resonators first and then whole tracks, both from track 16 down, so that the buttons go on working. They come back one by one.
+    void spent(float share){
+        load_+=(share-load_)*(share>load_?.25f:.02f);
+        if(++since_relief_<8)return;
+        if(load_>.88f&&relief_<2*tracks){++relief_;since_relief_=0;}
+        else if(load_<.7f&&relief_&&since_relief_>700){--relief_;since_relief_=0;}
+    }
+    unsigned relief() const {return relief_;}    // 0: nothing is left out
     void render(float* left,float* right,unsigned frames){
         apply();
         if(!playing_)own.turn();
         Now now[tracks];
         if(playing_)steps(frames,now);
-        float dry[block]{},dsend[block]{},rsend[block]{},x[block];
+        Bus bus{};
+        float x[block];
         const unsigned side=own.live.load(std::memory_order_relaxed);
         const auto& sounds=own.sounds[side];const auto& locks=own.locks[side];
+        const std::uint32_t version=sounds.version.load(std::memory_order_acquire)<<1|side;
+        if(version!=version_||shared_step_!=shared_seen_)shared(side);
+        const bool changed=version!=version_||retuned_;version_=version;retuned_=false;
         for(unsigned t=0;t<tracks;++t){
             Track& k=tracks_[t];
             // A preset lock can bring another machine for one hit; it sounds on until the next.
             Voice* const usual=sounds.voice[t].load(std::memory_order_acquire);
             const bool hit=now[t].at>=0;
             Voice* const voice=hit?own.at(side,t,now[t].step):k.voice&&k.voice!=usual&&own.guest(side,t,k.voice)?k.voice:usual;
-            const auto mix=[&](const Voice& v){
-                const auto& m=machine_mix[v.id];
-                for(unsigned i=0;i<frames;++i){const float y=x[i];dry[i]+=y*m.level;dsend[i]+=y*m.delay;rsend[i]+=y*m.reverb;}
-            };
             if(voice!=k.voice){          // another machine: the old one fades out in this block
                 if(k.voice&&!k.amp.idle()){
-                    sound(k,x,frames);k.insert.process(x,frames);
-                    k.amp.process(x,frames);
+                    sound(k,x,frames);stages(k,t,x,frames);
                     for(unsigned i=0;i<frames;++i)x[i]*=1-float(i+1)/float(frames);
-                    mix(*k.voice);
+                    mix(bus,k,t,x,0,frames);
                 }
                 k.voice=voice;k.amp.reset();k.insert.reset();k.gate=0;k.age=0;k.base[0]=k.base[1]=~0u;
             }
             if(!voice)continue;
             voice->machine->external_note(tracks_[(t+tracks-1)%tracks].note);
-            if(!hit&&!k.locked)set_fx(k,sounds.fx[t],nullptr);
+            if(!hit&&changed&&!k.locked)pages(k,t,side,-1);
             const std::uint32_t base[2]={sounds.source[t][0].load(std::memory_order_relaxed),sounds.source[t][1].load(std::memory_order_relaxed)};
             md::Controls controls;std::memcpy(controls.data(),base,8);
-            if(voice==usual&&(base[0]!=k.base[0]||base[1]!=k.base[1])){k.base[0]=base[0];k.base[1]=base[1];voice->machine->set_base(controls);}
+            if(voice==usual&&(base[0]!=k.base[0]||base[1]!=k.base[1])){k.base[0]=base[0];k.base[1]=base[1];k.sounding=controls;voice->machine->set_base(controls);}
+            else if(k.moving&&!hit)move_source(k);
             const unsigned at=hit?unsigned(now[t].at):frames;
             sound(k,x,at);
             if(hit){
@@ -75,21 +94,31 @@ public:
                 std::uint8_t lock[8];
                 for(int i=0;i<2;++i){const std::uint32_t w=locks.source[t][now[t].step][i].load(std::memory_order_relaxed);std::memcpy(lock+4*i,&w,4);}
                 if(voice!=usual){for(int c=0;c<8;++c)controls[c]=std::min<std::uint8_t>(lock[c],127);voice->machine->set_base(controls);}
-                for(int c=0;c<8;++c)if(lock[c]<128||k.age<settled){h.lock_mask|=std::uint8_t(1<<c);h.locks[c]=lock[c]<128?lock[c]:controls[c];}
+                k.sounding=controls;
+                for(int c=0;c<8;++c)if(lock[c]<128||k.age<settled){h.lock_mask|=std::uint8_t(1<<c);k.sounding[c]=h.locks[c]=lock[c]<128?lock[c]:controls[c];}
                 voice->machine->note_on(h,controls);++hits_;
                 sound(k,x+at,frames-at);
             }
             if(k.age<settled)k.age+=frames;
-            if(!hit&&k.amp.idle())continue;   // adds exact zero
-            k.insert.process(x,at);k.amp.process(x,at);
-            if(hit){set_fx(k,sounds.fx[t],locks.fx[t][now[t].step]);k.insert.process(x+at,frames-at);k.amp.trigger(now[t].gate);k.amp.process(x+at,frames-at);}
-            mix(*voice);
+            if(!hit&&k.amp.idle()){if(k.lfos)for(auto& l:k.lfo)l.tick(frames);continue;}   // adds exact zero
+            stages(k,t,x,at);mix(bus,k,t,x,0,at);
+            if(hit){
+                pages(k,t,side,int(now[t].step));
+                for(auto& l:k.lfo)l.trigger();
+                if(k.filtered)k.filter->trigger(k.note);
+                k.amp.trigger(now[t].gate);
+                stages(k,t,x+at,frames-at);mix(bus,k,t,x+at,at,frames-at);
+            }
         }
         for(unsigned i=0;i<frames;++i){
             float dl,dr,rl,rr;
-            sends_.process(dsend[i],dsend[i],rsend[i],rsend[i],dl,dr,rl,rr);
+            sends_.process(bus.delay[0][i],bus.delay[1][i],bus.reverb[0][i],bus.reverb[1][i],dl,dr,rl,rr);
+            left[i]=bus.dry[0][i]+dl+rl;right[i]=bus.dry[1][i]+dr+rr;
+        }
+        if(mastered_)finish(left,right,bus.key,frames);
+        for(unsigned i=0;i<frames;++i){
             gain_+=.002f*(target_-gain_);
-            left[i]=limit((dry[i]+dl+rl)*gain_);right[i]=limit((dry[i]+dr+rr)*gain_);
+            left[i]=limit(left[i]*gain_);right[i]=limit(right[i]*gain_);
         }
         frame_+=frames;
         own.blocks.fetch_add(1,std::memory_order_release);
@@ -145,9 +174,7 @@ private:
         *to=n;
     }
     // The steps that start in this block. Apart from the rest, for the board's memory: instrument.lds has no room for it in ITCM.
-#ifdef __arm__
-    [[gnu::noinline,gnu::flatten,gnu::section(".axi_code.steps")]]
-#endif
+    ELECTRUM_AXI(".axi_code.steps")
     void steps(unsigned frames,Now (&now)[tracks]){
         const double length=44100.*60/bpm_/4;
         if(own.sounds[own.live.load(std::memory_order_relaxed)].timing.read(timing_,seen_)||retimed_){retimed_=false;due_=clock_.due(length,timing_);}
@@ -172,7 +199,7 @@ private:
                 auto& word=track_step_[t>>2];const unsigned shift=8*(t&3);const std::uint32_t old=word.load(std::memory_order_relaxed);
                 word.store((old&~(255u<<shift))|((((old>>shift)+64)&192u)|step)<<shift,std::memory_order_relaxed);
             }
-            if(lanes>>md::StepClock::master&1)played_.store(count_++<<6|unsigned(clock_.step(md::StepClock::master)),std::memory_order_relaxed);
+            if(lanes>>md::StepClock::master&1){shared_step_=clock_.step(md::StepClock::master);played_.store(count_++<<6|unsigned(shared_step_),std::memory_order_relaxed);}
             clock_.advance(length);due_=clock_.due(length,timing_);
         }
         // One hit for each track: of several within this block a step goes before a retrigger, and else the last one counts.
@@ -191,33 +218,140 @@ private:
             }
         }
     }
+    struct Bus { float dry[2][block],delay[2][block],reverb[2][block],key[block]; };   // key: the track the compressor listens to
+    static constexpr unsigned page_count=SoundGrid::pages;
+    enum { Filter,Resonator,AmpPage,Fx,Lfo1,Lfo2,Level };
+    using Values=std::array<md::FxValues,page_count>;
     struct Track {
         Voice* voice=nullptr;
         unsigned gate=0;            // samples until the note is let go
         std::uint8_t note=60;       // the last one
+        bool locked=false;          // from the last step, until the next hit
+        bool left_out=false;        // to save time
+        bool lfos=false,moving=false;                // an LFO does something; the SOURCE page is moved by one
+        bool filtered=false,filter_wanted=false;     // the filter and resonator run; their pages are not neutral
+        std::uint8_t linger=0;      // blocks they go on after that
         unsigned age=0;             // samples since this voice came, up to `settled`
         std::uint32_t base[2]{};    // what the voice was given
+        md::Controls sounding{},moved{};    // the same with the locks of the last hit, and with the LFOs
+        Values value=md::track_defaults,now=md::track_defaults;    // the pages with those locks, and with the LFOs too
+        float level=1,delay=0,reverb=0;
+        md::Lfo lfo[2];
         md::Amp amp;
         md::TrackInsert insert;
-        std::uint32_t fx[2]={~0u,~0u};   // the FX page the insert has
-        bool locked=false;          // from the last step, until the next hit
+        md::TrackFx* filter=nullptr;
     } tracks_[tracks];
     static constexpr unsigned settled=8192;
     unsigned step_length(unsigned t) const {return unsigned(44100.*60/bpm_/4*md::StepClock::ticks_of(int(t),timing_)/md::ticks_per_step);}
-    // The FX page of the track, with the locks of a step on top.
-    static void set_fx(Track& k,const std::atomic<std::uint32_t> (&base)[2],const std::atomic<std::uint32_t>* lock){
-        std::uint8_t v[8],l[8];
-        for(int i=0;i<2;++i){
-            const std::uint32_t b=base[i].load(std::memory_order_relaxed),w=lock?lock[i].load(std::memory_order_relaxed):~0u;
-            std::memcpy(v+4*i,&b,4);std::memcpy(l+4*i,&w,4);
+    // The pages of the track, with the locks of a step on top.
+    ELECTRUM_AXI(".axi_code.pages")
+    void pages(Track& k,unsigned t,unsigned side,int step){
+        const auto& base=own.sounds[side].page[t];
+        const unsigned has=step>=0?own.locks[side].has[t][step].load(std::memory_order_relaxed):0;
+        k.locked=has!=0;
+        for(unsigned g=0;g<page_count;++g){
+            std::uint8_t v[8],l[8];
+            for(int i=0;i<2;++i){
+                const std::uint32_t b=base[g][i].load(std::memory_order_relaxed),w=has>>g&1?own.locks[side].page[t][step][g][i].load(std::memory_order_relaxed):~0u;
+                std::memcpy(v+4*i,&b,4);std::memcpy(l+4*i,&w,4);
+            }
+            for(int c=0;c<8;++c)k.value[g][c]=std::clamp<int>(l[c]<128?l[c]:v[c],md::fx_min(int(g),c),md::fx_max(int(g),c));
         }
-        k.locked=false;
-        for(int c=0;c<8;++c)if(l[c]<128){v[c]=l[c];k.locked=true;}
-        std::uint32_t now[2];std::memcpy(now,v,8);
-        if(now[0]==k.fx[0]&&now[1]==k.fx[1])return;
-        k.fx[0]=now[0];k.fx[1]=now[1];
-        md::FxValues f;for(int c=0;c<8;++c)f[c]=v[c];
-        k.insert.controls(f);
+        k.lfos=false;
+        for(int l=0;l<2;++l){k.lfo[l].controls(k.value[Lfo1+l],int(bpm_));k.lfos|=k.value[Lfo1+l][3]!=0&&k.value[Lfo1+l][7]!=64;}
+        apply(k,true);
+    }
+    // Gives the stages what changed; with an LFO on, every sixteen samples.
+    ELECTRUM_AXI(".axi_code.apply")
+    void apply(Track& k,bool all){
+        Values v=k.value;int source[8]{};bool moving=false;
+        if(k.lfos)for(int l=0;l<2;++l){
+            const int to=k.value[Lfo1+l][3];if(!to||k.value[Lfo1+l][7]==64)continue;
+            const int by=int(std::lround(k.lfo[l].last()));
+            if(to<=8){source[to-1]+=by;moving=true;}
+            else if(to<=32)v[(to-9)/8][(to-9)%8]+=by;
+            else if(to<=37)v[Fx][to-33]+=by;
+            else if(to==38)v[Level][0]+=by;
+            else v[Fx][to==39?5:7]+=by;
+        }
+        if(k.lfos)for(unsigned g=0;g<page_count;++g)if(g!=Lfo1&&g!=Lfo2)for(int c=0;c<8;++c)v[g][c]=std::clamp(v[g][c],md::fx_min(int(g),c),md::fx_max(int(g),c));
+        if(moving||k.moving){
+            k.moving=moving;
+            for(int c=0;c<8;++c)k.moved[c]=std::uint8_t(std::clamp(k.sounding[c]+source[c],0,127));
+        }
+        const bool filter=v[Filter]!=k.now[Filter]||v[Resonator]!=k.now[Resonator];
+        if(filter||all){
+            k.filter_wanted=v[Resonator][0]!=0||v[Filter][0]!=0||v[Filter][1]!=127||v[Filter][6]!=64||v[Filter][7]!=0;
+            if(k.filter_wanted&&!k.filtered&&!k.left_out){k.filtered=true;k.filter->controls(v[Filter],v[Resonator]);k.filter->reset();}
+            if(k.filtered)k.filter->controls(v[Filter],v[Resonator]);
+        }
+        if(all||v[AmpPage]!=k.now[AmpPage])k.amp.controls(v[AmpPage],int(bpm_));
+        if(v[Fx]!=k.now[Fx])k.insert.controls(v[Fx]);
+        k.now=v;
+        k.level=v[Level][0]/100.f;k.delay=v[Fx][3]*(1/127.f);k.reverb=v[Fx][4]*(1/127.f);
+    }
+    void move_source(Track& k){k.voice->machine->set_base(k.moved);if(!k.lfos)k.moving=false;}
+    // All that follows the voice, up to the mixer.
+    void stages(Track& k,unsigned t,float* x,unsigned n){
+        k.left_out=t+relief_>=tracks;
+        if(!k.lfos&&!k.filtered&&!k.filter_wanted){k.insert.process(x,n);k.amp.process(x,n);return;}
+        wet(k,x,n);
+    }
+    ELECTRUM_AXI(".axi_code.wet")
+    void wet(Track& k,float* x,unsigned n){
+        while(n){
+            const unsigned m=k.lfos?std::min(n,16u):n;
+            if(k.lfos){for(auto& l:k.lfo)l.tick(m);apply(k,false);}
+            if(k.left_out)k.filtered=false;
+            else if(k.filter_wanted){
+                if(!k.filtered){k.filtered=true;k.filter->reset();k.filter->controls(k.now[Filter],k.now[Resonator]);}
+                k.linger=8;
+            }else if(k.filtered&&!--k.linger)k.filtered=false;   // a resonator that was switched off fades out first
+            if(k.filtered)k.filter->process(x,m);
+            k.insert.process(x,m);k.amp.process(x,m);
+            x+=m;n-=m;
+        }
+    }
+    void mix(Bus& bus,const Track& k,unsigned t,const float* x,unsigned from,unsigned n){
+        if(t+relief_>=2*tracks)return;
+        const auto& m=machine_mix[k.voice->id];
+        const float level=m.level*k.level,delay=k.level*(m.delay+m.level*k.delay),reverb=k.level*(m.reverb+m.level*k.reverb);
+        for(int s=0;s<2;++s){
+            const float pan=s?k.amp.right:k.amp.left;
+            const float a=level*pan,b=delay*pan,c=reverb*pan;
+            float *const dry=bus.dry[s]+from,*const d=bus.delay[s]+from,*const r=bus.reverb[s]+from;
+            for(unsigned i=0;i<n;++i){const float y=x[i];dry[i]+=y*a;d[i]+=y*b;r[i]+=y*c;}
+        }
+        if(t+1==key_)for(unsigned i=0;i<n;++i)bus.key[from+i]=x[i]*level;
+    }
+    // The pages all tracks share, with the locks of the step of the pattern as a whole.
+    ELECTRUM_AXI(".axi_code.shared")
+    void shared(unsigned side){
+        shared_seen_=shared_step_;
+        std::array<md::FxValues,md::global_page_count> v;
+        for(int g=0;g<md::global_page_count;++g){
+            std::uint8_t b[8],l[8];
+            for(int i=0;i<2;++i){
+                const std::uint32_t w=own.sounds[side].master[g][i].load(std::memory_order_relaxed),o=shared_step_<0?~0u:own.locks[side].master[shared_step_][g][i].load(std::memory_order_relaxed);
+                std::memcpy(b+4*i,&w,4);std::memcpy(l+4*i,&o,4);
+            }
+            for(int c=0;c<8;++c)v[g][c]=std::clamp<int>(l[c]<128?l[c]:b[c],md::master_min(g,c),md::master_max(g,c));
+        }
+        if(v[2]!=shared_[2]||v[3]!=shared_[3])sends_.controls(v[2],v[3],int(bpm_));
+        if(v[0]!=shared_[0]||v[1]!=shared_[1])master_.controls(v[0],v[1]);
+        shared_=v;key_=unsigned(v[1][5]);
+        const bool on=v[0][0]!=100||v[0][1]!=0||v[1][7]!=0;
+        if(on&&!mastered_){master_.reset();master_.controls(v[0],v[1]);}
+        mastered_=on;
+    }
+    ELECTRUM_AXI(".axi_code.finish")
+    void finish(float* left,float* right,const float* key,unsigned n){
+        const float volume=shared_[0][0]/100.f*5;          // the core drives its master with a fifth of the mix
+        for(unsigned i=0;i<n;++i){
+            float l=left[i]*.2f,r=right[i]*.2f;
+            master_.process(l,r,key[i]*.2f,key_!=0);
+            left[i]=l*volume;right[i]=r*volume;
+        }
     }
     static void sound(Track& k,float* x,unsigned n){
         while(n){
@@ -234,6 +368,7 @@ private:
         const float y=1-.09f/(a-.4f);
         return x<0?-y:y;
     }
+    ELECTRUM_AXI(".axi_code.requests")
     void apply(){
         if(own.restart.exchange(false,std::memory_order_acq_rel)&&playing_)start();
         const std::uint32_t w=wanted_.load(std::memory_order_relaxed);
@@ -241,7 +376,7 @@ private:
         applied_=w;
         target_=volumes[std::min(w>>8&255,std::uint32_t(10))];
         const unsigned bpm=std::clamp<unsigned>(w>>16,30,300);
-        if(bpm!=bpm_){bpm_=bpm;retimed_=true;sends_.tempo(md::delay_defaults,int(bpm));}
+        if(bpm!=bpm_){bpm_=bpm;retimed_=retuned_=true;sends_.tempo(shared_[2],int(bpm));for(auto& k:tracks_)for(int l=0;l<2;++l)k.lfo[l].controls(k.value[Lfo1+l],int(bpm));}
         const bool play=w&1;
         if(play&&!playing_)start();   // a stop keeps the tails
         if(!play)forget();
@@ -249,7 +384,14 @@ private:
     }
     // From the first step; a pattern that waits for it starts now.
     void start(){own.turn();forget();clock_.start(double(frame_));retimed_=true;}
-    BenchSends sends_;
+    Sends sends_;
+    md::MasterProcessor master_;
+    std::array<md::FxValues,md::global_page_count> shared_=md::master_page_defaults;
+    std::uint32_t version_=~0u;
+    int shared_step_=-1,shared_seen_=-1;
+    unsigned key_=0,relief_=0,since_relief_=0;
+    float load_=0;
+    bool mastered_=false,retuned_=false;
     md::StepClock clock_;
     md::Timing timing_=md::default_timing();
     std::uint32_t seen_[10]{};

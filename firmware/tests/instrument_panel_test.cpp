@@ -19,9 +19,9 @@ enum { SHIFT=17,TRACK,PATTERN,FILL,PERFORM,TRIGGER,SYNTH,FILTER,FX,MOD,SETTING,L
 static std::vector<std::vector<std::uint8_t>> pictures;
 struct Panel {
     std::shared_ptr<FakeFlash> flash;
-    std::vector<float> delay=std::vector<float>(BenchSends::delay_floats),reverb=std::vector<float>(BenchSends::reverb_floats);
-    std::unique_ptr<SoundGrid::Slow> slow=std::make_unique<SoundGrid::Slow>();
-    std::unique_ptr<InstrumentPlayer> player=std::make_unique<InstrumentPlayer>(*slow);
+    std::vector<float> delay=std::vector<float>(InstrumentPlayer::Sends::delay_floats),reverb=std::vector<float>(InstrumentPlayer::Sends::reverb_floats);
+    std::unique_ptr<SoundGrid::Slow> slow=std::make_unique<SoundGrid::Slow>();std::unique_ptr<SoundGrid::Fast> fast=std::make_unique<SoundGrid::Fast>();
+    std::unique_ptr<InstrumentPlayer> player=std::make_unique<InstrumentPlayer>(*slow,*fast);
     std::unique_ptr<PanelInstrument::Memory> memory=std::make_unique<PanelInstrument::Memory>();
     std::unique_ptr<PanelSession> session;
     std::uint64_t switches=0;double now=1;float peak=0;
@@ -48,16 +48,18 @@ struct Panel {
     unsigned trigs(int track){unsigned m=0;for(int s=0;s<16;++s)m|=unsigned(session->instrument().look().tracks[track].steps[s].trig)<<s;return m;}
 };
 static int machine(const char* name){for(int i=0;i<md::machine_count;++i)if(!std::strcmp(md::machine_names[i],name))return i;assert(false);return -1;}
+static void neutral(md::TrackSnapshot& k){for(unsigned g=0;g<SoundGrid::pages;++g)std::copy_n(md::track_defaults[g].begin(),8,SoundGrid::base_of(k,g));std::copy_n(md::trigger_defaults.begin(),8,k.trigger_base);}
+static void neutral(md::InstrumentSnapshot& p){for(unsigned g=0;g<md::global_page_count;++g)std::copy_n(md::master_page_defaults[g].begin(),8,p.master_base[g]);std::memset(p.master_locks,-1,sizeof p.master_locks);}
 // The sixteen usual voices sound exactly as in the beat player this one came from.
 static void compare_with_beat_player(){
-    std::vector<float> memory[4];for(int i=0;i<4;++i)memory[i].resize(i&1?BenchSends::reverb_floats:BenchSends::delay_floats);
+    std::vector<float> memory[4];for(int i=0;i<4;++i)memory[i].resize(i&1?std::max(BenchSends::reverb_floats,InstrumentPlayer::Sends::reverb_floats):std::max(BenchSends::delay_floats,InstrumentPlayer::Sends::delay_floats));
     auto old=std::make_unique<BeatPlayer>();assert(old->init(memory[0].data(),memory[1].data()));
-    auto slow=std::make_unique<SoundGrid::Slow>();auto mine=std::make_unique<InstrumentPlayer>(*slow);mine->init(memory[2].data(),memory[3].data());
-    auto p=std::make_unique<md::InstrumentSnapshot>();std::memset(static_cast<void*>(p.get()),0,sizeof *p);
+    auto slow=std::make_unique<SoundGrid::Slow>();auto fast=std::make_unique<SoundGrid::Fast>();auto mine=std::make_unique<InstrumentPlayer>(*slow,*fast);mine->init(memory[2].data(),memory[3].data());
+    auto p=std::make_unique<md::InstrumentSnapshot>();std::memset(static_cast<void*>(p.get()),0,sizeof *p);neutral(*p);
     for(int t=0;t<16;++t){
         const char* const name=BeatPlayer::suffixes[BeatPlayer::own_voice(unsigned(t))];
         auto& k=p->tracks[t];k.machine=machine(name);std::copy_n(md::machine_defaults[k.machine],8,k.source_base);
-        std::copy_n(md::track_fx_defaults.begin(),8,k.extra_base[0]);std::copy_n(md::trigger_defaults.begin(),8,k.trigger_base);
+        neutral(k);
         for(auto& s:k.steps)md::clear_step(s);
     }
     p->timing=md::default_timing();mine->own.sounds[mine->own.live_side()].timing.write(p->timing);
@@ -81,10 +83,10 @@ static void compare_with_beat_player(){
 static void drive_sounds(){
     enum { Off,Base,Lock,Preset };
     const auto render=[](int what,int type,bool second){
-        std::vector<float> delay(BenchSends::delay_floats),reverb(BenchSends::reverb_floats);
-        auto slow=std::make_unique<SoundGrid::Slow>();auto q=std::make_unique<InstrumentPlayer>(*slow);q->init(delay.data(),reverb.data());
-        auto p=std::make_unique<md::InstrumentSnapshot>();std::memset(static_cast<void*>(p.get()),0,sizeof *p);auto pool=std::make_unique<SoundPool>();
-        for(auto& k:p->tracks){k.machine=machine("EFM_BD");std::copy_n(md::machine_defaults[k.machine],8,k.source_base);std::copy_n(md::track_fx_defaults.begin(),8,k.extra_base[0]);std::copy_n(md::trigger_defaults.begin(),8,k.trigger_base);for(auto& s:k.steps)md::clear_step(s);}
+        std::vector<float> delay(InstrumentPlayer::Sends::delay_floats),reverb(InstrumentPlayer::Sends::reverb_floats);
+        auto slow=std::make_unique<SoundGrid::Slow>();auto fast=std::make_unique<SoundGrid::Fast>();auto q=std::make_unique<InstrumentPlayer>(*slow,*fast);q->init(delay.data(),reverb.data());
+        auto p=std::make_unique<md::InstrumentSnapshot>();std::memset(static_cast<void*>(p.get()),0,sizeof *p);neutral(*p);auto pool=std::make_unique<SoundPool>();
+        for(auto& k:p->tracks){k.machine=machine("EFM_BD");std::copy_n(md::machine_defaults[k.machine],8,k.source_base);neutral(k);for(auto& s:k.steps)md::clear_step(s);}
         auto& k=p->tracks[0];
         if(what==Preset){PackedSound s;std::memset(&s,0,sizeof s);auto other=k;other.extra_base[0][1]=127;other.extra_base[0][6]=type;pack(other,s);k.steps[0].sound=std::int16_t(pool->add(s));}
         if(what==Base){k.extra_base[0][1]=127;k.extra_base[0][6]=type;}
@@ -103,8 +105,66 @@ static void drive_sounds(){
         assert(apart(render(Lock,type,true),later)<.02f&&apart(render(Preset,type,true),later)<.02f);  // only the echoes still differ
     }
 }
+// Every other page sounds as well, on the track and as a lock on one step; at the neutral settings nothing changes.
+struct Sound { std::vector<float> left,right; };
+static float power(const std::vector<float>& x,std::size_t from=0,std::size_t to=~std::size_t(0)){double e=0;to=std::min(to,x.size());for(std::size_t i=from;i<to;++i)e+=double(x[i])*x[i];return float(std::sqrt(e/double(to-from)));}
+static float roughness(const std::vector<float>& x){double e=0;for(std::size_t i=1;i<x.size();++i)e+=double(x[i]-x[i-1])*(x[i]-x[i-1]);return float(std::sqrt(e/double(x.size())))/power(x);}
+template<class Set> static Sound play(Set set,float seconds=2,const char* name="TRX_CP",float load=0){
+    std::vector<float> delay(InstrumentPlayer::Sends::delay_floats),reverb(InstrumentPlayer::Sends::reverb_floats);
+    auto slow=std::make_unique<SoundGrid::Slow>();auto fast=std::make_unique<SoundGrid::Fast>();auto q=std::make_unique<InstrumentPlayer>(*slow,*fast);q->init(delay.data(),reverb.data());
+    auto p=std::make_unique<md::InstrumentSnapshot>();std::memset(static_cast<void*>(p.get()),0,sizeof *p);neutral(*p);p->timing=md::default_timing();
+    for(auto& k:p->tracks){k.machine=machine(name);std::copy_n(md::machine_defaults[k.machine],8,k.source_base);neutral(k);for(auto& s:k.steps)md::clear_step(s);}
+    set(*p);
+    const unsigned side=q->own.live_side();assert(q->own.load(side,*p));q->own.sounds[side].timing.write(p->timing);
+    auto& now=q->own.now();now.velocity[0][0]=now.velocity[0][8]=100;q->request({true,7,120});
+    Sound out;
+    for(int b=0;b<int(seconds*44100/64);++b){
+        float l[64],r[64];q->render(l,r,64);q->spent(load);for(float x:l)assert(std::isfinite(x));
+        out.left.insert(out.left.end(),l,l+64);out.right.insert(out.right.end(),r,r+64);
+    }
+    return out;
+}
+static void pages_sound(){
+    enum { Filter,Resonator,Amp,Fx,Lfo1,Lfo2,Level };
+    using P=md::InstrumentSnapshot;
+    const auto set=[](int page,std::initializer_list<std::array<int,2>> v){std::vector<std::array<int,2>> list(v);return [page,list](P& p){for(const auto& c:list)SoundGrid::base_of(p.tracks[0],unsigned(page))[c[0]]=c[1];};};
+    const auto lock=[](int page,std::initializer_list<std::array<int,2>> v){std::vector<std::array<int,2>> list(v);return [page,list](P& p){for(const auto& c:list)SoundGrid::lock_of(p.tracks[0].steps[8],unsigned(page))[c[0]]=std::int8_t(c[1]);};};
+    const auto shared=[](int page,std::initializer_list<std::array<int,2>> v){std::vector<std::array<int,2>> list(v);return [page,list](P& p){for(const auto& c:list)p.master_base[page][c[0]]=c[1];};};
+    const auto apart=[](const Sound& a,const Sound& b,std::size_t from,std::size_t to){float d=0;for(std::size_t i=from;i<to;++i)d=std::max({d,std::fabs(a.left[i]-b.left[i]),std::fabs(a.right[i]-b.right[i])});return d;};
+    const std::size_t half=44100-64,end=88000;           // step 9 is one second in
+    const Sound dry=play([](P&){});
+    // Low-pass: duller; high-pass: thinner and rougher. A lock leaves the first half as it was.
+    const Sound low=play(set(Filter,{{1,60}})),high=play(set(Filter,{{0,90}}));
+    assert(roughness(low.left)<.6f*roughness(dry.left)&&roughness(high.left)>1.1f*roughness(dry.left));
+    const Sound locked=play(lock(Filter,{{1,60}}));
+    assert(apart(locked,dry,0,half)==0&&apart(locked,dry,half,end)>.01f&&apart(locked,low,half+2000,half+6000)<.1f);
+    assert(apart(play(set(Filter,{{0,40},{1,20},{6,110},{4,0},{5,60}})),play(set(Filter,{{0,40},{1,20}})),0,end)>.01f);        // the envelope moves it
+    for(int type=1;type<=4;++type)assert(apart(play(set(Resonator,{{0,type},{3,100}})),dry,0,end)>.02f);
+    // AMP: decay, pan, volume. LEVEL and the sends.
+    assert(power(play(set(Amp,{{1,20}})).left,4000,20000)<.7f*power(dry.left,4000,20000));
+    const Sound panned=play(set(Amp,{{6,0}}));assert(power(panned.right,0,1400)<.02f*power(panned.left,0,1400)&&power(panned.left,0,1400)>1.2f*power(dry.left,0,1400));   // before the echoes
+    assert(std::fabs(power(play(set(Level,{{0,50}})).left)/power(dry.left)-.5f)<.03f&&power(play(set(Level,{{0,0}})).left)==0);
+    const Sound echo=play(set(Fx,{{3,127}})),room=play(set(Fx,{{4,127}}));
+    assert(power(echo.left,20000,30000)>1.5f*power(dry.left,20000,30000)&&power(room.left,20000,30000)>1.5f*power(dry.left,20000,30000));
+    assert(apart(play(lock(Level,{{0,30}})),dry,0,half)==0&&power(play(lock(Level,{{0,0}})).left,half+200,half+5000)<.5f*power(dry.left,half+200,half+5000));
+    // LFOs: on the pan it goes from side to side; on a SOURCE control and on the filter it is heard.
+    const auto lfo=[&](int to){return [to](P& p){int (&v)[8]=p.tracks[0].extra_base[1];v[0]=127;v[1]=6;v[3]=to;v[7]=127;};};
+    const Sound swept=play(lfo(31));assert(apart({swept.left,swept.left},{swept.right,swept.right},0,end)>.02f);
+    for(int to:{1,9,10,33,34,38})assert(apart(play(lfo(to),2,"TRX_BD"),play([](P&){},2,"TRX_BD"),0,end)>.002f);
+    assert(apart(play([](P& p){int (&v)[8]=p.tracks[0].extra_base[1];v[0]=127;v[1]=6;v[3]=17;v[7]=127;p.tracks[0].resonator_base[3]=127;}),play([](P& p){p.tracks[0].resonator_base[3]=127;}),0,end)>.01f);
+    assert(play([](P& p){p.tracks[0].extra_base[1][3]=31;}).left==dry.left);        // depth nought
+    // The shared pages, and a lock on one of them.
+    assert(std::fabs(power(play(shared(0,{{0,50}})).left)/power(dry.left)-.5f)<.05f);
+    assert(apart(play(shared(0,{{1,100}})),dry,0,end)>.02f&&apart(play(shared(1,{{0,30},{7,127}})),dry,0,end)>.01f);
+    assert(apart(play(shared(2,{{0,12}})),dry,0,end)>.002f&&apart(play(shared(3,{{1,120}})),dry,0,end)>.002f);
+    const Sound turned=play([](P& p){p.master_locks[8][0][0]=20;});assert(apart(turned,dry,0,half)==0&&power(turned.left,half+100,half+5000)<.4f*power(dry.left,half+100,half+5000));
+    // Too much work: the filters go first, then whole tracks, and it all comes back.
+    assert(apart(play(set(Filter,{{1,60}}),2,"TRX_CP",.95f),dry,half,end)<.25f);
+    assert(power(play([](P&){},2,"TRX_CP",.95f).left,half,end)<.05f*power(dry.left,half,end));
+    assert(play([](P&){},2,"TRX_CP",.8f).left==dry.left);
+}
 int main(int argc,char** argv){
-    compare_with_beat_player();drive_sounds();
+    compare_with_beat_player();drive_sounds();pages_sound();
     {   // Holding FX, the arrows turn DRIVE and TYPE of the track, or lock them on a held step; the rest stays.
         Panel p;const auto& look=[&]()->const md::InstrumentSnapshot&{return p.session->instrument().look();};
         const auto fx=[&](int t,int c){return look().tracks[t].extra_base[0][c];};
@@ -430,6 +490,23 @@ int main(int argc,char** argv){
             p.down(SHIFT);p.down(UP);p.run(1);p.up(SHIFT);const int len=track().trigger_base[2];assert(len>30);p.run(1);p.up(UP);assert(track().trigger_base[2]==len);
             p.tap(SYNTH);p.with(SHIFT,UP);assert(track().source_base[0]==md::machine_defaults[track().machine][0]+1);
             p.with(SHIFT,SETTING);p.run(.1);Panel q(p.flash);assert(md::eidx(q.session->instrument().look().tracks[0].steps[4].trigger_locks[3],md::cond_count)==5);
+        }
+        {   // Every page by the same buttons, and all of it is saved.
+            Panel p;const auto& k=p.session->instrument().look().tracks[0];const auto& all=p.session->instrument().look();
+            p.tap(1);p.tap(FILTER);p.with(SHIFT,RIGHT);p.with(SHIFT,RIGHT);p.with(SHIFT,RIGHT);p.with(SHIFT,RIGHT);p.with(SHIFT,RIGHT);
+            const int which=md::filter_controls[std::size_t(p.screen()[6])];p.with(SHIFT,UP);assert(k.filter_base[which]==std::min(127,md::filter_defaults[std::size_t(which)]+1));
+            p.with(SHIFT,FILTER);p.with(SHIFT,UP);assert(p.view()==5&&k.amp_base[0]==1);
+            p.tap(MOD);p.with(SHIFT,UP);assert(k.extra_base[1][0]==81);
+            p.with(SHIFT,FX);if(p.view()!=13)p.with(SHIFT,FX);assert(p.view()==13);p.with(SHIFT,UP);assert(all.master_base[2][0]==25);
+            for(int i=0;i<4&&p.view()!=9;++i)p.with(SHIFT,MOD);
+            assert(p.view()==9);p.with(SHIFT,DOWN);assert(k.extra_base[3][0]==99);
+            p.with(SHIFT,SETTING);p.run(3);assert(p.screen()[99]==0);
+            p.session->relief(1,p.now);assert(p.screen()[99]==30);p.run(2);assert(p.screen()[99]==0);
+            Panel q(p.flash);const auto& kept=q.session->instrument().look();
+            assert(kept.tracks[0].amp_base[0]==1&&kept.tracks[0].extra_base[1][0]==81&&kept.tracks[0].extra_base[3][0]==99&&kept.master_base[2][0]==25);
+            // A page goes back to the saved one, and only that page.
+            p.with(SHIFT,DOWN);p.with(SHIFT,DOWN);assert(k.extra_base[3][0]==97);p.with(SHIFT,FILTER);p.with(SHIFT,UP);assert(k.amp_base[0]==2);
+            p.with(FILTER,NO);assert(k.amp_base[0]==1&&k.extra_base[3][0]==97);
         }
         // MICR: exactly half a step late or almost half a step early, also for the first step.
         const auto when=[](int step,int micro){

@@ -110,7 +110,7 @@ class Lfo {
         while(n--)step();
     }
     // Apply the pending samples; last_ becomes the value of the final one.
-    void catch_up(){
+    MD_ROOMY_CODE void catch_up(){
         if(!pending_)return;
         advance(pending_-1);pending_=0;
         const float value=values_[6]==2?held_:wave();

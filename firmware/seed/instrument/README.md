@@ -5,7 +5,7 @@ volume pot are not fitted yet, so the arrows do tempo and volume.
 
 - The **Seed** keeps the patterns, runs the emulator's own button rules
   (`src/core/controller.h`) and plays them through `player.h`: any of the 59 machines on each
-  track, then the default AMP page and the shared delay and reverb. `session.*` joins these and
+  track through all its pages, then the shared delay and reverb and the master. `session.*` joins these and
   is tested on the desktop; `main.cpp` is the hardware side.
 - `voice_pool.h` holds the voices of the pattern that plays and of the queued one. The main loop
   builds a voice before the audio callback sees it. `machine_mix.h` has the fixed level and sends
@@ -48,8 +48,14 @@ A new pattern has these machines: TRX BD SD CP CH OH CB CL MA RS CY XT, EFM BD S
 Each pattern keeps its own. A machine starts with its default SOURCE settings. When a pattern
 change brings another machine to a track, the old sound fades out in 1.5 ms at step one.
 
-**Not there yet:** the FILTER, AMP, MOD, mixer and send pages do not sound and cannot be changed. The player follows the TRIGGER and SOURCE pages and SRR, BITS, DRIVE,
-BIAS, TONE and TYPE of the FX page, with their locks; levels, sends and all other pages are fixed, so those pages show defaults that do not all match what sounds.
+Every page sounds, on the track and as locks: SOURCE, TRIGGER, FILTER, RESONATOR, AMP, FX, both LFOs, the mixer level, and for all
+tracks together MASTER, COMPRESSOR, DELAY and REVERB. The page buttons show them, SHIFT with the arrows changes them, and a page
+button + NO takes the saved page back. SLIDE is not there yet. Each machine still has a fixed level and some fixed delay and reverb of
+its own (`machine_mix.h`); LEVEL scales these, and DEL and REV add to them.
+
+**When a pattern asks too much** of the processor, the player leaves out filters and resonators, from track 16 down, and after
+those whole tracks, so that the buttons and the clock go on working. The screen says CPU FULL when it starts. They come back
+one at a time when there is room. A stage at its neutral setting takes no time.
 
 ## Length, speed and swing
 
@@ -79,8 +85,7 @@ The TRIGGER page works for the track and as locks on steps: ROOT, VEL, LEN, COND
 ## Presets, preset locks and kits
 
 - A preset is a machine with its SYNTH, FILTER, RESONATOR, AMP, FX and LFO pages. A kit is that for sixteen tracks, plus
-  the mixer and master pages. Only the machine, its SOURCE settings and the drive, rate and bits of its FX page
-  sound so far; the rest is kept for later.
+  the mixer and master pages.
 - Loading either keeps the steps. The library holds 2048 presets and 128 kits, shared by all projects, and is written
   at once, so the sound stops briefly. What a pattern loaded is its own copy.
 - A preset lock copies the preset into the project's pool, and changing or deleting the preset later does not reach it.
@@ -125,11 +130,12 @@ driver and the timings above have not run on a board yet.**
 
 Also 22 December 2026, desktop only: presets, preset locks and kits work through the buttons and survive a restart and
 power failing at every step of a library save. All 59 machines, the 808 voices included, can be chosen and sound, and the
-sixteen usual voices are sample for sample what the beat player of panel-beat gives. The program fits with 97% of SRAM,
-99% of ITCM and 83% of its flash space in use. 
+sixteen usual voices are what the beat player of panel-beat gives, to within rounding (1e-7).
 23 December 2026, desktop only: patterns of 64 steps, lengths and speeds, both windows by button presses, and loading of
-records from the three earlier layouts, and conditions, retriggers, MICR and GATE. A sixteen-step pattern is still sample for sample the beat player's. Both programs build.
-**The processor load of the added machines on the board is not measured.**
+records from the three earlier layouts, and conditions, retriggers, MICR and GATE, and the sound, locks and saving of every other page, and the order in which stages
+are left out under load. Both programs build; SRAM is 95% full, ITCM 93%, DTCM 66% and the flash space 84%.
+**The processor load of the added machines and of the pages is not measured on the board**, nor is CPU FULL tried there. `left out` in the
+report below counts what is left out.
 The drive types cost nothing while DRIVE is 0; their load is not measured either. The report every ten seconds over USB (`audio| avg … peak …`) shows it. The 808 code runs from ITCM; EFM CP RS CB CY,
 TRX B2 XC, PI and M2K run from AXI SRAM. The rest of this section is from 14 December 2026, with the earlier player.
 

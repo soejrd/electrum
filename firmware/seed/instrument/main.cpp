@@ -10,11 +10,13 @@
 #include <new>
 
 static daisy::CpuLoadMeter load;
+static float per_block = 0; // one over the timer ticks between two callbacks
 alignas(InstrumentPlayer) static unsigned char player_storage[sizeof(InstrumentPlayer)]; // built after the tables are in SDRAM
 static InstrumentPlayer* player = nullptr;
 static SoundGrid::Slow DSY_SDRAM_BSS slow_voices;
-static float DSY_SDRAM_BSS delay_memory[BenchSends::delay_floats];
-static float DTCM_MEM_SECTION reverb_memory[BenchSends::reverb_floats];
+static SoundGrid::Fast DTCM_MEM_SECTION fast_voices;
+static float DSY_SDRAM_BSS delay_memory[InstrumentPlayer::Sends::delay_floats];
+static float DTCM_MEM_SECTION reverb_memory[InstrumentPlayer::Sends::reverb_floats];
 static PanelInstrument::Memory DSY_SDRAM_BSS pattern_memory;
 alignas(PanelSession) static unsigned char DSY_SDRAM_BSS session_storage[sizeof(PanelSession)]; // main loop only
 static constexpr size_t block_size = 68; // 62 or 63 engine frames
@@ -28,6 +30,7 @@ static FlashWriter flash_writer(hush);
 __attribute__((section(".text.panel_audio")))
 static void audio(daisy::AudioHandle::InputBuffer, daisy::AudioHandle::OutputBuffer out, size_t size) {
     load.OnBlockStart();
+    const std::uint32_t began = daisy::System::GetTick();
     const bool quiet = hush.wanted.load(std::memory_order_relaxed);
     bool silent = true;
     for(size_t i = 0; i < size; ++i) {
@@ -41,6 +44,7 @@ static void audio(daisy::AudioHandle::InputBuffer, daisy::AudioHandle::OutputBuf
     }
     if(silent) hush.silent.fetch_add(1, std::memory_order_relaxed);
     load.OnBlockEnd();
+    player->spent(float(daisy::System::GetTick() - began) * per_block);
 }
 
 // Buttons: what the panel reports, plus what the computer holds down for testing.
@@ -119,12 +123,13 @@ int main() {
     seed.SetAudioSampleRate(daisy::SaiHandle::Config::SampleRate::SAI_48KHZ);
     seed.SetAudioBlockSize(block_size);
     panel.init();
-    player = new(player_storage) InstrumentPlayer(slow_voices);
+    player = new(player_storage) InstrumentPlayer(slow_voices, fast_voices);
     player->init(delay_memory, reverb_memory);
     PanelSession& session = *new(session_storage) PanelSession(pattern_memory, player->own, flash_writer);
     flash_writer.init();
     session.init();
     load.Init(seed.AudioSampleRate(), block_size);
+    per_block = seed.AudioSampleRate() / (float(daisy::System::GetTickFreq()) * block_size);
     static daisy::GPIO headphones;
     seed.StartAudio(audio);
     flash_writer.sounding = true;
@@ -152,6 +157,7 @@ int main() {
         session.held(panel_switches | computer_switches, now);
         if(panel_look[0] >= 0) { session.panel_look(panel_look[0], panel_look[1], panel_look[2], panel_look[3]); panel_look[0] = -1; }
         session.tick(player->playhead(), now);
+        session.relief(player->relief(), now);
         player->request({session.instrument().playing(), std::uint8_t(session.volume()),
                          std::uint16_t(session.instrument().look().tempo)});
         seed.SetLed(session.instrument().playing() ? (player->steps_played() & 3u) == 0 : now_ms % 1000 < 100);
@@ -174,8 +180,8 @@ int main() {
         }
         if(now_ms - reported >= 10000) {
             reported = now_ms;
-            say("audio| avg %d%% peak %d%% hits %u  panel reports %u damaged %u  longest loop %u us", int(load.GetAvgCpuLoad() * 100),
-                                     int(load.GetMaxCpuLoad() * 100), player->hits(), unsigned(reports), unsigned(damaged), unsigned(longest));
+            say("audio| avg %d%% peak %d%% left out %u  hits %u  panel reports %u damaged %u  longest loop %u us", int(load.GetAvgCpuLoad() * 100),
+                                     int(load.GetMaxCpuLoad() * 100), player->relief(), player->hits(), unsigned(reports), unsigned(damaged), unsigned(longest));
             load.Reset(); reports = damaged = longest = 0;
         }
         if(!line_ready) continue;

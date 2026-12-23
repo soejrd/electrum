@@ -1,5 +1,11 @@
 // SPDX-License-Identifier: MIT
 #pragma once
+// Code that a board keeps out of its fastest memory, which is small; the linker script places it.
+#ifdef MD_AXI_CODE
+#define MD_ROOMY_CODE [[gnu::noinline,gnu::section(".axi_code.core")]]
+#else
+#define MD_ROOMY_CODE
+#endif
 // Cheap float approximations for the per-track chain on the Seed (Cortex-M7),
 // where newlib's tanhf/expf/sinf/powf cost 100-600 cycles each. Accuracy is
 // stated per function and checked by tests/fast_math_test.cpp; none of these

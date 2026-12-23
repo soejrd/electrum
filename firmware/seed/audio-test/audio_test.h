@@ -46,13 +46,14 @@
 // compare instead of `%`. The big delay lines and the small predelay/reverb
 // lines are separate buffers so the Seed can put the small ones (44 KB) in
 // DTCM and only the delay (176 KB) in SDRAM.
-class BenchSends {
+template<unsigned delay_length,unsigned pre_length> class FixedSends {
 public:
-    static constexpr unsigned delay_len=22050, pre_len=2048;
+    static constexpr unsigned delay_len=delay_length, pre_len=pre_length;
+    static constexpr bool long_pre=pre_len>2048;    // then the predelay is with the delay lines
     static constexpr unsigned line_sizes[4]={1499,1601,1867,1999};
     static constexpr unsigned line_total=1499+1601+1867+1999;
-    static constexpr unsigned delay_floats=2*delay_len;
-    static constexpr unsigned reverb_floats=2*pre_len+line_total;
+    static constexpr unsigned delay_floats=2*delay_len+(long_pre?2*pre_len:0);
+    static constexpr unsigned reverb_floats=(long_pre?0:2*pre_len)+line_total;
 private:
     float *dl_=nullptr,*dr_=nullptr,*pre_l_=nullptr,*pre_r_=nullptr,*lines_[4]{};
     unsigned positions_[4]{};
@@ -68,8 +69,8 @@ private:
 public:
     void attach(float* delay_memory,float* reverb_memory){
         std::fill_n(delay_memory,delay_floats,0.f);std::fill_n(reverb_memory,reverb_floats,0.f);
-        dl_=delay_memory;dr_=dl_+delay_len;pre_l_=reverb_memory;pre_r_=pre_l_+pre_len;
-        float* p=pre_r_+pre_len;for(int i=0;i<4;++i){lines_[i]=p;p+=line_sizes[i];}
+        dl_=delay_memory;dr_=dl_+delay_len;pre_l_=long_pre?dr_+delay_len:reverb_memory;pre_r_=pre_l_+pre_len;
+        float* p=long_pre?reverb_memory:pre_r_+pre_len;for(int i=0;i<4;++i){lines_[i]=p;p+=line_sizes[i];}
     }
     void tempo(const md::FxValues& delay,int bpm){
         delay_=std::clamp(unsigned(std::lround(44100.*60/bpm*delay[0]/32.)),1u,delay_len-1);
@@ -112,6 +113,7 @@ public:
         reverb_l=(mid+side)*reverb_volume_;reverb_r=(mid-side)*reverb_volume_;
     }
 };
+using BenchSends=FixedSends<22050,2048>;
 
 #if BENCH_TRACKS==16
 namespace bench16 {

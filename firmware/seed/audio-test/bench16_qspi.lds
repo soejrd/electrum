@@ -43,7 +43,7 @@ SECTIONS
 	.cold_text :
 	{
 		. = ALIGN(4);
-		*main.o(.text._ZN9AudioTestC2* .text._ZN9AudioTest5TrackC2* .text._ZN9AudioTest14chain_settings* .text._ZN9AudioTest4init* .text._ZN10BenchSends8controls* .text._ZN10BenchSends6attach* .text._ZN2md3Amp8controls* .text._ZN2md11TrackInsert8controls* .text._ZN2md3Lfo8controls* .text._ZN2md3Lfo5reset*)
+		*main.o(.text._ZN9AudioTestC2* .text._ZN9AudioTest5TrackC2* .text._ZN9AudioTest14chain_settings* .text._ZN9AudioTest4init* .text._ZN10FixedSends*8controls* .text._ZN10FixedSends*6attach* .text._ZN2md3Amp8controls* .text._ZN2md11TrackInsert8controls* .text._ZN2md3Lfo8controls* .text._ZN2md3Lfo5reset*)
 		. = ALIGN(4);
 	} > QSPIFLASH
 
@@ -56,7 +56,7 @@ SECTIONS
 		*engine.o(.text .text*)
 		*efm_bd.o(.text .text*)
 		*md_voice_instance.o(.text .text*)
-		*main.o(.text._ZN10BenchSends* .text._ZN9AudioTest* .text._ZN2md*)
+		*main.o(.text._ZN10FixedSends* .text._ZN9AudioTest* .text._ZN2md*)
 		*track_fx.o(.text._ZN2md7TrackFx7processEPfj .text._ZN2md7TrackFx11filter_spanILb0E* .text._ZN7daisysp12ResonatorSvfILi4EE16ProcessCachedAddEPKfPfj .text._ZN2md7TrackFx9resonatorEfj .text._ZN2md7TrackFx12control_stepEv .text._ZN2md7TrackFx12coefficientsEv)
 		. = ALIGN(4);
 		_eitcm_text = .;
@@ -145,6 +145,7 @@ SECTIONS
 		PROVIDE(__data_start__ = _sdata);
 		*(.data)
 		*(.data*)
+		*(.axi_code*)
 		*md_pi_*.o(.text .text*)
 		. = ALIGN(4);
 		_edata = .;

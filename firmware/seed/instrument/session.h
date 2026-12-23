@@ -77,6 +77,8 @@ public:
     void panel_look(int display,int saver,int leds,int colours){controller_.set_panel_look(display,saver,leds,colours);}   // what the panel keeps
     void held(std::uint64_t switches,double now);  // bit = SW number; presses and releases follow from changes
     void tick(const PanelInstrument::Playhead&,double now);
+    // How much the player leaves out to save time (InstrumentPlayer::relief). The screen says CPU FULL when that starts.
+    void relief(unsigned n,double now){if(n&&!relief_)relieved_=now;relief_=n;}
     void lights(std::uint8_t out[LINK_LIGHT_BYTES],double now) const;
     void screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const;
     const PanelInstrument& instrument() const {return instrument_;}
@@ -84,6 +86,7 @@ public:
     bool input(const md::Command& c){return instrument_.input(c);}            // for tests
     int store(const md::StorageRequest& r){return instrument_.storage(r);}   // for tests
 private:
+    unsigned relief_=0;double relieved_=-10;
     PanelInstrument instrument_;
     md::BasicController<PanelInstrument> controller_;
     std::uint64_t held_=0;
