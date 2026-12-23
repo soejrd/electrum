@@ -58,7 +58,7 @@ public:
         if(!playing_)own.turn();
         punched_=own.punch.load(std::memory_order_relaxed);
         Now now[tracks];
-        if(playing_){steps(frames,now);strike(frames,now);}
+        if(playing_){steps(frames,now);if(const unsigned keys=own.played.exchange(0,std::memory_order_acquire))play(keys,now);strike(frames,now);}
         Bus bus{};
         float x[block];
         const unsigned side=own.live.load(std::memory_order_relaxed);
@@ -70,8 +70,8 @@ public:
             Track& k=tracks_[t];
             // A preset lock can bring another machine for one hit; it sounds on until the next.
             Voice* const usual=sounds.voice[t].load(std::memory_order_acquire);
-            const bool hit=now[t].at>=0;
-            Voice* const voice=hit?own.at(side,t,now[t].step):k.voice&&k.voice!=usual&&own.guest(side,t,k.voice)?k.voice:usual;
+            const bool hit=now[t].at>=0,plain=now[t].step==no_step;
+            Voice* const voice=hit&&plain?usual:hit?own.at(side,t,now[t].step):k.voice&&k.voice!=usual&&own.guest(side,t,k.voice)?k.voice:usual;
             if(voice!=k.voice){          // another machine: the old one fades out in this block
                 if(k.voice&&!k.amp.idle()){
                     sound(k,x,frames);stages(k,t,x,frames);
@@ -95,7 +95,7 @@ public:
                 md::Hit h;h.trigger.velocity=now[t].velocity;h.trigger.note=now[t].note;h.trigger.gate_samples=k.gate=k.speed==whole?now[t].gate:std::max(1u,unsigned(std::uint64_t(now[t].gate)*k.speed>>16));k.note=now[t].note;
                 // An MD voice glides to its controls. One that was only just set up gets them all with the hit.
                 std::uint8_t lock[8];
-                for(int i=0;i<2;++i){const std::uint32_t w=locks.source[t][now[t].step][i].load(std::memory_order_relaxed);std::memcpy(lock+4*i,&w,4);}
+                for(int i=0;i<2;++i){const std::uint32_t w=plain?~0u:locks.source[t][now[t].step][i].load(std::memory_order_relaxed);std::memcpy(lock+4*i,&w,4);}
                 if(voice!=usual){for(int c=0;c<8;++c)controls[c]=std::min<std::uint8_t>(lock[c],127);voice->machine->set_base(controls);}
                 k.sounding=controls;
                 for(int c=0;c<8;++c)if(lock[c]<128||k.age<settled){h.lock_mask|=std::uint8_t(1<<c);k.sounding[c]=h.locks[c]=lock[c]<128?lock[c]:controls[c];}
@@ -107,7 +107,7 @@ public:
             if(!hit&&k.amp.idle()){if(k.lfos)for(auto& l:k.lfo)l.tick(frames);continue;}   // adds exact zero
             stages(k,t,x,at);mix(bus,k,t,x,0,at);
             if(hit){
-                pages(k,t,side,int(now[t].step));
+                pages(k,t,side,plain?-1:int(now[t].step));
                 for(auto& l:k.lfo)l.trigger();
                 if(k.filtered)k.filter->trigger(k.note);
                 k.amp.trigger(now[t].gate);
@@ -142,6 +142,33 @@ public:
 private:
     // The hit of a track in this block, if any.
     struct Now { int at=-1; std::uint8_t velocity=0,note=60,step=0; std::int8_t tune=0; unsigned gate=1; };
+    static constexpr std::uint8_t no_step=255;      // a hit from a key, without the locks of a step
+    // LIVE RECORDING: the keys sound at once, and the main loop is told on which step and how far from it that was. So a take
+    // plays back when it was heard.
+    ELECTRUM_AXI(".axi_code.play")
+    void play(unsigned keys,Now (&now)[tracks]){
+        const unsigned side=own.live.load(std::memory_order_relaxed);
+        for(unsigned t=0;t<tracks;++t)if(keys>>t&1){
+            std::uint8_t v[8];
+            for(int i=0;i<2;++i){const std::uint32_t b=own.sounds[side].trigger[t][i].load(std::memory_order_relaxed);std::memcpy(v+4*i,&b,4);}
+            const double whole=step_length(t),length=v[2]==md::trigger_defaults[2]?whole:whole*md::len_steps(v[2]);
+            now[t]={0,std::max<std::uint8_t>(v[1],1),v[0],no_step,0,unsigned(std::max(1.,length+.5))};
+            int step=clock_.step(int(t));if(step<0)continue;
+            const auto next=clock_.next(int(t),timing_);
+            const double here=double(frame_),last=began_[t],coming=clock_.time(next.ticks,44100.*60/bpm_/4,timing_,next.wraps);
+            double off=here-last;
+            // Nearer to the coming step, unless that may belong to another pattern.
+            if(off>coming-here&&!(next.change&&own.queued.load(std::memory_order_relaxed))){
+                off=here-coming;step=next.step;
+                if(!own.hit(t,unsigned(step)))early_[t]=step;           // it has sounded: not again when the step comes
+            }
+            const int micro=std::clamp(int(std::lround(off/whole*128))+64,0,127);
+            const std::uint32_t n=own.taken.load(std::memory_order_relaxed);
+            own.take[n%SoundGrid::take_count].store(t|unsigned(step)<<8|unsigned(micro)<<16|side<<24,std::memory_order_relaxed);
+            own.taken.store(n+1,std::memory_order_release);
+        }
+    }
+    double began_[tracks]{};                        // when the step each track is on began
     using P=md::PunchFx;
     // The hits that sounded last together, for STUTTER and ARP.
     struct Struck { std::uint8_t velocity,note,step; } struck_[tracks]{};
@@ -176,7 +203,7 @@ private:
         unsigned nth=0;
         for(unsigned t=0;t<tracks;++t)if(struck_mask_>>t&1){
             if(arp&&nth++!=strikes_%count)continue;
-            if(!own.hit(t,struck_[t].step))continue;       // muted or cleared meanwhile
+            if(struck_[t].step!=no_step&&!own.hit(t,struck_[t].step))continue;       // muted or cleared meanwhile
             now[t]={at,struck_[t].velocity,struck_[t].note,struck_[t].step,arp?climb[strikes_%8]:std::int8_t(0),std::max(1u,unsigned(length/2))};
         }
         ++strikes_;
@@ -237,7 +264,7 @@ private:
             }
             const unsigned lanes=clock_.arrive(length,timing_);
             for(unsigned t=0;t<tracks;++t)if(lanes>>t&1){
-                const unsigned step=unsigned(clock_.step(int(t)));
+                const unsigned step=unsigned(clock_.step(int(t)));began_[t]=due_;
                 std::uint8_t v[8];
                 if(early_[t]!=int(step)&&own.hit(t,step)){trigger_page(t,step,v);launch(t,step,due_,clock_.cycle(int(t)),v);}
                 early_[t]=-1;

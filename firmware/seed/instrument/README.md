@@ -21,6 +21,7 @@ volume pot are not fitted yet, so the arrows do tempo and volume.
 | --- | --- |
 | PLAY / STOP | Start from step one / stop |
 | RECORD | Step editing on or off; tap steps to set or clear them |
+| Hold RECORD, PLAY | **LIVE RECORDING** ([below](#live-recording)); PLAY again while RECORD is held switches quantize |
 | SHIFT + FILL | **PAGE SETUP**, then **TEMPO** with SWING, then closed ([below](#length-speed-and-swing)) |
 | FILL, in RECORD | **PAGE**: the next sixteen steps of a pattern longer than sixteen. The four small lights and the top right of the screen (`2:4`) show the page |
 | Steps, not in RECORD | Choose a track. In RECORD: TRACK + step |
@@ -82,6 +83,19 @@ The TRIGGER page works for the track and as locks on steps: ROOT, VEL, LEN, COND
 - RTRG 1 to 8 hits with RATE between them play once GATE is not at its first setting. A track keeps up to eight steps'
   retriggers going; with more the oldest stops. When another pattern takes over they all stop.
 - MICR moves a step up to half a step earlier or later. A step that is earlier than the first one of a pattern plays on time the first time.
+
+## Live recording
+
+After the Digitone II (manual 10.4). Hold RECORD and press PLAY; RECORD flashes. The step keys now play the tracks, with the
+track's own VEL, ROOT and LEN, and each hit is written on the nearest step.
+
+- A hit keeps its exact timing, to 1/128 of a step, as the MICR lock of its step. It is timed where it sounds, so a take plays
+  back as it was heard. Press PLAY once more while RECORD is held for **QUANTIZE ON**: hits then go exactly on the step. It is
+  off again after a restart.
+- A take adds to what is there. A step that already has a hit keeps it, with its timing and locks.
+- NO held with one or more step keys erases those tracks as the pattern passes.
+- TRACK + step still selects and SHIFT + step mutes. PLAY leaves and the pattern goes on, RECORD goes to step editing, STOP stops.
+- Turning a value changes the track as usual. Recording such moves as locks waits for the encoders.
 
 ## Punch-in effects
 
@@ -155,7 +169,7 @@ power failing at every step of a library save. All 59 machines, the 808 voices i
 sixteen usual voices are what the beat player of panel-beat gives, to within rounding (1e-7).
 23 December 2026, desktop only: patterns of 64 steps, lengths and speeds, both windows by button presses, and loading of
 records from the three earlier layouts, and conditions, retriggers, MICR and GATE, and the sound, locks and saving of every other page, the order in which stages
-are left out under load, and each punch-in effect. Both programs build; SRAM is 96% full, ITCM 94%, DTCM 66% and the flash space 84%.
+are left out under load, each punch-in effect, and live recording. Both programs build; SRAM is 97% full, ITCM 94%, DTCM 66% and the flash space 84%.
 **The processor load of the added machines and of the pages is not measured on the board**, nor is CPU FULL tried there. `left out` in the
 report below counts what is left out.
 The drive types cost nothing while DRIVE is 0; their load is not measured either. The report every ten seconds over USB (`audio| avg … peak …`) shows it. The 808 code runs from ITCM; EFM CP RS CB CY,

@@ -382,6 +382,29 @@ void PanelInstrument::follow(const Playhead& at){
     if(queued_<pattern_count&&!queue_waits_&&!grid_.queued.load(std::memory_order_acquire)){carry_over(current_,queued_);queued_=pattern_count;}
     place(m_.patterns[current_]);
 }
+// A step that has a hit keeps it as it is: a take adds to what is there.
+void PanelInstrument::record(bool quantize){
+    const std::uint32_t end=grid_.taken.load(std::memory_order_acquire);
+    if(end-taken_>SoundGrid::take_count)taken_=end-SoundGrid::take_count;
+    auto& p=m_.patterns[current_];std::uint32_t added=0;int track[SoundGrid::take_count],place[SoundGrid::take_count];
+    for(;taken_!=end;++taken_){
+        const std::uint32_t w=grid_.take[taken_%SoundGrid::take_count].load(std::memory_order_relaxed);
+        const int t=int(w&15),s=int(w>>8&63),micro=quantize?64:int(w>>16&127);
+        if((w>>24)!=grid_.live_side())continue;              // of a pattern that has just ended
+        auto& k=p.tracks[t];auto& step=k.steps[s];
+        if(step.trig)continue;
+        md::clear_step(step);step.trig=1;if(micro!=k.trigger_base[6])step.trigger_locks[6]=std::int8_t(micro);
+        track[added]=t;place[added++]=s;
+    }
+    if(!added)return;
+    cleared_=-2;touched_=true;++edits_;send_sounds();        // the timing first, then the hits
+    for(std::uint32_t i=0;i<added;++i)send_step(track[i],place[i]);
+}
+void PanelInstrument::erase(int t,int s){
+    auto& step=m_.patterns[current_].tracks[t].steps[s];
+    if(!step.trig)return;
+    md::clear_step(step);cleared_=-2;touched_=true;++edits_;send_step(t,s);send_sounds();
+}
 // Another version of the current pattern; global mutes and the transport stay.
 void PanelInstrument::replace(const md::InstrumentSnapshot& from){
     auto& p=m_.patterns[current_];
@@ -487,6 +510,7 @@ bool PanelInstrument::input(const md::Command& c){
             const int v=md::turn_trigger(c.control,c.kind==K::TriggerBase||lock<0?base:lock,c.value?1:-1);
             if(c.kind==K::TriggerBase)base=v;else lock=std::int8_t(v);
             send_now();send_sounds();break;}
+        case K::LiveHit:if(playing_)grid_.played.fetch_or(std::uint16_t(1u<<c.track),std::memory_order_release);break;
         case K::Fill:grid_.fill.store(c.value!=0,std::memory_order_relaxed);break;
         case K::FxBase:case K::FxLock:{
             const int page=c.control/8,i=c.control%8;
@@ -601,7 +625,10 @@ void PanelSession::storage(){
 }
 void PanelSession::tick(const PanelInstrument::Playhead& at,double now){
     for(int t=0;t<16;++t)if(at.track[t]!=at_.track[t])step_at_[t]=now;
+    const PanelInstrument::Playhead before=at_;
     at_=at;instrument_.follow(at);instrument_.punch(controller_.punched());
+    instrument_.record(controller_.quantize());
+    if(const unsigned gone=controller_.erasing(0);gone&&instrument_.playing())for(int t=0;t<16;++t)if(gone>>t&1&&at.track[t]!=before.track[t])instrument_.erase(t,at.track[t]&63);
     if(notice_){controller_.storage_notice(0,notice_,now);notice_=0;}
     if(now>=settle_at_){settle_at_=now+.25;instrument_.settle();}
     if(arrow_fx_&&(arrow_==SW_LEFT||arrow_==SW_RIGHT))repeat_at_=now+1;   // one TYPE for each press
@@ -642,7 +669,7 @@ void PanelSession::lights(std::uint8_t out[LINK_LIGHT_BYTES],double now) const {
         case V::Filter:case V::Resonator:case V::Amp:page=2;break;case V::Fx:case V::Delay:case V::Reverb:page=3;break;default:page=4;break;
     }
     out[24-page]=LIGHT_PAGE;
-    out[25]=v.recording?LIGHT_RECORD:LIGHT_OFF;
+    out[25]=v.recording||(controller_.live()&&blink)?LIGHT_RECORD:LIGHT_OFF;
 }
 
 // The display state of simulator/display/source.h, as simulator/native.py builds it.

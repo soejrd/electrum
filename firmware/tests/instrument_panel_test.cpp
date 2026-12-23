@@ -236,8 +236,45 @@ static void punch_ins(){
     p.tap(PERFORM);p.down(1);p.tap(FILTER);assert(!keys()&&p.screen()[45]==0&&p.view()==int(md::View::Filter));p.up(1);
     const unsigned trigs=p.trigs(0);p.tap(RECORD);p.tap(PERFORM);p.tap(2);p.tap(PERFORM);assert(p.trigs(0)==trigs);
 }
+// LIVE RECORDING: a hit lands on the nearest step with its distance from it, and plays back when it was heard.
+static void live_recording(){
+    Panel p;const auto look=[&]()->const md::InstrumentSnapshot&{return p.session->instrument().look();};
+    const auto hits_of=[&](int t){int n=0;for(int s=0;s<64;++s)n+=look().tracks[t].steps[s].trig!=0;return n;};
+    // The first empty pattern (bank B) so that only the keys sound.
+    p.tap(PLAY);p.run(.1);p.tap(STOP);p.down(PATTERN);p.tap(RIGHT);p.tap(1);p.up(PATTERN);p.run(.2);assert(hits_of(0)==0&&hits_of(3)==0);
+    const double step=60./look().tempo/4;
+    const auto from_start=[&](double at){while(p.player->playhead().step!=0||!p.session->instrument().playing())p.run(.001);p.run(at);};
+    p.down(RECORD);p.tap(PLAY);p.up(RECORD);assert(p.session->instrument().playing()&&p.screen()[99]==31);
+    {bool on=false,off=false;for(int i=0;i<20;++i){p.run(.03);const auto l=p.lights()[25];on|=l==LIGHT_RECORD;off|=l==LIGHT_OFF;}assert(on&&off);}   // it flashes
+    const auto next_bar=[&]{while(p.player->playhead().step!=15)p.run(.001);while(p.player->playhead().step!=0)p.run(.001);};
+    next_bar();p.run(4.25*step);
+    unsigned before=p.player->hits();p.tap(1);assert(p.player->hits()==before+1&&hits_of(0)==1&&look().tracks[0].steps[4].trig);
+    const int late=look().tracks[0].steps[4].trigger_locks[6];std::printf("live: a quarter step late is %d\n",late);assert(std::abs(late-96)<=4);
+    // Early: on the coming step, and it does not sound twice.
+    while(p.player->playhead().step!=8)p.run(.001);p.run(.75*step);before=p.player->hits();p.tap(1);assert(look().tracks[0].steps[9].trig);
+    const int early=look().tracks[0].steps[9].trigger_locks[6];std::printf("live: a quarter step early is %d\n",early);assert(std::abs(early-32)<=4);
+    p.run(2*step);assert(p.player->hits()==before+1);
+    // The next time round both sound by themselves, as far from the step as they were played.
+    next_bar();before=p.player->hits();p.run(4.15*step);assert(p.player->hits()==before);p.run(.25*step);assert(p.player->hits()==before+1);
+    p.run(4.2*step);assert(p.player->hits()==before+1);p.run(.3*step);assert(p.player->hits()==before+2);
+    // A key on a step that has a hit leaves that hit alone.
+    next_bar();p.run(4.*step);p.tap(1);assert(look().tracks[0].steps[4].trigger_locks[6]==late&&hits_of(0)==2);
+    // The last half step belongs to step one.
+    while(p.player->playhead().step!=15)p.run(.001);p.run(.8*step);p.tap(3);p.run(step);assert(look().tracks[2].steps[0].trig&&look().tracks[2].steps[0].trigger_locks[6]<64);
+    // RECORD held and PLAY twice: quantize.
+    p.down(RECORD);p.tap(PLAY);p.tap(PLAY);p.up(RECORD);assert(p.screen()[99]==32);
+    next_bar();p.run(6.3*step);p.tap(2);assert(look().tracks[1].steps[6].trig&&look().tracks[1].steps[6].trigger_locks[6]==-1);
+    // NO with a key erases that track as it passes, and only that one.
+    p.down(NO);p.down(1);p.run(17*step);p.up(1);p.up(NO);assert(hits_of(0)==0&&hits_of(1)==1&&hits_of(2)==1);
+    // SHIFT still mutes, TRACK still selects; PLAY leaves and keeps playing; then the keys only select.
+    p.with(SHIFT,2);assert(look().tracks[1].muted);p.with(SHIFT,2);p.with(TRACK,5);assert(hits_of(4)==0&&p.lights()[25]!=LIGHT_TRIG);
+    p.tap(PLAY);p.run(.3);assert(p.session->instrument().playing()&&p.lights()[25]==LIGHT_OFF);p.tap(6);assert(hits_of(5)==0);
+    // From live to grid recording with RECORD; STOP ends both kinds of live.
+    p.down(RECORD);p.tap(PLAY);p.up(RECORD);p.tap(RECORD);p.tap(16);assert(p.lights()[25]==LIGHT_RECORD&&look().tracks[5].steps[15].trig);p.tap(RECORD);
+    p.down(RECORD);p.tap(PLAY);p.up(RECORD);p.tap(STOP);p.run(.5);assert(p.lights()[25]==LIGHT_OFF);p.tap(1);assert(hits_of(0)==0);
+}
 int main(int argc,char** argv){
-    compare_with_beat_player();drive_sounds();pages_sound();punch_ins();
+    compare_with_beat_player();drive_sounds();pages_sound();punch_ins();live_recording();
     {   // Holding FX, the arrows turn DRIVE and TYPE of the track, or lock them on a held step; the rest stays.
         Panel p;const auto& look=[&]()->const md::InstrumentSnapshot&{return p.session->instrument().look();};
         const auto fx=[&](int t,int c){return look().tracks[t].extra_base[0][c];};

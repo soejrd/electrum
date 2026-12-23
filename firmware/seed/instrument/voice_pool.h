@@ -79,6 +79,10 @@ struct SoundGrid : StepGrid<md::max_steps> {
     } sounds[2];
     Locks (&locks)[2];
     std::atomic<std::uint16_t> punch{0};                      // the punch-in effects whose keys are held, md::PunchFx::Key
+    std::atomic<std::uint16_t> played{0};                     // LIVE RECORDING: tracks whose key was just pressed; the player takes them
+    // What it made of them: track, step << 8, MICR << 16, side << 24. Read by the main loop up to `taken`.
+    static constexpr unsigned take_count=32;
+    std::atomic<std::uint32_t> take[take_count]{},taken{0};
     std::atomic<bool> fill{false};                             // FILL is held
     std::atomic<std::uint32_t> blocks{0};                      // counted by the audio callback after each block
 

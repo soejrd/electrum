@@ -31,7 +31,8 @@ template<class I> class BasicController {
     struct EncoderGesture { EncoderDivider divider; int control=-1,track=-1,page=-1; std::uint64_t steps=0; };
     std::array<EncoderGesture,16> encoder_gestures_{};
     I& instrument_;
-    bool recording_=false;
+    bool recording_=false;       // GRID RECORDING
+    bool live_=false,quantize_=false;   // LIVE RECORDING, after the Digitone II (10.4)
     int selected_=0,changed_=255;
     // Machine picker: strip position by catalog index (ui_catalog.h). Style and boot animation are SETTINGS > SYSTEM options.
     int pick_sort_=0,pick_cursor_=0,pick_prev_=0,picker_style_=0;double pick_moved_=-1e9,pick_flash_=-1e9;
@@ -537,8 +538,14 @@ public:
                 return instrument_.input({CommandKind::Fill,0,0,0,1});
             }
             const bool pattern_window=has_window(session)&&window_==Window::Pattern;
+            if(button==Button::Play&&holds[int(Button::Record)].down){   // again while RECORD is held: quantize on or off
+                if(live_){quantize_=!quantize_;toast(quantize_?32:33,now);}else{live_=true;recording_=false;toast(31,now);}
+                h.edited=true;encoder_gestures_={};
+                return instrument_.look().playing||instrument_.input({CommandKind::Play});
+            }
+            if(button==Button::Play&&live_){live_=false;if(instrument_.look().playing)return true;}
             if(button==Button::Play)return instrument_.input({CommandKind::Play});
-            if(button==Button::Stop)return instrument_.input({CommandKind::Stop});
+            if(button==Button::Stop){live_=false;return instrument_.input({CommandKind::Stop});}
             if(button==Button::Track && holds[int(Button::Shift)].down){
                 // Twice quickly: the other mode. Otherwise the same keys close the window again.
                 bool open=has_window(session)&&window_==Window::Mute;
@@ -642,7 +649,11 @@ public:
             if(button==Button::Amp){page_=View::Amp;changed_=255;encoder_gestures_={};}
             if(button==Button::Filter){filter_origin_[session]=page_;page_=holds[int(Button::Shift)].down?View::Amp:page_==View::Filter?View::Resonator:View::Filter;changed_=255;encoder_gestures_={};}
             if(button==Button::Source||button==Button::Trigger){page_=button==Button::Source?View::Source:View::Trigger;changed_=255;encoder_gestures_={};}
-            if(button==Button::Record){recording_=!recording_;encoder_gestures_={};for(auto& session_holds:holds_)for(int i=7;i<23;++i)session_holds[i]={};}
+            if(button==Button::Record){recording_=live_||!recording_;live_=false;encoder_gestures_={};for(auto& session_holds:holds_)for(int i=7;i<23;++i)session_holds[i]={};}
+            if(id>=7&&id<23&&live_&&!holds[int(Button::Track)].down){   // the keys play the tracks; with NO they erase
+                h.edited=h.selection=true;
+                return holds[int(Button::No)].down||instrument_.input({CommandKind::LiveHit,id-7});
+            }
             if(id>=7 && id<23) {
                 int step=id-7;
                 if(!recording_||holds[int(Button::Track)].down){if(step<track_count)selected_=step;h.edited=h.selection=true;encoder_gestures_={};}
@@ -718,6 +729,14 @@ public:
         if(recording_ && !holds[int(Button::Track)].down)for(int s=0;s<page_steps;++s){auto& h=holds[7+s];if(h.down && !h.selection){h.edited=true;edited=true;if(!instrument_.input({master?CommandKind::MasterLock:fx?CommandKind::FxLock:page_==View::Trigger?CommandKind::TriggerLock:CommandKind::SourceLock,mixer?edit_track:h.track,h.page*page_steps+s,encoded,value}))return false;}}
         if(!edited && !instrument_.input({master?CommandKind::MasterBase:fx?CommandKind::FxBase:page_==View::Trigger?CommandKind::TriggerBase:CommandKind::SourceBase,edit_track,0,encoded,value}))return false;
         changed_=control;changed_until_=now+2;return true;
+    }
+    bool live() const {return live_;}
+    bool quantize() const {return quantize_;}
+    // The tracks whose steps go away as they pass: NO held with their keys.
+    unsigned erasing(int session) const {
+        const auto& holds=holds_[session];unsigned mask=0;
+        if(live_&&!has_window(session)&&holds[int(Button::No)].down&&!holds[int(Button::Track)].down)for(int t=0;t<16;++t)if(holds[7+t].down)mask|=1u<<t;
+        return mask;
     }
     unsigned punched() const {return punched_;}      // one bit for each punch-in effect whose key is held, core/punch_fx.h
     ControlView view(int session,double now) const {

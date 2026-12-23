@@ -40,7 +40,7 @@ Exclude transport position, sounding voices/DSP buffers, held buttons, selected 
 - A master cycle queues pattern changes, including across banks; bank browsing alone does not change playback. RESET restarts all tracks together and CHANGE sets when another pattern may take over; without per-track settings both are the pattern's end.
 - Locks override bases without overwriting them; unlocked hits restore base. Lock-only steps and temporary bypass of stored locks are required. Bypass names/scope and ringing-tail behavior remain open.
 - Every parameter-page setting is intended to be lockable, including machine selection, trigger conditions, mixer and shared FX. Structural-setting boundaries and incompatible machine-lock handling need decisions.
-- Percentage and loop conditions (e.g. 1:2, 4:4), retriggers and live hit/encoder recording are required. Combination/counting, quantization, overdub and overwrite rules remain open.
+- Percentage and loop conditions (e.g. 1:2, 4:4), retriggers and live hit/encoder recording are required. Live hits add to what is there and keep their exact timing, or go on the step with quantize on ([use](seed/instrument/README.md#live-recording)). Recording encoder moves remains open.
 - Swing/slide/accent use Machinedrum as the intended reference; sequencing, retriggers, mixer/sends and master-cycle behavior use Digitone as reference. Review the relevant manual and confirm generation before treating details as agreed behavior.
 - Momentary Fill with a custom looping algorithm across playing sounds; exact algorithm, condition interaction and performance gestures remain open.
 

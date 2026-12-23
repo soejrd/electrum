@@ -21,6 +21,8 @@ public:
     void select(unsigned pattern);                 // at the first step while playing
     using Playhead=InstrumentPlayer::Playhead;
     void punch(unsigned keys){grid_.punch.store(std::uint16_t(keys),std::memory_order_relaxed);}
+    void record(bool quantize);                    // takes over the hits that the player placed (LIVE RECORDING)
+    void erase(int track,int step);
     void follow(const Playhead&);                  // the steps now sounding; takes over a queued pattern
     int storage(const md::StorageRequest&);        // carries it out; the code for the controller's notice
     void settle();                                 // notes whether the current pattern differs from the saved one
@@ -44,6 +46,7 @@ private:
     unsigned saved_mutes_=0;
     bool touched_=false,full_=false;               // full_: the last save had a pattern with more locks than a record holds
     unsigned edits_=0;
+    std::uint32_t taken_=0;
     int cleared_=-2;                               // what `undo` would bring back
     bool playing_=false;
     static int velocity(const md::InstrumentSnapshot&,int track,int step);
