@@ -1,7 +1,8 @@
 # Instrument on the board
 
-Program beats with the panel buttons and play them from the Seed. All nine encoders and the
-volume pot are fitted since 28 December 2026.
+Program beats with the panel buttons and play them from the Seed. All nine encoders are
+fitted since 28 December 2026. The volume pot is too, but it is faulty: until it is replaced the firmware ignores it
+(`pot_works` in `main.cpp`) and the arrows do the volume.
 
 - The **Seed** keeps the patterns, runs the emulator's own button rules
   (`src/core/controller.h`) and plays them through `player.h`: any of the 59 machines on each
