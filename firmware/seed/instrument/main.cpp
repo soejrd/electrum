@@ -165,6 +165,27 @@ struct Sender {
 };
 static Sender sender;
 
+// For scripts/stress-board.py. "set <kind> <track> <step> <control> <value> [times]": a md::Command by number, bounds as in PanelInstrument::input;
+// "store select|new|save|open <slot> [name]". Nothing here deletes a project, and `new` takes only an empty slot.
+static void test_command(PanelSession& session, char* line) {
+    char* word[8] = {}; int n = 0;
+    for(char* p = std::strtok(line, " "); p && n < 8; p = std::strtok(nullptr, " ")) word[n++] = p;
+    const auto number = [&](int i) { return i < n ? std::atoi(word[i]) : 0; };
+    if(!std::strcmp(word[0], "set") && n >= 6) {
+        bool good = number(1) >= 0 && number(1) <= int(md::CommandKind::MasterFineLock);
+        for(int i = std::clamp(n > 6 ? number(6) : 1, 1, 128); good && i--;) good = session.input({md::CommandKind(number(1)), number(2), number(3), number(4), number(5)});
+        Log::PrintLine("set| %d", int(good));
+        return;
+    }
+    using A = md::StorageAction;
+    md::StorageRequest r;
+    if(n >= 3 && number(2) >= 0 && number(2) < 128) {
+        r.slot = number(2);
+        r.action = !std::strcmp(word[1], "select") ? A::SelectPattern : !std::strcmp(word[1], "new") ? A::NewProject : !std::strcmp(word[1], "save") ? A::SaveProject : !std::strcmp(word[1], "open") ? A::LoadProject : A::None;
+        if(n > 3) std::strncpy(r.name, word[3], sizeof r.name - 1);
+    }
+    Log::PrintLine("store| %d", r.action == A::None ? -1 : session.store(r));
+}
 static void show_state(const PanelSession& session, double now) { // for tests from the computer
     std::uint8_t lights[LINK_LIGHT_BYTES], screen[LINK_SCREEN_BYTES];
     session.lights(lights, now); session.screen(screen, now);
@@ -335,16 +356,22 @@ int main() {
         if(!std::strncmp(line, "turn ", 5)) { if(sw >= 1 && sw <= 9 && second) knob_turned[sw - 1] += quarters * std::clamp(std::atoi(second), -99, 99); }
         else if(!std::strncmp(line, "crash ", 6)) { guard::excused = false; crash_now(sw); }
         else if(!std::strcmp(line, "crashes")) print_crashes(unsigned(start_took));
+        else if(!std::strncmp(line, "set ", 4) || !std::strncmp(line, "store ", 6)) { guard::excused = line[1] == 't'; test_command(session, line); }
         else if(sw >= 1 && sw <= 53) {
             const std::uint64_t bit = std::uint64_t(1) << sw;
             if(line[0] == 't') { computer_switches |= bit; tapped |= bit; tap_until = now_ms + 60; }
             if(line[0] == 'd') computer_switches |= bit;
             if(line[0] == 'u') computer_switches &= ~bit;
         }
+        else if(!std::strcmp(line, "load")) { // since the last one
+            Log::PrintLine("load| avg %d%% peak %d%% left out %u  hits %u  changed %d", int(load.GetAvgCpuLoad() * 100), int(load.GetMaxCpuLoad() * 100), player->relief(), player->hits(),
+                           int(session.instrument().catalogue().changed));
+            load.Reset();
+        }
         else if(!std::strcmp(line, "state")) show_state(session, now);
         else if(!std::strcmp(line, "boot") || !std::strcmp(line, "probe")) { while(!sender.idle()) sender.pump(); loading = true; loader_command(); }
         else if(!std::strcmp(line, "flash")) { loader_command(); loading = false; }
-        else if(!loader_command()) Log::PrintLine("Commands: tap|down|up <1-53> turn <1-9> <clicks> state crashes probe flash boot md-dfu");
+        else if(!loader_command()) Log::PrintLine("Commands: tap|down|up <1-53> turn <1-9> <clicks> set store load state crashes probe flash boot md-dfu");
         line_ready = false; guard::excused = false;
     }
 }

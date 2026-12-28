@@ -31,7 +31,7 @@ static void to_bootloader() {
     if(before_dfu) before_dfu();
     daisy::System::ResetToBootloader(daisy::System::BootloaderMode::DAISY_INFINITE_TIMEOUT);
 }
-static char line[16];
+static char line[48];
 static volatile bool line_ready = false;
 static void usb_receive(std::uint8_t* data, std::uint32_t* length) {
     static unsigned n = 0;

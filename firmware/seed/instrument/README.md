@@ -163,7 +163,7 @@ Lists always move one at a time. This follows how Elektron's encoders are descri
 firmware of a Machinedrum controller, has only the press and turn. A click, pressed and let go without turning, sets the value back to
 its default, unless a step is held. A push does something else on the SEQ page (SHIFT + TRIGGER) and, for LEVEL / DATA, opens the presets. One click is four quarter steps
 (`quarters` in `main.cpp`); an encoder of another type can need two. `state` on USB shows the counts and how often each was pressed, and
-`turn <1-9> <clicks>` turns one from the computer.
+`turn <1-9> <clicks>` turns one from the computer. `set`, `store` and `load` are for `firmware/scripts/stress-board.py`, which builds and measures heavy patterns in a project of its own.
 
 ## When it stops or restarts
 
@@ -217,8 +217,29 @@ gave the right lines, keys and supply (5.15 V, 3.17 V at the lowest). With df85f
 restarted it too but was logged as "restart without a crash": the record stayed in the cache. Since f78b4e6 it is
 logged as a fault with the right line (tried with 94c5dac). Ready 1.2 s after the start; A01 plays at 26% average, 37% peak. The overload guard is checked on the desktop only.
 SRAM 98%, ITCM 99.9% full.
-**Not measured yet:** the added machines, filters, resonators and LFOs on many tracks, CPU FULL, and how
-anything sounds. `left out` in the report below counts what is left out.
+**Heavy patterns, measured on the board, 28 December 2026** with `firmware/scripts/stress-board.py` (dense patterns at 120 BPM, six seconds
+each from the start, 48 kHz). `left out` counts from the last track back: 1 to 16 take the filter, resonator and LFOs of that many tracks away,
+above 16 whole tracks fall silent. Average and peak are the highest over two seconds; a peak above 100% is a click.
+
+| Pattern | Average | Peak | Left out at the end |
+| --- | --- | --- | --- |
+| 16 TRX | 40% | 55% | 0 |
+| 16 of the 808 | 77% | 102% | 17 |
+| 16 PI | 71% | 107% | 19 |
+| 16 mixed machines | 61% | 88% | 0 |
+| The mixed ones with a filter on every track | 75% | 112% | 10 |
+| … drive on every track | 75% | 111% | 19 |
+| … filter and two LFOs on every track | 75% | 191% | 19 |
+| … string resonator on 8 | 76% | 122% | 0 |
+| … modal resonator on 8 | 75% | 109% | 10 |
+| … everything on 4, 8, 12, 16 tracks | 73–77% | 133–433% | 17–23 |
+| 16 PI, everything on every track | 74% | 467% | 24 |
+| 16 TRX, everything on 4 tracks | 73% | 126% | 0 |
+| 16 TRX, everything on 8, 16 tracks | 72–75% | 195–495% | 19–22 |
+
+"Everything" is filter with its drive, string resonator, drive with BITS, both LFOs and both sends. The board never stopped or restarted. The overload
+guard works, but only after the first blocks have come too late. When the player stops, what was left out comes back at once; while it plays, one step a second.
+**Not measured yet:** how anything sounds.
 The drive types cost nothing while DRIVE is 0; their load is not measured either. The report every ten seconds over USB (`audio| avg … peak …`) shows it. The 808 code runs from ITCM; EFM CP RS CB CY,
 TRX B2 XC, PI and M2K run from AXI SRAM. The rest of this section is from 14 December 2026, with the earlier player.
 

@@ -50,7 +50,7 @@ public:
         load_+=(share-load_)*(share>load_?.25f:.02f);
         if(++since_relief_<8)return;
         if(load_>.88f&&relief_<2*tracks){++relief_;since_relief_=0;}
-        else if(load_<.7f&&relief_&&since_relief_>700){--relief_;since_relief_=0;}
+        else if(load_<.7f&&relief_&&since_relief_>(playing_?700u:8u)){--relief_;since_relief_=0;}
     }
     unsigned relief() const {return relief_;}    // 0: nothing is left out
     void render(float* left,float* right,unsigned frames){
