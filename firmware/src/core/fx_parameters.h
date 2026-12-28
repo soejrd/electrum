@@ -3,8 +3,24 @@
 #include <array>
 #include <cmath>
 #include <algorithm>
+#include <cstdint>
+#include <cstring>
 namespace md {
 using FxValues=std::array<int,8>;
+// The same values as the effects take them, with their hundredths.
+using FxSound=std::array<float,8>;
+inline FxSound exact(const FxValues& v){FxSound x{};for(int i=0;i<8;++i)x[std::size_t(i)]=float(v[std::size_t(i)]);return x;}
+// Equality by bits, without a floating-point compare for each: this runs every 16 samples.
+inline bool same(const FxSound& a,const FxSound& b){
+    std::uint32_t x[8],y[8],d=0;std::memcpy(x,a.data(),sizeof x);std::memcpy(y,b.data(),sizeof y);
+    for(int i=0;i<8;++i)d|=x[i]^y[i];
+    return d==0;
+}
+// A table with one entry for each whole value, and a line between them.
+template<class T,std::size_t n> float between(const T (&table)[n],float at){
+    const int i=int(at);const float part=at-float(i),here=float(table[i]);
+    return part>0&&i+1<int(n)?here+(float(table[i+1])-here)*part:here;
+}
 inline constexpr FxValues filter_defaults{{0,127,0,0,0,32,64,0}};
 // Physical A-H order; DSP/storage arrays retain stable parameter indices.
 inline constexpr std::array<int,8> filter_controls{{4,5,3,7,0,1,2,6}};
@@ -48,13 +64,13 @@ inline constexpr std::array<FxValues,global_page_count> master_page_defaults{{ma
 inline int master_min(int page,int c){return page==2&&c==0?1:0;}
 inline int master_max(int page,int c){return page==0?(c<2?127:0):page==1?(c==4?7:c==5?16:127):page==2?(c==0?128:c==1?1:127):127;}
 // Schema 7: 0..8 are explicit tempo tags (1/2..1/512), 9..127 fixed Hz.
-inline float amp_frequency(int value,int bpm){return value<9 ? bpm/120.f*float(1u<<value) : .25f*std::pow(12000.f,(value-9)/118.f);}
+inline float amp_frequency(float value,int bpm){return value<9 ? bpm/120.f*float(1u<<int(value)) : .25f*std::pow(12000.f,(value-9)/118.f);}
 inline int amp_frequency_step(int old,int bpm,bool up,bool sync){
-    float f=amp_frequency(old,bpm);
-    if(sync){int best=up?8:0;for(int i=0;i<9;++i){float hz=amp_frequency(i,bpm);if(up&&hz>f*1.0001f){best=i;break;}if(!up&&hz<f*.9999f)best=i;}return best;}
+    float f=amp_frequency(float(old),bpm);
+    if(sync){int best=up?8:0;for(int i=0;i<9;++i){float hz=amp_frequency(float(i),bpm);if(up&&hz>f*1.0001f){best=i;break;}if(!up&&hz<f*.9999f)best=i;}return best;}
     // Plain turns only visit fixed-Hz settings, never automatic tempo tags.
     float distance=1e9f;int best=old;
-    for(int i=9;i<128;++i){float hz=amp_frequency(i,bpm);if(hz<bpm/120.f)continue;float d=up?hz-f:f-hz;if(d>f*.0001f&&d<distance){distance=d;best=i;}}
+    for(int i=9;i<128;++i){float hz=amp_frequency(float(i),bpm);if(hz<bpm/120.f)continue;float d=up?hz-f:f-hz;if(d>f*.0001f&&d<distance){distance=d;best=i;}}
     return best;
 }
 inline int migrate_amp_frequency(int old){
@@ -71,4 +87,7 @@ inline int fx_max(int page,int control){
     if(page==6)return control==0?127:0;
     return page==2&&control==2?2:page==1?(control==0?4:control==1?96:127):127;
 }
+// Which values have hundredths: the ones that glide. Lists, switches, the chords, the delay time in notes and the synced AMP speeds are whole.
+inline bool fx_fine(int page,int control){return fx_max(page,control)-fx_min(page,control)>=64&&!(page==1&&control==5);}
+inline bool master_fine(int page,int control){return master_max(page,control)-master_min(page,control)>=64&&!(page==2&&control==0);}
 }

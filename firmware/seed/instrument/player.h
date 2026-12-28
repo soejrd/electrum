@@ -101,10 +101,12 @@ public:
                 for(int i=0;i<2;++i){const std::uint32_t w=plain?~0u:locks.source[t][now[t].step][i].load(std::memory_order_relaxed);std::memcpy(lock+4*i,&w,4);}
                 if(voice!=usual){for(int c=0;c<8;++c)controls[c]=std::min<std::uint8_t>(lock[c],127);voice->machine->set_base(controls);}
                 k.sounding=controls;k.fine=voice==usual?fine:md::Controls{};
-                for(int c=0;c<8;++c)if(lock[c]<128)k.fine[c]=0;      // locks are whole
-                voice->machine->set_fine(k.fine);
+                std::uint8_t part[8]{};
+                if(!plain&&locks.fine[t][now[t].step].load(std::memory_order_relaxed)&128)for(int i=0;i<2;++i){const std::uint32_t w=locks.source_fine[t][now[t].step][i].load(std::memory_order_relaxed);std::memcpy(part+4*i,&w,4);}
+                for(int c=0;c<8;++c)if(lock[c]<128)k.fine[c]=part[c];
                 for(int c=0;c<8;++c)if(lock[c]<128||k.age<settled){h.lock_mask|=std::uint8_t(1<<c);k.sounding[c]=h.locks[c]=lock[c]<128?lock[c]:controls[c];}
-                if(const int c=decay_control(voice->id);c>=0&&(punched_&P::bit(P::DecLong))){h.lock_mask|=std::uint8_t(1<<c);k.sounding[c]=h.locks[c]=std::uint8_t(std::min(127,k.sounding[c]+40));}
+                if(const int c=decay_control(voice->id);c>=0&&(punched_&P::bit(P::DecLong))){h.lock_mask|=std::uint8_t(1<<c);k.sounding[c]=h.locks[c]=std::uint8_t(std::min(127,k.sounding[c]+40));k.fine[c]=0;}
+                voice->machine->set_fine(k.fine);
                 voice->machine->note_on(h,controls);++hits_;
                 sound(k,x+at,frames-at);
             }
@@ -305,7 +307,8 @@ private:
     struct Bus { float dry[2][block],delay[2][block],reverb[2][block],key[block]; };   // key: the track the compressor listens to
     static constexpr unsigned page_count=SoundGrid::pages;
     enum { Filter,Resonator,AmpPage,Fx,Lfo1,Lfo2,Level };
-    using Values=std::array<md::FxValues,page_count>;
+    using Values=std::array<md::FxSound,page_count>;
+    static Values defaults(){Values v;for(unsigned g=0;g<page_count;++g)v[g]=md::exact(md::track_defaults[g]);return v;}
     static constexpr std::uint32_t whole=65536;
     struct Track {
         Voice* voice=nullptr;
@@ -323,7 +326,7 @@ private:
         std::uint32_t base[2]{},cents[2]{};    // what the voice was given, and its hundredths
         md::Controls fine{};        // the hundredths that sound
         md::Controls sounding{},moved{};    // the same with the locks of the last hit, and with the LFOs
-        Values value=md::track_defaults,now=md::track_defaults;    // the pages with those locks, and with the LFOs too
+        Values value=defaults(),now=defaults();    // the pages with those locks, and with the LFOs too
         float level=1,delay=0,reverb=0;
         md::Lfo lfo[2];
         md::Amp amp;
@@ -337,6 +340,7 @@ private:
     void pages(Track& k,unsigned t,unsigned side,int step){
         const auto& base=own.sounds[side].page[t];
         const unsigned has=step>=0?own.locks[side].has[t][step].load(std::memory_order_relaxed):0;
+        const unsigned fine=own.sounds[side].fine_pages[t].load(std::memory_order_relaxed),lock_fine=step>=0?own.locks[side].fine[t][step].load(std::memory_order_relaxed):0;
         k.locked=has!=0;
         for(unsigned g=0;g<page_count;++g){
             std::uint8_t v[8],l[8];
@@ -344,9 +348,17 @@ private:
                 const std::uint32_t b=base[g][i].load(std::memory_order_relaxed),w=has>>g&1?own.locks[side].page[t][step][g][i].load(std::memory_order_relaxed):~0u;
                 std::memcpy(v+4*i,&b,4);std::memcpy(l+4*i,&w,4);
             }
-            for(int c=0;c<8;++c)k.value[g][c]=std::clamp<int>(l[c]<128?l[c]:v[c],md::fx_min(int(g),c),md::fx_max(int(g),c));
+            for(int c=0;c<8;++c)k.value[g][c]=float(std::clamp<int>(l[c]<128?l[c]:v[c],md::fx_min(int(g),c),md::fx_max(int(g),c)));
+            if((fine|lock_fine)>>g&1){       // most often there are none
+                std::uint8_t a[8]{},b[8]{};
+                for(int i=0;i<2;++i){
+                    if(fine>>g&1){const std::uint32_t w=own.sounds[side].page_fine[t][g][i].load(std::memory_order_relaxed);std::memcpy(a+4*i,&w,4);}
+                    if(lock_fine>>g&1){const std::uint32_t w=own.locks[side].page_fine[t][step][g][i].load(std::memory_order_relaxed);std::memcpy(b+4*i,&w,4);}
+                }
+                for(int c=0;c<8;++c)k.value[g][c]=std::min(k.value[g][c]+float(l[c]<128?b[c]:a[c])*.01f,float(md::fx_max(int(g),c)));
+            }
         }
-        if(step>=0&&(punched_&P::bit(P::DecLong)))k.value[AmpPage][1]=std::min(127,k.value[AmpPage][1]+20);
+        if(step>=0&&(punched_&P::bit(P::DecLong)))k.value[AmpPage][1]=std::min(127.f,k.value[AmpPage][1]+20);
         k.lfos=false;
         for(int l=0;l<2;++l){k.lfo[l].controls(k.value[Lfo1+l],int(bpm_));k.lfos|=k.value[Lfo1+l][3]!=0&&k.value[Lfo1+l][7]!=64;}
         apply(k,true);
@@ -356,27 +368,27 @@ private:
     void apply(Track& k,bool all){
         Values v=k.value;int source[8]{};bool moving=false;
         if(k.lfos)for(int l=0;l<2;++l){
-            const int to=k.value[Lfo1+l][3];if(!to||k.value[Lfo1+l][7]==64)continue;
-            const int by=int(std::lround(k.lfo[l].last()));
+            const int to=int(k.value[Lfo1+l][3]);if(!to||k.value[Lfo1+l][7]==64)continue;
+            const int by=int(std::lround(k.lfo[l].last()));     // whole steps: then the filter and the rest only work when one is crossed
             if(to<=8){source[to-1]+=by;moving=true;}
-            else if(to<=32)v[(to-9)/8][(to-9)%8]+=by;
-            else if(to<=37)v[Fx][to-33]+=by;
-            else if(to==38)v[Level][0]+=by;
-            else v[Fx][to==39?5:7]+=by;
+            else if(to<=32)v[(to-9)/8][(to-9)%8]+=float(by);
+            else if(to<=37)v[Fx][to-33]+=float(by);
+            else if(to==38)v[Level][0]+=float(by);
+            else v[Fx][to==39?5:7]+=float(by);
         }
-        if(k.lfos)for(unsigned g=0;g<page_count;++g)if(g!=Lfo1&&g!=Lfo2)for(int c=0;c<8;++c)v[g][c]=std::clamp(v[g][c],md::fx_min(int(g),c),md::fx_max(int(g),c));
+        if(k.lfos)for(unsigned g=0;g<page_count;++g)if(g!=Lfo1&&g!=Lfo2)for(int c=0;c<8;++c)v[g][c]=std::clamp(v[g][c],float(md::fx_min(int(g),c)),float(md::fx_max(int(g),c)));
         if(moving||k.moving){
             k.moving=moving;
             for(int c=0;c<8;++c)k.moved[c]=std::uint8_t(std::clamp(k.sounding[c]+source[c],0,127));
         }
-        const bool filter=v[Filter]!=k.now[Filter]||v[Resonator]!=k.now[Resonator];
+        const bool filter=!md::same(v[Filter],k.now[Filter])||!md::same(v[Resonator],k.now[Resonator]);
         if(filter||all){
             k.filter_wanted=v[Resonator][0]!=0||v[Filter][0]!=0||v[Filter][1]!=127||v[Filter][6]!=64||v[Filter][7]!=0;
             if(k.filter_wanted&&!k.filtered&&!k.left_out){k.filtered=true;k.filter->controls(v[Filter],v[Resonator]);k.filter->reset();}
             if(k.filtered)k.filter->controls(v[Filter],v[Resonator]);
         }
-        if(all||v[AmpPage]!=k.now[AmpPage])k.amp.controls(v[AmpPage],int(bpm_));
-        if(v[Fx]!=k.now[Fx])k.insert.controls(v[Fx]);
+        if(all||!md::same(v[AmpPage],k.now[AmpPage]))k.amp.controls(v[AmpPage],int(bpm_));
+        if(!md::same(v[Fx],k.now[Fx]))k.insert.controls(v[Fx]);
         k.now=v;
         k.level=v[Level][0]/100.f;k.delay=v[Fx][3]*(1/127.f);k.reverb=v[Fx][4]*(1/127.f);
     }
@@ -423,17 +435,22 @@ private:
     ELECTRUM_AXI(".axi_code.shared")
     void shared(unsigned side){
         shared_seen_=shared_step_;
-        std::array<md::FxValues,md::global_page_count> v;
+        std::array<md::FxSound,md::global_page_count> v;
         for(int g=0;g<md::global_page_count;++g){
             std::uint8_t b[8],l[8];
             for(int i=0;i<2;++i){
                 const std::uint32_t w=own.sounds[side].master[g][i].load(std::memory_order_relaxed),o=shared_step_<0?~0u:own.locks[side].master[shared_step_][g][i].load(std::memory_order_relaxed);
                 std::memcpy(b+4*i,&w,4);std::memcpy(l+4*i,&o,4);
             }
-            for(int c=0;c<8;++c)v[g][c]=std::clamp<int>(l[c]<128?l[c]:b[c],md::master_min(g,c),md::master_max(g,c));
+            std::uint8_t f[8],h[8]{};
+            for(int i=0;i<2;++i){
+                const std::uint32_t w=own.sounds[side].master_fine[g][i].load(std::memory_order_relaxed),o=shared_step_<0?0:own.locks[side].master_fine[shared_step_][g][i].load(std::memory_order_relaxed);
+                std::memcpy(f+4*i,&w,4);std::memcpy(h+4*i,&o,4);
+            }
+            for(int c=0;c<8;++c){const bool lock=l[c]<128;const float most=float(md::master_max(g,c));v[g][c]=std::clamp(float(lock?l[c]:b[c])+float(lock?h[c]:f[c])*.01f,float(md::master_min(g,c)),most);}
         }
-        if(v[2]!=shared_[2]||v[3]!=shared_[3])sends_.controls(v[2],v[3],int(bpm_));
-        if(v[0]!=shared_[0]||v[1]!=shared_[1])master_.controls(v[0],v[1]);
+        if(!md::same(v[2],shared_[2])||!md::same(v[3],shared_[3]))sends_.controls(v[2],v[3],int(bpm_));
+        if(!md::same(v[0],shared_[0])||!md::same(v[1],shared_[1]))master_.controls(v[0],v[1]);
         shared_=v;key_=unsigned(v[1][5]);
         const bool on=v[0][0]!=100||v[0][1]!=0||v[1][7]!=0;
         if(on&&!mastered_){master_.reset();master_.controls(v[0],v[1]);}
@@ -508,7 +525,7 @@ private:
     md::PunchFx punch_;
     unsigned punched_=0;
     md::MasterProcessor master_;
-    std::array<md::FxValues,md::global_page_count> shared_=md::master_page_defaults;
+    std::array<md::FxSound,md::global_page_count> shared_{md::exact(md::master_page_defaults[0]),md::exact(md::master_page_defaults[1]),md::exact(md::master_page_defaults[2]),md::exact(md::master_page_defaults[3])};
     std::uint32_t version_=~0u;
     int shared_step_=-1,shared_seen_=-1;
     unsigned key_=0,relief_=0,since_relief_=0;

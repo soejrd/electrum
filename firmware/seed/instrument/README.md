@@ -151,10 +151,14 @@ The panel program reads all nine, 2000 times a second, and sends counts; the See
 A to D the upper row, E to H the lower one, the ninth is LEVEL / DATA. Unfitted ones rest on their pull-ups. At about ten
 clicks a second a click is one step; faster, up to eight, and pressed while turning at least four (`core/knob_speed.h`, where the numbers
 can be tuned). SETTINGS > SYSTEM > KNOB SPEED goes from OFF, always one step, over 5 to 9, and the panel chip keeps it.
-On the SYNTH page the controls that can use them have two decimals: turned slowly, a click is down to 0.01. Those are the controls where
-a fraction is heard, on 22 of the 30 Machinedrum machines (`core/fine_controls.h`, measured by the panel test); the rest, and all other
-machines and pages, are whole. Locks, presets and kits hold whole values. A pattern with decimals is saved as record version 5, which
-firmware from before cannot open; one without them is saved as before.
+Every value that glides has two decimals: turned slowly, a click is down to 0.01. That goes for all pages, the mixer and the pages all
+tracks share, and for locks, presets and kits. SHIFT turns whole steps. Whole are the TRIGGER page, lists and switches, the chords of the
+resonator, the delay TIME (note lengths) and the synced AMP speeds. On the SYNTH page a control has decimals where a fraction is heard
+(`core/fine_controls.h`, measured by the panel test): most of them, but none on the EFM machines other than BD and on PI MA, which round
+inside. FILTER BASE and WIDTH and the AMP speed show the frequency instead, with more digits.
+The decimals cost work only when a value changes: the sound code calculates from a value once, and an LFO still moves in whole steps on top
+of the value, so that a filter is not recalculated more often. A pattern, preset page or kit page with decimals is saved as record version
+6 (version 5 had them on the SYNTH page only), which firmware from before cannot open; one without them is saved as before.
 Lists always move one at a time. This follows how Elektron's encoders are described; their code is not public, and MCL, the open
 firmware of a Machinedrum controller, has only the press and turn. A click, pressed and let go without turning, sets the value back to
 its default, unless a step is held. A push does something else on the SEQ page (SHIFT + TRIGGER) and, for LEVEL / DATA, opens the presets. One click is four quarter steps
@@ -203,7 +207,7 @@ power failing at every step of a library save. All 59 machines, the 808 voices i
 sixteen usual voices are what the beat player of panel-beat gives, to within rounding (1e-7).
 23 December 2026, desktop only: patterns of 64 steps, lengths and speeds, both windows by button presses, and loading of
 records from the three earlier layouts, and conditions, retriggers, MICR and GATE, and the sound, locks and saving of every other page, the order in which stages
-are left out under load, each punch-in effect, and live recording. Both programs build; SRAM is 97% full, ITCM 94%, DTCM 66% and the flash space 84%.
+are left out under load, each punch-in effect, and live recording. Both programs build; SRAM is 99% full, ITCM 95%, DTCM 68%, SDRAM 77% and the flash space 85%.
 **Measured on the board, 23 December 2026** (commit f1c02f1, over USB): Seed and panel load and start. Processor load 15% stopped; pattern A01
 at 128 BPM 24% average, 32% peak; with OCT+ and CRUSH held 31%, 37%; with OCT- and STUTTER 1/16 held 22%, 28%. Nothing was left out and no
 panel report was damaged. **On the board, 28 December 2026** (commit 7176d13): `crash 2` and `crash 3` restarted it by themselves within about 8 s, and the report

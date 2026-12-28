@@ -23,13 +23,13 @@ def filter_cutoff_hz(encoded):
     return round(20*math.exp2(max(0,min(127,encoded))*math.log2(14700/20)/127))
 
 class StepSnapshot(C.Structure):
-    _fields_ = [('sound',C.c_int16), ('trig', C.c_int8), ('unused',C.c_int8), ('source_locks', C.c_int8*8), ('trigger_locks', C.c_int8*8), ('filter_locks',C.c_int8*8), ('resonator_locks',C.c_int8*8), ('amp_locks',C.c_int8*8), ('extra_locks',(C.c_int8*8)*4)]
+    _fields_ = [('sound',C.c_int16), ('trig', C.c_int8), ('unused',C.c_int8), ('source_locks', C.c_int8*8), ('trigger_locks', C.c_int8*8), ('filter_locks',C.c_int8*8), ('resonator_locks',C.c_int8*8), ('amp_locks',C.c_int8*8), ('extra_locks',(C.c_int8*8)*4), ('lock_fine',(C.c_int8*8)*8)]
 class TrackSnapshot(C.Structure):
-    _fields_ = [('muted', C.c_int), ('machine', C.c_int), ('source_base', C.c_int*8), ('source_fine', C.c_int8*8), ('trigger_base', C.c_int*8), ('filter_base',C.c_int*8), ('resonator_base',C.c_int*8), ('amp_base',C.c_int*8), ('extra_base',(C.c_int*8)*4), ('steps', StepSnapshot*64)]
+    _fields_ = [('muted', C.c_int), ('machine', C.c_int), ('source_base', C.c_int*8), ('source_fine', C.c_int8*8), ('page_fine',(C.c_int8*8)*7), ('trigger_base', C.c_int*8), ('filter_base',C.c_int*8), ('resonator_base',C.c_int*8), ('amp_base',C.c_int*8), ('extra_base',(C.c_int*8)*4), ('steps', StepSnapshot*64)]
 class Timing(C.Structure):
     _fields_ = [(name,C.c_int) for name in ('per_track','length','speed','change','reset','swing')]+[('track_length',C.c_int*16),('track_speed',C.c_int*16)]
 class InstrumentSnapshot(C.Structure):
-    _fields_ = [('playing', C.c_int), ('step', C.c_int), ('tempo', C.c_int), ('tracks', TrackSnapshot*16), ('master_base',(C.c_int*8)*4), ('master_locks',((C.c_int8*8)*4)*64), ('pattern_name',C.c_int*33), ('accent_amount',C.c_int), ('accent',C.c_uint64*18), ('slide',C.c_uint64*18), ('pattern',C.c_int), ('queued',C.c_int), ('timing',Timing), ('track_step',C.c_int*16)]
+    _fields_ = [('playing', C.c_int), ('step', C.c_int), ('tempo', C.c_int), ('tracks', TrackSnapshot*16), ('master_base',(C.c_int*8)*4), ('master_locks',((C.c_int8*8)*4)*64), ('master_fine',(C.c_int8*8)*4), ('master_lock_fine',((C.c_int8*8)*4)*64), ('pattern_name',C.c_int*33), ('accent_amount',C.c_int), ('accent',C.c_uint64*18), ('slide',C.c_uint64*18), ('pattern',C.c_int), ('queued',C.c_int), ('timing',Timing), ('track_step',C.c_int*16)]
 class ControlView(C.Structure):
     _fields_ = [(name, C.c_int) for name in ('recording','selected','view','edit_step','page','changed','folder','cursor','family','column','window','pending','seq_mode','seq_sel','seq_live','seq_pick','seq_folder','seq_item','seq_column','seq_value0','seq_value1','seq_value2','seq_value3','toast','toast_age','win_scope','win_track','win_cursor','win_level','win_steps','win_own','win_age')+tuple(f'win_v{i}' for i in range(16))+('pick_flash','boot_ms','set_screen','set_cursor','set_first','set_confirm','set_ok','set_picker','set_boot')+tuple(f'name{i}' for i in range(12))+('name_spin','name_spin_age','name_scramble_age','set_display','set_saver','set_leds','set_colours','slide_dir','slide_age','slide_screen','slide_cursor','slide_first','mute_mode','name_title','browse_mode','projects','list_cursor','list_first','list_count')+tuple(f'row_flags{i}' for i in range(5))+tuple(f'row_text{i}' for i in range(60))+('list_kind','grid_page','grid_pages')]
 BUTTONS = {name:i for i,name in enumerate(('play','stop','record','track','shift','source','trigger'))}
@@ -350,7 +350,7 @@ class Application:
             s['display']['effective'][4]=dial
             if ui.changed==4:s['display']['selectedValue']=dial
             s['display']['filterHz']=[int(hz) if hz<10 else round(hz),division]
-            s['display']['pickerFolder']=round(hz*10)%10
+            s['display']['pickerFolder']=round(hz*100)%100
         if page=='filter':
             base,width=effective[4:6]
             s['display']['filterHz']=[65535 if base==0 else filter_cutoff_hz(base),65535 if base+width>=127 else filter_cutoff_hz(base+width)]

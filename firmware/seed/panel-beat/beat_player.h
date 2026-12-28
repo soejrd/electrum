@@ -290,7 +290,7 @@ private:
                 active_[t]=on;
             }
         }
-        if(tempo!=bpm_){bpm_=tempo;for(auto& x:fx_)x.tempo(tempo);sends_.tempo(md::delay_defaults,int(tempo));}
+        if(tempo!=bpm_){bpm_=tempo;for(auto& x:fx_)x.tempo(tempo);sends_.tempo(md::exact(md::delay_defaults),int(tempo));}
         if(b&&b<=own_beat){if(!beat_){step_=0;next_=double(frame_);}beat_=b;} // a change while playing keeps its place in the bar
         else beat_=0;
     }
@@ -331,7 +331,7 @@ private:
             const bool percussion=i%4==2;
             // Use the lighter oversampled drive curves for the two toms and snares.
             constexpr int types[]={0,0,1,3,3,0,1,0};
-            insert.controls({{percussion?12:0,18,64,0,0,percussion?57:68,types[i],percussion?25:0}});
+            insert.controls(md::FxValues{{percussion?12:0,18,64,0,0,percussion?57:68,types[i],percussion?25:0}});
             tempo(bpm);
         }
         void begin(unsigned track){

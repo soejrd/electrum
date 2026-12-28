@@ -7,7 +7,7 @@
 namespace md {
 // Audio-owner only. Envelope stages are explicitly gate aware; no allocation.
 class Amp {
-    FxValues values_=amp_defaults;
+    FxSound values_=exact(amp_defaults);
     float level_=0,start_=0,phase_=0,progress_=0,attack_=1,decay_=1,curve_=1,freq_=2,increment_=2/44100.f,depth_=0,volume_=1;
     unsigned remaining_=0;
     int bpm_=0;bool configured_=false;
@@ -22,7 +22,8 @@ public:
     void reset(){level_=phase_=progress_=0;stage_=0;remaining_=0;gated_=false;}
     // Only the terms whose control changed are recomputed (same values as a
     // full recompute): LFO pan modulation calls this every 16 samples.
-    void controls(const FxValues& v,int bpm){
+    void controls(const FxValues& v,int bpm){controls(exact(v),bpm);}
+    void controls(const FxSound& v,int bpm){
         const bool all=!configured_||bpm!=bpm_;
         if(all||v[0]!=values_[0])attack_=v[0]==0?1:1.f/(44.1f*std::pow(10000.f,v[0]/127.f));
         if(all||v[1]!=values_[1])decay_=1.f/(220.5f*std::pow(4000.f,v[1]/127.f));

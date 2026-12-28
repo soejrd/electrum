@@ -10,13 +10,16 @@ struct PackedSound {
     char name[md::title_length];         // padded with zeros
     std::uint8_t machine;                // its lasting id, not its place in the catalogue
     std::uint8_t value[7][8];            // SYNTH, FILTER, RESONATOR, AMP, FX, LFO 1, LFO 2
+    std::uint8_t fine[7][8];             // their hundredths. Last: records without them end before it
 };
 struct PackedKit {
     char name[md::title_length];
     struct { std::uint8_t machine,value[8][8]; } track[md::track_count];   // the eighth page is the mixer
     std::uint8_t master[md::global_page_count][8];
+    std::uint8_t fine[md::track_count][8][8],master_fine[md::global_page_count][8];   // last, as above
 };
-static_assert(sizeof(PackedSound)==69&&sizeof(PackedKit)==12+16*65+8*md::global_page_count);
+inline constexpr unsigned whole_sound=69,whole_kit=12+16*65+8*md::global_page_count;     // bytes without the hundredths
+static_assert(sizeof(PackedSound)==whole_sound+56&&sizeof(PackedKit)==whole_kit+16*64+8*md::global_page_count);
 
 int machine_of(unsigned id);             // index in the catalogue; 0 when this firmware does not have it
 unsigned id_of(int machine);

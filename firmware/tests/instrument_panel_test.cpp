@@ -131,8 +131,8 @@ static void knobs(){
         turn(control,clicks,gap);p.session->held(0,p.now);return exact(control);
     };
     assert(travel(3,100,.6,false)==100);                      // very slowly a hundredth each, and the screen shows it
-    assert(p.screen()[6]==3&&p.screen()[5]==1&&p.screen()[50]==1);
-    assert(travel(3,3,.6,false)==3&&p.screen()[5]==0&&p.screen()[50]==4);
+    assert(p.screen()[6]==3&&p.screen()[5]==1&&p.screen()[91]==1);
+    assert(travel(3,3,.6,false)==3&&p.screen()[5]==0&&p.screen()[91]==4);
     assert(travel(3,10,.25,false)>10&&travel(3,10,.25,false)<100&&travel(3,10,.16,false)>travel(3,10,.25,false));
     const int calm=travel(3,12,.1,false),brisk=travel(3,12,.04,false),quick=travel(3,12,.02,false);
     assert(calm>600&&calm<1200&&brisk>1800&&brisk<5000&&quick>5000&&quick>brisk);
@@ -145,14 +145,31 @@ static void knobs(){
     // Whole steps by the arrows keep the hundredths, except at the ends.
     travel(0,3,.6,false);p.with(SHIFT,UP);
     assert(exact(0)==103);
-    // A list never speeds up, and other pages stay whole.
+    // A list never speeds up and stays whole; a page of the track takes hundredths.
     p.tap(TRIGGER);
     const auto list=[&](double gap){turn(3,-200,.2);const int start=k.trigger_base[3];p.now+=.6;turn(3,4,gap);return int(k.trigger_base[3])-start;};
     {const int slow=list(.2);assert(slow>0&&list(.012)==slow);}
-    p.tap(FILTER);turn(2,-60,.2);{const int c=p.screen()[30];p.now+=.6;turn(2,3,.6);assert(p.screen()[30]==c+3&&p.screen()[50]!=4);}
-    // A step that is held takes a whole lock and leaves the value of the track alone.
+    p.tap(FILTER);turn(2,-60,.2);{const int c=p.screen()[30];p.now+=.6;turn(2,3,.6);assert(p.screen()[30]==c&&p.screen()[91]==4);}
+    // A step that is held takes a lock with hundredths and leaves the value of the track alone.
     p.tap(SYNTH);travel(3,3,.6,false);p.tap(RECORD);p.down(1);turn(3,2,.6);
-    assert(k.steps[0].source_locks[3]==2&&exact(3)==3);p.up(1);p.tap(RECORD);
+    assert(k.steps[0].source_locks[3]==0&&k.steps[0].source_lock_fine[3]==5&&exact(3)==3&&p.screen()[91]==6);p.up(1);p.tap(RECORD);
+    // The other pages the same: the base, a lock, the mixer, the pages all tracks share; SHIFT and lists turn whole steps.
+    {const auto& look=p.session->instrument().look();
+     const auto slow=[&](int control,int clicks){p.now+=.6;turn(control,clicks,.6);};
+     p.tap(FILTER);p.now+=1;slow(2,3);const int place=md::filter_controls[2];assert(k.page_fine[0][place]>0&&p.screen()[91]==1+k.page_fine[0][place]);
+     p.tap(47);assert(k.page_fine[0][place]==0&&k.filter_base[place]==md::track_defaults[0][std::size_t(place)]&&p.screen()[91]==1);
+     p.tap(RECORD);p.down(2);slow(2,2);assert(k.steps[1].filter_locks[place]>=0&&k.steps[1].page_lock_fine[0][place]==2&&k.page_fine[0][place]==0&&p.screen()[91]==3);p.up(2);p.tap(RECORD);
+     const auto send=[&](md::CommandKind kind,int track,int control,int value){return p.session->input({kind,track,0,control,value});};
+     assert(send(md::CommandKind::FxFine,5,48,-150)&&look.tracks[5].extra_base[3][0]==98&&look.tracks[5].page_fine[6][0]==50);
+     assert(send(md::CommandKind::FxBase,5,48,1)&&look.tracks[5].extra_base[3][0]==99&&look.tracks[5].page_fine[6][0]==50);
+     assert(send(md::CommandKind::MasterFine,0,3*8+1,33)&&look.master_base[3][1]==72&&look.master_fine[3][1]==33);
+     assert(send(md::CommandKind::MasterFineLock,0,3*8+1,33)&&look.master_locks[0][3][1]==72&&look.master_lock_fine[0][3][1]==66);
+     assert(send(md::CommandKind::FxFine,0,48,99999)&&look.tracks[0].extra_base[3][0]==127&&look.tracks[0].page_fine[6][0]==0);
+     // AMP SPEED: from a synced speed to the nearest free one, then by hundredths, not below the slowest synced one.
+     assert(k.amp_base[4]<9&&send(md::CommandKind::FxFine,0,20,3)&&k.amp_base[4]>=9&&k.page_fine[2][4]==0);
+     assert(send(md::CommandKind::FxFine,0,20,3)&&k.page_fine[2][4]==3&&send(md::CommandKind::FxFine,0,20,-99999)&&k.amp_base[4]>9&&k.page_fine[2][4]==0);
+     p.session->input({md::CommandKind::ResetValue,0,0,20,int(md::CommandKind::FxBase)});assert(k.amp_base[4]<9);
+     p.tap(SYNTH);}
     // A click sets a value back; a push that was turned, a long one and one with a step held do not.
     const int home=md::machine_defaults[k.machine][3]*100;
     travel(3,7,.04,false);assert(exact(3)!=home);p.tap(48);assert(exact(3)==home&&p.screen()[6]==3);
@@ -171,16 +188,22 @@ static void knobs(){
     assert(p.trigs(0)==trigs&&!p.session->instrument().playing());
     p.session->restarted(p.now);assert(p.screen()[99]!=34);p.run(4.2);assert(p.screen()[99]==34);p.run(2);assert(p.screen()[99]!=34);
 }
-// Which controls of the Machinedrum's machines take hundredths, measured against core/fine_controls.h: from a few places of the knob,
+// Which controls of the machines take hundredths, measured against core/fine_controls.h: from a few places of the knob,
 // with the others at their defaults, low and high, because some do nothing until another is turned up.
 static void fractions(){
     for(int id=0;id<md::machine_count;++id){
-        if(!SoundGrid::is_md_voice(id)){assert(!md::fine_controls[id]);continue;}
-        const std::size_t bytes=md::EfmBd::required_bytes(md::machine_names[id]);
+        const bool md_voice=SoundGrid::is_md_voice(id);
+        const std::size_t bytes=md_voice?md::EfmBd::required_bytes(md::machine_names[id]):0;
         std::vector<std::max_align_t> room(bytes/sizeof(std::max_align_t)+1);
         const auto render=[&](int control,int value,int others,int cents){
             std::fill(room.begin(),room.end(),std::max_align_t{});
-            md::EfmBd v(room.data(),room.size()*sizeof(std::max_align_t),md::machine_names[id]);v.reset();
+            std::unique_ptr<md::Machine> made;
+            if(md_voice)made=std::make_unique<md::EfmBd>(room.data(),room.size()*sizeof(std::max_align_t),md::machine_names[id]);
+            else if(id==2)made=std::make_unique<md::FmStat>();
+            else if(id==md::bohm_index)made=std::make_unique<md::BohmKick>();
+            else if(id>=md::tr808_first)made=std::make_unique<md::Tr808>(id-md::tr808_first);
+            else made=std::make_unique<md::MonoSynth>(md::mono_models[id]);
+            md::Machine& v=*made;v.reset();
             md::Controls base;for(int c=0;c<8;++c)base[c]=std::uint8_t(others<0?md::machine_defaults[id][c]:others);
             base[control]=std::uint8_t(value);md::Controls fine{};fine[control]=std::uint8_t(cents);
             v.set_fine(fine);v.set_base(base);
@@ -255,6 +278,41 @@ static void pages_sound(){
     assert(apart(play(set(Filter,{{1,60}}),2,"TRX_CP",.95f),dry,half,end)<.25f);
     assert(power(play([](P&){},2,"TRX_CP",.95f).left,half,end)<.05f*power(dry.left,half,end));
     assert(play([](P&){},2,"TRX_CP",.8f).left==dry.left);
+}
+// Every value of the other pages that shows hundredths is heard to have them, as a value of the track and as a lock alike.
+static void page_fractions(){
+    using P=md::InstrumentSnapshot;
+    const auto lively=[](P& p){          // all stages at work
+        auto& k=p.tracks[0];const int page[7][8]={{30,60,40,50,40,60,90,60},{1,55,60,60,60,60,60,60},{50,90,0,50,70,60,50,100},{40,60,50,50,50,50,0,40},{90,3,50,9,1,40,1,100},{110,6,40,31,0,40,1,100},{80}};
+        for(int g=0;g<7;++g)for(int c=0;c<8;++c)SoundGrid::base_of(k,unsigned(g))[c]=page[g][c];
+        const int shared[4][8]={{80,60},{60,40,40,60,3,0,30,90},{6,1,90,60,20,40,60,90},{40,60,60,60,20,40,90,90}};
+        for(int g=0;g<4;++g)std::copy_n(shared[g],8,p.master_base[g]);
+    };
+    const auto apart=[](const Sound& a,const Sound& b){return a.left!=b.left||a.right!=b.right;};
+    const float time=1.3f;const Sound plain=play(lively,time);
+    int count=0;
+    for(int g=0;g<7;++g)for(int c=0;c<8;++c)if(md::fx_fine(g,c)){
+        // The chorus models have their own controls: whichever model hears it.
+        bool heard=false;
+        for(int model=1;model<=(g==1?4:1)&&!heard;++model){
+            const auto with=[&](int part){return play([&](P& p){lively(p);p.tracks[0].resonator_base[0]=model;p.tracks[0].page_fine[g][c]=std::int8_t(part);},time);};
+            heard=apart(with(50),model==1?plain:with(0));
+        }
+        if(!heard)std::printf("page %d control %d: a fraction is not heard\n",g,c);
+        assert(heard);++count;
+        const auto locked=play([&](P& p){lively(p);auto& k=p.tracks[0];const int v=SoundGrid::base_of(k,unsigned(g))[c];SoundGrid::base_of(k,unsigned(g))[c]=v+5>127?v-5:v+5;
+            for(auto& s:k.steps){SoundGrid::lock_of(s,unsigned(g))[c]=std::int8_t(v);s.page_lock_fine[g][c]=50;}},time);
+        const auto base=play([&](P& p){lively(p);p.tracks[0].page_fine[g][c]=50;},time);
+        assert(!apart(locked,base));
+    }
+    for(int g=0;g<4;++g)for(int c=0;c<8;++c)if(md::master_fine(g,c)&&(g||c<2)){
+        const auto base=play([&](P& p){lively(p);p.master_fine[g][c]=50;},time);
+        if(!apart(base,plain))std::printf("shared page %d control %d: a fraction is not heard\n",g,c);
+        assert(apart(base,plain));++count;
+        const auto locked=play([&](P& p){lively(p);for(auto& s:p.master_locks)s[g][c]=std::int8_t(p.master_base[g][c]);for(auto& s:p.master_lock_fine)s[g][c]=50;},time);
+        assert(!apart(locked,base));
+    }
+    std::printf("hundredths on %d values of the other pages\n",count);
 }
 // The punch-in effects: a kick on the beat and a hat between, a key held from `from` to `to`.
 struct Take { Sound sound;unsigned hits=0; };
@@ -367,7 +425,7 @@ static void live_recording(){
     p.down(RECORD);p.tap(PLAY);p.up(RECORD);p.tap(STOP);p.run(.5);assert(p.lights()[25]==LIGHT_OFF);p.tap(1);assert(hits_of(0)==0);
 }
 int main(int argc,char** argv){
-    overload();knobs();fractions();compare_with_beat_player();drive_sounds();pages_sound();punch_ins();live_recording();
+    overload();knobs();fractions();page_fractions();compare_with_beat_player();drive_sounds();pages_sound();punch_ins();live_recording();
     {   // Holding FX, the arrows turn DRIVE and TYPE of the track, or lock them on a held step; the rest stays.
         Panel p;const auto& look=[&]()->const md::InstrumentSnapshot&{return p.session->instrument().look();};
         const auto fx=[&](int t,int c){return look().tracks[t].extra_base[0][c];};

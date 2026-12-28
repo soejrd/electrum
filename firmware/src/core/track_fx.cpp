@@ -15,8 +15,6 @@ namespace {
 constexpr float fs=44100.f,pi=3.14159265358979323846f;
 float note_hz(float note){return 440.f*std::exp2((note-69)/12);}
 float clamp(float v,float a,float b){return md::fast::clamp(v,a,b);}
-// Eight-control equality without a memcmp call (runs every 16 samples).
-bool same(const md::FxValues& a,const md::FxValues& b){int d=0;for(int i=0;i<8;++i)d|=a[i]^b[i];return d==0;}
 // Absolute logarithmic cutoff scale; endpoint bypass is handled separately.
 __attribute__((always_inline)) inline float filter_hz(float value){return 20.f*md::fast::exp2(value*(std::log2(14700.f/20.f)/127.f));}
 constexpr int chords[20][4]={{0,12,24,36},{0,7,12,19},{0,5,12,17},{0,4,7,12},{0,3,7,12},{0,2,7,12},{0,5,7,12},{0,3,6,12},{0,4,8,12},{0,4,7,9},{0,3,7,9},{0,4,7,11},{0,3,7,10},{0,4,7,10},{0,3,6,10},{0,3,6,9},{0,5,7,10},{0,4,7,14},{0,5,10,15},{0,1,2,3}};
@@ -41,13 +39,16 @@ void TrackFx::trigger(int note){
     // Exponential 0..2000ms wait, quantized to the 16-sample control cadence.
     envelope_delay_=filter_[3]==0?0:unsigned(std::expm1(filter_[3]*std::log(2001.f)/127)*fs/16000+.5f);
 }
+void TrackFx::envelope_steps(){
+    attack_step_=between(T_FATK_INC,filter_[4])/1073741824.f;decay_step_=between(T_FDEC_DEC,filter_[5])/1073741824.f;
+}
 void TrackFx::coefficients(){
     // MONO2K's envelope runs every 16 samples; preserve its measured time tables
     // independently of host chunks.
     {
         if(envelope_delay_)--envelope_delay_;
-        else if(stage_==1){envelope_+=float(T_FATK_INC[filter_[4]])/1073741824.f;if(envelope_>=1){envelope_=1;stage_=2;}}
-        else if(stage_==2)envelope_=fast::max(0.f,envelope_-float(T_FDEC_DEC[filter_[5]])/1073741824.f);
+        else if(stage_==1){envelope_+=attack_step_;if(envelope_>=1){envelope_=1;stage_=2;}}
+        else if(stage_==2)envelope_=fast::max(0.f,envelope_-decay_step_);
     }
     // The cutoffs do not depend on the trigger note.
     if(same(cached_filter_,filter_)&&cached_env_==envelope_)return;
@@ -78,10 +79,10 @@ void TrackFx::coefficients(){
     // Resonance-only terms are computed once per RES value.
     if(res_index_!=filter_[2]){
         res_index_=filter_[2];
-        float hk=float(T_HPK[filter_[2]])/16777216.f,lk=float(T_LPK[filter_[2]])/16777216.f;
+        float hk=between(T_HPK,filter_[2])/16777216.f,lk=between(T_LPK,filter_[2])/16777216.f;
         hp_root_=std::pow(float(std::pow(clamp(1-hk*.5f,0,0.9999f),4)),.25f);
         lp_root_=std::pow(float(std::pow(clamp(1-lk*.5f,0,0.9999f),4)),.25f);
-        hp_scale_=std::exp2(float(T_HPC[filter_[2]])/(96*256));lp_scale_=std::exp2(float(T_LPC[filter_[2]])/(96*256));
+        hp_scale_=std::exp2(between(T_HPC,filter_[2])/(96*256));lp_scale_=std::exp2(between(T_LPC,filter_[2])/(96*256));
         hp_set_=lp_set_=-1;
     }
     // DaisySP Svf::SetFreq and OnePole::SetFrequency, with fast sin/tan.
@@ -105,7 +106,7 @@ void TrackFx::resonator_coefficients(){
     if(cached_model_==model_&&same(cached_reson_,reson_)&&cached_key_==key_)return;
     cached_model_=model_;cached_reson_=reson_;cached_key_=key_;
     float note=clamp(reson_[1]+key_,0,127),tone=reson_[4]/127.f,structure=reson_[5]/127.f;
-    float t60=RS_T60_MS10[reson_[2]]*.0001f;
+    float t60=between(RS_T60_MS10,reson_[2])*.0001f;
     if(model_==4){
         // Hortator's mode series cut to its eight lowest modes (the top four are quiet
         // high partials; cut for Seed CPU), 10 ms..10 s T60, DaisySP's modal SVF.
@@ -131,16 +132,16 @@ void TrackFx::resonator_coefficients(){
         return;
     }
     if(model_==3)note=std::max(note,48.f);
-    damping_=RS_TONE_K[reson_[4]]/32768.f;
-    allpass_=model_==3?0:-RS_AP_MAX[int(note)]/32768.f*structure;
+    damping_=between(RS_TONE_K,reson_[4])/32768.f;
+    allpass_=model_==3?0:-between(RS_AP_MAX,note)/32768.f*structure;
     float compensation=(1-damping_)/damping_+(1-allpass_)/(1+allpass_);
     int count=model_==3?4:1,segment=model_==3?338:1352;
     for(int s=0;s<count;++s){
         from_lengths_[s]=lengths_[s];from_taps_[s]=taps_[s];
-        float per=fs/note_hz(note+(model_==3?chords[reson_[5]*20/128][s]:0));
+        float per=fs/note_hz(note+(model_==3?chords[int(reson_[5]*20/128)][s]:0));
         lengths_[s]=clamp((model_==2?per*.5f:per)-compensation,2,float(segment-2));
         gains_[s]=std::min(32700/32768.f,std::pow(.001f,(lengths_[s]+compensation)/(t60*fs)))*(model_==2?-1:1);
-        taps_[s]=reson_[6]?std::floor(lengths_[s])*reson_[6]/256.f+1:0;
+        taps_[s]=reson_[6]>0?std::floor(lengths_[s])*reson_[6]/256.f+1:0;
         if(from_lengths_[s]<2){from_lengths_[s]=lengths_[s];from_taps_[s]=taps_[s];}
     }
 }
@@ -266,7 +267,7 @@ void TrackFx::control_step(){
         quiet_=peak_<.001f?quiet_+1:0;peak_=0;
         unsigned limit=model_==4?64:(model_==3?338:1352)/32+2;
         if(ringing_&&quiet_>limit){clear_resonator();}
-        if(model_!=reson_[0]&&!fade_){if(model_==0||!ringing_){clear_resonator();model_=reson_[0];}else fade_=32;}
+        if(model_!=reson_[0]&&!fade_){if(model_==0||!ringing_){clear_resonator();model_=int(reson_[0]);}else fade_=32;}
         std::copy_n(lengths_,4,from_lengths_);std::copy_n(taps_,4,from_taps_);
         resonator_coefficients();
     }
@@ -275,7 +276,7 @@ void TrackFx::control_step(){
 float TrackFx::process_resonator(float input){
     control_step();
     float value=resonator(input,clock_);
-    if(fade_&&!--fade_){clear_resonator();model_=reson_[0];resonator_coefficients();}
+    if(fade_&&!--fade_){clear_resonator();model_=int(reson_[0]);resonator_coefficients();}
     return value;
 }
 float TrackFx::process_filter(float value){
@@ -389,7 +390,7 @@ void TrackFx::process(float* io,unsigned n){
         else if(model_!=0&&!fade_){if(model_==3)delay_span<4>(io,span);else delay_span<1>(io,span);}
         else if(model_!=0)for(unsigned i=0;i<span;++i){
             io[i]=resonator(io[i],clock_+i);
-            if(fade_&&!--fade_){clear_resonator();model_=reson_[0];resonator_coefficients();}
+            if(fade_&&!--fade_){clear_resonator();model_=int(reson_[0]);resonator_coefficients();}
         }
         const int mode=(drive_amount_>0)*4+(!lp_bypass_)*2+(!hp_bypass_);
         unsigned done;

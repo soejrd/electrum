@@ -39,14 +39,14 @@ struct Tables {
     }
 };
 const Tables& tables() { static const Tables instance; return instance; }
-inline float unit(int v) { return std::clamp(v, 0, 127) / 127.f; }
+inline float unit(float v) { return std::clamp(v, 0.f, 127.f) / 127.f; }
 inline float coeff(float seconds) { return std::exp(-1.f / (std::max(seconds, 1e-5f) * sample_rate)); }
 } // namespace
 
 BohmKick::BohmKick() { tables(); reset(); }
 
-float BohmKick::length_seconds(int v) { return .06f * std::pow(30.f, unit(v)); } // 60 ms .. 1.8 s
-float BohmKick::fundamental_hz(int pitch, int note) {
+float BohmKick::length_seconds(float v) { return .06f * std::pow(30.f, unit(v)); } // 60 ms .. 1.8 s
+float BohmKick::fundamental_hz(float pitch, int note) {
     return c1_hz * std::exp2(unit(pitch)) * std::exp2((note - 60) / 12.f);
 }
 void BohmKick::set_fx(int amount, BohmFx type) {
@@ -61,9 +61,9 @@ void BohmKick::reset() {
     noise_ = 1; velocity_ = 1; stage_ = 3;
 }
 void BohmKick::note_on(const Hit& hit, const Controls& base) {
-    Controls v = base;
+    std::array<float, source_controls> v;
     for (unsigned c = 0; c < source_controls; ++c)
-        if (hit.lock_mask & (1u << c)) v[c] = hit.locks[c];
+        v[c] = float((hit.lock_mask & (1u << c)) ? hit.locks[c] : base[c]) + float(fine_[c]) * .01f;
     base_ = base;
     // Pitch and CURVE. 808 settles quickly, 909 sweeps longer and from higher up.
     // The sweep time is absolute, so a short LENGTH can end before the fundamental.

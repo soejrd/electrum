@@ -12,6 +12,7 @@ public:
     explicit MonoSynth(int model);
     bool accepts(const Trigger&)const override{return true;}
     void set_base(const Controls& v)override;
+    void set_fine(const Controls& hundredths)override;
     void note_on(const Hit& h,const Controls& base)override;
     void note_off()override{gate_=false;}
     void reset()override;

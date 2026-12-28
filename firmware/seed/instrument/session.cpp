@@ -26,6 +26,10 @@ constexpr const char* own_machines[16]={"TRX_B2","TRX_SD","TRX_CP","TRX_CH","TRX
 constexpr int base_velocity=100;
 int machine_index(const char* name){for(int i=0;i<md::machine_count;++i)if(!std::strcmp(md::machine_names[i],name))return i;return 0;}
 unsigned mutes(const md::InstrumentSnapshot& p,int bit){unsigned mask=0;for(int t=0;t<16;++t)mask|=unsigned(p.tracks[t].muted>>bit&1)<<t;return mask;}   // bit 0 global, 1 pattern
+// A value and its hundredths as one number.
+using Exact=int;
+Exact exact(int whole,int part){return whole*100+part;}
+template<class Whole> void split(Exact v,Whole& whole,std::int8_t& part){whole=Whole(v/100);part=std::int8_t(v%100);}
 void blank(md::InstrumentSnapshot& p){
     std::memset(&p,0,sizeof p);
     p.step=-1;p.tempo=120;p.accent_amount=4;p.timing=md::default_timing();
@@ -47,10 +51,11 @@ void copy_sound(const md::TrackSnapshot& from,md::TrackSnapshot& to){
     std::copy_n(from.source_base,8,to.source_base);std::copy_n(from.source_fine,8,to.source_fine);std::copy_n(from.filter_base,8,to.filter_base);
     std::copy_n(from.resonator_base,8,to.resonator_base);std::copy_n(from.amp_base,8,to.amp_base);
     for(int x=0;x<3;++x)std::copy_n(from.extra_base[x],8,to.extra_base[x]);
+    std::memcpy(to.page_fine,from.page_fine,6*sizeof *to.page_fine);
 }
 void copy_kit(const md::InstrumentSnapshot& from,md::InstrumentSnapshot& to){
-    for(int t=0;t<16;++t){copy_sound(from.tracks[t],to.tracks[t]);std::copy_n(from.tracks[t].extra_base[3],8,to.tracks[t].extra_base[3]);}
-    std::memcpy(to.master_base,from.master_base,sizeof to.master_base);
+    for(int t=0;t<16;++t){copy_sound(from.tracks[t],to.tracks[t]);std::copy_n(from.tracks[t].extra_base[3],8,to.tracks[t].extra_base[3]);std::copy_n(from.tracks[t].page_fine[6],8,to.tracks[t].page_fine[6]);}
+    std::memcpy(to.master_base,from.master_base,sizeof to.master_base);std::memcpy(to.master_fine,from.master_fine,sizeof to.master_fine);
 }
 void name(md::InstrumentSnapshot& p,unsigned n,const char* text){
     char full[33]={char('A'+n/16),char('0'+(n%16+1)/10),char('0'+(n%16+1)%10),' '};
@@ -321,9 +326,9 @@ int PanelInstrument::partly(const md::StorageRequest& r){
         case A::ReloadSource:m_.spare.tracks[t].machine=m_.undo.tracks[t].machine;std::copy_n(m_.undo.tracks[t].source_base,8,m_.spare.tracks[t].source_base);std::copy_n(m_.undo.tracks[t].source_fine,8,m_.spare.tracks[t].source_fine);break;
         case A::ReloadTrigger:std::copy_n(m_.undo.tracks[t].trigger_base,8,m_.spare.tracks[t].trigger_base);break;
         case A::ReloadMaster:case A::ReloadCompressor:case A::ReloadDelay:case A::ReloadReverb:{
-            const int g=int(r.action)-int(A::ReloadMaster);std::copy_n(m_.undo.master_base[g],8,m_.spare.master_base[g]);break;}
+            const int g=int(r.action)-int(A::ReloadMaster);std::copy_n(m_.undo.master_base[g],8,m_.spare.master_base[g]);std::copy_n(m_.undo.master_fine[g],8,m_.spare.master_fine[g]);break;}
         case A::ReloadFilter:case A::ReloadResonator:case A::ReloadAmp:case A::ReloadFx:case A::ReloadLfo1:case A::ReloadLfo2:case A::ReloadMixer:{
-            const unsigned g=unsigned(r.action)-unsigned(A::ReloadFilter);std::copy_n(SoundGrid::base_of(m_.undo.tracks[t],g),8,SoundGrid::base_of(m_.spare.tracks[t],g));break;}
+            const unsigned g=unsigned(r.action)-unsigned(A::ReloadFilter);std::copy_n(SoundGrid::base_of(m_.undo.tracks[t],g),8,SoundGrid::base_of(m_.spare.tracks[t],g));std::copy_n(m_.undo.tracks[t].page_fine[g],8,m_.spare.tracks[t].page_fine[g]);break;}
         default:return 2;
     }
     replace(m_.spare);return 2;
@@ -343,6 +348,20 @@ void PanelInstrument::send_all(const md::InstrumentSnapshot& p,unsigned n){
     grid_.sounds[n].timing.write(p.timing);
 }
 void PanelInstrument::send_sounds(){sounds_wait_=!grid_.load(grid_.live_side(),look(),&store_.pool());}
+// The same for what one turn of a knob changes: a few words instead of the whole pattern. While a voice is waited for, all of it goes again.
+void PanelInstrument::send_track(int t){
+    if(sounds_wait_)return send_sounds();
+    grid_.values(grid_.live_side(),unsigned(t),look().tracks[t]);grid_.changed(grid_.live_side());
+}
+void PanelInstrument::send_locks(int t,int s){
+    if(sounds_wait_)return send_sounds();
+    sounds_wait_=!grid_.step(grid_.live_side(),unsigned(t),unsigned(s),look().tracks[t],&store_.pool());grid_.changed(grid_.live_side());
+}
+void PanelInstrument::send_shared(int s){
+    if(sounds_wait_)return send_sounds();
+    if(s<0)grid_.shared(grid_.live_side(),look());else grid_.shared(grid_.live_side(),look(),unsigned(s));
+    grid_.changed(grid_.live_side());
+}
 bool PanelInstrument::withdraw(){
     if(!queue_waits_&&!grid_.withdraw())return false;
     queue_waits_=false;grid_.unload(grid_.live_side()^1u);
@@ -446,6 +465,7 @@ void PanelInstrument::extend_page(int from,int to,int only){
     md::extend_mask(p.accent[0],from,to);md::extend_mask(p.slide[0],from,to);
     for(int s=0;s<md::page_steps;++s)for(const auto& page:p.master_locks[b+s])for(int v:page)if(v>=0)return;
     std::memcpy(p.master_locks[b],p.master_locks[a],sizeof p.master_locks[0]*md::page_steps);
+    std::memcpy(p.master_lock_fine[b],p.master_lock_fine[a],sizeof p.master_lock_fine[0]*md::page_steps);
 }
 // The same meaning as Instrument::process_commands, for what the board can do so far.
 bool PanelInstrument::input(const md::Command& c){
@@ -497,24 +517,18 @@ bool PanelInstrument::input(const md::Command& c){
         case K::AssignMachine:{
             if(c.value<0||c.value>=md::machine_count)return false;
             auto& k=p.tracks[c.track];k.machine=c.value;
-            for(int i=0;i<8;++i){k.source_base[i]=md::machine_defaults[c.value][i];k.source_fine[i]=0;for(auto& s:k.steps)s.source_locks[i]=-1;}
+            for(int i=0;i<8;++i){k.source_base[i]=md::machine_defaults[c.value][i];k.source_fine[i]=0;for(auto& s:k.steps){s.source_locks[i]=-1;s.source_lock_fine[i]=0;}}
             send_sounds();break;}
-        case K::SourceBase:case K::SourceLock:{
+        case K::SourceBase:case K::SourceLock:case K::SourceFine:case K::SourceFineLock:{   // value: up or down one step, or so many hundredths
             if(c.control<0||c.control>=8)return false;
-            int& base=p.tracks[c.track].source_base[c.control];auto& lock=step.source_locks[c.control];
-            const PackedSound* const sound=c.kind==K::SourceLock?store_.pool().get(step.sound):nullptr;
-            const int v=std::clamp((c.kind==K::SourceBase?base:lock>=0?lock:sound?int(sound->value[0][c.control]):base)+(c.value?1:-1),0,127);
-            if(c.kind==K::SourceBase){   // the hundredths stay, except at the ends
-                auto& fine=p.tracks[c.track].source_fine[c.control];if(v==127||(v==base&&!c.value))fine=0;
-                base=v;
-            }else lock=std::int8_t(v);
-            send_sounds();break;}
-        case K::SourceFine:{         // value: hundredths, up or down
-            if(c.control<0||c.control>=8)return false;
-            auto& k=p.tracks[c.track];
-            const int v=std::clamp(k.source_base[c.control]*100+k.source_fine[c.control]+c.value,0,12700);
-            k.source_base[c.control]=v/100;k.source_fine[c.control]=std::int8_t(v%100);
-            send_sounds();break;}
+            auto& k=p.tracks[c.track];const int i=c.control;
+            const bool fine=c.kind==K::SourceFine||c.kind==K::SourceFineLock,locks=c.kind==K::SourceLock||c.kind==K::SourceFineLock;
+            const PackedSound* const sound=locks?store_.pool().get(step.sound):nullptr;
+            const Exact from=!locks?exact(k.source_base[i],k.source_fine[i]):step.source_locks[i]>=0?exact(step.source_locks[i],step.source_lock_fine[i]):sound?exact(sound->value[0][i],sound->fine[0][i]):exact(k.source_base[i],k.source_fine[i]);
+            const int v=std::clamp(from+(fine?c.value:c.value?100:-100),0,12700);
+            if(locks)split(v,step.source_locks[i],step.source_lock_fine[i]);else split(v,k.source_base[i],k.source_fine[i]);
+            if(locks)send_locks(c.track,c.step);else send_track(c.track);
+            break;}
         case K::TriggerBase:case K::TriggerLock:{
             if(c.control<0||c.control>=md::trigger_count)return false;
             int& base=p.tracks[c.track].trigger_base[c.control];auto& lock=step.trigger_locks[c.control];
@@ -523,29 +537,39 @@ bool PanelInstrument::input(const md::Command& c){
             send_now();send_sounds();break;}
         case K::LiveHit:if(playing_)grid_.played.fetch_or(std::uint16_t(1u<<c.track),std::memory_order_release);break;
         case K::Fill:grid_.fill.store(c.value!=0,std::memory_order_relaxed);break;
-        case K::FxBase:case K::FxLock:{
+        case K::FxBase:case K::FxLock:case K::FxFine:case K::FxFineLock:{
             const int page=c.control/8,i=c.control%8;
             if(c.control<0||page>=md::track_page_count)return false;
-            int& base=SoundGrid::base_of(p.tracks[c.track],unsigned(page))[i];auto& lock=SoundGrid::lock_of(step,unsigned(page))[i];
-            const PackedSound* const sound=c.kind==K::FxLock&&page<md::track_page_count-1?store_.pool().get(step.sound):nullptr;
-            const int old=c.kind==K::FxBase?base:lock>=0?lock:sound?int(sound->value[1+page][i]):base;
-            const int v=page==2&&i==4?md::amp_frequency_step(old,p.tempo,c.value%2,c.value>=2):std::clamp(old+(c.value%2?1:-1),md::fx_min(page,i),md::fx_max(page,i));
-            if(c.kind==K::FxBase)base=v;else lock=std::int8_t(v);
-            send_sounds();break;}
-        case K::MasterBase:case K::MasterLock:{
+            auto& k=p.tracks[c.track];const unsigned g=unsigned(page);
+            const bool fine=(c.kind==K::FxFine||c.kind==K::FxFineLock)&&md::fx_fine(page,i),locks=c.kind==K::FxLock||c.kind==K::FxFineLock;
+            int& base=SoundGrid::base_of(k,g)[i];auto& lock=SoundGrid::lock_of(step,g)[i];
+            const PackedSound* const sound=locks&&page<md::track_page_count-1?store_.pool().get(step.sound):nullptr;
+            const Exact from=!locks?exact(base,k.page_fine[g][i]):lock>=0?exact(lock,step.page_lock_fine[g][i]):sound?exact(sound->value[1+page][i],sound->fine[1+page][i]):exact(base,k.page_fine[g][i]);
+            int v;
+            if(page==2&&i==4){          // synced speeds are whole; the free ones go down to the slowest synced one
+                if(!fine||from<900)v=100*md::amp_frequency_step(from/100,p.tempo,fine?c.value>0:c.value%2,!fine&&c.value>=2);
+                else{int least=9;while(least<127&&md::amp_frequency(float(least),p.tempo)<p.tempo/120.f)++least;v=std::clamp(from+c.value,std::min(from,100*least),12700);}
+            }else v=std::clamp(from+(fine?c.value:c.value%2?100:-100),100*md::fx_min(page,i),100*md::fx_max(page,i));
+            if(locks){split(v,lock,step.page_lock_fine[g][i]);send_locks(c.track,c.step);}
+            else{split(v,base,k.page_fine[g][i]);send_track(c.track);}
+            break;}
+        case K::MasterBase:case K::MasterLock:case K::MasterFine:case K::MasterFineLock:{
             const int page=c.control/8,i=c.control%8;
             if(c.control<0||page>=md::global_page_count)return false;
+            const bool fine=(c.kind==K::MasterFine||c.kind==K::MasterFineLock)&&md::master_fine(page,i),locks=c.kind==K::MasterLock||c.kind==K::MasterFineLock;
             int& base=p.master_base[page][i];auto& lock=p.master_locks[c.step][page][i];
-            const int v=std::clamp((c.kind==K::MasterBase||lock<0?base:lock)+(c.value?1:-1),md::master_min(page,i),md::master_max(page,i));
-            if(c.kind==K::MasterBase)base=v;else lock=std::int8_t(std::min(v,127));
-            send_sounds();break;}
+            const Exact from=locks&&lock>=0?exact(lock,p.master_lock_fine[c.step][page][i]):exact(base,p.master_fine[page][i]);
+            const int v=std::clamp(from+(fine?c.value:c.value?100:-100),100*md::master_min(page,i),100*md::master_max(page,i));
+            if(locks)split(std::min(v,12700),lock,p.master_lock_fine[c.step][page][i]);else split(v,base,p.master_fine[page][i]);
+            send_shared(locks?c.step:-1);
+            break;}
         case K::ResetValue:{         // value: the kind of value, as the command that turns it
             const int page=c.control/8,i=c.control%8;auto& k=p.tracks[c.track];
             if(c.control<0)return false;
             if(K(c.value)==K::SourceBase&&!page){k.source_base[i]=md::machine_defaults[k.machine][i];k.source_fine[i]=0;}
             else if(K(c.value)==K::TriggerBase&&!page){k.trigger_base[i]=i==1?base_velocity:md::trigger_defaults[i];send_now();}
-            else if(K(c.value)==K::FxBase&&page<md::track_page_count)SoundGrid::base_of(k,unsigned(page))[i]=md::track_defaults[page][i];
-            else if(K(c.value)==K::MasterBase&&page<md::global_page_count)p.master_base[page][i]=md::master_page_defaults[page][i];
+            else if(K(c.value)==K::FxBase&&page<md::track_page_count){SoundGrid::base_of(k,unsigned(page))[i]=md::track_defaults[page][i];k.page_fine[page][i]=0;}
+            else if(K(c.value)==K::MasterBase&&page<md::global_page_count){p.master_base[page][i]=md::master_page_defaults[page][i];p.master_fine[page][i]=0;}
             else return false;
             send_sounds();break;}
         default:break; // SLIDE: not on the board yet
@@ -589,10 +613,8 @@ void PanelSession::encoder(int control,int clicks,double now){
     const bool push=held_>>(SW_PUSH_A+control)&1;
     if(push)push_at_[control]=-1;                 // turned while pressed: letting go is no click
     auto& speed=knob_speed_[control];speed.turned(clicks,now);
-    const int track=controller_.source_turn(0,control);
-    if(track>=0&&(md::fine_controls[instrument_.look().tracks[track].machine]>>control&1)){
-        if(const int by=speed.travel(clicks,push,level,true))instrument_.input({md::CommandKind::SourceFine,track,0,control,by});
-        controller_.point(control,now);return;
+    if(controller_.exact(0,control)){
+        controller_.turn(0,control,speed.travel(clicks,push,level,true),now);return;
     }
     controller_.encoder(0,control,way,now);
     const int all=controller_.fine()?std::abs(speed.travel(clicks,push,level,false))/100:std::abs(clicks);
@@ -719,25 +741,27 @@ void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const 
     const int edit=v.edit_step;
     // A held step with a preset lock shows that sound.
     const PackedSound* const sound=edit>=0&&page!=V::Presets?instrument_.sound(k.steps[edit].sound):nullptr;
-    int base[8],lock[8];
+    int base[8],lock[8],fine[8]{};     // fine: the hundredths of what is shown
     for(int i=0;i<8;++i){
         const md::StepSnapshot* s=edit>=0?&k.steps[edit]:nullptr;
         base[i]=sound?sound->value[0][i]:k.source_base[i];lock[i]=s?s->source_locks[i]:-1;
+        const auto part=[&](int page,int c){fine[i]=lock[i]>=0?(page?s->page_lock_fine[page-1][c]:s->source_lock_fine[c]):sound&&page<7?sound->fine[page][c]:page?k.page_fine[page-1][c]:k.source_fine[c];};
         const auto take=[&](int b,int l){base[i]=b;lock[i]=edit>=0?l:-1;};
         const auto own=[&](int page,int c,int b){return sound?int(sound->value[page][c]):b;};
-        const auto extra=[&](int x,int c){take(own(4+x,c,k.extra_base[x][c]),s?s->extra_locks[x][c]:-1);};
+        const auto extra=[&](int x,int c){take(own(4+x,c,k.extra_base[x][c]),s?s->extra_locks[x][c]:-1);part(4+x,c);};
         switch(page){
+            case V::Source:part(0,i);break;
             case V::Trigger:case V::Seq:take(k.trigger_base[i],s?s->trigger_locks[i]:-1);break;
-            case V::Filter:{const int c=md::filter_controls[i];take(own(1,c,k.filter_base[c]),s?s->filter_locks[c]:-1);break;}
-            case V::Resonator:{const int c=md::resonator_controls[i];take(own(2,c,k.resonator_base[c]),s?s->resonator_locks[c]:-1);break;}
-            case V::Amp:{const int c=md::amp_controls[i];take(own(3,c,k.amp_base[c]),s?s->amp_locks[c]:-1);break;}
+            case V::Filter:{const int c=md::filter_controls[i];take(own(1,c,k.filter_base[c]),s?s->filter_locks[c]:-1);part(1,c);break;}
+            case V::Resonator:{const int c=md::resonator_controls[i];take(own(2,c,k.resonator_base[c]),s?s->resonator_locks[c]:-1);part(2,c);break;}
+            case V::Amp:{const int c=md::amp_controls[i];take(own(3,c,k.amp_base[c]),s?s->amp_locks[c]:-1);part(3,c);break;}
             case V::Fx:extra(0,md::track_fx_controls[i]);break;
             case V::Lfo1:extra(1,i);break;
             case V::Lfo2:extra(2,i);break;
-            case V::Mixer1:case V::Mixer2:{const auto& m=p.tracks[(page==V::Mixer2?8:0)+i];take(m.extra_base[3][0],edit>=0?m.steps[edit].extra_locks[3][0]:-1);break;}
+            case V::Mixer1:case V::Mixer2:{const auto& m=p.tracks[(page==V::Mixer2?8:0)+i];take(m.extra_base[3][0],edit>=0?m.steps[edit].extra_locks[3][0]:-1);fine[i]=lock[i]>=0?m.steps[edit].page_lock_fine[6][0]:m.page_fine[6][0];break;}
             case V::Master:case V::Compressor:case V::Delay:case V::Reverb:{
                 const int g=int(page)-int(V::Master);
-                if(g==0&&i>1)take(0,-1);else take(p.master_base[g][i],edit>=0?p.master_locks[edit][g][i]:-1);
+                if(g==0&&i>1)take(0,-1);else{take(p.master_base[g][i],edit>=0?p.master_locks[edit][g][i]:-1);fine[i]=lock[i]>=0?p.master_lock_fine[edit][g][i]:p.master_fine[g][i];}
                 break;}
             default:break;
         }
@@ -752,7 +776,6 @@ void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const 
     }
     if(v.changed>=0&&v.changed<8){
         out[6]=std::uint8_t(v.changed);out[5]=out[28+v.changed];
-        if(page==V::Source&&!sound&&lock[v.changed]<0&&(md::fine_controls[k.machine]>>v.changed&1))out[50]=std::uint8_t(1+k.source_fine[v.changed]);
     }
     out[36]=std::uint8_t(k.amp_base[7]);out[37]=std::uint8_t(k.extra_base[0][3]);out[38]=std::uint8_t(k.extra_base[0][4]);
     // Picker (as simulator/native.py): style/sort, machine IDs under the cursor now and before the last move, move age.
@@ -761,16 +784,17 @@ void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const 
     const int toast=v.toast,age=v.toast_age;
     out[45]=std::uint8_t(v.window);put16(48,unsigned(v.pending));
     if(page==V::Filter){
-        const auto hz=[](int x){return unsigned(std::lround(20*std::exp2(std::clamp(x,0,127)*std::log2(14700.f/20)/127)));};
-        const int low=out[32],high=low+out[33];
+        const auto hz=[](float x){return unsigned(std::lround(20*std::exp2(std::clamp(x,0.f,127.f)*std::log2(14700.f/20)/127)));};
+        const float low=float(out[32])+float(fine[4])*.01f,high=low+float(out[33])+float(fine[5])*.01f;
         put16(50,low==0?65535:hz(low));put16(52,high>=127?65535:hz(high));
     }
     if(page==V::Amp){
-        const int e=out[32];const float lowest=p.tempo/120.f;
-        const float hz=e<9?lowest*float(1<<e):.25f*std::pow(12000.f,(e-9)/118.f);
+        const int e=out[32];const float at=float(e)+float(fine[4])*.01f,lowest=p.tempo/120.f;
+        const float hz=e<9?lowest*float(1<<e):.25f*std::pow(12000.f,(at-9)/118.f);
         out[32]=std::uint8_t(std::lround(127*std::clamp(std::log(std::max(hz,lowest)/lowest)/std::log(3000/lowest),0.f,1.f)));
-        put16(50,unsigned(hz<10?int(hz):std::lround(hz)));put16(52,e<9?2u<<e:0);
-        out[41]=std::uint8_t(std::lround(hz*10)%10);
+        const long cents=std::lround(hz*100);
+        put16(50,unsigned(cents<1000?cents/100:std::lround(hz)));put16(52,e<9?2u<<e:0);
+        out[41]=std::uint8_t(cents%100);
     }
     for(int i=0;i<32;++i)out[54+i]=std::uint8_t(p.pattern_name[i]);
     // 87..89, the running time, is added by the panel.
@@ -782,6 +806,7 @@ void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const 
     out[102]=std::uint8_t(v.seq_value0);out[103]=std::uint8_t(v.seq_value1);out[104]=std::uint8_t(v.seq_value2);out[105]=std::uint8_t(v.seq_value3);
     // Picker flash, BURST boot clock (view 16) and SETTINGS (view 17) reuse the SEQ / window bytes (display/browser.js).
     out[91]=std::uint8_t(v.pick_flash);
+    if(page!=V::Picker&&v.changed>=0&&v.changed<8)out[91]=controller_.exact(0,v.changed)?std::uint8_t(1+fine[v.changed]):0;
     if(page==V::Boot)put16(92,unsigned(v.boot_ms));
     const auto rows=[&]{   // five visible rows of a long list, in bytes its page does not draw
         for(int i=0;i<60;++i)out[i<24?12+i:26+i]=std::uint8_t(v.row_text[i]?v.row_text[i]:32);

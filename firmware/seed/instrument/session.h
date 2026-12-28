@@ -60,6 +60,9 @@ private:
     void send_mutes();
     void send_sounds();
     bool withdraw();                               // the queued pattern; false when it went live just now
+    void send_track(int track);                    // what a knob changed, instead of send_sounds()
+    void send_locks(int track,int step);
+    void send_shared(int step);                    // the pages all tracks share; -1 without a lock
     int partly(const md::StorageRequest&);         // reloads the kit, a sound or a page
     bool keep_library(ProjectStore::Library);
     int lock_sound(int track,std::uint64_t steps,int preset);   // preset -1 takes the locks away

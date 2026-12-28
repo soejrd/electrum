@@ -21,18 +21,19 @@ public:
     void set_fx(int amount, BohmFx type);
     bool accepts(const Trigger&) const override { return true; }
     void set_base(const Controls& base) override { base_ = base; }
+    void set_fine(const Controls& hundredths) override { fine_ = hundredths; }
     void note_on(const Hit& hit, const Controls& base) override;
     void note_off() override { gate_ = false; }
     void reset() override;
     void render(float* mono, std::uint32_t frames) override;
     // Test/inspection helpers.
-    static float length_seconds(int v);
-    static float fundamental_hz(int pitch, int note = 60);
+    static float length_seconds(float v);
+    static float fundamental_hz(float pitch, int note = 60);
     bool active() const { return active_; }
 private:
     float shape(float x) const;
     float fx(float x);
-    Controls base_{};
+    Controls base_{}, fine_{};
     int fx_amount_ = 0;
     BohmFx fx_type_ = BohmFx::Tube;
     bool active_ = false, gate_ = false;

@@ -22,8 +22,8 @@ enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD
  little-endian uint16, 0 unavailable, 65535 bypass/OPEN (v5 only). Supplied by
  the application: absolute 20..14700 Hz before envelope/resonance compensation.
  AMP reuses 50..51 for AMF Hz, 52..53 for division denominator (0 = Hz),
- byte 41 for fractional Hz tenths below 10 Hz; AMF dial is frequency-projected.
- SOURCE (view 0, v6): 50 hundredths of the edited value, from 1; 0 = a whole one.
+ byte 41 for the hundredths of a Hz below 10 Hz; AMF dial is frequency-projected.
+ Pages with dials and the mixer (v6): 91 hundredths of the edited value, from 1; 0 or 255 = a whole one.
  54..86 ASCII pattern name (NUL terminated, v6 only).
  v6 extension, all zero when absent (older senders stay valid):
  87..89 frame time in ms, 24 bit little endian (animated dials; wraps every 4.6 hours);

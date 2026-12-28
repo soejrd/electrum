@@ -862,6 +862,8 @@ default:memset(o,0,32);}}
 unsigned m2k_synth_size(void){return sizeof(synth_context);}
 void m2k_synth_reset(void* p){synth_context* c=p;memset(c,0,sizeof *c);c->track.lfsr=0x2000;c->track.lfsr2=0x12345678;c->track.drng=0x2000;}
 void m2k_synth_controls(void* p,const uint8_t* values){memcpy(((synth_context*)p)->track.eff,values,8);}
+/* Hundredths of a step on top, through what upstream uses for its LFOs. */
+void m2k_synth_fine(void* p,const uint8_t* hundredths){int32_t* mod=((synth_context*)p)->track.mod;for(int i=0;i<8;i++)mod[i]=hundredths[i]*256/100;}
 void m2k_synth_trig(void* p,int m){mach_trig(&((synth_context*)p)->track,m);}
 void m2k_synth_block(void* p,int m,int note,int16_t* out){block(p,m,note*64,out);}
 

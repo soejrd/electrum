@@ -38,16 +38,40 @@ static bool save(ProjectStore& s,unsigned slot,std::initializer_list<std::pair<u
     for(const auto& [n,p]:patterns)if(!s.encode(*p)||!s.put(n)){s.abandon();return false;}
     return s.commit();
 }
-// Hundredths on the SOURCE page are saved; a pattern without them is written as before, for older firmware.
+// Hundredths are saved: of the pages, the locks and the sounds; a pattern without them is written as before, for older firmware.
 static void hundredths(){
     FakeFlash f;Store s(f);auto p=std::make_unique<Snapshot>(),got=std::make_unique<Snapshot>();fill(*p,60);
     for(auto& t:p->tracks)t.source_base[0]=127;
     const auto version=[&]{return s.memory->buffer[8];};
     assert(s.store.encode(*p)&&version()==4);
     for(int t=0;t<16;t+=3)for(int c=1;c<8;c+=2){p->tracks[t].source_base[c]=roll(127);p->tracks[t].source_fine[c]=std::int8_t(1+roll(99));}
-    assert(s.store.encode(*p)&&version()==5);
+    assert(s.store.encode(*p)&&version()==6);
     assert(save(s.store,2,{{9,p.get()}})&&s.store.read(s.store.root(2),9,*got)&&same(*got,*p));
-    PackedSound sound;pack(p->tracks[0],sound);unpack(sound,got->tracks[0]);for(int v:got->tracks[0].source_fine)assert(v==0);
+    PackedSound sound;pack(p->tracks[0],sound);unpack(sound,got->tracks[0]);assert(!std::memcmp(got->tracks[0].source_fine,p->tracks[0].source_fine,8));
+    // All pages, and locks on many steps.
+    for(auto& t:p->tracks)for(int g=0;g<md::track_page_count;++g)for(int c=0;c<8;++c)if(md::fx_fine(g,c)&&roll(3)==0){
+        auto& base=g==0?t.filter_base:g==1?t.resonator_base:g==2?t.amp_base:t.extra_base[g-3];if(base[c]>=md::fx_max(g,c))base[c]=md::fx_max(g,c)-9;t.page_fine[g][c]=std::int8_t(roll(100));}
+    for(int g=0;g<md::global_page_count;++g)for(int c=0;c<8;++c)if(md::master_fine(g,c)){p->master_base[g][c]=std::min(p->master_base[g][c],90);p->master_fine[g][c]=std::int8_t(roll(100));}
+    int locks=0;
+    for(int t=0;t<16;++t)for(int s=0;s<md::step_count;s+=1+roll(20)){auto& step=p->tracks[t].steps[s];
+        for(int c=0;c<8;++c){if(step.source_locks[c]>=0&&step.source_locks[c]<127&&roll(2)){step.source_lock_fine[c]=std::int8_t(roll(100));++locks;}}
+        const int c=roll(8);step.filter_locks[c]=std::int8_t(roll(127));step.page_lock_fine[0][c]=std::int8_t(1+roll(99));++locks;
+        step.extra_locks[2][0]=77;step.page_lock_fine[5][0]=25;}
+    for(int s=0;s<md::step_count;s+=5){p->master_locks[s][3][1]=std::int8_t(s);p->master_lock_fine[s][3][1]=std::int8_t(1+s);}
+    assert(locks>20&&s.store.encode(*p)&&version()==6);
+    assert(save(s.store,2,{{9,p.get()}})&&s.store.read(s.store.root(2),9,*got)&&same(*got,*p));
+    // A preset lock whose sound has them; kits; and the libraries, mixed with entries from before.
+    PackedSound a{},b{};std::memset(&sound,0,sizeof sound);pack(p->tracks[3],a);std::strcpy(a.name,"FINE");pack(p->tracks[4],b);std::memset(b.fine,0,sizeof b.fine);std::strcpy(b.name,"WHOLE");
+    auto q=std::make_unique<Snapshot>();fill(*q,20);const int number=s.memory->pool.add(a);assert(number);q->tracks[2].steps[3].sound=std::int16_t(number);
+    assert(s.store.encode(*q)&&version()==6&&save(s.store,3,{{1,q.get()}})&&s.store.read(s.store.root(3),1,*got));
+    const PackedSound* const back=s.memory->pool.get(got->tracks[2].steps[3].sound);assert(back&&!std::memcmp(back,&a,sizeof a));
+    PackedKit kit{},other{};pack(*p,kit);*got=*q;unpack(kit,*got);pack(*got,other);std::memcpy(other.name,kit.name,sizeof kit.name);assert(!std::memcmp(&kit,&other,sizeof kit));
+    std::vector<PackedSound> many(90,b),read(100);
+    assert(s.store.write_library(ProjectStore::Presets,many.data(),90,sizeof(PackedSound)));const auto sectors=s.store.read_library(ProjectStore::Presets,read.data(),100,sizeof(PackedSound));
+    assert(sectors==90&&!std::memcmp(read.data(),many.data(),90*sizeof(PackedSound)));
+    many[70]=a;assert(s.store.write_library(ProjectStore::Presets,many.data(),90,sizeof(PackedSound))&&s.store.read_library(ProjectStore::Presets,read.data(),100,sizeof(PackedSound))==90&&!std::memcmp(read.data(),many.data(),90*sizeof(PackedSound)));
+    std::vector<PackedKit> kits(5,kit),kits_read(8);
+    assert(s.store.write_library(ProjectStore::Kits,kits.data(),5,sizeof(PackedKit))&&s.store.read_library(ProjectStore::Kits,kits_read.data(),8,sizeof(PackedKit))==5&&!std::memcmp(kits_read.data(),kits.data(),5*sizeof(PackedKit)));
 }
 static std::unique_ptr<Snapshot> made(int locks){auto p=std::make_unique<Snapshot>();fill(*p,locks);return p;}
 // A record as versions 1 to 3 wrote it.
@@ -70,7 +94,7 @@ static std::vector<std::uint8_t> older(const Snapshot& p,int version,int late,co
     for(int s=0;s<16;++s)for(int g=0;g<md::global_page_count;++g)for(int c=0;c<8;++c)if(const int v=p.master_locks[s][g][c];v>=0){u8(s);u8(g*8+c);u8(v);++masters;}
     b[counts]=std::uint8_t(locks);b[counts+1]=std::uint8_t(locks>>8);b[counts+2]=std::uint8_t(masters);b[counts+3]=std::uint8_t(masters>>8);
     if(version>1){
-        u8(1);for(unsigned i=0;i<sizeof sound;++i)u8(reinterpret_cast<const std::uint8_t*>(&sound)[i]);
+        u8(1);for(unsigned i=0;i<whole_sound;++i)u8(reinterpret_cast<const std::uint8_t*>(&sound)[i]);
         u16(1);u8(7<<4|9);u8(0);
     }
     return b;

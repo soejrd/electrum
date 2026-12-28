@@ -9,8 +9,8 @@
 // Expects tr808_lane_table.h (lane ids and pot tables) to be included first.
 
 // Pot position -> engineering value, as 8W8's pot_value().
-inline float lane_pot(const Tr808Pot& p, int pot) {
-    const float t = float(pot) / 127.0f;
+inline float lane_pot(const Tr808Pot& p, float pot) {
+    const float t = pot / 127.0f;
     if (p.exp && p.min > 0.0f) return p.min * powf(p.max / p.min, t);
     return p.min + (p.max - p.min) * t;
 }
@@ -46,16 +46,16 @@ public:
         hit_gain_ = 1.0f; drive_ = 0.0f; dist_ = 0; level_ = 1.0f;
     }
 
-    // pots: raw 0..127 positions by Tr808Role. note_offset: semitones from the
+    // pots: 0..127 positions by Tr808Role, whole or with a fraction. note_offset: semitones from the
     // reference note (metal voices take it as a ratio). velocity 1..127.
-    void trigger(const int (&pots)[TR8_ROLES], float note_offset, int velocity) {
+    template <class Pot> void trigger(const Pot (&pots)[TR8_ROLES], float note_offset, int velocity) {
         const Tr808LaneSpec& s = tr808_lanes[id_];
-        const float tune = lane_pot(s.tune, pots[TR8_TUNE]);
-        const float decay = lane_pot(s.decay, pots[TR8_DEC]);
+        const float tune = lane_pot(s.tune, float(pots[TR8_TUNE]));
+        const float decay = lane_pot(s.decay, float(pots[TR8_DEC]));
         const float decay01 = float(pots[TR8_DEC]) / 127.0f;
-        drive_ = lane_pot(tr808_drive, pots[TR8_DRIV]);
-        level_ = lane_pot(tr808_level, pots[TR8_LEV]);
-        dist_ = pots[TR8_DIST] * 7 / 128;
+        drive_ = lane_pot(tr808_drive, float(pots[TR8_DRIV]));
+        level_ = lane_pot(tr808_level, float(pots[TR8_LEV]));
+        dist_ = int(pots[TR8_DIST] * 7 / 128);
         // 8W8 velocity line with Velocity (vel_depth) at its default, full depth.
         const int vi = velocity < 1 ? 1 : velocity > 127 ? 127 : velocity;
         const float vgain = tr808_full_velocity_gain * (float(vi) * (1.0f / 127.0f));

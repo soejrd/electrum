@@ -29,13 +29,14 @@ void Tr808::reset() { voice_->init(); }
 
 void Tr808::note_on(const Hit& hit, const Controls& base) {
     base_ = base;
-    int pots[TR8_ROLES]{};
+    float pots[TR8_ROLES]{};
     const Tr808LaneSpec& spec = tr808_lanes[lane_];
     for (unsigned c = 0; c < source_controls; ++c) {
         const Tr808Role role = spec.controls[c];
         if (role == TR8_NONE) continue;
         const int v = (hit.lock_mask & (1u << c)) ? hit.locks[c] : base[c];
-        pots[role] = v < 0 ? 0 : v > 127 ? 127 : v;
+        const float exact = float(v) + float(fine_[c]) * 0.01f;
+        pots[role] = exact > 127.0f ? 127.0f : exact;
     }
     voice_->trigger(pots, float(int(hit.trigger.note) - 60), hit.trigger.velocity);
 }

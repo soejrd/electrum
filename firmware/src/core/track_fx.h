@@ -55,21 +55,23 @@ class TrackFx {
     // with the mode gain folded in, about half the work of the SVF batches.
     float mb_[8]{},ma1_[8]{},ma2_[8]{},my1_[8]{},my2_[8]{},mx1_=0,mx2_=0;
     void modal_span(const float* excitation,float* wet,unsigned n);
-    FxValues filter_=filter_defaults,reson_=resonator_defaults;
+    FxSound filter_=exact(filter_defaults),reson_=exact(resonator_defaults);
+    float attack_step_=0,decay_step_=0;             // of the envelope, for each control point; from the tables when their knob moves
     unsigned clock_=0,write_=0,quiet_=0;
     int model_=0,fade_=0,note_=60,stage_=0;
     float envelope_=0,key_=0,damping_=1,allpass_=0,peak_=0;
     bool ringing_=false;
-    FxValues cached_filter_{},cached_reson_{};
+    FxSound cached_filter_{},cached_reson_{};
     int cached_note_=-1,cached_model_=-1;
     float cached_env_=-1,cached_key_=-999;
     float hp_hz_=1,lp_hz_=20000;
     bool hp_bypass_=true,lp_bypass_=true,lp_warm_=false;
     // Coefficient caches: resonance index, and the cutoffs the stages were set for.
-    int res_index_=-1,drive_index_=-1;float hp_root_=0,lp_root_=0,hp_scale_=1,lp_scale_=1,hp_set_=-1,lp_set_=-1;
+    float res_index_=-1,drive_index_=-1,hp_root_=0,lp_root_=0,hp_scale_=1,lp_scale_=1,hp_set_=-1,lp_set_=-1;
     unsigned envelope_delay_=0;
     float drive_amount_=0,drive_gain_=1,drive_makeup_=1;
     void coefficients();
+    void envelope_steps();
     void resonator_coefficients();
     void clear_resonator();
     float resonator(float,unsigned clock);
@@ -77,9 +79,13 @@ class TrackFx {
     void control_step();
     template<bool drive,bool low,bool high> unsigned filter_span(float*,unsigned);
 public:
-    TrackFx(){reset();}
+    TrackFx(){envelope_steps();reset();}
     void reset();
-    void controls(const FxValues& filter,const FxValues& reson){filter_=filter;reson_=reson;}
+    void controls(const FxValues& filter,const FxValues& reson){controls(exact(filter),exact(reson));}
+    void controls(const FxSound& filter,const FxSound& reson){
+        const bool steps=filter[4]!=filter_[4]||filter[5]!=filter_[5];
+        filter_=filter;reson_=reson;if(steps)envelope_steps();
+    }
     void trigger(int note);
     float process(float);
     // Split only for routing SRR between the resonator and filter. Call once

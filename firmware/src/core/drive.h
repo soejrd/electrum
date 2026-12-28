@@ -33,20 +33,20 @@ public:
         for(auto& p:p_)p=0;
         for(auto& q:q_)q=0;
     }
-    void controls(int drive,int bias,int tone,int type){
+    void controls(float drive,float bias,float tone,int type){
         if(!on_&&drive>0)reset();                          // nothing old rings when it comes on
         on_=drive>0;type_=type<0?0:type>=types?types-1:type;
         const Shape& s=shapes[type_];
-        const float d=float(drive)/127.f;
+        const float d=drive/127.f;
         gain_=s.least+(s.most-s.least)*d*d;
         pre_a_=pole(s.pre_hz);post_a_=pole(s.post_hz);
-        bias_=float(bias-64)/64.f*.4f;
-        const float at=float(drive)/16.f;const int i=int(at);
+        bias_=(bias-64)/64.f*.4f;
+        const float at=drive/16.f;const int i=int(at);
         const float db=level[type_][i]+(level[type_][i+1<points?i+1:i]-level[type_][i])*(at-float(i));
         out_=fast::exp2(db*(1/6.0206f))*(1+.8f*bias_*bias_);       // lopsided waves carry less
-        const int t=tone-64;tone_dark_=t<0;tone_on_=t!=0;
-        tone_a_=t<0?pole(20000.f*fast::exp2(float(t)*(5.6438562f/64.f))):pole(1000);
-        tone_g_=t<0?0:float(t)/32.f;tone_norm_=1/(1+tone_g_*.5f);
+        const float t=tone-64;tone_dark_=t<0;tone_on_=t!=0;
+        tone_a_=t<0?pole(20000.f*fast::exp2(t*(5.6438562f/64.f))):pole(1000);
+        tone_g_=t<0?0:t/32.f;tone_norm_=1/(1+tone_g_*.5f);
     }
     void process(float* io,unsigned n){
         if(on_)switch(type_){

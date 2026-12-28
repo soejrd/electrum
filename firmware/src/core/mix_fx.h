@@ -9,18 +9,21 @@ namespace md {
 // All storage is prepared at construction. Audio processing never allocates.
 // The FX page of a track: SRR -> BITS -> DRIVE (type, bias) -> TONE.
 class TrackInsert {
-    float held_=0; unsigned remaining_=0,period_=1;float levels_=0,inv_levels_=0;
+    float held_=0,remaining_=0,period_=1,levels_=0,inv_levels_=0;
     Drive drive_;
 public:
     void reset(){held_=0;remaining_=0;drive_.reset();}
-    void controls(const FxValues& v){
-        period_=v[0]?1+unsigned(v[0]*v[0]/127):1;
+    void controls(const FxValues& v){controls(exact(v));}
+    void controls(const FxSound& v){
+        // Samples each one is held for: whole at the whole values, in between with a fraction that carries over.
+        const int srr=int(v[0]);const float part=v[0]-float(srr);const auto hold=[](int n){return float(1+n*n/127);};
+        period_=hold(srr);if(part>0)period_+=(hold(srr+1)-period_)*part;
         levels_=v[7]?std::exp2(std::max(1.f,15-13*v[7]/127.f)):0;   // v 1..127 = 15..2 bits of magnitude
         inv_levels_=levels_>0?1/levels_:0;
-        drive_.controls(v[1],v[2],v[5],v[6]);
+        drive_.controls(v[1],v[2],v[5],int(v[6]));
     }
     float reduce(float x){
-        if(period_>1){if(!remaining_){held_=x;remaining_=period_;}--remaining_;x=held_;}
+        if(period_>1){if(remaining_<1){held_=x;remaining_+=period_;}--remaining_;x=held_;}
         else {held_=x;remaining_=0;}
         if(levels_>0)x=std::round(x*levels_)*inv_levels_;
         return x;
@@ -41,7 +44,7 @@ class MasterDrive {
     float gain_=1,norm_=1,prev_=0;bool on_=false;
 public:
     void reset(){prev_=0;}
-    void controls(int drive){on_=drive!=0;gain_=1+15*drive/127.f;norm_=1/std::sqrt(gain_);}
+    void controls(float drive){on_=drive!=0;gain_=1+15*drive/127.f;norm_=1/std::sqrt(gain_);}
     void process(float* io,unsigned n){
         if(!on_)return;
         const float gain=gain_,norm=norm_;float prev=prev_;
@@ -58,7 +61,7 @@ class Lfo {
     // the slowest rate). Integer steps keep double-precision math off the
     // Seed's per-sample path; the wave converts the top 32 bits to float.
     static constexpr int64_t one=int64_t(1)<<40;
-    FxValues values_=lfo_defaults;
+    FxSound values_=exact(lfo_defaults);
     int64_t phase_=0,increment_=0;uint64_t travel_=0;
     float held_=0,random_value_=0,previous_random_=0,fade_=1,fade_delta_=0;
     uint32_t random_=1; bool active_=true;
@@ -71,7 +74,7 @@ class Lfo {
     static float turns(int64_t phase){return float(uint32_t(uint64_t(phase)>>8))*(1.f/4294967296.f);}
     float wave_at(int64_t phase,float previous,float random)const{
         float p=turns(phase);
-        switch(values_[4]){
+        switch(int(values_[4])){
         case 1:return fast::sin_turns(p);
         case 2:return p<.5f?1.f:-1.f;
         case 3:return 1-2*p;
@@ -82,7 +85,7 @@ class Lfo {
         }
     }
     float wave()const{return wave_at(phase_,previous_random_,random_value_);}
-    int64_t start()const{return values_[4]==6?0:int64_t(values_[5])<<33;}   // SPH/128 of a cycle
+    int64_t start()const{return values_[4]==6?0:int64_t(double(values_[5])*double(int64_t(1)<<33));}   // SPH/128 of a cycle
     void step(){
         if(active_){
             int64_t next=phase_+increment_;if(next<0||next>=one){previous_random_=random_value_;random_value_=next_random();}
@@ -121,18 +124,19 @@ class Lfo {
     void freeze(){catch_up();}
 public:
     void reset(unsigned seed=1){phase_=0;travel_=0;held_=0;fade_=1;active_=values_[6]<3;random_=seed?seed:1;previous_random_=random_value_=next_random();ticked_=last_valid_=false;pending_=0;}
-    void controls(const FxValues& v,int bpm){
+    void controls(const FxValues& v,int bpm){controls(exact(v),bpm);}
+    void controls(const FxSound& v,int bpm){
         freeze();
         if(v[6]!=values_[6])active_=v[6]<3;
-        values_=v;int speed=v[0]-64;
-        increment_=int64_t(std::llround(double(speed)*(1u<<(v[1]%12))*(v[1]<12?bpm:120)/(60.0*512*44100)*double(one)));
-        int f=v[2]-64;float seconds=.01f*std::pow(1000.f,std::abs(f)/64.f);
-        fade_delta_=f?float((f<0?1:-1)/(seconds*44100)):0;
-        if(!f)fade_=1;
+        values_=v;const float speed=v[0]-64;const int factor=int(v[1]);
+        increment_=int64_t(std::llround(double(speed)*(1u<<(factor%12))*(factor<12?bpm:120)/(60.0*512*44100)*double(one)));
+        const float f=v[2]-64;float seconds=.01f*std::pow(1000.f,std::abs(f)/64.f);
+        fade_delta_=f!=0?float((f<0?1:-1)/(seconds*44100)):0;
+        if(f==0)fade_=1;
     }
     void trigger(){
         freeze();
-        int mode=values_[6];if(mode==1||mode==3||mode==4){phase_=start();travel_=0;active_=true;}
+        const int mode=int(values_[6]);if(mode==1||mode==3||mode==4){phase_=start();travel_=0;active_=true;}
         if(mode==2)held_=wave();
         fade_=values_[2]<64?0:1;
     }
@@ -153,9 +157,9 @@ class StereoTone {
     float hp_[2]{},lp_[2]{},hc_=0,lc_=1;bool high_open_=true,low_open_=true;
 public:
     void reset(){std::fill_n(hp_,2,0);std::fill_n(lp_,2,0);}
-    void controls(int hp,int lp){
+    void controls(float hp,float lp){
         high_open_=hp==0;low_open_=lp==127;
-        auto coefficient=[](int v){return 1-std::exp(-6.2831853f*(20*std::pow(1000.f,v/127.f))/44100);};
+        auto coefficient=[](float v){return 1-std::exp(-6.2831853f*(20*std::pow(1000.f,v/127.f))/44100);};
         hc_=coefficient(hp);lc_=coefficient(lp);
     }
     float process(float x,int channel){hp_[channel]+=hc_*(x-hp_[channel]);if(!high_open_)x-=hp_[channel];lp_[channel]+=lc_*(x-lp_[channel]);return low_open_?x:lp_[channel];}
@@ -224,15 +228,16 @@ class MasterProcessor {
     MasterDrive drive_,drive_right_;
 public:
     void reset(){envelope_=filtered_=0;drive_.reset();drive_right_.reset();}
-    void controls(const FxValues& master,const FxValues& comp){
+    void controls(const FxValues& master,const FxValues& comp){controls(exact(master),exact(comp));}
+    void controls(const FxSound& master,const FxSound& comp){
         drive_.controls(master[1]);drive_right_=drive_;
         threshold_=std::pow(10.f,(-60+60*comp[0]/127.f)/20);
         attack_=std::exp(-1.f/(44100*.0001f*std::pow(1000.f,comp[1]/127.f)));
         release_=std::exp(-1.f/(44100*.01f*std::pow(300.f,comp[2]/127.f)));
-        constexpr float ratios[]={1.5f,2,3,4,6,8,16,20};ratio_=ratios[comp[4]];
+        constexpr float ratios[]={1.5f,2,3,4,6,8,16,20};ratio_=ratios[int(comp[4])];
         inv_threshold_=1/threshold_;exponent_=1/ratio_-1;
         makeup_=std::pow(10.f,24*comp[3]/127.f/20);mix_=comp[7]/127.f;
-        filter_=float(comp[6]-64);coefficient_=1-std::exp(-6.2831853f*(20*std::pow(500.f,std::abs(filter_)/64))/44100);
+        filter_=comp[6]-64;coefficient_=1-std::exp(-6.2831853f*(20*std::pow(500.f,std::abs(filter_)/64))/44100);
     }
     void process(float& l,float& r,float sidechain,bool external){
         drive_.process(&l,1);drive_right_.process(&r,1);

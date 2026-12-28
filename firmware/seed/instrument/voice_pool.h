@@ -64,7 +64,9 @@ struct SoundGrid : StepGrid<md::max_steps> {
     static constexpr unsigned pages=md::track_page_count;     // FILTER RESONATOR AMP FX LFO1 LFO2 LEVEL
     struct Locks {   // in the slower memory: only hits read them. Not set here, that memory starts later
         std::atomic<std::uint32_t> source[tracks][steps][2],trigger[tracks][steps][2],page[tracks][steps][pages][2],master[steps][md::global_page_count][2];   // four values each, 255 = not locked
+        std::atomic<std::uint32_t> source_fine[tracks][steps][2],page_fine[tracks][steps][pages][2],master_fine[steps][md::global_page_count][2];   // hundredths of those locks
         std::atomic<std::uint8_t> has[tracks][steps];         // one bit for each page that has a lock on this step
+        std::atomic<std::uint8_t> fine[tracks][steps];        // one bit for each page with hundredths in its locks, the highest for SOURCE; without them nothing more is read
         std::atomic<std::uint8_t> guest[tracks][steps];       // a preset lock with another machine: its voice, from 1
     };
     struct Slow { alignas(64) unsigned char room[large_count-large_fast][large_bytes]; Locks locks[2]; alignas(64) unsigned char filter[tracks][(sizeof(md::TrackFx)+63)/64*64]; float punch[md::PunchFx::floats]; };
@@ -74,7 +76,9 @@ struct SoundGrid : StepGrid<md::max_steps> {
         std::atomic<std::uint32_t> source[tracks][2]{};        // eight controls
         std::atomic<std::uint32_t> fine[tracks][2]{};          // hundredths on top of them
         std::atomic<std::uint32_t> page[tracks][pages][2]{};   // the other pages
-        std::atomic<std::uint32_t> master[md::global_page_count][2]{};
+        std::atomic<std::uint32_t> page_fine[tracks][pages][2]{};
+        std::atomic<std::uint8_t> fine_pages[tracks]{};        // which of those pages have any
+        std::atomic<std::uint32_t> master[md::global_page_count][2]{},master_fine[md::global_page_count][2]{};
         std::atomic<std::uint32_t> trigger[tracks][2]{};       // the TRIGGER page; VEL is in the grid
         SharedTiming timing;
         std::atomic<std::uint32_t> version{0};                 // counts changes of the values above and of the shared locks
@@ -101,11 +105,10 @@ struct SoundGrid : StepGrid<md::max_steps> {
         }
         for(auto& l:locks)for(unsigned t=0;t<tracks;++t)for(unsigned i=0;i<steps;++i){
             for(int w=0;w<2;++w){l.trigger[t][i][w].store(~0u,std::memory_order_relaxed);l.source[t][i][w].store(~0u,std::memory_order_relaxed);for(auto& g:l.page[t][i])g[w].store(~0u,std::memory_order_relaxed);}
-            l.has[t][i].store(0,std::memory_order_relaxed);l.guest[t][i].store(0,std::memory_order_relaxed);
+            for(int w=0;w<2;++w){l.source_fine[t][i][w].store(0,std::memory_order_relaxed);for(auto& g:l.page_fine[t][i])g[w].store(0,std::memory_order_relaxed);if(!t)for(auto& g:l.master_fine[i])g[w].store(0,std::memory_order_relaxed);}
+            l.has[t][i].store(0,std::memory_order_relaxed);l.fine[t][i].store(0,std::memory_order_relaxed);l.guest[t][i].store(0,std::memory_order_relaxed);
         }
     }
-    // The Machinedrum's own machines: they take fractions of a control.
-    static bool is_md_voice(int id){return id!=2&&id<md::tr808_first&&id!=md::bohm_index&&md::mono_models[id]<0;}
     // A page of the snapshot by its number here.
     template<class Track> static auto* base_of(Track& k,unsigned page){
         switch(page){case 0:return &k.filter_base[0];case 1:return &k.resonator_base[0];case 2:return &k.amp_base[0];default:return &k.extra_base[page-3][0];}
@@ -113,15 +116,14 @@ struct SoundGrid : StepGrid<md::max_steps> {
     template<class Step> static auto* lock_of(Step& s,unsigned page){
         switch(page){case 0:return &s.filter_locks[0];case 1:return &s.resonator_locks[0];case 2:return &s.amp_locks[0];default:return &s.extra_locks[page-3][0];}
     }
+    // The Machinedrum's own machines.
+    static bool is_md_voice(int id){return id!=2&&id<md::tr808_first&&id!=md::bohm_index&&md::mono_models[id]<0;}
     unsigned live_side() const {return live.load(std::memory_order_acquire);}
     // Main loop. False when a voice has to wait until the callback lets go of another; then call it again.
     // The pool has the sounds of the preset locks.
     bool load(unsigned side,const md::InstrumentSnapshot& p,const SoundPool* pool=nullptr){
         bool whole=true;
-        for(unsigned g=0;g<md::global_page_count;++g){
-            store(sounds[side].master[g],p.master_base[g]);
-            for(unsigned i=0;i<steps;++i)store(locks[side].master[i][g],p.master_locks[i][g]);
-        }
+        shared(side,p);for(unsigned i=0;i<steps;++i)shared(side,p,i);
         for(unsigned t=0;t<tracks;++t){
             const auto& k=p.tracks[t];
             Voice* const now=sounds[side].voice[t].load(std::memory_order_relaxed);
@@ -131,34 +133,51 @@ struct SoundGrid : StepGrid<md::max_steps> {
                 if(!v){whole=false;continue;}
                 put(side,t,v);
             }
-            auto& s=sounds[side];auto& own=locks[side];
-            store(s.source[t],k.source_base);{int v[8];std::copy_n(k.source_fine,8,v);store(s.fine[t],v);}for(unsigned g=0;g<pages;++g)store(s.page[t][g],base_of(k,g));store(s.trigger[t],k.trigger_base);
-            for(unsigned i=0;i<steps;++i){
-                const auto& step=k.steps[i];
-                store(own.trigger[t][i],step.trigger_locks);
-                const PackedSound* const sound=pool?pool->get(step.sound):nullptr;
-                std::uint8_t has=sound?(1<<(pages-1))-1:0;
-                for(unsigned g=0;g<pages;++g){
-                    int v[8];const auto* const l=lock_of(step,g);
-                    for(int c=0;c<8;++c){v[c]=l[c]<0&&sound&&g<pages-1?sound->value[1+g][c]:l[c];if(v[c]>=0)has|=std::uint8_t(1<<g);}
-                    store(own.page[t][i][g],v);
-                }
-                own.has[t][i].store(has,std::memory_order_relaxed);
-                if(!sound){store(own.source[t][i],step.source_locks);invite(side,t,i,nullptr);continue;}
-                int all[8];for(int c=0;c<8;++c)all[c]=step.source_locks[c]<0?sound->value[0][c]:step.source_locks[c];
-                const int machine=machine_of(sound->machine);
-                Voice* v=nullptr;
-                if(machine!=k.machine){
-                    v=find(t,machine);
-                    if(!v)v=build(machine,all);
-                    if(!v){whole=false;continue;}
-                }
-                store(own.source[t][i],all);invite(side,t,i,v);
-            }
+            values(side,t,k);
+            for(unsigned i=0;i<steps;++i)whole&=step(side,t,i,k,pool);
         }
-        sounds[side].version.fetch_add(1,std::memory_order_release);
+        changed(side);
         return whole;
     }
+    // The parts of load(), for one value that was turned: far less to write than a pattern. Then changed(). Not while load() waits for a voice.
+    void values(unsigned side,unsigned t,const md::TrackSnapshot& k){
+        auto& s=sounds[side];unsigned some=0;
+        store(s.source[t],k.source_base);store(s.fine[t],k.source_fine);
+        for(unsigned g=0;g<pages;++g){store(s.page[t][g],base_of(k,g));store(s.page_fine[t][g],k.page_fine[g]);some|=unsigned(any(k.page_fine[g]))<<g;}
+        s.fine_pages[t].store(std::uint8_t(some),std::memory_order_relaxed);store(s.trigger[t],k.trigger_base);
+    }
+    void shared(unsigned side,const md::InstrumentSnapshot& p){for(unsigned g=0;g<md::global_page_count;++g){store(sounds[side].master[g],p.master_base[g]);store(sounds[side].master_fine[g],p.master_fine[g]);}}
+    void shared(unsigned side,const md::InstrumentSnapshot& p,unsigned i){for(unsigned g=0;g<md::global_page_count;++g){store(locks[side].master[i][g],p.master_locks[i][g]);store(locks[side].master_fine[i][g],p.master_lock_fine[i][g]);}}
+    bool step(unsigned side,unsigned t,unsigned i,const md::TrackSnapshot& k,const SoundPool* pool){
+        auto& own=locks[side];const auto& step=k.steps[i];
+        store(own.trigger[t][i],step.trigger_locks);
+        const PackedSound* const sound=pool?pool->get(step.sound):nullptr;
+        std::uint8_t has=sound?(1<<(pages-1))-1:0,fine=0;
+        for(unsigned g=0;g<pages;++g){
+            int v[8],f[8]{};const auto* const l=lock_of(step,g);
+            for(int c=0;c<8;++c){
+                const bool from=l[c]<0&&sound&&g<pages-1;
+                v[c]=from?sound->value[1+g][c]:l[c];f[c]=from?sound->fine[1+g][c]:step.page_lock_fine[g][c];
+                if(v[c]>=0)has|=std::uint8_t(1<<g);
+                if(f[c])fine|=std::uint8_t(1<<g);
+            }
+            store(own.page[t][i][g],v);if(fine>>g&1)store(own.page_fine[t][i][g],f);
+        }
+        own.has[t][i].store(has,std::memory_order_relaxed);
+        int all[8],part[8];
+        for(int c=0;c<8;++c){const bool from=step.source_locks[c]<0&&sound;all[c]=from?sound->value[0][c]:step.source_locks[c];part[c]=from?sound->fine[0][c]:step.source_lock_fine[c];}
+        if(any(part)){fine|=128;store(own.source_fine[t][i],part);}
+        own.fine[t][i].store(fine,std::memory_order_relaxed);
+        Voice* v=nullptr;
+        if(sound)if(const int machine=machine_of(sound->machine);machine!=k.machine){
+            v=find(t,machine);
+            if(!v)v=build(machine,all);
+            if(!v)return false;
+        }
+        store(own.source[t][i],all);invite(side,t,i,v);
+        return true;
+    }
+    void changed(unsigned side){sounds[side].version.fetch_add(1,std::memory_order_release);}
     void unload(unsigned side){for(unsigned t=0;t<tracks;++t){put(side,t,nullptr);for(unsigned i=0;i<steps;++i)invite(side,t,i,nullptr);}}
     // The voice for a hit, and whether a voice that rings still belongs to the track.
     Voice* at(unsigned side,unsigned t,unsigned step){
@@ -177,6 +196,7 @@ private:
     Voice voices_[small_count+large_count];
     std::atomic<std::uint8_t> guests_[2][tracks]{};           // how many steps have a guest: most often none, and then nothing has to look
 
+    template<class Value> static bool any(const Value (&v)[8]){for(int c=0;c<8;++c)if(v[c])return true;return false;}
     template<class Value> static void store(std::atomic<std::uint32_t> (&to)[2],const Value* from){
         std::uint8_t b[8];for(int c=0;c<8;++c)b[c]=from[c]<0?255:std::uint8_t(std::min<int>(from[c],254));
         std::uint32_t w[2];std::memcpy(w,b,8);

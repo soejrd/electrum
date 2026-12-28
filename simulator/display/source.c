@@ -83,14 +83,20 @@ static void number(uint8_t *fb,int centre,int y,unsigned value,int on) {
 static void parameter_text(uint8_t *fb,int centre,int y,const char *label,int on) {
     textp(fb,centre-textp_width(label)/2,y,label,on);
 }
+/* The hundredths of the edited value, or -1 when it is a whole one (byte 91). */
+static int hundredths(const uint8_t *s){return s[0]>=6&&s[91]>=1&&s[91]<=100?s[91]-1:-1;}
+static int exact_string(unsigned value,int minus,char label[9]){
+    int n=0;if(minus)label[n++]='-';
+    n+=number_string(value/100,label+n);label[n++]='.';label[n++]=(char)('0'+value/10%10);label[n++]=(char)('0'+value%10);label[n]=0;return n;
+}
 static void frequency(uint8_t *fb,int centre,int y,unsigned hz,int on) {
     if(hz==65535){parameter_text(fb,centre,y,"OPEN",on);return;}
     char label[7],digits[4];int n=0;
     if(hz<1000){n=number_string(hz,digits);for(int i=0;i<n;i++)label[i]=digits[i];label[n++]='H';label[n++]='Z';}
     else {
-        unsigned tenths=(hz+50)/100;n=number_string(tenths/10,digits);
+        unsigned parts=(hz+5)/10;n=number_string(parts/100,digits);
         for(int i=0;i<n;i++)label[i]=digits[i];
-        label[n++]='K';label[n++]=(char)('0'+tenths%10);
+        label[n++]='K';label[n++]=(char)('0'+parts/10%10);label[n++]=(char)('0'+parts%10);
     }
     label[n]=0;parameter_text(fb,centre,y,label,on);
 }
@@ -184,6 +190,12 @@ static void mixer_bars(uint8_t *fb,const uint8_t *s,int view){
         int height=(int)value*40/127;
         rect(fb,x,57-height,5,height,1);
         if(s[8]&&(s[9]&(1u<<i)))invert(fb,x,15,5,42);
+        if(selected&&hundredths(s)>=0){
+            char label[9];exact_string(value*100+(unsigned)hundredths(s),0,label);
+            int width=textp_width(label)+3,left=x+2-width/2;if(left+width>128)left=128-width;
+            rrect(fb,left,58,width,6,1);textp(fb,left+2,59,label,0);
+            continue;
+        }
         int hx=x-4<115?x-4:115;
         if(selected)rrect(fb,hx,58,13,6,1);
         number(fb,selected&&i==7?hx+6:x+2,59,selected?value:(unsigned)(i+1+(view==MD_VIEW_MIXER2?8:0)),!selected);
@@ -195,6 +207,23 @@ static const char *const long_names[][2]={{"PTCH","PITCH"},{"DEC","DECAY"},{"NOI
 static const char *long_label(const char *label){
     for(unsigned i=0;i<sizeof long_names/sizeof *long_names;i++)if(same_text(label,long_names[i][0]))return long_names[i][1];
     return label;
+}
+/* The label under the edited dial, as wide as it needs to be. */
+static void edited_label(uint8_t *fb,int control,const char *label){
+    int cx=32+(control%4)*27,y=control<4?31:59,width=imax(24,textp_width(label)+3),left=cx-width/2;
+    if(left+width>128)left=128-width;
+    rect(fb,left-1,y-1,width+1<=128-left+1?width+2:width+1,6,0);rrect(fb,left,y-1,width,6,1);textp(fb,left+(width-textp_width(label)+1)/2,y,label,0);
+}
+/* A value with hundredths; the signed ones count from the middle. FILTER and AMP show some in Hz instead. */
+static void exact_label(uint8_t *fb,const uint8_t *s,int view){
+    int i=s[6],part=hundredths(s);char label[12]={0};
+    if(part<0||i>7||view==MD_VIEW_MIXER1||view==MD_VIEW_MIXER2)return;
+    if((view==MD_VIEW_FILTER&&(i==4||i==5))||(view==MD_VIEW_AMP&&i==4))return;
+    int value=(s[5]>127?127:s[5])*100+part,centred=(view==MD_VIEW_FILTER&&i==7)||((view==MD_VIEW_LFO1||view==MD_VIEW_LFO2)&&(i==0||i==2||i==7))||
+        (view==MD_VIEW_COMPRESSOR&&i==6)||(view==MD_VIEW_DELAY&&i==2)||(view==MD_VIEW_FX&&(i==1||i==2));
+    if(centred)value-=6400;
+    if(view==MD_VIEW_FX&&i==7)value=1600-value*15/127;      /* BITS */
+    exact_string((unsigned)(value<0?-value:value),value<0,label);if(view==MD_VIEW_FX&&i==7)scat(label,"B");edited_label(fb,i,label);
 }
 static int view_of(const uint8_t *s){return s[0]>=4?s[40]:(s[0]==3 && s[39]==1?MD_VIEW_TRIGGER:MD_VIEW_SOURCE);}
 static int machine_of(const uint8_t *s){int machine=-1;for(int m=0;m<(int)(sizeof machines / sizeof machines[0]);m++) if(machines[m].id==s[3])machine=m;return machine;}
@@ -292,7 +321,7 @@ static int render_view(const uint8_t *s,uint8_t *fb) {
         else if(selected && view==MD_VIEW_AMP && i==4){
             unsigned division=s[52]|((unsigned)s[53]<<8);
             if(division){char label[7];int n=0;char digits[4];do{digits[n++]=(char)('0'+division%10);division/=10;}while(division&&n<4);label[0]='1';label[1]='/';for(int j=0;j<n;++j)label[2+j]=digits[n-1-j];label[2+n]=0;parameter_text(fb,cx,y,label,!selected);}
-            else {unsigned hz=s[50]|((unsigned)s[51]<<8);if(hz<10){char label[]={(char)('0'+hz),'.',(char)('0'+s[41]%10),'H','Z',0};parameter_text(fb,cx,y,label,!selected);}else frequency(fb,cx,y,hz,!selected);}
+            else {unsigned hz=s[50]|((unsigned)s[51]<<8);if(hz<10){char label[]={(char)('0'+hz),'.',(char)('0'+s[41]/10%10),(char)('0'+s[41]%10),'H','Z',0};edited_label(fb,i,label);}else frequency(fb,cx,y,hz,!selected);}
         }
         else if(selected && view==MD_VIEW_FILTER && (i==4||i==5) && s[0]>=5){
             int offset=50+(i-4)*2;unsigned hz=s[offset]|((unsigned)s[offset+1]<<8);
@@ -304,10 +333,6 @@ static int render_view(const uint8_t *s,uint8_t *fb) {
             if(depth<0)rect(fb,cx-8,y+2,3,1,0);
         }
         else if(selected&&view==MD_VIEW_DELAY&&i==0)number(fb,cx,y,s[5],0);
-        else if(selected && view==MD_VIEW_SOURCE && s[0]>=6 && s[50]>=1 && s[50]<=100){
-            char label[8];int n=number_string(s[5]>127?127:s[5],label);
-            label[n++]='.';label[n++]=(char)('0'+(s[50]-1)/10);label[n++]=(char)('0'+(s[50]-1)%10);label[n]=0;parameter_text(fb,cx,y,label,0);
-        }
         else if(selected) number(fb,cx,y,s[5]>127?127:s[5],0);
         else parameter_text(fb,cx,y,label,1);
         if(s[8] && (s[9]&(1u<<i)) && !composed_view(s,shown)) {
@@ -343,6 +368,7 @@ static void compose_pages(uint8_t *fb,const uint8_t *s){
         if(i>=tiles)tile=-1;
         if(tile>=0)invert(fb,20+(tile%4)*27,tile<4?11:39,24,19);
     }
+    exact_label(fb,s,view);
     toast_overlay(fb,s);
 }
 /* Overlay composition is independent of the underlying view. */

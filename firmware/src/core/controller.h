@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 #include <cctype>
+#include "fine_controls.h"
 #include "knob_speed.h"
 #include "instrument.h"
 #include "seq_editor.h"
@@ -754,11 +755,42 @@ public:
     // Whether the last encoder() turned a value with many steps, rather than a list, a window or a cursor.
     bool fine() const {return fine_;}
     int knob_speed() const {return knob_speed_;}
-    // The track whose own SOURCE value encoder(control) would turn, or -1: another page, a window, a step that is held.
-    int source_turn(int session,int control) const {
-        if(page_!=View::Source||has_window(session)||control<0||control>7||holds_[session][int(Button::Shift)].down)return -1;
-        for(int s=0;s<page_steps;++s)if(holds_[session][7+s].down&&!holds_[session][7+s].selection)return -1;
-        return selected_;
+    // Whether this control has hundredths where it is now: then turn() moves it instead of encoder(). SHIFT turns whole steps.
+    bool exact(int session,int control) const {
+        if(session<0||session>=16||control<0||control>7||has_window(session)||holds_[session][int(Button::Shift)].down)return false;
+        const int at=place(control);
+        switch(dials()){
+            case Dials::Source:return fine_controls[instrument_.look().tracks[selected_].machine]>>control&1;
+            case Dials::Fx:return fx_fine(at/8,at%8);
+            case Dials::Master:return !(page_==View::Master&&control>=4)&&master_fine(at/8,at%8);
+            default:return false;
+        }
+    }
+    // So many hundredths up or down: the base, or the locks of the steps that are held.
+    bool turn(int session,int control,int hundredths,double now){
+        if(!exact(session,control))return false;
+        last_now_=now;settle_boot(now);fine_=false;point(control,now);
+        if(!hundredths)return true;
+        const Dials kind=dials();const bool mixer=page_==View::Mixer1||page_==View::Mixer2;
+        const int track=mixer?(page_==View::Mixer2?8:0)+control:selected_,at=place(control);
+        const CommandKind lock=kind==Dials::Master?CommandKind::MasterFineLock:kind==Dials::Fx?CommandKind::FxFineLock:CommandKind::SourceFineLock;
+        const CommandKind base=kind==Dials::Master?CommandKind::MasterFine:kind==Dials::Fx?CommandKind::FxFine:CommandKind::SourceFine;
+        auto& holds=holds_[session];bool edited=false,done=true;
+        if(recording_&&!holds[int(Button::Track)].down)for(int s=0;s<page_steps;++s){
+            auto& h=holds[7+s];if(!h.down||h.selection)continue;
+            h.edited=edited=true;done&=instrument_.input({lock,mixer?track:h.track,h.page*page_steps+s,at,hundredths});
+        }
+        return edited?done:instrument_.input({base,track,0,at,hundredths});
+    }
+    enum class Dials{None,Source,Trigger,Fx,Master};
+    Dials dials() const {        // what the eight knobs of this page turn
+        switch(page_){
+            case View::Source:return Dials::Source;
+            case View::Trigger:return Dials::Trigger;
+            case View::Filter:case View::Resonator:case View::Amp:case View::Fx:case View::Lfo1:case View::Lfo2:case View::Mixer1:case View::Mixer2:return Dials::Fx;
+            case View::Master:case View::Compressor:case View::Delay:case View::Reverb:return Dials::Master;
+            default:return Dials::None;
+        }
     }
     bool live() const {return live_;}
     bool quantize() const {return quantize_;}
