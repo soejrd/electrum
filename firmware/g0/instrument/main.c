@@ -99,7 +99,7 @@ static void pot(void){
     static uint32_t told=5000,told_pot_at,read_at;
     if(ms()-read_at<12)return;
     read_at=ms();
-    const int raw=(int)adc(0)-24; const uint32_t v=raw<=0?1000u:raw>=4047?0:1000u-(uint32_t)raw*1000u/4047u;
+    const int raw=(int)adc(0)-60; const uint32_t v=raw<=0?1000u:raw>=3975?0:1000u-(uint32_t)raw*1000u/3975u;
     const uint32_t off=v>told?v-told:told-v; const int fresh=off>=3||(off&&(v==0||v==1000));
     if(!fresh&&ms()-told_pot_at<250)return;
     if(fresh){ if(told<=1000&&off>=10)touched_at=ms(); told=v; }
