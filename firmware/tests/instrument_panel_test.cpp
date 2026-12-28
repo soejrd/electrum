@@ -120,10 +120,28 @@ static void overload(){
 static void knobs(){
     Panel p;const auto& k=p.session->instrument().look().tracks[0];p.tap(1);p.tap(SYNTH);
     const int before=k.source_base[3];
-    for(int i=0;i<5;++i)p.session->encoder(3,1,p.now);
+    for(int i=0;i<5;++i){p.now+=.12;p.session->encoder(3,1,p.now);}
     assert(k.source_base[3]==std::min(127,before+5)&&p.screen()[6]==3);
-    for(int i=0;i<3;++i)p.session->encoder(3,-1,p.now);
+    for(int i=0;i<3;++i){p.now+=.12;p.session->encoder(3,-1,p.now);}
     assert(k.source_base[3]==std::min(127,before+5)-3);
+    // Slowly one step a click; fast much more, and exact again after a rest; pressed at least four; a list never speeds up.
+    const auto travel=[&](int control,int clicks,double gap,bool push){
+        auto& v=k.source_base[control];for(int i=0;i<200;++i){p.now+=.2;p.session->encoder(control,-1,p.now);}assert(v==0);
+        std::uint64_t held=push?1ull<<(45+control):0;p.now+=.5;p.session->held(held,p.now);
+        for(int i=0;i<clicks;++i){p.now+=gap;p.session->encoder(control,1,p.now);}
+        p.session->held(0,p.now);return int(v);
+    };
+    assert(travel(3,12,.12,false)==12);
+    const int brisk=travel(3,12,.04,false),quick=travel(3,12,.02,false);
+    assert(brisk>18&&brisk<50&&quick>50&&quick>brisk);
+    assert(travel(3,12,.12,true)==48);
+    p.tap(TRIGGER);
+    const auto list=[&](double gap){
+        for(int i=0;i<200;++i){p.now+=.2;p.session->encoder(3,-1,p.now);}const int start=k.trigger_base[3];p.now+=.5;
+        for(int i=0;i<4;++i){p.now+=gap;p.session->encoder(3,1,p.now);}return int(k.trigger_base[3])-start;
+    };
+    {const int slow=list(.2);assert(slow>0&&list(.012)==slow);}
+    p.tap(SYNTH);
     const auto trigs=p.trigs(0);for(int sw=45;sw<=53;++sw)p.tap(sw);
     assert(p.trigs(0)==trigs&&!p.session->instrument().playing());
     p.session->restarted(p.now);assert(p.screen()[99]!=34);p.run(4.2);assert(p.screen()[99]==34);p.run(2);assert(p.screen()[99]!=34);

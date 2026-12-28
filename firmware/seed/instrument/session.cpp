@@ -565,6 +565,14 @@ void PanelSession::turn(int control,int direction,double now){
     const unsigned before=instrument_.edits();
     for(int n=0;n<8&&instrument_.edits()==before;++n)controller_.encoder(0,control,direction,now);   // a short list takes eight clicks for one step
 }
+void PanelSession::encoder(int control,int clicks,double now){
+    if(control<0||control>8||!clicks)return;
+    const int way=clicks>0?1:-1,count=std::abs(clicks);
+    const int steps=std::abs(knob_speed_[control].steps(clicks,held_>>(SW_PUSH_A+control)&1,now));
+    controller_.encoder(0,control,way,now);
+    const int all=controller_.fine()?steps:count;
+    for(int i=1;i<all;++i)controller_.encoder(0,control,way,now);
+}
 void PanelSession::nudge(int sw,double now){
     if(arrow_knob_){
         const int count=knobs(now),page=controller_.view(0,now).page;

@@ -62,6 +62,7 @@ static int knob_turned[9] = {};  // quarters not used yet
 static std::int32_t knob_total[9] = {};
 static bool knobs_known = false; // the first report after a silence only sets the counts
 static std::uint64_t pushes = 0; // as switches 45 to 53
+static unsigned push_total[9] = {};
 static int hex(char c) { return c >= '0' && c <= '9' ? c - '0' : c >= 'A' && c <= 'F' ? c - 'A' + 10 : -1; }
 static std::uint32_t damaged = 0;
 // "!k", two digits for each of the nine counts, three for the pushes, then the check over those 21.
@@ -80,7 +81,9 @@ static bool knob_line(const char* text) {
         knob_count[i] = count; knob_turned[i] += by; knob_total[i] += by;
     }
     knobs_known = true;
-    pushes = std::uint64_t((v[18] << 8 | v[19] << 4 | v[20]) & 0x1FF) << 45;
+    const std::uint64_t fresh = std::uint64_t((v[18] << 8 | v[19] << 4 | v[20]) & 0x1FF) << 45;
+    for(int i = 0; i < 9; ++i) push_total[i] += unsigned((fresh & ~pushes) >> (45 + i) & 1);
+    pushes = fresh;
     return true;
 }
 // "!c", where the panel chip had stopped (0: nowhere) and why it started (its RCC_CSR), eight digits each: once after every start of it.
@@ -173,6 +176,8 @@ static void show_state(const PanelSession& session, double now) { // for tests f
                    unsigned(screen[10] | screen[11] << 8) / 10, unsigned(screen[40]), unsigned(screen[45]), session.volume(), codes);
     Log::PrintLine("knobs| %d %d %d %d  %d %d %d %d  %d quarters  pushes %03X", int(knob_total[0]), int(knob_total[1]), int(knob_total[2]), int(knob_total[3]), int(knob_total[4]),
                    int(knob_total[5]), int(knob_total[6]), int(knob_total[7]), int(knob_total[8]), unsigned(pushes >> 45));
+    seed.DelayMs(5);
+    Log::PrintLine("pressed| %u %u %u %u  %u %u %u %u  %u times", push_total[0], push_total[1], push_total[2], push_total[3], push_total[4], push_total[5], push_total[6], push_total[7], push_total[8]);
     const auto& c = session.instrument().catalogue();
     Log::PrintLine("project| %d %s%s  free sectors %u", c.project + 1, c.projects[c.project].name, c.changed ? " (changed)" : "", session.instrument().store().free());
 }
@@ -272,7 +277,7 @@ int main() {
         for(int i = 0; i < 9; ++i) if(const int clicks = knob_turned[i] / quarters) {
             knob_turned[i] -= clicks * quarters;
             guard::key(0xC0u + unsigned(i));
-            for(int n = 0; n < std::abs(clicks); ++n) session.encoder(i, clicks > 0 ? 1 : -1, now);
+            session.encoder(i, clicks, now);
         }
         guard::live.doing = 4;
         if(panel_look[0] >= 0) { session.panel_look(panel_look[0], panel_look[1], panel_look[2], panel_look[3]); panel_look[0] = -1; }

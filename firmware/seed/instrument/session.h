@@ -2,6 +2,8 @@
 // The instrument as the panel sees it: patterns, the emulator's own button rules,
 // and what the screen and lights show. Runs in the main loop; the audio callback only
 // reads the SoundGrid. No hardware access: the desktop test runs the same class.
+#include "core/knob_speed.h"
+#include <array>
 #include "player.h"
 #include "../../g0/common/link.h"
 #include "core/controller.h"
@@ -86,7 +88,7 @@ public:
     void relief(unsigned n,double now){if(n&&!relief_)relieved_=now;relief_=n;}
     void lights(std::uint8_t out[LINK_LIGHT_BYTES],double now) const;
     void screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const;
-    void encoder(int control,int direction,double now){controller_.encoder(0,control,direction,now);}   // one click; 0 to 7 = A to H, 8 = LEVEL / DATA
+    void encoder(int control,int clicks,double now);   // since the last call; 0 to 7 = A to H, 8 = LEVEL / DATA. Faster and pressed turn further
     const PanelInstrument& instrument() const {return instrument_;}
     unsigned volume() const {return volume_;}      // 0..10
     bool input(const md::Command& c){return instrument_.input(c);}            // for tests
@@ -106,6 +108,7 @@ private:
     bool free_arrows(double now) const;
     void nudge(int sw,double now);
     void turn(int control,int direction,double now);   // one step of a value, as from its encoder
+    std::array<md::KnobSpeed,9> knob_speed_{};
     int knobs(double now) const;                   // how many the page has, 0 = none here
     void storage();
 };

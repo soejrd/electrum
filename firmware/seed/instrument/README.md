@@ -148,9 +148,11 @@ the projects alone.
 ## Encoders
 
 The panel program reads all nine, 2000 times a second, and sends counts; the Seed turns the value they stand for on the page:
-A to D the upper row, E to H the lower one, the ninth is LEVEL / DATA. Unfitted ones rest on their pull-ups. A push does
-something on the SEQ page (SHIFT + TRIGGER) and, for LEVEL / DATA, opens the presets. One click is four quarter steps
-(`quarters` in `main.cpp`); an encoder of another type can need two. `state` on USB shows the counts and pushes, and
+A to D the upper row, E to H the lower one, the ninth is LEVEL / DATA. Unfitted ones rest on their pull-ups. Slowly turned, a
+click is one step; faster, up to eight, and pressed while turning at least four (`core/knob_speed.h`, where the numbers can be tuned).
+Lists always move one at a time. This follows how Elektron's encoders are described; their code is not public, and MCL, the open
+firmware of a Machinedrum controller, has only the press and turn. A push alone does something on the SEQ page (SHIFT + TRIGGER) and, for LEVEL / DATA, opens the presets. One click is four quarter steps
+(`quarters` in `main.cpp`); an encoder of another type can need two. `state` on USB shows the counts and how often each was pressed, and
 `turn <1-9> <clicks>` turns one from the computer.
 
 ## When it stops or restarts

@@ -32,6 +32,7 @@ template<class I> class BasicController {
     std::array<EncoderGesture,16> encoder_gestures_{};
     I& instrument_;
     bool recording_=false;       // GRID RECORDING
+    bool fine_=false;
     bool live_=false,quantize_=false;   // LIVE RECORDING, after the Digitone II (10.4)
     int selected_=0,changed_=255;
     // Machine picker: strip position by catalog index (ui_catalog.h). Style and boot animation are SETTINGS > SYSTEM options.
@@ -680,7 +681,7 @@ public:
     bool encoder(int session,int control,int delta,double now) {
         if(session<0||session>=16||control<0||control>8)return false;
         if(!delta)return true;
-        last_now_=now;settle_boot(now);
+        last_now_=now;settle_boot(now);fine_=false;
         if(page_==View::Boot){page_=boot_return_;return true;}
         if(has_window(session)&&(window_==Window::Accent||window_==Window::Slide)){
             if(control==8){
@@ -725,11 +726,14 @@ public:
         if(gesture.control!=control||gesture.track!=edit_track||gesture.page!=int(page_)||gesture.steps!=steps)
             gesture={EncoderDivider{},control,edit_track,int(page_),steps};
         int divisor=master?encoder_divisor(master_min(encoded/8,encoded%8),master_max(encoded/8,encoded%8)):fx?encoder_divisor(fx_min(encoded/8,encoded%8),fx_max(encoded/8,encoded%8)):1;
+        fine_=divisor==1&&!(page_==View::Trigger&&control>=3&&control!=6)&&!holds[int(Button::Shift)].down;
         if(!gesture.divider.step(delta>0?1:-1,divisor))return true;
         if(recording_ && !holds[int(Button::Track)].down)for(int s=0;s<page_steps;++s){auto& h=holds[7+s];if(h.down && !h.selection){h.edited=true;edited=true;if(!instrument_.input({master?CommandKind::MasterLock:fx?CommandKind::FxLock:page_==View::Trigger?CommandKind::TriggerLock:CommandKind::SourceLock,mixer?edit_track:h.track,h.page*page_steps+s,encoded,value}))return false;}}
         if(!edited && !instrument_.input({master?CommandKind::MasterBase:fx?CommandKind::FxBase:page_==View::Trigger?CommandKind::TriggerBase:CommandKind::SourceBase,edit_track,0,encoded,value}))return false;
         changed_=control;changed_until_=now+2;return true;
     }
+    // Whether the last encoder() turned a value with many steps, rather than a list, a window or a cursor.
+    bool fine() const {return fine_;}
     bool live() const {return live_;}
     bool quantize() const {return quantize_;}
     // The tracks whose steps go away as they pass: NO held with their keys.
