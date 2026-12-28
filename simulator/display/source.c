@@ -304,6 +304,10 @@ static int render_view(const uint8_t *s,uint8_t *fb) {
             if(depth<0)rect(fb,cx-8,y+2,3,1,0);
         }
         else if(selected&&view==MD_VIEW_DELAY&&i==0)number(fb,cx,y,s[5],0);
+        else if(selected && view==MD_VIEW_SOURCE && s[0]>=6 && s[50]>=1 && s[50]<=100){
+            char label[8];int n=number_string(s[5]>127?127:s[5],label);
+            label[n++]='.';label[n++]=(char)('0'+(s[50]-1)/10);label[n++]=(char)('0'+(s[50]-1)%10);label[n]=0;parameter_text(fb,cx,y,label,0);
+        }
         else if(selected) number(fb,cx,y,s[5]>127?127:s[5],0);
         else parameter_text(fb,cx,y,label,1);
         if(s[8] && (s[9]&(1u<<i)) && !composed_view(s,shown)) {

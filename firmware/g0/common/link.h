@@ -12,8 +12,8 @@
  *   then the pushes (bit 0 = A, 8 = LEVEL / DATA) and the check. While they turn and four times a second.
  *   !cPPPPPPPPRRRRRRRR   once after a start: where the panel had stopped (0: nowhere) and its RCC_CSR, why it started.
  *   !vUUUUSSSSCC   the lowest USB voltage and 3.3 V supply of the last second in mV. Once a second.
- *   !sDDSSLLCCKK   the panel's look (display, screen saver, lights, colours), two hex digits each, then the
- *   check over those eight digits. Once a second. */
+ *   !sDDSSLLCCNNKK   the panel's look (display, screen saver, lights, colours) and the knob speed, two hex digits
+ *   each, then the check over those ten digits. Once a second. */
 #include <stdint.h>
 enum { LINK_START=0xA5, LINK_LIGHTS='L', LINK_SCREEN='D', LINK_LIGHT_BYTES=26, LINK_SCREEN_BYTES=133 };
 enum light { LIGHT_OFF, LIGHT_TRIG, LIGHT_PLAYHEAD, LIGHT_HIT, LIGHT_RECORD, LIGHT_PAGE, LIGHT_DIM, LIGHT_LEVEL, LIGHTS };

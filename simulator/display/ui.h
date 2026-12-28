@@ -316,8 +316,8 @@ static const char *const root_items[4]={"PROJECT","PATTERN","RENAME","SYSTEM"}; 
 static const char *const project_items[PROJECT_COUNT]={"SAVE","SAVE AS","LOAD","NEW","RENAME","PROTECT","DELETE"};
 static const char *const browse_titles[4]={"SAVE AS","LOAD PROJECT","NEW PROJECT","DELETE PROJECT"},*const browse_ok[4]={"SAVE","LOAD","NEW","DELETE"};
 static const char *const name_titles[6]={"RENAME","SAVE AS","NEW PROJECT","RENAME PROJECT","SAVE PRESET","SAVE KIT"};
-#define SYSTEM_COUNT 7
-static const char *const system_items[SYSTEM_COUNT]={"DISPLAY","SCREEN SAVER","LEDS","COLOURS","PICKER","BOOT ANIM","VERSION"};
+#define SYSTEM_COUNT 8
+static const char *const system_items[SYSTEM_COUNT]={"DISPLAY","SCREEN SAVER","LEDS","COLOURS","PICKER","BOOT ANIM","KNOB SPEED","VERSION"};
 static const char *const saver_names[4]={"OFF","1 MIN","5 MIN","15 MIN"};
 static const char *const colour_names[8]={"CITRUS","EMBER","AMBER","LAGOON","ICE","DUSK","MINT","RAINBOW"};
 static const char *const picker_styles[2]={"TABS","CAROUSEL"},*const boot_styles[2]={"OFF","BURST"};
@@ -342,10 +342,11 @@ static void list_frame(uint8_t *fb,const char *title,const char *const *items,in
 }
 /* A SYSTEM value at the right of its row; returns where it starts. Levels: ten bars, filled up to the value. */
 static int system_value(uint8_t *fb,const uint8_t *s,int i,int y,int ink){
-    if(i==0||i==2){int v=imin(9,s[i?124:122]),x=113-39+1;
+    const int speed=s[91]>=1&&s[91]<=10?s[91]-1:5;
+    if(i==0||i==2||(i==6&&speed)){int v=imin(9,i==6?speed:s[i?124:122]),x=113-39+1;
         for(int k=0;k<10;k++){if(k<=v)rect(fb,x+k*4,y+2,3,5,ink);else rect(fb,x+k*4,y+6,3,1,ink);}
         return x;}
-    const char *v=i==1?saver_names[s[123]&3]:i==3?colour_names[s[125]&7]:i==4?picker_styles[s[97]&1]:boot_styles[s[98]&1];
+    const char *v=i==1?saver_names[s[123]&3]:i==3?colour_names[s[125]&7]:i==4?picker_styles[s[97]&1]:i==6?"OFF":boot_styles[s[98]&1];
     int x=113-textp_width(v)+1;textp(fb,x,y+2,v,ink);return x;
 }
 static void confirm_box(uint8_t *fb,const char *title,const char *line,const char *chip,const char *ok,int sel){

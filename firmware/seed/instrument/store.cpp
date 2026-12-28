@@ -4,7 +4,8 @@
 #include <cstring>
 namespace {
 constexpr std::uint32_t root_magic=0x4A525045,record_magic=0x54415045;   // "EPRJ", "EPAT"
-constexpr std::uint16_t root_version=1,record_version=4;   // record 2: preset locks, 3: four drive types, 4: 64 steps and their timing
+constexpr std::uint16_t root_version=1,record_version=5;   // record 2: preset locks, 3: four drive types, 4: 64 steps and their timing,
+// 5: hundredths on the SOURCE page. Written only when there are any, so that older firmware reads all other patterns
 constexpr unsigned page_header=14;                                       // of a library page: the record header, kind, entries
 constexpr unsigned record_header=12;                                     // magic, check, version, size
 std::uint32_t crc(const std::uint8_t* p,std::size_t n){
@@ -44,9 +45,19 @@ template<class Io,class Pattern> void bases(Io& io,Pattern& p){
         for(auto& page:t.extra_base)for(auto& v:page)io.u8(v);
     }
 }
+inline void take_fine(const md::TrackSnapshot&,int,int){}
+inline void take_fine(md::TrackSnapshot& t,int c,int v){t.source_fine[c]=std::int8_t(v);}
 template<class Io,class T> void times(Io& io,T& t){
     io.u8(t.per_track);io.u8(t.length);io.u8(t.speed);io.u8(t.swing);io.u16(t.change);io.u16(t.reset);
     for(int i=0;i<16;++i){io.u8(t.track_length[i]);io.u8(t.track_speed[i]);}
+}
+template<class Pattern> bool has_fine(const Pattern& p){for(const auto& t:p.tracks)for(int v:t.source_fine)if(v)return true;return false;}
+// For each track which controls have hundredths, then those.
+template<class Io,class Pattern> void fines(Io& io,Pattern& p){
+    for(auto& t:p.tracks){
+        int some=0;for(int c=0;c<8;++c)some|=(t.source_fine[c]!=0)<<c;
+        io.u8(some);for(int c=0;c<8;++c)if(some>>c&1){int v=t.source_fine[c];io.u8(v);take_fine(t,c,v);}
+    }
 }
 // Controls 0..71 are the locks of a step, 72 the place of its preset lock in the list of the record. The locks of
 // the shared pages are 73..104 of the first track.
@@ -70,8 +81,8 @@ unsigned id_of(int machine){return machines[machine].id;}
 namespace {
 void bytes(const int (&from)[8],std::uint8_t (&to)[8]){for(int c=0;c<8;++c)to[c]=std::uint8_t(from[c]);}
 void ints(const std::uint8_t (&from)[8],int (&to)[8]){for(int c=0;c<8;++c)to[c]=std::min<int>(from[c],127);}
-void seal(std::uint8_t* r,unsigned size){
-    put32(r,record_magic);r[8]=record_version&255;r[9]=record_version>>8;r[10]=std::uint8_t(size);r[11]=std::uint8_t(size>>8);
+void seal(std::uint8_t* r,unsigned size,unsigned version=4){
+    put32(r,record_magic);r[8]=std::uint8_t(version);r[9]=std::uint8_t(version>>8);r[10]=std::uint8_t(size);r[11]=std::uint8_t(size>>8);
     put32(r+4,crc(r+8,size-8));
 }
 }
@@ -82,6 +93,7 @@ void pack(const md::TrackSnapshot& t,PackedSound& s){
 }
 void unpack(const PackedSound& s,md::TrackSnapshot& t){
     t.machine=machine_of(s.machine);
+    std::memset(t.source_fine,0,sizeof t.source_fine);   // presets and kits hold whole values
     ints(s.value[0],t.source_base);ints(s.value[1],t.filter_base);ints(s.value[2],t.resonator_base);ints(s.value[3],t.amp_base);
     for(int x=0;x<3;++x)ints(s.value[4+x],t.extra_base[x]);
 }
@@ -138,7 +150,8 @@ bool ProjectStore::encode(const md::InstrumentSnapshot& p){
     Writer w{r+record_header,r+sector_bytes};
     int mutes=0;
     for(int t=0;t<16;++t)mutes|=(p.tracks[t].muted>>1&1)<<t;
-    body(w,p,mutes);bases(w,p);times(w,p.timing);
+    const bool fine=has_fine(p);
+    body(w,p,mutes);bases(w,p);if(fine)fines(w,p);times(w,p.timing);
     for(const auto* a:{p.accent,p.slide}){w.steps(a[0]);w.u16(int(a[1]&0xFFFF));for(int t=0;t<16;++t)if(a[1]>>t&1)w.steps(a[2+t]);}
     for(const auto& t:p.tracks){
         std::uint64_t trigs=0;for(int s=0;s<md::step_count;++s)trigs|=std::uint64_t(t.steps[s].trig!=0)<<s;
@@ -192,7 +205,7 @@ bool ProjectStore::encode(const md::InstrumentSnapshot& p){
     }
     if(!w.good)return false;
     Writer c{counts,counts+4};c.u16(groups);c.u16(singles);
-    seal(r,unsigned(w.at-r));
+    seal(r,unsigned(w.at-r),fine?5:4);
     return true;
 }
 bool ProjectStore::read(const Root& root,unsigned n,md::InstrumentSnapshot& p) const {
@@ -207,6 +220,7 @@ bool ProjectStore::read(const Root& root,unsigned n,md::InstrumentSnapshot& p) c
     p.timing=md::default_timing();
     if(version<4)for(int i=0;i<18;++i){in.u16(x);p.accent[i]=unsigned(x);in.u16(x);p.slide[i]=unsigned(x);}
     bases(in,p);
+    if(version>=5){fines(in,p);for(auto& t:p.tracks)for(int c=0;c<8;++c)if(t.source_fine[c]<0||t.source_fine[c]>99||(t.source_fine[c]&&t.source_base[c]>126))return false;}
     if(version<4){in.u8(x);p.timing.swing=std::clamp(md::beat_swing(x),md::swing_least,md::swing_most);}
     else{
         times(in,p.timing);if(!md::valid_timing(p.timing))return false;

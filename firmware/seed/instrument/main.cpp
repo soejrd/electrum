@@ -110,21 +110,21 @@ static bool power_line(const char* text) {
 // Buttons: what the panel reports, plus what the computer holds down for testing.
 static std::uint64_t panel_switches = 0, computer_switches = 0, tapped = 0;
 static std::uint32_t heard_at = 0, reports = 0;
-static int panel_look[4] = {-1, -1, -1, -1}; // display, screen saver, LEDs, colours, as the panel keeps them
-// "!sDDSSLLCCKK": the panel's look in hex, then the check over those eight digits. Once a second.
+static int panel_look[5] = {-1, -1, -1, -1, -1}; // display, screen saver, LEDs, colours, knob speed, as the panel keeps them
+// "!sDDSSLLCCNNKK": the panel's look and the knob speed in hex, then the check over those ten digits. Once a second.
 static bool look_line(const char* text) {
-    if(std::strlen(text) != 12) return true;
+    if(std::strlen(text) != 14) return true;
     const auto digit = [](char c) { return c >= '0' && c <= '9' ? c - '0' : c >= 'A' && c <= 'F' ? c - 'A' + 10 : -1; };
     std::uint8_t sum = 0;
-    int v[5];
-    for(int i = 0; i < 5; ++i) {
+    int v[6];
+    for(int i = 0; i < 6; ++i) {
         const int hi = digit(text[2 + 2 * i]), lo = digit(text[3 + 2 * i]);
         if(hi < 0 || lo < 0) { ++damaged; return true; }
         v[i] = hi << 4 | lo;
-        if(i < 4) { sum = link_check(sum, std::uint8_t(text[2 + 2 * i])); sum = link_check(sum, std::uint8_t(text[3 + 2 * i])); }
+        if(i < 5) { sum = link_check(sum, std::uint8_t(text[2 + 2 * i])); sum = link_check(sum, std::uint8_t(text[3 + 2 * i])); }
     }
-    if(v[4] != sum) { ++damaged; return true; }
-    for(int i = 0; i < 4; ++i) panel_look[i] = v[i];
+    if(v[5] != sum) { ++damaged; return true; }
+    for(int i = 0; i < 5; ++i) panel_look[i] = v[i];
     return true;
 }
 static bool panel_line(const char* text) {
@@ -280,7 +280,7 @@ int main() {
             session.encoder(i, clicks, now);
         }
         guard::live.doing = 4;
-        if(panel_look[0] >= 0) { session.panel_look(panel_look[0], panel_look[1], panel_look[2], panel_look[3]); panel_look[0] = -1; }
+        if(panel_look[0] >= 0) { session.panel_look(panel_look[0], panel_look[1], panel_look[2], panel_look[3], panel_look[4]); panel_look[0] = -1; }
         session.tick(player->playhead(), now);
         session.relief(player->relief(), now);
         player->request({session.instrument().playing(), std::uint8_t(session.volume()),

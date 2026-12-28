@@ -9,6 +9,7 @@ extern "C" {
 #include "../../simulator/display/source.h"
 }
 #undef NDEBUG
+#include <cstdlib>
 #include <cassert>
 #include <cstdio>
 #include <initializer_list>
@@ -119,32 +120,66 @@ static void overload(){
 // The knobs turn the values of the page they are on, and their pushes are switches 45 to 53.
 static void knobs(){
     Panel p;const auto& k=p.session->instrument().look().tracks[0];p.tap(1);p.tap(SYNTH);
-    const int before=k.source_base[3];
-    for(int i=0;i<5;++i){p.now+=.12;p.session->encoder(3,1,p.now);}
-    assert(k.source_base[3]==std::min(127,before+5)&&p.screen()[6]==3);
-    for(int i=0;i<3;++i){p.now+=.12;p.session->encoder(3,-1,p.now);}
-    assert(k.source_base[3]==std::min(127,before+5)-3);
-    // Slowly one step a click; fast much more, and exact again after a rest; pressed at least four; a list never speeds up.
+    const auto exact=[&](int c){return k.source_base[c]*100+k.source_fine[c];};
+    const auto turn=[&](int control,int clicks,double gap){for(int i=0;i<std::abs(clicks);++i){p.now+=gap;p.session->encoder(control,clicks>0?1:-1,p.now);}};
+    // From the bottom: what so many clicks do at that speed, in hundredths.
     const auto travel=[&](int control,int clicks,double gap,bool push){
-        auto& v=k.source_base[control];for(int i=0;i<200;++i){p.now+=.2;p.session->encoder(control,-1,p.now);}assert(v==0);
-        std::uint64_t held=push?1ull<<(45+control):0;p.now+=.5;p.session->held(held,p.now);
-        for(int i=0;i<clicks;++i){p.now+=gap;p.session->encoder(control,1,p.now);}
-        p.session->held(0,p.now);return int(v);
+        turn(control,-400,.02);assert(exact(control)==0);
+        const std::uint64_t held=push?1ull<<(45+control):0;p.now+=.6;p.session->held(held,p.now);
+        turn(control,clicks,gap);p.session->held(0,p.now);return exact(control);
     };
-    assert(travel(3,12,.12,false)==12);
-    const int brisk=travel(3,12,.04,false),quick=travel(3,12,.02,false);
-    assert(brisk>18&&brisk<50&&quick>50&&quick>brisk);
-    assert(travel(3,12,.12,true)==48);
+    assert(travel(3,10,.6,false)==100);                       // very slowly a tenth each, and the screen shows it
+    assert(p.screen()[6]==3&&p.screen()[5]==1&&p.screen()[50]==1);
+    assert(travel(3,3,.6,false)==30&&p.screen()[5]==0&&p.screen()[50]==31);
+    const int calm=travel(3,12,.1,false),brisk=travel(3,12,.04,false),quick=travel(3,12,.02,false);
+    assert(calm>600&&calm<1200&&brisk>1800&&brisk<5000&&quick>5000&&quick>brisk);
+    assert(travel(3,12,.12,true)==4800);
+    turn(3,200,.02);assert(exact(3)==12700);
+    // KNOB SPEED: OFF is one step a click at any speed; more is steeper.
+    const auto level=[&](int n){p.session->panel_look(4,0,4,0,n);};
+    level(0);assert(travel(3,12,.02,false)==1200&&travel(3,12,.6,false)==1200);
+    level(9);assert(travel(3,12,.02,false)>quick);level(5);
+    // Whole steps by the arrows keep the hundredths, except at the ends.
+    travel(0,3,.6,false);p.with(SHIFT,UP);
+    assert(exact(0)==130);
+    // A list never speeds up, and other pages stay whole.
     p.tap(TRIGGER);
-    const auto list=[&](double gap){
-        for(int i=0;i<200;++i){p.now+=.2;p.session->encoder(3,-1,p.now);}const int start=k.trigger_base[3];p.now+=.5;
-        for(int i=0;i<4;++i){p.now+=gap;p.session->encoder(3,1,p.now);}return int(k.trigger_base[3])-start;
-    };
+    const auto list=[&](double gap){turn(3,-200,.2);const int start=k.trigger_base[3];p.now+=.6;turn(3,4,gap);return int(k.trigger_base[3])-start;};
     {const int slow=list(.2);assert(slow>0&&list(.012)==slow);}
-    p.tap(SYNTH);
+    p.tap(FILTER);turn(2,-60,.2);{const int c=p.screen()[30];p.now+=.6;turn(2,3,.6);assert(p.screen()[30]==c+3&&p.screen()[50]!=31);}
+    // A step that is held takes a whole lock and leaves the value of the track alone.
+    p.tap(SYNTH);travel(3,3,.6,false);p.tap(RECORD);p.down(1);turn(3,2,.6);
+    assert(k.steps[0].source_locks[3]==2&&exact(3)==30);p.up(1);p.tap(RECORD);
     const auto trigs=p.trigs(0);for(int sw=45;sw<=53;++sw)p.tap(sw);
     assert(p.trigs(0)==trigs&&!p.session->instrument().playing());
     p.session->restarted(p.now);assert(p.screen()[99]!=34);p.run(4.2);assert(p.screen()[99]==34);p.run(2);assert(p.screen()[99]!=34);
+}
+// Which controls of the Machinedrum's machines take hundredths, measured against core/fine_controls.h: from a few places of the knob,
+// with the others at their defaults, low and high, because some do nothing until another is turned up.
+static void fractions(){
+    for(int id=0;id<md::machine_count;++id){
+        if(!SoundGrid::is_md_voice(id)){assert(!md::fine_controls[id]);continue;}
+        const std::size_t bytes=md::EfmBd::required_bytes(md::machine_names[id]);
+        std::vector<std::max_align_t> room(bytes/sizeof(std::max_align_t)+1);
+        const auto render=[&](int control,int value,int others,int cents){
+            std::fill(room.begin(),room.end(),std::max_align_t{});
+            md::EfmBd v(room.data(),room.size()*sizeof(std::max_align_t),md::machine_names[id]);v.reset();
+            md::Controls base;for(int c=0;c<8;++c)base[c]=std::uint8_t(others<0?md::machine_defaults[id][c]:others);
+            base[control]=std::uint8_t(value);md::Controls fine{};fine[control]=std::uint8_t(cents);
+            v.set_fine(fine);v.set_base(base);
+            std::vector<float> x(8192);md::Hit h;h.lock_mask=255;h.locks=base;v.note_on(h,base);
+            for(unsigned i=0;i<x.size();i+=64)v.render(&x[i],64);
+            return x;
+        };
+        unsigned heard=0;
+        for(int c=0;c<8;++c)for(int others:{-1,40,90})for(int value:{20,60,100})if(!(heard>>c&1)){
+            const auto a=render(c,value,others,0),b=render(c,value,others,50);
+            for(float y:b)assert(std::isfinite(y));
+            if(a!=b)heard|=1u<<c;
+        }
+        if(heard!=md::fine_controls[id])std::printf("fine_controls: %s measured 0x%02X\n",md::machine_names[id],heard);
+        assert(std::getenv("ELECTRUM_MEASURE")||heard==md::fine_controls[id]);
+    }
 }
 // Every other page sounds as well, on the track and as a lock on one step; at the neutral settings nothing changes.
 struct Sound { std::vector<float> left,right; };
@@ -315,7 +350,7 @@ static void live_recording(){
     p.down(RECORD);p.tap(PLAY);p.up(RECORD);p.tap(STOP);p.run(.5);assert(p.lights()[25]==LIGHT_OFF);p.tap(1);assert(hits_of(0)==0);
 }
 int main(int argc,char** argv){
-    overload();knobs();compare_with_beat_player();drive_sounds();pages_sound();punch_ins();live_recording();
+    overload();knobs();fractions();compare_with_beat_player();drive_sounds();pages_sound();punch_ins();live_recording();
     {   // Holding FX, the arrows turn DRIVE and TYPE of the track, or lock them on a held step; the rest stays.
         Panel p;const auto& look=[&]()->const md::InstrumentSnapshot&{return p.session->instrument().look();};
         const auto fx=[&](int t,int c){return look().tracks[t].extra_base[0][c];};
@@ -448,10 +483,10 @@ int main(int argc,char** argv){
         p.tap(NO);assert(p.view()==0);
         p.tap(SETTING);assert(p.view()==17&&p.screen()[92]==0);p.tap(NO);assert(p.view()==0);
         // SETTINGS > SYSTEM edits the look the panel keeps: the panel's report seeds it, edits ride on bytes 122..125.
-        p.session->panel_look(7,2,3,5);
+        p.session->panel_look(7,2,3,5,8);
         p.tap(SETTING);for(int i=0;i<3;++i)p.tap(DOWN);p.tap(YES);
         {auto s=p.screen();assert(s[92]==2&&s[122]==7&&s[123]==2&&s[124]==3&&s[125]==5&&s[126]==1&&s[127]<14&&s[128]==0);}
-        p.tap(RIGHT);p.session->panel_look(0,0,0,0);assert(p.screen()[122]==8); // the menu's edit wins while it is open
+        assert(p.screen()[91]==9);p.tap(RIGHT);p.session->panel_look(0,0,0,0);assert(p.screen()[122]==8); // the menu's edit wins while it is open
         p.run(.2);assert(p.screen()[127]>=14); // the slide is over
         p.tap(NO);assert(p.screen()[92]==0&&p.screen()[126]==2);p.tap(NO);assert(p.view()==0);
         // A panel that falls silent lets go of everything.

@@ -80,7 +80,7 @@ public:
     PanelSession(PanelInstrument::Memory& memory,SoundGrid& grid,FlashPort& flash):instrument_(memory,grid,flash),controller_(instrument_){}
     void init(){instrument_.init();controller_.set_catalogue(&instrument_.catalogue());}
     void boot(double now){controller_.start_boot(now);}   // BURST animation when the panel first answers
-    void panel_look(int display,int saver,int leds,int colours){controller_.set_panel_look(display,saver,leds,colours);}   // what the panel keeps
+    void panel_look(int display,int saver,int leds,int colours,int speed=md::KnobSpeed::normal){controller_.set_panel_look(display,saver,leds,colours,speed);}   // what the panel keeps
     void restarted(double now){restarted_=now+4;}   // after a crash: the screen says so once the BURST animation is over
     void held(std::uint64_t switches,double now);  // bit = SW number, 45 to 53 the encoder pushes; presses and releases follow from changes
     void tick(const PanelInstrument::Playhead&,double now);

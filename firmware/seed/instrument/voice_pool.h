@@ -7,6 +7,7 @@
 #include "core/bohm_kick.h"
 #include "core/catalog.h"
 #include "core/efm_bd.h"
+#include "core/fine_controls.h"
 #include "core/fm_stat.h"
 #include "core/instrument.h"
 #include "core/mono_synth.h"
@@ -71,6 +72,7 @@ struct SoundGrid : StepGrid<md::max_steps> {
     struct Sounds {
         std::atomic<Voice*> voice[tracks]{};
         std::atomic<std::uint32_t> source[tracks][2]{};        // eight controls
+        std::atomic<std::uint32_t> fine[tracks][2]{};          // hundredths on top of them
         std::atomic<std::uint32_t> page[tracks][pages][2]{};   // the other pages
         std::atomic<std::uint32_t> master[md::global_page_count][2]{};
         std::atomic<std::uint32_t> trigger[tracks][2]{};       // the TRIGGER page; VEL is in the grid
@@ -102,6 +104,8 @@ struct SoundGrid : StepGrid<md::max_steps> {
             l.has[t][i].store(0,std::memory_order_relaxed);l.guest[t][i].store(0,std::memory_order_relaxed);
         }
     }
+    // The Machinedrum's own machines: they take fractions of a control.
+    static bool is_md_voice(int id){return id!=2&&id<md::tr808_first&&id!=md::bohm_index&&md::mono_models[id]<0;}
     // A page of the snapshot by its number here.
     template<class Track> static auto* base_of(Track& k,unsigned page){
         switch(page){case 0:return &k.filter_base[0];case 1:return &k.resonator_base[0];case 2:return &k.amp_base[0];default:return &k.extra_base[page-3][0];}
@@ -128,7 +132,7 @@ struct SoundGrid : StepGrid<md::max_steps> {
                 put(side,t,v);
             }
             auto& s=sounds[side];auto& own=locks[side];
-            store(s.source[t],k.source_base);for(unsigned g=0;g<pages;++g)store(s.page[t][g],base_of(k,g));store(s.trigger[t],k.trigger_base);
+            store(s.source[t],k.source_base);{int v[8];std::copy_n(k.source_fine,8,v);store(s.fine[t],v);}for(unsigned g=0;g<pages;++g)store(s.page[t][g],base_of(k,g));store(s.trigger[t],k.trigger_base);
             for(unsigned i=0;i<steps;++i){
                 const auto& step=k.steps[i];
                 store(own.trigger[t][i],step.trigger_locks);
@@ -211,7 +215,7 @@ private:
         return nullptr;
     }
     Voice* build(int id,const int (&source)[8]){
-        const bool md_voice=id!=2&&id<md::tr808_first&&id!=md::bohm_index&&md::mono_models[id]<0;
+        const bool md_voice=is_md_voice(id);
         const std::size_t need=md_voice?header+md::EfmBd::required_bytes(md::machine_names[id]):0;
         if(need>large_bytes||(md_voice&&need==header))return nullptr;
         const bool large=need>small_bytes;

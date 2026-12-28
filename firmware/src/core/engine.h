@@ -30,6 +30,8 @@ public:
     virtual ~Machine() = default;
     virtual bool accepts(const Trigger&) const = 0;
     virtual void set_base(const Controls&) = 0;
+    // Hundredths on top of the controls that sound, from the next set_base() or note_on() on; machines that cannot use them ignore them.
+    virtual void set_fine(const Controls&) {}
     virtual void note_on(const Hit&, const Controls& base) = 0;
     virtual void note_off() = 0;
     virtual void reset() = 0;

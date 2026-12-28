@@ -52,8 +52,16 @@ int md_voice_instance_controls_pristine(const void *memory);
 void md_voice_instance_set_control(void *memory, unsigned index, unsigned value);
 
 /* Same, from a float in knob units. NaN and values outside 0..127 are clamped;
- * nothing here rounds to a 14-bit grid, because the voice clock does that. */
+ * only the whole part is used: see md_voice_instance_refine for fractions. */
 void md_voice_instance_set_control_f(void *memory, unsigned index, float value);
+
+/* Add hundredths (0..99, one for each control) to the targets of the voice's
+ * clock. Some voices queue a new control and copy its whole value to the clock
+ * later, so call this before every render: it corrects each target that stands
+ * at the whole value last set. Controls in `latched` get it at once, without a
+ * glide, as after md_voice_instance_latch_controls. */
+void md_voice_instance_refine(void *memory, const unsigned char *hundredths,
+                              unsigned latched);
 
 /* Raise the voice's trigger. Queued by the voice until its next boundary where
  * the voice does not apply it immediately. */

@@ -23,6 +23,7 @@ enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD
  the application: absolute 20..14700 Hz before envelope/resonance compensation.
  AMP reuses 50..51 for AMF Hz, 52..53 for division denominator (0 = Hz),
  byte 41 for fractional Hz tenths below 10 Hz; AMF dial is frequency-projected.
+ SOURCE (view 0, v6): 50 hundredths of the edited value, from 1; 0 = a whole one.
  54..86 ASCII pattern name (NUL terminated, v6 only).
  v6 extension, all zero when absent (older senders stay valid):
  87..89 frame time in ms, 24 bit little endian (animated dials; wraps every 4.6 hours);
@@ -36,7 +37,7 @@ enum md_display_view { MD_VIEW_SOURCE=0, MD_VIEW_TRIGGER=1, MD_VIEW_PICKER=2, MD
  BOOT (view 16, v6): 92..93 ms since power-on (BURST, done after 1730). SETTINGS (view 17, v6): 92 screen (0 SETTINGS, 1 PATTERN, 2 SYSTEM,
  3 RENAME), 93 cursor (list row, PATTERN cell row*2+column, RENAME character), 94 first row, 95 confirm open, 96 confirm on OK, 97 picker style,
  98 boot animation, 107..118 RENAME characters, 119 wheel direction (1 up, 2 down), 120 wheel and 121 SHIFT+YES ages (10 ms, 255 none),
-122 display level (0..9), 123 screen saver (0 OFF, 1 1 MIN, 2 5 MIN, 3 15 MIN), 124 LED level (0..9), 125 LED colours (0..7),
+122 display level (0..9), 123 screen saver (0 OFF, 1 1 MIN, 2 5 MIN, 3 15 MIN), 124 LED level (0..9), 125 LED colours (0..7), 91 knob speed from 1 (OFF) to 10,
 126 slide direction (0 none, 1 deeper, 2 back), 127 slide age (10 ms, done at 14), 128..130 screen, cursor and first row it left.
  SETTINGS also has screens 4 PROJECT and 5 the project slots: five visible rows of twelve characters in 12..35 and 50..85, their flags in
  102..106 (bit 0 used, 1 protected, 2 loaded), 131 slots mode (0 SAVE AS, 1 LOAD, 2 NEW, 3 DELETE), 132 bit 0 projects exist, 1 unsaved changes,

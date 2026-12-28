@@ -151,6 +151,22 @@ int md_voice_instance_latch_controls(void *memory, unsigned mask,
     return 0;
 }
 
+void md_voice_instance_refine(void *memory, const unsigned char *hundredths,
+                              unsigned latched)
+{
+    md_voice_instance_hdr *h = hdr_of(memory);
+    md_control_clock *c = clock_of(h);
+    if (!c || !hundredths) return;
+    for (unsigned i = 0; i < c->count; ++i) {
+        const unsigned whole = h->last[i];
+        if ((unsigned)c->target[i] != whole) continue;
+        float exact = (float)whole + (float)hundredths[i] * 0.01f;
+        if (exact > 127.0f) exact = 127.0f;
+        c->target[i] = exact;
+        if (latched >> i & 1u) c->raw[i] = c->current[i] = c->pending[i] = exact;
+    }
+}
+
 void md_voice_instance_latch_reset(void *memory)
 {
     md_voice_instance_hdr *h = hdr_of(memory);

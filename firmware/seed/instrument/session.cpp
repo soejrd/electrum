@@ -44,7 +44,7 @@ void blank(md::InstrumentSnapshot& p){
 // A preset: the machine and its sound, without the steps or the TRIGGER page. The level belongs to the kit.
 void copy_sound(const md::TrackSnapshot& from,md::TrackSnapshot& to){
     to.machine=from.machine;
-    std::copy_n(from.source_base,8,to.source_base);std::copy_n(from.filter_base,8,to.filter_base);
+    std::copy_n(from.source_base,8,to.source_base);std::copy_n(from.source_fine,8,to.source_fine);std::copy_n(from.filter_base,8,to.filter_base);
     std::copy_n(from.resonator_base,8,to.resonator_base);std::copy_n(from.amp_base,8,to.amp_base);
     for(int x=0;x<3;++x)std::copy_n(from.extra_base[x],8,to.extra_base[x]);
 }
@@ -318,7 +318,7 @@ int PanelInstrument::partly(const md::StorageRequest& r){
     switch(r.action){
         case A::ReloadKit:copy_kit(m_.undo,m_.spare);break;
         case A::ReloadPreset:copy_sound(m_.undo.tracks[t],m_.spare.tracks[t]);break;
-        case A::ReloadSource:m_.spare.tracks[t].machine=m_.undo.tracks[t].machine;std::copy_n(m_.undo.tracks[t].source_base,8,m_.spare.tracks[t].source_base);break;
+        case A::ReloadSource:m_.spare.tracks[t].machine=m_.undo.tracks[t].machine;std::copy_n(m_.undo.tracks[t].source_base,8,m_.spare.tracks[t].source_base);std::copy_n(m_.undo.tracks[t].source_fine,8,m_.spare.tracks[t].source_fine);break;
         case A::ReloadTrigger:std::copy_n(m_.undo.tracks[t].trigger_base,8,m_.spare.tracks[t].trigger_base);break;
         case A::ReloadMaster:case A::ReloadCompressor:case A::ReloadDelay:case A::ReloadReverb:{
             const int g=int(r.action)-int(A::ReloadMaster);std::copy_n(m_.undo.master_base[g],8,m_.spare.master_base[g]);break;}
@@ -497,14 +497,23 @@ bool PanelInstrument::input(const md::Command& c){
         case K::AssignMachine:{
             if(c.value<0||c.value>=md::machine_count)return false;
             auto& k=p.tracks[c.track];k.machine=c.value;
-            for(int i=0;i<8;++i){k.source_base[i]=md::machine_defaults[c.value][i];for(auto& s:k.steps)s.source_locks[i]=-1;}
+            for(int i=0;i<8;++i){k.source_base[i]=md::machine_defaults[c.value][i];k.source_fine[i]=0;for(auto& s:k.steps)s.source_locks[i]=-1;}
             send_sounds();break;}
         case K::SourceBase:case K::SourceLock:{
             if(c.control<0||c.control>=8)return false;
             int& base=p.tracks[c.track].source_base[c.control];auto& lock=step.source_locks[c.control];
             const PackedSound* const sound=c.kind==K::SourceLock?store_.pool().get(step.sound):nullptr;
             const int v=std::clamp((c.kind==K::SourceBase?base:lock>=0?lock:sound?int(sound->value[0][c.control]):base)+(c.value?1:-1),0,127);
-            if(c.kind==K::SourceBase)base=v;else lock=std::int8_t(v);
+            if(c.kind==K::SourceBase){   // the hundredths stay, except at the ends
+                auto& fine=p.tracks[c.track].source_fine[c.control];if(v==127||(v==base&&!c.value))fine=0;
+                base=v;
+            }else lock=std::int8_t(v);
+            send_sounds();break;}
+        case K::SourceFine:{         // value: hundredths, up or down
+            if(c.control<0||c.control>=8)return false;
+            auto& k=p.tracks[c.track];
+            const int v=std::clamp(k.source_base[c.control]*100+k.source_fine[c.control]+c.value,0,12700);
+            k.source_base[c.control]=v/100;k.source_fine[c.control]=std::int8_t(v%100);
             send_sounds();break;}
         case K::TriggerBase:case K::TriggerLock:{
             if(c.control<0||c.control>=md::trigger_count)return false;
@@ -567,10 +576,16 @@ void PanelSession::turn(int control,int direction,double now){
 }
 void PanelSession::encoder(int control,int clicks,double now){
     if(control<0||control>8||!clicks)return;
-    const int way=clicks>0?1:-1,count=std::abs(clicks);
-    const int steps=std::abs(knob_speed_[control].steps(clicks,held_>>(SW_PUSH_A+control)&1,now));
+    const int way=clicks>0?1:-1,level=controller_.knob_speed();
+    const bool push=held_>>(SW_PUSH_A+control)&1;
+    auto& speed=knob_speed_[control];speed.turned(clicks,now);
+    const int track=controller_.source_turn(0,control);
+    if(track>=0&&(md::fine_controls[instrument_.look().tracks[track].machine]>>control&1)){
+        if(const int by=speed.travel(clicks,push,level,true))instrument_.input({md::CommandKind::SourceFine,track,0,control,by});
+        controller_.point(control,now);return;
+    }
     controller_.encoder(0,control,way,now);
-    const int all=controller_.fine()?steps:count;
+    const int all=controller_.fine()?std::abs(speed.travel(clicks,push,level,false))/100:std::abs(clicks);
     for(int i=1;i<all;++i)controller_.encoder(0,control,way,now);
 }
 void PanelSession::nudge(int sw,double now){
@@ -721,7 +736,10 @@ void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const 
         out[12+i]=std::uint8_t(base[i]);out[20+i]=lock[i]<0?255:std::uint8_t(lock[i]);out[28+i]=std::uint8_t(lock[i]<0?base[i]:lock[i]);
         if(lock[i]>=0)out[9]|=std::uint8_t(1<<i);
     }
-    if(v.changed>=0&&v.changed<8){out[6]=std::uint8_t(v.changed);out[5]=out[28+v.changed];}
+    if(v.changed>=0&&v.changed<8){
+        out[6]=std::uint8_t(v.changed);out[5]=out[28+v.changed];
+        if(page==V::Source&&!sound&&lock[v.changed]<0&&(md::fine_controls[k.machine]>>v.changed&1))out[50]=std::uint8_t(1+k.source_fine[v.changed]);
+    }
     out[36]=std::uint8_t(k.amp_base[7]);out[37]=std::uint8_t(k.extra_base[0][3]);out[38]=std::uint8_t(k.extra_base[0][4]);
     // Picker (as simulator/native.py): style/sort, machine IDs under the cursor now and before the last move, move age.
     out[39]=std::uint8_t(v.grid_pages<<4|(v.grid_page+1));out[40]=std::uint8_t(v.page);out[41]=std::uint8_t(v.folder);out[42]=machines[v.cursor].id;out[43]=machines[v.family].id;out[44]=std::uint8_t(v.column);
@@ -766,7 +784,7 @@ void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const 
         out[97]=std::uint8_t(v.set_picker);out[98]=std::uint8_t(v.set_boot);
         for(int i=0;i<12;++i)out[107+i]=std::uint8_t(v.name[i]?v.name[i]:32);
         out[119]=std::uint8_t(v.name_spin);out[120]=std::uint8_t(v.name_spin_age);out[121]=std::uint8_t(v.name_scramble_age);
-        out[122]=std::uint8_t(v.set_display);out[123]=std::uint8_t(v.set_saver);out[124]=std::uint8_t(v.set_leds);out[125]=std::uint8_t(v.set_colours);
+        out[122]=std::uint8_t(v.set_display);out[123]=std::uint8_t(v.set_saver);out[124]=std::uint8_t(v.set_leds);out[125]=std::uint8_t(v.set_colours);out[91]=std::uint8_t(1+controller_.knob_speed());
         out[126]=std::uint8_t(v.slide_dir);out[127]=std::uint8_t(v.slide_age);out[128]=std::uint8_t(v.slide_screen);out[129]=std::uint8_t(v.slide_cursor);out[130]=std::uint8_t(v.slide_first);
         rows();   // the project slots
         out[131]=std::uint8_t(v.browse_mode);out[132]=std::uint8_t(v.projects);

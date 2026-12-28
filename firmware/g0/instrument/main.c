@@ -125,9 +125,10 @@ static void use_colours(unsigned n){
 static unsigned display_level=4,saver,brightness=4,colours,inverted;
 static const uint8_t saver_minutes[4]={0,1,5,15};
 /* "!sDDSSLLCCKK", once a second, so that the Seed's menu starts from what is kept here. */
+static unsigned knob_speed=5; /* only kept here, for the Seed: SETTINGS > SYSTEM > KNOB SPEED */
 static void tell_look(void){
-    const unsigned v[4]={display_level,saver,brightness,colours}; uint8_t sum=0; text("!s");
-    for(unsigned i=0;i<4;++i)for(unsigned d=0;d<2;++d){ const char c="0123456789ABCDEF"[(v[i]>>(d?0:4))&15u]; sum=link_check(sum,(uint8_t)c); put(c); }
+    const unsigned v[5]={display_level,saver,brightness,colours,knob_speed}; uint8_t sum=0; text("!s");
+    for(unsigned i=0;i<5;++i)for(unsigned d=0;d<2;++d){ const char c="0123456789ABCDEF"[(v[i]>>(d?0:4))&15u]; sum=link_check(sum,(uint8_t)c); put(c); }
     put("0123456789ABCDEF"[sum>>4]); put("0123456789ABCDEF"[sum&15]); put('\n');
 }
 static void output(int on){
@@ -155,6 +156,7 @@ int main(void){
     Record kept={.byte={0,4,0,4,0,0,2,0}}; /* the diagnosis program's defaults */
     if(store_load(&kept)){
         if(kept.byte[1]<10)display_level=kept.byte[1];
+        if(kept.byte[2]>>3>=1&&kept.byte[2]>>3<=10)knob_speed=(kept.byte[2]>>3)-1u; /* 0 in a record from before */
         inverted=kept.byte[2]&1u; saver=kept.byte[2]>>1&3u; if(kept.byte[3]<10)brightness=kept.byte[3]; if(kept.byte[4]<8)colours=kept.byte[4];
     }
     use_colours(colours);
@@ -187,13 +189,14 @@ int main(void){
             display_level=screen[122]; saver=screen[123]; brightness=screen[124]; colours=screen[125];
             use_colours(colours); oled_look(display_level+1u,(int)inverted,asleep); unsaved=1; changed_at=t;
         }
+        if(connected&&screen[0]>=6&&screen[40]==17&&screen[91]>=1&&screen[91]<=10&&screen[91]-1u!=knob_speed){ knob_speed=screen[91]-1u; unsaved=1; changed_at=t; }
         if(t-checked>=100){ checked=t; bad=power_ok()?0:bad+1; on=bad<2; if(vbus_mv<low_usb)low_usb=vbus_mv; if(seed_mv<low_seed)low_seed=seed_mv; } /* two bad readings blank the LEDs */
         const unsigned sleep_minutes=saver_minutes[saver];
         const int rest=sleep_minutes&&ms()-touched_at>=sleep_minutes*60000u;
         if(rest!=asleep){ asleep=rest; redraw=1; oled_look(display_level+1u,(int)inverted,asleep); } /* the waking press counts */
         output(on);
         if(unsaved&&on&&t-changed_at>=2000){ /* the LED data line is idle here */
-            unsaved=0; kept.byte[1]=(uint8_t)display_level; kept.byte[2]=(uint8_t)(inverted|saver<<1); kept.byte[3]=(uint8_t)brightness; kept.byte[4]=(uint8_t)colours;
+            unsaved=0; kept.byte[1]=(uint8_t)display_level; kept.byte[2]=(uint8_t)(inverted|saver<<1|(knob_speed+1u)<<3); kept.byte[3]=(uint8_t)brightness; kept.byte[4]=(uint8_t)colours;
             text(store_save(kept)?"look saved":"LOOK NOT SAVED"); new_line();
         }
         if(t-beat>=500){ beat=t; oled_check(); }

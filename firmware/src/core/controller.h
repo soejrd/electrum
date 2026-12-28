@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 #include <cctype>
+#include "knob_speed.h"
 #include "instrument.h"
 #include "seq_editor.h"
 #include "project.h"
@@ -40,10 +41,10 @@ template<class I> class BasicController {
     bool boot_anim_=true;double boot_start_=-1e9;View boot_return_=View::Source;
     // SETTINGS: screen 0 root, 1 PATTERN, 2 SYSTEM, 3 RENAME.
     int set_screen_=0,set_cursor_=0,set_first_=0,set_ok_=0;bool set_confirm_=false;View set_return_=View::Source;
-    // SYSTEM rows: DISPLAY, SCREEN SAVER, LEDS, COLOURS, PICKER, BOOT ANIM, VERSION. The first four are the panel's look
+    // SYSTEM rows: DISPLAY, SCREEN SAVER, LEDS, COLOURS, PICKER, BOOT ANIM, KNOB SPEED, VERSION. The first four are the panel's look
     // (display level 0..9, saver 0 OFF/1/5/15 MIN, LED level 0..9, LED colours 0..7): the panel applies and keeps them.
-    static constexpr int system_rows=7;
-    int look_display_=4,look_saver_=0,look_leds_=4,look_colours_=0;
+    static constexpr int system_rows=8;
+    int look_display_=4,look_saver_=0,look_leds_=4,look_colours_=0,knob_speed_=KnobSpeed::normal;   // KNOB SPEED: kept by the panel as well
     // Slide between levels: 1 deeper, 2 back, from the screen/cursor/first row left at slide_time_.
     int slide_dir_=0,slide_screen_=0,slide_cursor_=0,slide_first_=0;double slide_time_=-1e9;
     std::array<char,ui::name_length> name_{};int name_spin_=0;double name_spin_time_=-1e9,name_scramble_time_=-1e9;unsigned name_seed_=0x2545F491u;
@@ -436,6 +437,7 @@ template<class I> class BasicController {
         if(row==3)look_colours_=std::clamp(look_colours_+delta,0,7);
         if(row==4)picker_style_=std::clamp(picker_style_+delta,0,1);
         if(row==5)boot_anim_=delta>0;
+        if(row==6)knob_speed_=std::clamp(knob_speed_+delta,0,KnobSpeed::levels-1);
         (void)now;
     }
     bool save_all(double now){   // SHIFT+SETTING: the project, or the pattern where there are no projects
@@ -502,8 +504,9 @@ public:
     void start_boot(double now,View back=View::Source){if(!boot_anim_&&back==View::Source)return;boot_return_=back;boot_start_=now;page_=View::Boot;}
     int picker_style() const {return picker_style_;}
     // The panel reports the look it keeps; while SETTINGS is open the controller's own edits win.
-    void set_panel_look(int display,int saver,int leds,int colours){
+    void set_panel_look(int display,int saver,int leds,int colours,int speed=KnobSpeed::normal){
         if(page_==View::Settings)return;
+        knob_speed_=std::clamp(speed,0,KnobSpeed::levels-1);
         look_display_=std::clamp(display,0,9);look_saver_=std::clamp(saver,0,3);look_leds_=std::clamp(leds,0,9);look_colours_=std::clamp(colours,0,7);
     }
     void set_picker_style(int style){picker_style_=std::clamp(style,0,1);}
@@ -734,6 +737,13 @@ public:
     }
     // Whether the last encoder() turned a value with many steps, rather than a list, a window or a cursor.
     bool fine() const {return fine_;}
+    int knob_speed() const {return knob_speed_;}
+    // The track whose own SOURCE value encoder(control) would turn, or -1: another page, a window, a step that is held.
+    int source_turn(int session,int control) const {
+        if(page_!=View::Source||has_window(session)||control<0||control>7||holds_[session][int(Button::Shift)].down)return -1;
+        for(int s=0;s<page_steps;++s)if(holds_[session][7+s].down&&!holds_[session][7+s].selection)return -1;
+        return selected_;
+    }
     bool live() const {return live_;}
     bool quantize() const {return quantize_;}
     // The tracks whose steps go away as they pass: NO held with their keys.

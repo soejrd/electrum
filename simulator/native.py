@@ -25,7 +25,7 @@ def filter_cutoff_hz(encoded):
 class StepSnapshot(C.Structure):
     _fields_ = [('sound',C.c_int16), ('trig', C.c_int8), ('unused',C.c_int8), ('source_locks', C.c_int8*8), ('trigger_locks', C.c_int8*8), ('filter_locks',C.c_int8*8), ('resonator_locks',C.c_int8*8), ('amp_locks',C.c_int8*8), ('extra_locks',(C.c_int8*8)*4)]
 class TrackSnapshot(C.Structure):
-    _fields_ = [('muted', C.c_int), ('machine', C.c_int), ('source_base', C.c_int*8), ('trigger_base', C.c_int*8), ('filter_base',C.c_int*8), ('resonator_base',C.c_int*8), ('amp_base',C.c_int*8), ('extra_base',(C.c_int*8)*4), ('steps', StepSnapshot*64)]
+    _fields_ = [('muted', C.c_int), ('machine', C.c_int), ('source_base', C.c_int*8), ('source_fine', C.c_int8*8), ('trigger_base', C.c_int*8), ('filter_base',C.c_int*8), ('resonator_base',C.c_int*8), ('amp_base',C.c_int*8), ('extra_base',(C.c_int*8)*4), ('steps', StepSnapshot*64)]
 class Timing(C.Structure):
     _fields_ = [(name,C.c_int) for name in ('per_track','length','speed','change','reset','swing')]+[('track_length',C.c_int*16),('track_speed',C.c_int*16)]
 class InstrumentSnapshot(C.Structure):

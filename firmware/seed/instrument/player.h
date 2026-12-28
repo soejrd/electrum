@@ -78,14 +78,17 @@ public:
             Voice* const voice=hit&&plain?usual:hit?own.at(side,t,now[t].step):k.voice&&k.voice!=usual&&own.guest(side,t,k.voice)?k.voice:usual;
             if(voice!=k.voice){          // another machine: the old one fades out in this block
                 if(k.voice&&!k.amp.idle())leave(bus,k,t,x,frames);
-                k.speed=whole;k.voice=voice;k.amp.reset();k.insert.reset();k.gate=0;k.age=0;k.base[0]=k.base[1]=~0u;
+                k.speed=whole;k.voice=voice;k.amp.reset();k.insert.reset();k.gate=0;k.age=0;k.base[0]=k.base[1]=~0u;k.fine={};
             }
             if(!voice)continue;
             voice->machine->external_note(tracks_[(t+tracks-1)%tracks].note);
             if(!hit&&changed&&!k.locked)pages(k,t,side,-1);
             const std::uint32_t base[2]={sounds.source[t][0].load(std::memory_order_relaxed),sounds.source[t][1].load(std::memory_order_relaxed)};
-            md::Controls controls;std::memcpy(controls.data(),base,8);
-            if(voice==usual&&(base[0]!=k.base[0]||base[1]!=k.base[1])){k.base[0]=base[0];k.base[1]=base[1];k.sounding=controls;voice->machine->set_base(controls);}
+            const std::uint32_t cents[2]={sounds.fine[t][0].load(std::memory_order_relaxed),sounds.fine[t][1].load(std::memory_order_relaxed)};
+            md::Controls controls,fine;std::memcpy(controls.data(),base,8);std::memcpy(fine.data(),cents,8);
+            if(voice==usual&&(base[0]!=k.base[0]||base[1]!=k.base[1]||cents[0]!=k.cents[0]||cents[1]!=k.cents[1])){
+                k.base[0]=base[0];k.base[1]=base[1];k.cents[0]=cents[0];k.cents[1]=cents[1];k.sounding=controls;k.fine=fine;voice->machine->set_fine(fine);voice->machine->set_base(controls);
+            }
             else if(k.moving&&!hit)move_source(k);
             const unsigned at=hit?unsigned(now[t].at):frames;
             speed(k,k.tune);
@@ -97,7 +100,9 @@ public:
                 std::uint8_t lock[8];
                 for(int i=0;i<2;++i){const std::uint32_t w=plain?~0u:locks.source[t][now[t].step][i].load(std::memory_order_relaxed);std::memcpy(lock+4*i,&w,4);}
                 if(voice!=usual){for(int c=0;c<8;++c)controls[c]=std::min<std::uint8_t>(lock[c],127);voice->machine->set_base(controls);}
-                k.sounding=controls;
+                k.sounding=controls;k.fine=voice==usual?fine:md::Controls{};
+                for(int c=0;c<8;++c)if(lock[c]<128)k.fine[c]=0;      // locks are whole
+                voice->machine->set_fine(k.fine);
                 for(int c=0;c<8;++c)if(lock[c]<128||k.age<settled){h.lock_mask|=std::uint8_t(1<<c);k.sounding[c]=h.locks[c]=lock[c]<128?lock[c]:controls[c];}
                 if(const int c=decay_control(voice->id);c>=0&&(punched_&P::bit(P::DecLong))){h.lock_mask|=std::uint8_t(1<<c);k.sounding[c]=h.locks[c]=std::uint8_t(std::min(127,k.sounding[c]+40));}
                 voice->machine->note_on(h,controls);++hits_;
@@ -315,7 +320,8 @@ private:
         std::uint32_t speed=whole,part=0;   // the voice runs slower or faster (65536 = as it is) and is read between two samples
         float before=0,after=0,pluck=1;     // those two samples; the short decay of DEC-
         unsigned age=0;             // samples since this voice came, up to `settled`
-        std::uint32_t base[2]{};    // what the voice was given
+        std::uint32_t base[2]{},cents[2]{};    // what the voice was given, and its hundredths
+        md::Controls fine{};        // the hundredths that sound
         md::Controls sounding{},moved{};    // the same with the locks of the last hit, and with the LFOs
         Values value=md::track_defaults,now=md::track_defaults;    // the pages with those locks, and with the LFOs too
         float level=1,delay=0,reverb=0;

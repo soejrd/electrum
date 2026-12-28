@@ -38,6 +38,17 @@ static bool save(ProjectStore& s,unsigned slot,std::initializer_list<std::pair<u
     for(const auto& [n,p]:patterns)if(!s.encode(*p)||!s.put(n)){s.abandon();return false;}
     return s.commit();
 }
+// Hundredths on the SOURCE page are saved; a pattern without them is written as before, for older firmware.
+static void hundredths(){
+    FakeFlash f;Store s(f);auto p=std::make_unique<Snapshot>(),got=std::make_unique<Snapshot>();fill(*p,60);
+    for(auto& t:p->tracks)t.source_base[0]=127;
+    const auto version=[&]{return s.memory->buffer[8];};
+    assert(s.store.encode(*p)&&version()==4);
+    for(int t=0;t<16;t+=3)for(int c=1;c<8;c+=2){p->tracks[t].source_base[c]=roll(127);p->tracks[t].source_fine[c]=std::int8_t(1+roll(99));}
+    assert(s.store.encode(*p)&&version()==5);
+    assert(save(s.store,2,{{9,p.get()}})&&s.store.read(s.store.root(2),9,*got)&&same(*got,*p));
+    PackedSound sound;pack(p->tracks[0],sound);unpack(sound,got->tracks[0]);for(int v:got->tracks[0].source_fine)assert(v==0);
+}
 static std::unique_ptr<Snapshot> made(int locks){auto p=std::make_unique<Snapshot>();fill(*p,locks);return p;}
 // A record as versions 1 to 3 wrote it.
 static std::vector<std::uint8_t> older(const Snapshot& p,int version,int late,const PackedSound& sound){
@@ -65,6 +76,7 @@ static std::vector<std::uint8_t> older(const Snapshot& p,int version,int late,co
     return b;
 }
 int main(){
+    hundredths();
     auto got=std::make_unique<Snapshot>();
     {   // Every value comes back, also after a restart. Equal patterns share a sector.
         FakeFlash f;Store a(f);assert(a.store.newest()==-1&&a.store.free()==ProjectStore::sectors);

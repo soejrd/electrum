@@ -15,6 +15,7 @@ public:
     bool ready() const { return ready_; }
     bool accepts(const Trigger& trigger) const override;
     void set_base(const Controls& base) override;
+    void set_fine(const Controls& hundredths) override;
     void note_on(const Hit& hit, const Controls& base) override;
     void note_off() override {} // one-shot decay; gate does not truncate it
     void reset() override;
@@ -26,5 +27,7 @@ private:
     double rate_ = 1, phase_ = 0;
     float history_[2]{};
     bool primed_ = false;
+    Controls fine_{};
+    bool refined_ = false; // a fraction was used since this voice was made
 };
 } // namespace md
