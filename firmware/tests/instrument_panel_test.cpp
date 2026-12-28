@@ -128,9 +128,10 @@ static void knobs(){
         const std::uint64_t held=push?1ull<<(45+control):0;p.now+=.6;p.session->held(held,p.now);
         turn(control,clicks,gap);p.session->held(0,p.now);return exact(control);
     };
-    assert(travel(3,10,.6,false)==100);                       // very slowly a tenth each, and the screen shows it
+    assert(travel(3,100,.6,false)==100);                      // very slowly a hundredth each, and the screen shows it
     assert(p.screen()[6]==3&&p.screen()[5]==1&&p.screen()[50]==1);
-    assert(travel(3,3,.6,false)==30&&p.screen()[5]==0&&p.screen()[50]==31);
+    assert(travel(3,3,.6,false)==3&&p.screen()[5]==0&&p.screen()[50]==4);
+    assert(travel(3,10,.25,false)>10&&travel(3,10,.25,false)<100&&travel(3,10,.16,false)>travel(3,10,.25,false));
     const int calm=travel(3,12,.1,false),brisk=travel(3,12,.04,false),quick=travel(3,12,.02,false);
     assert(calm>600&&calm<1200&&brisk>1800&&brisk<5000&&quick>5000&&quick>brisk);
     assert(travel(3,12,.12,true)==4800);
@@ -141,15 +142,29 @@ static void knobs(){
     level(9);assert(travel(3,12,.02,false)>quick);level(5);
     // Whole steps by the arrows keep the hundredths, except at the ends.
     travel(0,3,.6,false);p.with(SHIFT,UP);
-    assert(exact(0)==130);
+    assert(exact(0)==103);
     // A list never speeds up, and other pages stay whole.
     p.tap(TRIGGER);
     const auto list=[&](double gap){turn(3,-200,.2);const int start=k.trigger_base[3];p.now+=.6;turn(3,4,gap);return int(k.trigger_base[3])-start;};
     {const int slow=list(.2);assert(slow>0&&list(.012)==slow);}
-    p.tap(FILTER);turn(2,-60,.2);{const int c=p.screen()[30];p.now+=.6;turn(2,3,.6);assert(p.screen()[30]==c+3&&p.screen()[50]!=31);}
+    p.tap(FILTER);turn(2,-60,.2);{const int c=p.screen()[30];p.now+=.6;turn(2,3,.6);assert(p.screen()[30]==c+3&&p.screen()[50]!=4);}
     // A step that is held takes a whole lock and leaves the value of the track alone.
     p.tap(SYNTH);travel(3,3,.6,false);p.tap(RECORD);p.down(1);turn(3,2,.6);
-    assert(k.steps[0].source_locks[3]==2&&exact(3)==30);p.up(1);p.tap(RECORD);
+    assert(k.steps[0].source_locks[3]==2&&exact(3)==3);p.up(1);p.tap(RECORD);
+    // A click sets a value back; a push that was turned, a long one and one with a step held do not.
+    const int home=md::machine_defaults[k.machine][3]*100;
+    travel(3,7,.04,false);assert(exact(3)!=home);p.tap(48);assert(exact(3)==home&&p.screen()[6]==3);
+    {travel(3,5,.12,true);const int at=exact(3);assert(at==2000);p.down(48);turn(3,1,.6);p.up(48);assert(exact(3)>at);
+     const int now=exact(3);p.down(48);p.run(.8);p.up(48);assert(exact(3)==now);
+     p.tap(RECORD);p.down(2);p.tap(48);p.up(2);p.tap(RECORD);assert(exact(3)==now);p.tap(48);assert(exact(3)==home);}
+    p.tap(TRIGGER);turn(1,-9,.2);assert(k.trigger_base[1]<100);p.tap(46);assert(k.trigger_base[1]==100);
+    for(int page:{FILTER,FILTER,FX,MOD,MOD}){p.tap(page);const auto was=p.screen();std::array<int,8> a{};
+        for(int c=0;c<8;++c)p.tap(45+c);
+        const auto rest=p.screen();for(int c=0;c<8;++c)a[c]=rest[28+c];
+        for(int c=0;c<8;++c){turn(c,-9,.2);turn(c,4,.2);}
+        for(int c=0;c<8;++c)p.tap(45+c);
+        const auto back=p.screen();for(int c=0;c<8;++c)assert(back[28+c]==a[c]);assert(was[40]==back[40]);}
+    p.tap(SYNTH);
     const auto trigs=p.trigs(0);for(int sw=45;sw<=53;++sw)p.tap(sw);
     assert(p.trigs(0)==trigs&&!p.session->instrument().playing());
     p.session->restarted(p.now);assert(p.screen()[99]!=34);p.run(4.2);assert(p.screen()[99]==34);p.run(2);assert(p.screen()[99]!=34);

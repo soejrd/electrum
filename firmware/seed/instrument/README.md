@@ -151,12 +151,13 @@ The panel program reads all nine, 2000 times a second, and sends counts; the See
 A to D the upper row, E to H the lower one, the ninth is LEVEL / DATA. Unfitted ones rest on their pull-ups. At about ten
 clicks a second a click is one step; faster, up to eight, and pressed while turning at least four (`core/knob_speed.h`, where the numbers
 can be tuned). SETTINGS > SYSTEM > KNOB SPEED goes from OFF, always one step, over 5 to 9, and the panel chip keeps it.
-On the SYNTH page the controls that can use them have two decimals: turned slowly, a click is down to a tenth. Those are the controls where
+On the SYNTH page the controls that can use them have two decimals: turned slowly, a click is down to 0.01. Those are the controls where
 a fraction is heard, on 22 of the 30 Machinedrum machines (`core/fine_controls.h`, measured by the panel test); the rest, and all other
 machines and pages, are whole. Locks, presets and kits hold whole values. A pattern with decimals is saved as record version 5, which
 firmware from before cannot open; one without them is saved as before.
 Lists always move one at a time. This follows how Elektron's encoders are described; their code is not public, and MCL, the open
-firmware of a Machinedrum controller, has only the press and turn. A push alone does something on the SEQ page (SHIFT + TRIGGER) and, for LEVEL / DATA, opens the presets. One click is four quarter steps
+firmware of a Machinedrum controller, has only the press and turn. A click, pressed and let go without turning, sets the value back to
+its default, unless a step is held. A push does something else on the SEQ page (SHIFT + TRIGGER) and, for LEVEL / DATA, opens the presets. One click is four quarter steps
 (`quarters` in `main.cpp`); an encoder of another type can need two. `state` on USB shows the counts and how often each was pressed, and
 `turn <1-9> <clicks>` turns one from the computer.
 

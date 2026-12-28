@@ -539,6 +539,15 @@ bool PanelInstrument::input(const md::Command& c){
             const int v=std::clamp((c.kind==K::MasterBase||lock<0?base:lock)+(c.value?1:-1),md::master_min(page,i),md::master_max(page,i));
             if(c.kind==K::MasterBase)base=v;else lock=std::int8_t(std::min(v,127));
             send_sounds();break;}
+        case K::ResetValue:{         // value: the kind of value, as the command that turns it
+            const int page=c.control/8,i=c.control%8;auto& k=p.tracks[c.track];
+            if(c.control<0)return false;
+            if(K(c.value)==K::SourceBase&&!page){k.source_base[i]=md::machine_defaults[k.machine][i];k.source_fine[i]=0;}
+            else if(K(c.value)==K::TriggerBase&&!page){k.trigger_base[i]=i==1?base_velocity:md::trigger_defaults[i];send_now();}
+            else if(K(c.value)==K::FxBase&&page<md::track_page_count)SoundGrid::base_of(k,unsigned(page))[i]=md::track_defaults[page][i];
+            else if(K(c.value)==K::MasterBase&&page<md::global_page_count)p.master_base[page][i]=md::master_page_defaults[page][i];
+            else return false;
+            send_sounds();break;}
         default:break; // SLIDE: not on the board yet
     }
     return true;
@@ -578,6 +587,7 @@ void PanelSession::encoder(int control,int clicks,double now){
     if(control<0||control>8||!clicks)return;
     const int way=clicks>0?1:-1,level=controller_.knob_speed();
     const bool push=held_>>(SW_PUSH_A+control)&1;
+    if(push)push_at_[control]=-1;                 // turned while pressed: letting go is no click
     auto& speed=knob_speed_[control];speed.turned(clicks,now);
     const int track=controller_.source_turn(0,control);
     if(track>=0&&(md::fine_controls[instrument_.look().tracks[track].machine]>>control&1)){
@@ -640,6 +650,10 @@ void PanelSession::change(unsigned sw,bool down,double now){
     }
     const int button=button_of(sw);
     if(button<0)return;
+    if(sw>=SW_PUSH_A&&sw<SW_PUSH_DATA){           // a click resets the value; on the SEQ page a push has its own meaning
+        double& since=push_at_[sw-SW_PUSH_A];
+        if(down)since=now;else if(since>=0&&now-since<.6)controller_.reset(0,int(sw)-SW_PUSH_A,now);
+    }
     controller_.button(0,md::Button(button),down,now);
     storage();
 }

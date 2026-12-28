@@ -10,7 +10,7 @@ namespace md {
 struct KnobSpeed {
     static constexpr int levels=10,normal=5;
     static constexpr float even=10,gain=.14f,most=8;   // clicks a second for one step; extra steps for each one above; the limit at level 5
-    static constexpr float creep=2,least=.1f;          // clicks a second up to which a click is the smallest part of a step
+    static constexpr float creep=2,least=.01f;         // clicks a second up to which a click is the smallest part of a step
     static constexpr float pressed=4;
     double at=-1;float speed=0,rest=0;int way=0;
     void turned(int clicks,double now){
@@ -26,7 +26,7 @@ struct KnobSpeed {
         if(level>0){
             const float by=float(level)/normal;
             each=std::clamp(1+(speed-even)*gain*by,1.f,1+(most-1)*by);
-            if(decimals&&speed<even)each=least+(1-least)*std::clamp((speed-creep)/(even-creep),0.f,1.f);
+            if(decimals&&speed<even)each=std::pow(least,1-std::clamp((speed-creep)/(even-creep),0.f,1.f));   // ten times finer for every four clicks a second less
         }
         if(push)each=std::max(each,pressed);
         rest+=100*each*float(std::abs(clicks));

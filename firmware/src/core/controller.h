@@ -719,7 +719,7 @@ public:
         if(control==8&&(mixer||master)){changed_=255;return instrument_.input({CommandKind::MasterBase,0,0,send?(page_==View::Delay?23:31):0,value});}
         if(control==8)return instrument_.input({CommandKind::Tempo,0,0,0,value});
         bool fx=page_==View::Filter||page_==View::Resonator||page_==View::Amp||page_==View::Fx||page_==View::Lfo1||page_==View::Lfo2||mixer;
-        int encoded=master?(page_==View::Delay?16:page_==View::Reverb?24:page_==View::Compressor?8:0)+control:mixer?48:page_==View::Fx?24+track_fx_controls[control]:page_==View::Lfo1?32+control:page_==View::Lfo2?40+control:page_==View::Amp?amp_controls[control]+16:page_==View::Filter?filter_controls[control]:fx?resonator_controls[control]+8:control;
+        int encoded=place(control);
         if(page_==View::Master&&control>=4)return true;
         int edit_track=mixer?(page_==View::Mixer2?8:0)+control:selected_;
         auto& holds=holds_[session];if(page_==View::Amp&&control==4&&holds[int(Button::Shift)].down)value+=2;bool edited=false;
@@ -734,6 +734,22 @@ public:
         if(recording_ && !holds[int(Button::Track)].down)for(int s=0;s<page_steps;++s){auto& h=holds[7+s];if(h.down && !h.selection){h.edited=true;edited=true;if(!instrument_.input({master?CommandKind::MasterLock:fx?CommandKind::FxLock:page_==View::Trigger?CommandKind::TriggerLock:CommandKind::SourceLock,mixer?edit_track:h.track,h.page*page_steps+s,encoded,value}))return false;}}
         if(!edited && !instrument_.input({master?CommandKind::MasterBase:fx?CommandKind::FxBase:page_==View::Trigger?CommandKind::TriggerBase:CommandKind::SourceBase,edit_track,0,encoded,value}))return false;
         changed_=control;changed_until_=now+2;return true;
+    }
+    // The value of a control on the pages with eight dials: its page times eight and its place there.
+    int place(int control) const {
+        const bool mixer=page_==View::Mixer1||page_==View::Mixer2,master=page_==View::Master||page_==View::Compressor||page_==View::Delay||page_==View::Reverb;
+        const bool fx=page_==View::Resonator;
+        return master?(page_==View::Delay?16:page_==View::Reverb?24:page_==View::Compressor?8:0)+control:mixer?48:page_==View::Fx?24+track_fx_controls[control]:page_==View::Lfo1?32+control:page_==View::Lfo2?40+control:page_==View::Amp?amp_controls[control]+16:page_==View::Filter?filter_controls[control]:fx?resonator_controls[control]+8:control;
+    }
+    // A click on an encoder: its value goes back to the default. Not in windows and lists, and not while a step is held.
+    bool reset(int session,int control,double now){
+        const bool dials=page_==View::Source||page_==View::Trigger||page_==View::Filter||page_==View::Resonator||page_==View::Amp||page_==View::Fx||(page_>=View::Lfo1&&page_<=View::Reverb);
+        if(!dials||has_window(session)||control<0||control>7||held_steps(session)||(page_==View::Master&&control>=4))return false;
+        for(int s=0;s<page_steps;++s)if(holds_[session][7+s].down&&!holds_[session][7+s].selection)return false;
+        const bool mixer=page_==View::Mixer1||page_==View::Mixer2,master=page_==View::Master||page_==View::Compressor||page_==View::Delay||page_==View::Reverb;
+        const CommandKind kind=master?CommandKind::MasterBase:page_==View::Source?CommandKind::SourceBase:page_==View::Trigger?CommandKind::TriggerBase:CommandKind::FxBase;
+        if(!instrument_.input({CommandKind::ResetValue,mixer?(page_==View::Mixer2?8:0)+control:selected_,0,place(control),int(kind)}))return false;
+        encoder_gestures_[session]={};changed_=control;changed_until_=now+2;return true;
     }
     // Whether the last encoder() turned a value with many steps, rather than a list, a window or a cursor.
     bool fine() const {return fine_;}

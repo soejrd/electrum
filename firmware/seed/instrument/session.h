@@ -109,6 +109,7 @@ private:
     void nudge(int sw,double now);
     void turn(int control,int direction,double now);   // one step of a value, as from its encoder
     std::array<md::KnobSpeed,9> knob_speed_{};
+    std::array<double,9> push_at_{};              // when an encoder was pressed; -1 once it was turned
     int knobs(double now) const;                   // how many the page has, 0 = none here
     void storage();
 };
