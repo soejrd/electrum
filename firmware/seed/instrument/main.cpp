@@ -178,6 +178,8 @@ static void show_state(const PanelSession& session, double now) { // for tests f
                    int(knob_total[5]), int(knob_total[6]), int(knob_total[7]), int(knob_total[8]), unsigned(pushes >> 45));
     seed.DelayMs(5);
     Log::PrintLine("pressed| %u %u %u %u  %u %u %u %u  %u times", push_total[0], push_total[1], push_total[2], push_total[3], push_total[4], push_total[5], push_total[6], push_total[7], push_total[8]);
+    const auto& look = session.instrument().look();
+    Log::PrintLine("track| %u %s  first track %s", unsigned(screen[2]), md::machine_names[look.tracks[std::clamp(int(screen[2]) - 1, 0, 15)].machine], md::machine_names[look.tracks[0].machine]);
     const auto& c = session.instrument().catalogue();
     Log::PrintLine("project| %d %s%s  free sectors %u", c.project + 1, c.projects[c.project].name, c.changed ? " (changed)" : "", session.instrument().store().free());
 }

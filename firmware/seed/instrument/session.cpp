@@ -22,7 +22,7 @@ int button_of(unsigned sw){
         default:return -1;
     }
 }
-constexpr const char* own_machines[16]={"TRX_BD","TRX_SD","TRX_CP","TRX_CH","TRX_OH","TRX_CB","TRX_CL","TRX_MA","TRX_RS","TRX_CY","TRX_XT","EFM_BD","EFM_SD","EFM_HH","EFM_XT","PI_MT"};
+constexpr const char* own_machines[16]={"TRX_B2","TRX_SD","TRX_CP","TRX_CH","TRX_OH","TRX_CB","TRX_CL","TRX_MA","TRX_RS","TRX_CY","TRX_XT","EFM_BD","EFM_SD","EFM_HH","EFM_XT","PI_MT"};
 constexpr int base_velocity=100;
 int machine_index(const char* name){for(int i=0;i<md::machine_count;++i)if(!std::strcmp(md::machine_names[i],name))return i;return 0;}
 unsigned mutes(const md::InstrumentSnapshot& p,int bit){unsigned mask=0;for(int t=0;t<16;++t)mask|=unsigned(p.tracks[t].muted>>bit&1)<<t;return mask;}   // bit 0 global, 1 pattern

@@ -119,7 +119,9 @@ static void overload(){
 }
 // The knobs turn the values of the page they are on, and their pushes are switches 45 to 53.
 static void knobs(){
-    Panel p;const auto& k=p.session->instrument().look().tracks[0];p.tap(1);p.tap(SYNTH);
+    Panel p;const auto& k=p.session->instrument().look().tracks[0];
+    assert(k.machine==machine("TRX_B2")&&md::fine_controls[k.machine]>>3&1);           // what a new project starts with
+    p.session->input({md::CommandKind::AssignMachine,0,0,0,machine("TRX_BD")});p.tap(1);p.tap(SYNTH);
     const auto exact=[&](int c){return k.source_base[c]*100+k.source_fine[c];};
     const auto turn=[&](int control,int clicks,double gap){for(int i=0;i<std::abs(clicks);++i){p.now+=gap;p.session->encoder(control,clicks>0?1:-1,p.now);}};
     // From the bottom: what so many clicks do at that speed, in hundredths.
@@ -400,13 +402,13 @@ int main(int argc,char** argv){
     }
     {   // The 808 kick through the buttons: SHIFT+SYNTH, down the KICK list, YES. Defaults and locks go with the machine.
         Panel p;p.tap(1);p.with(SHIFT,SYNTH);
-        for(int i=0;i<4;++i)p.tap(DOWN);
+        for(int i=0;i<3;++i)p.tap(DOWN);
         p.screen();p.tap(YES);const auto& k=p.session->instrument().look().tracks[0];
         assert(k.machine==machine("808_BD")&&k.source_base[2]==87);p.screen();p.tap(NO);p.screen();
         p.run(.1);assert(p.player->sounding(0)==machine("808_BD"));
         // Another pattern keeps its own machines; while playing the change comes at step one.
         p.tap(PLAY);p.run(p.bar()*.3);p.with(PATTERN,2);assert(p.player->sounding(0)==machine("808_BD"));
-        p.run(p.bar());assert(p.session->instrument().current()==1&&p.player->sounding(0)==machine("TRX_BD"));
+        p.run(p.bar());assert(p.session->instrument().current()==1&&p.player->sounding(0)==machine("TRX_B2"));
         p.with(PATTERN,1);p.with(PATTERN,2);p.with(PATTERN,1);p.run(1.3*p.bar());   // cancelled and asked again
         assert(p.session->instrument().current()==0&&p.player->sounding(0)==machine("808_BD"));p.tap(STOP);
         // SETTINGS > PATTERN: SAVE KIT keeps the sounds and not the steps.
@@ -548,7 +550,7 @@ int main(int argc,char** argv){
     {   // Presets, preset locks and kits, through the buttons.
         Panel p;const auto text=[&](Panel& x,int row){auto s=x.screen();std::string t;for(int i=row*12;i<row*12+12;++i)t+=char(s[i<24?12+i:26+i]);return t;};
         const auto look=[](Panel& x)->const md::TrackSnapshot&{return x.session->instrument().look().tracks[0];};
-        const auto kick=machine("TRX_BD"),bass=machine("808_BD");
+        const auto kick=machine("TRX_B2"),bass=machine("808_BD");
         p.down(PATTERN);p.tap(RIGHT);p.tap(1);p.up(PATTERN);p.tap(1);
         p.with(SYNTH,YES);assert(p.view()==18&&p.screen()[108]==0);p.tap(YES);p.tap(NO);assert(p.view()==0);
         // Save the 808 kick and a cowbell: SHIFT+YES in the list, then the name.
