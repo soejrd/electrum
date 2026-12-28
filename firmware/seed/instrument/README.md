@@ -198,7 +198,10 @@ records from the three earlier layouts, and conditions, retriggers, MICR and GAT
 are left out under load, each punch-in effect, and live recording. Both programs build; SRAM is 97% full, ITCM 94%, DTCM 66% and the flash space 84%.
 **Measured on the board, 23 December 2026** (commit f1c02f1, over USB): Seed and panel load and start. Processor load 15% stopped; pattern A01
 at 128 BPM 24% average, 32% peak; with OCT+ and CRUSH held 31%, 37%; with OCT- and STUTTER 1/16 held 22%, 28%. Nothing was left out and no
-panel report was damaged. 28 December 2026, desktop only: encoders, the crash report and the changed overload guard. SRAM 98%, ITCM 99.9% full.
+panel report was damaged. **On the board, 28 December 2026** (commit 7176d13): `crash 2` and `crash 3` restarted it by themselves within about 8 s, and the report
+gave the right lines, keys and supply (5.15 V, 3.17 V at the lowest). `crash 1` did nothing there and was changed since, so a real fault
+is not tried yet. Ready 1.2 s after the start; A01 plays at 26% average, 37% peak. The overload guard is checked on the desktop only.
+SRAM 98%, ITCM 99.9% full.
 **Not measured yet:** the added machines, filters, resonators and LFOs on many tracks, CPU FULL, and how
 anything sounds. `left out` in the report below counts what is left out.
 The drive types cost nothing while DRIVE is 0; their load is not measured either. The report every ten seconds over USB (`audio| avg … peak …`) shows it. The 808 code runs from ITCM; EFM CP RS CB CY,

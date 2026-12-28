@@ -201,11 +201,11 @@ static void print_crashes(unsigned took) {
     for(; n < guard::log_size && guard::good(guard::logged(n)); ++n) print_crash("entry", guard::logged(n));
     Log::PrintLine("crash| end: %u kept, this firmware %08X, ready after %u ms", n, unsigned(guard::firmware), took);
 }
-// Only on command, to see that the guard works: "crash 1" a wild address, "crash 2" the main loop stands still, "crash 3" the audio does.
+// Only on command, to see that the guard works: "crash 1" a fault, "crash 2" the main loop stands still, "crash 3" the audio does.
 static void crash_now(int kind) {
     Log::PrintLine("Stopping on purpose.");
     seed.DelayMs(50);
-    if(kind == 1) *reinterpret_cast<volatile std::uint32_t*>(0x70000000) = 1;
+    if(kind == 1) __asm volatile("udf #0"); // no such instruction
     if(kind == 2) for(;;) __NOP();
     if(kind == 3) stop_audio = true;
 }
