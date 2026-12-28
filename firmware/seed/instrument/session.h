@@ -93,7 +93,9 @@ public:
     void screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const;
     void encoder(int control,int clicks,double now);   // since the last call; 0 to 7 = A to H, 8 = LEVEL / DATA. Faster and pressed turn further
     const PanelInstrument& instrument() const {return instrument_;}
-    unsigned volume() const {return volume_;}      // 0..10
+    unsigned volume() const {return loudness_/100;}      // 0..10
+    unsigned volume_part() const {return loudness_%100;} // hundredths on top
+    void pot(unsigned thousandths,double now);     // where the volume pot stands; it has the volume until the arrows change it, and again once it turns
     bool input(const md::Command& c){return instrument_.input(c);}            // for tests
     int store(const md::StorageRequest& r){return instrument_.storage(r);}   // for tests
 private:
@@ -101,7 +103,8 @@ private:
     PanelInstrument instrument_;
     md::BasicController<PanelInstrument> controller_;
     std::uint64_t held_=0;
-    unsigned volume_=5;
+    unsigned loudness_=500;                        // hundredths of a step of the volume
+    int pot_=-1;bool arrows_have_volume_=false;
     PanelInstrument::Playhead at_;
     double step_at_[16]={-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1},repeat_at_=0,volume_until_=0,settle_at_=0;
     int arrow_=0,notice_=0;

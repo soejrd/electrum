@@ -643,9 +643,15 @@ void PanelSession::nudge(int sw,double now){
         return;
     }
     if(sw==SW_LEFT||sw==SW_RIGHT){instrument_.input({md::CommandKind::Tempo,0,0,0,sw==SW_RIGHT});return;}
-    if(sw==SW_UP&&volume_<10)++volume_;
-    if(sw==SW_DOWN&&volume_>0)--volume_;
-    volume_until_=now+1;
+    if(sw==SW_UP)loudness_=std::min(1000u,(loudness_/100+1)*100);
+    if(sw==SW_DOWN&&loudness_)loudness_=(loudness_-1)/100*100;
+    arrows_have_volume_=true;volume_until_=now+1;
+}
+void PanelSession::pot(unsigned thousandths,double now){
+    const int at=int(std::min(thousandths,1000u)),by=std::abs(at-pot_);
+    if(pot_>=0&&by<(arrows_have_volume_?20:1))return;
+    if(pot_>=0&&by>=5)volume_until_=now+1;     // the step lights show it, but not at the start
+    pot_=at;arrows_have_volume_=false;loudness_=unsigned(at);
 }
 void PanelSession::change(unsigned sw,bool down,double now){
     const auto is_held=[&](unsigned s){return (held_>>s&1)!=0;};
@@ -707,7 +713,7 @@ void PanelSession::lights(std::uint8_t out[LINK_LIGHT_BYTES],double now) const {
         const unsigned n=unsigned(v.win_level)*16+i;
         if(v.win_scope)out[i]=i<8?LIGHT_OFF:int(i-8)==v.win_level?LIGHT_PLAYHEAD:LIGHT_DIM;   // choosing a bank: steps 9 to 16
         else out[i]=n==instrument_.queued()?(blink?LIGHT_TRIG:LIGHT_OFF):n==instrument_.current()?LIGHT_PLAYHEAD:v.win_steps>>i&1?LIGHT_DIM:LIGHT_OFF;
-    }else if(now<volume_until_)for(unsigned i=0;i<volume_;++i)out[i]=LIGHT_LEVEL;
+    }else if(now<volume_until_)for(unsigned i=0;i<(loudness_+99)/100;++i)out[i]=LIGHT_LEVEL;
     else if(window==md::Window::Mute)for(int t=0;t<16;++t)out[t]=(v.pending>>t&1)?(blink?LIGHT_TRIG:LIGHT_OFF):p.tracks[t].muted>>v.mute_mode&1?LIGHT_OFF:p.tracks[t].muted?LIGHT_DIM:LIGHT_LEVEL;
     else if(window==md::Window::Punch)for(int s=0;s<16;++s)out[s]=v.win_steps>>s&1?LIGHT_PLAYHEAD:LIGHT_DIM;
     else if(window==md::Window::PageSetup){          // the length: steps on its last page, and the pages

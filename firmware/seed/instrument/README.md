@@ -1,7 +1,7 @@
 # Instrument on the board
 
-Program beats with the panel buttons and play them from the Seed. Encoders (except D, ENC04, which is the first one fitted) and the
-volume pot are not fitted yet, so the arrows do tempo and volume.
+Program beats with the panel buttons and play them from the Seed. All nine encoders and the
+volume pot are fitted since 28 December 2026.
 
 - The **Seed** keeps the patterns, runs the emulator's own button rules
   (`src/core/controller.h`) and plays them through `player.h`: any of the 59 machines on each
@@ -38,6 +38,7 @@ volume pot are not fitted yet, so the arrows do tempo and volume.
 | Hold FX, UP / DOWN | **DRIVE** of the track, until the encoders are fitted; hold to go faster. With a step held in RECORD it is a lock on that step |
 | Hold FX, LEFT / RIGHT | **TYPE**: OVER, RAT, FUZZ, FOLD |
 | LEFT / RIGHT, UP / DOWN | Tempo, volume; hold to repeat |
+| Volume pot | Volume, without steps; fully left is silent. The step lights show it for a second. After the arrows it takes over again once it turns |
 | PERFORM | **PUNCH IN**: each step key is an effect for as long as it is held ([below](#punch-in-effects)) |
 | SHIFT + PERFORM | Accent window, then slide window, then closed |
 | SHIFT + SETTING | **Save the project.** Everything not saved is lost without power |
@@ -148,7 +149,7 @@ the projects alone.
 ## Encoders
 
 The panel program reads all nine, 2000 times a second, and sends counts; the Seed turns the value they stand for on the page:
-A to D the upper row, E to H the lower one, the ninth is LEVEL / DATA. Unfitted ones rest on their pull-ups. At about ten
+A to D the upper row, E to H the lower one, the ninth is LEVEL / DATA. At about ten
 clicks a second a click is one step; faster, up to eight, and pressed while turning at least four (`core/knob_speed.h`, where the numbers
 can be tuned). SETTINGS > SYSTEM > KNOB SPEED goes from OFF, always one step, over 5 to 9, and the panel chip keeps it.
 Every value that glides has two decimals: turned slowly, a click is down to 0.01. That goes for all pages, the mixer and the pages all
@@ -164,6 +165,9 @@ firmware of a Machinedrum controller, has only the press and turn. A click, pres
 its default, unless a step is held. A push does something else on the SEQ page (SHIFT + TRIGGER) and, for LEVEL / DATA, opens the presets. One click is four quarter steps
 (`quarters` in `main.cpp`); an encoder of another type can need two. `state` on USB shows the counts and how often each was pressed, and
 `turn <1-9> <clicks>` turns one from the computer. `set`, `store` and `load` are for `firmware/scripts/stress-board.py`, which builds and measures heavy patterns in a project of its own.
+
+The panel reads the volume pot every 12 ms and sends thousandths (`!p` in `link.h`); `state` on USB shows them. R25 is wired with 3.3 V on the end where
+it is fully left, so the panel program turns the reading round. That follows from the board's layout and is not checked on the board yet.
 
 ## When it stops or restarts
 

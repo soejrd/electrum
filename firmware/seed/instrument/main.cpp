@@ -96,6 +96,17 @@ static bool crash_line(const char* text) {
     panel_started = true;
     return false; // also shown on USB
 }
+// "!p": the volume pot in thousandths, four hex digits, then the check.
+static int panel_pot = -1;
+static bool pot_line(const char* text) {
+    std::uint8_t sum = 0;
+    int v = 0;
+    if(std::strlen(text) != 8) { ++damaged; return true; }
+    for(int i = 0; i < 4; ++i) { v = v << 4 | (hex(text[2 + i]) & 15); sum = link_check(sum, std::uint8_t(text[2 + i])); }
+    if((hex(text[6]) << 4 | hex(text[7])) != sum || v > 1000) { ++damaged; return true; }
+    panel_pot = v;
+    return true;
+}
 // "!v": the lowest USB voltage and 3.3 V supply of the last second in mV, four hex digits each, then the check.
 static bool power_line(const char* text) {
     std::uint8_t sum = 0;
@@ -130,6 +141,7 @@ static bool look_line(const char* text) {
 static bool panel_line(const char* text) {
     if(text[0] == '!' && text[1] == 's') return look_line(text);
     if(text[0] == '!' && text[1] == 'k') return knob_line(text);
+    if(text[0] == '!' && text[1] == 'p') return pot_line(text);
     if(text[0] == '!' && text[1] == 'v') return power_line(text);
     if(text[0] == '!' && text[1] == 'c') return crash_line(text);
     if(text[0] != '!' || text[1] != 'h') return false;
@@ -195,6 +207,7 @@ static void show_state(const PanelSession& session, double now) { // for tests f
     screen[86] = 0;
     Log::PrintLine("state| %s  bpm %u  page %u  window %u  volume %u  lights %s", reinterpret_cast<const char*>(screen + 54),
                    unsigned(screen[10] | screen[11] << 8) / 10, unsigned(screen[40]), unsigned(screen[45]), session.volume(), codes);
+    Log::PrintLine("pot| %d of 1000  volume %u.%02u", panel_pot, session.volume(), session.volume_part());
     Log::PrintLine("knobs| %d %d %d %d  %d %d %d %d  %d quarters  pushes %03X", int(knob_total[0]), int(knob_total[1]), int(knob_total[2]), int(knob_total[3]), int(knob_total[4]),
                    int(knob_total[5]), int(knob_total[6]), int(knob_total[7]), int(knob_total[8]), unsigned(pushes >> 45));
     seed.DelayMs(5);
@@ -304,10 +317,11 @@ int main() {
         }
         guard::live.doing = 4;
         if(panel_look[0] >= 0) { session.panel_look(panel_look[0], panel_look[1], panel_look[2], panel_look[3], panel_look[4]); panel_look[0] = -1; }
+        if(panel_pot >= 0) session.pot(unsigned(panel_pot), now);
         session.tick(player->playhead(), now);
         session.relief(player->relief(), now);
         player->request({session.instrument().playing(), std::uint8_t(session.volume()),
-                         std::uint16_t(session.instrument().look().tempo)});
+                         std::uint16_t(session.instrument().look().tempo), std::uint8_t(session.volume_part())});
         seed.SetLed(session.instrument().playing() ? (player->steps_played() & 3u) == 0 : now_ms % 1000 < 100);
         const bool listening = heard_at && now_ms - heard_at < 2000 && !loading; // only an instrument panel reports
         static bool booted = false;

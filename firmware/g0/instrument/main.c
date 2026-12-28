@@ -93,6 +93,20 @@ static void tell_knobs(void){
     for(int i=8;i>=0;i-=4){ const char c="0123456789ABCDEF"[(pushed>>i)&15u]; sum=link_check(sum,(uint8_t)c); put(c); }
     put("0123456789ABCDEF"[sum>>4]); put("0123456789ABCDEF"[sum&15]); put('\n'); knobs_told_at=ms();
 }
+/* Volume pot on PA0. Its left pin, where the wiper is when it is turned fully left, has the 3.3 V: so a high reading is a low volume.
+ * 16 readings each time, dead ends for a track that stops short of its pads. Small changes are noise. */
+static void pot(void){
+    static uint32_t told=5000,told_pot_at,read_at;
+    if(ms()-read_at<12)return;
+    read_at=ms();
+    const int raw=(int)adc(0)-24; const uint32_t v=raw<=0?1000u:raw>=4047?0:1000u-(uint32_t)raw*1000u/4047u;
+    const uint32_t off=v>told?v-told:told-v; const int fresh=off>=3||(off&&(v==0||v==1000));
+    if(!fresh&&ms()-told_pot_at<250)return;
+    if(fresh){ if(told<=1000&&off>=10)touched_at=ms(); told=v; }
+    uint8_t sum=0; text("!p");
+    for(int i=12;i>=0;i-=4){ const char c="0123456789ABCDEF"[(told>>i)&15u]; sum=link_check(sum,(uint8_t)c); put(c); }
+    put("0123456789ABCDEF"[sum>>4]); put("0123456789ABCDEF"[sum&15]); put('\n'); told_pot_at=ms();
+}
 /* Every 12 ms while something turns, else four times a second. */
 static void knobs(void){
     int fresh=pushed!=told_pushed;
@@ -180,7 +194,7 @@ int main(void){
         }
         if(t-frame<4)continue;
         frame=t; R(0x40003000)=0xAAAA;
-        scan(); knobs();
+        scan(); knobs(); pot();
         if(ms()-told_at>=250)tell();
         if(t-looked>=1000){ looked=t; tell_look(); tell_power(); }
         /* SETTINGS > SYSTEM shows the look it edits (bytes 122..125): take it at once, keep it once it rests for 2 s. */

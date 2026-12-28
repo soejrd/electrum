@@ -12,6 +12,7 @@
  *   then the pushes (bit 0 = A, 8 = LEVEL / DATA) and the check. While they turn and four times a second.
  *   !cPPPPPPPPRRRRRRRR   once after a start: where the panel had stopped (0: nowhere) and its RCC_CSR, why it started.
  *   !vUUUUSSSSCC   the lowest USB voltage and 3.3 V supply of the last second in mV. Once a second.
+ *   !pTTTTCC   the volume pot in thousandths, four hex digits, then the check. When it turns and four times a second.
  *   !sDDSSLLCCNNKK   the panel's look (display, screen saver, lights, colours) and the knob speed, two hex digits
  *   each, then the check over those ten digits. Once a second. */
 #include <stdint.h>

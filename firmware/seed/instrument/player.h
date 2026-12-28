@@ -22,8 +22,8 @@ public:
     SoundGrid own;
     InstrumentPlayer(SoundGrid::Slow& slow,SoundGrid::Fast& fast):own(slow,fast){for(unsigned t=0;t<tracks;++t)tracks_[t].filter=new(fast.filter[t]) md::TrackFx(slow.line[t]);punch_.attach(slow.punch);}
     // Request from the main loop, applied at the next block.
-    struct Request { bool play=false; std::uint8_t volume=5; std::uint16_t bpm=120; };
-    void request(Request r){wanted_.store(std::uint32_t(r.play)|std::uint32_t(r.volume)<<8|std::uint32_t(r.bpm)<<16,std::memory_order_relaxed);}
+    struct Request { bool play=false; std::uint8_t volume=5; std::uint16_t bpm=120; std::uint8_t part=0; };   // volume 0..10, part: hundredths on top
+    void request(Request r){wanted_.store(std::uint32_t(r.play)|std::uint32_t(r.part&127)<<1|std::uint32_t(r.volume)<<8|std::uint32_t(r.bpm)<<16,std::memory_order_relaxed);}
     // Counts played steps of the pattern as a whole; the low six bits are the step now sounding.
     std::uint32_t steps_played() const {return played_.load(std::memory_order_relaxed);}
     // Where every track is: its step in the low six bits, above that two that change with every step.
@@ -533,7 +533,8 @@ private:
         const std::uint32_t w=wanted_.load(std::memory_order_relaxed);
         if(w==applied_)return;
         applied_=w;
-        target_=volumes[std::min(w>>8&255,std::uint32_t(10))];
+        const unsigned level=std::min(w>>8&255,std::uint32_t(10));
+        target_=volumes[level]+(volumes[std::min(level+1,10u)]-volumes[level])*float(w>>1&127)*.01f;
         const unsigned bpm=std::clamp<unsigned>(w>>16,30,300);
         if(bpm!=bpm_){bpm_=bpm;retimed_=retuned_=true;sends_.tempo(shared_[2],int(bpm));for(auto& k:tracks_)for(int l=0;l<2;++l)k.lfo[l].controls(k.value[Lfo1+l],int(bpm));}
         const bool play=w&1;

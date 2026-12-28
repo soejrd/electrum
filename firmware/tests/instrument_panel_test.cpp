@@ -30,7 +30,7 @@ struct Panel {
     void run(double seconds){ // the main loop and the audio callback
         for(const double end=now+seconds;now<end;now+=64/44100.){
             session->held(switches,now);session->tick(player->playhead(),now);
-            player->request({session->instrument().playing(),std::uint8_t(session->volume()),std::uint16_t(session->instrument().look().tempo)});
+            player->request({session->instrument().playing(),std::uint8_t(session->volume()),std::uint16_t(session->instrument().look().tempo),std::uint8_t(session->volume_part())});
             float l[64],r[64];player->render(l,r,64);for(float x:l)peak=std::max(peak,std::fabs(x));
         }
     }
@@ -547,6 +547,13 @@ int main(int argc,char** argv){
         Panel p;const int bpm=p.session->instrument().look().tempo;
         p.tap(RIGHT);assert(p.session->instrument().look().tempo==bpm+1);p.down(LEFT);p.run(1);p.up(LEFT);assert(p.session->instrument().look().tempo<bpm-5);
         p.tap(UP);assert(p.session->volume()==6&&p.lights()[5]==LIGHT_LEVEL&&p.lights()[6]==LIGHT_OFF);
+        {   // The volume pot: has it from the start, the arrows can take over, and turning the pot takes it back.
+            Panel q;const auto& s=*q.session;const auto level=[&]{return s.volume()*100+s.volume_part();};
+            q.session->pot(250,q.now);assert(level()==250&&q.lights()[0]!=LIGHT_LEVEL);
+            q.session->pot(253,q.now);assert(level()==253);q.session->pot(730,q.now);assert(level()==730&&q.lights()[7]==LIGHT_LEVEL&&q.lights()[8]!=LIGHT_LEVEL);
+            q.tap(DOWN);assert(level()==700);q.session->pot(735,q.now);assert(level()==700);q.session->pot(760,q.now);assert(level()==760);
+            q.session->pot(0,q.now);assert(level()==0);q.run(.5);q.tap(PLAY);q.peak=0;q.run(.5);assert(q.peak<1e-6f);q.session->pot(1000,q.now);assert(level()==1000);q.run(1);assert(q.peak>.05f);q.tap(UP);assert(level()==1000);
+        }
         p.down(DOWN);p.run(2);p.up(DOWN);assert(p.session->volume()==0);
         p.with(SHIFT,PERFORM);assert(p.screen()[45]==4);p.tap(3);assert(p.player->own.hit(3,2)==55+24);p.tap(3);assert(p.player->own.hit(3,2)==55);p.tap(NO);
         const int want[][2]={{TRIGGER,1},{SYNTH,0},{FILTER,3},{FILTER,4},{FX,6},{MOD,7},{MOD,8}};
