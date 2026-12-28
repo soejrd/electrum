@@ -22,11 +22,11 @@ KEYS={**{n:f'step {n}' for n in range(1,17)},17:'SHIFT',18:'TRACK',19:'PATTERN',
 KNOBS=[*'ABCDEFGH','DATA']
 
 def fingerprint(elf):
-    """As crash_guard.h: the first 64 KB of the program."""
+    """As crash_guard.h: the first 512 KB of the program."""
     out=BUILD/'fingerprint.tmp'
     try:
         subprocess.run([BIN/'arm-none-eabi-objcopy','-O','binary','-R','.sdram_bss',elf,out],check=True,capture_output=True)
-        with open(out,'rb') as f:data=f.read(65536)
+        with open(out,'rb') as f:data=f.read(0x80000)
     finally:out.unlink(missing_ok=True)
     h=2166136261
     for (w,) in struct.iter_unpack('<I',data):h=(h^w)*16777619&0xFFFFFFFF

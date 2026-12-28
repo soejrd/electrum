@@ -34,7 +34,7 @@ struct Live {
 };
 static_assert(0x38800400 + offsetof(Live, flash_gone) == flash_gone);
 static volatile Live& live = *reinterpret_cast<volatile Live*>(0x38800400);
-static std::uint32_t firmware = 0;               // tells builds apart
+static std::uint32_t firmware = 0;               // tells builds apart: a sum over the first 512 KB, which holds all the code
 static volatile std::uint32_t main_beat = 0, audio_beat = 0;
 static volatile bool excused = true;             // the main loop is busy on purpose
 static volatile bool sounding = false;
@@ -64,6 +64,9 @@ static void save(std::uint32_t kind, const std::uint32_t* frame, std::uint32_t s
     r.number = 0; r.check = 0;
     r.magic = magic;                 // last: half a record is none
     __DSB();
+    // In a fault the MPU is off (HFNMIENA is 0), so this memory counts as cached there: write it out, or the restart loses it.
+    for(std::uint32_t a = std::uint32_t(&r) & ~31u; a < std::uint32_t(&r) + sizeof r; a += 32) SCB->DCCMVAC = a;
+    __DSB();
     SCB->AIRCR = 0x5FAu << SCB_AIRCR_VECTKEY_Pos | (SCB->AIRCR & SCB_AIRCR_PRIGROUP_Msk) | SCB_AIRCR_SYSRESETREQ_Msk;
     for(;;) {}
 }
@@ -88,7 +91,7 @@ static void start() {
     PWR->CR1 |= PWR_CR1_DBP; while(!(PWR->CR1 & PWR_CR1_DBP)) {}
     __HAL_RCC_BKPRAM_CLK_ENABLE();
     firmware = 2166136261u;
-    for(const std::uint32_t* p = reinterpret_cast<const std::uint32_t*>(0x90040000); p < reinterpret_cast<const std::uint32_t*>(0x90050000); ++p) firmware = (firmware ^ *p) * 16777619u;
+    for(const std::uint32_t* p = reinterpret_cast<const std::uint32_t*>(0x90040000); p < reinterpret_cast<const std::uint32_t*>(0x900C0000); ++p) firmware = (firmware ^ *p) * 16777619u;
     if(live.valid != page) { std::memset(const_cast<Live*>(&live), 0, sizeof(Live)); live.valid = page; }
     std::memcpy(&last, const_cast<Record*>(&live.record), sizeof last);
     live.record.magic = 0;           // told once, also when telling it goes wrong
