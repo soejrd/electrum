@@ -70,14 +70,14 @@ public:
             Track& k=tracks_[t];
             // A preset lock can bring another machine for one hit; it sounds on until the next.
             Voice* const usual=sounds.voice[t].load(std::memory_order_acquire);
+            if(t+relief_>=2*tracks){     // too much to do: this track makes no sound and, just as important, takes no time
+                if(k.voice&&!k.amp.idle())leave(bus,k,t,x,frames);
+                k.voice=nullptr;k.amp.reset();k.gate=0;continue;
+            }
             const bool hit=now[t].at>=0,plain=now[t].step==no_step;
             Voice* const voice=hit&&plain?usual:hit?own.at(side,t,now[t].step):k.voice&&k.voice!=usual&&own.guest(side,t,k.voice)?k.voice:usual;
             if(voice!=k.voice){          // another machine: the old one fades out in this block
-                if(k.voice&&!k.amp.idle()){
-                    sound(k,x,frames);stages(k,t,x,frames);
-                    for(unsigned i=0;i<frames;++i)x[i]*=1-float(i+1)/float(frames);
-                    mix(bus,k,t,x,0,frames);
-                }
+                if(k.voice&&!k.amp.idle())leave(bus,k,t,x,frames);
                 k.speed=whole;k.voice=voice;k.amp.reset();k.insert.reset();k.gate=0;k.age=0;k.base[0]=k.base[1]=~0u;
             }
             if(!voice)continue;
@@ -403,7 +403,6 @@ private:
         }
     }
     void mix(Bus& bus,const Track& k,unsigned t,const float* x,unsigned from,unsigned n){
-        if(t+relief_>=2*tracks)return;
         const auto& m=machine_mix[k.voice->id];
         const float level=m.level*k.level,delay=k.level*(m.delay+m.level*k.delay),reverb=k.level*(m.reverb+m.level*k.reverb);
         for(int s=0;s<2;++s){
@@ -442,6 +441,13 @@ private:
             master_.process(l,r,key[i]*.2f,key_!=0);
             left[i]=l*volume;right[i]=r*volume;
         }
+    }
+    // The last block of a voice: it fades out.
+    ELECTRUM_AXI(".axi_code.leave")
+    void leave(Bus& bus,Track& k,unsigned t,float* x,unsigned frames){
+        sound(k,x,frames);stages(k,t,x,frames);
+        for(unsigned i=0;i<frames;++i)x[i]*=1-float(i+1)/float(frames);
+        mix(bus,k,t,x,0,frames);
     }
     static void sound(Track& k,float* x,unsigned n){if(k.speed==whole)raw(k,x,n);else bent(k,x,n);}
     // An octave down is the voice at half its speed: lower and longer, for any machine.

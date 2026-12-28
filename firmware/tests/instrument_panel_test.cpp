@@ -105,6 +105,29 @@ static void drive_sounds(){
         assert(apart(render(Lock,type,true),later)<.02f&&apart(render(Preset,type,true),later)<.02f);  // only the echoes still differ
     }
 }
+// Too much to do: every track stops being calculated, so that the main loop gets its time back, and they return by themselves.
+static void overload(){
+    Panel p;p.tap(PLAY);p.run(p.bar());assert(p.player->sounding(0)>=0);
+    for(int i=0;i<300;++i)p.player->spent(1.3f);
+    assert(p.player->relief()==32);p.run(.05);
+    for(unsigned t=0;t<16;++t)assert(p.player->sounding(t)<0);
+    assert(p.hits(p.bar())==0);
+    for(int i=0;i<40000;++i)p.player->spent(.2f);
+    assert(p.player->relief()==0&&p.hits(p.bar())>0);
+    for(unsigned t=0;t<16;++t)assert(p.player->sounding(t)>=0);
+}
+// The knobs turn the values of the page they are on, and their pushes are switches 45 to 53.
+static void knobs(){
+    Panel p;const auto& k=p.session->instrument().look().tracks[0];p.tap(1);p.tap(SYNTH);
+    const int before=k.source_base[3];
+    for(int i=0;i<5;++i)p.session->encoder(3,1,p.now);
+    assert(k.source_base[3]==std::min(127,before+5)&&p.screen()[6]==3);
+    for(int i=0;i<3;++i)p.session->encoder(3,-1,p.now);
+    assert(k.source_base[3]==std::min(127,before+5)-3);
+    const auto trigs=p.trigs(0);for(int sw=45;sw<=53;++sw)p.tap(sw);
+    assert(p.trigs(0)==trigs&&!p.session->instrument().playing());
+    p.session->restarted(p.now);assert(p.screen()[99]!=34);p.run(4.2);assert(p.screen()[99]==34);p.run(2);assert(p.screen()[99]!=34);
+}
 // Every other page sounds as well, on the track and as a lock on one step; at the neutral settings nothing changes.
 struct Sound { std::vector<float> left,right; };
 static float power(const std::vector<float>& x,std::size_t from=0,std::size_t to=~std::size_t(0)){double e=0;to=std::min(to,x.size());for(std::size_t i=from;i<to;++i)e+=double(x[i])*x[i];return float(std::sqrt(e/double(to-from)));}
@@ -274,7 +297,7 @@ static void live_recording(){
     p.down(RECORD);p.tap(PLAY);p.up(RECORD);p.tap(STOP);p.run(.5);assert(p.lights()[25]==LIGHT_OFF);p.tap(1);assert(hits_of(0)==0);
 }
 int main(int argc,char** argv){
-    compare_with_beat_player();drive_sounds();pages_sound();punch_ins();live_recording();
+    overload();knobs();compare_with_beat_player();drive_sounds();pages_sound();punch_ins();live_recording();
     {   // Holding FX, the arrows turn DRIVE and TYPE of the track, or lock them on a held step; the rest stays.
         Panel p;const auto& look=[&]()->const md::InstrumentSnapshot&{return p.session->instrument().look();};
         const auto fx=[&](int t,int c){return look().tracks[t].extra_base[0][c];};

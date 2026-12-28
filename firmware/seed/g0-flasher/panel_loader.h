@@ -26,6 +26,11 @@ static void say(const char* format, ...) {
     if(usb.TransmitExternal(reinterpret_cast<std::uint8_t*>(line), std::size_t(n)) == daisy::UsbHandle::Result::OK) next = (next + 1) & 3u;
 }
 
+static void (*before_dfu)() = nullptr; // told before a restart that was asked for
+static void to_bootloader() {
+    if(before_dfu) before_dfu();
+    daisy::System::ResetToBootloader(daisy::System::BootloaderMode::DAISY_INFINITE_TIMEOUT);
+}
 static char line[16];
 static volatile bool line_ready = false;
 static void usb_receive(std::uint8_t* data, std::uint32_t* length) {
@@ -37,7 +42,7 @@ static void usb_receive(std::uint8_t* data, std::uint32_t* length) {
         if(c == '\r' || c == '\n') {
             if(n && !overflow && !line_ready) { std::memcpy(line, text, n); line[n] = 0; line_ready = true; }
             if(n == 6 && !std::memcmp(text, "md-dfu", 6)) // straight from the interrupt: works even when the main loop is stuck
-                daisy::System::ResetToBootloader(daisy::System::BootloaderMode::DAISY_INFINITE_TIMEOUT);
+                to_bootloader();
             n = 0; overflow = false;
         } else if(n < sizeof text - 1) text[n++] = c;
         else overflow = true;
@@ -133,7 +138,7 @@ static bool loader_command() {
     else if(!std::strcmp(line, "flash")) flash();
     else if(!std::strcmp(line, "boot")) boot();
     else if(!std::strcmp(line, "+") || !std::strcmp(line, "_") || !std::strcmp(line, "0")) panel.send(std::uint8_t(line[0]));
-    else if(!std::strcmp(line, "md-dfu")) daisy::System::ResetToBootloader(daisy::System::BootloaderMode::DAISY_INFINITE_TIMEOUT);
+    else if(!std::strcmp(line, "md-dfu")) to_bootloader();
     else return false;
     return true;
 }

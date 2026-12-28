@@ -6,10 +6,11 @@
 namespace {
 // Switch numbers by position on the panel (g0/diagnosis/screens.c, simulator/manifest.js).
 enum { SW_SHIFT=17,SW_TRACK,SW_PATTERN,SW_FILL,SW_PERFORM,SW_TRIGGER,SW_SYNTH,SW_FILTER,SW_FX,SW_MOD,SW_SETTING,
-       SW_LEFT=32,SW_DOWN,SW_RIGHT,SW_YES,SW_UP,SW_NO,SW_PLAY=42,SW_STOP,SW_RECORD };
+       SW_LEFT=32,SW_DOWN,SW_RIGHT,SW_YES,SW_UP,SW_NO,SW_PLAY=42,SW_STOP,SW_RECORD,SW_PUSH_A,SW_PUSH_DATA=53 };   // from 45 on: the pushes of the encoders A to H and LEVEL / DATA
 int button_of(unsigned sw){
     using B=md::Button;
     if(sw>=1&&sw<=16)return int(B::Step0)+int(sw)-1;
+    if(sw>=SW_PUSH_A&&sw<SW_PUSH_DATA)return int(B::EncA)+int(sw)-SW_PUSH_A;
     switch(sw){
         case SW_SHIFT:return int(B::Shift);case SW_TRACK:return int(B::Track);case SW_FILL:return int(B::Fill);case SW_PERFORM:return int(B::Perform);
         case SW_TRIGGER:return int(B::Trigger);case SW_SYNTH:return int(B::Source);case SW_FILTER:return int(B::Filter);case SW_FX:return int(B::Fx);case SW_MOD:return int(B::Mod);
@@ -17,6 +18,7 @@ int button_of(unsigned sw){
         case SW_PLAY:return int(B::Play);case SW_STOP:return int(B::Stop);case SW_RECORD:return int(B::Record);
         case SW_SETTING:return int(B::Setting);
         case SW_PATTERN:return int(B::Pattern);
+        case SW_PUSH_DATA:return int(B::Data);
         default:return -1;
     }
 }
@@ -536,7 +538,7 @@ bool PanelInstrument::input(const md::Command& c){
 void PanelSession::held(std::uint64_t switches,double now){
     const std::uint64_t changed=switches^held_;
     // Modifiers first, so that both halves of a chord in one report work.
-    for(int pass=0;pass<2;++pass)for(unsigned sw=1;sw<=44;++sw){
+    for(int pass=0;pass<2;++pass)for(unsigned sw=1;sw<=SW_PUSH_DATA;++sw){
         if((sw==SW_SHIFT||sw==SW_TRACK||sw==SW_PATTERN)!=(pass==0))continue;
         const std::uint64_t bit=std::uint64_t(1)<<sw;
         if(!(changed&bit))continue;
@@ -736,6 +738,7 @@ void PanelSession::screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const 
     out[96]=std::uint8_t(v.seq_folder);out[97]=std::uint8_t(v.seq_item);out[98]=std::uint8_t(v.seq_column);
     if(toast&&age<1500){out[99]=std::uint8_t(toast);put16(100,unsigned(std::max(age,0)));} // an old toast is simply gone
     else if(relief_&&now-relieved_<1.5){out[99]=30;put16(100,unsigned(std::max(0.,(now-relieved_)*1000)));}
+    else if(now>=restarted_&&now-restarted_<1.5){out[99]=34;put16(100,unsigned((now-restarted_)*1000));}
     out[102]=std::uint8_t(v.seq_value0);out[103]=std::uint8_t(v.seq_value1);out[104]=std::uint8_t(v.seq_value2);out[105]=std::uint8_t(v.seq_value3);
     // Picker flash, BURST boot clock (view 16) and SETTINGS (view 17) reuse the SEQ / window bytes (display/browser.js).
     out[91]=std::uint8_t(v.pick_flash);

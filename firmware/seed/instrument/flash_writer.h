@@ -11,6 +11,9 @@
 // Space for projects: the last 3 MB of the 8 MB. The linker keeps the program below it (Makefile).
 constexpr std::uint32_t storage_base = 0x500000, storage_bytes = ProjectStore::sectors * ProjectStore::sector_bytes;
 static_assert(storage_base + storage_bytes == 0x800000);
+constexpr std::uint32_t crash_log = storage_base - ProjectStore::sector_bytes; // one sector for crash_guard.h, also outside the program
+
+constexpr std::uint32_t flash_gone = 0x38800404; // where flash_operation says that it had to restart the board (crash_guard.h)
 
 #define FLASH_INLINE static inline __attribute__((always_inline))
 FLASH_INLINE bool flash_wait(std::uint32_t flag, std::uint32_t value) { // false after a second
@@ -40,9 +43,13 @@ FLASH_INLINE bool flash_abort() { // only while busy, as ST's driver does
 // Programs up to 256 bytes within one page, or erases the 4 KB sector when data is null.
 __attribute__((section(".text.flash_operation"), noinline, long_call, optimize("no-tree-loop-distribute-patterns", "no-jump-tables", "no-stack-protector")))
 static bool flash_operation(std::uint32_t address, const std::uint8_t* data, std::uint32_t size) {
-    if(address < storage_base || address >= storage_base + storage_bytes) return false; // never the program
+    if(address < crash_log || address >= storage_base + storage_bytes) return false; // never the program
     const std::uint32_t masked = __get_PRIMASK();
     __disable_irq();
+    __DSB(); __ISB();
+    // The processor also reads ahead by itself, and a read of this chip while it is busy can stop everything: no access until the end.
+    const std::uint32_t region = MPU->RNR;
+    MPU->RNR = 7; MPU->RBAR = 0x90000000; MPU->RASR = MPU_RASR_XN_Msk | 27u << MPU_RASR_SIZE_Pos | MPU_RASR_ENABLE_Msk; // 256 MB, strongly ordered
     __DSB(); __ISB();
     const std::uint32_t mapped = QUADSPI->CCR, alternate = QUADSPI->ABR;
     bool ok = flash_abort(); // leave memory-mapped reading
@@ -78,6 +85,7 @@ static bool flash_operation(std::uint32_t address, const std::uint8_t* data, std
         bool heard = true;
         while(flash_status(heard) & 1u) if(DWT->CYCCNT - start > 960000000u) { heard = false; break; }
         if(!heard) { // there is no program to return to: start again
+            *reinterpret_cast<volatile std::uint32_t*>(flash_gone) = 1;
             __DSB();
             SCB->AIRCR = 0x5FAu << SCB_AIRCR_VECTKEY_Pos | (SCB->AIRCR & SCB_AIRCR_PRIGROUP_Msk) | SCB_AIRCR_SYSRESETREQ_Msk;
             for(;;) {}
@@ -86,6 +94,8 @@ static bool flash_operation(std::uint32_t address, const std::uint8_t* data, std
     flash_abort();
     QUADSPI->ABR = alternate;
     QUADSPI->CCR = mapped;
+    __DSB();
+    MPU->RNR = 7; MPU->RASR = 0; MPU->RNR = region;
     __DSB(); __ISB();
     __set_PRIMASK(masked);
     return ok;
@@ -103,6 +113,7 @@ struct FlashWriter final : FlashPort {
     bool sounding = false;                // the audio callback runs
     void (*between)() = nullptr;          // called now and then during a long save
     unsigned count = 0;
+    volatile std::uint32_t* beat = nullptr; // counts on while a long save goes well
     explicit FlashWriter(Hush& h) : hush(h) {}
     void init() { CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk; DWT->LAR = 0xC5ACCE55; DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk; }
     static std::uint32_t address(std::uint32_t offset) { return 0x90000000u + storage_base + offset; }
@@ -120,18 +131,27 @@ struct FlashWriter final : FlashPort {
     void end() override { hush.wanted.store(false); }
     bool erase(std::uint32_t offset) override {
         if(between && (++count & 3u) == 0) between();
+        if(beat) ++*beat;
         const bool ok = flash_operation(storage_base + offset, nullptr, 0);
         forget(offset, ProjectStore::sector_bytes);
         return ok;
     }
     bool program(std::uint32_t offset, const std::uint8_t* data, std::uint32_t size) override {
         bool ok = true;
+        if(beat) ++*beat;
         for(std::uint32_t done = 0; ok && done < size;) {
             const std::uint32_t at = offset + done, n = std::min<std::uint32_t>(256 - (at & 255u), size - done);
             ok = flash_operation(storage_base + at, data + done, n);
             done += n;
         }
         forget(offset, size);
+        return ok;
+    }
+    // One record or, without data, the whole sector, by its place in the chip: for the crash log.
+    bool raw(std::uint32_t at, const std::uint8_t* data, std::uint32_t size) {
+        const bool ok = flash_operation(at, data, size);
+        const std::uint32_t from = (0x90000000u + at) & ~31u;
+        SCB_InvalidateDCache_by_Addr(reinterpret_cast<std::uint32_t*>(from), std::int32_t(data ? size : ProjectStore::sector_bytes));
         return ok;
     }
 };

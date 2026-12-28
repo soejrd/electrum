@@ -294,6 +294,13 @@ if(BUILD_TESTING AND MD_VOICE_SET STREQUAL "MDKIT")
     target_link_libraries(instrument_panel_test PRIVATE md_core)
     target_compile_options(instrument_panel_test PRIVATE -UNDEBUG)
     add_test(NAME instrument_panel COMMAND instrument_panel_test)
+    # Random buttons, with the audio callback interrupting anywhere. For memory errors build with -fsanitize=address,undefined (scripts/fuzz-panel.sh).
+    add_executable(panel_fuzz_test tests/panel_fuzz_test.cpp seed/instrument/session.cpp seed/instrument/store.cpp ../simulator/display/source.c)
+    target_include_directories(panel_fuzz_test PRIVATE src)
+    target_link_libraries(panel_fuzz_test PRIVATE md_core)
+    target_compile_options(panel_fuzz_test PRIVATE -UNDEBUG)
+    add_test(NAME panel_fuzz COMMAND panel_fuzz_test 1 8 0)
+    add_test(NAME panel_fuzz_interrupted COMMAND panel_fuzz_test 2 8 1)
 endif()
 
 if(BUILD_TESTING)

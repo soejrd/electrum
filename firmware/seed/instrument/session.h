@@ -79,18 +79,20 @@ public:
     void init(){instrument_.init();controller_.set_catalogue(&instrument_.catalogue());}
     void boot(double now){controller_.start_boot(now);}   // BURST animation when the panel first answers
     void panel_look(int display,int saver,int leds,int colours){controller_.set_panel_look(display,saver,leds,colours);}   // what the panel keeps
-    void held(std::uint64_t switches,double now);  // bit = SW number; presses and releases follow from changes
+    void restarted(double now){restarted_=now+4;}   // after a crash: the screen says so once the BURST animation is over
+    void held(std::uint64_t switches,double now);  // bit = SW number, 45 to 53 the encoder pushes; presses and releases follow from changes
     void tick(const PanelInstrument::Playhead&,double now);
     // How much the player leaves out to save time (InstrumentPlayer::relief). The screen says CPU FULL when that starts.
     void relief(unsigned n,double now){if(n&&!relief_)relieved_=now;relief_=n;}
     void lights(std::uint8_t out[LINK_LIGHT_BYTES],double now) const;
     void screen(std::uint8_t out[LINK_SCREEN_BYTES],double now) const;
+    void encoder(int control,int direction,double now){controller_.encoder(0,control,direction,now);}   // one click; 0 to 7 = A to H, 8 = LEVEL / DATA
     const PanelInstrument& instrument() const {return instrument_;}
     unsigned volume() const {return volume_;}      // 0..10
     bool input(const md::Command& c){return instrument_.input(c);}            // for tests
     int store(const md::StorageRequest& r){return instrument_.storage(r);}   // for tests
 private:
-    unsigned relief_=0;double relieved_=-10;
+    unsigned relief_=0;double relieved_=-10,restarted_=-10;
     PanelInstrument instrument_;
     md::BasicController<PanelInstrument> controller_;
     std::uint64_t held_=0;

@@ -8,6 +8,10 @@
  * Panel to Seed, as a text line so that logging can share the wire:
  *   !hXXXXXXXXXXXXCC   held switches, bit = SW number, 12 hex digits, then the check.
  *   Sent twice on every change and every quarter second.
+ *   !kXXXXXXXXXXXXXXXXXXPPPCC   the nine knobs: a count of quarter steps for each, two hex digits that go round,
+ *   then the pushes (bit 0 = A, 8 = LEVEL / DATA) and the check. While they turn and four times a second.
+ *   !cPPPPPPPPRRRRRRRR   once after a start: where the panel had stopped (0: nowhere) and its RCC_CSR, why it started.
+ *   !vUUUUSSSSCC   the lowest USB voltage and 3.3 V supply of the last second in mV. Once a second.
  *   !sDDSSLLCCKK   the panel's look (display, screen saver, lights, colours), two hex digits each, then the
  *   check over those eight digits. Once a second. */
 #include <stdint.h>

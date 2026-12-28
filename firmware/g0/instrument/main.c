@@ -3,6 +3,8 @@
 int main(void);
 static void background(void);
 #define PANEL_BACKGROUND() background()
+#define PANEL_TIMER read_knobs
+#define PANEL_RESTARTS
 #include "../common/panel.h"
 #include "../common/matrix.h"
 #include "../common/oled.h"
@@ -32,6 +34,7 @@ static void command(char c){
 }
 
 /* ---- Buttons ---- */
+static unsigned pushed,told_pushed; static uint8_t told_count[9]; static uint32_t knobs_told_at; /* pushes: bit 0 = A, 8 = LEVEL / DATA */
 static uint64_t held; static uint32_t told_at,touched_at; static unsigned presses; static int again;
 static void tell(void){
     uint8_t sum=0; text("!h");
@@ -39,15 +42,64 @@ static void tell(void){
     put("0123456789ABCDEF"[sum>>4]); put("0123456789ABCDEF"[sum&15]); put('\n'); told_at=ms();
 }
 static void scan(void){
-    static uint16_t stable[5],last[5]; uint64_t now=0;
+    static uint16_t stable[5],last[5]; uint64_t now=0; unsigned pushes=0;
     for(unsigned r=0;r<5;++r){
         const uint16_t v=matrix_row(r);
         if(v==last[r])stable[r]=v;
         last[r]=v;
-        for(unsigned c=0;c<9;++c)if(stable[r]>>c&1){ const unsigned sw=wiring[r][c]; if(sw&&sw<45)now|=(uint64_t)1<<sw; }
+        for(unsigned c=0;c<9;++c)if(stable[r]>>c&1){ const unsigned sw=wiring[r][c]; if(sw&&sw<45)now|=(uint64_t)1<<sw; else if(sw>100)pushes|=1u<<(sw-101); }
     }
+    static unsigned ninth; ninth=(ninth<<1|(~GPIO(2,IDR)>>8&1u))&3u; if(ninth==3u||(ninth&&(pushed&256u)))pushes|=256u; /* two readings alike */
+    pushed=pushes;
     if(now!=held){ if(now&~held){ ++presses; touched_at=ms(); } held=now; tell(); again=1; }
     else if(again){ again=0; tell(); }
+}
+
+/* ---- Knobs ----
+ * Read 2000 times a second by TIM6, or drawing the screen (up to 12 ms) would lose steps. Unfitted ones rest on their pull-ups.
+ * Counts are quarters of a step and go round at 256; the Seed takes the difference. */
+static const struct{uint8_t port,a,port_b,b;} knob[9]={ /* A to H, LEVEL / DATA */
+    {2,1,2,2},{0,5,0,6},{0,7,0,9},{0,10,0,11},{0,12,0,15},{1,0,1,1},{1,2,1,3},{1,4,1,5},{2,6,2,7}};
+static volatile uint8_t knob_count[9];
+static void read_knobs(void){
+    static const int8_t step[16]={0,-1,1,0,1,0,0,-1,-1,0,0,1,0,1,-1,0};
+    static uint8_t state[9];
+    R(0x40001010)=0;
+    const uint32_t in[3]={GPIO(0,IDR),GPIO(1,IDR),GPIO(2,IDR)};
+    for(unsigned i=0;i<9;++i){
+        const unsigned now=((in[knob[i].port]>>knob[i].a&1u)<<1)|(in[knob[i].port_b]>>knob[i].b&1u);
+        if(now!=(state[i]&3u)){ if(state[i]&4u)knob_count[i]=(uint8_t)(knob_count[i]+step[((state[i]&3u)<<2)|now]); state[i]=(uint8_t)(4u|now); }
+        else state[i]|=4u;
+    }
+}
+static void knobs_start(void){
+    for(unsigned i=0;i<9;++i){ mode(knob[i].port,knob[i].a,0); mode(knob[i].port_b,knob[i].b,0); }
+    mode(2,8,0); /* push of LEVEL / DATA */
+    RCC_APBENR1|=1u<<4; (void)RCC_APBENR1;
+    R(0x40001028)=63; R(0x4000102C)=499; R(0x40001014)=1; R(0x40001010)=0; R(0x4000100C)=1; R(0x40001000)=1;
+    R(0xE000E100)=1u<<17;
+}
+static void hex8(uint32_t v){ for(int i=28;i>=0;i-=4)put("0123456789ABCDEF"[(v>>i)&15u]); }
+/* The lowest voltages of the last second, for the Seed's crash report. */
+static uint32_t low_usb=65535,low_seed=65535;
+static void tell_power(void){
+    const uint32_t v=low_usb<<16|low_seed; uint8_t sum=0; text("!v");
+    for(int i=28;i>=0;i-=4){ const char c="0123456789ABCDEF"[(v>>i)&15u]; sum=link_check(sum,(uint8_t)c); put(c); }
+    put("0123456789ABCDEF"[sum>>4]); put("0123456789ABCDEF"[sum&15]); put('\n'); low_usb=low_seed=65535;
+}
+static void tell_knobs(void){
+    uint8_t sum=0; text("!k");
+    for(unsigned i=0;i<9;++i)for(unsigned d=0;d<2;++d){ const char c="0123456789ABCDEF"[(told_count[i]>>(d?0:4))&15u]; sum=link_check(sum,(uint8_t)c); put(c); }
+    for(int i=8;i>=0;i-=4){ const char c="0123456789ABCDEF"[(pushed>>i)&15u]; sum=link_check(sum,(uint8_t)c); put(c); }
+    put("0123456789ABCDEF"[sum>>4]); put("0123456789ABCDEF"[sum&15]); put('\n'); knobs_told_at=ms();
+}
+/* Every 12 ms while something turns, else four times a second. */
+static void knobs(void){
+    int fresh=pushed!=told_pushed;
+    if(fresh||ms()-knobs_told_at>=12)for(unsigned i=0;i<9;++i){ const uint8_t c=knob_count[i]; if(c!=told_count[i]){ told_count[i]=c; fresh=1; } }
+    if(fresh)touched_at=ms();
+    told_pushed=pushed;
+    if(fresh||ms()-knobs_told_at>=250)tell_knobs();
 }
 
 /* ---- Lights: emitted red, green, blue in percent per enum light ---- */
@@ -94,8 +146,12 @@ static void output(int on){
 
 int main(void){
     panel_start(); dim_run_led(); /* waits 2 s for an update request, reading plainly */
-    matrix_start();
+    matrix_start(); knobs_start();
     new_line(); text("MD instrument panel"); new_line();
+    const uint32_t why=R(0x40021060); R(0x40021060)=1u<<23; /* why it started; then forget */
+    text("!c"); hex8(FAULT_WORD==FAULT_MAGIC?FAULT_PC:0); hex8(why); put('\n');
+    FAULT_WORD=0;
+    R(0x40003000)=0xCCCC; R(0x40003000)=0x5555; R(0x40003004)=4; R(0x40003008)=2000; /* watchdog: 4 s */
     Record kept={.byte={0,4,0,4,0,0,2,0}}; /* the diagnosis program's defaults */
     if(store_load(&kept)){
         if(kept.byte[1]<10)display_level=kept.byte[1];
@@ -121,17 +177,17 @@ int main(void){
             if(ms()-t>slowest)slowest=ms()-t;
         }
         if(t-frame<4)continue;
-        frame=t;
-        scan();
+        frame=t; R(0x40003000)=0xAAAA;
+        scan(); knobs();
         if(ms()-told_at>=250)tell();
-        if(t-looked>=1000){ looked=t; tell_look(); }
+        if(t-looked>=1000){ looked=t; tell_look(); tell_power(); }
         /* SETTINGS > SYSTEM shows the look it edits (bytes 122..125): take it at once, keep it once it rests for 2 s. */
         if(connected&&screen[0]>=6&&screen[40]==17&&screen[122]<10&&screen[123]<4&&screen[124]<10&&screen[125]<8&&
            (screen[122]!=display_level||screen[123]!=saver||screen[124]!=brightness||screen[125]!=colours)){
             display_level=screen[122]; saver=screen[123]; brightness=screen[124]; colours=screen[125];
             use_colours(colours); oled_look(display_level+1u,(int)inverted,asleep); unsaved=1; changed_at=t;
         }
-        if(t-checked>=100){ checked=t; bad=power_ok()?0:bad+1; on=bad<2; } /* two bad readings blank the LEDs */
+        if(t-checked>=100){ checked=t; bad=power_ok()?0:bad+1; on=bad<2; if(vbus_mv<low_usb)low_usb=vbus_mv; if(seed_mv<low_seed)low_seed=seed_mv; } /* two bad readings blank the LEDs */
         const unsigned sleep_minutes=saver_minutes[saver];
         const int rest=sleep_minutes&&ms()-touched_at>=sleep_minutes*60000u;
         if(rest!=asleep){ asleep=rest; redraw=1; oled_look(display_level+1u,(int)inverted,asleep); } /* the waking press counts */

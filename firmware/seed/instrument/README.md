@@ -1,6 +1,6 @@
 # Instrument on the board
 
-Program beats with the panel buttons and play them from the Seed. Encoders and the
+Program beats with the panel buttons and play them from the Seed. Encoders (except D, ENC04, which is the first one fitted) and the
 volume pot are not fitted yet, so the arrows do tempo and volume.
 
 - The **Seed** keeps the patterns, runs the emulator's own button rules
@@ -133,7 +133,7 @@ kinds, and of returning to the beat, is from JIANT FM; the code is our own (`src
 
 The last 3 MB of the Seed's 8 MB flash hold up to 128 projects of 128 patterns, as far as they fit: 768 sectors
 of 4 KB, one for each different pattern and one for each project. The layout and what happens when power fails are
-described in `store.h`. The program ends below 0x90500000 (the linker checks this), so loading new firmware leaves
+described in `store.h`. The program ends below 0x904FF000 (the linker checks this), with one sector for the crash log behind it, so loading new firmware leaves
 the projects alone.
 
 - The sound fades out and the pattern stands still while saving, then goes on. By the chip's typical figures this is
@@ -144,6 +144,32 @@ the projects alone.
 - Losing power during a save leaves the project as it was before.
 - The board starts with the project that was saved or loaded last. Loading stops playback and writes one sector.
 - SETTINGS > PATTERN saves or reloads one pattern. KIT does only its machines and sounds, SEQUENCE only its steps.
+
+## Encoders
+
+The panel program reads all nine, 2000 times a second, and sends counts; the Seed turns the value they stand for on the page:
+A to D the upper row, E to H the lower one, the ninth is LEVEL / DATA. Unfitted ones rest on their pull-ups. A push does
+something on the SEQ page (SHIFT + TRIGGER) and, for LEVEL / DATA, opens the presets. One click is four quarter steps
+(`quarters` in `main.cpp`); an encoder of another type can need two. `state` on USB shows the counts and pushes, and
+`turn <1-9> <clicks>` turns one from the computer.
+
+## When it stops or restarts
+
+`crash_guard.h` catches faults, a main loop that stands still for 4 s and an audio callback that stands still for 1 s, writes
+down where, and starts the board again; the screen then says RESTARTED. A restart that nobody asked for, by a power dip or the reset
+pin, and one of the panel chip alone are written down too, with the lowest supply voltages of the second before. What was not saved is lost.
+After three restarts within ten seconds the board waits for new firmware instead.
+
+```sh
+firmware/scripts/crash-report.py
+```
+
+reads the last 32 over USB, with the lines of code when the board runs the build made last. `crash 1`, `2` or `3` over USB stops it on
+purpose (a fault, the main loop, the audio). `firmware/scripts/fuzz-panel.sh` looks for causes on the desktop: random buttons and knobs with
+the callback interrupting anywhere, and checks for memory errors.
+
+When the processor has too much to do, tracks from 16 down are no longer calculated. Until 28 December 2026 they were only silent, so
+sixteen heavy machines could take all the time and freeze the board.
 
 ## Build and load
 
@@ -172,7 +198,8 @@ records from the three earlier layouts, and conditions, retriggers, MICR and GAT
 are left out under load, each punch-in effect, and live recording. Both programs build; SRAM is 97% full, ITCM 94%, DTCM 66% and the flash space 84%.
 **Measured on the board, 23 December 2026** (commit f1c02f1, over USB): Seed and panel load and start. Processor load 15% stopped; pattern A01
 at 128 BPM 24% average, 32% peak; with OCT+ and CRUSH held 31%, 37%; with OCT- and STUTTER 1/16 held 22%, 28%. Nothing was left out and no
-panel report was damaged. **Not measured yet:** the added machines, filters, resonators and LFOs on many tracks, CPU FULL, and how
+panel report was damaged. 28 December 2026, desktop only: encoders, the crash report and the changed overload guard. SRAM 98%, ITCM 99.9% full.
+**Not measured yet:** the added machines, filters, resonators and LFOs on many tracks, CPU FULL, and how
 anything sounds. `left out` in the report below counts what is left out.
 The drive types cost nothing while DRIVE is 0; their load is not measured either. The report every ten seconds over USB (`audio| avg … peak …`) shows it. The 808 code runs from ITCM; EFM CP RS CB CY,
 TRX B2 XC, PI and M2K run from AXI SRAM. The rest of this section is from 14 December 2026, with the earlier player.

@@ -161,14 +161,25 @@ static int power_ok(void){
 
 /* ---- LEDs: TIM1_CH1 on PA8, 80 ticks per 1.25 us bit, GRB ---- */
 static uint8_t pixels[LEDS*3];
+/* An interrupt between two bits would spoil the LED data. */
+#ifdef PANEL_TIMER
+#define TIMER_OFF() __asm volatile("cpsid i")
+#define TIMER_ON() __asm volatile("cpsie i")
+static void PANEL_TIMER(void);
+#else
+#define TIMER_OFF()
+#define TIMER_ON()
+#endif
 static void next_bit(uint32_t high){ TIM1(0x34)=high; TIM1(0x10)=0; while(!(TIM1(0x10)&1)){} }
 static void show(void){
+    TIMER_OFF();
     TIM1(0x34)=0; TIM1(0x14)=1; TIM1(0x10)=0; TIM1(0x00)|=1;
     next_bit(0);
     for(unsigned i=0;i<sizeof pixels;++i)
         for(unsigned v=pixels[i],b=0;b<8;++b,v<<=1)next_bit(v&0x80?58:19); /* 0.91 / 0.30 us high */
     next_bit(0); next_bit(0);
     TIM1(0x00)&=~1u;
+    TIMER_ON();
     wait(2); /* latch: at least 200 us low */
 }
 static void clock_init(void){
@@ -216,10 +227,22 @@ __attribute__((noreturn)) void Reset_Handler(void){
     for(uint32_t *d=_sbss;d<_ebss;)*d++=0;
     main(); for(;;){}
 }
+/* Survives a reset like BOOT_WORD: where the program stopped. */
+#define FAULT_WORD R(0x2001FFF4)
+#define FAULT_PC   R(0x2001FFF8)
+#define FAULT_MAGIC 0xFA17C0DEu
+#ifdef PANEL_RESTARTS
+__attribute__((used)) static void fault_at(const uint32_t* frame){ FAULT_PC=frame[6]; FAULT_WORD=FAULT_MAGIC; system_reset(); }
+__attribute__((naked)) static void Fault(void){ __asm volatile("mrs r0, msp\n ldr r1, =fault_at\n bx r1"); }
+#else
 static void Fault(void){ for(;;){} }
+#endif
 /* A flash write cut off by power loss can read back as a double ECC error, which
  * raises NMI. Clear it and go on; the settings store rejects the bad record. */
 static void Nmi(void){ if(R(0x40022018)>>31)R(0x40022018)=1u<<31; else for(;;){} }
 __attribute__((section(".isr"),used)) static const void* const vectors[48]={
     _estack,(const void*)Reset_Handler,(const void*)Nmi,(const void*)Fault,
+#ifdef PANEL_TIMER
+    [16+17]=(const void*)PANEL_TIMER, /* TIM6 */
+#endif
 };

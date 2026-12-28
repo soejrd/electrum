@@ -11,6 +11,7 @@ Replaces the programs on the board. Saved projects stay; anything not saved is l
 import glob
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import termios
@@ -65,6 +66,8 @@ def load_seed():
         serial=Serial(path);serial.send('md-dfu');time.sleep(.5);serial.close()
     else:print('No board found. Connect USB-C, or unplug it and plug it in again.')
     print('Loading the Seed ...',flush=True)
+    elf=IMAGE.with_suffix('.elf')
+    if elf.exists():shutil.copy2(elf,IMAGE.with_name('on-board.elf')) # crash-report.py names lines of code with it
     result=subprocess.run(['dfu-util','-w','-a','0','-s','0x90040000:leave','-D',str(IMAGE),'-d',',0483:df11'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     if 'File downloaded successfully' not in result.stdout: # the exit code can be an error after a good load, because the Seed restarts
         print(result.stdout[-1500:]);stop('the Seed was not loaded; unplug USB-C, plug it in and run this again')

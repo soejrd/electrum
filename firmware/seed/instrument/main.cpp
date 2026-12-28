@@ -5,6 +5,7 @@
 #include "player.h"
 #include "session.h"
 #include "flash_writer.h"
+#include "crash_guard.h"
 #include <cstdlib>
 #include <cstring>
 #include <new>
@@ -28,12 +29,15 @@ static_assert(block_size*147<=InstrumentPlayer::block*160);
 
 #include "../panel-beat/memory_setup.h"
 
+static volatile bool stop_audio = false; // `crash 3`
 static Hush hush;
 static FlashWriter flash_writer(hush);
 
 __attribute__((section(".text.panel_audio")))
 static void audio(daisy::AudioHandle::InputBuffer, daisy::AudioHandle::OutputBuffer out, size_t size) {
     load.OnBlockStart();
+    guard::audio_beat = guard::audio_beat + 1;
+    while(stop_audio) {}
     const std::uint32_t began = daisy::System::GetTick();
     const bool quiet = hush.wanted.load(std::memory_order_relaxed);
     bool silent = true;
@@ -51,9 +55,58 @@ static void audio(daisy::AudioHandle::InputBuffer, daisy::AudioHandle::OutputBuf
     player->spent(float(daisy::System::GetTick() - began) * per_block);
 }
 
+// Knobs: the panel counts every quarter of a step and sends the counts, so a lost line does no harm.
+constexpr int quarters = 4;      // for one click
+static std::uint8_t knob_count[9];
+static int knob_turned[9] = {};  // quarters not used yet
+static std::int32_t knob_total[9] = {};
+static bool knobs_known = false; // the first report after a silence only sets the counts
+static std::uint64_t pushes = 0; // as switches 45 to 53
+static int hex(char c) { return c >= '0' && c <= '9' ? c - '0' : c >= 'A' && c <= 'F' ? c - 'A' + 10 : -1; }
+static std::uint32_t damaged = 0;
+// "!k", two digits for each of the nine counts, three for the pushes, then the check over those 21.
+static bool knob_line(const char* text) {
+    std::uint8_t sum = 0, v[23];
+    bool good = std::strlen(text) == 25;
+    for(int i = 0; good && i < 23; ++i) {
+        const int d = hex(text[2 + i]);
+        good = d >= 0; v[i] = std::uint8_t(d);
+        if(i < 21) sum = link_check(sum, std::uint8_t(text[2 + i]));
+    }
+    if(!good || (v[21] << 4 | v[22]) != sum) { ++damaged; return true; }
+    for(int i = 0; i < 9; ++i) {
+        const std::uint8_t count = std::uint8_t(v[2 * i] << 4 | v[2 * i + 1]);
+        const int by = knobs_known ? std::int8_t(count - knob_count[i]) : 0;
+        knob_count[i] = count; knob_turned[i] += by; knob_total[i] += by;
+    }
+    knobs_known = true;
+    pushes = std::uint64_t((v[18] << 8 | v[19] << 4 | v[20]) & 0x1FF) << 45;
+    return true;
+}
+// "!c", where the panel chip had stopped (0: nowhere) and why it started (its RCC_CSR), eight digits each: once after every start of it.
+static std::uint32_t panel_pc = 0, panel_why = 0;
+static bool panel_started = false;
+static bool crash_line(const char* text) {
+    if(std::strlen(text) != 18) return false;
+    panel_pc = panel_why = 0;
+    for(int i = 0; i < 8; ++i) { panel_pc = panel_pc << 4 | unsigned(hex(text[2 + i]) & 15); panel_why = panel_why << 4 | unsigned(hex(text[10 + i]) & 15); }
+    panel_started = true;
+    return false; // also shown on USB
+}
+// "!v": the lowest USB voltage and 3.3 V supply of the last second in mV, four hex digits each, then the check.
+static bool power_line(const char* text) {
+    std::uint8_t sum = 0;
+    std::uint32_t v = 0;
+    if(std::strlen(text) != 12) { ++damaged; return true; }
+    for(int i = 0; i < 8; ++i) { v = v << 4 | unsigned(hex(text[2 + i]) & 15); sum = link_check(sum, std::uint8_t(text[2 + i])); }
+    if((hex(text[10]) << 4 | hex(text[11])) != sum) { ++damaged; return true; }
+    guard::live.power = v >> 16 | v << 16;
+    return true;
+}
+
 // Buttons: what the panel reports, plus what the computer holds down for testing.
 static std::uint64_t panel_switches = 0, computer_switches = 0, tapped = 0;
-static std::uint32_t heard_at = 0, reports = 0, damaged = 0;
+static std::uint32_t heard_at = 0, reports = 0;
 static int panel_look[4] = {-1, -1, -1, -1}; // display, screen saver, LEDs, colours, as the panel keeps them
 // "!sDDSSLLCCKK": the panel's look in hex, then the check over those eight digits. Once a second.
 static bool look_line(const char* text) {
@@ -73,6 +126,9 @@ static bool look_line(const char* text) {
 }
 static bool panel_line(const char* text) {
     if(text[0] == '!' && text[1] == 's') return look_line(text);
+    if(text[0] == '!' && text[1] == 'k') return knob_line(text);
+    if(text[0] == '!' && text[1] == 'v') return power_line(text);
+    if(text[0] == '!' && text[1] == 'c') return crash_line(text);
     if(text[0] != '!' || text[1] != 'h') return false;
     std::uint64_t v = 0;
     std::uint8_t sum = 0;
@@ -115,12 +171,49 @@ static void show_state(const PanelSession& session, double now) { // for tests f
     screen[86] = 0;
     Log::PrintLine("state| %s  bpm %u  page %u  window %u  volume %u  lights %s", reinterpret_cast<const char*>(screen + 54),
                    unsigned(screen[10] | screen[11] << 8) / 10, unsigned(screen[40]), unsigned(screen[45]), session.volume(), codes);
+    Log::PrintLine("knobs| %d %d %d %d  %d %d %d %d  %d quarters  pushes %03X", int(knob_total[0]), int(knob_total[1]), int(knob_total[2]), int(knob_total[3]), int(knob_total[4]),
+                   int(knob_total[5]), int(knob_total[6]), int(knob_total[7]), int(knob_total[8]), unsigned(pushes >> 45));
     const auto& c = session.instrument().catalogue();
     Log::PrintLine("project| %d %s%s  free sectors %u", c.project + 1, c.projects[c.project].name, c.changed ? " (changed)" : "", session.instrument().store().free());
 }
 
+// For computers: scripts/crash-report.py reads these lines.
+static void print_crash(const char* what, const guard::Record& r) {
+    static const char* const kinds[] = {"none", "fault", "main loop stuck", "audio stuck", "watchdog", "panel chip restarted", "flash stopped answering", "restart without a crash (power or reset)"};
+    char keys[sizeof r.keys * 2 + 1] = {};
+    for(unsigned i = 0; i < sizeof r.keys; ++i) { keys[2 * i] = "0123456789ABCDEF"[r.keys[i] >> 4]; keys[2 * i + 1] = "0123456789ABCDEF"[r.keys[i] & 15]; }
+    Log::PrintLine("crash| %s %u: %s  firmware %08X  after %u s", what, unsigned(r.number), kinds[r.kind < 8 ? r.kind : 0], unsigned(r.firmware), unsigned(r.up_ms / 1000));
+    seed.DelayMs(5);
+    Log::PrintLine("crash|  pc %08X lr %08X psr %08X sp %08X", unsigned(r.pc), unsigned(r.lr), unsigned(r.psr), unsigned(r.sp));
+    seed.DelayMs(5);
+    Log::PrintLine("crash|  cfsr %08X hfsr %08X mmfar %08X bfar %08X", unsigned(r.cfsr), unsigned(r.hfsr), unsigned(r.mmfar), unsigned(r.bfar));
+    seed.DelayMs(5);
+    Log::PrintLine("crash|  doing %u  page %u window %u  pattern %u playing %u  load %u%% left out %u", unsigned(r.doing), unsigned(r.screen & 255), unsigned(r.screen >> 8 & 255),
+                   unsigned(r.pattern & 255), unsigned(r.pattern >> 8 & 1), unsigned(r.load & 65535), unsigned(r.load >> 16));
+    seed.DelayMs(5);
+    Log::PrintLine("crash|  reset %08X  lowest USB %u mV, 3V3 %u mV", unsigned(r.reset), unsigned(r.power & 65535), unsigned(r.power >> 16));
+    seed.DelayMs(5);
+    Log::PrintLine("crash|  keys %s", keys);
+    seed.DelayMs(5);
+}
+static void print_crashes(unsigned took) {
+    unsigned n = 0;
+    for(; n < guard::log_size && guard::good(guard::logged(n)); ++n) print_crash("entry", guard::logged(n));
+    Log::PrintLine("crash| end: %u kept, this firmware %08X, ready after %u ms", n, unsigned(guard::firmware), took);
+}
+// Only on command, to see that the guard works: "crash 1" a wild address, "crash 2" the main loop stands still, "crash 3" the audio does.
+static void crash_now(int kind) {
+    Log::PrintLine("Stopping on purpose.");
+    seed.DelayMs(50);
+    if(kind == 1) *reinterpret_cast<volatile std::uint32_t*>(0x70000000) = 1;
+    if(kind == 2) for(;;) __NOP();
+    if(kind == 3) stop_audio = true;
+}
+
 int main() {
     seed.Init(true); // 480 MHz
+    guard::start();
+    before_dfu = [] { guard::live.expected = 1; };
     Log::StartLog(false); // first, so md-dfu works even if something below hangs
     { daisy::UsbHandle usb; usb.SetReceiveCallback(usb_receive, daisy::UsbHandle::FS_EXTERNAL); }
     copy_tables();
@@ -131,12 +224,17 @@ int main() {
     player->init(delay_memory, reverb_memory);
     PanelSession& session = *new(session_storage) PanelSession(*new(pattern_storage) PanelInstrument::Memory, player->own, flash_writer);
     flash_writer.init();
+    if(guard::last.kind) guard::keep(flash_writer, guard::last);
     session.init();
+    flash_writer.beat = &guard::main_beat;
+    IWDG1->KR = 0xAAAA;
     load.Init(seed.AudioSampleRate(), block_size);
     per_block = seed.AudioSampleRate() / (float(daisy::System::GetTickFreq()) * block_size);
     static daisy::GPIO headphones;
     seed.StartAudio(audio);
     flash_writer.sounding = true;
+    guard::above_all();
+    guard::sounding = true;
     seed.DelayMs(300);
     headphones.Init(daisy::seed::D7, daisy::GPIO::Mode::OUTPUT); // PAM8908 enable, after the codec runs
     headphones.Write(true);
@@ -149,16 +247,34 @@ int main() {
         while(!sender.idle()) sender.pump();
     };
     bool loading = false; // the panel chip waits in its ROM loader, which any other byte would confuse
+    guard::excused = false;
+    const std::uint32_t start_took = daisy::System::GetNow();
     for(;;) {
+        guard::main_beat = guard::main_beat + 1;
+        guard::live.doing = 1;
         relay();
         sender.pump();
         const std::uint32_t now_ms = daisy::System::GetNow(), us = daisy::System::GetUs();
         if(us - last > longest && us > last) longest = us - last; // the counter wraps every 21 s
         last = us;
         const double now = now_ms * .001;
-        if(now_ms - heard_at > 1000) panel_switches = 0; // panel silent: let go of everything, keep playing
+        if(now_ms - heard_at > 1000) { panel_switches = pushes = 0; knobs_known = false; } // panel silent: let go of everything, keep playing
         if(tap_until && std::int32_t(now_ms - tap_until) >= 0) { tap_until = 0; computer_switches &= ~tapped; tapped = 0; }
-        session.held(panel_switches | computer_switches, now);
+        static std::uint64_t before = 0;
+        const std::uint64_t switches = panel_switches | pushes | computer_switches;
+        if(switches != before) { // for the crash report, before they do anything
+            for(unsigned sw = 1; sw < 54; ++sw) if((switches ^ before) >> sw & 1) guard::key(sw | (switches >> sw & 1 ? 0 : 0x80));
+            before = switches;
+        }
+        guard::live.doing = 2;
+        session.held(switches, now);
+        guard::live.doing = 3;
+        for(int i = 0; i < 9; ++i) if(const int clicks = knob_turned[i] / quarters) {
+            knob_turned[i] -= clicks * quarters;
+            guard::key(0xC0u + unsigned(i));
+            for(int n = 0; n < std::abs(clicks); ++n) session.encoder(i, clicks > 0 ? 1 : -1, now);
+        }
+        guard::live.doing = 4;
         if(panel_look[0] >= 0) { session.panel_look(panel_look[0], panel_look[1], panel_look[2], panel_look[3]); panel_look[0] = -1; }
         session.tick(player->playhead(), now);
         session.relief(player->relief(), now);
@@ -167,7 +283,8 @@ int main() {
         seed.SetLed(session.instrument().playing() ? (player->steps_played() & 3u) == 0 : now_ms % 1000 < 100);
         const bool listening = heard_at && now_ms - heard_at < 2000 && !loading; // only an instrument panel reports
         static bool booted = false;
-        if(listening && !booted) { booted = true; session.boot(now); }
+        if(listening && !booted) { booted = true; session.boot(now); if(guard::last.kind) session.restarted(now); }
+        guard::live.doing = 5;
         if(sender.idle() && listening) { // lights first: they carry the rhythm
             std::uint8_t fresh[LINK_SCREEN_BYTES];
             session.lights(fresh, now);
@@ -176,6 +293,9 @@ int main() {
                 sender.start(LINK_LIGHTS, lights, sizeof lights);
             } else if(now_ms - screen_at >= 30) {
                 session.screen(fresh, now);
+                guard::live.screen = fresh[40] | fresh[45] << 8;
+                guard::live.pattern = session.instrument().current() | (session.instrument().playing() ? 256u : 0u);
+                guard::live.load = unsigned(load.GetAvgCpuLoad() * 100) | player->relief() << 16;
                 if(now_ms - screen_at >= 500 || std::memcmp(fresh, screen, sizeof screen)) {
                     std::memcpy(screen, fresh, sizeof screen); screen_at = now_ms;
                     sender.start(LINK_SCREEN, screen, sizeof screen);
@@ -188,11 +308,27 @@ int main() {
                                      int(load.GetMaxCpuLoad() * 100), player->relief(), player->hits(), unsigned(reports), unsigned(damaged), unsigned(longest));
             load.Reset(); reports = damaged = longest = 0;
         }
+        guard::live.up_ms = now_ms;
+        static bool panel_expected = true; // its first start, and those from the loader
+        if(loading) panel_expected = true;
+        if(panel_started) {
+            panel_started = false;
+            const bool expected = panel_expected && !panel_pc;
+            panel_expected = false;
+            if(expected) continue;
+            guard::Record r{}; r.magic = guard::magic; r.kind = guard::Panel; r.pc = panel_pc; r.lr = panel_why; r.power = guard::live.power; r.firmware = guard::firmware; r.up_ms = now_ms;
+            guard::keep(flash_writer, r);
+        }
         if(!line_ready) continue;
+        guard::live.doing = 6; guard::excused = true; // the loader takes a minute, and USB can wait for the computer
         // tap <sw>, down <sw>, up <sw>: press the panel's switches from the computer
         const char* number = std::strchr(line, ' ');
         const int sw = number ? std::atoi(number) : 0;
-        if(sw >= 1 && sw <= 44) {
+        const char* second = number ? std::strchr(number + 1, ' ') : nullptr;
+        if(!std::strncmp(line, "turn ", 5)) { if(sw >= 1 && sw <= 9 && second) knob_turned[sw - 1] += quarters * std::clamp(std::atoi(second), -99, 99); }
+        else if(!std::strncmp(line, "crash ", 6)) { guard::excused = false; crash_now(sw); }
+        else if(!std::strcmp(line, "crashes")) print_crashes(unsigned(start_took));
+        else if(sw >= 1 && sw <= 53) {
             const std::uint64_t bit = std::uint64_t(1) << sw;
             if(line[0] == 't') { computer_switches |= bit; tapped |= bit; tap_until = now_ms + 60; }
             if(line[0] == 'd') computer_switches |= bit;
@@ -201,7 +337,7 @@ int main() {
         else if(!std::strcmp(line, "state")) show_state(session, now);
         else if(!std::strcmp(line, "boot") || !std::strcmp(line, "probe")) { while(!sender.idle()) sender.pump(); loading = true; loader_command(); }
         else if(!std::strcmp(line, "flash")) { loader_command(); loading = false; }
-        else if(!loader_command()) Log::PrintLine("Commands: tap|down|up <1-44> state probe flash boot md-dfu");
-        line_ready = false;
+        else if(!loader_command()) Log::PrintLine("Commands: tap|down|up <1-53> turn <1-9> <clicks> state crashes probe flash boot md-dfu");
+        line_ready = false; guard::excused = false;
     }
 }
