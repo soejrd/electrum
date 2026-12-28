@@ -202,7 +202,8 @@ are left out under load, each punch-in effect, and live recording. Both programs
 at 128 BPM 24% average, 32% peak; with OCT+ and CRUSH held 31%, 37%; with OCT- and STUTTER 1/16 held 22%, 28%. Nothing was left out and no
 panel report was damaged. **On the board, 28 December 2026** (commit 7176d13): `crash 2` and `crash 3` restarted it by themselves within about 8 s, and the report
 gave the right lines, keys and supply (5.15 V, 3.17 V at the lowest). With df85f93 `crash 1`, a real fault,
-restarted it too but was logged as "restart without a crash": the record stayed in the cache. Corrected since, not tried on the board yet. Ready 1.2 s after the start; A01 plays at 26% average, 37% peak. The overload guard is checked on the desktop only.
+restarted it too but was logged as "restart without a crash": the record stayed in the cache. Since f78b4e6 it is
+logged as a fault with the right line (tried with 94c5dac). Ready 1.2 s after the start; A01 plays at 26% average, 37% peak. The overload guard is checked on the desktop only.
 SRAM 98%, ITCM 99.9% full.
 **Not measured yet:** the added machines, filters, resonators and LFOs on many tracks, CPU FULL, and how
 anything sounds. `left out` in the report below counts what is left out.
