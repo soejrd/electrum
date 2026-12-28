@@ -23,7 +23,7 @@ public:
     // Only the terms whose control changed are recomputed (same values as a
     // full recompute): LFO pan modulation calls this every 16 samples.
     void controls(const FxValues& v,int bpm){controls(exact(v),bpm);}
-    void controls(const FxSound& v,int bpm){
+    MD_ROOMY_CODE void controls(const FxSound& v,int bpm){
         const bool all=!configured_||bpm!=bpm_;
         if(all||v[0]!=values_[0])attack_=v[0]==0?1:1.f/(44.1f*std::pow(10000.f,v[0]/127.f));
         if(all||v[1]!=values_[1])decay_=1.f/(220.5f*std::pow(4000.f,v[1]/127.f));

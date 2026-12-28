@@ -41,7 +41,7 @@ SECTIONS
 	.cold_text :
 	{
 		. = ALIGN(4);
-		*main.o(.text._ZN16InstrumentPlayerC* .text._ZN16InstrumentPlayer4init* .text._ZN9SoundGridC* .text._ZN10FixedSends*8controls* .text._ZN10FixedSends*6attach* .text._ZN2md3Amp8controls* .text._ZN2md5Drive8controls*)
+		*main.o(.text._ZN16InstrumentPlayerC* .text._ZN16InstrumentPlayer4init* .text._ZN9SoundGridC* .text._ZN10FixedSends*8controls* .text._ZN10FixedSends*6attach*)
 		. = ALIGN(4);
 	} > QSPIFLASH
 
@@ -67,10 +67,10 @@ SECTIONS
 		. = ALIGN(4);
 		_stext = .;
 
-		*(EXCLUDE_FILE(*md_pi_*.o *md_efm_*.o *md_trx_*.o *tr808.o *track_fx.o *synth.o *mono_synth.o *bohm_kick.o *fm_stat.o) .text)
-		*(EXCLUDE_FILE(*md_pi_*.o *md_efm_*.o *md_trx_*.o *tr808.o *track_fx.o *synth.o *mono_synth.o *bohm_kick.o *fm_stat.o) .text*)
-		*(EXCLUDE_FILE(*md_trx_*.o *md_efm_*.o *md_pi_*.o *synth.o) .rodata)
-		*(EXCLUDE_FILE(*md_trx_*.o *md_efm_*.o *md_pi_*.o *synth.o) .rodata*)
+		*(EXCLUDE_FILE(*md_pi_*.o *md_efm_*.o *md_trx_*.o *tr808.o *track_fx.o *synth.o *mono_synth.o *bohm_kick.o *fm_stat.o *libm_a-sf_pow*.o *libm_a-sf_exp*.o *libm_a-sf_log*.o *libm_a-sf_lround.o *libm_a-sf_floor.o *libm_a-sf_scalbn.o *libm_a-s_llround.o *libm_a-math_errf.o *libm_a-sinf.o *libm_a-cosf.o) .text)
+		*(EXCLUDE_FILE(*md_pi_*.o *md_efm_*.o *md_trx_*.o *tr808.o *track_fx.o *synth.o *mono_synth.o *bohm_kick.o *fm_stat.o *libm_a-sf_pow*.o *libm_a-sf_exp*.o *libm_a-sf_log*.o *libm_a-sf_lround.o *libm_a-sf_floor.o *libm_a-sf_scalbn.o *libm_a-s_llround.o *libm_a-math_errf.o *libm_a-sinf.o *libm_a-cosf.o) .text*)
+		*(EXCLUDE_FILE(*md_trx_*.o *md_efm_*.o *md_pi_*.o *synth.o *libm_a-sf_pow*.o *libm_a-sf_exp*.o *libm_a-sf_log*.o *libm_a-sf_lround.o *libm_a-sf_floor.o *libm_a-sf_scalbn.o *libm_a-s_llround.o *libm_a-math_errf.o *libm_a-sinf.o *libm_a-cosf.o) .rodata)
+		*(EXCLUDE_FILE(*md_trx_*.o *md_efm_*.o *md_pi_*.o *synth.o *libm_a-sf_pow*.o *libm_a-sf_exp*.o *libm_a-sf_log*.o *libm_a-sf_lround.o *libm_a-sf_floor.o *libm_a-sf_scalbn.o *libm_a-s_llround.o *libm_a-math_errf.o *libm_a-sinf.o *libm_a-cosf.o) .rodata*)
 		*(.glue_7)
 		*(.glue_7t)
 		KEEP(*(.init))
@@ -147,6 +147,8 @@ SECTIONS
 		*(.axi_code*)
 		*md_pi_*.o(.text .text*) *md_efm_*.o(.text .text*) *md_trx_*.o(.text .text*)
 		*tr808.o(.text .text*) *track_fx.o(.text .text*) *synth.o(.text .text*) *mono_synth.o(.text .text*) *bohm_kick.o(.text .text*) *fm_stat.o(.text .text*)
+		/* The maths that a hit or an LFO needs for the pages: from QSPI every line that has left the cache costs hundreds of cycles. */
+		*libm_a-sf_pow*.o(.text .text* .rodata .rodata*) *libm_a-sf_exp*.o(.text .text* .rodata .rodata*) *libm_a-sf_log*.o(.text .text* .rodata .rodata*) *libm_a-sf_lround.o(.text .text* .rodata .rodata*) *libm_a-sf_floor.o(.text .text* .rodata .rodata*) *libm_a-sf_scalbn.o(.text .text* .rodata .rodata*) *libm_a-s_llround.o(.text .text* .rodata .rodata*) *libm_a-math_errf.o(.text .text* .rodata .rodata*) *libm_a-sinf.o(.text .text* .rodata .rodata*) *libm_a-cosf.o(.text .text* .rodata .rodata*)
 		. = ALIGN(4);
 		_edata = .;
 

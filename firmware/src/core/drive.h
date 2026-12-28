@@ -33,7 +33,7 @@ public:
         for(auto& p:p_)p=0;
         for(auto& q:q_)q=0;
     }
-    void controls(float drive,float bias,float tone,int type){
+    MD_ROOMY_CODE void controls(float drive,float bias,float tone,int type){
         if(!on_&&drive>0)reset();                          // nothing old rings when it comes on
         on_=drive>0;type_=type<0?0:type>=types?types-1:type;
         const Shape& s=shapes[type_];

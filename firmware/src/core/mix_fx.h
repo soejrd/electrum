@@ -68,6 +68,7 @@ class Lfo {
     // tick() only counts samples; the steps are applied when the value is
     // read (the instrument reads LFOs every 16 samples). In the free-running
     // modes the integer phase makes a multi-sample step exact.
+    static constexpr uint32_t most_pending=128;
     uint32_t pending_=0;float last_=0;
     bool ticked_=false,last_valid_=false;
     float next_random(){random_^=random_<<13;random_^=random_>>17;random_^=random_<<5;return float(random_>>8)/8388608.f-1;}
@@ -101,16 +102,19 @@ class Lfo {
         fade_=std::clamp(fade_+fade_delta_,0.f,1.f);
     }
     void advance(uint32_t n){
-        while(n&&active_&&values_[6]<3){
-            // At most one wrap in 16 steps: |increment| < one/32.
-            const uint32_t k=n<16u?n:16u;
-            int64_t next=phase_+int64_t(k)*increment_;
-            if(next<0||next>=one){previous_random_=random_value_;random_value_=next_random();next=next<0?next+one:next-one;}
-            phase_=next;travel_+=uint64_t(increment_<0?-increment_:increment_)*k;
-            if(fade_delta_!=0)for(uint32_t i=0;i<k;++i)fade_=std::clamp(fade_+fade_delta_,0.f,1.f);
-            n-=k;
+        const bool fading=fade_delta_>0?fade_<1:fade_delta_<0&&fade_>0;     // at its end it stays there
+        if(active_&&values_[6]<3){
+            // All at once: the turns that were completed are the bits above one, and each takes a random value. n is below 2^20, |increment| below one/32.
+            if(n){
+                const int64_t next=phase_+int64_t(n)*increment_;
+                const int64_t whole=next>>40;
+                for(int64_t i=whole<0?-whole:whole;i;--i){previous_random_=random_value_;random_value_=next_random();}
+                phase_=next&(one-1);travel_+=uint64_t(increment_<0?-increment_:increment_)*n;
+            }
+            if(fading)for(uint32_t i=0;i<n;++i)fade_=std::clamp(fade_+fade_delta_,0.f,1.f);
+            return;
         }
-        while(n--)step();
+        while(n&&(active_||fading)){step();--n;}
     }
     // Apply the pending samples; last_ becomes the value of the final one.
     MD_ROOMY_CODE void catch_up(){
@@ -148,7 +152,10 @@ public:
     }
     // Advance samples without evaluating the wave; last() returns what
     // process() would have returned for that sample (0 before the first tick).
-    void tick(unsigned samples=1){pending_+=samples;ticked_|=samples!=0;}
+    void tick(unsigned samples=1){
+        pending_+=samples;ticked_|=samples!=0;
+        if(pending_>most_pending){advance(pending_-1);pending_=1;}       // a silent track does not read it for minutes: no pile of work for later
+    }
     float last(){catch_up();return ticked_&&last_valid_?last_:0.f;}
 };
 

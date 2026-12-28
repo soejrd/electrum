@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #pragma once
+#include <memory>
 #include <array>
 #include <algorithm>
 #include "fx_parameters.h"
@@ -47,7 +48,8 @@ class TrackFx {
     ChamberlinSvf hp_,lp_;
     OnePoleLp hp1_,lp1_,lp2_;
     daisysp::ResonatorSvf<4> modal_[2];
-    std::array<float,1352> line_{};
+    std::unique_ptr<float[]> own_;
+    float* line_;                                  // the delay line of the resonators, line_floats long
     float damp_[4]{},apx_[4]{},apy_[4]{};
     float lengths_[4]{},from_lengths_[4]{},taps_[4]{},from_taps_[4]{},gains_[4]{};
     float freq_[8]{},q_[8]{},gain_[8]{};
@@ -79,7 +81,10 @@ class TrackFx {
     void control_step();
     template<bool drive,bool low,bool high> unsigned filter_span(float*,unsigned);
 public:
-    TrackFx(){envelope_steps();reset();}
+    static constexpr unsigned line_floats=1352;
+    // With the line in memory of the caller: a board has too little fast memory for sixteen, and the rest of the state is small.
+    explicit TrackFx(float* line):line_(line){std::fill_n(line_,line_floats,0.f);envelope_steps();reset();}
+    TrackFx():own_(new float[line_floats]),line_(own_.get()){std::fill_n(line_,line_floats,0.f);envelope_steps();reset();}
     void reset();
     void controls(const FxValues& filter,const FxValues& reson){controls(exact(filter),exact(reson));}
     void controls(const FxSound& filter,const FxSound& reson){

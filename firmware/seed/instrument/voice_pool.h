@@ -69,8 +69,8 @@ struct SoundGrid : StepGrid<md::max_steps> {
         std::atomic<std::uint8_t> fine[tracks][steps];        // one bit for each page with hundredths in its locks, the highest for SOURCE; without them nothing more is read
         std::atomic<std::uint8_t> guest[tracks][steps];       // a preset lock with another machine: its voice, from 1
     };
-    struct Slow { alignas(64) unsigned char room[large_count-large_fast][large_bytes]; Locks locks[2]; alignas(64) unsigned char filter[tracks][(sizeof(md::TrackFx)+63)/64*64]; float punch[md::PunchFx::floats]; };
-    struct Fast { alignas(64) unsigned char room[large_first][large_bytes]; };
+    struct Slow { alignas(64) unsigned char room[large_count-large_fast][large_bytes]; Locks locks[2]; alignas(64) float line[tracks][md::TrackFx::line_floats]; float punch[md::PunchFx::floats]; };
+    struct Fast { alignas(64) unsigned char room[large_first][large_bytes]; alignas(64) unsigned char filter[tracks][(sizeof(md::TrackFx)+63)/64*64]; };
     struct Sounds {
         std::atomic<Voice*> voice[tracks]{};
         std::atomic<std::uint32_t> source[tracks][2]{};        // eight controls

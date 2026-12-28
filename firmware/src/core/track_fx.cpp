@@ -15,6 +15,7 @@ namespace {
 constexpr float fs=44100.f,pi=3.14159265358979323846f;
 float note_hz(float note){return 440.f*std::exp2((note-69)/12);}
 float clamp(float v,float a,float b){return md::fast::clamp(v,a,b);}
+float fourth(float v){const double d=v,e=d*d;return float(e*e);}   // d*d is exact
 // Absolute logarithmic cutoff scale; endpoint bypass is handled separately.
 __attribute__((always_inline)) inline float filter_hz(float value){return 20.f*md::fast::exp2(value*(std::log2(14700.f/20.f)/127.f));}
 constexpr int chords[20][4]={{0,12,24,36},{0,7,12,19},{0,5,12,17},{0,4,7,12},{0,3,7,12},{0,2,7,12},{0,5,7,12},{0,3,6,12},{0,4,8,12},{0,4,7,9},{0,3,7,9},{0,4,7,11},{0,3,7,10},{0,4,7,10},{0,3,6,10},{0,3,6,9},{0,5,7,10},{0,4,7,14},{0,5,10,15},{0,1,2,3}};
@@ -22,7 +23,7 @@ constexpr int chords[20][4]={{0,12,24,36},{0,7,12,19},{0,5,12,17},{0,4,7,12},{0,
 namespace md {
 void TrackFx::clear_resonator(){
     // Only the delay-based models write the line. Clear it on exit.
-    if(model_>=1&&model_<=3)line_.fill(0);
+    if(model_>=1&&model_<=3)std::fill_n(line_,line_floats,0.f);
     std::fill_n(damp_,4,0);std::fill_n(apx_,4,0);std::fill_n(apy_,4,0);
     cached_model_=-1;write_=quiet_=0;peak_=0;ringing_=false;std::fill_n(lengths_,4,0);for(auto& f:modal_)f.Init();
     std::fill_n(my1_,8,0);std::fill_n(my2_,8,0);mx1_=mx2_=0;
@@ -80,8 +81,8 @@ void TrackFx::coefficients(){
     if(res_index_!=filter_[2]){
         res_index_=filter_[2];
         float hk=between(T_HPK,filter_[2])/16777216.f,lk=between(T_LPK,filter_[2])/16777216.f;
-        hp_root_=std::pow(float(std::pow(clamp(1-hk*.5f,0,0.9999f),4)),.25f);
-        lp_root_=std::pow(float(std::pow(clamp(1-lk*.5f,0,0.9999f),4)),.25f);
+        hp_root_=std::pow(fourth(clamp(1-hk*.5f,0,0.9999f)),.25f);
+        lp_root_=std::pow(fourth(clamp(1-lk*.5f,0,0.9999f)),.25f);
         hp_scale_=std::exp2(between(T_HPC,filter_[2])/(96*256));lp_scale_=std::exp2(between(T_LPC,filter_[2])/(96*256));
         hp_set_=lp_set_=-1;
     }
@@ -162,7 +163,7 @@ float TrackFx::resonator(float input,unsigned clock){
         const float ramp=float((clock&31u)+1)*(1.f/32);
         const int write=int(write_);
         for(int s=0;s<count;++s){
-            auto* line=line_.data()+s*segment;
+            auto* line=line_+s*segment;
             float length=from_lengths_[s]+(lengths_[s]-from_lengths_[s])*ramp;
             int li=int(length),rp=write-li;if(rp<0)rp+=segment;float fraction=length-li;
             const int before=rp==0?segment-1:rp-1;
@@ -205,7 +206,7 @@ template<int count> void TrackFx::delay_span(float* io,unsigned n){
             const float input=io[i],excitation=input*gain;
             float wet=0;
             for(int s=0;s<count;++s){
-                float* line=line_.data()+s*segment;
+                float* line=line_+s*segment;
                 int rp=write-li[s];if(rp<0)rp+=segment;
                 const int before=rp==0?segment-1:rp-1;
                 const float delayed=line[rp]+(line[before]-line[rp])*fr[s];
@@ -226,7 +227,7 @@ template<int count> void TrackFx::delay_span(float* io,unsigned n){
         const float ramp=float(((clock_+i)&31u)+1)*(1.f/32);
         float wet=0;
         for(int s=0;s<count;++s){
-            float* line=line_.data()+s*segment;
+            float* line=line_+s*segment;
             const float length=from_length[s]+step_length[s]*ramp;
             const int li=int(length);int rp=write-li;if(rp<0)rp+=segment;const float fraction=length-li;
             const int before=rp==0?segment-1:rp-1;

@@ -20,7 +20,7 @@ public:
     using Sends=FixedSends<176401,11026>;        // TIME up to four beats at 30 BPM: 128 at 60 and up, less below that
     static constexpr unsigned tracks=SoundGrid::tracks,block=64;
     SoundGrid own;
-    InstrumentPlayer(SoundGrid::Slow& slow,SoundGrid::Fast& fast):own(slow,fast){for(unsigned t=0;t<tracks;++t)tracks_[t].filter=new(slow.filter[t]) md::TrackFx;punch_.attach(slow.punch);}
+    InstrumentPlayer(SoundGrid::Slow& slow,SoundGrid::Fast& fast):own(slow,fast){for(unsigned t=0;t<tracks;++t)tracks_[t].filter=new(fast.filter[t]) md::TrackFx(slow.line[t]);punch_.attach(slow.punch);}
     // Request from the main loop, applied at the next block.
     struct Request { bool play=false; std::uint8_t volume=5; std::uint16_t bpm=120; };
     void request(Request r){wanted_.store(std::uint32_t(r.play)|std::uint32_t(r.volume)<<8|std::uint32_t(r.bpm)<<16,std::memory_order_relaxed);}
@@ -44,13 +44,22 @@ public:
             for(unsigned l=0;l<2;++l)k.lfo[l].reset(t*2+l+1);
         }
     }
-    // After each callback: the share of its time that it took. When it stays too high the player leaves stages out, the filters and
-    // resonators first and then whole tracks, both from track 16 down, so that the buttons go on working. They come back one by one.
+    // After each callback: the share of its time that it took. When that comes too close to all of it the player leaves stages out, the
+    // filters and resonators first and then whole tracks, both from track 16 down: a late block is a click, and the buttons have to go on
+    // working. It looks at four blocks at a time (5 ms) and leaves out more at once the further they are over.
+    // They come back one by one, a second apart while there is room on average; one that was too much has to wait twice as long each time.
     void spent(float share){
-        load_+=(share-load_)*(share>load_?.25f:.02f);
-        if(++since_relief_<8)return;
-        if(load_>.88f&&relief_<2*tracks){++relief_;since_relief_=0;}
-        else if(load_<.7f&&relief_&&since_relief_>(playing_?700u:8u)){--relief_;since_relief_=0;}
+        spent_+=share;most_=std::max(most_,share);
+        if(++looked_<4)return;
+        const float mean=spent_/4,most=most_;
+        spent_=most_=0;looked_=0;++calm_;
+        usual_+=(mean-usual_)*(1/64.f);
+        const unsigned over=mean>.87f?unsigned(std::min(4.f,1+(mean-.87f)*(1/.05f))):most>1?1:0;
+        if(!playing_)patience_=second;
+        if(over){
+            if(returned_&&calm_<2*second)patience_=std::min(patience_*2,32*second);
+            returned_=false;relief_=std::min(2*tracks,relief_+over);calm_=0;
+        }else if(relief_&&(playing_?calm_>patience_&&usual_<.74f:calm_>2&&mean<.7f)){--relief_;calm_=0;returned_=true;}
     }
     unsigned relief() const {return relief_;}    // 0: nothing is left out
     void render(float* left,float* right,unsigned frames){
@@ -323,6 +332,7 @@ private:
         std::uint32_t speed=whole,part=0;   // the voice runs slower or faster (65536 = as it is) and is read between two samples
         float before=0,after=0,pluck=1;     // those two samples; the short decay of DEC-
         unsigned age=0;             // samples since this voice came, up to `settled`
+        int by[2]{};                // how far the LFOs moved their targets
         std::uint32_t base[2]{},cents[2]{};    // what the voice was given, and its hundredths
         md::Controls fine{};        // the hundredths that sound
         md::Controls sounding{},moved{};    // the same with the locks of the last hit, and with the LFOs
@@ -363,20 +373,27 @@ private:
         for(int l=0;l<2;++l){k.lfo[l].controls(k.value[Lfo1+l],int(bpm_));k.lfos|=k.value[Lfo1+l][3]!=0&&k.value[Lfo1+l][7]!=64;}
         apply(k,true);
     }
+    // Where DEST of an LFO points, from 9 on: the filter, resonator and AMP pages, five values of the FX page, LEVEL, TONE and BITS.
+    static constexpr int page_of(int to){return to<=32?(to-9)/8:to==38?int(Level):int(Fx);}
+    static constexpr int control_of(int to){return to<=32?(to-9)%8:to<=37?to-33:to==38?0:to==39?5:7;}
     // Gives the stages what changed; with an LFO on, every sixteen samples.
     ELECTRUM_AXI(".axi_code.apply")
     void apply(Track& k,bool all){
+        int by[2]{};
+        if(k.lfos)for(int l=0;l<2;++l)if(k.value[Lfo1+l][3]!=0&&k.value[Lfo1+l][7]!=64)by[l]=int(__builtin_roundf(k.lfo[l].last()));     // whole steps: then the filter and the rest only work when one is crossed
+        if(!all&&by[0]==k.by[0]&&by[1]==k.by[1]&&!k.moving)return;
+        k.by[0]=by[0];k.by[1]=by[1];
         Values v=k.value;int source[8]{};bool moving=false;
+        const auto add=[&](int g,int c,int n){v[std::size_t(g)][std::size_t(c)]+=float(n);};
         if(k.lfos)for(int l=0;l<2;++l){
             const int to=int(k.value[Lfo1+l][3]);if(!to||k.value[Lfo1+l][7]==64)continue;
-            const int by=int(std::lround(k.lfo[l].last()));     // whole steps: then the filter and the rest only work when one is crossed
-            if(to<=8){source[to-1]+=by;moving=true;}
-            else if(to<=32)v[(to-9)/8][(to-9)%8]+=float(by);
-            else if(to<=37)v[Fx][to-33]+=float(by);
-            else if(to==38)v[Level][0]+=float(by);
-            else v[Fx][to==39?5:7]+=float(by);
+            if(to<=8){source[to-1]+=by[l];moving=true;}
+            else add(page_of(to),control_of(to),by[l]);
         }
-        if(k.lfos)for(unsigned g=0;g<page_count;++g)if(g!=Lfo1&&g!=Lfo2)for(int c=0;c<8;++c)v[g][c]=std::clamp(v[g][c],float(md::fx_min(int(g),c)),float(md::fx_max(int(g),c)));
+        if(k.lfos)for(int l=0;l<2;++l)if(const int to=int(k.value[Lfo1+l][3]);to>8){     // the other values are within their range as they are
+            const int g=page_of(to),c=control_of(to);float& x=v[std::size_t(g)][std::size_t(c)];
+            x=std::clamp(x,float(md::fx_min(g,c)),float(md::fx_max(g,c)));
+        }
         if(moving||k.moving){
             k.moving=moving;
             for(int c=0;c<8;++c)k.moved[c]=std::uint8_t(std::clamp(k.sounding[c]+source[c],0,127));
@@ -426,8 +443,13 @@ private:
         for(int s=0;s<2;++s){
             const float pan=s?k.amp.right:k.amp.left;
             const float a=level*pan,b=delay*pan,c=reverb*pan;
-            float *const dry=bus.dry[s]+from,*const d=bus.delay[s]+from,*const r=bus.reverb[s]+from;
-            for(unsigned i=0;i<n;++i){const float y=x[i];dry[i]+=y*a;d[i]+=y*b;r[i]+=y*c;}
+            float *__restrict const dry=bus.dry[s]+from,*__restrict const d=bus.delay[s]+from,*__restrict const r=bus.reverb[s]+from;
+            const float* __restrict const in=x;
+            if(b==0&&c==0){
+                _Pragma("GCC unroll 4") for(unsigned i=0;i<n;++i)dry[i]+=in[i]*a;
+            }else{
+                _Pragma("GCC unroll 4") for(unsigned i=0;i<n;++i){const float y=in[i];dry[i]+=y*a;d[i]+=y*b;r[i]+=y*c;}
+            }
         }
         if(t+1==key_)for(unsigned i=0;i<n;++i)bus.key[from+i]=x[i]*level;
     }
@@ -528,8 +550,10 @@ private:
     std::array<md::FxSound,md::global_page_count> shared_{md::exact(md::master_page_defaults[0]),md::exact(md::master_page_defaults[1]),md::exact(md::master_page_defaults[2]),md::exact(md::master_page_defaults[3])};
     std::uint32_t version_=~0u;
     int shared_step_=-1,shared_seen_=-1;
-    unsigned key_=0,relief_=0,since_relief_=0;
-    float load_=0;
+    unsigned key_=0,relief_=0,looked_=0,calm_=0;
+    static constexpr unsigned second=187;           // in fours of blocks
+    unsigned patience_=second;bool returned_=false; // the last change was that something came back
+    float spent_=0,most_=0,usual_=0;
     bool mastered_=false,retuned_=false;
     md::StepClock clock_;
     md::Timing timing_=md::default_timing();

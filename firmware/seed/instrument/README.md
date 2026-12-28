@@ -207,8 +207,8 @@ power failing at every step of a library save. All 59 machines, the 808 voices i
 sixteen usual voices are what the beat player of panel-beat gives, to within rounding (1e-7).
 23 December 2026, desktop only: patterns of 64 steps, lengths and speeds, both windows by button presses, and loading of
 records from the three earlier layouts, and conditions, retriggers, MICR and GATE, and the sound, locks and saving of every other page, the order in which stages
-are left out under load, each punch-in effect, and live recording. Both programs build; SRAM is 86% full, ITCM 95%, DTCM 68%, SDRAM 77% and the flash space 85%.
-Of the 443 KB used in SRAM, room for 48 voices takes 207 KB (two patterns of sixteen tracks and preset locks), sound code 149 KB, the BOHM
+are left out under load, each punch-in effect, and live recording. Both programs build; SRAM is 87% full, ITCM 98%, DTCM 80%, SDRAM 77% and the flash space 85%.
+Of the 448 KB used in SRAM, room for 48 voices takes 207 KB (two patterns of sixteen tracks and preset locks), sound code and its maths 154 KB, the BOHM
 tables 24 KB and the rest of the player 29 KB. The TRX B2 sine copy is split over D2 and D3 SRAM, which it fills.
 **Measured on the board, 23 December 2026** (commit f1c02f1, over USB): Seed and panel load and start. Processor load 15% stopped; pattern A01
 at 128 BPM 24% average, 32% peak; with OCT+ and CRUSH held 31%, 37%; with OCT- and STUTTER 1/16 held 22%, 28%. Nothing was left out and no
@@ -218,27 +218,32 @@ restarted it too but was logged as "restart without a crash": the record stayed 
 logged as a fault with the right line (tried with 94c5dac). Ready 1.2 s after the start; A01 plays at 26% average, 37% peak. The overload guard is checked on the desktop only.
 SRAM 98%, ITCM 99.9% full.
 **Heavy patterns, measured on the board, 28 December 2026** with `firmware/scripts/stress-board.py` (dense patterns at 120 BPM, six seconds
-each from the start, 48 kHz). `left out` counts from the last track back: 1 to 16 take the filter, resonator and LFOs of that many tracks away,
-above 16 whole tracks fall silent. Average and peak are the highest over two seconds; a peak above 100% is a click.
+each from the start, 48 kHz). `left out` counts from the last track back: 1 to 16 take the filter and resonator of that many tracks away,
+above 16 whole tracks fall silent. "Before" is commit 69e7839. Average and peak are the highest over two seconds; a peak above 100% is a click.
 
-| Pattern | Average | Peak | Left out at the end |
-| --- | --- | --- | --- |
-| 16 TRX | 40% | 55% | 0 |
-| 16 of the 808 | 77% | 102% | 17 |
-| 16 PI | 71% | 107% | 19 |
-| 16 mixed machines | 61% | 88% | 0 |
-| The mixed ones with a filter on every track | 75% | 112% | 10 |
-| … drive on every track | 75% | 111% | 19 |
-| … filter and two LFOs on every track | 75% | 191% | 19 |
-| … string resonator on 8 | 76% | 122% | 0 |
-| … modal resonator on 8 | 75% | 109% | 10 |
-| … everything on 4, 8, 12, 16 tracks | 73–77% | 133–433% | 17–23 |
-| 16 PI, everything on every track | 74% | 467% | 24 |
-| 16 TRX, everything on 4 tracks | 73% | 126% | 0 |
-| 16 TRX, everything on 8, 16 tracks | 72–75% | 195–495% | 19–22 |
+| Pattern | Before: average, peak, left out | Now |
+| --- | --- | --- |
+| 16 TRX | 40%, 55%, 0 | 39%, 54%, 0 |
+| 16 of the 808 | 77%, 102%, 17 | 75%, 95%, 17 |
+| 16 PI | 71%, 107%, 19 | 73%, 103%, 18 |
+| 16 mixed machines | 61%, 88%, 0 | 61%, 83%, 0 |
+| The mixed ones with a filter on every track | 75%, 112%, 10 | 76%, 102%, 9 |
+| … drive on every track | 75%, 111%, 19 | 76%, 106%, 19 |
+| … filter and two LFOs on every track | 75%, 191%, 19 | 74%, 112%, 18 |
+| … string resonator on 8 | 76%, 122%, 0 | 74%, 96%, 0 |
+| … modal resonator on 8 | 75%, 109%, 10 | 75%, 103%, 10 |
+| … everything on 4 tracks | 73%, 133%, 17 | 76%, 101%, 17 |
+| … everything on 8, 12, 16 tracks | 73–77%, 189–433%, 23 | 73–74%, 112–144%, 21–23 |
+| 16 PI, everything on every track | 74%, 467%, 24 | 79%, 190%, 23 |
+| 16 TRX, everything on 4 tracks | 73%, 126%, 0 | 70%, 86–89%, 0 |
+| 16 TRX, everything on 8 tracks | 72%, 195%, 19 | 76%, 111%, 15 |
+| 16 TRX, everything on 16 tracks | 75%, 495%, 22 | 72%, 133%, 22 |
 
-"Everything" is filter with its drive, string resonator, drive with BITS, both LFOs and both sends. The board never stopped or restarted. The overload
-guard works, but only after the first blocks have come too late. When the player stops, what was left out comes back at once; while it plays, one step a second.
+The rows for 16 TRX, 16 PI, 16 mixed, modal, everything on 8 to 16 tracks and 16 PI with everything are from just before the last change to the guard. A01 plays at 24% average, 34% peak.
+"Everything" is filter with its drive, string resonator, drive with BITS, both LFOs and both sends. The board never stopped or restarted. Per track, in
+shares of all processor time: a filter about 1%, a string resonator 1.5%, drive 1.7%, two LFOs 0.6–1.2% (1.4% before), AMP and mixer 0.6%; delay and
+reverb together 6%. The sound of the faster version is the same bit for bit (desktop, 14 patterns of random settings).
+Most of the peaks at the start came from LFOs of silent tracks, which saved up their work for the first hit.
 **Not measured yet:** how anything sounds.
 The drive types cost nothing while DRIVE is 0; their load is not measured either. The report every ten seconds over USB (`audio| avg … peak …`) shows it. The 808 code runs from ITCM; EFM CP RS CB CY,
 TRX B2 XC, PI and M2K run from AXI SRAM. The rest of this section is from 14 December 2026, with the earlier player.
