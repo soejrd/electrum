@@ -166,15 +166,20 @@ SECTIONS
 	} > RAM_D2 AT > QSPIFLASH
 	_sid2_tables = LOADADDR(.d2_tables);
 
-	/* Lower half of the TRX B2 sine copy (md_trx_b2_sine.h, MD_TRX_B2_SINE_SPLIT;
-	 * 64 KB, filled in main.cpp); the upper half is in AXI SRAM (.bss). */
+	/* The TRX B2 sine copy (md_trx_b2_sine.h, MD_TRX_B2_SINE_SPLIT; 64 KB a half,
+	 * filled in main.cpp): the lower half in D2 SRAM, the upper half fills D3 SRAM. */
 	.d2_bss (NOLOAD) :
 	{
 		. = ALIGN(4);
 		*(.bss.md_trx_b2_sine_lo)
 		. = ALIGN(4);
 	} > RAM_D2
-
+	.d3_bss (NOLOAD) :
+	{
+		. = ALIGN(4);
+		*(.bss.md_trx_b2_sine_hi)
+		. = ALIGN(4);
+	} > RAM_D3
 	/* Shared EFM sine quarter wave (md_efm_sine.h, 32 KB, filled at voice
 	 * init): DTCM, ahead of .bss so its input section is not taken there. */
 	.dtcm_tables (NOLOAD) :

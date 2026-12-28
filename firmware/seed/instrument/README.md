@@ -207,7 +207,9 @@ power failing at every step of a library save. All 59 machines, the 808 voices i
 sixteen usual voices are what the beat player of panel-beat gives, to within rounding (1e-7).
 23 December 2026, desktop only: patterns of 64 steps, lengths and speeds, both windows by button presses, and loading of
 records from the three earlier layouts, and conditions, retriggers, MICR and GATE, and the sound, locks and saving of every other page, the order in which stages
-are left out under load, each punch-in effect, and live recording. Both programs build; SRAM is 99% full, ITCM 95%, DTCM 68%, SDRAM 77% and the flash space 85%.
+are left out under load, each punch-in effect, and live recording. Both programs build; SRAM is 86% full, ITCM 95%, DTCM 68%, SDRAM 77% and the flash space 85%.
+Of the 443 KB used in SRAM, room for 48 voices takes 207 KB (two patterns of sixteen tracks and preset locks), sound code 149 KB, the BOHM
+tables 24 KB and the rest of the player 29 KB. The TRX B2 sine copy is split over D2 and D3 SRAM, which it fills.
 **Measured on the board, 23 December 2026** (commit f1c02f1, over USB): Seed and panel load and start. Processor load 15% stopped; pattern A01
 at 128 BPM 24% average, 32% peak; with OCT+ and CRUSH held 31%, 37%; with OCT- and STUTTER 1/16 held 22%, 28%. Nothing was left out and no
 panel report was damaged. **On the board, 28 December 2026** (commit 7176d13): `crash 2` and `crash 3` restarted it by themselves within about 8 s, and the report
