@@ -81,13 +81,19 @@ def load_panel():
     time.sleep(4) # let the panel start
     serial=Serial(port())
     print('Loading the panel, about a minute. Keep USB-C connected ...',flush=True)
-    serial.send('boot')
-    for _ in serial.lines(10):pass # an earlier flash is not accepted
-    serial.send('flash')
-    for text in serial.lines(120):
-        if text.startswith('Verified'):break
-        if text.startswith('FAILED') or 'no ROM bootloader answer' in text:stop('the panel was not loaded; unplug USB-C, plug it in and run this with --panel')
-    else:stop('no answer from the panel; unplug USB-C, plug it in and run this with --panel')
+    # An empty chip waits in its own loader, and the word that 'boot' sends would confuse it until the power goes off: ask first.
+    print('  (No answer to the first question is normal.)',flush=True)
+    serial.send('probe')
+    if not any('STM32G0B1 found' in text for text in serial.lines(4)):
+        serial.send('boot')
+        for _ in serial.lines(10):pass # an earlier flash is not accepted
+    for last in (False,True): # once more after a failure: the chip may be erased by then
+        serial.send('flash');failed=True
+        for text in serial.lines(120):
+            if text.startswith('Verified'):failed=False;break
+            if text.startswith('FAILED') or 'no ROM bootloader answer' in text or 'failed:' in text:break
+        if not failed:break
+        if last:stop('the panel was not loaded and may be empty now (dark screen). Unplug USB-C for a few seconds, plug it in and run this with --panel')
     for _ in serial.lines(2):pass
     serial.close()
 

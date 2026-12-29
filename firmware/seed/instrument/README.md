@@ -194,6 +194,9 @@ sixteen heavy machines could take all the time and freeze the board.
 firmware/scripts/flash-board.py
 ```
 
+A dark screen after loading, with the Seed still running, means that the panel chip was erased but not written (29 December 2026). Unplug USB-C for a
+few seconds, plug it in and run `firmware/scripts/flash-board.py --panel`.
+
 This builds both programs, loads the Seed and then the panel, over USB-C. `--no-build` and
 `--panel` do less. By hand: load `build/md_instrument.bin` like the other Seed programs, then
 send `boot`, wait ten seconds and send `flash` ([loader](../g0-flasher/README.md)). To go back
