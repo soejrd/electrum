@@ -98,7 +98,6 @@ static bool crash_line(const char* text) {
 }
 // "!p": the volume pot in thousandths, four hex digits, then the check.
 static int panel_pot = -1;
-constexpr bool pot_works = false; // the fitted one is faulty (28 December 2026): true again once it is replaced. `state` shows its reading either way
 static bool pot_line(const char* text) {
     std::uint8_t sum = 0;
     int v = 0;
@@ -318,7 +317,7 @@ int main() {
         }
         guard::live.doing = 4;
         if(panel_look[0] >= 0) { session.panel_look(panel_look[0], panel_look[1], panel_look[2], panel_look[3], panel_look[4]); panel_look[0] = -1; }
-        if(pot_works && panel_pot >= 0) session.pot(unsigned(panel_pot), now);
+        if(panel_pot >= 0) session.pot(unsigned(panel_pot), now);
         session.tick(player->playhead(), now);
         session.relief(player->relief(), now);
         player->request({session.instrument().playing(), std::uint8_t(session.volume()),

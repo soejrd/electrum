@@ -94,13 +94,21 @@ static void tell_knobs(void){
     put("0123456789ABCDEF"[sum>>4]); put("0123456789ABCDEF"[sum&15]); put('\n'); knobs_told_at=ms();
 }
 /* Volume pot on PA0. Its left pin, where the wiper is when it is turned fully left, has the 3.3 V: so a high reading is a low volume.
- * 16 readings each time, dead ends for a track that stops short of its pads. Small changes are noise. */
+ * An A100K is fitted: its audio taper is turned back into the position of the knob, so that the Seed gets an even scale. That
+ * enlarges the noise at the low end five times, hence the running mean over about 64 ms and steps of a hundredth.
+ * Dead ends for a track that stops short of its pads. */
+static uint32_t pot_place(uint32_t v){ /* thousandths of the voltage to thousandths of the turn */
+    static const uint16_t part[5]={0,50,150,575,1000};
+    unsigned i=0; while(i<3&&v>part[i+1])++i;
+    return 250u*i+(v-part[i])*250u/(part[i+1]-part[i]);
+}
 static void pot(void){
-    static uint32_t told=5000,told_pot_at,read_at;
+    static uint32_t told=5000,told_pot_at,read_at,mean; /* mean: 16 times the reading */
+    const uint32_t now=adc(0); mean=mean?mean-mean/16u+now:now*16u;
     if(ms()-read_at<12)return;
     read_at=ms();
-    const int raw=(int)adc(0)-60; const uint32_t v=raw<=0?1000u:raw>=3975?0:1000u-(uint32_t)raw*1000u/3975u;
-    const uint32_t off=v>told?v-told:told-v; const int fresh=off>=3||(off&&(v==0||v==1000));
+    const int raw=(int)(mean/16u)-60; const uint32_t v=pot_place(raw<=0?1000u:raw>=3975?0:1000u-(uint32_t)raw*1000u/3975u);
+    const uint32_t off=v>told?v-told:told-v; const int fresh=off>=10||(off&&(v==0||v==1000));
     if(!fresh&&ms()-told_pot_at<250)return;
     if(fresh){ if(told<=1000&&off>=10)touched_at=ms(); told=v; }
     uint8_t sum=0; text("!p");

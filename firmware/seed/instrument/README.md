@@ -1,8 +1,7 @@
 # Instrument on the board
 
-Program beats with the panel buttons and play them from the Seed. All nine encoders are
-fitted since 28 December 2026. The volume pot is too, but it is faulty: until it is replaced the firmware ignores it
-(`pot_works` in `main.cpp`) and the arrows do the volume.
+Program beats with the panel buttons and play them from the Seed. All nine encoders and the
+volume pot are fitted since 29 December 2026.
 
 - The **Seed** keeps the patterns, runs the emulator's own button rules
   (`src/core/controller.h`) and plays them through `player.h`: any of the 59 machines on each
@@ -167,8 +166,9 @@ its default, unless a step is held. A push does something else on the SEQ page (
 (`quarters` in `main.cpp`); an encoder of another type can need two. `state` on USB shows the counts and how often each was pressed, and
 `turn <1-9> <clicks>` turns one from the computer. `set`, `store` and `load` are for `firmware/scripts/stress-board.py`, which builds and measures heavy patterns in a project of its own.
 
-The panel reads the volume pot every 12 ms and sends thousandths (`!p` in `link.h`); `state` on USB shows them. R25 is wired with 3.3 V on the end where
-it is fully left, so the panel program turns the reading round. That follows from the board's layout and is not checked on the board yet.
+The panel sends the place of the volume pot in thousandths of its turn (`!p` in `link.h`); `state` on USB shows it. R25 has 3.3 V on
+the end where it is fully left, so the panel program turns the reading round; measured on the board, left is 0 and right 1000. The design asks for a
+linear 10 k; the board has an A100K, so the program also undoes the audio taper (`pot_place`). With a linear pot that has to go.
 
 ## When it stops or restarts
 
