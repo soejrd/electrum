@@ -317,7 +317,7 @@ int main() {
         }
         guard::live.doing = 4;
         if(panel_look[0] >= 0) { session.panel_look(panel_look[0], panel_look[1], panel_look[2], panel_look[3], panel_look[4]); panel_look[0] = -1; }
-        if(panel_pot >= 0) session.pot(unsigned(panel_pot), now);
+        if(panel_pot >= 0) session.pot(unsigned(panel_pot));
         session.tick(player->playhead(), now);
         session.relief(player->relief(), now);
         player->request({session.instrument().playing(), std::uint8_t(session.volume()),

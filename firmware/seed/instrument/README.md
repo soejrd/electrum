@@ -38,7 +38,7 @@ volume pot are fitted since 29 December 2026.
 | Hold FX, UP / DOWN | **DRIVE** of the track, until the encoders are fitted; hold to go faster. With a step held in RECORD it is a lock on that step |
 | Hold FX, LEFT / RIGHT | **TYPE**: OVER, RAT, FUZZ, FOLD |
 | LEFT / RIGHT, UP / DOWN | Tempo, volume; hold to repeat |
-| Volume pot | Volume, without steps; fully left is silent. The step lights show it for a second. After the arrows it takes over again once it turns |
+| Volume pot | Volume, without steps; fully left is silent. After the arrows it takes over again once it turns |
 | PERFORM | **PUNCH IN**: each step key is an effect for as long as it is held ([below](#punch-in-effects)) |
 | SHIFT + PERFORM | Accent window, then slide window, then closed |
 | SHIFT + SETTING | **Save the project.** Everything not saved is lost without power |

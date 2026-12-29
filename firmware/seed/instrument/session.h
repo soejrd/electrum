@@ -95,7 +95,7 @@ public:
     const PanelInstrument& instrument() const {return instrument_;}
     unsigned volume() const {return loudness_/100;}      // 0..10
     unsigned volume_part() const {return loudness_%100;} // hundredths on top
-    void pot(unsigned thousandths,double now);     // where the volume pot stands; it has the volume until the arrows change it, and again once it turns
+    void pot(unsigned thousandths);     // where the volume pot stands; it has the volume until the arrows change it, and again once it turns
     bool input(const md::Command& c){return instrument_.input(c);}            // for tests
     int store(const md::StorageRequest& r){return instrument_.storage(r);}   // for tests
 private:
@@ -106,7 +106,7 @@ private:
     unsigned loudness_=500;                        // hundredths of a step of the volume
     int pot_=-1;bool arrows_have_volume_=false;
     PanelInstrument::Playhead at_;
-    double step_at_[16]={-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1},repeat_at_=0,volume_until_=0,settle_at_=0;
+    double step_at_[16]={-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1},repeat_at_=0,settle_at_=0;
     int arrow_=0,notice_=0;
     int knob_=0,knob_page_=-1;                     // the value of the page that SHIFT with the arrows turns
     bool arrow_knob_=false,arrow_fx_=false,arrow_window_=false,repeating_=false;   // the arrow turns DRIVE or TYPE, or a value of PAGE SETUP or TEMPO; it is held long enough to repeat
